@@ -224,6 +224,9 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 - Then (17:45), he: "It ends up being the core checked this according to the cMIP rules for the whole of agreements"
 - *Arrived at (to check):* in Agreements, **valid** means the core checked it according to the rules of the cMIPs the agreement names, with the grammar's guarantees beneath; since in Agreements it is always a cMIP (13:58), a valid answer always names the cMIPs it was checked under. The line above that gives a cMIP's answer "beside" the core's is read so: not two verdicts, one check, made by the core under the named cMIPs' rules.
 
+**Valid, for the whole of Agreements** (28 November, 18:00, to 29 November, 00:02; P9's question for him: does "valid" stand wherever the core checks an act under a named cMIP, or for endings only?). The MOR lead leaned wherever, as his "for the whole of agreements" (17:45). He: "Rewords it for me pls" The MOR lead: should every check in an agreement (Terms coming into force, an act under a power, a buyer filling a spot) be called "valid" too, each saying which cMIP it was checked under, "Ana's purchase is valid, checked under the shop's spot cMIP"? He: "Yes, agreed."
+- *Arrived at (to check):* "valid" is the one word for every check the core makes in Agreements, each answer naming the cMIP it was checked under, the default named where a socket is empty: Terms in force (K2), an act under a power (K3), a filling (K5), an ending (K4), and the rest. §3.6's "A task's output" is written so.
+
 ## The previous stint, 20 to 26 November: what the simulation taught
 
 **Stint from 20 November 2026: what the simulation taught.**
