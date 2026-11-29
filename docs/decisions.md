@@ -305,6 +305,8 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 - *Arrived at (to check):* what a payment fulfils is shown by the chain line, plainly at the moment of paying, with no line of its own. Every act of Envelopes, Money, Agreements and Development has at least one way to find its text, directly or through what it names; the header's draft lists each act type's route, and where an act type has none, a field is added in its layer's rewrite (as the bake's, 09:58). The MOR lead's reading, to check: an act whose fields can reach no text is invalid; one whose route runs through an act not held is unchecked.
 - **The payer, or a gift.** He: "What’s the act that would need it?" The MOR lead: the payment, where the payer is not the one who gets the thing; nobody decides on it by eye (the refund rule and the spot's cMIP read it); leaning no line. He: "Agreed"
 - *Arrived at (to check):* no payer line; the field stays in the bytes for the software.
+- **The refund route.** The MOR lead leaned yes: the buyer weighs it before paying; the line can say only that a route exists, through a rail, not that a refund will happen. He: "Yes, even if it is only to check it actually exists."
+- *Arrived at (to check):* a refund route line wherever the payment pipeline names one: that it exists, and through which rail; never that a refund will be made.
 
 ## The previous stint, 20 to 26 November: what the simulation taught
 
