@@ -16,7 +16,7 @@ His words (28 November, 10:25): "DubLaw will need to demonstrate how the agreeme
 
 - **Shares and how they move.** Not the core's: what a share is, how it passes, who signs to lower it ("Shares and how they move are the cMIPs'"). For DubLaw, with DubPay where it pays.
 
-- **The referral.** To investigate: the reward as an agreement run by a shares cMIP; the payer's signed evidence as Money's byte ("No line. / The referral is definitely something Dubsar will need to investigate.", 29 November).
+- **The referral.** To investigate, building above the core: an agreement running with unknown parties; the proof a knot, the buyer's yes naming the repost that brought them; a referral cMIP reading it; whether a repost fills a referrer's spot without the referrer signing the Terms. Money keeps no referral field (ledger, "The header's lines, one by one", the referral, 29 November).
 
 ## For the relay and client side
 
