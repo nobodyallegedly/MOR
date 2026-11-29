@@ -236,6 +236,9 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 **§5.11 goes: the stories go to Dubsar's cMIPs** (29 November, 00:57–01:02; Fable 5.1's audit "What belongs in the core", pull request 392, its question 1: does §5.11, the legs of a sequence, go whole, with the Control socket's accounting?). The MOR lead: the section describes how money and reports move along a chain of sales; none of it is a guarantee; leaning to remove it whole, the core keeping only the knot a payment makes. He: "Section 4 of the audit?" (sent him). He: "Yes, remove it. We will tell those stories elsewhere, in the cMIPs Dubsar builds."
 - *Arrived at (to check):* §5.11 goes whole, with the definitions that rest on it alone (leg, leg report, sequence, doer and receiving side, and the others the audit lists); the core keeps `settlement`, the knot a payment makes. How money and reports move between people is told in the cMIPs the Dubsar Suite builds.
 
+**`receiver` and Control move to Money; what connects them stays** (29 November, 01:03–01:04; the audit's question 3). The MOR lead: they route what is paid to an agreement and account for passing it on; no guarantee rests on them; leaning to move them to Money, as a payee pointer's cMIP. He: "Yes, move it, no reason to be there. Be we need to be sure that there is something that connects them"
+- *Arrived at (to check):* `receiver` and the Control socket (K6) leave Agreements for Money. What connects the two layers is knots, kept on both sides: a payment names, by fingerprint, the Terms it pays under (Money); a Statement's `settlement` names the payment (Agreements); and Money's payee pointer may name an agreement's root. The Money review keeps "a payment names the Terms it read" as a rule, so the connection never depends on a cMIP.
+
 ## The previous stint, 20 to 26 November: what the simulation taught
 
 **Stint from 20 November 2026: what the simulation taught.**
