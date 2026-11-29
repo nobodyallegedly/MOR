@@ -42,6 +42,7 @@ Text: draft 14 (LATEST), under review. The audit is in (pull request 470); its q
 
 - **What defines Money:** a debt is created with the debtor's signature; ended by a rail's proof, the creditor's cancellation, or a meeting of debts. ("What defines Money".)
 - **Recentred on the debt;** everything money used to do is built on that mechanism, above the core. ("Money, recentred on the debt".)
+- **Parts of a debt are several debts;** Money does no sums: a debt is met or not met whole, and a debt paid in parts is several debts through an agreement. ("Parts of a debt are several debts".)
 - **The two pots stay,** each changed by its own key; what goes where is the user's, by a cMIP. ("The header's lines, one by one", a vault's limits.)
 - **The receiver and the Control socket** move to Money; a payment names the Terms it read. ("`receiver` and Control move to Money".)
 - **No referral field, no purchase version.** ("The header's lines, one by one".)
