@@ -16,6 +16,8 @@ His words (28 November, 10:25): "DubLaw will need to demonstrate how the agreeme
 
 - **Shares and how they move.** Not the core's: what a share is, how it passes, who signs to lower it ("Shares and how they move are the cMIPs'"). For DubLaw, with DubPay where it pays.
 
+- **The referral.** To investigate: the reward as an agreement run by a shares cMIP; the payer's signed evidence as Money's byte ("No line. / The referral is definitely something Dubsar will need to investigate.", 29 November).
+
 ## For the relay and client side
 
 - **Keeper services.** In the core a keeper is a relay: lodge, relay, fetch ("A keeper is a relay"; "The keeper's ordered record is a service, not the core"). A keeper that signs an ordered record, and the cMIP that names how many keepers count (K9: cross verification by default, lifted by a cMIP), are services to build ("Keepers: cross verification by default, a socket to lift it").
