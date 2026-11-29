@@ -18,6 +18,8 @@ His, 29 November, 13:57: "Recenter it. It is more honest about money is, then th
 8. **Obligations end, agreements dissolve** (29 November): met or not met, and nothing else.
 9. **The ideas that left the core live on as cMIPs** (19 November): what leaves Money is drafted by Dubsar.
 
+10. **Credit and debt: Money forgot credit** (29 November, 21:05): three statements, Credit, Debt, Ended; a credit can open a debt or an obligation above Money; the balance sheet is a cMIP's. This reopens the gate's answer 2 below (a creditor's ask is no Money act: withdrawn) and gives the push-rail package its creditor's side. The lead's readings on its form are in the ledger entry, to check.
+
 ## The audit's sixteen, with the lead's answers
 
 From `docs/lead/notes/2026-11-29-answers-money-audit.md`, brought up to date:
@@ -41,7 +43,7 @@ From `docs/lead/notes/2026-11-29-answers-money-audit.md`, brought up to date:
 
 ## His nine, through the gate
 
-All nine are settled, eight by his lines (the gate in the answers note), and the fifth by his decision 4 above. What they give the text: no debt without the debtor's signature; a tip or a gift is a settlement with no debt to end, money moved; a creditor's ask is no Money act (Terms with an amount, words, or a rail's invoice); a payer who paid the pointer the creditor's chain showed has done right, and protection against a thief is the owner's choice, by a custody cMIP; the price tag goes; an agreement can owe and be owed, through decision 6's fields; conversion is an agreement a service offers, and Money keeps only the knot; state words: met or not met; "gift" and "tip" are no core terms.
+All nine are settled, eight by his lines (the gate in the answers note), and the fifth by his decision 4 above. What they give the text: no debt without the debtor's signature; a tip or a gift is a settlement with no debt to end, money moved; a creditor's side is the Credit act (decision 10; the gate's earlier answer withdrawn); a payer who paid the pointer the creditor's chain showed has done right, and protection against a thief is the owner's choice, by a custody cMIP; the price tag goes; an agreement can owe and be owed, through decision 6's fields; conversion is an agreement a service offers, and Money keeps only the knot; state words: met or not met; "gift" and "tip" are no core terms.
 
 ## DubPay's Money items (its report, sections 8 to 10, `docs/lead/notes/inbound/2026-11-29/dubpay-report.md`)
 
