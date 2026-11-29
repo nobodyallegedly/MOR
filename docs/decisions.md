@@ -301,6 +301,8 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 - **A Statement's kind** is the kind line above.
 - **A Statement's settlement.** The MOR lead leaned yes. He: "What’s the act chain here pls" The MOR lead laid it out: the text; the envelope; the Terms; the payment, naming the Terms; the yes, naming the Terms and, in `settlement`, the payment; the key delivery; and asked whether the chain line already shows it. He: "It needs to apply I suspect, because it’s how that act finds a text"
 - *Arrived at (to check):* the settlement needs no line of its own: it is part of the chain, shown by the common chain line, which is also how an act finds its text, indirectly.
+- **What a payment fulfils.** He: "What does it tell me as a buyer? What does it tell me as a partner?" The MOR lead: to the buyer, before paying, that the money goes to the deal read; to the partner, which deal the money belongs to, mostly read by software; a pointer, in the chain like the settlement. He: "We also need to be sure that each act as at least a way to find its text"
+- *Arrived at (to check):* what a payment fulfils is shown by the chain line, plainly at the moment of paying, with no line of its own. Every act of Envelopes, Money, Agreements and Development has at least one way to find its text, directly or through what it names; the header's draft lists each act type's route, and where an act type has none, a field is added in its layer's rewrite (as the bake's, 09:58). The MOR lead's reading, to check: an act whose fields can reach no text is invalid; one whose route runs through an act not held is unchecked.
 
 ## The previous stint, 20 to 26 November: what the simulation taught
 
