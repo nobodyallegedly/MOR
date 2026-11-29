@@ -1,3 +1,5 @@
+Superseded by docs/dubs/dubpay.md in Dubsar, 29 November 2026.
+
 # DubPay: constitution, draft 5
 
 *DubPay's proposal, 27 November 2026, written during the hold under the Dubsar Suite lead's order (`_team/lead/constitutions/order.md`). Nothing here is decided: a draft becomes the constitution only when Nobody, allegedly, says so. It replaces draft 4 (beside it) after the lead's step 4 (`_team/lead/constitutions/step-4.md`) and the two cross-notes on DubPay's draft (`dublaw/constitution/cross-dubpay.md`, `dubweb/constitution/cross-dubpay.md`); draft 4 had replaced draft 3 after the cold check C3 (draft pull request 295), and draft 3 replaced draft 2 after P4 (224). What changed, and why, is in `changes.md`.*
