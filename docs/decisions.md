@@ -320,6 +320,8 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 - **A specification's predecessor, fee and kind.** The MOR lead: the predecessor is in the chain, the kind in the kind line; leaning yes to the fee. He: "22 yes to the fee, so there is no lies about it."
 - *Arrived at (to check):* a fee line wherever a cMIP an act uses takes a fee, so there is no lie about it.
 - *The list done:* the header's lines his list did not name are settled one by one above; the template is drafted from them with his earlier answers (the kind line, the clock, the ending condition, for whom and under which Terms, the envelope, the refund route, the cMIP's fingerprint, name and tasks, the fee, the envelope's own lines, the price in Money's terms), the chain line carrying the pointers.
+- **The receiver line** (the research's question 8). The MOR lead leaned that the line stays wherever the field goes. He: "Rephrase please, no scenario, just a rephrase" The MOR lead: should the header have a line showing who receives a payment, translated from the field that names the payee, in whichever layer that field ends up? He: "Absolutely. So, impersonators have a tougher game to play"
+- *Arrived at (to check):* a receiver line, translated from the field that names the payee, in whichever layer it ends up, so impersonators have a tougher game to play.
 
 ## The previous stint, 20 to 26 November: what the simulation taught
 
