@@ -141,7 +141,7 @@ Each field is listed with the grammar rules that read it. A field no grammar rul
 | `clock` | no | what says what time it was for this agreement, by the identifier its layer gives it | §5.8 |
 | `envelope` | no | fingerprint of the envelope of the baked work these Terms are for (header: A5) | the baker's rules, in Envelopes (§2) |
 | `envelope_at` | exactly when `envelope` is present | fingerprint of the act of that envelope's chain these Terms relied on: the bake, or a transfer (§5.13). Terms that cite the bake name it in both fields. An act that has one of `envelope` and `envelope_at` without the other is not an Agreements act. What follows from the act it names, the holder of the baker's rights at that act included, is Envelopes' (§2) (header: C5) | the baker's rules, in Envelopes (§2) |
-| `condition` | no | a socket (task K4): a cMIP, by fingerprint, with its parameters: the ending condition. One simple field; that cMIP specifies the detail, which acts end the agreement and whose signatures they need included. These grammar rules read only its output about an ending: valid or not valid. Empty means the default of §5.5, which asks for the signature of every known party (header: A3) | §5.5, §5.6, §5.10, §5.12 |
+| `condition` | no | a socket (task K4): a cMIP, by fingerprint, with its parameters: the ending condition. One simple field; that cMIP specifies the detail, which acts end the agreement and whose signatures they need included. These grammar rules read only its output about an ending: valid or not valid. Empty means the default of §5.5, which asks for the signature of every known party (header: A3, D1) | §5.5, §5.6, §5.10, §5.12 |
 | `amount` | no | the price, in Money's own terms: a value in Money's value form, in its unit, named by fingerprint (5.9.2) (header: A6) | §5.9 |
 | `previous` | yes | the signer's previous act in this agreement, or none: for a Terms act, none, since it is its signer's first act within it (§4.3) | §5.7, §5.12 |
 
@@ -270,7 +270,7 @@ A `body`, or a cMIP in any socket of Terms (a role's spot included), that is not
 
 ### 5.14 The contest
 
-- **5.14.1** **A contest, in every agreement.** A contest is a Statement of kind `contest`, made within any agreement: its `terms` names that agreement's Terms, whether the agreement has ended or not, and it is shown either way (5.5.3). It is its signer's word, and stands in its signer's own line (§5.7). A verifier shows it and decides nothing on it: no answer of these grammar rules changes for it. What a contest does beyond being shown is a cMIP's: a K7 kind, or the cMIP of a power of sort `contest` (K3, 5.6.1(b)). Whom a contest reaches, and who may make one, these grammar rules do not say.
+- **5.14.1** **A contest, in every agreement.** A contest is a Statement of kind `contest`, made within any agreement: its `terms` names that agreement's Terms, whether the agreement has ended or not, and it is shown either way (5.5.3). It is its signer's word, and stands in its signer's own line (§5.7). A verifier shows it and decides nothing on it: no answer of these grammar rules changes for it, but as for any act of its signer's line (§5.7). What a contest does beyond being shown is a cMIP's: a K7 kind, or the cMIP of a power of sort `contest` (K3, 5.6.1(b)). Whom a contest reaches, and who may make one, these grammar rules do not say.
 
 ## 6. Tasks handed to cMIPs
 
