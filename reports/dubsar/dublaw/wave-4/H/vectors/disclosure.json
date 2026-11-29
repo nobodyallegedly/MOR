@@ -1,0 +1,3269 @@
+{
+  "cmip": "Disclosure, draft 1",
+  "text": "reports/dubsar/dublaw/wave-4/H/disclosure-draft-1.md",
+  "built_on": "Agreements draft 26 (tagged hash c60cc43f559f675b24413ae6d6be08b32248c5218878af71a8522fbb8ef32a7d; plain sha256 of draft-26.md 58ad8a2f5e46b6b8013d7961d65bb37a95959417bcc8059604f97df112d8eff3), commit 6b058a9a, a draft, not a frozen core.",
+  "warning": "Agreements is not to be used bare (draft 26, §0). These vectors test a proposal; nothing in them is chosen.",
+  "no_bytes": "No bytes. Acts are written in draft 26's field names (§4), as JSON, never as encoding 3's CBOR: the keys of the keepers' cMIP, the closing pointer and the price are open (encoding 3, open items 15, 14, 21), and the K1 parameters this part reads have no key of their own (they are inside the body socket's parameters, which only the K1 cMIP reads).",
+  "identities": "Every identity is a made-up test name (ana, ben, carla, dana, bea, sam, reader-x); none is real. An act id is a label (T1, S1, R1), never a fingerprint.",
+  "given": "What the cMIP is handed by other tasks or by the verifier, never computed here: k5 (each spot's fillings, by \"<Terms>#<position>\", as its K5 cMIP answers them, or \"unchecked\"); not_held (acts named and not held); cmips_not_held; ending (the K4 answer and the act's order against it, 5.13.4); agreement_signature (5.1.2); forked (tips of a forked line, 5.7.2); terms_state; class; holder_power; sides.",
+  "settlements": "A settlement act is DubPay's stand-in S4 (a receipt or a claim), whose `fulfils` names the Terms it pays (S5): reports/dubsar/dubpay/wave-4/A/stand-ins-money.md on claude/dubpay-w4-stand-ins.",
+  "cases": [
+    {
+      "id": "ds-majority-valid",
+      "rule": "DS-2",
+      "note": "Ana and Ben, two of the band's three, disclose L1 to reader-x.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "counts",
+        "statement": "D1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "DS-2",
+        "qualifier": "as shown",
+        "ground": {
+          "support": 2,
+          "of": 3
+        }
+      }
+    },
+    {
+      "id": "ds-majority-not",
+      "rule": "DS-2",
+      "note": "One of three: not a majority, as shown.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "counts",
+        "statement": "D1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "DS-2",
+        "qualifier": "as shown",
+        "ground": {
+          "support": 1,
+          "of": 3
+        }
+      }
+    },
+    {
+      "id": "ds-every-valid",
+      "rule": "DS-2",
+      "note": "Every member.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "every"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D3",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "counts",
+        "statement": "D1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "DS-2",
+        "qualifier": "as shown",
+        "ground": {
+          "support": 3,
+          "of": 3
+        }
+      }
+    },
+    {
+      "id": "ds-every-not",
+      "rule": "DS-2",
+      "note": "Carla's is lacking.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "every"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "counts",
+        "statement": "D1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "DS-2",
+        "qualifier": "as shown",
+        "ground": {
+          "support": 2,
+          "of": 3
+        }
+      }
+    },
+    {
+      "id": "ds-k-of-n",
+      "rule": "DS-2",
+      "note": "Two of three, k = 2.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "k_of_n",
+                "k": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D3",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "counts",
+        "statement": "D2"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "DS-2",
+        "qualifier": "as shown",
+        "ground": {
+          "support": 2,
+          "of": 3
+        }
+      }
+    },
+    {
+      "id": "ds-no-relies-on",
+      "rule": "DS-1",
+      "note": "It names the report in content only: no knot, no disclosure of it.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ],
+            "report": "L1"
+          },
+          "previous": null,
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "counts",
+        "statement": "D1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "DS-1"
+      }
+    },
+    {
+      "id": "ds-other-kind",
+      "rule": "DS-9",
+      "note": "A leg report is not a Statement of this kind.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "counts",
+        "statement": "L1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "DS-9"
+      }
+    },
+    {
+      "id": "ds-no-power",
+      "rule": "5.6.1(b)",
+      "note": "The band's Terms give no power for this kind.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "counts",
+        "statement": "D1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "5.6.1(b)"
+      }
+    },
+    {
+      "id": "ds-terms-not-held",
+      "rule": "5.6.1(b)",
+      "note": "The Terms its `under` names are not held.",
+      "acts": [
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {
+        "not_held": [
+          "T1"
+        ]
+      },
+      "question": {
+        "ask": "counts",
+        "statement": "D1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "5.6.1(b)"
+      }
+    },
+    {
+      "id": "ds-under-other",
+      "rule": "5.1.2",
+      "note": "Made for the band under other Terms: not the band's act.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T6"
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "counts",
+        "statement": "D1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "5.1.2"
+      }
+    },
+    {
+      "id": "ds-terms-not-complete",
+      "rule": "5.6.1(b)",
+      "note": "The Terms giving the power are not complete.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {
+        "terms_state": {
+          "T1": "not complete"
+        }
+      },
+      "question": {
+        "ask": "counts",
+        "statement": "D1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "5.6.1(b)"
+      }
+    },
+    {
+      "id": "ds-ended-before",
+      "rule": "5.6.4",
+      "note": "Made after the band's agreement ended.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {
+        "terms_state": {
+          "T1": "ended_before"
+        }
+      },
+      "question": {
+        "ask": "counts",
+        "statement": "D1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "5.6.4"
+      }
+    },
+    {
+      "id": "ds-cmip-not-held",
+      "rule": "DS-2",
+      "note": "The power's cMIP is not held.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {
+        "cmips_not_held": [
+          "disclosure"
+        ]
+      },
+      "question": {
+        "ask": "counts",
+        "statement": "D1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "DS-2"
+      }
+    },
+    {
+      "id": "ds-fork",
+      "rule": "5.7.2",
+      "note": "D1 is a tip of Ana's forked line.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {
+        "forked": [
+          "D1"
+        ]
+      },
+      "question": {
+        "ask": "counts",
+        "statement": "D1"
+      },
+      "expected": {
+        "answer": "fork",
+        "rule": "5.7.2"
+      }
+    },
+    {
+      "id": "ds-fork-not-counted",
+      "rule": "DS-2",
+      "note": "A tip counts toward nothing while the fork stands (5.12.3).",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {
+        "forked": [
+          "D1"
+        ]
+      },
+      "question": {
+        "ask": "counts",
+        "statement": "D2"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "DS-2",
+        "qualifier": "as shown",
+        "ground": {
+          "support": 1,
+          "of": 3
+        }
+      }
+    },
+    {
+      "id": "ds-holder-not-member",
+      "rule": "DS-3",
+      "note": "Bea fills the spot; she is no member, and her act counts toward no majority.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D4",
+          "type": "Statement",
+          "signer": "bea",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {
+        "class": {
+          "bea": "holder"
+        }
+      },
+      "question": {
+        "ask": "counts",
+        "statement": "D1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "DS-2",
+        "qualifier": "as shown",
+        "ground": {
+          "support": 1,
+          "of": 3
+        }
+      }
+    },
+    {
+      "id": "ds-different-readers",
+      "rule": "DS-2",
+      "note": "Ben discloses to another reader: not the same disclosure.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-y"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "counts",
+        "statement": "D1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "DS-2",
+        "qualifier": "as shown",
+        "ground": {
+          "support": 1,
+          "of": 3
+        }
+      }
+    },
+    {
+      "id": "ds-consent-outvoted",
+      "rule": "DS-4",
+      "note": "Carla was outvoted: she consents through the power, as the rule she signed says, and nothing more is answered.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {
+        "class": {
+          "carla": "known"
+        }
+      },
+      "question": {
+        "ask": "consent",
+        "report": "L1",
+        "person": "carla"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "DS-4",
+        "qualifier": "as shown",
+        "ground": {
+          "by": "the power, with no act of their own"
+        }
+      }
+    },
+    {
+      "id": "ds-consent-voted",
+      "rule": "DS-4",
+      "note": "Ana voted for it.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {
+        "class": {
+          "ana": "known"
+        }
+      },
+      "question": {
+        "ask": "consent",
+        "report": "L1",
+        "person": "ana"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "DS-4",
+        "qualifier": "as shown",
+        "ground": {
+          "by": "the power, with an act of their own"
+        }
+      }
+    },
+    {
+      "id": "ds-consent-own-name",
+      "rule": "DS-4",
+      "note": "Dana discloses in her own name (5.6.1(a)).",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D5",
+          "type": "Statement",
+          "signer": "dana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ]
+        }
+      ],
+      "given": {
+        "class": {
+          "dana": "known"
+        }
+      },
+      "question": {
+        "ask": "consent",
+        "report": "L1",
+        "person": "dana"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "DS-4",
+        "ground": {
+          "by": "own act"
+        }
+      }
+    },
+    {
+      "id": "ds-consent-holder-majority",
+      "rule": "DS-5",
+      "note": "The majority's disclosure never reaches the buyer: a filling gives no power (5.6.1(b), 5.10.7).",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {
+        "class": {
+          "bea": "holder"
+        }
+      },
+      "question": {
+        "ask": "consent",
+        "report": "L1",
+        "person": "bea"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "DS-5",
+        "qualifier": "as shown"
+      }
+    },
+    {
+      "id": "ds-consent-holder-own",
+      "rule": "DS-5",
+      "note": "Bea consents by an act of her own.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D6",
+          "type": "Statement",
+          "signer": "bea",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ]
+        }
+      ],
+      "given": {
+        "class": {
+          "bea": "holder"
+        }
+      },
+      "question": {
+        "ask": "consent",
+        "report": "L1",
+        "person": "bea"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "DS-5",
+        "ground": {
+          "by": "own act"
+        }
+      }
+    },
+    {
+      "id": "ds-consent-holder-power",
+      "rule": "DS-5",
+      "note": "Sam discloses for Bea under a power she gave in an act of her own (5.10.7).",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D7",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "bea",
+          "under": "T4"
+        }
+      ],
+      "given": {
+        "class": {
+          "bea": "holder"
+        },
+        "holder_power": {
+          "bea": "S-bea-gives (a Statement of her own, a K7 kind)"
+        }
+      },
+      "question": {
+        "ask": "consent",
+        "report": "L1",
+        "person": "bea"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "DS-5",
+        "ground": {
+          "by": "a power the holder gave in an act of their own"
+        }
+      }
+    },
+    {
+      "id": "ds-consent-none",
+      "rule": "DS-7",
+      "note": "No act consents, as far as the acts held show.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "class": {
+          "ben": "known"
+        }
+      },
+      "question": {
+        "ask": "consent",
+        "report": "L1",
+        "person": "ben"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "DS-7",
+        "qualifier": "as shown"
+      }
+    },
+    {
+      "id": "ds-consent-unchecked",
+      "rule": "DS-4",
+      "note": "The band's Terms are not held.",
+      "acts": [
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {
+        "class": {
+          "ben": "known"
+        },
+        "not_held": [
+          "T1"
+        ]
+      },
+      "question": {
+        "ask": "consent",
+        "report": "L1",
+        "person": "ben"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "DS-4"
+      }
+    },
+    {
+      "id": "ds-consent-own-fork",
+      "rule": "5.7.2",
+      "note": "Bea's own disclosure is a tip of her forked line.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D6",
+          "type": "Statement",
+          "signer": "bea",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ]
+        }
+      ],
+      "given": {
+        "class": {
+          "bea": "holder"
+        },
+        "forked": [
+          "D6"
+        ]
+      },
+      "question": {
+        "ask": "consent",
+        "report": "L1",
+        "person": "bea"
+      },
+      "expected": {
+        "answer": "fork",
+        "rule": "5.7.2"
+      }
+    },
+    {
+      "id": "ds-beyond-every-side",
+      "rule": "DS-6",
+      "note": "The report carries the band's and Bea's data; both consent.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D6",
+          "type": "Statement",
+          "signer": "bea",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ]
+        }
+      ],
+      "given": {
+        "class": {
+          "ana": "known",
+          "bea": "holder"
+        },
+        "sides": {
+          "L1": [
+            "ana",
+            "bea"
+          ]
+        }
+      },
+      "question": {
+        "ask": "beyond_leg",
+        "report": "L1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "DS-6",
+        "qualifier": "as shown",
+        "ground": {
+          "sides": 2
+        }
+      }
+    },
+    {
+      "id": "ds-beyond-holder-missing",
+      "rule": "DS-6",
+      "note": "Bea has not consented: one leg.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "given": {
+        "class": {
+          "ana": "known",
+          "bea": "holder"
+        },
+        "sides": {
+          "L1": [
+            "ana",
+            "bea"
+          ]
+        }
+      },
+      "question": {
+        "ask": "beyond_leg",
+        "report": "L1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "DS-6",
+        "qualifier": "as shown"
+      }
+    },
+    {
+      "id": "ds-beyond-unchecked",
+      "rule": "DS-6",
+      "note": "The band's consent is unchecked.",
+      "acts": [
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D6",
+          "type": "Statement",
+          "signer": "bea",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ]
+        }
+      ],
+      "given": {
+        "class": {
+          "ana": "known",
+          "bea": "holder"
+        },
+        "sides": {
+          "L1": [
+            "ana",
+            "bea"
+          ]
+        },
+        "not_held": [
+          "T1"
+        ]
+      },
+      "question": {
+        "ask": "beyond_leg",
+        "report": "L1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "DS-6"
+      }
+    },
+    {
+      "id": "ds-never-a-gate",
+      "rule": "DS-8",
+      "note": "Every side consents; whether reader-x may in fact read L1 is still not this cMIP's to answer: the MICS's gate.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null,
+          "powers": [
+            {
+              "sort": "disclosure",
+              "cmip": "disclosure",
+              "params": {
+                "rule": "majority"
+              }
+            }
+          ]
+        },
+        {
+          "id": "L1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        },
+        {
+          "id": "D1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ],
+          "for": "T1",
+          "under": "T1"
+        },
+        {
+          "id": "D6",
+          "type": "Statement",
+          "signer": "bea",
+          "terms": "T1",
+          "kind": {
+            "cmip": "disclosure"
+          },
+          "content": {
+            "readers": [
+              "reader-x"
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "L1"
+          ]
+        }
+      ],
+      "given": {
+        "class": {
+          "ana": "known",
+          "bea": "holder"
+        },
+        "sides": {
+          "L1": [
+            "ana",
+            "bea"
+          ]
+        }
+      },
+      "question": {
+        "ask": "may_read",
+        "report": "L1",
+        "reader": "reader-x"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "DS-8"
+      }
+    }
+  ],
+  "count": 30
+}

@@ -1,0 +1,2011 @@
+{
+  "cmip": "Legs and calls part, draft 1",
+  "text": "reports/dubsar/dublaw/wave-4/H/legs-calls-part-draft-1.md",
+  "built_on": "Agreements draft 26 (tagged hash c60cc43f559f675b24413ae6d6be08b32248c5218878af71a8522fbb8ef32a7d; plain sha256 of draft-26.md 58ad8a2f5e46b6b8013d7961d65bb37a95959417bcc8059604f97df112d8eff3), commit 6b058a9a, a draft, not a frozen core.",
+  "warning": "Agreements is not to be used bare (draft 26, §0). These vectors test a proposal; nothing in them is chosen.",
+  "no_bytes": "No bytes. Acts are written in draft 26's field names (§4), as JSON, never as encoding 3's CBOR: the keys of the keepers' cMIP, the closing pointer and the price are open (encoding 3, open items 15, 14, 21), and the K1 parameters this part reads have no key of their own (they are inside the body socket's parameters, which only the K1 cMIP reads).",
+  "identities": "Every identity is a made-up test name (ana, ben, carla, dana, bea, sam, reader-x); none is real. An act id is a label (T1, S1, R1), never a fingerprint.",
+  "given": "What the cMIP is handed by other tasks or by the verifier, never computed here: k5 (each spot's fillings, by \"<Terms>#<position>\", as its K5 cMIP answers them, or \"unchecked\"); not_held (acts named and not held); cmips_not_held; ending (the K4 answer and the act's order against it, 5.13.4); agreement_signature (5.1.2); forked (tips of a forked line, 5.7.2); terms_state; class; holder_power; sides.",
+  "settlements": "A settlement act is DubPay's stand-in S4 (a receipt or a claim), whose `fulfils` names the Terms it pays (S5): reports/dubsar/dubpay/wave-4/A/stand-ins-money.md on claude/dubpay-w4-stand-ins.",
+  "cases": [
+    {
+      "id": "lc-legs-signers",
+      "rule": "LC-3",
+      "note": "Sam passes on to Ana; both named as signers.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "legs",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LC-3",
+        "ground": {
+          "legs": 1
+        }
+      }
+    },
+    {
+      "id": "lc-legs-role-two-fillings",
+      "rule": "LC-10",
+      "note": "Two buyers fill the spot: two legs, one each.",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "receiving"
+                }
+              ],
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            },
+            {
+              "signer": "dana",
+              "answer": "valid"
+            }
+          ]
+        }
+      },
+      "question": {
+        "ask": "legs",
+        "terms": "T2"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LC-3",
+        "ground": {
+          "legs": 2
+        }
+      }
+    },
+    {
+      "id": "lc-legs-role-filling-not-valid",
+      "rule": "LC-3",
+      "note": "A filling its K5 cMIP answers not valid is no doer.",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "receiving"
+                }
+              ],
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            },
+            {
+              "signer": "eve",
+              "answer": "not valid"
+            }
+          ]
+        }
+      },
+      "question": {
+        "ask": "legs",
+        "terms": "T2"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LC-3",
+        "ground": {
+          "legs": 1
+        }
+      }
+    },
+    {
+      "id": "lc-legs-role-unchecked",
+      "rule": "LC-3",
+      "note": "The spot's K5 cMIP is not held.",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "receiving"
+                }
+              ],
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": "unchecked"
+        }
+      },
+      "question": {
+        "ask": "legs",
+        "terms": "T2"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "LC-3"
+      }
+    },
+    {
+      "id": "lc-legs-role-no-filling",
+      "rule": "LC-3",
+      "note": "No one has filled the spot: no leg is shown.",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "receiving"
+                }
+              ],
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": []
+        }
+      },
+      "question": {
+        "ask": "legs",
+        "terms": "T2"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LC-3"
+      }
+    },
+    {
+      "id": "lc-default-buyer-leg",
+      "rule": "LC-7",
+      "note": "No `legs` entries; a price and a spot: the buyer's leg by this part's default, never \"by default\".",
+      "acts": [
+        {
+          "id": "T3",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T3",
+            "cmip": "k1-host-test",
+            "params": {
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null,
+          "amount": {
+            "value": 1000,
+            "unit": "U-test"
+          }
+        }
+      ],
+      "given": {
+        "k5": {
+          "T3#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            }
+          ]
+        }
+      },
+      "question": {
+        "ask": "legs",
+        "terms": "T3"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LC-7",
+        "qualifier": "by this part's default",
+        "ground": {
+          "legs": 1
+        }
+      }
+    },
+    {
+      "id": "lc-default-none",
+      "rule": "LC-7",
+      "note": "No entries and no price: no leg.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {}
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "legs",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LC-3"
+      }
+    },
+    {
+      "id": "lc-form-what",
+      "rule": "LC-2",
+      "note": "\"refund\" is not one of the part's words.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "refund",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "legs",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LC-2"
+      }
+    },
+    {
+      "id": "lc-form-doer",
+      "rule": "LC-2",
+      "note": "Position 9 is beyond the parties.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 9
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "legs",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LC-2"
+      }
+    },
+    {
+      "id": "lc-form-call",
+      "rule": "LC-2",
+      "note": "A call from \"everyone\" is out of form.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "everyone"
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "calls",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LC-2"
+      }
+    },
+    {
+      "id": "lc-form-to",
+      "rule": "LC-2",
+      "note": "A receiving side named by a bare name, not a position, a root or \"receiver\".",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": "ana",
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "legs",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LC-2"
+      }
+    },
+    {
+      "id": "lc-receiver-missing",
+      "rule": "LC-4",
+      "note": "Paid to the receiver, and the K1 parameters name none (DubPay S6).",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "receiving"
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            }
+          ]
+        }
+      },
+      "question": {
+        "ask": "legs",
+        "terms": "T2"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LC-4"
+      }
+    },
+    {
+      "id": "lc-agreement-one-level",
+      "rule": "LC-4",
+      "note": "The receiving side is agreement T9, read one level: Dana receives for it (S7).",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "agreement": "T9"
+                  },
+                  "call": "receiving"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "T9",
+          "type": "Terms",
+          "signer": "dana",
+          "parties": [
+            {
+              "signer": "dana"
+            },
+            {
+              "signer": "ben"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T9",
+            "cmip": "k1-host-test",
+            "params": {
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "legs",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LC-3",
+        "ground": {
+          "legs": 1
+        }
+      }
+    },
+    {
+      "id": "lc-agreement-not-held",
+      "rule": "LC-4",
+      "note": "T9 is named and not held.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "agreement": "T9"
+                  },
+                  "call": "receiving"
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "not_held": [
+          "T9"
+        ]
+      },
+      "question": {
+        "ask": "legs",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "LC-4"
+      }
+    },
+    {
+      "id": "lc-agreement-two-levels",
+      "rule": "LC-4",
+      "note": "T9 names another agreement as receiver: the part stops at T9, not walked further.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "agreement": "T9"
+                  },
+                  "call": "receiving"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "T9",
+          "type": "Terms",
+          "signer": "dana",
+          "parties": [
+            {
+              "signer": "dana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T9",
+            "cmip": "k1-host-test",
+            "params": {
+              "receiver": [
+                2,
+                "T8"
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "legs",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LC-3",
+        "ground": {
+          "legs": 1
+        }
+      }
+    },
+    {
+      "id": "lc-party-agreement-doer",
+      "rule": "LC-3",
+      "note": "The doer is a party named as an agreement: that agreement, acting by its own signature (5.1.2).",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "agreement": "T9"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "T9",
+          "type": "Terms",
+          "signer": "dana",
+          "parties": [
+            {
+              "signer": "dana"
+            },
+            {
+              "signer": "ben"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T9",
+            "cmip": "k1-host-test",
+            "params": {
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "legs",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LC-3",
+        "ground": {
+          "legs": 1
+        }
+      }
+    },
+    {
+      "id": "lc-terms-not-held",
+      "rule": "LC-1",
+      "note": "The Terms asked about are not held.",
+      "acts": [],
+      "given": {
+        "not_held": [
+          "T1"
+        ]
+      },
+      "question": {
+        "ask": "legs",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "LC-1"
+      }
+    },
+    {
+      "id": "lc-k1-not-held",
+      "rule": "LC-1",
+      "note": "The K1 cMIP that carries this part is not held.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "cmips_not_held": [
+          "k1-host-test"
+        ]
+      },
+      "question": {
+        "ask": "calls",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "LC-1"
+      }
+    },
+    {
+      "id": "lc-pass-on-yes",
+      "rule": "LC-5",
+      "note": "These Terms hold a passing-on task.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "holds_pass_on",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LC-5",
+        "ground": {
+          "pass_on_legs": 1
+        }
+      }
+    },
+    {
+      "id": "lc-pass-on-no",
+      "rule": "LC-5",
+      "note": "Only a buyer's leg: no passing-on task.",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "receiving"
+                }
+              ],
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            }
+          ]
+        }
+      },
+      "question": {
+        "ask": "holds_pass_on",
+        "terms": "T2"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LC-5"
+      }
+    },
+    {
+      "id": "lc-pass-on-words-only",
+      "rule": "LC-5",
+      "note": "The words say a share passes on, but no entry says it: the part reads entries only, never prose.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "words_say": "Sam passes half to Ana"
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "holds_pass_on",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LC-5"
+      }
+    },
+    {
+      "id": "lc-pass-on-form-first",
+      "rule": "LC-2",
+      "note": "An entry out of form is named first.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                },
+                {
+                  "what": "gift",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "holds_pass_on",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LC-2"
+      }
+    },
+    {
+      "id": "lc-calls-doer",
+      "rule": "LC-8",
+      "note": "Before paying: one call, from the doer, Sam.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "calls",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LC-8",
+        "ground": {
+          "called": 1,
+          "unbound": 0
+        }
+      }
+    },
+    {
+      "id": "lc-calls-both",
+      "rule": "LC-8",
+      "note": "Both sides are called.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "both"
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "calls",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LC-8",
+        "ground": {
+          "called": 2,
+          "unbound": 0
+        }
+      }
+    },
+    {
+      "id": "lc-calls-none",
+      "rule": "LC-8",
+      "note": "No leg carries a call.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "none"
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "calls",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LC-8"
+      }
+    },
+    {
+      "id": "lc-calls-pass-on-default-none",
+      "rule": "LC-8",
+      "note": "A passing-on leg with no call written carries none.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  }
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "calls",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LC-8"
+      }
+    },
+    {
+      "id": "lc-calls-unbound",
+      "rule": "LC-6",
+      "note": "T9 is called and signed nothing here: the call binds it to nothing.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "agreement": "T9"
+                  },
+                  "call": "receiving"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "T9",
+          "type": "Terms",
+          "signer": "dana",
+          "parties": [
+            {
+              "signer": "dana"
+            },
+            {
+              "signer": "ben"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T9",
+            "cmip": "k1-host-test",
+            "params": {
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "calls",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LC-8",
+        "ground": {
+          "called": 1,
+          "unbound": 1
+        }
+      }
+    },
+    {
+      "id": "lc-calls-default",
+      "rule": "LC-7",
+      "note": "The buyer's confirmation is called for by this part's default; a settlement held changes nothing: answered from the Terms alone.",
+      "acts": [
+        {
+          "id": "T3",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T3",
+            "cmip": "k1-host-test",
+            "params": {
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null,
+          "amount": {
+            "value": 1000,
+            "unit": "U-test"
+          }
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T3"
+        }
+      ],
+      "given": {
+        "k5": {
+          "T3#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            }
+          ]
+        }
+      },
+      "question": {
+        "ask": "calls",
+        "terms": "T3"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LC-8",
+        "qualifier": "by this part's default",
+        "ground": {
+          "called": 1,
+          "unbound": 0
+        }
+      }
+    },
+    {
+      "id": "lc-calls-agreement-not-held",
+      "rule": "LC-8",
+      "note": "Before paying, an agreement on the way is not held.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "agreement": "T9"
+                  },
+                  "call": "receiving"
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "not_held": [
+          "T9"
+        ]
+      },
+      "question": {
+        "ask": "calls",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "LC-4"
+      }
+    },
+    {
+      "id": "lc-ended-terms",
+      "rule": "LC-9",
+      "note": "T1 is ended; its legs are still read, for what is still owed under it.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "ending": {
+          "T1": {
+            "ended": true
+          }
+        }
+      },
+      "question": {
+        "ask": "legs",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LC-3",
+        "ground": {
+          "legs": 1
+        }
+      }
+    },
+    {
+      "id": "lc-closed-not-reread",
+      "rule": "LC-1",
+      "note": "T5 closes T1 with two legs; T1's legs are T1's one: no later agreement is read (5.5.1).",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "T5",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T5",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                },
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": {
+                    "party": 0
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null,
+          "closing_pointer": [
+            "T1"
+          ]
+        }
+      ],
+      "given": {
+        "ending": {
+          "T1": {
+            "ended": true
+          }
+        }
+      },
+      "question": {
+        "ask": "legs",
+        "terms": "T1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LC-3",
+        "ground": {
+          "legs": 1
+        }
+      }
+    },
+    {
+      "id": "lc-filling-after-end",
+      "rule": "LC-9",
+      "note": "Bea's filling stands after the ending (5.4.3): her leg is still read.",
+      "acts": [
+        {
+          "id": "T3",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T3",
+            "cmip": "k1-host-test",
+            "params": {
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null,
+          "amount": {
+            "value": 1000,
+            "unit": "U-test"
+          }
+        }
+      ],
+      "given": {
+        "k5": {
+          "T3#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            }
+          ]
+        },
+        "ending": {
+          "T3": {
+            "ended": true
+          }
+        }
+      },
+      "question": {
+        "ask": "legs",
+        "terms": "T3"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LC-7",
+        "qualifier": "by this part's default",
+        "ground": {
+          "legs": 1
+        }
+      }
+    },
+    {
+      "id": "lc-second-entry-unchecked",
+      "rule": "LC-3",
+      "note": "The first entry resolves; the second does not: unchecked, saying how far it went.",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 2
+                  },
+                  "call": "doer"
+                },
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "receiving"
+                }
+              ],
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": "unchecked"
+        }
+      },
+      "question": {
+        "ask": "legs",
+        "terms": "T2"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "LC-3"
+      }
+    }
+  ],
+  "count": 33
+}

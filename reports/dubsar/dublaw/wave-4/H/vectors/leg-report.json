@@ -1,0 +1,2899 @@
+{
+  "cmip": "Leg report, draft 1",
+  "text": "reports/dubsar/dublaw/wave-4/H/leg-report-draft-1.md",
+  "built_on": "Agreements draft 26 (tagged hash c60cc43f559f675b24413ae6d6be08b32248c5218878af71a8522fbb8ef32a7d; plain sha256 of draft-26.md 58ad8a2f5e46b6b8013d7961d65bb37a95959417bcc8059604f97df112d8eff3), commit 6b058a9a, a draft, not a frozen core.",
+  "warning": "Agreements is not to be used bare (draft 26, §0). These vectors test a proposal; nothing in them is chosen.",
+  "no_bytes": "No bytes. Acts are written in draft 26's field names (§4), as JSON, never as encoding 3's CBOR: the keys of the keepers' cMIP, the closing pointer and the price are open (encoding 3, open items 15, 14, 21), and the K1 parameters this part reads have no key of their own (they are inside the body socket's parameters, which only the K1 cMIP reads).",
+  "identities": "Every identity is a made-up test name (ana, ben, carla, dana, bea, sam, reader-x); none is real. An act id is a label (T1, S1, R1), never a fingerprint.",
+  "given": "What the cMIP is handed by other tasks or by the verifier, never computed here: k5 (each spot's fillings, by \"<Terms>#<position>\", as its K5 cMIP answers them, or \"unchecked\"); not_held (acts named and not held); cmips_not_held; ending (the K4 answer and the act's order against it, 5.13.4); agreement_signature (5.1.2); forked (tips of a forked line, 5.7.2); terms_state; class; holder_power; sides.",
+  "settlements": "A settlement act is DubPay's stand-in S4 (a receipt or a claim), whose `fulfils` names the Terms it pays (S5): reports/dubsar/dubpay/wave-4/A/stand-ins-money.md on claude/dubpay-w4-stand-ins.",
+  "cases": [
+    {
+      "id": "lr-doer-valid",
+      "rule": "LR-2",
+      "note": "Sam reports his half of the passing on.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "R2",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1",
+                "amount": "DubPay"
+              },
+              {
+                "line": "passed_on",
+                "to": {
+                  "party": 1
+                },
+                "by": "R2",
+                "amount": "DubPay"
+              },
+              {
+                "line": "kept",
+                "amount": "DubPay"
+              }
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "R1",
+            "R2"
+          ]
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "answers_call",
+        "statement": "S1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LR-2",
+        "ground": {
+          "leg": 0,
+          "side": "doer"
+        }
+      }
+    },
+    {
+      "id": "lr-confirmation-answers",
+      "rule": "LR-2",
+      "note": "Sam, the receiver, answers the buyer's leg's call.",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "receiving"
+                }
+              ],
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T2"
+        },
+        {
+          "id": "S2",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T2",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "receiving",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1",
+                "amount": "DubPay"
+              }
+            ]
+          },
+          "previous": null,
+          "settlement": "R1"
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            }
+          ]
+        }
+      },
+      "question": {
+        "ask": "answers_call",
+        "statement": "S2"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LR-2",
+        "ground": {
+          "leg": 0,
+          "side": "receiving"
+        }
+      }
+    },
+    {
+      "id": "lr-confirmation-valid",
+      "rule": "LR-8",
+      "note": "It is the confirmation of the payment R1 records.",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "receiving"
+                }
+              ],
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T2"
+        },
+        {
+          "id": "S2",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T2",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "receiving",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1",
+                "amount": "DubPay"
+              }
+            ]
+          },
+          "previous": null,
+          "settlement": "R1"
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            }
+          ]
+        }
+      },
+      "question": {
+        "ask": "confirmation",
+        "statement": "S2"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LR-8",
+        "ground": {
+          "settlement": "R1"
+        }
+      }
+    },
+    {
+      "id": "lr-no-such-leg",
+      "rule": "LR-1",
+      "note": "Leg 4 is not among the legs of T1.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "R2",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 4,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "answers_call",
+        "statement": "S1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LR-1"
+      }
+    },
+    {
+      "id": "lr-terms-not-held",
+      "rule": "LR-1",
+      "note": "Its Terms are not held.",
+      "acts": [
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "not_held": [
+          "T1"
+        ]
+      },
+      "question": {
+        "ask": "answers_call",
+        "statement": "S1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "LR-1"
+      }
+    },
+    {
+      "id": "lr-k1-not-held",
+      "rule": "LR-1",
+      "note": "The K1 cMIP carrying the legs part is not held.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "R2",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "cmips_not_held": [
+          "k1-host-test"
+        ]
+      },
+      "question": {
+        "ask": "answers_call",
+        "statement": "S1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "LR-1"
+      }
+    },
+    {
+      "id": "lr-side-not-called",
+      "rule": "LR-2",
+      "note": "The call asks the doer only; Ana's report answers no call, and stays her word.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "R2",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "receiving",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R2"
+              }
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "R2"
+          ]
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "answers_call",
+        "statement": "S1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LR-2"
+      }
+    },
+    {
+      "id": "lr-call-none",
+      "rule": "LR-2",
+      "note": "No call: nothing to answer.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "none"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "answers_call",
+        "statement": "S1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LR-2"
+      }
+    },
+    {
+      "id": "lr-wrong-signer",
+      "rule": "LR-3",
+      "note": "Ana signs the doer's report; Sam is the doer.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "R2",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "answers_call",
+        "statement": "S1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LR-3"
+      }
+    },
+    {
+      "id": "lr-signed-for-another",
+      "rule": "LR-3",
+      "note": "Signed by Sam for another: not in Sam's own name, not the doer's half.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "R2",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null,
+          "for": "carla",
+          "under": "T6"
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "answers_call",
+        "statement": "S1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LR-3"
+      }
+    },
+    {
+      "id": "lr-holder-unchecked",
+      "rule": "LR-3",
+      "note": "The doer is the spot's holder, and the spot's K5 answer is unchecked.",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "both"
+                }
+              ],
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T2"
+        },
+        {
+          "id": "S3",
+          "type": "Statement",
+          "signer": "bea",
+          "terms": "T2",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": []
+          },
+          "previous": null
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": "unchecked"
+        }
+      },
+      "question": {
+        "ask": "answers_call",
+        "statement": "S3"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "LR-3"
+      }
+    },
+    {
+      "id": "lr-holder-doer-valid",
+      "rule": "LR-3",
+      "note": "Bea, the buyer, reports her own half: she paid, by R1.",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "both"
+                }
+              ],
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T2"
+        },
+        {
+          "id": "S3",
+          "type": "Statement",
+          "signer": "bea",
+          "terms": "T2",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": [
+              {
+                "line": "passed_on",
+                "to": {
+                  "party": 0
+                },
+                "by": "R1"
+              }
+            ]
+          },
+          "previous": null,
+          "settlement": "R1"
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            }
+          ]
+        }
+      },
+      "question": {
+        "ask": "answers_call",
+        "statement": "S3"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LR-2",
+        "ground": {
+          "leg": 0,
+          "side": "doer"
+        }
+      }
+    },
+    {
+      "id": "lr-agreement-side-valid",
+      "rule": "LR-3",
+      "note": "The receiving side is agreement T9; Dana signs for it under its Terms, and that is T9's signature (5.1.2).",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "agreement": "T9"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "receiving"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "T9",
+          "type": "Terms",
+          "signer": "dana",
+          "parties": [
+            {
+              "signer": "dana"
+            },
+            {
+              "signer": "ben"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T9",
+            "cmip": "k1-host-test",
+            "params": {
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S4",
+          "type": "Statement",
+          "signer": "dana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "receiving",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1"
+              }
+            ]
+          },
+          "previous": null,
+          "for": "T9",
+          "under": "T9",
+          "relies_on": [
+            "R1"
+          ]
+        }
+      ],
+      "given": {
+        "agreement_signature": {
+          "S4": "valid"
+        }
+      },
+      "question": {
+        "ask": "answers_call",
+        "statement": "S4"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LR-2",
+        "ground": {
+          "leg": 0,
+          "side": "receiving"
+        }
+      }
+    },
+    {
+      "id": "lr-agreement-side-unchecked",
+      "rule": "LR-3",
+      "note": "Whether it is T9's signature is unchecked.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "agreement": "T9"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "receiving"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "T9",
+          "type": "Terms",
+          "signer": "dana",
+          "parties": [
+            {
+              "signer": "dana"
+            },
+            {
+              "signer": "ben"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T9",
+            "cmip": "k1-host-test",
+            "params": {
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S4",
+          "type": "Statement",
+          "signer": "dana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "receiving",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1"
+              }
+            ]
+          },
+          "previous": null,
+          "for": "T9",
+          "under": "T9",
+          "relies_on": [
+            "R1"
+          ]
+        }
+      ],
+      "given": {
+        "agreement_signature": {
+          "S4": "unchecked"
+        }
+      },
+      "question": {
+        "ask": "answers_call",
+        "statement": "S4"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "LR-3"
+      }
+    },
+    {
+      "id": "lr-agreement-side-not-signature",
+      "rule": "LR-3",
+      "note": "It is not T9's signature.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "agreement": "T9"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "receiving"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "T9",
+          "type": "Terms",
+          "signer": "dana",
+          "parties": [
+            {
+              "signer": "dana"
+            },
+            {
+              "signer": "ben"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T9",
+            "cmip": "k1-host-test",
+            "params": {
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S4",
+          "type": "Statement",
+          "signer": "dana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "receiving",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1"
+              }
+            ]
+          },
+          "previous": null,
+          "for": "T9",
+          "under": "T9",
+          "relies_on": [
+            "R1"
+          ]
+        }
+      ],
+      "given": {
+        "agreement_signature": {
+          "S4": "not valid"
+        }
+      },
+      "question": {
+        "ask": "answers_call",
+        "statement": "S4"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LR-3"
+      }
+    },
+    {
+      "id": "lr-receiving-extra-line",
+      "rule": "LR-4",
+      "note": "A receiving side reports what it received, and nothing of the doer's half.",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "receiving"
+                }
+              ],
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T2"
+        },
+        {
+          "id": "S2",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T2",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "receiving",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1"
+              },
+              {
+                "line": "kept"
+              }
+            ]
+          },
+          "previous": null,
+          "settlement": "R1"
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            }
+          ]
+        }
+      },
+      "question": {
+        "ask": "answers_call",
+        "statement": "S2"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LR-4"
+      }
+    },
+    {
+      "id": "lr-content-only",
+      "rule": "LR-5",
+      "note": "R2 is named in content only: knots are read in fields, never in content (5.13.1).",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "R2",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1",
+                "amount": "DubPay"
+              },
+              {
+                "line": "passed_on",
+                "to": {
+                  "party": 1
+                },
+                "by": "R2",
+                "amount": "DubPay"
+              },
+              {
+                "line": "kept",
+                "amount": "DubPay"
+              }
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "R1"
+          ]
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "answers_call",
+        "statement": "S1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LR-5"
+      }
+    },
+    {
+      "id": "lr-line-act-not-held",
+      "rule": "LR-6",
+      "note": "R2 is named and not held (5.13.3).",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1",
+                "amount": "DubPay"
+              },
+              {
+                "line": "passed_on",
+                "to": {
+                  "party": 1
+                },
+                "by": "R2",
+                "amount": "DubPay"
+              },
+              {
+                "line": "kept",
+                "amount": "DubPay"
+              }
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "R1",
+            "R2"
+          ]
+        }
+      ],
+      "given": {
+        "not_held": [
+          "R2"
+        ]
+      },
+      "question": {
+        "ask": "answers_call",
+        "statement": "S1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "LR-6"
+      }
+    },
+    {
+      "id": "lr-sums",
+      "rule": "LR-7",
+      "note": "Whether the lines add up is DubPay's, at the seam.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "R2",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1",
+                "amount": "DubPay"
+              },
+              {
+                "line": "passed_on",
+                "to": {
+                  "party": 1
+                },
+                "by": "R2",
+                "amount": "DubPay"
+              },
+              {
+                "line": "kept",
+                "amount": "DubPay"
+              }
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "R1",
+            "R2"
+          ]
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "sums",
+        "statement": "S1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "LR-7"
+      }
+    },
+    {
+      "id": "lr-confirm-no-settlement",
+      "rule": "LR-8",
+      "note": "It answers the call, and names no settlement in `settlement`: no confirmation.",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "receiving"
+                }
+              ],
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T2"
+        },
+        {
+          "id": "S2",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T2",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "receiving",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1"
+              }
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "R1"
+          ]
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            }
+          ]
+        }
+      },
+      "question": {
+        "ask": "confirmation",
+        "statement": "S2"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LR-8"
+      }
+    },
+    {
+      "id": "lr-confirm-other-terms",
+      "rule": "LR-8",
+      "note": "The settlement it names pays other Terms (S5).",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "receiving"
+                }
+              ],
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R3",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T7"
+        },
+        {
+          "id": "S2",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T2",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "receiving",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R3"
+              }
+            ]
+          },
+          "previous": null,
+          "settlement": "R3"
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            }
+          ]
+        }
+      },
+      "question": {
+        "ask": "confirmation",
+        "statement": "S2"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LR-8"
+      }
+    },
+    {
+      "id": "lr-confirm-settlement-not-held",
+      "rule": "LR-8",
+      "note": "The settlement it names is not held (a private receipt).",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "receiving"
+                }
+              ],
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "S2",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T2",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "receiving",
+            "lines": [
+              {
+                "line": "received"
+              }
+            ]
+          },
+          "previous": null,
+          "settlement": "R9"
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            }
+          ]
+        },
+        "not_held": [
+          "R9"
+        ]
+      },
+      "question": {
+        "ask": "confirmation",
+        "statement": "S2"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "LR-8"
+      }
+    },
+    {
+      "id": "lr-confirm-on-pass-on",
+      "rule": "LR-8",
+      "note": "Ana confirms what Sam passed on: a report, not a buyer's confirmation.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "receiving"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R2",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S5",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "receiving",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R2"
+              }
+            ]
+          },
+          "previous": null,
+          "settlement": "R2"
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "confirmation",
+        "statement": "S5"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LR-8"
+      }
+    },
+    {
+      "id": "lr-forked",
+      "rule": "5.7.2",
+      "note": "The report is a tip of Sam's forked line in T1: the verifier answers fork first.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "R2",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1",
+                "amount": "DubPay"
+              },
+              {
+                "line": "passed_on",
+                "to": {
+                  "party": 1
+                },
+                "by": "R2",
+                "amount": "DubPay"
+              },
+              {
+                "line": "kept",
+                "amount": "DubPay"
+              }
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "R1",
+            "R2"
+          ]
+        }
+      ],
+      "given": {
+        "forked": [
+          "S1"
+        ]
+      },
+      "question": {
+        "ask": "answers_call",
+        "statement": "S1"
+      },
+      "expected": {
+        "answer": "fork",
+        "rule": "5.7.2"
+      }
+    },
+    {
+      "id": "lr-after-ending",
+      "rule": "LR-9",
+      "note": "Shown after T1's ending: it counts under nothing (5.5.3). Breaking: see the text, friction LR-B1.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "R2",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1",
+                "amount": "DubPay"
+              },
+              {
+                "line": "passed_on",
+                "to": {
+                  "party": 1
+                },
+                "by": "R2",
+                "amount": "DubPay"
+              },
+              {
+                "line": "kept",
+                "amount": "DubPay"
+              }
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "R1",
+            "R2"
+          ]
+        }
+      ],
+      "given": {
+        "ending": {
+          "T1": {
+            "ended": true,
+            "order": "after"
+          }
+        }
+      },
+      "question": {
+        "ask": "answers_call",
+        "statement": "S1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LR-9"
+      }
+    },
+    {
+      "id": "lr-no-order-ending",
+      "rule": "LR-9",
+      "note": "No order shown against the ending.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "R2",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1",
+                "amount": "DubPay"
+              },
+              {
+                "line": "passed_on",
+                "to": {
+                  "party": 1
+                },
+                "by": "R2",
+                "amount": "DubPay"
+              },
+              {
+                "line": "kept",
+                "amount": "DubPay"
+              }
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "R1",
+            "R2"
+          ]
+        }
+      ],
+      "given": {
+        "ending": {
+          "T1": {
+            "ended": true,
+            "order": "none"
+          }
+        }
+      },
+      "question": {
+        "ask": "answers_call",
+        "statement": "S1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "LR-9"
+      }
+    },
+    {
+      "id": "lr-before-ending",
+      "rule": "LR-9",
+      "note": "Not shown after the ending: it counts.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "R2",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S1",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "doer",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1",
+                "amount": "DubPay"
+              },
+              {
+                "line": "passed_on",
+                "to": {
+                  "party": 1
+                },
+                "by": "R2",
+                "amount": "DubPay"
+              },
+              {
+                "line": "kept",
+                "amount": "DubPay"
+              }
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "R1",
+            "R2"
+          ]
+        }
+      ],
+      "given": {
+        "ending": {
+          "T1": {
+            "ended": true,
+            "order": "not_after"
+          }
+        }
+      },
+      "question": {
+        "ask": "answers_call",
+        "statement": "S1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LR-2",
+        "ground": {
+          "leg": 0,
+          "side": "doer"
+        }
+      }
+    },
+    {
+      "id": "lr-confirm-default-leg",
+      "rule": "LR-8",
+      "note": "The buyer's leg read by the part's default; Sam confirms.",
+      "acts": [
+        {
+          "id": "T3",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T3",
+            "cmip": "k1-host-test",
+            "params": {
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null,
+          "amount": {
+            "value": 1000,
+            "unit": "U-test"
+          }
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T3"
+        },
+        {
+          "id": "S6",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T3",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "receiving",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1"
+              }
+            ]
+          },
+          "previous": null,
+          "settlement": "R1"
+        }
+      ],
+      "given": {
+        "k5": {
+          "T3#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            }
+          ]
+        }
+      },
+      "question": {
+        "ask": "confirmation",
+        "statement": "S6"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LR-8",
+        "ground": {
+          "settlement": "R1"
+        }
+      }
+    },
+    {
+      "id": "lr-confirm-after-ending",
+      "rule": "LR-9",
+      "note": "Bea's filling stands after the ending, yet Sam's confirmation of her payment counts under nothing (5.5.3): friction LR-B1.",
+      "acts": [
+        {
+          "id": "T3",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T3",
+            "cmip": "k1-host-test",
+            "params": {
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null,
+          "amount": {
+            "value": 1000,
+            "unit": "U-test"
+          }
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T3"
+        },
+        {
+          "id": "S6",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T3",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "receiving",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R1"
+              }
+            ]
+          },
+          "previous": null,
+          "settlement": "R1"
+        }
+      ],
+      "given": {
+        "k5": {
+          "T3#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            }
+          ]
+        },
+        "ending": {
+          "T3": {
+            "ended": true,
+            "order": "after"
+          }
+        }
+      },
+      "question": {
+        "ask": "confirmation",
+        "statement": "S6"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "LR-9"
+      }
+    },
+    {
+      "id": "lr-one-report-per-leg",
+      "rule": "LR-10",
+      "note": "A payout to two is two legs; Sam reports leg 1, to Ben.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T1",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 1
+                  },
+                  "call": "doer"
+                },
+                {
+                  "what": "pass_on",
+                  "doer": {
+                    "party": 0
+                  },
+                  "to": {
+                    "party": 2
+                  },
+                  "call": "doer"
+                }
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R4",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T1"
+        },
+        {
+          "id": "S7",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T1",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 1,
+            "side": "doer",
+            "lines": [
+              {
+                "line": "passed_on",
+                "to": {
+                  "party": 2
+                },
+                "by": "R4"
+              }
+            ]
+          },
+          "previous": null,
+          "relies_on": [
+            "R4"
+          ]
+        }
+      ],
+      "given": {},
+      "question": {
+        "ask": "answers_call",
+        "statement": "S7"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LR-2",
+        "ground": {
+          "leg": 1,
+          "side": "doer"
+        }
+      }
+    },
+    {
+      "id": "lr-confirm-other-payer",
+      "rule": "LR-8",
+      "note": "The gap (friction LR-F6): leg 0 is Bea's, and R5 pays T2 but may be another payer's; nothing in a settlement (DubPay S4) names its payer, so the kind cannot tell.",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "sam",
+          "parties": [
+            {
+              "signer": "sam"
+            },
+            {
+              "role": {
+                "cmip": "spot-test",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": {
+            "text": "X-T2",
+            "cmip": "k1-host-test",
+            "params": {
+              "legs": [
+                {
+                  "what": "pay",
+                  "doer": {
+                    "party": 1
+                  },
+                  "to": "receiver",
+                  "call": "receiving"
+                }
+              ],
+              "receiver": [
+                0,
+                0
+              ]
+            }
+          },
+          "previous": null
+        },
+        {
+          "id": "R1",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T2"
+        },
+        {
+          "id": "R5",
+          "type": "Settlement",
+          "stand_in": "DubPay S4",
+          "fulfils": "T2"
+        },
+        {
+          "id": "S8",
+          "type": "Statement",
+          "signer": "sam",
+          "terms": "T2",
+          "kind": {
+            "cmip": "leg-report"
+          },
+          "content": {
+            "leg": 0,
+            "side": "receiving",
+            "lines": [
+              {
+                "line": "received",
+                "by": "R5"
+              }
+            ]
+          },
+          "previous": null,
+          "settlement": "R5"
+        }
+      ],
+      "given": {
+        "k5": {
+          "T2#1": [
+            {
+              "signer": "bea",
+              "answer": "valid"
+            }
+          ]
+        }
+      },
+      "question": {
+        "ask": "confirmation",
+        "statement": "S8"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "LR-8",
+        "ground": {
+          "settlement": "R5"
+        }
+      }
+    }
+  ],
+  "count": 31
+}
