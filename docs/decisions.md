@@ -263,6 +263,9 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 **The header's test: what is needed to decide** (29 November, 09:48; the header research, pull request 401, his batch, its question 1: is the frame's test right?). The MOR lead put it in one sentence: a field earns a line only if a person would decide something on it; machinery is out; what people want that no byte holds can never be a line. He: "Yes, it is the purpose I think. It’s “I need to know this to decide” so “what is needed in order to decide must have the human translation of the bytes”"
 - *Arrived at (to check):* the test stands: what a person needs to know in order to decide must have, in the header, the human translation of its bytes. A field nobody decides on takes no line; what no byte holds (a title, "the latest", "ended", "valid", what the words mean) is never a line, and the text says so beside the header.
 
+**No title in the header** (29 November, 09:49–09:52; the header research, his batch, its question 2). The MOR lead: no act has a byte for a title; leaning no title line; then, on his "But naming things is so useful to humans…", a title line written "as its signer names it" wherever an act carries a name field. He: "Dilemma dilemma…. / We refused to spec naming. It”s not even the film that gets named but its offer…. I lean no title. It’s not something the human needs to rely on. It’s just a replacement for the hash"
+- *Arrived at (to check):* the header carries no title. A name is not something a person relies on to decide; it is a replacement for the hash, and naming stays unspecified in the core. A client may show a name from wherever it likes (the words, a naming cMIP), outside the header. The MOR lead's "as its signer names it" line is withdrawn.
+
 ## The previous stint, 20 to 26 November: what the simulation taught
 
 **Stint from 20 November 2026: what the simulation taught.**
