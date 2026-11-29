@@ -23,3 +23,7 @@ Yes to all twelve as the scribe leans. On the stranger's fifth (the band's agree
 ## H1's twelve, 11:55
 
 *The header section, draft 1 (pull request 433), its companion's section 8. Yes to every lean, the lead's, to check; 1 waits for him.* 2: the socket names the Development act, whose route reaches the text; for Development's rewrite. 3: the amount line is written also from Money's amounts, so the price is compared with what was paid. 4 to 12: as the scribe leans.
+
+## H2's four, 12:05
+
+*Yes to every lean, the lead's, to check.* 1: the Envelopes rewrite moves the encryption key to Identity. 2: left out; the price tag (Money type 5) is a remnant of draft 24's publications, since Terms now carry the price ("Terms carry the price, in Money's terms"); the Money redraft decides whether the tag stays at all. 3: renumber when the MICS takes the section in. 4: so.
