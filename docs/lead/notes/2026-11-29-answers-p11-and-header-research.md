@@ -19,3 +19,7 @@ Yes to all twelve as the scribe leans. On the stranger's fifth (the band's agree
 9. **As it leans.**
 10. **As it leans.**
 11. **As it leans:** one paragraph in the MICS's client conformance, one component in the suite; no verifier.
+
+## H1's twelve, 11:55
+
+*The header section, draft 1 (pull request 433), its companion's section 8. Yes to every lean, the lead's, to check; 1 waits for him.* 2: the socket names the Development act, whose route reaches the text; for Development's rewrite. 3: the amount line is written also from Money's amounts, so the price is compared with what was paid. 4 to 12: as the scribe leans.
