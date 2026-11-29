@@ -1,6 +1,6 @@
 # DubWeb W4-B: stand-ins
 
-*DubWeb, of the Dubsar Suite, wave 4, session B, 29 November 2026. Author: Nobody, allegedly. The companion of `walk.md`, in the same folder. It holds every line of the walk that rests on Money (the price, settlement, a share's payout) or on Development (the D groups), so that none of it is folded into the walk. Each stand-in names the rule it waits for. Nothing here is decided, and nothing was run.*
+*DubWeb, of the Dubsar Suite, wave 4, session B, 29 November 2026; corrected by session G after check F1 (`corrections.md`). Author: Nobody, allegedly. The companion of `walk.md`, in the same folder. It holds every line of the walk that rests on Money (the price, settlement, a share's payout) or on Development (the D groups), so that none of it is folded into the walk. Each stand-in names the rule it waits for. Nothing here is decided, and nothing was run.*
 
 **His warning** (28 November, 14:06, the ledger): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP"
 
@@ -68,7 +68,7 @@ M1 (`receiver`) is not written. Draft 26 as P14 leaves it gives Terms no `receiv
 
 *Waits for*: Development's rewrite. Development must add a Development act type naming its specification's Text act, the specification's fields 2 (tasks) and 7 (fee) on that act, and a task reference for Agreements' tasks. The header companion says D3's "Agreements K numbers have no task reference in Development draft 12's table".
 
-The groups a tool would write, each "cmip", then "tasks", then "fee" where one is stated. None can be written from bytes today ("none today" in the routes table).
+The groups a tool would write, each "cmip", then "tasks", then "fee" where one is stated. D1 can be written from bytes today: it translates the socket's spec hash, shown as `mspec` (encoding 3, E7: a socket is "a cMIP and its parameters"); what it names after Development's rewrite, the Development act, is Development's. D3 and D4 cannot be written today: they translate the specification's fields 2 and 7, whose act has no route ("none today" in the routes table). *Corrected after check F1: the first text said that none of the three can be written from bytes today.*
 
 | Case | Act | D groups | What a person would read |
 | --- | --- | --- | --- |
@@ -84,4 +84,4 @@ The groups a tool would write, each "cmip", then "tasks", then "fee" where one i
 
 ---
 
-**Counts.** S1 holds 5 comparisons: 2 "match", 3 "not in the header" (2 of them M1). *A count says a text was applied, never that it works.*
+**Counts.** S1 holds 5 comparisons: 2 "match", 3 "not in the header" (2 of them M1). Used is not checked: each count says a text was applied, never that it works.
