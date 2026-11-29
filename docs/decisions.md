@@ -296,6 +296,8 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 - Then (10:35), he: "Yes, that was always the case. But, without the headed only someone that understand code could see the extra tasks, the text was 100% human and therefore possibly 100% false… without the header"
 - **The envelope the Terms are for.** The MOR lead leaned yes. He: "Absolutely. It’s the what of the offer."
 - *Arrived at (to check):* an envelope line wherever Terms name one: the what of the offer.
+- Then (10:36–10:38), he: "Curiosity… is a vow purely an agreement now?" The MOR lead: today an act type of Envelopes; by this weekend's logic an agreement whose envelope does not yet exist, the work's envelope later pointing to the same text; leaning that Envelopes drops the act type. He: "Yes, it is not an envelope. It’s agreement for a specific case. It’s a cMIP. But, we keep the contest, and we apply it to all agreements"
+- *Arrived at (to check):* a vow is not an envelope: it is an agreement for a specific case, built by a cMIP; Envelopes drops the vow act type in its rewrite. The contest stays in the core, as an act of Agreements, and applies to every agreement, not only to offers and vows; it is kept out of what left with §5.11.
 
 ## The previous stint, 20 to 26 November: what the simulation taught
 
