@@ -10,7 +10,7 @@
 
 **The test for a line.** A field takes a line only where what is needed in order to decide must have the human translation of its bytes. A line with no byte behind it has no place in the template.
 
-**Which acts.** Every act of Envelopes, Money, Agreements and Development MUST have a way to find its text, a Text act, directly by a field or through the act it names (the routes, below). Acts of Identity and of Text find no text, and carry no header lines.
+**Which acts.** Every act of Envelopes, Money, Agreements and Development MUST have a way to find its text, a Text act, directly by a field or through the act it names (the routes, below). Acts of Identity and of Text find no text, and carry no header lines. Until a layer's rewrite gives an act type its route, this rule is unmet for that type, as the routes table shows.
 
 **One template.** The template below is the one form of the header for every MIR. An act's header is the lines the template gives the fields that act carries, and no others.
 
@@ -22,10 +22,10 @@ Each line is one row: its name as it is written in a text; the field it translat
 
 | # | Name | Translates | Statement or pointer | Carried | Form |
 | --- | --- | --- | --- | --- | --- |
-| C1 | `act` | the act's own act id, computed from its outside (Envelopes, "The act") | pointer: the act | always | `mact`; in a text, the block's number (the bytes of the words' header) |
+| C1 | `act` | the act's own act id, computed from its outside (Envelopes, "The act") | pointer: the act | always | `mact`; in a text, the line opening the block, `act` and its number (the bytes of the words' header), which says which act the block is for and is not itself compared |
 | C2 | `signer` | every act: outside, field 0, `signer` | pointer: the identity that signed | always | `mid` |
-| C3 | `kind` | every act: inside, field 0, `spec`, and field 1, `type`; an Agreements Statement: `kind` | statement | always | the layer's name and the act type's name, as its MIR names them; for a Statement, its kind: `assent`, `counter_signature` or `resolve`, or `under` and the cMIP of a K7 kind; where `spec` names a cMIP's act type, that cMIP and the type's number |
-| C4 | `text` | the field of the act's route (the routes, below) | pointer: the Text act the act finds | always | `mact`, with `directly, by` and the field, or `through` the act and `by` the field |
+| C3 | `kind` | every act: inside, field 0, `spec`, and field 1, `type`; an Agreements Statement: `kind` | statement | always | the layer's name and the act type's name, as its MIR names them; for a Statement, `Agreements, Statement`, then its kind: `assent`, `counter_signature` or `resolve`, or `under` and the cMIP of a K7 kind; where `spec` names a cMIP's act type, that cMIP and the type's number |
+| C4 | `text` | the field of the act's route (the routes, below) | pointer: the Text act the act finds | always | `mact`, with `directly, by` and the field, or `through` the act and `by` the field; in a text, the text itself is written `this text`, since its own act id is computed over the header |
 | C5 | `chain` | each field of the act that names an act it stands on, as the chain's own table below lists them | pointer: each act named, with the field | wherever one of those fields is present | `mact` for each entry, after its field's name; an entry of `closing_pointer` written `no longer valid`, an entry of `relies_on` written `relied on` |
 
 **The chain's fields** (proposal), for line C5:
@@ -64,21 +64,21 @@ A field of the signer's own line (`prev`, `previous`) and a reference (`refs`) a
 
 | # | Name | Translates | Statement or pointer | Carried | Form |
 | --- | --- | --- | --- | --- | --- |
-| A1 | `parties` | Agreements, Terms, `parties` | statement: the list, in its order, with pointers inside | always on Terms | for each party, `party` and its position, then `signer` and its `mid`; or `spot`, its sort (`done`, `received`, `holding`, `fits`, `future`), `what` and its fingerprint (but for `future`), and `under` and the cMIP of its spot; or `agreement` and its root, `mact` |
+| A1 | `parties` | Agreements, Terms, `parties` | statement: the list, in its order, with pointers inside | always on Terms | for each party, `party` and its position, then one of: `signer` and its `mid`; `spot`, its sort (`done`, `received`, `holding`, `fits`, `future`), `what` and its fingerprint (but for `future`), and `under` and the cMIP of its spot; or `agreement` and its root, `mact` |
 | A2 | `for` | Agreements, Statement, `for` and `under` | pointer: the signer or the agreement in whose name the act is signed, and the Terms that give the power | wherever `for` is present | the signer's `mid` or the agreement's root, then `under` and the Terms' `mact`. It states the claim only: whether the signer acts for it is the verifier's answer, shown by the client beside the line and never written in a header |
 | A3 | `ending` | Agreements, Terms, `condition` | statement, with a pointer: the cMIP | always on Terms | `conditions exist under` and the cMIP's `mspec`; or `empty`. Never what the conditions are. A client may label `empty` with the default, marked "by default", beside the line |
 | A4 | `clock` | Agreements, Terms, `clock` | pointer: the clock | wherever present (proposal) | the clock's identifier, in the form the layer that gives clocks fixes |
 | A5 | `envelope` | Agreements, Terms, `envelope` | pointer: the bake the Terms are for | wherever present | `mact` |
 | A6 | `amount` | Agreements, Terms: the amount the Agreements rewrite adds | statement: the price | wherever present | Money's `amount`: its value in the unit's smallest part, then the unit's `mspec` |
-| A7 | `keepers` | Agreements, Terms, `keeper`, and the socket beside it (task K9) | pointers: each keeper, and the cMIP | wherever `keeper` is present | each keeper's identifier, in the form the encoding fixes; then `at how many:` and `under` and the cMIP's `mspec`, or `empty` |
+| A7 | `keepers` | Agreements, Terms, `keeper`, and the socket beside it (task K9) | pointers: each keeper, and the cMIP | wherever `keeper` is present | each keeper's identifier, in the form the encoding fixes, separated by `; `; then `; at how many: under` and the cMIP's `mspec`, or `; at how many: empty`. The number itself is in the cMIP's parameters, which no line shows |
 
-**Development's lines: every cMIP an act uses.** For each cMIP an act names by fingerprint, in one of the fields below, the act carries the four lines D1 to D4, as one group, in the order of the fields naming them. The fields: in Agreements' Terms, the socket of `body` (task K1), `completion` (K2), each entry of `powers` (K3), `condition` (K4), the spot of each role in `parties` (K5), and the socket beside `keeper` (K9); in a Statement, `kind` where it names a cMIP (K7); in every act, inside field 0, `spec`, where it names a cMIP.
+**Development's lines: every cMIP an act uses.** For each cMIP an act names by fingerprint, in one of the fields below, the act carries the four lines D1 to D4, as one group, the groups in the order of the fields listed here (proposal). The fields: in Agreements' Terms, the socket of `body` (task K1), `completion` (K2), each entry of `powers` (K3), `condition` (K4), the spot of each role in `parties` (K5), and the socket beside `keeper` (K9); in a Statement, `kind` where it names a cMIP (K7); in every act, inside field 0, `spec`, where it names a cMIP.
 
 | # | Name | Translates | Statement or pointer | Carried | Form |
 | --- | --- | --- | --- | --- | --- |
 | D1 | `cmip` | the field of the act that names the cMIP, as listed above | pointer: the cMIP | for each cMIP named | `mspec`, then `in` and the field's name |
-| D2 | `name` | the cMIP's specification: its MOR name, the field the Development rewrite adds | statement | for each cMIP named | the name, as the specification's bytes hold it |
-| D3 | `tasks` | the cMIP's specification, Development, field 2, the tasks it fills | statement | for each cMIP named | each task, as the layer's name and the task's number; every task it declares, not only the one it is named for |
+| D2 | `name` | the cMIP's specification: its MOR name, the field the Development rewrite adds | statement | for each cMIP whose specification holds a name | the name, as the specification's bytes hold it; left out where they hold none |
+| D3 | `tasks` | the cMIP's specification, Development, field 2, the tasks it fills | statement | for each cMIP named | each task, as the layer's name and the task's name in that layer (proposal: `Agreements K4`); every task it declares, not only the one it is named for |
 | D4 | `fee` | the cMIP's specification, Development, field 7, its fee | statement | wherever the specification states a fee | the rate (millionths of each payment, or an amount in Money's terms) and who is paid (absent: the creator) |
 
 **A specification's own act** carries one D1 to D4 group for itself (proposal), its D1 written `this act`.
@@ -124,4 +124,4 @@ Each act type of Envelopes, Money, Agreements and Development finds its text as 
 
 ### Client conformance: matching
 
-*Client conformance.* A client that shows an act with its text compares each line the act's bytes give, by the template, with the text's header, line by line: with the block of that act, which is the block whose `kind` is the act's, whose `signer` is the act's or written `to come`, and whose act finds this text by its route; or, for an act with no block, with the block of the act through which it reaches the text, each of its lines but C1 to C5 against the line of the same name there. It shows each line as matching or not matching, and a line the header does not hold, or holds as `to come`, as not in the header. What a client does on a mismatch is its own decision: a good client refuses the act, labels it "not matching" and makes it non-actionable. No verifier can check this: what a client showed a person leaves no act.
+*Client conformance.* A client that shows an act with its text compares each line the act's bytes give, by the template, with the text's header, line by line, by value (a pointer by the fingerprint it shows, whatever is written beside it, such as a party's position): with the block of that act, which is the block whose `kind` is the act's, whose `signer` is the act's or written `to come`, and whose act finds this text by its route; or, for an act with no block, with the block of the act through which it reaches the text, each of its lines but C1 to C5 against the line of the same name there. It shows each line as matching or not matching, and a line the header does not hold, or holds as `to come`, as not in the header. What a client does on a mismatch is its own decision: a good client refuses the act, labels it "not matching" and makes it non-actionable. No verifier can check this: what a client showed a person leaves no act.

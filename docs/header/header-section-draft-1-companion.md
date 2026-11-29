@@ -375,7 +375,7 @@ Of these, the MOR lead's own answers of 02:40 (`docs/lead/notes/2026-11-29-answe
 | P5 | The header as the first lines, between `MOR header` and `MOR header end`, then one empty line | bytes, 1 | at the end; other markers |
 | P6 | Blocks numbered from 1 in the order published, `act` and the number standing for an act with no id yet | bytes, 2 and 5 | the act's type alone |
 | P7 | `name: value`, one space; list entries separated by `; ` | bytes, 3 and 5 | other separators |
-| P8 | The order: C2 to C5, Envelopes, Money, Agreements, then a D1 to D4 group for each cMIP in the order of the fields naming it | bytes, 4 | the layers' order 0 to 5 |
+| P8 | The order: C2 to C5, Envelopes, Money, Agreements, then a D1 to D4 group for each cMIP, in the order of the section's list of fields | bytes, 4; Development's lines | the layers' order 0 to 5 |
 | P9 | `to come` for a value no byte gives when the text is written, read by a client as not in the header | bytes, 5; matching | leave the line out |
 | P10 | Acts made later by unknown parties or by services have no block; their lines but C1 to C5 are compared with the block of the act they reach the text through | blocks; matching | a block for each foreseeable act |
 | P11 | Acts made before the text are named by fingerprint in the lines only; their own lines stay in their own text, and a text's header does not gather them | blocks | the Terms' text gathering the envelope's lines (question 7) |
@@ -384,17 +384,81 @@ Of these, the MOR lead's own answers of 02:40 (`docs/lead/notes/2026-11-29-answe
 | P14 | A specification's own act carries a group for itself, D1 `this act` | Development's lines | none: its kind line only |
 | P15 | Positions written with parties and with the receiver (`party 2`) | A1; M1 | the identity alone |
 | P16 | A block identified by its kind, its signer (or `to come`) and the act's route to this text | matching | by an order of publishing |
+| P17 | A task written as the layer's name and the task's name in it (`Agreements K4`), for field 2's `[mir, task]` | D3 | the number alone |
 
 ## 6. The check (stage 4)
 
 *By the check script `check-header.py`, run outside the repository from the scribe's scratchpad; its results below are COUNTED.*
 
-CHECK-RESULTS
+Run on the section and this companion as committed after the stranger's fixes; 0 failures (COUNTED).
+
+| Check | Result |
+| --- | --- |
+| Every line of the template traces to a field of an act type that exists, or to a field listed in "must add" | pass: 23 lines (C 5, V 5, M 2, A 7, D 4); 21 to fields found in Envelopes draft 12, Money draft 14, Development draft 12, Agreements draft 26 or encoding 3; A6 and D2 to "must add" rows; the parts of C4 (the bake's field) and A7 (the K9 key) with no byte today also found in "must add" |
+| No line the ledger says has no line | pass: no line named for a recipient, title, payer, gift, referral, purchase, grantee, author or creator, a verdict, the closing pointer, the settlement, what a payment fulfils, the vault, a successor or a link |
+| No line with no byte behind it | pass, as the first check: every line is a field, or a field to add, listed |
+| Every quotation exists word for word, typos included | pass: 169 quoted spans of 20 characters or more; 159 found in `docs/decisions.md` on main (where a quotation is cut with "…", each piece found); 10 found in the texts they are cited from (draft 26, encoding 3, the research, the lead's note of 02:40, Envelopes draft 12, and the section itself); none found nowhere. His words are all among the 159 |
+| Nothing forbidden | pass: no hexadecimal hash, no bech32 string, no web or onion address, no port, no number address, no signing word; no personal name of the repository's commit authors (checked, not printed); no line ending in a space, no tab |
+| Nothing else touched | pass: only `docs/header/header-section-draft-1.md` and this file differ from main |
+| The standing check: no human word as a core term in the section's lines | pass: none of offer, sale, purchase, buyer, seller, subscription, invoice, customer or product in the template's tables or the least form; the "No line" paragraph names offer, sale and subscription only as what is never a line |
+
+**Counts the script gave** (COUNTED): the routes, 13 act types, 5 with none today; "must add", 27 rows (Envelopes 4, Money 8, Agreements 5, Development 5, the MICS 5); proposals, 17; where the research and the ledger differ, 19 rows; the scenarios' counts as in 2.6.
 
 ## 7. The stranger's read (stage 4)
 
-STRANGER-RESULTS
+*A fresh agent, given the section alone (no ledger, no research, no companion, no prompt) and two scenarios as bare acts and fields (his locked-file purchase; three keepers and a K9 socket), asked to write both sides of each header and say where it stops. Its report is summarised here, the scribe's wording (INFERRED from its report).*
+
+**It could write both sides of both scenarios** from the section's words: the same blocks as 2.1 and 2.5, line for line, save the forms below. It stopped or chose at 12 places and found 7 things it could not apply.
+
+**Fixed in the section, needing no choice** (stage 4's mechanical fixes):
+
+| Where it stopped | Fix |
+| --- | --- |
+| C4 in a text cannot hold the text's own act id, computed over the header | in a text, written `this text` |
+| C1: compared, or only picking the block | the line opening the block, not itself compared |
+| A1: does `party` and its position come before a spot and an agreement too | `party` and its position, then one of the three |
+| A7: separators, and `under` after `empty` | `; at how many: under` and the cMIP, or `; at how many: empty`; the number is in the cMIP's parameters, which no line shows |
+| D2: a line no side can write today | left out where the specification's bytes hold no name |
+| C3 for a Statement: `assent` or the layer and type too | `Agreements, Statement`, then its kind |
+| Matching: literal or by value (Terms' `party 2, [P]` against a claim's `[P]`) | by value, a pointer by the fingerprint it shows |
+| The MUST that every act has a way, against "none today" in the routes | said: the rule is unmet for a type until its layer's rewrite gives it a route |
+
+**Needing a choice, listed** (two as proposals, the rest as questions in section 8):
+
+- the task's form, `Agreements K4` or `Agreements 4` (proposal P17);
+- the D groups' order, the act's fields or the section's list (written as the list's, P8);
+- a later act by a known party that carries out no block, as the seller's own key delivery: the no-block rule does not name it (question 8);
+- an act with no block has its common lines (signer, kind, chain) compared with nothing, so a later assent is compared on nothing but its route (question 8);
+- the payment's amount takes no line, so the Terms' amount is never compared with what is paid (question 3);
+- two blocks of the same kind whose signer is `to come` cannot be told apart (question 8);
+- a colon inside A7's value, beside rule 3's `name: value` (kept; P7).
 
 ## 8. Report
 
-REPORT
+**What was written.** On branch `claude/header-section-mics-draft-kvusge`, from main: the section, `docs/header/header-section-draft-1.md` (what the header is and the test; the template, 23 lines: 5 common, Envelopes 5, Money 2, Agreements 7, Development's 4 for every cMIP an act uses; the "no line" list said once; the bytes of the words' header; the routes of 13 act types; the matching paragraph for client conformance), and this companion (why each line, the five scenarios, 19 places the research and the ledger differ, 27 rows of what each layer must add, 17 proposals, the check, the stranger's read). No MIR, draft, suite, code or vector changed (COUNTED).
+
+**The proposals** are P1 to P17, section 5: chiefly the line format and markers (P5 to P8), the chain's fields (P2), the clock line wherever `clock` is present (P3), `amount` for the price line (P4), `to come` (P9), no block for later acts (P10), no gathering of acts made before (P11), no group for Modules (P13), a specification's own group (P14).
+
+### Questions for the MOR lead
+
+*One batch, each with the scribe's lean.*
+
+1. **Authors.** `authors` is marked for the header in draft 26 and his 23:05 list named "Authors/known signees"; the lead's gathering gives it no line. Left out on purpose? *Lean: ask him (his question 1 below); if a line, a mark inside A1 on each author's position.*
+2. **Which id names a cMIP after Development's change.** The ledger names a specification by the Text act's id; the Development act that carries tasks and fee names that text, and the text cannot name it back, so a socket naming the text reaches no task or fee by any knot. *Lean: the socket names the Development act, whose route reaches the text; or Development's rewrite gives a way from the text to its act. For the Development rewrite.*
+3. **The payment's amount.** No Money line shows a payment's amount, so the price line (A6) is compared with nothing that is paid, while the ledger says "the payment matches the Terms" (the lead's). *Lean: A6 written also from Money's amounts (claim field 3, receipt field 4, obligation field 2), the same line name.*
+4. **The refund route before paying.** The only byte is claim field 7, the payer's own; the ledger's "wherever the payment pipeline names one" asks for one on the pipeline's side. *Lean: the Money rewrite adds it to the act that states the pipeline; M2 written from both.*
+5. **The encryption key.** An Envelopes act type, "an Identity act in spirit". *Lean: read as Identity's, no text.*
+6. **Modules.** A media module and a rail Module are shown by V1 and M2 only, with no group of D lines. *Lean: so, as P13.*
+7. **Gathering.** Does the Terms' text carry the envelope's own lines (work, size), or only name the bake by fingerprint (P11)? *Lean: name only; the envelope's lines stay in its own text.*
+8. **Later acts and blocks** (the stranger's): a later act by a known party carrying out no block (the seller's key delivery), an act with no block whose common lines are compared with nothing, and two `to come` blocks of one kind. *Lean: the no-block rule reads: every act made after the text is published; a later act's common lines are shown, not compared; a block whose signer is `to come` names in its `for` whom it is for, which tells two apart.*
+9. **The K9 key.** Until encoding 3's open item 15 gives the socket a key, every Terms reads `at how many: empty`. *Lean: the codemeister writes the key before the Dubsar Suite's test.*
+10. **Where the routes rule is written,** and the lead's answer 3 of 02:40 ("each layer's lines in its MIR") against "The header's form is the MICS's". *Lean: the template whole in the MICS; each layer's rewrite states its acts' routes and how a verifier answers an act that reaches none.*
+11. **A clock needed and not named.** The A4 line cannot exist; the refusal is the verifier's (draft 26, 5.8.6). *Lean: nothing to add to the header.*
+12. **A specification's own group** (P14), D1 `this act`. *Lean: keep.*
+
+### For Nobody, allegedly, one at a time
+
+1. **His.** Do you need to know who the authors of an agreement are (whose words they are) in order to decide? Draft 26 holds them as a field; the lines settled on 29 November list the parties and not the authors.
+2. **His.** You asked for a cMIP's "MOR name" in the header, and said of titles "It’s just a replacement for the hash". Is a cMIP's MOR name a name its creator writes into its specification (a field Development would add), or something else?
+
+*End of the companion. The scribe's session H1; a proposal; nothing here is decided.*
