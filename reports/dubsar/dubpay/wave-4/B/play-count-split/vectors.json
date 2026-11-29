@@ -1,0 +1,1352 @@
+{
+ "meta": {
+  "cmip": "Play-count split, draft 1",
+  "built_on": "Agreements draft 26 (tagged hash c60cc43f…), a draft, not a frozen core",
+  "warning": "Agreements is not to be used bare. (draft 26, §0) His words (28 November, docs/decisions.md): \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\" and \"If agreements it’s always a cMIP\"",
+  "no_bytes": "No bytes: encoding 3's keys for the keepers' cMIP, the closing pointer and the price are open (its open items 15, 14 and 21), and so are the bytes of every Money and Development act. Act ids are labels, not fingerprints; a use record's label begins with U, a receipt's with R.",
+  "identities": "Made-up test names only (cre-a, cre-b, cre-c, svc, lis-1, lis-2, lis-3, mod-plays-test, mod-other). clk-test and clk-reader are test clocks; u-test a test unit.",
+  "fields": "Agreements acts use draft 26's field names (§4.2, §4.3). Money receipts (payee, payer, amount, fulfils) are written by the stand-ins they rest on; payer is finding FD4. The use record (signer, month, plays as listener, creator, count) is stand-in: use record (this folder's stand-ins/). given.anchorings stands for each receipt's own anchoring to a clock (draft 26, 5.8.5), as the clock's layer would give it.",
+  "checker": "tools/dubpay/wave-4/play-count-split/check.mjs"
+ },
+ "bases": {
+  "pc": {
+   "note": "v38 step 7.1: a group of two creators, a cut of 100,000, one month of two receipts",
+   "acts": {
+    "T9": {
+     "layer": "agreements",
+     "type": "terms",
+     "signer": "cre-a",
+     "parties": [
+      {
+       "signer": "cre-a"
+      },
+      {
+       "signer": "cre-b"
+      },
+      {
+       "signer": "svc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "x-words-T9",
+      "socket": {
+       "cmip": "cmip:pipeline-words-test",
+       "params": {
+        "split": {
+         "cmip": "cmip:play-count-split-d1",
+         "params": {
+          "service": "svc",
+          "cut": {
+           "to": "svc",
+           "share": 100000
+          },
+          "model": "pro_rata",
+          "creators": [
+           "cre-a",
+           "cre-b"
+          ],
+          "module": "mod-plays-test",
+          "hold_below": {
+           "unit": "u-test",
+           "value": 0
+          },
+          "rail_fee": "receiver"
+         }
+        }
+       }
+      }
+     },
+     "previous": null,
+     "clock": "clk-test"
+    },
+    "R1": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "svc",
+     "payee": "svc",
+     "payer": "lis-1",
+     "amount": {
+      "unit": "u-test",
+      "value": 600
+     },
+     "fulfils": "T9"
+    },
+    "R2": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "svc",
+     "payee": "svc",
+     "payer": "lis-2",
+     "amount": {
+      "unit": "u-test",
+      "value": 400
+     },
+     "fulfils": "T9"
+    },
+    "U1": {
+     "layer": "development",
+     "type": "use-record",
+     "signer": "mod-plays-test",
+     "month": "2026-10",
+     "plays": [
+      [
+       "lis-1",
+       "cre-a",
+       30
+      ],
+      [
+       "lis-1",
+       "cre-b",
+       10
+      ],
+      [
+       "lis-2",
+       "cre-b",
+       60
+      ]
+     ]
+    },
+    "S9": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T9",
+     "kind": {
+      "cmip": "cmip:play-count-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "month": "2026-10",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "svc",
+        "value": 100
+       },
+       {
+        "line": "creator:cre-a",
+        "to": "cre-a",
+        "value": 270
+       },
+       {
+        "line": "creator:cre-b",
+        "to": "cre-b",
+        "value": 630
+       }
+      ]
+     },
+     "relies_on": [
+      "R1",
+      "R2",
+      "U1"
+     ],
+     "previous": null
+    }
+   },
+   "given": {
+    "anchorings": {
+     "R1": {
+      "clock": "clk-test",
+      "month": "2026-10"
+     },
+     "R2": {
+      "clock": "clk-test",
+      "month": "2026-10"
+     }
+    },
+    "keepers": [
+     "keeper-test-1"
+    ]
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "p01",
+   "title": "7.1, pro rata: cut 100, a 270, b 630",
+   "rules": [
+    "P1",
+    "P3",
+    "P4",
+    "P9"
+   ],
+   "base": "pc",
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "P9",
+    "qualifier": "per clock",
+    "lines": {
+     "cut": [
+      100,
+      "not shown, as shown"
+     ],
+     "creator:cre-a": [
+      270,
+      "not shown, as shown"
+     ],
+     "creator:cre-b": [
+      630,
+      "not shown, as shown"
+     ]
+    }
+   }
+  },
+  {
+   "id": "p02",
+   "title": "7.1, user-centric on the same month: a 405, b 495",
+   "rules": [
+    "P5"
+   ],
+   "base": "pc",
+   "acts": {
+    "T9": {
+     "layer": "agreements",
+     "type": "terms",
+     "signer": "cre-a",
+     "parties": [
+      {
+       "signer": "cre-a"
+      },
+      {
+       "signer": "cre-b"
+      },
+      {
+       "signer": "svc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "x-words-T9",
+      "socket": {
+       "cmip": "cmip:pipeline-words-test",
+       "params": {
+        "split": {
+         "cmip": "cmip:play-count-split-d1",
+         "params": {
+          "service": "svc",
+          "cut": {
+           "to": "svc",
+           "share": 100000
+          },
+          "model": "user_centric",
+          "creators": [
+           "cre-a",
+           "cre-b"
+          ],
+          "module": "mod-plays-test",
+          "hold_below": {
+           "unit": "u-test",
+           "value": 0
+          },
+          "rail_fee": "receiver"
+         }
+        }
+       }
+      }
+     },
+     "previous": null,
+     "clock": "clk-test"
+    },
+    "S9": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T9",
+     "kind": {
+      "cmip": "cmip:play-count-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "month": "2026-10",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "svc",
+        "value": 100
+       },
+       {
+        "line": "creator:cre-a",
+        "to": "cre-a",
+        "value": 405
+       },
+       {
+        "line": "creator:cre-b",
+        "to": "cre-b",
+        "value": 495
+       }
+      ]
+     },
+     "relies_on": [
+      "R1",
+      "R2",
+      "U1"
+     ],
+     "previous": null
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "P9",
+    "qualifier": "per clock",
+    "lines": {
+     "creator:cre-a": [
+      405,
+      "not shown, as shown"
+     ],
+     "creator:cre-b": [
+      495,
+      "not shown, as shown"
+     ]
+    }
+   }
+  },
+  {
+   "id": "p03",
+   "title": "the remainder: 100 among three creators of one play each: 34, 33, 33 by order",
+   "rules": [
+    "P4"
+   ],
+   "base": "pc",
+   "acts": {
+    "T9": {
+     "layer": "agreements",
+     "type": "terms",
+     "signer": "cre-a",
+     "parties": [
+      {
+       "signer": "cre-a"
+      },
+      {
+       "signer": "cre-b"
+      },
+      {
+       "signer": "cre-c"
+      },
+      {
+       "signer": "svc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "x-words-T9",
+      "socket": {
+       "cmip": "cmip:pipeline-words-test",
+       "params": {
+        "split": {
+         "cmip": "cmip:play-count-split-d1",
+         "params": {
+          "service": "svc",
+          "cut": {
+           "to": "svc",
+           "share": 100000
+          },
+          "model": "pro_rata",
+          "creators": [
+           "cre-a",
+           "cre-b",
+           "cre-c"
+          ],
+          "module": "mod-plays-test",
+          "hold_below": {
+           "unit": "u-test",
+           "value": 0
+          },
+          "rail_fee": "receiver"
+         }
+        }
+       }
+      }
+     },
+     "previous": null,
+     "clock": "clk-test"
+    },
+    "R1": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "svc",
+     "payee": "svc",
+     "payer": "lis-1",
+     "amount": {
+      "unit": "u-test",
+      "value": 111
+     },
+     "fulfils": "T9"
+    },
+    "R2": null,
+    "U1": {
+     "layer": "development",
+     "type": "use-record",
+     "signer": "mod-plays-test",
+     "month": "2026-10",
+     "plays": [
+      [
+       "lis-1",
+       "cre-a",
+       1
+      ],
+      [
+       "lis-1",
+       "cre-b",
+       1
+      ],
+      [
+       "lis-1",
+       "cre-c",
+       1
+      ]
+     ]
+    },
+    "S9": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T9",
+     "kind": {
+      "cmip": "cmip:play-count-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "month": "2026-10",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "svc",
+        "value": 11
+       },
+       {
+        "line": "creator:cre-a",
+        "to": "cre-a",
+        "value": 34
+       },
+       {
+        "line": "creator:cre-b",
+        "to": "cre-b",
+        "value": 33
+       },
+       {
+        "line": "creator:cre-c",
+        "to": "cre-c",
+        "value": 33
+       }
+      ]
+     },
+     "relies_on": [
+      "R1",
+      "U1"
+     ],
+     "previous": null
+    }
+   },
+   "given": {
+    "anchorings": {
+     "R1": {
+      "clock": "clk-test",
+      "month": "2026-10"
+     },
+     "R2": null
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "P9",
+    "qualifier": "per clock",
+    "lines": {
+     "creator:cre-a": [
+      34,
+      "not shown, as shown"
+     ],
+     "creator:cre-b": [
+      33,
+      "not shown, as shown"
+     ],
+     "creator:cre-c": [
+      33,
+      "not shown, as shown"
+     ]
+    }
+   }
+  },
+  {
+   "id": "p04",
+   "title": "user-centric, a listener who played nothing: their 90 to the pool, by all plays",
+   "rules": [
+    "P5"
+   ],
+   "base": "pc",
+   "acts": {
+    "T9": {
+     "layer": "agreements",
+     "type": "terms",
+     "signer": "cre-a",
+     "parties": [
+      {
+       "signer": "cre-a"
+      },
+      {
+       "signer": "cre-b"
+      },
+      {
+       "signer": "svc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "x-words-T9",
+      "socket": {
+       "cmip": "cmip:pipeline-words-test",
+       "params": {
+        "split": {
+         "cmip": "cmip:play-count-split-d1",
+         "params": {
+          "service": "svc",
+          "cut": {
+           "to": "svc",
+           "share": 100000
+          },
+          "model": "user_centric",
+          "creators": [
+           "cre-a",
+           "cre-b"
+          ],
+          "module": "mod-plays-test",
+          "hold_below": {
+           "unit": "u-test",
+           "value": 0
+          },
+          "rail_fee": "receiver"
+         }
+        }
+       }
+      }
+     },
+     "previous": null,
+     "clock": "clk-test"
+    },
+    "R3": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "svc",
+     "payee": "svc",
+     "payer": "lis-3",
+     "amount": {
+      "unit": "u-test",
+      "value": 100
+     },
+     "fulfils": "T9"
+    },
+    "S9": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T9",
+     "kind": {
+      "cmip": "cmip:play-count-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "month": "2026-10",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "svc",
+        "value": 110
+       },
+       {
+        "line": "creator:cre-a",
+        "to": "cre-a",
+        "value": 432
+       },
+       {
+        "line": "creator:cre-b",
+        "to": "cre-b",
+        "value": 558
+       }
+      ]
+     },
+     "relies_on": [
+      "R1",
+      "R2",
+      "R3",
+      "U1"
+     ],
+     "previous": null
+    }
+   },
+   "given": {
+    "anchorings": {
+     "R1": {
+      "clock": "clk-test",
+      "month": "2026-10"
+     },
+     "R2": {
+      "clock": "clk-test",
+      "month": "2026-10"
+     },
+     "R3": {
+      "clock": "clk-test",
+      "month": "2026-10"
+     }
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "P9",
+    "qualifier": "per clock",
+    "lines": {
+     "cut": [
+      110,
+      "not shown, as shown"
+     ],
+     "creator:cre-a": [
+      432,
+      "not shown, as shown"
+     ],
+     "creator:cre-b": [
+      558,
+      "not shown, as shown"
+     ]
+    }
+   }
+  },
+  {
+   "id": "p05",
+   "title": "Terms that state no clock",
+   "rules": [
+    "P2"
+   ],
+   "base": "pc",
+   "acts": {
+    "T9": {
+     "layer": "agreements",
+     "type": "terms",
+     "signer": "cre-a",
+     "parties": [
+      {
+       "signer": "cre-a"
+      },
+      {
+       "signer": "cre-b"
+      },
+      {
+       "signer": "svc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "x-words-T9",
+      "socket": {
+       "cmip": "cmip:pipeline-words-test",
+       "params": {
+        "split": {
+         "cmip": "cmip:play-count-split-d1",
+         "params": {
+          "service": "svc",
+          "cut": {
+           "to": "svc",
+           "share": 100000
+          },
+          "model": "pro_rata",
+          "creators": [
+           "cre-a",
+           "cre-b"
+          ],
+          "module": "mod-plays-test",
+          "hold_below": {
+           "unit": "u-test",
+           "value": 0
+          },
+          "rail_fee": "receiver"
+         }
+        }
+       }
+      }
+     },
+     "previous": null
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "P2"
+   }
+  },
+  {
+   "id": "p06",
+   "title": "a receipt anchored in September, counted in October",
+   "rules": [
+    "P1"
+   ],
+   "base": "pc",
+   "given": {
+    "anchorings": {
+     "R1": {
+      "clock": "clk-test",
+      "month": "2026-10"
+     },
+     "R2": {
+      "clock": "clk-test",
+      "month": "2026-09"
+     }
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "P1",
+    "qualifier": "per clock"
+   }
+  },
+  {
+   "id": "p07",
+   "title": "a receipt anchored only to a reader's own clock",
+   "rules": [
+    "P1"
+   ],
+   "base": "pc",
+   "given": {
+    "anchorings": {
+     "R1": {
+      "clock": "clk-test",
+      "month": "2026-10"
+     },
+     "R2": {
+      "clock": "clk-reader",
+      "month": "2026-10"
+     }
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "P1",
+    "qualifier": "per clock"
+   }
+  },
+  {
+   "id": "p08",
+   "title": "a use record signed by another module",
+   "rules": [
+    "P6"
+   ],
+   "base": "pc",
+   "acts": {
+    "U1": {
+     "layer": "development",
+     "type": "use-record",
+     "signer": "mod-other",
+     "month": "2026-10",
+     "plays": [
+      [
+       "lis-1",
+       "cre-a",
+       30
+      ],
+      [
+       "lis-1",
+       "cre-b",
+       10
+      ],
+      [
+       "lis-2",
+       "cre-b",
+       60
+      ]
+     ]
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "P6"
+   }
+  },
+  {
+   "id": "p09",
+   "title": "the use record named is not held",
+   "rules": [
+    "P6"
+   ],
+   "base": "pc",
+   "not_held": [
+    "U1"
+   ],
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "P6"
+   }
+  },
+  {
+   "id": "p10",
+   "title": "two records by the module for October that disagree",
+   "rules": [
+    "P7"
+   ],
+   "base": "pc",
+   "acts": {
+    "U2": {
+     "layer": "development",
+     "type": "use-record",
+     "signer": "mod-plays-test",
+     "month": "2026-10",
+     "plays": [
+      [
+       "lis-1",
+       "cre-a",
+       90
+      ],
+      [
+       "lis-2",
+       "cre-b",
+       10
+      ]
+     ]
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "P7"
+   }
+  },
+  {
+   "id": "p11",
+   "title": "the lines sum to 999",
+   "rules": [
+    "P8"
+   ],
+   "base": "pc",
+   "acts": {
+    "S9": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T9",
+     "kind": {
+      "cmip": "cmip:play-count-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "month": "2026-10",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "svc",
+        "value": 100
+       },
+       {
+        "line": "creator:cre-a",
+        "to": "cre-a",
+        "value": 270
+       },
+       {
+        "line": "creator:cre-b",
+        "to": "cre-b",
+        "value": 629
+       }
+      ]
+     },
+     "relies_on": [
+      "R1",
+      "R2",
+      "U1"
+     ],
+     "previous": null
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "P8"
+   }
+  },
+  {
+   "id": "p12",
+   "title": "pro rata, b paid more and a less, summing to 1,000",
+   "rules": [
+    "P4",
+    "P9"
+   ],
+   "base": "pc",
+   "acts": {
+    "S9": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T9",
+     "kind": {
+      "cmip": "cmip:play-count-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "month": "2026-10",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "svc",
+        "value": 100
+       },
+       {
+        "line": "creator:cre-a",
+        "to": "cre-a",
+        "value": 260
+       },
+       {
+        "line": "creator:cre-b",
+        "to": "cre-b",
+        "value": 640
+       }
+      ]
+     },
+     "relies_on": [
+      "R1",
+      "R2",
+      "U1"
+     ],
+     "previous": null
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "P4"
+   }
+  },
+  {
+   "id": "p12u",
+   "title": "user-centric Terms, the split written pro rata",
+   "rules": [
+    "P5",
+    "P9"
+   ],
+   "base": "pc",
+   "acts": {
+    "T9": {
+     "layer": "agreements",
+     "type": "terms",
+     "signer": "cre-a",
+     "parties": [
+      {
+       "signer": "cre-a"
+      },
+      {
+       "signer": "cre-b"
+      },
+      {
+       "signer": "svc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "x-words-T9",
+      "socket": {
+       "cmip": "cmip:pipeline-words-test",
+       "params": {
+        "split": {
+         "cmip": "cmip:play-count-split-d1",
+         "params": {
+          "service": "svc",
+          "cut": {
+           "to": "svc",
+           "share": 100000
+          },
+          "model": "user_centric",
+          "creators": [
+           "cre-a",
+           "cre-b"
+          ],
+          "module": "mod-plays-test",
+          "hold_below": {
+           "unit": "u-test",
+           "value": 0
+          },
+          "rail_fee": "receiver"
+         }
+        }
+       }
+      }
+     },
+     "previous": null,
+     "clock": "clk-test"
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "P5"
+   }
+  },
+  {
+   "id": "p13",
+   "title": "7.7: an October receipt no split names stays owed whole",
+   "rules": [
+    "P10"
+   ],
+   "base": "pc",
+   "acts": {
+    "R3": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "svc",
+     "payee": "svc",
+     "payer": "lis-3",
+     "amount": {
+      "unit": "u-test",
+      "value": 250
+     },
+     "fulfils": "T9"
+    }
+   },
+   "given": {
+    "anchorings": {
+     "R1": {
+      "clock": "clk-test",
+      "month": "2026-10"
+     },
+     "R2": {
+      "clock": "clk-test",
+      "month": "2026-10"
+     },
+     "R3": {
+      "clock": "clk-test",
+      "month": "2026-10"
+     }
+    }
+   },
+   "question": {
+    "receipt": "R3"
+   },
+   "expected": {
+    "answer": "not shown",
+    "rule": "P10",
+    "qualifier": "as shown"
+   }
+  },
+  {
+   "id": "p13s",
+   "title": "a receipt the split names is shown divided",
+   "rules": [
+    "P10"
+   ],
+   "base": "pc",
+   "question": {
+    "receipt": "R1"
+   },
+   "expected": {
+    "answer": "shown",
+    "rule": "P10"
+   }
+  },
+  {
+   "id": "p14",
+   "title": "7.4: a's payout of 270 held, b's not: each line its own result",
+   "rules": [
+    "P11"
+   ],
+   "base": "pc",
+   "acts": {
+    "P-a": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "cre-a",
+     "payee": "cre-a",
+     "amount": {
+      "unit": "u-test",
+      "value": 270
+     },
+     "rail_fee": 0,
+     "fulfils": "S9"
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "P9",
+    "qualifier": "per clock",
+    "lines": {
+     "creator:cre-a": [
+      270,
+      "valid"
+     ],
+     "creator:cre-b": [
+      630,
+      "not shown, as shown"
+     ]
+    }
+   }
+  },
+  {
+   "id": "p14w",
+   "title": "a payout of 600 where b's line is 630",
+   "rules": [
+    "P11"
+   ],
+   "base": "pc",
+   "acts": {
+    "P-b": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "cre-b",
+     "payee": "cre-b",
+     "amount": {
+      "unit": "u-test",
+      "value": 600
+     },
+     "rail_fee": 0,
+     "fulfils": "S9"
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "P9",
+    "lines": {
+     "creator:cre-b": [
+      630,
+      "not valid"
+     ]
+    }
+   }
+  },
+  {
+   "id": "p15",
+   "title": "beneath: two splits by the service naming the same previous",
+   "rules": [
+    "P12"
+   ],
+   "base": "pc",
+   "acts": {
+    "S9b": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T9",
+     "kind": {
+      "cmip": "cmip:play-count-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "month": "2026-11",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "svc",
+        "value": 100
+       },
+       {
+        "line": "creator:cre-a",
+        "to": "cre-a",
+        "value": 270
+       },
+       {
+        "line": "creator:cre-b",
+        "to": "cre-b",
+        "value": 630
+       }
+      ]
+     },
+     "relies_on": [
+      "R1",
+      "R2",
+      "U1"
+     ],
+     "previous": null
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "fork",
+    "rule": "5.7.2"
+   }
+  },
+  {
+   "id": "p16",
+   "title": "a split signed by a creator, not the service",
+   "rules": [
+    "P9"
+   ],
+   "base": "pc",
+   "acts": {
+    "S9": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "cre-a",
+     "terms": "T9",
+     "kind": {
+      "cmip": "cmip:play-count-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "month": "2026-10",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "svc",
+        "value": 100
+       },
+       {
+        "line": "creator:cre-a",
+        "to": "cre-a",
+        "value": 270
+       },
+       {
+        "line": "creator:cre-b",
+        "to": "cre-b",
+        "value": 630
+       }
+      ]
+     },
+     "relies_on": [
+      "R1",
+      "R2",
+      "U1"
+     ],
+     "previous": null
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "P9"
+   }
+  },
+  {
+   "id": "p17",
+   "title": "beneath: the split's previous names a creator's act (5.7.1)",
+   "rules": [
+    "P12"
+   ],
+   "base": "pc",
+   "acts": {
+    "X1": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "cre-a",
+     "terms": "T9",
+     "kind": "assent",
+     "previous": null
+    },
+    "S9": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T9",
+     "kind": {
+      "cmip": "cmip:play-count-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "month": "2026-10",
+      "lines": [
+       {
+        "line": "cut",
+        "to": "svc",
+        "value": 100
+       },
+       {
+        "line": "creator:cre-a",
+        "to": "cre-a",
+        "value": 270
+       },
+       {
+        "line": "creator:cre-b",
+        "to": "cre-b",
+        "value": 630
+       }
+      ]
+     },
+     "relies_on": [
+      "R1",
+      "R2",
+      "U1"
+     ],
+     "previous": "X1"
+    }
+   },
+   "question": {
+    "split": "S9"
+   },
+   "expected": {
+    "answer": "invalid",
+    "rule": "5.7.1"
+   }
+  }
+ ],
+ "suite_steps": [
+  {
+   "step": "7.1",
+   "verdict": "pass in part",
+   "why": "pro rata and user-centric by the plan, monthly on the Terms' clock (p01, p02); \"an ownership agreement carrying a split service … is invalid\" does not fit: no cMIP makes Terms invalid (the waterfall split's WF4)"
+  },
+  {
+   "step": "7.4",
+   "verdict": "pass in part",
+   "why": "the module's signed record, each month's receipts covered by one split (p01, p14); \"one batched payout proof\" covering several payouts is Money's and lacks a stand-in here (FD1)"
+  },
+  {
+   "step": "7.7",
+   "verdict": "pass in part",
+   "why": "a receipt no split names stays owed whole (p13); \"a payment naming its tags … after the closing is read under the old publication's words\" does not fit: a split of it, made after the ending, counts for nothing (5.5.3; WF5)"
+  }
+ ]
+}

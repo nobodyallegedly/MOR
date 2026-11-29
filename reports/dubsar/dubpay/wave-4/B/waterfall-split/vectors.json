@@ -1,0 +1,2124 @@
+{
+ "meta": {
+  "cmip": "Waterfall split, draft 1",
+  "built_on": "Agreements draft 26 (tagged hash c60cc43f…), a draft, not a frozen core",
+  "warning": "Agreements is not to be used bare. (draft 26, §0) His words (28 November, docs/decisions.md): \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\" and \"If agreements it’s always a cMIP\"",
+  "no_bytes": "No bytes: encoding 3's keys for the keepers' cMIP, the closing pointer and the price are open (its open items 15, 14 and 21), and so are the bytes of every Money act. Act ids here are labels, not fingerprints.",
+  "identities": "Made-up test names only (ana, ben, svc, pub, rafa, m1, m2, cy, inv, dist, mstr, mod-a, mal, buyer-1). The unit u-test is a test unit.",
+  "fields": "Agreements acts use draft 26's field names (§4.2, §4.3). Money acts (type receipt, with payee, amount, fulfils, rail_fee) are written by the stand-ins they rest on, never as Money's bytes: stand-in: settlement as a receipt or claim; stand-in: payment naming the Terms. kind_label on a text act is a test label for the form of evidence. given.stake is stand-in: stake as given (this folder's stand-ins/).",
+  "checker": "tools/dubpay/wave-4/waterfall-split/check.mjs"
+ },
+ "bases": {
+  "pub": {
+   "note": "v38 step 7.8b: a publisher at 150,000 off the top, the owners' line by Ana 600,000 and Ben 400,000",
+   "acts": {
+    "T1": {
+     "layer": "agreements",
+     "type": "terms",
+     "signer": "ana",
+     "parties": [
+      {
+       "signer": "ana"
+      },
+      {
+       "signer": "ben"
+      },
+      {
+       "signer": "svc"
+      },
+      {
+       "signer": "pub"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "x-words-T1",
+      "socket": {
+       "cmip": "cmip:pipeline-words-test",
+       "params": {
+        "split": {
+         "cmip": "cmip:waterfall-split-d1",
+         "params": {
+          "service": "svc",
+          "top": [
+           {
+            "line": "publisher",
+            "to": "pub",
+            "share": 150000
+           }
+          ],
+          "roles": [],
+          "owners": {
+           "of": "t-own"
+          },
+          "hold_below": {
+           "unit": "u-test",
+           "value": 0
+          },
+          "rail_fee": "receiver"
+         }
+        }
+       }
+      }
+     },
+     "amount": {
+      "unit": "u-test",
+      "value": 1000
+     },
+     "previous": null
+    },
+    "R1": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "svc",
+     "payee": "svc",
+     "amount": {
+      "unit": "u-test",
+      "value": 1000
+     },
+     "fulfils": "T1"
+    },
+    "S1": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T1",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "lines": [
+       {
+        "line": "top:publisher",
+        "to": "pub",
+        "value": 150
+       },
+       {
+        "line": "owners:ana",
+        "to": "ana",
+        "value": 510
+       },
+       {
+        "line": "owners:ben",
+        "to": "ben",
+        "value": 340
+       }
+      ]
+     },
+     "settlement": "R1",
+     "previous": null
+    },
+    "P-pub": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "pub",
+     "payee": "pub",
+     "amount": {
+      "unit": "u-test",
+      "value": 150
+     },
+     "fulfils": "S1",
+     "rail_fee": 0
+    },
+    "P-ana": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "ana",
+     "payee": "ana",
+     "amount": {
+      "unit": "u-test",
+      "value": 510
+     },
+     "fulfils": "S1",
+     "rail_fee": 0
+    },
+    "P-ben": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "ben",
+     "payee": "ben",
+     "amount": {
+      "unit": "u-test",
+      "value": 340
+     },
+     "fulfils": "S1",
+     "rail_fee": 0
+    }
+   },
+   "given": {
+    "stake": {
+     "of": "t-own",
+     "holders": [
+      [
+       "ana",
+       600000
+      ],
+      [
+       "ben",
+       400000
+      ]
+     ],
+     "by": "stand-in: stake as given"
+    },
+    "keepers": [
+     "keeper-test-1"
+    ],
+    "price_match": "matches"
+   }
+  },
+  "coll": {
+   "note": "v38 step 3.7t: a fee of at most 20,000, the owners' line by m1 400,000, m2 300,000 and cy 300,000 (cy departed)",
+   "acts": {
+    "T2": {
+     "layer": "agreements",
+     "type": "terms",
+     "signer": "m1",
+     "parties": [
+      {
+       "signer": "m1"
+      },
+      {
+       "signer": "m2"
+      },
+      {
+       "signer": "cy"
+      },
+      {
+       "signer": "svc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "x-words-T2",
+      "socket": {
+       "cmip": "cmip:pipeline-words-test",
+       "params": {
+        "split": {
+         "cmip": "cmip:waterfall-split-d1",
+         "params": {
+          "service": "svc",
+          "top": [],
+          "fee": {
+           "to": "svc",
+           "max": 20000
+          },
+          "roles": [],
+          "owners": {
+           "of": "t-coll"
+          },
+          "hold_below": {
+           "unit": "u-test",
+           "value": 0
+          },
+          "rail_fee": "receiver"
+         }
+        }
+       }
+      }
+     },
+     "amount": {
+      "unit": "u-test",
+      "value": 1000
+     },
+     "previous": null
+    },
+    "R2": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "svc",
+     "payee": "svc",
+     "amount": {
+      "unit": "u-test",
+      "value": 1000
+     },
+     "fulfils": "T2"
+    },
+    "S2": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T2",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "lines": [
+       {
+        "line": "fee",
+        "to": "svc",
+        "value": 20
+       },
+       {
+        "line": "owners:m1",
+        "to": "m1",
+        "value": 392
+       },
+       {
+        "line": "owners:m2",
+        "to": "m2",
+        "value": 294
+       },
+       {
+        "line": "owners:cy",
+        "to": "cy",
+        "value": 294
+       }
+      ]
+     },
+     "settlement": "R2",
+     "previous": null
+    }
+   },
+   "given": {
+    "stake": {
+     "of": "t-coll",
+     "holders": [
+      [
+       "m1",
+       400000
+      ],
+      [
+       "m2",
+       300000
+      ],
+      [
+       "cy",
+       300000
+      ]
+     ],
+     "by": "stand-in: stake as given"
+    },
+    "keepers": [
+     "keeper-test-1"
+    ]
+   }
+  },
+  "ref": {
+   "note": "v38 step 2.4: a referral role share of 50,000 filled by the buyer's knot",
+   "acts": {
+    "T3": {
+     "layer": "agreements",
+     "type": "terms",
+     "signer": "ana",
+     "parties": [
+      {
+       "signer": "ana"
+      },
+      {
+       "signer": "ben"
+      },
+      {
+       "signer": "svc"
+      },
+      {
+       "signer": "pub"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "x-words-T3",
+      "socket": {
+       "cmip": "cmip:pipeline-words-test",
+       "params": {
+        "split": {
+         "cmip": "cmip:waterfall-split-d1",
+         "params": {
+          "service": "svc",
+          "top": [
+           {
+            "line": "publisher",
+            "to": "pub",
+            "share": 150000
+           }
+          ],
+          "roles": [
+           {
+            "line": "referral",
+            "share": 50000,
+            "evidence": {
+             "form": "knot",
+             "act_kind": "repost"
+            }
+           }
+          ],
+          "owners": {
+           "of": "t-own"
+          },
+          "hold_below": {
+           "unit": "u-test",
+           "value": 0
+          },
+          "rail_fee": "receiver"
+         }
+        }
+       }
+      }
+     },
+     "amount": {
+      "unit": "u-test",
+      "value": 1000
+     },
+     "previous": null
+    },
+    "R3": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "svc",
+     "payee": "svc",
+     "amount": {
+      "unit": "u-test",
+      "value": 1000
+     },
+     "fulfils": "T3"
+    },
+    "A3": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "buyer-1",
+     "terms": "T3",
+     "kind": "assent",
+     "settlement": "R3",
+     "relies_on": [
+      "E3"
+     ],
+     "previous": null
+    },
+    "E3": {
+     "layer": "text",
+     "type": "act",
+     "signer": "rafa",
+     "kind_label": "repost"
+    },
+    "S3": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T3",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "lines": [
+       {
+        "line": "top:publisher",
+        "to": "pub",
+        "value": 150
+       },
+       {
+        "line": "role:referral",
+        "to": "rafa",
+        "value": 50
+       },
+       {
+        "line": "owners:ana",
+        "to": "ana",
+        "value": 480
+       },
+       {
+        "line": "owners:ben",
+        "to": "ben",
+        "value": 320
+       }
+      ]
+     },
+     "settlement": "R3",
+     "previous": null
+    }
+   },
+   "given": {
+    "stake": {
+     "of": "t-own",
+     "holders": [
+      [
+       "ana",
+       600000
+      ],
+      [
+       "ben",
+       400000
+      ]
+     ],
+     "by": "stand-in: stake as given"
+    },
+    "keepers": [
+     "keeper-test-1"
+    ]
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "w01",
+   "title": "7.8b exactly: 150, 510, 340 of 1,000, each paid",
+   "rules": [
+    "W1",
+    "W2",
+    "W5",
+    "W7",
+    "W10"
+   ],
+   "base": "pub",
+   "question": {
+    "split": "S1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "W7",
+    "words": "valid, naming waterfall split, draft 1",
+    "lines": {
+     "top:publisher": [
+      150,
+      "valid"
+     ],
+     "owners:ana": [
+      510,
+      "valid"
+     ],
+     "owners:ben": [
+      340,
+      "valid"
+     ]
+    }
+   }
+  },
+  {
+   "id": "w01r",
+   "title": "the remainder: 1,001 gives Ana the one unit left (largest remainder 0.6)",
+   "rules": [
+    "W2",
+    "W5"
+   ],
+   "base": "pub",
+   "acts": {
+    "R1": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "svc",
+     "payee": "svc",
+     "amount": {
+      "unit": "u-test",
+      "value": 1001
+     },
+     "fulfils": "T1"
+    },
+    "S1": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T1",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "lines": [
+       {
+        "line": "top:publisher",
+        "to": "pub",
+        "value": 150
+       },
+       {
+        "line": "owners:ana",
+        "to": "ana",
+        "value": 511
+       },
+       {
+        "line": "owners:ben",
+        "to": "ben",
+        "value": 340
+       }
+      ]
+     },
+     "settlement": "R1",
+     "previous": null
+    },
+    "P-ana": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "ana",
+     "payee": "ana",
+     "amount": {
+      "unit": "u-test",
+      "value": 511
+     },
+     "fulfils": "S1",
+     "rail_fee": 0
+    }
+   },
+   "question": {
+    "split": "S1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "W7",
+    "lines": {
+     "top:publisher": [
+      150,
+      "valid"
+     ],
+     "owners:ana": [
+      511,
+      "valid"
+     ],
+     "owners:ben": [
+      340,
+      "valid"
+     ]
+    }
+   }
+  },
+  {
+   "id": "w02",
+   "title": "1.9d: two partners off the top, a holder who is no party paid by the stake as given",
+   "rules": [
+    "W1",
+    "W5",
+    "W11"
+   ],
+   "base": null,
+   "acts": {
+    "T4": {
+     "layer": "agreements",
+     "type": "terms",
+     "signer": "ana",
+     "parties": [
+      {
+       "signer": "ana"
+      },
+      {
+       "signer": "ben"
+      },
+      {
+       "signer": "svc"
+      },
+      {
+       "signer": "dist"
+      },
+      {
+       "signer": "mstr"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "x-words-T4",
+      "socket": {
+       "cmip": "cmip:pipeline-words-test",
+       "params": {
+        "split": {
+         "cmip": "cmip:waterfall-split-d1",
+         "params": {
+          "service": "svc",
+          "top": [
+           {
+            "line": "distributor",
+            "to": "dist",
+            "share": 200000
+           },
+           {
+            "line": "mastering",
+            "to": "mstr",
+            "share": 100000
+           }
+          ],
+          "roles": [],
+          "owners": {
+           "of": "t-film"
+          },
+          "hold_below": {
+           "unit": "u-test",
+           "value": 0
+          },
+          "rail_fee": "receiver"
+         }
+        }
+       }
+      }
+     },
+     "amount": {
+      "unit": "u-test",
+      "value": 1000
+     },
+     "previous": null
+    },
+    "R4": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "svc",
+     "payee": "svc",
+     "amount": {
+      "unit": "u-test",
+      "value": 1000
+     },
+     "fulfils": "T4"
+    },
+    "S4": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T4",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "lines": [
+       {
+        "line": "top:distributor",
+        "to": "dist",
+        "value": 200
+       },
+       {
+        "line": "top:mastering",
+        "to": "mstr",
+        "value": 100
+       },
+       {
+        "line": "owners:inv",
+        "to": "inv",
+        "value": 210
+       },
+       {
+        "line": "owners:ana",
+        "to": "ana",
+        "value": 280
+       },
+       {
+        "line": "owners:ben",
+        "to": "ben",
+        "value": 210
+       }
+      ]
+     },
+     "settlement": "R4",
+     "previous": null
+    }
+   },
+   "given": {
+    "stake": {
+     "of": "t-film",
+     "holders": [
+      [
+       "inv",
+       300000
+      ],
+      [
+       "ana",
+       400000
+      ],
+      [
+       "ben",
+       300000
+      ]
+     ],
+     "by": "stand-in: stake as given"
+    },
+    "keepers": [
+     "keeper-test-1",
+     "keeper-test-2"
+    ]
+   },
+   "question": {
+    "split": "S4"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "W7",
+    "lines": {
+     "top:distributor": [
+      200,
+      "not shown, as shown"
+     ],
+     "top:mastering": [
+      100,
+      "not shown, as shown"
+     ],
+     "owners:inv": [
+      210,
+      "not shown, as shown"
+     ],
+     "owners:ana": [
+      280,
+      "not shown, as shown"
+     ],
+     "owners:ben": [
+      210,
+      "not shown, as shown"
+     ]
+    }
+   }
+  },
+  {
+   "id": "w03",
+   "title": "2.4f: a role share no evidence fills falls to the owners' line",
+   "rules": [
+    "W3"
+   ],
+   "base": "ref",
+   "acts": {
+    "A3": null,
+    "S3": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T3",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "lines": [
+       {
+        "line": "top:publisher",
+        "to": "pub",
+        "value": 150
+       },
+       {
+        "line": "owners:ana",
+        "to": "ana",
+        "value": 510
+       },
+       {
+        "line": "owners:ben",
+        "to": "ben",
+        "value": 340
+       }
+      ]
+     },
+     "settlement": "R3",
+     "previous": null
+    }
+   },
+   "question": {
+    "split": "S3"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "W7",
+    "lines": {
+     "owners:ana": [
+      510,
+      "not shown, as shown"
+     ],
+     "owners:ben": [
+      340,
+      "not shown, as shown"
+     ]
+    }
+   }
+  },
+  {
+   "id": "w04",
+   "title": "2.4: the referral filled by the buyer's knot, rafa 50",
+   "rules": [
+    "W4"
+   ],
+   "base": "ref",
+   "question": {
+    "split": "S3"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "W7",
+    "lines": {
+     "role:referral": [
+      50,
+      "not shown, as shown"
+     ],
+     "owners:ana": [
+      480,
+      "not shown, as shown"
+     ],
+     "owners:ben": [
+      320,
+      "not shown, as shown"
+     ]
+    }
+   }
+  },
+  {
+   "id": "w04u",
+   "title": "the knot names an act not held: top line answered, role and owners unchecked",
+   "rules": [
+    "W4",
+    "W13"
+   ],
+   "base": "ref",
+   "not_held": [
+    "E3"
+   ],
+   "question": {
+    "split": "S3"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "W4",
+    "lines": {
+     "top:publisher": [
+      150,
+      "computed"
+     ],
+     "role:referral": [
+      null,
+      "unchecked"
+     ],
+     "owners:ana": [
+      null,
+      "unchecked"
+     ]
+    }
+   }
+  },
+  {
+   "id": "w05",
+   "title": "3.7t: 1,000 received, fee 20, 392, 294, 294, the departed holder included",
+   "rules": [
+    "W2",
+    "W5",
+    "W7"
+   ],
+   "base": "coll",
+   "question": {
+    "split": "S2"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "W7",
+    "lines": {
+     "fee": [
+      20,
+      "not shown, as shown"
+     ],
+     "owners:m1": [
+      392,
+      "not shown, as shown"
+     ],
+     "owners:m2": [
+      294,
+      "not shown, as shown"
+     ],
+     "owners:cy": [
+      294,
+      "not shown, as shown"
+     ]
+    }
+   }
+  },
+  {
+   "id": "w06",
+   "title": "the lines sum to 999, not 1,000",
+   "rules": [
+    "W6"
+   ],
+   "base": "coll",
+   "acts": {
+    "S2": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T2",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "lines": [
+       {
+        "line": "fee",
+        "to": "svc",
+        "value": 20
+       },
+       {
+        "line": "owners:m1",
+        "to": "m1",
+        "value": 391
+       },
+       {
+        "line": "owners:m2",
+        "to": "m2",
+        "value": 294
+       },
+       {
+        "line": "owners:cy",
+        "to": "cy",
+        "value": 294
+       }
+      ]
+     },
+     "settlement": "R2",
+     "previous": null
+    }
+   },
+   "question": {
+    "split": "S2"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "W6"
+   }
+  },
+  {
+   "id": "w07a",
+   "title": "a split signed by a member, not by the service",
+   "rules": [
+    "W7"
+   ],
+   "base": "coll",
+   "acts": {
+    "S2": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "m1",
+     "terms": "T2",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "lines": [
+       {
+        "line": "fee",
+        "to": "svc",
+        "value": 20
+       },
+       {
+        "line": "owners:m1",
+        "to": "m1",
+        "value": 392
+       },
+       {
+        "line": "owners:m2",
+        "to": "m2",
+        "value": 294
+       },
+       {
+        "line": "owners:cy",
+        "to": "cy",
+        "value": 294
+       }
+      ]
+     },
+     "settlement": "R2",
+     "previous": null
+    }
+   },
+   "question": {
+    "split": "S2"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "W7"
+   }
+  },
+  {
+   "id": "w07b",
+   "title": "3.7t: 430 to the first member and 256 to the departed one, summing to 1,000",
+   "rules": [
+    "W5",
+    "W7"
+   ],
+   "base": "coll",
+   "acts": {
+    "S2": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T2",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "lines": [
+       {
+        "line": "fee",
+        "to": "svc",
+        "value": 20
+       },
+       {
+        "line": "owners:m1",
+        "to": "m1",
+        "value": 430
+       },
+       {
+        "line": "owners:m2",
+        "to": "m2",
+        "value": 294
+       },
+       {
+        "line": "owners:cy",
+        "to": "cy",
+        "value": 256
+       }
+      ]
+     },
+     "settlement": "R2",
+     "previous": null
+    }
+   },
+   "question": {
+    "split": "S2"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "W5"
+   }
+  },
+  {
+   "id": "w07c",
+   "title": "2.5b: a split that omits a module's fee line",
+   "rules": [
+    "W2",
+    "W7"
+   ],
+   "base": "pub",
+   "acts": {
+    "T1": {
+     "layer": "agreements",
+     "type": "terms",
+     "signer": "ana",
+     "parties": [
+      {
+       "signer": "ana"
+      },
+      {
+       "signer": "ben"
+      },
+      {
+       "signer": "svc"
+      },
+      {
+       "signer": "pub"
+      },
+      {
+       "signer": "mod-a"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "x-words-T1",
+      "socket": {
+       "cmip": "cmip:pipeline-words-test",
+       "params": {
+        "split": {
+         "cmip": "cmip:waterfall-split-d1",
+         "params": {
+          "service": "svc",
+          "top": [
+           {
+            "line": "publisher",
+            "to": "pub",
+            "share": 150000
+           },
+           {
+            "line": "module-fee",
+            "to": "mod-a",
+            "share": 10000
+           }
+          ],
+          "roles": [],
+          "owners": {
+           "of": "t-own"
+          },
+          "hold_below": {
+           "unit": "u-test",
+           "value": 0
+          },
+          "rail_fee": "receiver"
+         }
+        }
+       }
+      }
+     },
+     "amount": {
+      "unit": "u-test",
+      "value": 1000
+     },
+     "previous": null
+    }
+   },
+   "question": {
+    "split": "S1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "W2"
+   }
+  },
+  {
+   "id": "w07f",
+   "title": "a fee of 30 where the plan's maximum gives 20",
+   "rules": [
+    "W2"
+   ],
+   "base": "coll",
+   "acts": {
+    "S2": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T2",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "lines": [
+       {
+        "line": "fee",
+        "to": "svc",
+        "value": 30
+       },
+       {
+        "line": "owners:m1",
+        "to": "m1",
+        "value": 388
+       },
+       {
+        "line": "owners:m2",
+        "to": "m2",
+        "value": 291
+       },
+       {
+        "line": "owners:cy",
+        "to": "cy",
+        "value": 291
+       }
+      ]
+     },
+     "settlement": "R2",
+     "previous": null
+    }
+   },
+   "question": {
+    "split": "S2"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "W2"
+   }
+  },
+  {
+   "id": "w08",
+   "title": "1.7a: a number two splits carry",
+   "rules": [
+    "W8"
+   ],
+   "base": "pub",
+   "acts": {
+    "R1b": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "svc",
+     "payee": "svc",
+     "amount": {
+      "unit": "u-test",
+      "value": 1000
+     },
+     "fulfils": "T1"
+    },
+    "S1b": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T1",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "lines": [
+       {
+        "line": "top:publisher",
+        "to": "pub",
+        "value": 150
+       },
+       {
+        "line": "owners:ana",
+        "to": "ana",
+        "value": 510
+       },
+       {
+        "line": "owners:ben",
+        "to": "ben",
+        "value": 340
+       }
+      ]
+     },
+     "settlement": "R1b",
+     "previous": "S1"
+    }
+   },
+   "question": {
+    "split": "S1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "W8"
+   }
+  },
+  {
+   "id": "w08g",
+   "title": "1.7a: numbers 4 and 2 held, a gap: no fault",
+   "rules": [
+    "W8"
+   ],
+   "base": "pub",
+   "acts": {
+    "S1": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T1",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 4,
+      "lines": [
+       {
+        "line": "top:publisher",
+        "to": "pub",
+        "value": 150
+       },
+       {
+        "line": "owners:ana",
+        "to": "ana",
+        "value": 510
+       },
+       {
+        "line": "owners:ben",
+        "to": "ben",
+        "value": 340
+       }
+      ]
+     },
+     "settlement": "R1",
+     "previous": null
+    },
+    "R1b": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "svc",
+     "payee": "svc",
+     "amount": {
+      "unit": "u-test",
+      "value": 1000
+     },
+     "fulfils": "T1"
+    },
+    "S1b": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T1",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 2,
+      "lines": [
+       {
+        "line": "top:publisher",
+        "to": "pub",
+        "value": 150
+       },
+       {
+        "line": "owners:ana",
+        "to": "ana",
+        "value": 510
+       },
+       {
+        "line": "owners:ben",
+        "to": "ben",
+        "value": 340
+       }
+      ]
+     },
+     "settlement": "R1b",
+     "previous": "S1"
+    }
+   },
+   "question": {
+    "split": "S1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "W7"
+   }
+  },
+  {
+   "id": "w09",
+   "title": "two splits of the same payment in",
+   "rules": [
+    "W9"
+   ],
+   "base": "pub",
+   "acts": {
+    "S1b": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T1",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 2,
+      "lines": [
+       {
+        "line": "top:publisher",
+        "to": "pub",
+        "value": 150
+       },
+       {
+        "line": "owners:ana",
+        "to": "ana",
+        "value": 510
+       },
+       {
+        "line": "owners:ben",
+        "to": "ben",
+        "value": 340
+       }
+      ]
+     },
+     "settlement": "R1",
+     "previous": "S1"
+    }
+   },
+   "question": {
+    "split": "S1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "W9"
+   }
+  },
+  {
+   "id": "w10b",
+   "title": "2.4d: Ben receives 338, bearing a rail fee of 2",
+   "rules": [
+    "W10"
+   ],
+   "base": "pub",
+   "acts": {
+    "P-ben": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "ben",
+     "payee": "ben",
+     "amount": {
+      "unit": "u-test",
+      "value": 338
+     },
+     "fulfils": "S1",
+     "rail_fee": 2
+    }
+   },
+   "question": {
+    "split": "S1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "W7",
+    "lines": {
+     "owners:ben": [
+      340,
+      "valid"
+     ]
+    }
+   }
+  },
+  {
+   "id": "w10c",
+   "title": "7.8: a payout naming the split to one on none of its lines",
+   "rules": [
+    "W10"
+   ],
+   "base": "pub",
+   "acts": {
+    "P-mal": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "mal",
+     "payee": "mal",
+     "amount": {
+      "unit": "u-test",
+      "value": 50
+     },
+     "fulfils": "S1",
+     "rail_fee": 0
+    }
+   },
+   "question": {
+    "payout": "P-mal"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "W10"
+   }
+  },
+  {
+   "id": "w10w",
+   "title": "a payout of 500 where Ana's line is 510",
+   "rules": [
+    "W10"
+   ],
+   "base": "pub",
+   "acts": {
+    "P-ana": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "ana",
+     "payee": "ana",
+     "amount": {
+      "unit": "u-test",
+      "value": 500
+     },
+     "fulfils": "S1",
+     "rail_fee": 0
+    }
+   },
+   "question": {
+    "split": "S1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "W7",
+    "lines": {
+     "owners:ana": [
+      510,
+      "not valid"
+     ]
+    }
+   }
+  },
+  {
+   "id": "w11",
+   "title": "2.4d: a role line of 50 below the plan's hold of 60 stays owed, though a payout is held",
+   "rules": [
+    "W11"
+   ],
+   "base": "ref",
+   "acts": {
+    "T3": {
+     "layer": "agreements",
+     "type": "terms",
+     "signer": "ana",
+     "parties": [
+      {
+       "signer": "ana"
+      },
+      {
+       "signer": "ben"
+      },
+      {
+       "signer": "svc"
+      },
+      {
+       "signer": "pub"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "x-words-T3",
+      "socket": {
+       "cmip": "cmip:pipeline-words-test",
+       "params": {
+        "split": {
+         "cmip": "cmip:waterfall-split-d1",
+         "params": {
+          "service": "svc",
+          "top": [
+           {
+            "line": "publisher",
+            "to": "pub",
+            "share": 150000
+           }
+          ],
+          "roles": [
+           {
+            "line": "referral",
+            "share": 50000,
+            "evidence": {
+             "form": "knot",
+             "act_kind": "repost"
+            }
+           }
+          ],
+          "owners": {
+           "of": "t-own"
+          },
+          "hold_below": {
+           "unit": "u-test",
+           "value": 60
+          },
+          "rail_fee": "receiver"
+         }
+        }
+       }
+      }
+     },
+     "amount": {
+      "unit": "u-test",
+      "value": 1000
+     },
+     "previous": null
+    },
+    "P-pub": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "pub",
+     "payee": "pub",
+     "amount": {
+      "unit": "u-test",
+      "value": 150
+     },
+     "fulfils": "S3",
+     "rail_fee": 0
+    },
+    "P-raf": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "rafa",
+     "payee": "rafa",
+     "amount": {
+      "unit": "u-test",
+      "value": 50
+     },
+     "fulfils": "S3",
+     "rail_fee": 0
+    },
+    "P-ana": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "ana",
+     "payee": "ana",
+     "amount": {
+      "unit": "u-test",
+      "value": 480
+     },
+     "fulfils": "S3",
+     "rail_fee": 0
+    },
+    "P-ben": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "ben",
+     "payee": "ben",
+     "amount": {
+      "unit": "u-test",
+      "value": 320
+     },
+     "fulfils": "S3",
+     "rail_fee": 0
+    }
+   },
+   "question": {
+    "split": "S3"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "W7",
+    "lines": {
+     "role:referral": [
+      50,
+      "not shown, as shown"
+     ],
+     "top:publisher": [
+      150,
+      "valid"
+     ],
+     "owners:ana": [
+      480,
+      "valid"
+     ]
+    }
+   }
+  },
+  {
+   "id": "w12",
+   "title": "1.3: Ana's payout not held stays owed; Ben's 340 is valid and never compared with the price of 1,000",
+   "rules": [
+    "W11",
+    "W12"
+   ],
+   "base": "pub",
+   "acts": {
+    "P-ana": null
+   },
+   "question": {
+    "split": "S1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "W7",
+    "lines": {
+     "owners:ana": [
+      510,
+      "not shown, as shown"
+     ],
+     "owners:ben": [
+      340,
+      "valid"
+     ]
+    }
+   }
+  },
+  {
+   "id": "w13",
+   "title": "the payment the split's settlement names is not held",
+   "rules": [
+    "W13"
+   ],
+   "base": "pub",
+   "not_held": [
+    "R1"
+   ],
+   "question": {
+    "split": "S1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "W13"
+   }
+  },
+  {
+   "id": "w13s",
+   "title": "no stake answer held",
+   "rules": [
+    "W13"
+   ],
+   "base": "pub",
+   "given": {
+    "stake": null
+   },
+   "question": {
+    "split": "S1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "W13"
+   }
+  },
+  {
+   "id": "w14i",
+   "title": "beneath: the split's previous names Ana's act (5.7.1)",
+   "rules": [
+    "W14"
+   ],
+   "base": "pub",
+   "acts": {
+    "X1": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "ana",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    "S1": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T1",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 1,
+      "lines": [
+       {
+        "line": "top:publisher",
+        "to": "pub",
+        "value": 150
+       },
+       {
+        "line": "owners:ana",
+        "to": "ana",
+        "value": 510
+       },
+       {
+        "line": "owners:ben",
+        "to": "ben",
+        "value": 340
+       }
+      ]
+     },
+     "settlement": "R1",
+     "previous": "X1"
+    }
+   },
+   "question": {
+    "split": "S1"
+   },
+   "expected": {
+    "answer": "invalid",
+    "rule": "5.7.1"
+   }
+  },
+  {
+   "id": "w14f",
+   "title": "beneath: two splits by the service naming the same previous (5.7.2)",
+   "rules": [
+    "W14"
+   ],
+   "base": "pub",
+   "acts": {
+    "R1b": {
+     "layer": "money",
+     "type": "receipt",
+     "signer": "svc",
+     "payee": "svc",
+     "amount": {
+      "unit": "u-test",
+      "value": 1000
+     },
+     "fulfils": "T1"
+    },
+    "S1b": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T1",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 2,
+      "lines": [
+       {
+        "line": "top:publisher",
+        "to": "pub",
+        "value": 150
+       },
+       {
+        "line": "owners:ana",
+        "to": "ana",
+        "value": 510
+       },
+       {
+        "line": "owners:ben",
+        "to": "ben",
+        "value": 340
+       }
+      ]
+     },
+     "settlement": "R1b",
+     "previous": null
+    }
+   },
+   "question": {
+    "split": "S1"
+   },
+   "expected": {
+    "answer": "fork",
+    "rule": "5.7.2"
+   }
+  },
+  {
+   "id": "w14e",
+   "title": "beneath: a split shown after the Terms' ending (5.5.3)",
+   "rules": [
+    "W14"
+   ],
+   "base": "pub",
+   "given": {
+    "shown_after_ending": [
+     "S1"
+    ]
+   },
+   "question": {
+    "split": "S1"
+   },
+   "expected": {
+    "answer": "not shown",
+    "rule": "5.5.3"
+   }
+  },
+  {
+   "id": "w14d",
+   "title": "beneath: Ana's payout rests on a split set aside by a resolve; Ana signed none of its branch (5.12.6)",
+   "rules": [
+    "W14"
+   ],
+   "base": "pub",
+   "acts": {
+    "S1b": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T1",
+     "kind": {
+      "cmip": "cmip:waterfall-split-d1",
+      "params": null
+     },
+     "content": {
+      "number": 2,
+      "lines": [
+       {
+        "line": "top:publisher",
+        "to": "pub",
+        "value": 150
+       },
+       {
+        "line": "owners:ana",
+        "to": "ana",
+        "value": 510
+       },
+       {
+        "line": "owners:ben",
+        "to": "ben",
+        "value": 340
+       }
+      ]
+     },
+     "settlement": "R1",
+     "previous": null
+    },
+    "Z1": {
+     "layer": "agreements",
+     "type": "statement",
+     "signer": "svc",
+     "terms": "T1",
+     "kind": "resolve",
+     "resolves": [
+      "S1",
+      "S1b"
+     ],
+     "continues": "S1b",
+     "previous": null
+    }
+   },
+   "question": {
+    "line": {
+     "split": "S1",
+     "label": "owners:ana"
+    }
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "W10",
+    "qualifier": "disputed"
+   }
+  }
+ ],
+ "suite_steps": [
+  {
+   "step": "1.3",
+   "verdict": "pass in part",
+   "why": "division and owed payout pass (w01, w12); the receipt's field 9 naming the stake's agreement does not fit: the plan names it (`owners.of`), and `stand-in: payment naming the Terms` never writes field 9"
+  },
+  {
+   "step": "1.4",
+   "verdict": "open",
+   "why": "the split pays by the stake as given; \"from the next payment\" is wave two's (§12)"
+  },
+  {
+   "step": "1.7a",
+   "verdict": "pass",
+   "why": "one numbering, a repeated number not valid on each (w08)"
+  },
+  {
+   "step": "1.9d",
+   "verdict": "pass",
+   "why": "partners off the top, the owners' line by the stake, a holder who is no party paid as given (w02)"
+  },
+  {
+   "step": "1.9f",
+   "verdict": "pass",
+   "why": "a partner's 100,000 off the top, the rest hers"
+  },
+  {
+   "step": "1.9g",
+   "verdict": "does not fit",
+   "why": "the split is \"by\" an agreement the receipt names in field 9; no such field under the stand-ins"
+  },
+  {
+   "step": "2.1",
+   "verdict": "pass",
+   "why": "a partner \"publisher\" off the top, then the owners' line"
+  },
+  {
+   "step": "2.2",
+   "verdict": "pass",
+   "why": "two pipeline Terms, each its own plan, both `owners.of` the same agreement"
+  },
+  {
+   "step": "2.3",
+   "verdict": "does not fit",
+   "why": "a fee \"split among its module stack\", \"shown with its computed payouts before signing\": no header line shows a plan (WF8)"
+  },
+  {
+   "step": "2.4",
+   "verdict": "pass in part",
+   "why": "the referral as a role share by the buyer's knot (w04); \"a referral signed in the buyer's claim\" does not fit (`stand-in: referral by the buyer's knot`)"
+  },
+  {
+   "step": "2.4d",
+   "verdict": "pass in part",
+   "why": "a share below the minimum held owed (w11), payouts net of the receiver's rail fee (w10b); paying it \"once enough has accumulated\" lacks a stand-in (FD1)"
+  },
+  {
+   "step": "2.4e",
+   "verdict": "does not fit",
+   "why": "a rail Module's role share by the receipt as evidence: waits for `stand-in: role evidence`"
+  },
+  {
+   "step": "2.4f",
+   "verdict": "pass in part",
+   "why": "an unfilled share falls to the owners' line (w03); a named service is a top line; the relay's delivery record waits for `stand-in: role evidence`"
+  },
+  {
+   "step": "2.4k",
+   "verdict": "pass in part",
+   "why": "a tip through the pipeline divided as a sale; the bypassing tag's \"what every other share would have been\" is no split the service signed"
+  },
+  {
+   "step": "2.4l",
+   "verdict": "pass in part",
+   "why": "the split divides what the service received from the route's last hop; the referral in the first hop's claim does not fit (as 2.4)"
+  },
+  {
+   "step": "2.5b",
+   "verdict": "pass",
+   "why": "a module's fee is a top line; a split omitting it is not valid, the missing line named (w07c)"
+  },
+  {
+   "step": "3.6",
+   "verdict": "open",
+   "why": "payouts the buyer's \"from the next payment\": wave two's"
+  },
+  {
+   "step": "3.7q",
+   "verdict": "pass",
+   "why": "the fee off the top before the owners' line, falling on every share alike; a line owed until its holder can receive (w11)"
+  },
+  {
+   "step": "3.7t",
+   "verdict": "pass in part",
+   "why": "400,000/300,000/300,000 of 1,000 (w05); 200 and 430 not valid (w07b); a split not summing is **not valid**, not \"invalid\" as the step says (WF4)"
+  },
+  {
+   "step": "3.7x",
+   "verdict": "pass",
+   "why": "the plan in force divides; who signs to pay Cy less is the stake's"
+  },
+  {
+   "step": "3.7ai",
+   "verdict": "pass in part",
+   "why": "the reserve a top line; \"with no vault declared, the split agreement is invalid\": no cMIP can make Terms invalid (WF4)"
+  },
+  {
+   "step": "3.9b",
+   "verdict": "pass",
+   "why": "an abandoned collective's works still divided by the plan"
+  },
+  {
+   "step": "3.9h",
+   "verdict": "pass",
+   "why": "the lender paid by the stake as given"
+  },
+  {
+   "step": "3.9o",
+   "verdict": "open",
+   "why": "which stake at each receipt: the stake's answer and the receipt's field 9 (does not fit); wave two"
+  },
+  {
+   "step": "3.9t",
+   "verdict": "pass in part",
+   "why": "50/50 on the owners' line; \"ownership terms naming a split cMIP are invalid\" does not fit (WF4)"
+  },
+  {
+   "step": "3.9u",
+   "verdict": "pass in part",
+   "why": "a payout to a service the plan does not name is not valid (w10c); the backup and its failed attempt lack a stand-in (FD5)"
+  },
+  {
+   "step": "3.9v",
+   "verdict": "pass",
+   "why": "the label's 40 received and divided by its stake, read as given"
+  },
+  {
+   "step": "3.9z",
+   "verdict": "pass",
+   "why": "the 33/67 division by the stake as given; which receipt the rail matches is `stand-in: payment by rail`'s"
+  },
+  {
+   "step": "3.9ad",
+   "verdict": "open",
+   "why": "what each transfer confers and from which split: wave two's"
+  },
+  {
+   "step": "3.9ag",
+   "verdict": "pass",
+   "why": "the successor's plan divides once in force; the consent is not this cMIP's"
+  },
+  {
+   "step": "3.9am",
+   "verdict": "pass",
+   "why": "the band's split agreement is a pipeline's Terms"
+  },
+  {
+   "step": "3b.7aj",
+   "verdict": "pass",
+   "why": "the studio's 5% off the top; every holder paid alike less"
+  },
+  {
+   "step": "7.7d",
+   "verdict": "pass",
+   "why": "the label's part to the owners' line under the new Terms"
+  },
+  {
+   "step": "7.8",
+   "verdict": "pass",
+   "why": "the publisher off the top, the owners' line by the stake; a payout of the owners' line to no holder not valid (w10c); a holder that is an agreement paid through it (`stand-in: payee of an agreement party`)"
+  },
+  {
+   "step": "7.8a",
+   "verdict": "pass in part",
+   "why": "a lone owner her own service; the backups lack a stand-in (FD5)"
+  },
+  {
+   "step": "7.8b",
+   "verdict": "pass in part",
+   "why": "150, 510 and 340 of 1,000, exactly (w01); the backup T does not fit (FD5)"
+  },
+  {
+   "step": "9.1",
+   "verdict": "open",
+   "why": "400,000 of every million to Cy once the stake says so; \"from the first split citing the transfer\" is wave two's"
+  }
+ ]
+}
