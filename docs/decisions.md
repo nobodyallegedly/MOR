@@ -307,6 +307,8 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 - *Arrived at (to check):* no payer line; the field stays in the bytes for the software.
 - **The refund route.** The MOR lead leaned yes: the buyer weighs it before paying; the line can say only that a route exists, through a rail, not that a refund will happen. He: "Yes, even if it is only to check it actually exists."
 - *Arrived at (to check):* a refund route line wherever the payment pipeline names one: that it exists, and through which rail; never that a refund will be made.
+- **The referral.** He: "How is the referral treated these days? It’s an agreement or does it still have it special definition?" The MOR lead: still a special field, in the payer's claim, signed by the payer (MICS v37: "A referral counts as evidence only when the payer signs it"); by this weekend's logic the reward is an agreement, run by a shares cMIP, and the evidence a byte the payer signs, for the Money review. He: "No line. / The referral is definitely something Dubsar will need to investigate."
+- *Arrived at (to check):* no referral line. The referral goes to the Dubsar Suite to investigate; the reward as an agreement and a cMIP, the payer's signed evidence for the Money review.
 
 ## The previous stint, 20 to 26 November: what the simulation taught
 
