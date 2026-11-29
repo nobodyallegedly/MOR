@@ -357,6 +357,20 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 **Money, recentred on the debt** (29 November, 13:57 and 13:58, with the research window, relayed in its audit of Money draft 14, pull request 470). He: "Recenter it. It is more honest about money is, then the mechanism of debt is leveraged to build all the things money used to do." And: "What about what neither of us has considered yet?"
 - *Arrived at (to check):* the Money review is centred on the debt (created with the debtor's signature, ended by a rail's proof, the creditor's cancellation, or a meeting); everything money used to do is built on that mechanism, above the core. The review looks on purpose for what neither he nor the windows have considered.
 
+**DubLaw's six, wave four** (29 November, 14:22–14:38; the Dubsar Suite's DubLaw, its questions for him, `_team/dublaw/wave-4/questions-him.md` on the Mac; his words as DubLaw quoted them exactly in `answers-him.md`, relayed by the Dubsar Suite lead at 15:09; the readings are DubLaw's, to check).
+- DubLaw (B): do his words of 28 November, 15:31, "That agreement cannot come to an end unless all parties agree", bind every agreement, or are they the default, which Terms may replace by a majority or k of n their parties signed? He: "It’s B. Everybody agreed to the condition so it’s fine"
+- *Arrived at (to check):* the default; an ending condition the parties signed replaces it, since everybody agreed to it.
+- DubLaw (C): an ending by clock fires with no further act; is that what he meant by "anchoring to a clock for example"? He: "Everybody could see the clock in the header if they looked"
+- *Arrived at (to check):* yes, it fires with no further act; what protects the parties is the clock shown in the header.
+- DubLaw (E): may a buyer who bought through a spot withdraw at all, or only as her Terms' words say? He: "Whatever the unknown party spot sets up as conditions are accepted when signing for it"
+- *Arrived at (to check):* only as the spot's conditions say.
+- DubLaw (D): does a keeper service's ordered record ever weigh in an answer? He, after a rephrasing: "What the core truly only adds there is, this act should only be trusted when read @ pointer. With option to build conditions around multiple pointers via cMIP"
+- *Arrived at (to check):* the core's part is the stated where, and for several keepers a cMIP building the condition (K9); an ordered record adds nothing in the core; any weight it is given is a cMIP's.
+- DubLaw (F): one resolver cMIP, or three? He: "In agreements, More than settling the fork, what the core wants to do is to settle the dissolution of the forked act" Then: "An update in human terms does not exist in the core. It is simulated by dissolving the previous agreement and signing a new one. A fork is two competing attempts to dissolve it. Whichever can be proven to be first respecting all signatures or conditions is the official one." Then: "Does the agreement being dissolved name a clock in its header? If yes, anchoring to it is compulsory."
+- *Arrived at (to check):* the core settles what becomes of the forked act's dissolution, not which side wins; the resolver's shape is a cMIP's. Of two attempts to dissolve one agreement, whichever can be proven first, respecting all signatures and conditions, is the official one; a resolver is needed only where neither can be proven first. Where the agreement being dissolved names a clock, anchoring to it is compulsory. DubLaw's reading, to check with him: then an ending act unanchored to that clock counts for nothing, and two endings anchored at different points are ordered by the clock, no fork.
+- DubLaw (A): a stated refusal, a kind of the core or a cMIP's? He: "In agreements, everything is a cMIP. Never to be used bare"
+- *Arrived at (to check):* a cMIP's, a K7 kind DubLaw writes.
+
 ## The previous stint, 20 to 26 November: what the simulation taught
 
 **Stint from 20 November 2026: what the simulation taught.**
