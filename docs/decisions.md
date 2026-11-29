@@ -323,6 +323,9 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 - **The receiver line** (the research's question 8). The MOR lead leaned that the line stays wherever the field goes. He: "Rephrase please, no scenario, just a rephrase" The MOR lead: should the header have a line showing who receives a payment, translated from the field that names the payee, in whichever layer that field ends up? He: "Absolutely. So, impersonators have a tougher game to play"
 - *Arrived at (to check):* a receiver line, translated from the field that names the payee, in whichever layer it ends up, so impersonators have a tougher game to play.
 
+**A shared language for transport, defined by the relays** (29 November, 11:32–11:34). He: "While that runs… / We kind of always stated “transport is relay industry business” but  have we asked ourselves “what can be done to give them a shared language?”" The MOR lead: the wire stays the industry's; above it, a few questions every client and relay must share so that leaving a relay needs no one's permission (lodge this act; give me the act with this fingerprint; give me the acts that name it; what do you keep), and a relay's own signed statement of its service, with a header. He: "Yes. I don’t want to define anything, I just want them to define things in a way everybody understands."
+- *Arrived at (to check):* the core defines no transport. It gives the relay industry a shared language in which to define its own: the form in which a relay states what it does, and the names of the few questions clients and relays ask each other, as Agreements gives a language for agreements. What the relays build in it is theirs. For the MICS and Envelopes rewrites, with the header; a question for the Dubsar Suite and the relay operators.
+
 ## The previous stint, 20 to 26 November: what the simulation taught
 
 **Stint from 20 November 2026: what the simulation taught.**
