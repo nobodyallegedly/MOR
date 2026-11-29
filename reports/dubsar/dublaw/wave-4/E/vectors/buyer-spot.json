@@ -1,0 +1,3078 @@
+{
+ "title": "The buyer's spot, draft 1: vectors",
+ "built_on": "Agreements draft 26 (tagged hash c60cc43f559f675b24413ae6d6be08b32248c5218878af71a8522fbb8ef32a7d), a draft, not a frozen core. Agreements is not to be used bare.",
+ "text": "buyer-spot-draft-1.md",
+ "author": "Nobody, allegedly",
+ "no_bytes": "No bytes: acts are written in draft 26's field names (section 4) as JSON, not in encoding 3. Encoding 3's keys for the keepers' cMIP, the closing pointer and the price are open (its open items 15, 14 and 21), so no act here can be encoded yet.",
+ "identities": "Every identity, relay, clock, unit and fingerprint here is a made-up test name (*.test, fp:*, clock:test-*, relay:test-*).",
+ "stand_ins": "Fields of type 'stand-in: …' and every env entry are stand-ins (see stand-ins/), not acts of any layer.",
+ "env_defaults": {
+  "cmip_held": true,
+  "part_held": true,
+  "keepers_unreachable": false,
+  "completion": "valid",
+  "ending": {
+   "answer": "not valid"
+  },
+  "terms_anchored": true,
+  "clock_answers_held": true
+ },
+ "cases": [
+  {
+   "id": "bs-free-ok",
+   "rule": "BS-2",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "BS-8",
+    "qualifiers": [
+     "as shown"
+    ],
+    "class": "unknown party"
+   }
+  },
+  {
+   "id": "bs-no-assent",
+   "rule": "BS-2",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-b.test"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-2",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "bs-for-under",
+   "rule": "BS-2",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-b.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "for": "buyer-a.test",
+     "under": "T9"
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-2",
+    "qualifiers": [
+     "as shown"
+    ]
+   },
+   "note": "an assent made for A under a power is no proof of the spot"
+  },
+  {
+   "id": "bs-price-ok",
+   "rule": "BS-3",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "s1",
+     "type": "stand-in: settlement",
+     "terms_read": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "payer": "buyer-a.test",
+     "money_answer": "settled"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "s1"
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "BS-8",
+    "qualifiers": [
+     "as shown"
+    ],
+    "class": "unknown party"
+   }
+  },
+  {
+   "id": "bs-price-no-settlement",
+   "rule": "BS-3",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-3",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-price-settlement-not-held",
+   "rule": "BS-3",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "s1"
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "BS-3",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-price-wrong-terms",
+   "rule": "BS-3",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "s1",
+     "type": "stand-in: settlement",
+     "terms_read": "T7",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "payer": "buyer-a.test",
+     "money_answer": "settled"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "s1"
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-3",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-price-wrong-amount",
+   "rule": "BS-3",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "s1",
+     "type": "stand-in: settlement",
+     "terms_read": "T1",
+     "amount": {
+      "value": 900,
+      "unit": "fp:unit-test"
+     },
+     "payer": "buyer-a.test",
+     "money_answer": "settled"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "s1"
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-3",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-price-payer-other",
+   "rule": "BS-3",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "s1",
+     "type": "stand-in: settlement",
+     "terms_read": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "payer": "buyer-b.test",
+     "money_answer": "settled"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "s1"
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-3",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-price-money-unchecked",
+   "rule": "BS-3",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "s1",
+     "type": "stand-in: settlement",
+     "terms_read": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "payer": "buyer-a.test",
+     "money_answer": "unchecked"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "s1"
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "BS-3",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-two-roles-same-cmip",
+   "rule": "BS-1",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-1",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-not-complete",
+   "rule": "BS-4",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "completion": "not shown"
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-4",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "bs-completion-unchecked",
+   "rule": "BS-4",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "completion": "unchecked"
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "BS-4",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-ended-after",
+   "rule": "BS-5",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "ending": {
+     "answer": "valid",
+     "order": {
+      "a1": "after"
+     }
+    }
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-5",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "bs-ended-before",
+   "rule": "BS-5",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "ending": {
+     "answer": "valid",
+     "order": {
+      "a1": "before"
+     }
+    }
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "BS-8",
+    "qualifiers": [
+     "as shown"
+    ],
+    "class": "unknown party"
+   },
+   "note": "the ending does not reach a filling made before it (5.10.6)"
+  },
+  {
+   "id": "bs-ended-no-order",
+   "rule": "BS-5",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "ending": {
+     "answer": "valid",
+     "order": {
+      "a1": "none"
+     }
+    }
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "BS-5",
+    "qualifiers": [
+     "as shown"
+    ],
+    "class": "unknown party"
+   },
+   "note": "not shown before or after the ending: the lean (F3)"
+  },
+  {
+   "id": "bs-ended-unchecked-after",
+   "rule": "BS-5",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "ending": {
+     "answer": "unchecked",
+     "order": {
+      "a1": "after"
+     }
+    }
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "BS-5",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-until-ok",
+   "rule": "BS-6",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many",
+         "until": 100
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "clock": "clock:test-1"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {
+     "a1": 90
+    },
+    "clock_now": 95
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "BS-8",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "class": "unknown party"
+   }
+  },
+  {
+   "id": "bs-until-late",
+   "rule": "BS-6",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many",
+         "until": 100
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "clock": "clock:test-1"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {
+     "a1": 101
+    },
+    "clock_now": 120
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-6",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "bs-until-not-anchored",
+   "rule": "BS-6",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many",
+         "until": 100
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "clock": "clock:test-1"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {},
+    "clock_now": 95
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-6",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "bs-until-no-clock",
+   "rule": "5.8.6",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many",
+         "until": 100
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "invalid",
+    "rule": "5.8.6",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-until-clock-unheld",
+   "rule": "5.8.5",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many",
+         "until": 100
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "clock": "clock:test-1"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {
+     "a1": 90
+    },
+    "clock_answers_held": false
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "5.8.5",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-count-within",
+   "rule": "BS-7",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many",
+         "count": 2
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "clock": "clock:test-1"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "b1",
+     "type": "Statement",
+     "signer": "buyer-b.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {
+     "a1": 1,
+     "b1": 2
+    },
+    "clock_now": 5
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-b.test"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "BS-8",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "class": "unknown party"
+   }
+  },
+  {
+   "id": "bs-count-reached",
+   "rule": "BS-7",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many",
+         "count": 2
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "clock": "clock:test-1"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "b1",
+     "type": "Statement",
+     "signer": "buyer-b.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "c1",
+     "type": "Statement",
+     "signer": "buyer-c.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {
+     "a1": 1,
+     "b1": 2,
+     "c1": 3
+    },
+    "clock_now": 5
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-c.test"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-7",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "bs-count-tie",
+   "rule": "BS-7",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "one"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "clock": "clock:test-1"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "b1",
+     "type": "Statement",
+     "signer": "buyer-b.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {
+     "a1": 5,
+     "b1": 5
+    },
+    "clock_now": 6
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-7",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "bs-count-not-anchored",
+   "rule": "BS-7",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many",
+         "count": 2
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "clock": "clock:test-1"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {},
+    "clock_now": 5
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-7",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "bs-known-party",
+   "rule": "BS-8",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "partner.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "p1",
+     "type": "Statement",
+     "signer": "partner.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 2,
+    "signer": "partner.test"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "BS-8",
+    "qualifiers": [
+     "as shown"
+    ],
+    "class": "known party"
+   },
+   "note": "scenario 8.29/8.36: a known party who fills a spot stays a known party"
+  },
+  {
+   "id": "bs-disputed",
+   "rule": "BS-10",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "relies_on": [
+      "tipX"
+     ]
+    }
+   ],
+   "env": {
+    "tips_set_aside": [
+     "tipX"
+    ]
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "BS-8",
+    "qualifiers": [
+     "as shown",
+     "disputed"
+    ],
+    "class": "unknown party"
+   }
+  },
+  {
+   "id": "bs-closing-pointer",
+   "rule": "BS-11",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "closing_pointer": [
+      "T1"
+     ],
+     "previous": null
+    }
+   ],
+   "env": {
+    "ending": {
+     "answer": "valid",
+     "order": {
+      "a1": "before"
+     }
+    }
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "BS-8",
+    "qualifiers": [
+     "as shown"
+    ],
+    "class": "unknown party"
+   },
+   "note": "T2 closes T1; the filling stays under T1 (5.10.6)"
+  },
+  {
+   "id": "bs-counter-signature",
+   "rule": "BS-11",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "cs1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "counter_signature",
+     "previous": "a1"
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "BS-8",
+    "qualifiers": [
+     "as shown"
+    ],
+    "class": "unknown party"
+   },
+   "note": "a counter signature cancels only for the completion (5.4.5)"
+  },
+  {
+   "id": "bs-takes-new-open",
+   "rule": "BS-9",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "takes_new",
+    "terms": "T1",
+    "position": 1
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "BS-9",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "bs-takes-new-ended",
+   "rule": "BS-9",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "ending": {
+     "answer": "valid",
+     "order": {
+      "a1": "before"
+     }
+    }
+   },
+   "question": {
+    "ask": "takes_new",
+    "terms": "T1",
+    "position": 1
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-9",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-takes-new-date",
+   "rule": "BS-9",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many",
+         "until": 100
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "clock": "clock:test-1"
+    }
+   ],
+   "env": {
+    "clock_now": 101
+   },
+   "question": {
+    "ask": "takes_new",
+    "terms": "T1",
+    "position": 1
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-9",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "bs-takes-new-count",
+   "rule": "BS-9",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many",
+         "count": 1
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "clock": "clock:test-1"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "anchor": {
+     "a1": 1
+    },
+    "clock_now": 2
+   },
+   "question": {
+    "ask": "takes_new",
+    "terms": "T1",
+    "position": 1
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "BS-9",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "bs-role-not-fp",
+   "rule": "5.2.1",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "https://example.test/spot",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "invalid",
+    "rule": "5.2.1",
+    "qualifiers": []
+   },
+   "note": "section 4.4, case 3"
+  },
+  {
+   "id": "bs-invalid-previous",
+   "rule": "5.7.1",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": "T1"
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "invalid",
+    "rule": "5.7.1",
+    "qualifiers": []
+   },
+   "note": "previous names the seller's Terms act, another signer's"
+  },
+  {
+   "id": "bs-fork",
+   "rule": "5.7.2",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a2",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "fork",
+    "rule": "5.7.2",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-keeper-unreachable",
+   "rule": "5.10.6",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "keeper": [
+      "relay:test-k"
+     ]
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "keepers_unreachable": true
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "5.10.6",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-cmip-not-held",
+   "rule": "5.10.2",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "cmip_held": false
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "5.10.2",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-provisional",
+   "rule": "5.8.5",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null,
+     "clock": "clock:test-1"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "terms_anchored": false
+   },
+   "question": {
+    "ask": "filling",
+    "terms": "T1",
+    "position": 1,
+    "signer": "buyer-a.test"
+   },
+   "expected": {
+    "answer": "not shown",
+    "rule": "5.8.5",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-contest-holder",
+   "rule": "5.14.1",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "ct1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1"
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "contest",
+    "terms": "T1",
+    "act": "ct1"
+   },
+   "expected": {
+    "answer": "shown",
+    "rule": "5.14.1",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-contest-stranger",
+   "rule": "5.14.1",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "ct1",
+     "type": "Statement",
+     "signer": "stranger.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "contest",
+    "terms": "T1",
+    "act": "ct1"
+   },
+   "expected": {
+    "answer": "not shown",
+    "rule": "5.14.1",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-contest-no-cmip",
+   "rule": "5.14.1",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "ct1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1"
+    }
+   ],
+   "env": {
+    "cmip_held": false
+   },
+   "question": {
+    "ask": "contest",
+    "terms": "T1",
+    "act": "ct1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "5.14.1",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "bs-contest-partner",
+   "rule": "5.14.1",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "partner.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "ct1",
+     "type": "Statement",
+     "signer": "partner.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": null
+    }
+   ],
+   "env": {
+    "cmip_held": false
+   },
+   "question": {
+    "ask": "contest",
+    "terms": "T1",
+    "act": "ct1"
+   },
+   "expected": {
+    "answer": "shown",
+    "rule": "5.14.1",
+    "qualifiers": []
+   },
+   "note": "a partner is a known party: no spot cMIP is asked"
+  },
+  {
+   "id": "bs-ending-holder-no-say",
+   "rule": "5.5.2(e)",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "env": {
+    "ending_signed_by": [
+     "seller.test"
+    ]
+   },
+   "question": {
+    "ask": "ending_default",
+    "terms": "T1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "5.5.2(e)",
+    "qualifiers": [
+     "by default",
+     "as shown"
+    ]
+   },
+   "note": "the buyer holds a filling and signs nothing: the ending is met by the seller alone"
+  },
+  {
+   "id": "bs-ending-partner-needed",
+   "rule": "5.5.2(e)",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "partner.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "previous": null
+    }
+   ],
+   "env": {
+    "ending_signed_by": [
+     "seller.test"
+    ]
+   },
+   "question": {
+    "ask": "ending_default",
+    "terms": "T1"
+   },
+   "expected": {
+    "answer": "not shown",
+    "rule": "5.5.2(e)",
+    "qualifiers": [
+     "by default"
+    ]
+   }
+  }
+ ]
+}
