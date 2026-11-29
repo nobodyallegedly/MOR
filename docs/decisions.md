@@ -287,6 +287,8 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 - *Arrived at (to check):* a line for the act's layer, type and, for a Statement, kind, in the core's own names only; never a human word for what the acts amount to.
 - **The ending condition.** The MOR lead leaned yes. He: "Absolutely. Very important one, but the core cannot say “these are the conditions” but only “condition exist under cMIPx”"
 - *Arrived at (to check):* an ending condition line, saying only that conditions exist under the cMIP it names, by fingerprint; or that the socket is empty, the client labelling the default. Never what the conditions are: that is the words', and the cMIP's.
+- **The closing pointer.** The MOR lead leaned yes: the old agreement's counterparty, and the newcomer who sees the lineage. He: "The hash chain already provides this though"
+- *Arrived at (to check):* no line of its own: the hash chain already shows it, through the common line for what an act stands on. The MOR lead's reading, to check: that line tells "no longer valid" (a closing pointer) apart from "relied on" (`relies_on`), since the two namings mean opposite things.
 
 ## The previous stint, 20 to 26 November: what the simulation taught
 
