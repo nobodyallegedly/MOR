@@ -18,3 +18,17 @@
 14. As it leans: a companion file beside the MIR, by the scribe.
 15. As it leans.
 16. As it leans: delete.
+
+## His nine, through the gate (17:05)
+
+*The audit's nine questions for him (section 7), tested against `docs/lead/principles.md` and the ledger's Money entries. Settled by the lead where his lines answer them, each naming the line; one goes to him. The lead's, to check, for him to overrule.*
+
+1. **The "neither" list.** By "What defines Money" (a debt is created with the debtor's signature): without the debtor's signature, directly or through an agreement the debtor signed, there is no debt. A tip, a gift, an overshoot: money moved, no debt. A refund owed, a payout, a condition in Terms: debts, through the agreement the debtor signed. A payment pending: the rail's answer not yet given, no state of a debt.
+2. **The creditor's request.** By "Terms carry the price, in Money's terms": a creditor's ask is Terms with an amount (or words); the debtor's acceptance is the debtor's own signed act. No Money act for the ask.
+3. **The theft.** By "The known parties are protected by their signatures, or the signature scheme they agreed to" and "The two pots stay": a payer who paid the pointer the creditor's current key signed has done right, which the bytes show, so the debt is met; the creditor's protection is the vault and the routing they chose.
+4. **The price tag.** By "Terms carry the price, in Money's terms": it goes.
+5. **Partial endings.** His: "Debt is a single act, but that act is divisible via agreements" against "obligations are met or not met". Asked of him.
+6. **A debt owed by or to an agreement acting as a party.** By "An agreement that acts as a party ends only with those it owes": yes, through the common "for whom, under which Terms".
+7. **Conversion.** By "ingrdients for cMIPs that is it": an agreement the service offers, built by cMIPs; Money keeps only the knot.
+8. **State words.** By "obligations are met or not met": the core says met or not met, nothing else.
+9. **"Gift" and "tip".** By "please, use my language": neither is a core term; the bytes say a settlement naming no payer, or naming no debt.
