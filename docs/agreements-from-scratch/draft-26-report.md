@@ -1,10 +1,299 @@
-# Agreements, draft 26: the report, after the header pass (P12), P13 and P14
+# Agreements, draft 26: the report, after the form pass (P15)
+
+*The scribe's session P15, the form pass on Agreements, 29 November 2026, to the MOR lead and Nobody, allegedly. A record of work, not a decision: nothing in it is chosen. Marks as before: TRACED, COUNTED (by the scribe's check script, outside the repository), INFERRED. Draft 26 is not merged and not LATEST; draft 25, encoding 2, `spec/README.md` and the header section (pull request 433) are untouched. The report as P14 left it is kept below, under "Before the form pass", its headings one level down.*
+
+**His warning** (28 November, 14:06): "This version of agreements is not to be used bare. Big warning needs to be placed on it." "If agreements it’s always a cMIP" **The wish** (26 November, 16:46): "We need to change the current wish to updating the core after the findings"
+
+**The measure** (his 15:41, "Obligations end, agreements dissolve"): "simple rulebook becomes complicated if cMIP ends up in it. it's all so simple... ingrdients for cMIPs that is it". And: "please, use my language, it was precise for a reason, to avoid falling in traps..."
+
+## What the form pass changed
+
+*COUNTED.* Sentences of §3 to §7, split at full stops (table cells split the same way), draft 26 at 6b058a9a against draft 26 as P15 left it:
+
+| | Count |
+|---|---|
+| Sentences before | 680 |
+| Kept, word for word | 486 |
+| Rewritten in place (his four decisions, the lead's answers, the words "ended", "closes", "disputed" brought to his) | 121, and 2 in part |
+| Moved to the companion ("What the form pass moved, 29 November", 13 entries) | 12, and 2 in part |
+| Moved within draft 26 (to §4.1's table, 5.2.5, 5.8.4, 5.10.7, 5.12.7, §1's **Numbering**) | 17 |
+| Deleted, each a duplicate of a rule that says it, or "ended" | 42 |
+| Sentences after | 681 |
+
+**Sizes** (`wc -l`, `wc -w`, the whole file): before 298 lines, 14,415 words; after 311 lines, 13,849 words. The rewritten rules are longer in places (5.5.3, 5.5.5, 5.10.2, §6's rows) for what the answers add; §3, §4.1 and §5.10 are shorter.
+
+**Stages.** 1 and 2 written together, in one commit (`096324f`); 3 (`c2b64fe`); 4 and 5 in the last commit. All five done.
+
+**His four decisions, written** (P15):
+
+- **(a) Dissolved or not dissolved; met or not met** ("Obligations end, agreements dissolve", 15:32–15:40): §3.1 **Agreement**; §3.3 **Dissolved**, **not dissolved**, **Obligation**; 5.5.1; 5.5.3 ("An agreement is dissolved or not dissolved; no state lies between. It is dissolved once its ending condition answers valid (5.5.2) and no open obligation under it is not met." "If open obligations are not met, the agreement cannot be dissolved, whatever its ending condition says."); 5.10.6. "Ended" is gone from §0 to §7 wherever it meant an agreement's state (§3.3 **Ended** deleted); "closed" not written; "ended" for obligations not written.
+- **(b) An anchored agreement dissolves anchored** ("DubLaw's six, wave four", 15:20–15:31): 5.5.5, "Where the Terms name a clock, an act that would dissolve the agreement counts only once anchored to that clock, and the clock orders two such acts: they are no fork"; "Where they name none, knots alone order them"; 5.5.2(a) and 5.8.5 point to it.
+- **(c) The fork, one definition, two kinds** (his "A fork is two competing attempts to dissolve it. Whichever can be proven to be first respecting all signatures or conditions is the official one."): §3.3 **Fork**: "two competing attempts to dissolve one agreement, each respecting all signatures and conditions, neither proven first (5.5.5); or, a kind of its own, two acts of one signer's line naming the same previous act, whatever orders them (5.7.2)". 5.5.5 gives "the official one". The exceptions: 5.6.4's "the act and the ending are no fork" deleted (the definition answers it); 5.12.3's "does not reach back" kept (the definition does not say what a fork reaches); 5.12.8 kept, with "Of two resolves one shown after the other, the later has nothing to resolve" (DubLaw's first batch, 19). 5.4.5's fork is neither kind: kept as written, listed (question 1).
+- **(d) Who may contest** as P14 left it (5.14.1); **the default replaced by the parties' own** (his "It’s B. Everybody agreed to the condition so it’s fine"): 5.5.2(e), "The parties' own ending condition, where they signed one, replaces this default: everybody agreed to the condition"; §3.2 **Known party**.
+
+**Every sentence moved or deleted**, with the line of his it rests on and the ground's point that asked for it (DL*n*: the Dubsar Suite lead's eleven; (a): decision (a); numbering: the ground's "Numbering"). Rewritten sentences are not listed: `git diff 6b058a9a -- docs/agreements-from-scratch/draft-26.md` shows each.
+
+| # | Sentence (draft 26 at 6b058a9a) | Where | His line | Asked by |
+|---|---|---|---|---|
+| 1 | "One cMIP per socket; one cMIP may fill several sockets." | deleted: merged into §3.1 **Task**, "One cMIP per socket, with its parameters"; **cMIP** says the rest | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 2 | "A socket holds at most one cMIP, with its parameters." | deleted: the same | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 3 | "It sets nothing aside: the assent it cancels stays an act, readable, shown as cancelled (§5.4)." | deleted: 5.4.5 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 4 | "An author is named as a signer, never by role and never as an agreement, and is a known party." | deleted: 5.3.1 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 5 | "The signer of a Terms act is its first author, whether or not `authors` names them, and that act is their assent (§4.3); `authors` names the others, who sign later, each by an assent of their own (§5.3)." | deleted: 5.3.1 and §4.3 say it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 6 | "A known party who also fills a spot stays a known party: filling a spot makes no one known, and makes no known party unknown." | moved to the companion: companion, "What the form pass moved", 1 | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 7 | "A spot that a known party of the same Terms fills is filled by a known party's act: that filling is no unknown party's, and the known parties' rules apply to it." | moved to the companion: companion, 2 | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 8 | "An unknown party has no say in the agreement's ending, and nothing that follows the Terms their proof names reaches their filling (§5.10)." | deleted: 5.10.6 says it once | "Protect the unknown parties." | DL2 |
+| 9 | "A power Terms carry is given by their known parties and counts only in their names: an assent that fills an unknown party's spot gives no power (5.6.1(b), 5.10.7)." | deleted: 5.10.7 says it once; §3.2 **Power** points there | "Are you creating rules for exceptions that are covered by logic?" | DL3 |
+| 10 | "Which acts end the agreement, whose signatures they need, and why, are that cMIP's to specify; where the field is empty, the default asks for the signature of every known party (§5.5)." | deleted: 5.5.2 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 11 | "**Ended**: an agreement is ended once its ending condition answers valid (§5.5)." | deleted: "Ended" leaves (decision (a)) | "an agreement either exists or not. dissolved, not dissolved." | (a) |
+| 12 | "Knots cross acts and layers: any fingerprint of an act, carried in a field of any act the verifier holds, is a knot, whatever layer either act belongs to, the field `body` included." | deleted: merged into §3.4 **Knot**; 5.13.1 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 13 | "A verifier reads knots in fields, never in an act's content (§5.13)." | deleted: the same | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 14 | "Knots are what order acts (§5.13)." | deleted: 5.13.1 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 15 | "Where an act those acts need is named and not held, the answer is unchecked (§5.13)." | deleted: 5.13.3 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 16 | "An act's place against a time is shown by its own anchoring only (**Anchoring**)." | deleted: 5.8.5 and 5.13.3 say it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 17 | "The core asks of a keeper what it asks of any relay (the MICS, §2); it gives no order and vouches for nothing." | deleted: 5.8.1 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 18 | "Terms may name one keeper or several; at how many of them an act must be is said by the cMIP the Terms name beside them, and with none named it must be at every one (§5.8)." | deleted: 5.8.3 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 19 | "An act that names a clock is anchored to it, and Terms that state a clock are provisional until anchored (§5.8)." | deleted: 5.8.5 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 20 | "The clock the Terms name is the one every reader uses for that agreement's answers in time (§5.8)." | deleted: 5.8.5 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 21 | "An anchoring of a reader's own choosing gives an answer only as that reader's, named so; it never gives the Terms' own answer (§5.8)." | deleted: 5.8.5 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 22 | "A condition in time needs a clock the Terms state (§5.8)." | deleted: 5.8.6 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 23 | "*Not an Agreements act.* An act that lacks a required field, or carries a field that §4 allows only beside another (as `continues` beside `resolves`) without it, or carries a field §4 does not give, or one §4 says it does not carry (`resolves` on a Statement of another kind than `resolve`), or holds in a field something other than that field's kind (anything but a fingerprint where §4 says fingerprint), or bytes that cannot be read as an act, never reach these grammar rules: §4 says which." | moved within draft 26: §4.1, the table | "Are you creating rules for exceptions that are covered by logic?" | DL1 |
+| 24 | "Where the verifier lacks a cMIP the check needs, the answer is **unchecked**." | deleted: *A task's output* says it | "Are you creating rules for exceptions that are covered by logic?" | DL10 |
+| 25 | "It has that one meaning in this text." | deleted: the word goes: **relied on, set aside** | "please, use my language, it was precise for a reason, to avoid falling in traps..." | DL10 |
+| 26 | "The core's "disputed" has the same spelling and another condition: there it is shown of an act that its signer's change of key would have made void, and that someone else relied on (Identity, rule 34)." | moved to the companion: companion, 4 | "please, use my language, it was precise for a reason, to avoid falling in traps..." | DL10 |
+| 27 | "Both say that what others relied on stands and is shown so; a verifier that gives both says which one it means." | moved to the companion: companion, 4 | "please, use my language, it was precise for a reason, to avoid falling in traps..." | DL10 |
+| 28 | "An act that lacks a field marked required, or carries a field these tables do not give, is **not an Agreements act** (§3.6): it never reaches the grammar rules, and this text gives it no answer." | moved within draft 26: §4.1, the table; §4's opening points there | "Are you creating rules for exceptions that are covered by logic?" | DL1 |
+| 29 | "An entry of `relies_on` that is not a fingerprint is not read (§5.2)." | moved within draft 26: §4.1, the table | "Are you creating rules for exceptions that are covered by logic?" | DL1 |
+| 30 | "An act whose field holds something other than that field's kind is not an Agreements act, with two exceptions, which reach the grammar rules: a `body`, or a cMIP in a socket, that is not named by fingerprint makes the Terms **invalid** (§5.2); and an entry of `relies_on` that is not a fingerprint is left unread (§5.2)." | moved within draft 26: §4.1, the table | "Are you creating rules for exceptions that are covered by logic?" | DL1 |
+| 31 | "Only what stands in a socket's own place for a cMIP reaches §5.2: a socket that is not written as a socket at all (a cMIP and its parameters), and a power's sort that is neither one of its words nor a fingerprint, hold another kind than their field's, and are not Agreements acts." | moved within draft 26: §4.1, the table | "Are you creating rules for exceptions that are covered by logic?" | DL1 |
+| 32 | "one or more of the parties, each by its position among the parties; each named as a signer, never by role and never as an agreement." | deleted: 5.3.1 says it (the row keeps its value and a pointer) | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 33 | "Terms with no `authors` are not Agreements acts; an author named by role or as an agreement, or one who is not one of the parties, makes them invalid." | deleted: the row's "Required: yes" and 5.3.1 say it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 34 | "The Terms act's signer is its first author, whether or not `authors` names them (§5.3)" | deleted: 5.3.1 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 35 | "An act that has one of `envelope` and `envelope_at` without the other is not an Agreements act." | deleted: §4.1's table and the "Required" column say it | "Are you creating rules for exceptions that are covered by logic?" | DL1 |
+| 36 | "One simple field; that cMIP specifies the detail, which acts end the agreement and whose signatures they need included." | deleted: 5.5.2 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 37 | "These grammar rules read only its output about an ending: valid or not valid." | deleted: 5.5.2 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 38 | "An entry that another field also names is read once, as one naming, and does not make the act any less an Agreements act (header: C5)" | moved to the companion: companion, 5 (its clause "does not make the act any less an Agreements act") | his 15:41, "ingrdients for cMIPs that is it" | DL11 |
+| 39 | "Whether it in fact resolves a fork is §5.12's, from other acts: one that resolves nothing is read as §5.12 says, and does not stop being an Agreements act after the fact (header: C5)" | moved to the companion: companion, 6 (its clause "does not stop being an Agreements act after the fact") | his 15:41, "ingrdients for cMIPs that is it" | DL11 |
+| 40 | "The cases keep their numbers; cases 4 and 7 are no longer this text's." | moved within draft 26: §1, **Numbering** | his 15:41, "ingrdients for cMIPs that is it" | numbering |
+| 41 | "Not an Agreements act* (§3.6), under the encoding's rule that gives the form at fault (encoding 3): bytes that cannot be read as an act; a field these tables do not give; a required field lacking; a field allowed only beside another (`envelope_at` beside `envelope`, `continues` beside `resolves`, `for` beside `under`) without it; a field the act does not carry, being what it is (`resolves` or `continues` on a Statement of another kind than `resolve`); the same party named twice; a `keeper` present and holding no keeper (encoding 3, E18); a field that holds another kind than its own, save the two exceptions of §4.1." | moved within draft 26: §4.1, the table; case 1 points there | "Are you creating rules for exceptions that are covered by logic?" | DL1 |
+| 42 | "A `body`, or a cMIP in any socket of Terms (a role's spot included), that is not named by fingerprint is invalid under §5.2, the grammar rule that says MUST, and under no other." | moved within draft 26: §4.1, the table ("under 5.2.1 and no other rule") | "Are you creating rules for exceptions that are covered by logic?" | DL1 |
+| 43 | "A field whose bytes are of the wrong kind is not an Agreements act, under the encoding's rule that gives that field's form, and under no grammar rule." | moved within draft 26: §4.1, the table | "Are you creating rules for exceptions that are covered by logic?" | DL1 |
+| 44 | "**Which acts are one signing.** Those acts are one signing of x where they are the same act but for their signer and their place in that signer's own line: they name the same `terms`, `kind`, `content`, `for`, `under`, `settlement`, `resolves` and `continues`; their `previous` and `relies_on` may differ. x has signed once an act so matched is held from every one of its signers." | moved to the companion: companion, 7 (the list of fields; encoding 3, E24, keeps the keys) | his 15:41, "ingrdients for cMIPs that is it" | DL11 |
+| 45 | "Where that act is not held, or is held and cannot be opened, whether the Terms are invalid under this rule is **unchecked**, with a note of what is lacking; where several acts are checked together, the note names each." | moved within draft 26: 5.2.5 | "Are you creating rules for exceptions that are covered by logic?" | DL7 |
+| 46 | "The keepers provide the agreement's acts; the words are fetched where Text acts are, by the act id the Terms name, so words that are not those the Terms name are caught." | moved to the companion: companion, 8 | his 15:41, "ingrdients for cMIPs that is it" | DL7 |
+| 47 | "A field §4 does not give is not left unread: the act is not an Agreements act (§4)." | deleted: §4.1's table says it | "Are you creating rules for exceptions that are covered by logic?" | DL1 |
+| 48 | "A `body`, or a cMIP in a socket, that is not named by fingerprint makes the Terms **invalid**, under 5.2.1 (§3.6)." | deleted: §4.1's table says it | "Are you creating rules for exceptions that are covered by logic?" | DL1 |
+| 49 | "**What is left unread**, in these grammar rules, is that entry of `relies_on`, and nothing more." | deleted: §4.1's table says it | "Are you creating rules for exceptions that are covered by logic?" | DL1 |
+| 50 | "Where the Terms name keepers, each assent counts only where it is at the stated where (5.8.2)." | deleted: 5.8.2 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 51 | "Where the Terms state a clock, nothing counts under them until they are anchored (5.8.5)." | deleted: 5.8.5 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 52 | "A condition that needs a clock or a keeper is given one only where the Terms name it: Terms that do not supply what the condition's cMIP declares it needs are **invalid** (5.8.6)." | moved within draft 26: 5.8.4, a pointer | "Are you creating rules for exceptions that are covered by logic?" | DL8 |
+| 53 | "Where the cMIP counts signatures, its answer rests on the acts held: it is given **as shown**, and it may differ once an act the verifier did not hold is shown." | deleted: §3.6, *A task's output*, now says it of every check (DubLaw's first batch, 7) | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 54 | "A known party who also fills a spot stays among them (§3.2)." | moved to the companion: companion, 3 | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 55 | "Where several sets of acts would each be enough for the other to meet the ending condition, the later act is shown after the ending where it is shown after at least one act of every such set." | moved to the companion: companion, 9 | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 56 | "An assent that fills an unknown party's spot gives no power: for a filling's holder, a power counts in their name only where they gave it in an act of their own, a Statement in their own name, of a kind a K7 cMIP gives (these grammar rules name no kind for it), that names the one the power is given to and the power's sort, and that the power's cMIP reads through that K7 cMIP (K3) (5.10.7); or" | moved within draft 26: 5.10.7, said once, its K7 way round as a cMIP's | "Are you creating rules for exceptions that are covered by logic?" | DL3 |
+| 57 | "No ending counts in a name through an unknown party's filling (§3.2): such a filling is under the Terms its proof names, and the agreement's ending does not end it (5.4.3, 5.5.3, §5.10)." | deleted: 5.10.6 says it once | "Protect the unknown parties." | DL2 |
+| 58 | "A power Terms carry is given by their known parties, and counts only in their names (5.6.1(b))." | deleted: 5.10.7 says it once | "Are you creating rules for exceptions that are covered by logic?" | DL3 |
+| 59 | "Terms that do not supply what a cMIP they name, in any socket, declares it needs (a clock, a keeper) are **invalid** as well: a keeper is not a clock, and Terms that name a keeper and no clock do not supply a clock." | moved within draft 26: 5.8.4; its clause "a keeper is not a clock, and Terms that name a keeper and no clock do not supply a clock" to the companion, 11 | "Are you creating rules for exceptions that are covered by logic?" | DL8 |
+| 60 | "An anchoring of the reader's own choosing gives an answer only as that reader's, named so, and never the Terms' answer (5.8.5)." | deleted: 5.8.5 says it | "Are you creating rules for exceptions that are covered by logic?" | DL8 |
+| 61 | "What counts in their name is their own assent (§5.6)." | deleted: §5.6 says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 62 | "Filling a spot counts in no other party's name; what counts in the known parties' names toward the holder of a filling is the Terms its proof names (5.10.6)." | deleted: 5.10.6 says it | "Protect the unknown parties." | DL2 |
+| 63 | "Every act that rests on a tip (through `under` or `relies_on`) counts for nothing while the fork stands." | deleted: the sentence before it says it | "Are you creating rules for exceptions that are covered by logic?" | DL11 |
+| 64 | "An act that names `resolves` and does not in fact resolve the fork it sits in (it is not signed as this rule asks, or does not name every tip, or there is no fork: what it names in `resolves` is one act and no other) is an act like any other, and may itself be a tip: a fork is not hidden by adding the field." | moved within draft 26: 5.12.7 | "Are you creating rules for exceptions that are covered by logic?" | DL6 |
+| 65 | "Where what it names in `resolves` are not the tips of a fork, a verifier answers **not shown** for it as a resolve, with the reason: nothing to resolve; where it fails otherwise, **not shown**, with the reason it fails (not signed as this rule asks, or not naming every tip)." | moved within draft 26: 5.12.7 | "Are you creating rules for exceptions that are covered by logic?" | DL6 |
+| 66 | "No verifier can check it: what a client showed a person leaves no act." | moved to the companion: companion, 12 | his 15:41, "ingrdients for cMIPs that is it" | DL11 |
+| 67 | "It is written here and nowhere else." | moved to the companion: companion, 13 | his 15:41, "ingrdients for cMIPs that is it" | DL11 |
+| 68 | "The numbers K6 and K8 are no longer this text's." | moved within draft 26: §1, **Numbering** | his 15:41, "ingrdients for cMIPs that is it" | numbering |
+| 69 | "A cMIP declares what it needs (a clock, a keeper) in its own published text, and a verifier reads it from that act; Terms that do not supply it are invalid (5.8.6)." | moved within draft 26: 5.8.4, a pointer | "Are you creating rules for exceptions that are covered by logic?" | DL8 |
+| 70 | "The form of the declaration is Development's (§7)." | deleted: 5.8.4 and §7 say it | "Are you creating rules for exceptions that are covered by logic?" | DL8 |
+| 71 | "It is never asked about a filling (5.10.6)" | deleted: 5.10.6 says it once | "Protect the unknown parties." | DL2 |
+| 72 | part of "(e) **The default ending condition.** Where Terms name no ending condition, the agreement is ended where every known party has signed an act that ends it (5.5.4…" | moved to the companion: companion, 3 (its list of who is among the known parties); the rest rewritten in place | "Are you creating rules for exceptions that are covered by logic?" | DL11 / DL4 |
+| 73 | part of "**5.7.2** Two acts by one signer within one agreement that name the same `previous` (or that both name none) are a fork, whatever else orders them: where `prev`…" | moved to the companion: companion, 10 (its example of `prev`); the rest rewritten in place | "Are you creating rules for exceptions that are covered by logic?" | DL11 / DL4 |
+
+**Left, where a choice is needed to tell** (listed, question 10): 5.12.5's "it may accept only the resolve it computes from the acts, whoever signs it, or accept the one a named signer signs, or anything else" (a cMIP's options, or the guarantee that the grammar forces none); 5.1.2's default, an agreement with no power signing by every one of its signers; 5.12.9, a client's duty among the grammar rules; 5.9.2's "Anything more (a split, a price per unit, payouts) is in the words and the cMIPs".
+
+## The teams' questions, answered
+
+*Each row: written where in draft 26 (or encoding 3, or the companion), or sent where. The answers are the MOR lead's, as the ground (`docs/lead/notes/2026-11-29-ground-for-the-form-pass.md`) and `docs/lead/notes/2026-11-29-answers-dublaw-wave-4.md` give them, to check; the writers' leans are theirs.*
+
+**The Dubsar Suite lead's reading of 14:30** (`dubsar-lead-draft-26-reading.md`):
+
+| # | Written or sent |
+|---|---|
+| A1 | §4.1, one table (form at fault, answer); §3.6, §4's opening, §4.4's case 1, 5.2.3 point to it |
+| A2 | 5.10.6, said once; §0, §1, §3.2 (**Two classes**, **Unknown party**), 5.4.3, 5.6.1(c), 5.10.3, §6's opening point to it; K4's "It is never asked about a filling" deleted |
+| A3 | 5.10.7, **A filling gives no power**, once, its way round "its kind is a K7 cMIP's, and these grammar rules name none"; §3.2 **Power** and 5.6.1(b) point to it |
+| A4 | §3.3 **Fork**, two kinds; 5.7.2 points to it |
+| A5 | 5.6.4's exception deleted; 5.12.3 and 5.12.8 kept, listed (question 7) |
+| A6 | 5.12.4 split: 5.12.4 (the resolve, and after a line's fork), 5.12.7 (a resolve that resolves nothing); 5.4.5 and 5.5.5 not made one: listed (question 1) |
+| A7 | 5.2.2 split: 5.2.2 (the words are a Text act), 5.2.5 (words not held); its closing sentence to the companion (8) |
+| A8 | 5.8.6 split: 5.8.4 (what a cMIP needs, case 7), 5.8.6 (no stated clock, case 8); "a keeper is not a clock" to the companion (11): no rule needs it; 5.5.2(a) and §6 point to 5.8.4 |
+| A9 | 5.14.1: "It changes no answer of these grammar rules"; "A contest counts, as an act of the agreement that cMIPs read, only where …"; §3.1 **Agreement**'s "for a contest, 5.14.1 governs" deleted |
+| A10 | §3.6 **Valid**: "said of every check made under a socket, and of nothing else"; §3.3 **Closing pointer**: "It says, in its own words, two things … That is the pointer's claim, not an answer of a check"; "disputed" becomes **relied on, set aside** (§3.6, 5.12.6), the scribe's words, listed (question 5) |
+| A11 | §4.3's `relies_on` and `resolves` clauses, §3.2's two clauses, 5.1.2's list, 5.5.5's sets: to the companion (1, 2, 3, 5, 6, 7, 9) |
+| B | §1, **Numbering**: one note of every gap; 5.8.4, 5.12.7 and case 7 given again |
+| C | noted: Money's review (dependencies); the clock's friction is 5.5.5's and 5.8.5's, as written |
+| D | for the MOR lead: the clean-room reading (question 13) |
+
+**DubLaw, first batch (25)** (`dublaw-questions-mor-lead.md`; the lead's answers of 15:20):
+
+| # | Written or sent |
+|---|---|
+| 1 | 5.5.4: "its signers are the parties those Terms name as signers or as agreements, never a filling" |
+| 2 | 5.10.2 and K5: "Whether a spot still takes new identities is its cMIP's, by the spot's conditions; a dissolved agreement's spots take none"; "once ended" cannot be written, "ended" leaving: listed (question 2) |
+| 3 | answered by decision (a): obligations met or not met (5.5.3), in his words, not "still owed" |
+| 4 | §4.3, `role`; 5.10.2; §7; encoding 3, open item 25 (its key the codemeister's) |
+| 5 | 5.12.5: "A power cannot resolve a fork of the assent it rests on: only that assent's signer can"; "For a counter signature against the completion of Terms, the power to resolve is read on the Terms as signed, in the names of those whose assents are in no tip" |
+| 6 | §6, K1: "for each obligation, met or not met, with its ground"; §7, "How a cMIP names a part", Development's; "quoted whole by the launch set's K1 cMIPs" to the Dubsar Suite (the companion) |
+| 7 | §3.6, *A task's output*: "Where the check rests on the acts held, its answer is given **as shown**"; the default as written |
+| 8 | 5.5.2(a): "Each closing pointer is one attempt, read alone; Statements of every kind that would dissolve it are read together" |
+| 9 | 5.5.4: "each counted in the name 5.6.1 counts it in" |
+| 10 | 5.5.5: "the later is shown after the earlier where, counting only its signatures not shown after the earlier's acts, it does not meet the ending condition" |
+| 11 | 5.8.4: "What a cMIP needs may depend on its parameters"; the client's refusal to the Dubsar Suite (the companion); a §4.4 case later, not written |
+| 12 | §3.1 **Task**: "A socket's parameters name no cMIP; they may name a service" |
+| 13 | §6: K5 accepts the ending condition's and the completion's answers; K1 accepts K5's; K3 for sort `resolves` is given the fork's tips, "the same output for the same inputs"; the clock's answers "its current point among them" |
+| 14 | 5.8.5: "A Statement names the clock of the Terms its `terms` names"; no new field |
+| 15 | 5.8.5: "an act made while they were provisional is counted from the later of its own anchoring and theirs" |
+| 16 | 5.10.2: "read as a filling, **as shown**"; the client's anchoring to the Dubsar Suite |
+| 17 | 5.13.3's "(5.8.3)" now "(K3)"; nothing else changed |
+| 18 | 5.8.3: the MICS's fetch answers; when a keeper's answer is needed, for an act and for absence; the keeper-need case is case 7 (§4.4) |
+| 19 | 5.12.4 (`for` the agreement's root, `under` its own Terms); 5.12.5 (its `previous` the signer's own, as written); 5.12.8 (two in order: nothing to resolve); 5.12.6 (the assents to a set-aside pointer among the acts of the branch) |
+| 20 | answered by the text as written (5.4.1's default); nothing to write |
+| 21 | answered by the text as written (§3.1 **Fingerprint**); nothing to write |
+| 22 | answered by the text as written (5.5.1); nothing to write |
+| 23 | the header's next session |
+| 24 | v38's next edition (v39) |
+| 25 | written by decision (b) (his 15:31): 5.5.5 |
+
+**DubLaw, second batch (11), and the six it records** (`dublaw-questions-mor-lead-2.md`; as DubLaw leans, 3 to the Money review, 8 one line in §4.3):
+
+| # | Written or sent |
+|---|---|
+| H 1, I 2 | written by decision (a): an agreement with an open obligation not met is not dissolved (5.5.3), so acts in it count |
+| I 4 | written by decision (a) and his 14:29: 5.10.2, "by the spot's conditions"; §3.3 **Obligation** |
+| H 4 | encoding 3, open item 19, as listed; nothing to write |
+| G 3 | answered by the pages; nothing to write |
+| I 6, first half | the header's; nothing here |
+| 1 | 5.13.2: "An assent agrees to what the Terms' own bytes hold (the words, a socket's parameters), not to what `relies_on` names" |
+| 2 | 5.5.3: "where it gives no part about obligations, a verifier answers **not shown** for the dissolution, with the reason that the body gives no such part" |
+| 3 | sent to the Money review |
+| 4 | §6, K7: "Acts it relies on are named in a field (§5.13), never in `content` alone" |
+| 5 | §3.6: "a default a cMIP gives itself is named "by this cMIP's default", never "by default"" |
+| 6 | as written; the companion says why ("For the Dubsar Suite (P15)") |
+| 7 | §6, K3: "For a power whose acts answer a matter: the matter's state, per clock"; "matter" undefined, listed (question 9) |
+| 8 | §4.3, `kind`: "A Statement of a K7 kind whose cMIP declares it a contest is read under 5.14.1's standing" |
+| 9 | §4.2, `powers`: "What a power reaches is its cMIP's, and nothing by default"; its second half not written, listed (question 8) |
+| 10 | the header's next session |
+| 11 | v39 |
+
+**DubPay, the eight** (`dubpay-report.md`, sections 8 to 10):
+
+| # | Written or sent |
+|---|---|
+| 1, 2 | §3.1 **Task**: "One exception, until Money's socket for payments is written: K1's parameters may name a payment-side cMIP, labelled as a stand-in"; how it is labelled, listed (question 6) |
+| 3, 4, 5, 7, 8 | sent to the Money review |
+| 6 | with the codemeister: encoding 3, open item 26 |
+
+**DubWeb, section 4 (15)** (`dubweb-report.md`):
+
+| # | Written or sent |
+|---|---|
+| 1 to 6 | the header's next session (C5 and the closing pointer; a contest's C5; the parameters' line; the power's sort; D1's form and positions; a later act's `cmip` line): each the header's |
+| 7 | §4.3, `role` (as DubLaw's first batch, 4), not DubWeb's lean |
+| 8 | 5.10.2: "A filling rests on an act of its holder's own, the spot's cMIP naming which" |
+| 9 | 5.10.2: "acts of no agreement among the acts held, and nothing a later agreement made" |
+| 10 | §6, K4: "it may ask, from the acts held, whether another agreement's ending condition is met" |
+| 11 | as DubLaw's second batch, 8 (§4.3, `kind`) |
+| 12 | as DubLaw's first batch, 19 (5.12.4); meant |
+| 13 | to the codemeister: encoding 3, open item 27 |
+| 14 | the header's next session (the notice's empty line, kept as DubWeb leans) |
+| 15 | noted (the companion, "For the Dubsar Suite (P15)") |
+
+## For the Dubsar Suite
+
+The companion's "For the Dubsar Suite (P15, the form pass)" holds the list: met or not met as a K1 part in every K1 cMIP that should let an agreement dissolve; new fillings until the spot's conditions apply; ending acts anchored where Terms name a clock (DubPay's clock friction grows: an unanchored attempt to dissolve counts for nothing); the payment-side stand-in in K1's parameters, labelled; the `role` field, not yet writable; a filling resting on an act of the holder's own; K7 contests under 5.14.1's standing; one form per K7 cMIP, and why; what an assent agrees to; "by this cMIP's default". The three Dubs' wait on "the rule on when an agreement dissolves" is answered by 5.5.3.
+
+## For the Money review
+
+DubLaw's second batch, 3 (a settlement and its payer); DubPay's 3 (the rail's proof or the claim), 4 (a payout naming the payment), 5 (a price tag beside `amount`), 7 (M1 when the receiver is an agreement), 8 (held money and rule 17); Money's socket for payments, which ends the K1 stand-in of §3.1; the Dubsar Suite lead's C (Money bent to fit Agreements).
+
+## For the header's next session
+
+DubLaw's first batch, 23 (whole); its second batch, 10 ("contested") and I 6's first half; DubWeb's 1 to 6, 12 where the header's, and 14; the ground's list ("who but not how many", the power's sort, positions from 0, the closing pointer's line as its claim, A6's key first, A7 and A4 always). Draft 26's new field `role` and its new words (dissolved, not dissolved, met, not met; relied on, set aside) are for the header's lines that translate them. None is in this pass.
+
+## What waits on the codemeister
+
+Encoding 3's open items 25 (the assent's `role` field, its key), 26 (A6's key first, DubPay's 6), 27 (texts behind each other, DubWeb's 13) and 28 (no byte for P15 but `role`; the stand-in's label not the encoding's), with items 11 and 24 brought to case 7 and 5.8.4. No byte or key chosen; no code, vector, byte or key changed.
+
+## What needs a choice
+
+**For the MOR lead, one batch** (each with the scribe's lean; none decided):
+
+1. **5.4.5's fork** (the completion against a counter signature) is neither kind of the one definition (§3.3). Kept as written, and 5.12.2 says "5.4.5 reads … as a fork". *Lean*: no fork: by 5.4.5's own first rule, a counter signature not shown after the completing assents cancels, so the Terms are **not shown** as complete until a new assent; the power to resolve for it (5.12.5, DubLaw's 5) then goes too.
+2. **DubLaw's first batch, 2**: "once ended, a spot takes no new identities" cannot be written, "ended" leaving and his 15:32–15:40 withdrawing the state between. Written: a dissolved agreement's spots take none; before, the spot's conditions. *Lean*: as written ("new obligations can be opened via uknown party spots, until the conditions for it applly").
+3. **Where a dissolution stands in order** when its last step is an obligation met, not an act meeting the ending condition: 5.6.4, 5.12.3 and 5.13.4 order acts against the acts that meet the ending condition only, while 5.5.3 counts acts until the agreement is dissolved. *Lean*: read against the later of those acts and the ground K1 gives for the last obligation met (an act, or a time per clock).
+4. **Whose obligations bar the dissolution**: 5.5.3 reads every open obligation, the known parties' among them, as his words say; draft 26 as P14 left it barred it only for fillings. *Lean*: as written (his "if openobligations are not met, agreement cannot be disolved").
+5. **"Relied on, set aside"**, the scribe's words for the qualifier that was "disputed" (§3.6, 5.12.6). *Lean*: take, or name another.
+6. **The field name `role`** (§4.3) and **"labelled as a stand-in"** (§3.1): how the label is written. *Lean*: `role`; the label in the K1 cMIP's own published text, no byte.
+7. **5.12.8's "no fork"** for two resolves continuing the same tip, which, signed by one signer naming the same previous act, the definition makes a fork of that line. *Lean*: keep 5.12.8 as the one exception, or cut it and let the line's fork stand; the scribe leans to keep.
+8. **DubLaw's second batch, 9, second half** ("an agent may close the mandate itself only where it is named"): not written; it needs words. *Lean*: one clause in §4.2 `powers`.
+9. **"Matter"** (K3's row, DubLaw's second batch, 7) is no word of §3. *Lean*: leave it the K3 cMIP's; define nothing.
+10. **Sentences left** where ingredient or cMIP's logic cannot be told without a choice (above). *Lean*: 5.12.5's list of a cMIP's options to the companion; the others stay.
+11. **Numbering**: one note (§1) or renumbering before the freeze. *Lean*: the note until the freeze.
+12. **The stranger's answer word**: where K1 answers "not met", 5.5.3 says the agreement "cannot be dissolved" but names no answer word; and two attempts anchored at the same point of the clock (5.5.5) are not answered. *Lean*: **not shown** for the dissolution, with the reason "an open obligation is not met"; the same point is the clock's layer's.
+13. **The Dubsar Suite lead's D** (a clean-room reading: two fresh verifiers from draft 26, encoding 3 and the suite). *Lean*: yes, once encoding 3's items 25 to 28 are answered.
+
+**For Nobody, allegedly**: none. Each question above is answered, or can be, by his principles and decisions: the lead's to settle, for him to overrule.
+
+## The check
+
+*COUNTED by the scribe's script, every line passing or each failure explained.*
+
+1. **References.** Every rule, clause, section, case and task cited in draft 26 exists, but the numbers in §1's **Numbering**, which says they are no longer given.
+2. **Words defined once.** 52 bold terms in §3, none twice.
+3. **Listed words in §3 to §7.** No "ended", "closed", "in force", "pin", "update", "late" or "per keeper". "Versions" twice, each saying there are none (§3.1 **Agreement**, 5.5.1). "Disputed" once, saying the qualifier is not Identity's (§3.6).
+4. **Only rules in §4 to §7.** §4.4's "cases keep their numbers" and §6's "K6 and K8" are gone to §1's note; §7's parameters are open values, as before; 5.12.9's last two sentences moved to the companion.
+5. **Quotations.** In encoding 3 and the companion, every quotation of draft 26 P15 touched matches it, or is marked "as before P15". Remaining hits, each explained: encoding 3, two quoting P14's text in P11's and section 10's records, marked; the companion, eleven in records of earlier passes and one scenario (sections 2 of "What left the core", 3.3, 4.3's neighbour 5, 8.29, 10), each marked or noted "(P15: …)", one (section 11's "every party named as a signer") quoting draft 25, not draft 26, and the fourteen of "What the form pass moved", each labelled as draft 26 at 6b058a9a.
+6. **His words against the ledger.** Each of his words P15 quotes (this report; the companion's new section, 6.17's P15 block, "For the Dubsar Suite (P15)") is in `docs/decisions.md` on main, typos included ("ingrdients", "uknown", "applly", "thsi", "di i", "openobligations", "disolved", "seperate").
+7. **The five inbound files.** Every number of each answered or listed above: the Dubsar Suite lead's A1 to A11, B, C, D; DubLaw's 1 to 25, and its second batch's 1 to 11 with the six recorded; DubPay's 1 to 8; DubWeb's 1 to 15.
+8. **Nothing forbidden.** No key, signing word, address, port, access detail, personal name or nickname; no line ends in a space.
+9. **Untouched.** Since 6b058a9a only the four files changed; draft 25, encoding 2, `spec/README.md` and the header section untouched; no code, vector, byte or key changed.
+
+**The standing check** (his "use my language", "core speaks core"). Read: every bold term of §3, every field name, every answer word. His words, now the core's: dissolved, not dissolved, met, not met, open obligations, "new obligations can be opened via uknown party spots, until the conditions for it applly" (5.10.2, §3.3), attempts to dissolve (12), the official one (5.5.5), proven first (3), his "Everybody agreed to the condition" (5.5.2(e), in its own sentence), protected by their signatures, or the signature scheme they agreed to (§3.2). Left as core terms, not his, each listed (COUNTED in §3 to §7): **takes new identities** (5), **reaches** (20) and **nothing that follows** (1), **rests on** (16), **trust** (3, §3.1, §6), **toward** (4), **owed** (2, §3.3, 5.10.6), **matter** (2, K3), **stand-in** (1, §3.1), **relied on, set aside** (3, the scribe's), **Obligation** (the lead's ground's word, his "obligations"). **Lives** is gone (0).
+
+**The stranger.** A subagent that saw neither the ledger nor the prompt nor the inbound files, given `draft-26.md` alone:
+
+1. *An open filling, paid, not delivered; every known party signs to dissolve*: **not dissolved**: the ending condition may answer **valid**, but "If open obligations are not met, the agreement cannot be dissolved" (5.5.3); without K1's cMIP **unchecked**; with no part about obligations, or the acts not showing it met, **not shown**; nothing reaches the filling (5.10.6), whose holder has no say (5.6.1(c)). Left to cMIPs: K1 (whether delivery is owed and met), K4, K5, K7. It found no answer word for a K1 "not met" (question 12).
+2. *A clock named; two attempts, one anchored*: no fork; the unanchored act counts for nothing until anchored, then the clock orders them (5.5.5, 5.8.5); dissolution still by 5.5.3. It found 5.5.2(a) silent on whether an unanchored act is given to K4 (fixed, below) and two acts at the same point unanswered (question 12).
+3. *One signer, two acts naming the same previous act*: **fork** for that signer, "whatever orders them" (§3.3, 5.7.2); both tips stop; resolved by a resolve in that line, or under a power (5.12.4, 5.12.5). Left to cMIPs: who may resolve (K3).
+4. *Understood least*: 5.5.5's "counting only its signatures not shown after the earlier's acts"; 5.13.3's "and a signer's line (§5.7)" against "whatever orders them"; 5.13.4's bold "not shown after"; 5.12.5's "read on the Terms as signed, in the names of those whose assents are in no tip"; 5.10.6's "count in the known parties' names toward the holder". Each is listed for the MOR lead with question 10's reading; none changed.
+
+**Fixed, needing no choice**: 5.5.2(a) leaves out, "where the Terms name a clock, an act not yet anchored to it (5.5.5)"; §4.1's table keeps "(encoding 3, E18)" for the empty keeper list.
+
+## The counts
+
+Sentences: 486 kept, 121 rewritten and 2 in part, 31 moved (14 to the companion, 17 within draft 26), 42 deleted. The teams' questions: 73 numbers in the five files (the Dubsar Suite lead's 14, DubLaw's 25 and 11, DubPay's 8, DubWeb's 15), and the 6 DubLaw's second batch records: 51 of the 73 written in draft 26, encoding 3 or the companion (the Dubsar Suite lead's 12, DubLaw's 20 and 8, DubPay's 3, DubWeb's 8); 22 sent (the header's next session, the Money review, v39), noted, or answered by the text as it stood; of the 6 recorded, 3 written by decision (a), 3 needing nothing. Questions for the MOR lead: 13; for him: none.
+
+## The hashes
+
+Of the final `draft-26.md` as P15 left it, computed last, after every other edit of it:
+- E2's tagged hash, `SPEC_DRAFT_26`: `4c76eac0727e394ff610211de832eca8d10ee575cab17238a1cf4a96b15fa86e`, by the core library's `Spec::mir_file_hash`, run from a scratch crate on the file (the same binary gives P14's `c60cc43f…` on the file as P14 left it).
+- The plain sha256 of the file's bytes, `sha256sum draft-26.md`: `23b920aa2ad31399eaf6ae80c8987d25ed42d6acd0a62c551ca54f172b6a0510`.
+
+P14's values (`c60cc43f…`, `58ad8a2f…`) name the text before the form pass.
+
+---
+
+## Before the form pass
+
+*The report as P14 left it, unchanged but for its headings, one level down.*
+
+## Agreements, draft 26: the report, after the header pass (P12), P13 and P14
 
 *The scribe's session P12, 29 November 2026, to the MOR lead and Nobody, allegedly. A record of work, not a decision: nothing in it is chosen. Marks as P11's: TRACED, COUNTED (by the scribe's check script, outside the repository), INFERRED. Draft 26 is not merged and not LATEST; draft 25, encoding 2, `spec/README.md` and the header section (pull request 433) are untouched. The report as P11 left it is kept below, under "Before the header pass", its headings one level down.*
 
 **His warning** (28 November, 14:06): "This version of agreements is not to be used bare. Big warning needs to be placed on it." "If agreements it’s always a cMIP" **The wish** (26 November, 16:46): "We need to change the current wish to updating the core after the findings"
 
-## What P14 changed
+### What P14 changed
 
 *The scribe's session P14, 29 November 2026, short, to the MOR lead and Nobody, allegedly. A record of work, not a decision. Draft 26 is still not merged and not LATEST.*
 
@@ -26,7 +315,7 @@ Brought along: the companion's 4.8 (a P14 line) and scenario 8.40 (5); its head,
 
 *For Nobody, allegedly*: none.
 
-## What P13 changed
+### What P13 changed
 
 *The scribe's session P13, 29 November 2026, short, to the MOR lead and Nobody, allegedly. A record of work, not a decision. Draft 26 is still not merged and not LATEST. The header section's part is one commit on pull request 433.*
 
@@ -49,7 +338,7 @@ P12's questions 3, 9 and 11, below, are answered.
 
 *For Nobody, allegedly*: none.
 
-## What P12 changed
+### What P12 changed
 
 Four things, each from his words or the MOR lead's readings and answers, to check (COUNTED from the edit scripts; each edit is in the commits of stage 1 and 3):
 
@@ -60,11 +349,11 @@ Four things, each from his words or the MOR lead's readings and answers, to chec
 
 **Sizes** (`wc`, COUNTED): `draft-26.md` 292 → 298 lines, 14,087 → 14,321 words, 76,873 → 78,197 bytes; `encoding-3.md` 579 → 599 lines; `draft-26-companion.md` 3,653 → 3,719 lines. In encoding 3: 40 edits and one fix (quotations, open items 21 to 24, `contest` back as a list entry of the kind and the sorts, no byte chosen). In the companion: sections 4.8 and 4.9, scenarios 8.10 (the price) and 8.40 (a contest with no offer), 6.17's P12 block, "For the Dubsar Suite" and "For the header".
 
-## P11's twelve, answered
+### P11's twelve, answered
 
 *All twelve answered by the MOR lead, "Yes to all twelve as the scribe leans" (`docs/lead/notes/2026-11-29-answers-p11-and-header-research.md`, 02:40, the lead's, to check); P11's list is kept below, under "Before the header pass". Each written as (d) above says; 3, 9 and 10 needed no edit.*
 
-## For the Dubsar Suite
+### For the Dubsar Suite
 
 *P11's thirteen lines (below, under "Before the header pass"), with P12's changes:*
 
@@ -72,7 +361,7 @@ Four things, each from his words or the MOR lead's readings and answers, to chec
 - **Line 13, the band and the venue**: the MOR lead's answer of 02:40, "no core change"; the venue foresees it in its own deal's ending condition.
 - **Line 14, new: what a contest does** beyond being shown: whom it reaches, who answers it, who may make one.
 
-## What waits on the codemeister
+### What waits on the codemeister
 
 *P11's list (below), with:*
 
@@ -82,7 +371,7 @@ Four things, each from his words or the MOR lead's readings and answers, to chec
 - **Case 9 among the acts held** (open item 24).
 - **A Statement's key 0**: retired (the lead's answer 12, open item 19); **the K9 key** before the Dubsar Suite's test (the lead's answer 9 of 11:55, open item 15); **the closing pointer's key** (open item 14); **`receiver`'s key 10**, left with no rule (open item 19).
 
-## What needs a choice
+### What needs a choice
 
 *For the MOR lead, one batch, each with the scribe's lean (INFERRED). Several come from the stranger's read (below).*
 
@@ -103,7 +392,7 @@ Four things, each from his words or the MOR lead's readings and answers, to chec
 
 *For Nobody, allegedly*: none, unless the lead reads question 3 as his.
 
-## The check
+### The check
 
 *COUNTED by the scribe's script, every line passing or each failure explained.*
 
@@ -127,11 +416,11 @@ Four things, each from his words or the MOR lead's readings and answers, to chec
 
 **Fixed, needing no choice**: `condition`'s mark reads "(header: A3, D1)", in draft 26 and encoding 3; 5.14.1's "no answer of these grammar rules changes for it" gains ", but as for any act of its signer's line (§5.7)".
 
-## The counts
+### The counts
 
 Edits to draft 26: (a) 9, (b) 6, (c) 21, (d) 30. The Dubsar Suite list: 14 lines (2 rewritten, 1 answered, 1 new). The codemeister's: P11's three, with 8 more (open items 21 to 24; key 0, K9, the closing pointer, key 10). Questions for the MOR lead: 14; for him: none.
 
-## The hashes
+### The hashes
 
 Of the final `draft-26.md` as P12 left it, computed last, after every other edit of it:
 - E2's tagged hash, `SPEC_DRAFT_26`: `ca20d55f6ad8296bcb33a9c9c8889de1158e2af4c10fc762b3cb6d8a605f957a`, by the core library's `Spec::mir_file_hash`, run from a scratch crate on the file (the same binary gives P11's `55f50959…` on the file as P11 left it).
@@ -141,21 +430,21 @@ P11's values (`55f50959…`, `92840aa4…`) name the text before the header pass
 
 ---
 
-## Before the header pass
+### Before the header pass
 
 *The report as P11 left it, unchanged but for its headings, one level down.*
 
-## Agreements, draft 26: the report, after the clean pass (P11)
+### Agreements, draft 26: the report, after the clean pass (P11)
 
 *The scribe's session P11, 29 November 2026, to the MOR lead and Nobody, allegedly; rewritten whole. A record of work, not a decision: nothing in it is chosen. Marks: TRACED (to a rule, an audit item or a ledger entry), COUNTED (by the scribe's check script, outside the repository), INFERRED (the scribe's reading). Draft 26 is not merged and not LATEST; draft 25, encoding 2 and `spec/README.md` are untouched. The report as P9 left it is kept below, under "Before the clean pass".*
 
 **The wish** (Nobody, allegedly, 26 November, 16:46): "We need to change the current wish to updating the core after the findings". **His warning** (28 November, 14:06): "This version of agreements is not to be used bare. Big warning needs to be placed on it." "If agreements it’s always a cMIP"
 
-### In plain words
+#### In plain words
 
 A fresh reader (Fable 5.1, pull request 392) audited draft 26 item by item and found a small core inside a large coat. P11 applied every verdict, as his answers of 29 November and the MOR lead's leans correct them. The coat left: the legs of a sequence and the stories of selling, paying, reporting and contesting go to the cMIPs the Dubsar Suite builds; the receiver and the Control socket go to Money; the data socket and the report go to the MICS's report block; modules go to Development; the explaining goes to the companion. The pin and "in force" are gone from the core's words: the core now answers **valid**, naming the cMIP or the default, for every check it makes under a socket, and **shown** or **not shown** for what the acts alone establish. `in_force` and K2 are renamed `completion`, with no key changed. The guarantees stay whole: who signed, what names what, a fork, the stated where, an anchoring, the unknown party's protection. Draft 26 went from 416 lines to 292, and from 25,579 words to 14,087. One knot of verdicts could not be applied (the spot's sorts) and is listed. The text is ready for the Dubsar Suite's second test, once the MOR lead has read the questions below.
 
-### What the clean pass changed
+#### What the clean pass changed
 
 *By the audit's 196 items (its section 1), as applied (COUNTED from the scribe's item list; INFERRED where his answers and the leans move an item from one verdict to another).*
 
@@ -182,7 +471,7 @@ Beside the items, by his words and the leans (TRACED): the pin, every sentence o
 | `encoding-3.md` | 557 lines, 14,502 words | 579 lines, 16,027 words |
 | `draft-26-companion.md` | 2,837 lines, 103,186 words | 3,653 lines, 123,747 words |
 
-### What left the core, and where
+#### What left the core, and where
 
 *One row per destination; every item, with its text, is in the companion, "What left the core on 29 November, and where it went".*
 
@@ -195,7 +484,7 @@ Beside the items, by his words and the leans (TRACED): the pin, every sentence o
 | The companion | grammar rule (3), constitution, executive, judicial (38), buyer (39), offer (40), succession (43), standing obligation (51), 5.6.5 (141), 5.6.6 (142), and the explaining every cut left behind |
 | Deleted | the set of acts (15, 81), vow (20), work (33), shares (34), service and deal (35), chain (41), pin (53), in force (54), rival (56), `agreement` on a Statement (99), `answers` (106), 5.1.5 (120), 5.4.2 (127), 5.5.6 (136), 5.8.4 (148), 5.12.7 (175), 5.13.5 (182), the keeper and clock sentence of §6 (195), "Standing" (196); with them four entries of §7 |
 
-### For the Dubsar Suite
+#### For the Dubsar Suite
 
 *The cMIP questions the moved items leave, one line each, for the second test (INFERRED from each item's text; the companion quotes it).*
 
@@ -213,7 +502,7 @@ Beside the items, by his words and the leans (TRACED): the pin, every sentence o
 12. **A judge** (5.3.2): a cMIP that reads a judge's decision, with `authors` as an input.
 13. **The band and the venue** (his 01:21–01:29; the stranger's question 2): an agreement that is a party to another, and an ending condition that protects the other side; under the default of 5.5.2(e), an ended party agreement can leave the other unable to end.
 
-### For the other texts
+#### For the other texts
 
 *Listed for each text's review, with where it would sit; nothing written in those texts (TRACED to their LATEST drafts by `spec/README.md`, for what they hold now).*
 
@@ -222,7 +511,7 @@ Beside the items, by his words and the leans (TRACED): the pin, every sentence o
 - **Development** (draft 12 holds modules): module and rule (5, 7), the modules table (194), and the form in which a cMIP declares what it needs (5.8.6, lean 11), cited from draft 26's §2 and §7.
 - **Envelopes**: nothing moved to it. 5.11.9's baker contest touches its baker's rights, listed for the Dubsar Suite (line 8).
 
-### For the header
+#### For the header
 
 *Stage 3: each field marked "(may be the header's: see Development)" in draft 26's §4 and encoding 3, nothing else changed; for the header's research session (his concept, `docs/lead/notes/2026-11-27-header-concept-for-development.md`; "The header's form is the MICS's", 27 November, 23:40; "Every act links to a text", 23:18–23:19).*
 
@@ -230,7 +519,7 @@ Beside the items, by his words and the leans (TRACED): the pin, every sentence o
 - **Statement** (4): `terms`, `kind` (a K7 socket), `relies_on`, `settlement` (the money pointer): keys 1, 2, 8, 9.
 - Not marked, for the session to weigh: `clock` (key 9), not in his list; `previous`, a signer's own line.
 
-### What needs a choice
+#### What needs a choice
 
 *For the MOR lead, one batch, each with the scribe's lean (INFERRED). None for Nobody, allegedly: every point below is a reading of the audit, the leans or the text, and any that turns out to be his is the lead's to bring him, one at a time.*
 
@@ -247,7 +536,7 @@ Beside the items, by his words and the leans (TRACED): the pin, every sentence o
 11. **The standing check's human words** (below). *Lean*: translated in the next pass, his words kept where they are his.
 12. **Encoding 3 against draft 26.** E20 still requires a Statement's key 0 (`agreement`), which draft 26's §4 no longer gives, so an act written to encoding 3 is "not an Agreements act" by draft 26's §4 opening. *Lean*: the codemeister retires key 0 (open items 16 and 19).
 
-### The check
+#### The check
 
 *COUNTED by the scribe's script (outside the repository), every line passing or each failure explained.*
 
@@ -283,13 +572,13 @@ Beside the items, by his words and the leans (TRACED): the pin, every sentence o
 
 **Fixed, needing no choice** (from the stranger): 5.5.5's "settled by its own rules" read "resolved" (a fork is resolved, 5.12.4; "settle" clashed with **Settlement**); 5.10.7's "the assent that rests on" read "the assent it rests on"; 5.8.6's "So are Terms that do not supply…", which could attach to "wait", read "… are **invalid** as well". With them, three uses of "person" translated "signer" (the audit's section 2): the `for` and `under` rows, and 5.12.5.
 
-### What waits on the codemeister
+#### What waits on the codemeister
 
 - **`completion`, renamed** (encoding 3, open item 20): key 6 unchanged; the library's `in_force` names are the codemeister's to change or keep. No code is changed here.
 - **Fields and values no rule now uses** (open item 19): Terms keys 10, 14, 15, 16; a Statement's keys 0 and 7; power sort 2 and kind 2; the set of acts; case 4 and the receiver's note; E23's "same agreement" by key 0; E7's defaults for `data` and `control`. With open items 14 to 18, as before.
 - **The hashes**, below, to check with the same binary.
 
-### The hashes
+#### The hashes
 
 Of the final `draft-26.md` as P11 left it, computed last, after every other edit of it:
 - E2's tagged hash, `SPEC_DRAFT_26`: `55f509596d03fb6648022645ceb2effac5acb6df6c824234e0ab03d31de744df`, by the core library's `Spec::mir_file_hash`, run from a scratch crate on the file (the same binary gives P9's `76cc16a4…` on the file as P9 left it).
@@ -299,17 +588,17 @@ P9's values (`76cc16a4…`, `d9b9b2fb…`) name the text before the clean pass.
 
 ---
 
-### Before the clean pass
+#### Before the clean pass
 
 *The report as P9 left it, unchanged but for its headings, one level down.*
 
-### Agreements, draft 26: the report, after P9, on the model of 28 November
+#### Agreements, draft 26: the report, after P9, on the model of 28 November
 
 *The scribe's session P8, 28 November 2026, to the MOR lead and Nobody, allegedly; rewritten whole in N1's shape. A record of work, not a decision: nothing in it is chosen. Marks: TRACED (to a rule or a ledger entry), COUNTED (by the scribe's check script, outside the repository), INFERRED (the scribe's reading). Draft 26 is not merged and not LATEST; draft 25, encoding 2 and `spec/README.md` are untouched. The report as P7 left it is kept below, under "Before P8".*
 
 **The wish** (Nobody, allegedly, 26 November, 16:46): "We need to change the current wish to updating the core after the findings". **His warning** (28 November, 14:06): "This version of agreements is not to be used bare. Big warning needs to be placed on it." "If agreements it’s always a cMIP"
 
-#### What P9 changed
+##### What P9 changed
 
 *The scribe's session P9, 28 November 2026, after P8, on the same branch. A record of work, not a decision. Each edit is marked with its source: **his** (his words, read whole in `docs/decisions.md` on main) or **the lead's** (the MOR lead's line or answer, to check). The words written are the scribe's, to check.*
 
@@ -339,7 +628,7 @@ P9's values (`76cc16a4…`, `d9b9b2fb…`) name the text before the clean pass.
 
 **The stranger.** A subagent that had seen neither the ledger nor the prompt read draft-26.md alone. (1) No ending condition named; Ana and Ben sign a pointer, Carla nothing: **not shown** as ended, never not valid, checked under the default, "by default" (5.5.2(e)); T2 in force among Ana and Ben, T1 goes on (5.5.4). (2) A named cMIP Q says yes; all three sign; T2 in force: **valid**, checked under Q, named, as shown (5.5.2(d)); without Q, **unchecked** (5.5.2(g)). It found two faults P9's words made, both fixed (5.5.4 had said "valid or not valid" where 5.5.2(e) says never not valid; 5.5.2(e) named the default only for valid; 5.5.2(a) handed the condition assents to Terms not yet in force). One more is listed below (5).
 
-#### What P8 changed
+##### What P8 changed
 
 **In plain words.** Draft 26 was written for agreements with versions. Nobody, allegedly, dropped them on 28 November. Now an agreement has one set of Terms, which nothing replaces. It lives until its ending condition is met: by signatures, or by anything the bytes can check, a clock among them. Any change is that end plus a new agreement. The new agreement's Terms may carry a closing pointer saying the old one is no longer valid and that it once existed. The pointer closes the old one only where its signatures meet the old one's ending condition.
 
@@ -379,11 +668,11 @@ Standing from 26 and 27 November, carried where the model leaves them: "Protect 
 
 **The files.** Draft 26 rewritten in §0 to §7, its head line and §0's bold warning kept as they stand. Encoding 3: rule citations and quotations brought to draft 26; no byte changed; the fields no rule now uses kept as open items 16 and 17; the closing pointer's field open item 14; a kind that ends an agreement, item 18. The companion: 3.3, 4.6, 4.7, §5's first entry, 6.17, 7.3, §8 (the 39 scenarios) and §9 (the trace) written on the model; every withdrawn reading in 6.1 to 6.16 marked withdrawn, not deleted (27 rows, by keyword: INFERRED, to check); the parts as P7 left them kept between marks, and the scenarios and the trace as P7 left them moved to 11.7 and 11.8. `draft-26-trace.md` is untouched: P8's trace is the companion's §9 and this report.
 
-#### What each vector needs
+##### What each vector needs
 
 *For the codemeister: one row per scenario of the companion, then one per step of the freeze test suite v38 (`spec/03-MOR-freeze-test-suite-v38.md` on `claude/freeze-suite-v38-rewrite-n7xipv`) whose step names its cMIPs, or that v38 lists as the core's alone. The rule column maps each ledger heading, each of the MOR lead's readings and each guarantee the step names to draft 26's rule (INFERRED, by the scribe's table in the companion's §9.1); the cMIPs are the step's **Runs on**, stand-ins by v38's names; the guarantee is the step's **Beneath**; the answer words are those the step's own words use (COUNTED; which case each answers is the step's). "A test cMIP" is one v38 names no stand-in for. No vector is changed, and nothing here is code.*
 
-##### The companion's scenarios
+###### The companion's scenarios
 
 | Scenario | Rule of draft 26 it tests | cMIPs it runs on | The guarantee beneath | Expected answer |
 |---|---|---|---|---|
@@ -427,7 +716,7 @@ Standing from 26 and 27 November, carried where the model leaves them: "Protect 
 | 8.38 | 5.8.3, 5.5.3 | `stand-in: two of three keepers`, K9; in the variant, `stand-in: ordered keeper record` | the stated where | as the scenario says |
 | 8.39 | 5.5.2(e), 5.5.4, 5.5.3, 5.10.6 | R's K5 cMIP (a test cMIP); `stand-in: open obligation check` | the stated where; the unknown party's protection; who signed | **ended**, **not shown**, **unchecked** |
 
-##### The steps of v38
+###### The steps of v38
 
 | v38 step | Rule of draft 26 it tests | cMIPs it runs on | The guarantee beneath | Answer words |
 |---|---|---|---|---|
@@ -597,7 +886,7 @@ Standing from 26 and 27 November, carried where the model leaves them: "Protect 
 | 9.4 | 5.5.3, 5.12.1, 5.6.1, 5.10.6 | `cmip-collective-control`; `stand-in: words of sale`; `stand-in: open obligation check` | who signed; the unknown party's protection | **unchecked**, **fork**, **ended** |
 | 9.6 | 5.5.2, 5.5.3, 5.6.1, 5.5.5 | `stand-in: words of sale` | who signed; a fork | **unchecked**, **fork**, **shown** |
 
-#### What needs a choice, for Nobody, allegedly
+##### What needs a choice, for Nobody, allegedly
 
 *Each short; none chosen. His first; then the questions for the MOR lead, each with the scribe's lean; then the lead's readings P8 wrote, for him to check.*
 
@@ -629,13 +918,13 @@ Standing from 26 and 27 November, carried where the model leaves them: "Protect 
 
 **The lead's readings P8 wrote, for him to check.** The model of 10:25; which naming closes (09:08, with A1's withdrawal); A1, A2, A6, A8, A9 (a cost); B3, B5, B10, B11, B12, B15, B18, B20, B21; answers 1, 2, 7, 9, 13, 14, 16, 17, 24 as corrected; the sixth attack's readings as listed above; P7's three; the guarantees of 13:58; the reading of 10:20 ("not yet anchored"). Each is in the companion's 6.17 with its rule.
 
-#### What waits on the codemeister
+##### What waits on the codemeister
 
 - Encoding 3's open items: 1 to 3 (the set's label, joining, rule), 7 (a keeper's identifier), 11 (case 8), 13 (Text's rules on `body`), 14 (**the closing pointer's field**: its name and key; draft 26 calls it `closing_pointer`), 15 (the keepers' cMIP's key), 16 (the fields no rule now uses: Terms keys 0, 1, 17, 18, sort 4, a Statement's key 0), 17 (three notes resting on no rule), 18 (a K7 kind that ends an agreement: no byte).
 - The vectors: none changed; each row of "What each vector needs" names the rule, the cMIPs and the answer word; the test cMIPs v38 names no stand-in for (a spot's K5, a power's K3, a K7 kind, a K1 that declares a clock) are to be named.
 - `SPEC_DRAFT_26`: to check, below.
 
-#### The counts
+##### The counts
 
 COUNTED.
 - **Draft 26** (P9): 67 numbered rules; 77 entries in §3, each word defined once (**Valid** moved from §3.3 to §3.6); 9 tasks; 9 open values (§7). 416 lines, 138,725 bytes. 7 numbered rules touched by P9.
@@ -645,7 +934,7 @@ COUNTED.
 - **His words**: every quotation carrying his typing in the parts P8 wrote found word for word in the ledger.
 - **Scenarios**: 39 rewritten; v38 steps in "What each vector needs": 165.
 
-#### The check
+##### The check
 
 **P9.** P8's script is outside the repository and was not at hand; the scribe's script of P9, outside the repository, ran the same lines on the four files, and compared every quotation in encoding 3 and the companion against draft 26 as P8 left it and as P9 left it:
 
@@ -685,7 +974,7 @@ The quotations the last line does not find are headings of this report ("What wa
 
 **The stranger's reading.** A subagent that had seen neither the ledger nor the prompt read draft-26.md alone. (1) The deal of three, two of three, a pointer by Ana and Ben: **valid** (5.5.4, 5.5.2(d)), as shown; Cy bound by the ending (5.6.1(c)) and not by the new Terms; without K4's cMIP, **unchecked** (5.5.2(g)); K4's the valid, the grammar's the rest. (2) The seller's pointer with Bea's filling open: ended, **valid** by default; dissolved **not shown**; her filling **shown**, how long K1's, per clock; a new assent **not shown**; a payment read under the words (5.5.3, 5.10.5 to 5.10.8). (3) X a party with Ana: X ends only where Ana also signs (5.5.6). (4) A clock not yet anchored: **not shown**, "not yet anchored" (5.8.5); invalid only where a named cMIP's declared need is not supplied (5.8.6). Its five sentences: 5.5.5's "Each such choice of acts is read whole…" (rewritten); 5.5.6's sentence (5.5.2(d) and §3.3 **Valid** now point to it; what is signed listed, 6); 5.5.3's "It MAY take a new commitment…" (listed, 4); 5.4.5's counter signatures naming each other (listed, 9); 5.8.6's "refused" (now said to be **invalid** where the bytes show it).
 
-#### The hashes
+##### The hashes
 
 **P9.** Of the final `draft-26.md` as P9 left it, computed last, after every other edit of it:
 - E2's tagged hash, `SPEC_DRAFT_26`: `76cc16a45813ac1c50ebbf1bfa60c0c14265b39e8cded84fa01454280466557b`, by the core library's `Spec::mir_file_hash`, run from a scratch crate on the file (the same binary gives P8's `a20fcbf1…` on the file as P8 left it).
@@ -699,7 +988,7 @@ P7's values (`eb8bfb87…`, `afadb7d5…`) name the text before P8.
 
 ---
 
-#### Before P8
+##### Before P8
 
 *The report as P7 left it, kept, not rewritten; its counts, hashes and quotations are of draft 26 before P8.*
 
@@ -707,7 +996,7 @@ P7's values (`eb8bfb87…`, `afadb7d5…`) name the text before P8.
 
 **The wish** (Nobody, allegedly, 26 November, 16:46): "We need to change the current wish to updating the core after the findings". On the order (27 November, 14:53): "We finish this rewrite of agreements, then we turn our attention to money, and after that we’ll tackle development."
 
-##### What P7 changed
+###### What P7 changed
 
 **In plain words.** He has made the keepers' socket his (27 November, 23:52, to 28 November, 00:00): by default every keeper named must show an act, so that each checks the others, which he calls cross verification; a cMIP in its own socket beside the keeper list lifts that. P6 had written it as the lead's reading; it is now marked his, and draft 26's words already said it. The lead's four lines of 23:55 are written in, each the lead's, to check: a keeper's record the verifier does not hold makes the answer unchecked; a keeper's signed record counts wherever a copy is held, for every answer about order, and what it signed stands when it stops; the keepers named with an answer are those that counted, the others named as not showing it; a keeper whose two signed answers contradict each other counts as one not showing the act, its contradiction shown. The socket's bytes stay open, for the codemeister.
 
@@ -715,7 +1004,7 @@ P7's values (`eb8bfb87…`, `afadb7d5…`) name the text before P8.
 
 **The lead's 23:55** (TRACED, the note's "P6's four lines, 23:55"): 1, §3.6 **Unchecked** (P7-1); 2, 5.8.4, with a pointer in 5.10.6 (P7-5, P7-6); 3, 5.5.3 and 5.8.4 (P7-2, P7-5); 4, 5.8.3 (P7-4). COUNTED: 6 edits to draft 26; 24 to the companion (scenarios 8.22, 8.28, 8.37 to 8.39 re-read, a variant each in 8.37 and 8.38) and the hash; 5 to encoding 3 and the hash (the trace, P7).
 
-##### What P6 changed
+###### What P6 changed
 
 **In plain words.** He said that how many of the keepers an agreement names must show an act is the agreement's own choice, made through a cMIP: two of two to check that neither cheats, two of three to go on when one dies. With no such cMIP, every keeper named is needed, as before. A buyer's filling under an agreement whose keeper died stands where a copy of the keeper's signed record shows it; with no copy held, the answer is "I don't know" (unchecked); no one is told to keep a copy. The clone of 21:42 is the new agreement of 22:36. Where that cMIP is named, beside the keeper list, is the lead's reading, to check; its bytes are left to the codemeister. (*His* since 23:52 to 00:00: P7, above.)
 
@@ -727,7 +1016,7 @@ P7's values (`eb8bfb87…`, `afadb7d5…`) name the text before P8.
 
 Also, on the lead's 23:22: 1, 5.5.7(c), with a pointer in 5.5.5(c) (P6-11, P6-13); 2, 5.5.5(d) and 5.8.3 (P6-12, P6-16, P6-24); 3, the companion's 6.16 (21:45's answer 2 marked withdrawn), nothing left in the text; 4, §7 (P6-23). COUNTED: 24 edits to draft 26; 37 to the companion (13 rows of section 9 and one of 9.4 among them; scenarios 8.4, 8.22, 8.28, 8.30, 8.31 re-read or rewritten in part, 8.37 to 8.39 new); 8 to encoding 3, and the hash (the trace, P6).
 
-##### What P5 changed
+###### What P5 changed
 
 **In plain words.** He said that an update the keeper never showed is no update, that a dead keeper leaves the agreement where it stood and what its parties do next is a new agreement, and that no rule is written for a case the other rules already settle. So the way out by the parties' own acts, keeper or not, is gone again. Where Terms name keepers, the keepers order every act; where they name none, the acts naming one another do. An agreement whose keepers fall silent stays as they left it, and a buyer's filling under it stands as they showed it. Draft 26, encoding 3 and the companion say so, partly on the lead's readings of 22:45, to check.
 
@@ -739,7 +1028,7 @@ Also, on the lead's 23:22: 1, 5.5.7(c), with a pointer in 5.5.5(c) (P6-11, P6-13
 
 Also, on the lead's answers of 22:30 that still stand: 1, §3.2 **Unknown party**, §3.3 **Apply**, 5.5.7(f), 5.10.6, 5.10.8 (P5-6, P5-7, P5-19, P5-23, P5-24); 2, 5.1.2 (P5-8); 4, 5.4.1, checked, no change. Mechanical: draft 26's head names draft 25's branch (P5-1). COUNTED: 27 edits to draft 26; 26 to the companion's text, 18 table rows of its section 9, and five scenarios rewritten in part (8.28, 8.30, 8.31, 8.32, 8.36); 5 to encoding 3 and the hash (the trace, P5).
 
-##### What wave five changed
+###### What wave five changed
 
 *As P3 wrote it; where P5 changed a rule below, it is marked "(P5)".*
 
@@ -756,7 +1045,7 @@ Also, on the lead's answers of 22:30 that still stand: 1, §3.2 **Unknown party*
 
 **The wording splits.** Fable's ten (its section 1): 1.1, his 20:50, as the lead reads it, to check; 1.2, 1.3, 1.5 to 1.8, one reading each, P1's, to check; 1.4 P1's reading, to check; 1.9 a reading in encoding 3, P2's, to check; 1.10, its three listed parts written on the lead's readings 6 and 10, to check. The scribe's nineteen lines of P1 and N1's nine wordings: each now one reading, by the note's rows 8 to 19 (below), but N1's fifteen lines the note does not reach (listed).
 
-##### In plain words
+###### In plain words
 
 *As draft 26 now says, partly on the lead's readings (below), to check; item 5 rewritten by P5, and again by P6.*
 
@@ -769,7 +1058,7 @@ Also, on the lead's answers of 22:30 that still stand: 1, §3.2 **Unknown party*
 7. Someone who joins later through a role keeps exactly what the version they signed gave, on that version's clock; no update reaches them, and nobody can act for them but under a power they gave in a Statement of their own.
 8. An act signed for someone else under a power binds the one who gave the power, not the one who signed.
 
-##### The files
+###### The files
 
 COUNTED (`wc -lc`, the final files on `claude/draft-26-outline-vbtvu7`, after P7):
 
@@ -787,7 +1076,7 @@ COUNTED (`wc -lc`, the final files on `claude/draft-26-outline-vbtvu7`, after P7
 
 Computed by P7, after every other edit of the file. The first names the text, as encoding 3's E2 has it. Both are written, each named, in encoding 3's E2 and the companion's head. P6's values (`eff0648f…`, `5d63d56f…`) name the text before P7; P5's (`783f6821…`, `a0ee4064…`) the text before P6. P3's values (`60c0b84e…`, `c770b324…`) name the text before P5; N1's (`04bae25c…`, `09ba9ce5…`) the text before wave five.
 
-##### The counts
+###### The counts
 
 COUNTED unless marked.
 - **Rules of draft 26**: 68 numbered and 33 lettered clauses, 32 headings; 9 tasks, 7 modules, 8 open values (§7). Unchanged by wave five and by P5; P6 added the task K9 and two open values; unchanged by P7.
@@ -797,7 +1086,7 @@ COUNTED unless marked.
 - **Edits of wave five**: P1, 62 to draft 26; P2, 30 to encoding 3 and the companion's sections; P3, 47 to draft 26, 15 to encoding 3, 33 and 22 table rows to the companion; P5, 27 to draft 26, 5 to encoding 3, 26 and 18 table rows to the companion, with five scenarios rewritten in part; P6, 24 to draft 26, 8 to encoding 3, 37 to the companion, with three scenarios new; P7, 6 to draft 26, 5 to encoding 3, 24 to the companion, each with the hash, with five scenarios re-read and two variants new.
 - **Scenarios**: 39 (8.1 to 8.39; 8.37 to 8.39 by P6); vectors named from 8.22 onward: 8.22 to 8.36; after P5, 8.28's fourth waits on encoding 3's item 14 (below).
 
-##### What the check found and fixed
+###### What the check found and fixed
 
 **P7's check** (six checks, by script, on the touched rules and their quotations; each in the trace under P7). References: none bad (draft 26, 1078; the 175 in every line P7 wrote). Words: nothing defined twice (67 heads, as P6 left them); no word added; "cross verification" and a keeper's death are not draft 26's words. Only rules in §4 to §7. Quotations: one brought to the words in the companion (section 3's 5.10.6), one kept labelled in this report (P6's line on 5.8.3). His words: 242 spans, 240 in the ledger word for word, the other 2 descriptions of checks. Nothing forbidden. No stranger this time.
 
@@ -822,7 +1111,7 @@ COUNTED unless marked.
 
 **The stranger** (one subagent, draft 26 alone). Its four answers matched the text. The three cases: (1) the seller's act for Ana under a power written into the offer is not her signature, and V3 does not change what her filling earned; she could have given the power by a Statement of her own while V1 was in force (90%, 70%). (2) With the keeper dead, a version all three sign, each after the others, is **in force**, **as shown**; one two of three sign under a named condition is **valid** and **not shown** as in force, and a fresh version all three sign beside it risks a fork (85%, 80%). (3) A known party's own filling is no unknown party's, and the update binds him; whether it reaches what the filling earned has "no single answer" (55%). The five sentences it understood least: 5.5.4(a)'s "no choice of acts enough for L to pass O's gate avoids an act so shown. Each such choice is read whole"; 5.5.1(b)'s "It is shown after them where it, or an act that put it through the gate, is" (fixed, its pronouns named); 5.12.2's "signed by all the parties that needed to sign it"; 5.6.1(b)'s Statement (which field names the grantee); 5.10.8's "anchoring of the purchase". The rest is listed below.
 
-##### What needs a choice, for Nobody, allegedly
+###### What needs a choice, for Nobody, allegedly
 
 One line each; nothing chosen. Where a reading of the lead's now answers a line, it is in the table after this one, for him to check.
 
@@ -871,7 +1160,7 @@ One line each; nothing chosen. Where a reading of the lead's now answers a line,
 - 5.5.4(a)'s "Each such choice is read whole" and 5.12.2's "signed by all the parties that needed to sign it" (the stranger).
 - `draft-25.md`, named in the head as beside it, is not on this branch or on main; the pull request names its branch, `claude/agreements-clean-1-hahuwn`. *Fixed* (P5-1, the lead's mechanical find of 22:30): the head names the branch and pull request 183.
 
-##### The MOR lead's readings, for him to check
+###### The MOR lead's readings, for him to check
 
 Every reading of 20:41, 20:55 and 21:45 carried into draft 26 by P3, of 22:30 and 22:45 carried by P5, of 23:22 and 23:33 carried by P6, and of 23:55 carried by P7, one line each, with the rule it changed; each is the lead's reading, not a decision of Nobody, allegedly; two rest on his words, as marked. The notes are `docs/lead/notes/2026-11-27-readings-for-p2.md` on main. Rows marked *Withdrawn* stay as the record; the entry that withdrew each is named.
 
@@ -948,11 +1237,11 @@ Every reading of 20:41, 20:55 and 21:45 carried into draft 26 by P3, of 22:30 an
 
 P5 has no new question for him: the two lines marked for him above are to check. *Answered* by his 23:22–23:32 (P6, above). P6 has no new question for him; the socket for the keepers' cMIP is the lead's reading, for him to check. *Answered* by his 23:52 to 00:00 (P7, above). P7 has no new question for him; the lead's four lines of 23:55 are for him to check.
 
-##### What waits on the codemeister
+###### What waits on the codemeister
 
 Encoding 3's section 11, as P2 left it and P3 kept: open, 1 the set's label, 2 how a set's members are joined (and the empty set), 3 where the set's rule stands, 7 what a keeper's identifier is the hash of, 11 how a cMIP's declared needs are read for case 8, 13 whether the checker applies Text's own rules, 14 which field of a first act names an earlier agreement (P5, the lead's 22:45, 3; now in draft 26's §7), 15 the keepers' cMIP: where it is named, its key, what it is asked (P6; the socket his since 23:52 to 00:00, its bytes open, P7); read as the lead's, 4, 5, 6, 8, 10; 9, which the lead reads as met by 5.2.2, to check; 12 `SPEC_DRAFT_26`, computed again by P3 and by P5, for him to check. Also `TEXT`'s values (E25). The vectors the scenarios name, none written: 8.22 to 8.26 (wave four); 8.27 to 8.29 (on his words of 18:39 to 18:51); 8.4's variant (**not shown**, per keeper, K2 named); 8.28's four, rewritten by P5 (the live keeper; the dead keeper, no update and no fork; the new first act W1, no update and no fork; the filling as the keeper showed it), the last waiting on encoding 3's item 14 for W1's field; 8.30 (**not shown** as a replacement, per keeper); 8.31 (**not shown**, per keeper); 8.32 (no update, no fork, per keeper; two variants); 8.33 to 8.35, writable on the text, which rests on the lead's readings, to check; 8.36, now writable (P5); 8.37 and 8.39, writable (P6); 8.38, waiting on item 15; 8.14's set vectors waiting on items 1 and 2.
 
-##### What draft 26 hands to other texts
+###### What draft 26 hands to other texts
 
 In full in the companion's last section, "What draft 26 hands to other texts"; wave five adds the table below and nothing to the four lists but what P2 checked.
 - **The MICS**: the thirteen rules of how a reader answers and reads across legs, the report block, and the evidence-and-accounting line.
@@ -960,7 +1249,7 @@ In full in the companion's last section, "What draft 26 hands to other texts"; w
 - **Identity**: rule 34 and the keeper's record; the pair to renumber; a key change continuing the signer's line.
 - **Development**: how a cMIP declares what it needs (in its own published text); N9's and N10's client halves; the client duty of 5.12.9; the common cMIPs; "A specification is a Text act, named by its id".
 
-###### The 26 rules that moved, for the Dubsar Suite lead's rereads
+####### The 26 rules that moved, for the Dubsar Suite lead's rereads
 
 Copied from the companion's last section (P2's; the pointer column is the scribe's search, INFERRED).
 
@@ -993,7 +1282,7 @@ Copied from the companion's last section (P2's; the pointer column is the scribe
 | G14.5(c) | A client may rank | Envelopes | A client MAY rank such bakes for its person, by knots or an anchoring; the ranking is the client's. | none |
 | G14.5(d) | Judging is a cMIP's, or an arbiter's | Envelopes | Which bake has the better claim needs judgment: a cMIP's or a named judge's, reported with whoever it rests on. | 5.11.9 (a baker may contest) |
 
-##### The MOR lead's readings, by time
+###### The MOR lead's readings, by time
 
 All of 27 November, given to the scribe; each with the rules it shaped and the other reading, in the companion's section 6.
 - On the brief's heaviest items: 6.1. The lines that say more than his words: 6.2. The outline's held rules: 6.3.
