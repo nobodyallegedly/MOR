@@ -1,0 +1,5918 @@
+{
+ "cmip": "party-agreement-payouts",
+ "title": "Payouts to a party that is an agreement, draft 1",
+ "built_on": "Agreements draft 26, PR 292, commit 6b058a9a32779b3837348fed0c8c662c392df2d0, tagged hash c60cc43f559f675b24413ae6d6be08b32248c5218878af71a8522fbb8ef32a7d: a draft, not a frozen core. Agreements is not to be used bare (draft 26, section 0).",
+ "no_bytes": "No bytes. Acts are written in draft 26's field names (section 4), and Money acts in Money draft 14's field names as the stand-ins S4 and S5 read them (Receipt: signer, payee, payer, amount, fulfils; Claim: signer, payee, amount, fulfils), with only the fields these rules read. Encoding 3 leaves open the key of the closing pointer (open item 14), of the keepers' cMIP (15) and of the price (21): no case depends on a key. cMIPs and K7 kinds are named by working names, not spec hashes (stand-ins/spec-hash.md).",
+ "identities": "Every identity is a made-up test name (test-venue, test-xa, test-esc ...); agreement roots and act ids are labels (deal, agr-band, rel-v ...). No real identity, key, relay or money.",
+ "model": {
+  "acts": "Terms: id, signer, parties, authors (positions from 0, encoding 3 E13), previous, body {words, cmip, params}, and where present condition, amount {unit, value} (stand-in S1), closing_pointer. The deal's body params are this cMIP's parameters. Statement: id, signer, terms, kind {cmip, params} (a K7 kind), content, previous, and where present for, under, relies_on.",
+  "given": "What this cMIP is given and does not compute: complete[Terms id] (K2 or 5.4.1; absent: valid); ended[root] (that agreement's K4 answer: valid = ended; absent or not valid or not shown = not ended, as shown; unchecked); k1_parts[root].receiver (the receiver a party agreement's own K1 cMIP gives as a part for machines, stand-ins S6 and S7; root absent: the verifier lacks that cMIP); kinds_held (the K7 kinds' cMIPs held); agreement_signature[act id] (5.1.2's answer for an act made for an agreement); after_ending[act id] (roots whose ending the act is shown after, 5.13.4); forked_tips (5.7.2); rests_on_set_aside (5.12.6); verification[act id] (stand-in S4, Money rule 8; absent: valid); rail_fee[act id] (Money rule 21); fillings (unknown parties' fillings answered valid by their K5 cMIP); cmip_held (false: the verifier lacks this cMIP).",
+  "ask": "{terms, due} and one of: payee (who is paid for this due), pay (to whom the payer pays it now), released (whether its held sum is released, and to whom), goes (where its held or owed sum goes now), payout: act id (whether that Money act is a payment of the due under this cMIP).",
+  "expect": "answer (a word of draft 26, 3.6), checked_under (this cMIP), rule (PA-R1 to PA-R14), and where given: qualifier (as shown, disputed), to (the identity paid), fillings_not_reached."
+ },
+ "cases": [
+  {
+   "id": "PA-01",
+   "rules": [
+    "PA-R2"
+   ],
+   "about": "The deal names the band by its root as receiver; the band's own words (its K1 cMIP's part) name test-xa, one of its signers: the payee is test-xa's pointer (S7).",
+   "point": "2",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "payee": true
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R2",
+    "to": "test-xa"
+   }
+  },
+  {
+   "id": "PA-02",
+   "rules": [
+    "PA-R2"
+   ],
+   "about": "The band's Terms are not held.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "payee": true
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R2"
+   }
+  },
+  {
+   "id": "PA-03",
+   "rules": [
+    "PA-R2"
+   ],
+   "about": "The verifier lacks the band's K1 cMIP, so it cannot read whom the band's words name as receiver.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {},
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "payee": true
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R2"
+   }
+  },
+  {
+   "id": "PA-04",
+   "rules": [
+    "PA-R2"
+   ],
+   "about": "The band's words name as receiver another agreement (a label): one level only (S7).",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "agreement": "agr-label"
+      }
+     }
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "payee": true
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R2"
+   }
+  },
+  {
+   "id": "PA-05",
+   "rules": [
+    "PA-R2"
+   ],
+   "about": "The band's words name no receiver: the bytes show there is no payee.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {}
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "payee": true
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R2"
+   }
+  },
+  {
+   "id": "PA-06",
+   "rules": [
+    "PA-R1"
+   ],
+   "about": "The deal's parameters name as receiver an agreement that is not one of its parties.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-other"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "payee": true
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R1"
+   }
+  },
+  {
+   "id": "PA-07",
+   "rules": [
+    "PA-R1"
+   ],
+   "about": "The dues sum to 900 while the deal's price is 1000 (5.9.2: held once).",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 900
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R1"
+   }
+  },
+  {
+   "id": "PA-08",
+   "rules": [
+    "PA-R3"
+   ],
+   "about": "Point 1: the venue has signed the deal; the band has not yet signed by its own signature, so the deal is not shown complete.",
+   "point": "1",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "complete": {
+     "deal": "not shown"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R3",
+    "qualifier": "as shown"
+   }
+  },
+  {
+   "id": "PA-09",
+   "rules": [
+    "PA-R3"
+   ],
+   "about": "Point 1: the deal is complete; the fee is due on a 'performed' Statement signed by the venue, not yet held.",
+   "point": "1",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": {
+          "kind": "performed-kind",
+          "by": [
+           0
+          ]
+         }
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "kinds_held": [
+     "performed-kind"
+    ]
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R3",
+    "qualifier": "as shown"
+   }
+  },
+  {
+   "id": "PA-10",
+   "rules": [
+    "PA-R3"
+   ],
+   "about": "The verifier lacks the 'performed' kind's cMIP.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": {
+          "kind": "performed-kind",
+          "by": [
+           0
+          ]
+         }
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "perf-1",
+     "act": "Statement",
+     "signer": "test-venue",
+     "terms": "deal",
+     "kind": {
+      "cmip": "performed-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee"
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R3"
+   }
+  },
+  {
+   "id": "PA-11",
+   "rules": [
+    "PA-R3"
+   ],
+   "about": "The completion is unchecked (the deal's K2 cMIP is not held).",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "complete": {
+     "deal": "unchecked"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R3"
+   }
+  },
+  {
+   "id": "PA-12",
+   "rules": [
+    "PA-R6"
+   ],
+   "about": "Point 2: the concert played, the venue signs 'performed'; the band's condition is one the venue accepts; the band not ended, as shown: pay test-xa.",
+   "point": "2",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": {
+          "kind": "performed-kind",
+          "by": [
+           0
+          ]
+         }
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "perf-1",
+     "act": "Statement",
+     "signer": "test-venue",
+     "terms": "deal",
+     "kind": {
+      "cmip": "performed-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee"
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "kinds_held": [
+     "performed-kind"
+    ]
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R6",
+    "qualifier": "as shown",
+    "to": "test-xa"
+   }
+  },
+  {
+   "id": "PA-13",
+   "rules": [
+    "PA-R4"
+   ],
+   "about": "Point 2, the venue's requirement: the band's Terms carry no condition (the default, 5.5.2(e)), not among those the venue accepts: the venue does not pay.",
+   "point": "2",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R4"
+   }
+  },
+  {
+   "id": "PA-14",
+   "rules": [
+    "PA-R6"
+   ],
+   "about": "Point 2: the venue accepts any condition (an empty list): the band's default condition passes.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R6",
+    "qualifier": "as shown",
+    "to": "test-xa"
+   }
+  },
+  {
+   "id": "PA-15",
+   "rules": [
+    "PA-R5"
+   ],
+   "about": "Whether the band has ended is unchecked (the verifier lacks its K4 cMIP).",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "ended": {
+     "agr-band": "unchecked"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R5"
+   }
+  },
+  {
+   "id": "PA-16",
+   "rules": [
+    "PA-R6"
+   ],
+   "about": "Point 2 with a holder: the deal names test-esc, a signer party, as holder; the venue pays the fee into the hold.",
+   "point": "2",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "signer": "test-esc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": 2,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R6",
+    "qualifier": "as shown",
+    "to": "test-esc"
+   }
+  },
+  {
+   "id": "PA-17",
+   "rules": [
+    "PA-R6"
+   ],
+   "about": "The payer holds (no holder named) and nothing is released: the venue does not pay yet.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": null,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R6"
+   }
+  },
+  {
+   "id": "PA-18",
+   "rules": [
+    "PA-R7"
+   ],
+   "about": "Released on signed conditions: the venue signs a release to the payee; the band signs it by its own signature (5.1.2, given valid): released to test-xa.",
+   "point": "2",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "signer": "test-esc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": 2,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "rel-v",
+     "act": "Statement",
+     "signer": "test-venue",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     }
+    },
+    {
+     "id": "rel-a1",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     },
+     "for": "agr-band",
+     "under": "agr-band"
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "kinds_held": [
+     "release-kind"
+    ],
+    "agreement_signature": {
+     "rel-a1": "valid"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "released": true
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R7",
+    "qualifier": "as shown",
+    "to": "test-xa"
+   }
+  },
+  {
+   "id": "PA-19",
+   "rules": [
+    "PA-R7"
+   ],
+   "about": "Only the venue's release is held; the band's may exist.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "signer": "test-esc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": 2,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "rel-v",
+     "act": "Statement",
+     "signer": "test-venue",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "kinds_held": [
+     "release-kind"
+    ]
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "released": true
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R7",
+    "qualifier": "as shown"
+   }
+  },
+  {
+   "id": "PA-20",
+   "rules": [
+    "PA-R7"
+   ],
+   "about": "Two releases of one held fee, each signed in every name, one to the payee, one owed back to the payer, no order shown.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "signer": "test-esc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": 2,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "rel-v",
+     "act": "Statement",
+     "signer": "test-venue",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     }
+    },
+    {
+     "id": "rel-a1",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     },
+     "for": "agr-band",
+     "under": "agr-band"
+    },
+    {
+     "id": "rel-v2",
+     "act": "Statement",
+     "signer": "test-venue",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": "rel-v",
+     "content": {
+      "due": "fee",
+      "to": "payer"
+     }
+    },
+    {
+     "id": "rel-a2",
+     "act": "Statement",
+     "signer": "test-xb",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payer"
+     },
+     "for": "agr-band",
+     "under": "agr-band"
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "kinds_held": [
+     "release-kind"
+    ],
+    "agreement_signature": {
+     "rel-a1": "valid",
+     "rel-a2": "valid"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "released": true
+   },
+   "expect": {
+    "answer": "fork",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R7"
+   }
+  },
+  {
+   "id": "PA-21",
+   "rules": [
+    "PA-R7"
+   ],
+   "about": "The venue's release relies on the band's 'performed' act, which was in a branch later set aside (5.12.6): the release stands, disputed.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "signer": "test-esc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": 2,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "rel-v",
+     "act": "Statement",
+     "signer": "test-venue",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     },
+     "relies_on": [
+      "perf-tip"
+     ]
+    },
+    {
+     "id": "rel-a1",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     },
+     "for": "agr-band",
+     "under": "agr-band"
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "kinds_held": [
+     "release-kind"
+    ],
+    "agreement_signature": {
+     "rel-a1": "valid"
+    },
+    "rests_on_set_aside": [
+     "rel-v"
+    ]
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "released": true
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R7",
+    "qualifier": "disputed",
+    "to": "test-xa"
+   }
+  },
+  {
+   "id": "PA-22",
+   "rules": [
+    "PA-R7"
+   ],
+   "about": "The verifier lacks the release kind's cMIP.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "signer": "test-esc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": 2,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "rel-v",
+     "act": "Statement",
+     "signer": "test-venue",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "released": true
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R7"
+   }
+  },
+  {
+   "id": "PA-23",
+   "rules": [
+    "PA-R7"
+   ],
+   "about": "No hold in the parameters: nothing is held, so nothing is released.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "kinds_held": [
+     "release-kind"
+    ]
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "released": true
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R7"
+   }
+  },
+  {
+   "id": "PA-24",
+   "rules": [
+    "PA-R7"
+   ],
+   "about": "The venue's own line forked: two acts naming the same previous, one of them its release: the tip counts for nothing while the fork stands (5.7.2).",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "signer": "test-esc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": 2,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "rel-v",
+     "act": "Statement",
+     "signer": "test-venue",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     }
+    },
+    {
+     "id": "rel-a1",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     },
+     "for": "agr-band",
+     "under": "agr-band"
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "kinds_held": [
+     "release-kind"
+    ],
+    "agreement_signature": {
+     "rel-a1": "valid"
+    },
+    "forked_tips": [
+     "rel-v"
+    ]
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "released": true
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R7",
+    "qualifier": "as shown"
+   }
+  },
+  {
+   "id": "PA-25",
+   "rules": [
+    "PA-R8"
+   ],
+   "about": "Point 3: the band ends by its own condition (its K4 answers valid); the deal says 'hold' after a party's end: the venue does not pay.",
+   "point": "3",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "ended": {
+     "agr-band": "valid"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R8",
+    "qualifier": "as shown"
+   }
+  },
+  {
+   "id": "PA-26",
+   "rules": [
+    "PA-R8"
+   ],
+   "about": "Point 3: the deal says 'pay the receiver as named': the band's Terms are fixed and readable after its end (5.13.1); pay test-xa.",
+   "point": "3",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "pay_receiver_as_named",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "ended": {
+     "agr-band": "valid"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R8",
+    "qualifier": "as shown",
+    "to": "test-xa"
+   }
+  },
+  {
+   "id": "PA-27",
+   "rules": [
+    "PA-R8"
+   ],
+   "about": "Point 3: the band ended; its release, made for it after its end, counts for nothing (5.1.2): the held sum can never be released to the payee by that release.",
+   "point": "3",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "signer": "test-esc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": 2,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "rel-v",
+     "act": "Statement",
+     "signer": "test-venue",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     }
+    },
+    {
+     "id": "rel-a1",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     },
+     "for": "agr-band",
+     "under": "agr-band"
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "kinds_held": [
+     "release-kind"
+    ],
+    "ended": {
+     "agr-band": "valid"
+    },
+    "agreement_signature": {
+     "rel-a1": "valid"
+    },
+    "after_ending": {
+     "rel-a1": [
+      "agr-band"
+     ]
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "released": true
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R8",
+    "qualifier": "as shown"
+   }
+  },
+  {
+   "id": "PA-28",
+   "rules": [
+    "PA-R8"
+   ],
+   "about": "Point 3: the band ended and the deal holds; the deal's own condition is named (the venue foresaw it) but has not yet answered valid: held until the deal ends.",
+   "point": "3",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "signer": "test-esc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": 2,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "kinds_held": [
+     "release-kind"
+    ],
+    "ended": {
+     "agr-band": "valid"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "goes": true
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R8",
+    "qualifier": "as shown"
+   }
+  },
+  {
+   "id": "PA-29",
+   "rules": [
+    "PA-R9"
+   ],
+   "about": "Point 3: a new band agreement closes the old one by a closing pointer; the holder pays its receiver (test-xc) as if it were the old band's successor.",
+   "point": "3",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "pay_receiver_as_named",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "agr-band-2",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band-2",
+      "cmip": "band-words",
+      "params": null
+     },
+     "closing_pointer": [
+      "agr-band"
+     ]
+    },
+    {
+     "id": "claim-1",
+     "act": "Claim",
+     "signer": "test-venue",
+     "payee": "test-xc",
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "fulfils": "deal"
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     },
+     "agr-band-2": {
+      "receiver": {
+       "signer": "test-xc"
+      }
+     }
+    },
+    "ended": {
+     "agr-band": "valid"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "payout": "claim-1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R9"
+   }
+  },
+  {
+   "id": "PA-30",
+   "rules": [
+    "PA-R12"
+   ],
+   "about": "Point 3: the venue pays test-xa after the band has ended, though the deal says 'hold'.",
+   "point": "3",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "claim-1",
+     "act": "Claim",
+     "signer": "test-venue",
+     "payee": "test-xa",
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "fulfils": "deal"
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "ended": {
+     "agr-band": "valid"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "payout": "claim-1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R12"
+   }
+  },
+  {
+   "id": "PA-31",
+   "rules": [
+    "PA-R11"
+   ],
+   "about": "Point 4: the deal names no condition (the default asks every known party, the band among them); the band has ended and signs no more; the fee is held: it stays held.",
+   "point": "4",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "signer": "test-esc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": 2,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "kinds_held": [
+     "release-kind"
+    ],
+    "ended": {
+     "agr-band": "valid"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "goes": true
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R11",
+    "qualifier": "as shown"
+   }
+  },
+  {
+   "id": "PA-32",
+   "rules": [
+    "PA-R10"
+   ],
+   "about": "Point 4, foreseen: the deal's condition names the venue alone (k of n, DubLaw's KN-29); the venue ends it; the held fee is owed back to the venue (S8).",
+   "point": "4",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "signer": "test-esc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": 2,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "kinds_held": [
+     "release-kind"
+    ],
+    "ended": {
+     "agr-band": "valid",
+     "deal": "valid"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "goes": true
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R10",
+    "qualifier": "as shown",
+    "to": "test-venue"
+   }
+  },
+  {
+   "id": "PA-33",
+   "rules": [
+    "PA-R10"
+   ],
+   "about": "Point 4: the deal ended; the parameters say the held fee goes to the receiver as named: test-xa.",
+   "point": "4",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "signer": "test-esc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": 2,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "pay_receiver_as_named"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "kinds_held": [
+     "release-kind"
+    ],
+    "ended": {
+     "agr-band": "valid",
+     "deal": "valid"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "goes": true
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R10",
+    "qualifier": "as shown",
+    "to": "test-xa"
+   }
+  },
+  {
+   "id": "PA-34",
+   "rules": [
+    "PA-R10"
+   ],
+   "about": "A release made within the deal after the deal's ending counts for nothing (5.5.3).",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "signer": "test-esc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": 2,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "rel-v",
+     "act": "Statement",
+     "signer": "test-venue",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     }
+    },
+    {
+     "id": "rel-a1",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     },
+     "for": "agr-band",
+     "under": "agr-band"
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "kinds_held": [
+     "release-kind"
+    ],
+    "ended": {
+     "deal": "valid"
+    },
+    "agreement_signature": {
+     "rel-a1": "valid"
+    },
+    "after_ending": {
+     "rel-v": [
+      "deal"
+     ],
+     "rel-a1": [
+      "deal"
+     ]
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "released": true
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R10"
+   }
+  },
+  {
+   "id": "PA-44",
+   "rules": [
+    "PA-R10"
+   ],
+   "about": "Point 4, foreseen: once the deal has ended, the venue is asked to pay the fee: no new payment is made under an ended deal; where held money goes is PA-R10's.",
+   "point": "4",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "ended": {
+     "deal": "valid"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R10"
+   }
+  },
+  {
+   "id": "PA-35",
+   "rules": [
+    "PA-R12"
+   ],
+   "about": "The venue's claim pays test-xa 1000, naming the deal's Terms in fulfils (S5): a payment of the fee under this cMIP.",
+   "point": "2",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "claim-1",
+     "act": "Claim",
+     "signer": "test-venue",
+     "payee": "test-xa",
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "fulfils": "deal"
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "payout": "claim-1"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R12",
+    "qualifier": "as shown",
+    "to": "test-xa"
+   }
+  },
+  {
+   "id": "PA-36",
+   "rules": [
+    "PA-R12"
+   ],
+   "about": "The venue pays test-xa 900.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "claim-1",
+     "act": "Claim",
+     "signer": "test-venue",
+     "payee": "test-xa",
+     "amount": {
+      "unit": "unit-test",
+      "value": 900
+     },
+     "fulfils": "deal"
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "payout": "claim-1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R12"
+   }
+  },
+  {
+   "id": "PA-37",
+   "rules": [
+    "PA-R12"
+   ],
+   "about": "test-xa's receipt; its rail's verification answer is pending (S4, rule 8).",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "rcpt-1",
+     "act": "Receipt",
+     "signer": "test-xa",
+     "payee": "test-xa",
+     "payer": "test-venue",
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "fulfils": "deal"
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "verification": {
+     "rcpt-1": "pending"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "payout": "rcpt-1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R12"
+   }
+  },
+  {
+   "id": "PA-38",
+   "rules": [
+    "PA-R12"
+   ],
+   "about": "The holder pays out to test-xa after the release, 990, net of a rail fee of 10 the rail charged (S3, rule 21).",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "signer": "test-esc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": 2,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "rel-v",
+     "act": "Statement",
+     "signer": "test-venue",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     }
+    },
+    {
+     "id": "rel-a1",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "deal",
+     "kind": {
+      "cmip": "release-kind",
+      "params": null
+     },
+     "previous": null,
+     "content": {
+      "due": "fee",
+      "to": "payee"
+     },
+     "for": "agr-band",
+     "under": "agr-band"
+    },
+    {
+     "id": "rcpt-2",
+     "act": "Receipt",
+     "signer": "test-xa",
+     "payee": "test-xa",
+     "payer": "test-esc",
+     "amount": {
+      "unit": "unit-test",
+      "value": 990
+     },
+     "fulfils": "deal"
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "kinds_held": [
+     "release-kind"
+    ],
+    "agreement_signature": {
+     "rel-a1": "valid"
+    },
+    "rail_fee": {
+     "rcpt-2": 10
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "payout": "rcpt-2"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R12",
+    "qualifier": "as shown",
+    "to": "test-xa"
+   }
+  },
+  {
+   "id": "PA-39",
+   "rules": [
+    "PA-R12"
+   ],
+   "about": "The venue's payment into the hold: 1000 to test-esc, the payment into the pipeline, matched against the price.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "signer": "test-esc"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": {
+        "holder": 2,
+        "release_kind": "release-kind",
+        "release_by": [
+         0,
+         1
+        ]
+       },
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "rcpt-3",
+     "act": "Receipt",
+     "signer": "test-esc",
+     "payee": "test-esc",
+     "payer": "test-venue",
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "fulfils": "deal"
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "payout": "rcpt-3"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R12"
+   }
+  },
+  {
+   "id": "PA-40",
+   "rules": [
+    "PA-R13"
+   ],
+   "about": "The deal also has a ticket spot; a buyer who filled it pays the venue naming the deal: not a payment of the band's fee, and nothing here reaches the buyer's filling.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      },
+      {
+       "role": {
+        "cmip": "ticket-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "claim-b",
+     "act": "Claim",
+     "signer": "test-buyer",
+     "payee": "test-venue",
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "fulfils": "deal"
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "fillings": [
+     {
+      "signer": "test-buyer",
+      "spot": 2
+     }
+    ]
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "payout": "claim-b"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R13",
+    "fillings_not_reached": true
+   }
+  },
+  {
+   "id": "PA-41",
+   "rules": [
+    "PA-R14"
+   ],
+   "about": "The verifier lacks this cMIP.",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "cmip_held": false
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R14"
+   }
+  },
+  {
+   "id": "PA-42",
+   "rules": [
+    "PA-R8"
+   ],
+   "about": "v38 3.9al: the band changed its singer; the merchandiser exited, its deal stays with the old band, which has ended; a payment under it is the old band's: read with 'pay the receiver as named'.",
+   "suite_step": "3.9al",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-merch",
+     "parties": [
+      {
+       "signer": "test-merch"
+      },
+      {
+       "agreement": "agr-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-band"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "pay_receiver_as_named",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-band",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-band",
+      "cmip": "band-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-band": {
+      "receiver": {
+       "signer": "test-xa"
+      }
+     }
+    },
+    "ended": {
+     "agr-band": "valid"
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "pay": true
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R8",
+    "qualifier": "as shown",
+    "to": "test-xa"
+   }
+  },
+  {
+   "id": "PA-43",
+   "rules": [
+    "PA-R2"
+   ],
+   "about": "v38 3.9am: the venue's deal names 'we are'; the payee pointer's rail and the payment cMIP are in 'we use', whose party is 'we are'; 'we are''s own words name no receiver, and no field of 'we are' names 'we use'.",
+   "suite_step": "3.9am",
+   "acts": [
+    {
+     "id": "deal",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-we-are"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-deal",
+      "cmip": "party-agreement-payouts",
+      "params": {
+       "payment_cmip": "stand-in: payment by rail",
+       "receiver": {
+        "agreement": "agr-we-are"
+       },
+       "payer": 0,
+       "dues": [
+        {
+         "id": "fee",
+         "amount": {
+          "unit": "unit-test",
+          "value": 1000
+         },
+         "when": "on_complete"
+        }
+       ],
+       "accept_party_conditions": [
+        "ending-k-of-n-named"
+       ],
+       "hold": null,
+       "after_party_end": "hold",
+       "at_deal_end": "owed_back"
+      }
+     },
+     "amount": {
+      "unit": "unit-test",
+      "value": 1000
+     },
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-we-are",
+     "act": "Terms",
+     "signer": "test-eve",
+     "parties": [
+      {
+       "signer": "test-eve"
+      },
+      {
+       "signer": "test-finn"
+      },
+      {
+       "signer": "test-gus"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-we-are",
+      "cmip": "we-are-words",
+      "params": null
+     }
+    },
+    {
+     "id": "agr-we-use",
+     "act": "Terms",
+     "signer": "test-eve",
+     "parties": [
+      {
+       "signer": "test-eve"
+      },
+      {
+       "agreement": "agr-we-are"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "body": {
+      "words": "text-we-use",
+      "cmip": "we-use-words",
+      "params": null
+     }
+    }
+   ],
+   "given": {
+    "k1_parts": {
+     "agr-we-are": {},
+     "agr-we-use": {
+      "receiver": {
+       "signer": "test-eve"
+      }
+     }
+    }
+   },
+   "ask": {
+    "terms": "deal",
+    "due": "fee",
+    "payee": true
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "party-agreement-payouts",
+    "rule": "PA-R2"
+   }
+  }
+ ]
+}
