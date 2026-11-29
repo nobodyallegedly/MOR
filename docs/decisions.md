@@ -325,6 +325,8 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 
 **A shared language for transport, defined by the relays** (29 November, 11:32–11:34). He: "While that runs… / We kind of always stated “transport is relay industry business” but  have we asked ourselves “what can be done to give them a shared language?”" The MOR lead: the wire stays the industry's; above it, a few questions every client and relay must share so that leaving a relay needs no one's permission (lodge this act; give me the act with this fingerprint; give me the acts that name it; what do you keep), and a relay's own signed statement of its service, with a header. He: "Yes. I don’t want to define anything, I just want them to define things in a way everybody understands."
 - *Arrived at (to check):* the core defines no transport. It gives the relay industry a shared language in which to define its own: the form in which a relay states what it does, and the names of the few questions clients and relays ask each other, as Agreements gives a language for agreements. What the relays build in it is theirs. For the MICS and Envelopes rewrites, with the header; a question for the Dubsar Suite and the relay operators.
+- Then (11:40), he: "Whatever comes out of it will very likely be part of development."
+- *Arrived at (to check):* what the research on transport finds goes, very likely, to the Development MIR, beside how a specification is written and declared, rather than to the MICS or Envelopes.
 
 ## The previous stint, 20 to 26 November: what the simulation taught
 
