@@ -285,6 +285,8 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 - *Arrived at (to check):* a clock line wherever a clock is used in a condition.
 - **What kind of act it is.** The MOR lead leaned yes, a common line. He: "How does the core know what is what? It knows the layer but what else does it know?" The MOR lead: its layer and its act type, and for a Statement its kind; not "offer", "sale" or "subscription", which are human words for what acts amount to. He: "Yes, it shows, but limited to what the core can know"
 - *Arrived at (to check):* a line for the act's layer, type and, for a Statement, kind, in the core's own names only; never a human word for what the acts amount to.
+- **The ending condition.** The MOR lead leaned yes. He: "Absolutely. Very important one, but the core cannot say “these are the conditions” but only “condition exist under cMIPx”"
+- *Arrived at (to check):* an ending condition line, saying only that conditions exist under the cMIP it names, by fingerprint; or that the socket is empty, the client labelling the default. Never what the conditions are: that is the words', and the cMIP's.
 
 ## The previous stint, 20 to 26 November: what the simulation taught
 
