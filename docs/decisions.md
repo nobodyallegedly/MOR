@@ -278,6 +278,12 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 **A mismatch is the client's call** (29 November, 10:02–10:03; the header research, his batch, its question 6: refuse or warn?). The MOR lead: refuse by default, show both values, the act's marked as the act's; a warning one can click past is the wall of terms again. He: "Agreements build from all layer beneath them. / A good client will refuse them, label it as “not matching” and make it non actionable. But, it”s a client job and decision."
 - *Arrived at (to check):* what a client does on a mismatch is the client's job and decision, not a rule of the core. A good client refuses it, labels it "not matching" and makes it non-actionable. Agreements build on every layer beneath them, so their header gathers those layers' lines.
 
+**The header's lines, one by one** (29 November, from 10:04; the header research, his batch, its question 7: the lines his list does not name). The MOR lead leaned all in. He: "Let’s ask the questions one by one to be sure. / Do I need to I owe the recipient to make my decision? / Do I need to know the specified clock to make my decision? / And so on, wrote the, all pls" The MOR lead listed 22, each as "do I need to know this to decide?".
+- **Whom an act is addressed to.** He: "1) when would we need to know the recipient of an addressed act?" The MOR lead: a private offer, a key release, a bill. He: "An agreement can be addressed to someone without addressing the Mor act to the person, si only listing the parties." He: "For example? Kept for… ?" The MOR lead: a private file, a key delivery: routing for the software, no person decides on it; withdrew his lean. He: "Yes."
+- *Arrived at (to check):* no recipient line. Where a person is chosen, the parties line shows it; where an act is addressed, the client handles it.
+- **The clock.** He: "And clock is a must when clock is used in a condition."
+- *Arrived at (to check):* a clock line wherever a clock is used in a condition.
+
 ## The previous stint, 20 to 26 November: what the simulation taught
 
 **Stint from 20 November 2026: what the simulation taught.**
