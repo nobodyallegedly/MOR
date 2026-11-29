@@ -1,0 +1,5535 @@
+{
+ "title": "Words of sale, draft 1: vectors",
+ "built_on": "Agreements draft 26 (tagged hash c60cc43f559f675b24413ae6d6be08b32248c5218878af71a8522fbb8ef32a7d), a draft, not a frozen core. Agreements is not to be used bare.",
+ "text": "words-of-sale-draft-1.md",
+ "author": "Nobody, allegedly",
+ "no_bytes": "No bytes. Agreements acts are written in draft 26's field names (section 4), Money acts in Money draft 14's field names, as JSON, not in encoding 3. Encoding 3's keys for the keepers' cMIP, the closing pointer and the price are open (its open items 14, 15 and 21), so no act here can be encoded yet. `prev` stands for the signer's line across layers (Envelopes'), `anchor` for an act's anchoring to the Terms' clock (a number on a test clock), both stand-ins.",
+ "identities": "Every identity, clock, unit, rail Module and fingerprint here is a made-up test name (*.test, fp:*, clock:test-*).",
+ "stand_ins": "Every env entry is a stand-in (the text's section 10): payment_answers stands for what the payment cMIP the parameters name answers of a record (payment by rail, draft 1, its own vectors); ending for the K4 answer on the Terms, with the acts that met it or the point on the clock; agreement_receivers for S7's one-level walk; disputed for the grammar's 5.12.6, given beneath.",
+ "env_defaults": {
+  "cmip_held": true,
+  "payment_cmip_held": true,
+  "terms_anchored": true,
+  "ending": {
+   "answer": "not valid"
+  },
+  "disputed": []
+ },
+ "cases": [
+  {
+   "id": "ws-purchase",
+   "rule": "WS-8",
+   "about": "A payment naming T1, paid to its receiver, matching its price: a purchase, given in the shape the buyer's spot reads.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-8",
+    "for_spot": {
+     "terms_read": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "payer": "buyer-a.test",
+     "money_answer": "settled"
+    }
+   }
+  },
+  {
+   "id": "ws-outside",
+   "rule": "WS-1",
+   "about": "v38 2.1c: a payment naming a bare bake, no Terms: outside these Terms.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "B1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not valid",
+    "rule": "WS-1",
+    "ground": "names no Terms of this agreement: outside these Terms"
+   }
+  },
+  {
+   "id": "ws-outside-owed",
+   "rule": "WS-1",
+   "about": "v38 2.1, 2.1c: nothing owed back under these Terms for a sale naming none.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "B1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "owed_back",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not valid",
+    "rule": "WS-1",
+    "ground": "nothing owed back under these Terms"
+   }
+  },
+  {
+   "id": "ws-no-payment-cmip",
+   "rule": "WS-2",
+   "about": "S2: the words' parameters name no payment cMIP.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [],
+    "answer": "unchecked",
+    "rule": "WS-2",
+    "ground": "no payment cMIP named in the words' parameters"
+   }
+  },
+  {
+   "id": "ws-payment-not-fp",
+   "rule": "WS-2",
+   "about": "5.2.1, as this cMIP reads it: a payment cMIP not named by fingerprint.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "payment by rail",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not valid",
+    "rule": "WS-2",
+    "ground": "the payment cMIP is not named by fingerprint"
+   }
+  },
+  {
+   "id": "ws-payment-cmip-not-held",
+   "rule": "WS-2",
+   "about": "The payment cMIP the parameters name is not held.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "payment_cmip_held": false
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [],
+    "answer": "unchecked",
+    "rule": "WS-2",
+    "ground": "the payment cMIP is not held"
+   }
+  },
+  {
+   "id": "ws-payment-pending",
+   "rule": "WS-2",
+   "about": "v38 3.9z: the payment cMIP answers unchecked (pending): whether it is a purchase is unchecked.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "unchecked",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "ground": "pending: the rail has not answered"
+     }
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [],
+    "answer": "unchecked",
+    "rule": "WS-2",
+    "ground": "the payment cMIP answers unchecked: pending: the rail has not answered"
+   }
+  },
+  {
+   "id": "ws-payment-not-valid",
+   "rule": "WS-2",
+   "about": "The payment cMIP answers not valid (a wrong receipt): it counts toward nothing.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "not valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not valid",
+    "rule": "WS-2",
+    "ground": "the payment counts for nothing under its payment cMIP"
+   }
+  },
+  {
+   "id": "ws-other-payee",
+   "rule": "WS-3",
+   "about": "Paid to another than the receiver the words name.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "other.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not valid",
+    "rule": "WS-3",
+    "ground": "paid to another than the receiver these words name"
+   }
+  },
+  {
+   "id": "ws-no-receiver",
+   "rule": "WS-3",
+   "about": "S6: no receiver named in the parameters.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [],
+    "answer": "unchecked",
+    "rule": "WS-3",
+    "ground": "no receiver named in the words' parameters"
+   }
+  },
+  {
+   "id": "ws-agreement-receiver",
+   "rule": "WS-3",
+   "about": "S7: the receiver is an agreement; its own words name one signer, who is paid.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "venue.test",
+     "parties": [
+      {
+       "signer": "venue.test"
+      },
+      {
+       "agreement": "A-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 1
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "ana-band.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "agreement_receivers": {
+     "A-band": "ana-band.test"
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-8",
+    "for_spot": {
+     "terms_read": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "payer": "buyer-a.test",
+     "money_answer": "settled"
+    }
+   }
+  },
+  {
+   "id": "ws-agreement-two-levels",
+   "rule": "WS-3",
+   "about": "S7: the receiving agreement's own receiver is itself an agreement: one level only.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "venue.test",
+     "parties": [
+      {
+       "signer": "venue.test"
+      },
+      {
+       "agreement": "A-band"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 1
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "ana-band.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "agreement_receivers": {
+     "A-band": {
+      "agreement": "A-inner"
+     }
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [],
+    "answer": "unchecked",
+    "rule": "WS-3",
+    "ground": "two levels: the receiving agreement's own receiver is an agreement"
+   }
+  },
+  {
+   "id": "ws-payout",
+   "rule": "WS-4",
+   "about": "S3: a payout from the receiver to a co-owner, naming T1, is never matched against the price.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "co-owner.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "seller.test",
+     "payee": "co-owner.test",
+     "amount": {
+      "value": 500,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "seller.test",
+      "moved": {
+       "value": 500,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not valid",
+    "rule": "WS-4",
+    "ground": "a payout, never matched against the price"
+   }
+  },
+  {
+   "id": "ws-mismatch",
+   "rule": "WS-5",
+   "about": "Companion 8.10: 900 paid under Terms priced 1000: no purchase.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 900,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 900,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not valid",
+    "rule": "WS-5",
+    "ground": "does not match the price: owed back, as the words say nothing"
+   }
+  },
+  {
+   "id": "ws-mismatch-owed",
+   "rule": "WS-9",
+   "about": "The same payment, owed back, in the open-obligation part's shape.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 900,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 900,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "owed_back",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-9",
+    "ground": "owed back, by the receiver",
+    "oo": "owed"
+   }
+  },
+  {
+   "id": "ws-mismatch-tip",
+   "rule": "WS-5",
+   "about": "Words that read a payment of another amount as a tip.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ],
+       "mismatch": "tip"
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1500,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1500,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "tip",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-5",
+    "ground": "does not match the price: a tip, as the words say"
+   }
+  },
+  {
+   "id": "ws-no-amount-tip",
+   "rule": "WS-6",
+   "about": "v38 2.4k, read for draft 26: Terms with no price; a payment naming them is a tip through them.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "tip",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-6",
+    "ground": "these Terms carry no price: a tip through them"
+   }
+  },
+  {
+   "id": "ws-no-amount-purchase",
+   "rule": "WS-6",
+   "about": "The same payment is no purchase.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not valid",
+    "rule": "WS-6",
+    "ground": "these Terms carry no price: a tip through them"
+   }
+  },
+  {
+   "id": "ws-tip-not-owed",
+   "rule": "WS-6",
+   "about": "A tip owes nothing back.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "owed_back",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not valid",
+    "rule": "WS-6",
+    "ground": "a tip: nothing owed back"
+   }
+  },
+  {
+   "id": "ws-purchase-not-tip",
+   "rule": "WS-8",
+   "about": "A purchase is no tip.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "tip",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not valid",
+    "rule": "WS-8",
+    "ground": "a purchase"
+   }
+  },
+  {
+   "id": "ws-after-end",
+   "rule": "WS-7",
+   "about": "v38 2.6: a receipt in the receiver's own line after its signature on the ending: no purchase.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1",
+     "prev": "e1"
+    },
+    {
+     "id": "e1",
+     "type": "Statement",
+     "signer": "seller.test",
+     "terms": "T1",
+     "kind": "fp:ending-kind-test",
+     "previous": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "ending": {
+     "answer": "valid",
+     "acts": [
+      "e1"
+     ]
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not valid",
+    "rule": "WS-7",
+    "ground": "shown after the ending: owed back, as the words say nothing"
+   }
+  },
+  {
+   "id": "ws-after-end-owed",
+   "rule": "WS-9",
+   "about": "v38 2.6, 6.3, 9.6: owed back, by the receiver.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1",
+     "prev": "e1"
+    },
+    {
+     "id": "e1",
+     "type": "Statement",
+     "signer": "seller.test",
+     "terms": "T1",
+     "kind": "fp:ending-kind-test",
+     "previous": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "ending": {
+     "answer": "valid",
+     "acts": [
+      "e1"
+     ]
+    }
+   },
+   "question": {
+    "ask": "owed_back",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-9",
+    "ground": "owed back, by the receiver",
+    "oo": "owed"
+   }
+  },
+  {
+   "id": "ws-after-end-shown",
+   "rule": "WS-7",
+   "about": "The order itself: shown after the ending (5.13.3).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1",
+     "prev": "e1"
+    },
+    {
+     "id": "e1",
+     "type": "Statement",
+     "signer": "seller.test",
+     "terms": "T1",
+     "kind": "fp:ending-kind-test",
+     "previous": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "ending": {
+     "answer": "valid",
+     "acts": [
+      "e1"
+     ]
+    }
+   },
+   "question": {
+    "ask": "after_end",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "shown",
+    "rule": "WS-7"
+   }
+  },
+  {
+   "id": "ws-after-end-tip",
+   "rule": "WS-7",
+   "about": "Words that read a payment after the ending as a tip.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ],
+       "after_end": "tip"
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1",
+     "prev": "e1"
+    },
+    {
+     "id": "e1",
+     "type": "Statement",
+     "signer": "seller.test",
+     "terms": "T1",
+     "kind": "fp:ending-kind-test",
+     "previous": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "ending": {
+     "answer": "valid",
+     "acts": [
+      "e1"
+     ]
+    }
+   },
+   "question": {
+    "ask": "tip",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-7",
+    "ground": "shown after the ending: a tip, as the words say"
+   }
+  },
+  {
+   "id": "ws-before-end",
+   "rule": "WS-7",
+   "about": "The ending names the payment: the payment came before it, a purchase that stands (5.10.6).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "e1",
+     "type": "Statement",
+     "signer": "seller.test",
+     "terms": "T1",
+     "kind": "fp:ending-kind-test",
+     "previous": "T1",
+     "relies_on": [
+      "r1"
+     ]
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "ending": {
+     "answer": "valid",
+     "acts": [
+      "e1"
+     ]
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-8",
+    "for_spot": {
+     "terms_read": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "payer": "buyer-a.test",
+     "money_answer": "settled"
+    }
+   }
+  },
+  {
+   "id": "ws-before-end-order",
+   "rule": "WS-7",
+   "about": "The order: not shown after the ending.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "e1",
+     "type": "Statement",
+     "signer": "seller.test",
+     "terms": "T1",
+     "kind": "fp:ending-kind-test",
+     "previous": "T1",
+     "relies_on": [
+      "r1"
+     ]
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "ending": {
+     "answer": "valid",
+     "acts": [
+      "e1"
+     ]
+    }
+   },
+   "question": {
+    "ask": "after_end",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not shown",
+    "rule": "WS-7",
+    "ground": "the ending is shown after the payment"
+   }
+  },
+  {
+   "id": "ws-unordered",
+   "rule": "WS-7",
+   "about": "No knot orders the payment against the ending: a purchase, as shown, with the note (DubLaw's BS-5 lean).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "e1",
+     "type": "Statement",
+     "signer": "seller.test",
+     "terms": "T1",
+     "kind": "fp:ending-kind-test",
+     "previous": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "ending": {
+     "answer": "valid",
+     "acts": [
+      "e1"
+     ]
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-8",
+    "ground": "not shown before or after the ending",
+    "for_spot": {
+     "terms_read": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "payer": "buyer-a.test",
+     "money_answer": "settled"
+    }
+   }
+  },
+  {
+   "id": "ws-unordered-order",
+   "rule": "WS-7",
+   "about": "The order: not shown, no order.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "e1",
+     "type": "Statement",
+     "signer": "seller.test",
+     "terms": "T1",
+     "kind": "fp:ending-kind-test",
+     "previous": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "ending": {
+     "answer": "valid",
+     "acts": [
+      "e1"
+     ]
+    }
+   },
+   "question": {
+    "ask": "after_end",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not shown",
+    "rule": "WS-7",
+    "ground": "no order shown"
+   }
+  },
+  {
+   "id": "ws-anchored-after",
+   "rule": "WS-7",
+   "about": "v38 2.7: an ending on the clock; a payment anchored after its point: no purchase, per clock.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null,
+     "clock": "clock:test-height"
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1",
+     "anchor": 120
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "ending": {
+     "answer": "valid",
+     "anchor": 100
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "answer": "not valid",
+    "rule": "WS-7",
+    "ground": "shown after the ending: owed back, as the words say nothing"
+   }
+  },
+  {
+   "id": "ws-not-anchored",
+   "rule": "WS-7",
+   "about": "v38 2.7: a payment not anchored is not shown before or after the point.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null,
+     "clock": "clock:test-height"
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "ending": {
+     "answer": "valid",
+     "anchor": 100
+    }
+   },
+   "question": {
+    "ask": "after_end",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "answer": "not shown",
+    "rule": "WS-7",
+    "ground": "not anchored: its place against the ending is not shown"
+   }
+  },
+  {
+   "id": "ws-not-anchored-purchase",
+   "rule": "WS-7",
+   "about": "v38 2.7, the stand-in's answer: the unanchored payment is a purchase, as shown, per clock, with the note.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null,
+     "clock": "clock:test-height"
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "ending": {
+     "answer": "valid",
+     "anchor": 100
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "answer": "valid",
+    "rule": "WS-8",
+    "ground": "not anchored: not shown before or after the ending",
+    "for_spot": {
+     "terms_read": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "payer": "buyer-a.test",
+     "money_answer": "settled"
+    }
+   }
+  },
+  {
+   "id": "ws-order-unchecked",
+   "rule": "WS-7",
+   "about": "5.13.3: the receipt's line names an act not held: the order is unchecked.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1",
+     "prev": "x9"
+    },
+    {
+     "id": "e1",
+     "type": "Statement",
+     "signer": "seller.test",
+     "terms": "T1",
+     "kind": "fp:ending-kind-test",
+     "previous": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "ending": {
+     "answer": "valid",
+     "acts": [
+      "e1"
+     ]
+    }
+   },
+   "question": {
+    "ask": "after_end",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [],
+    "answer": "unchecked",
+    "rule": "WS-7",
+    "ground": "an act the order needs is named and not held (5.13.3)"
+   }
+  },
+  {
+   "id": "ws-ending-unchecked",
+   "rule": "WS-7",
+   "about": "5.5.2(g): whether the agreement is ended is unchecked.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "e1",
+     "type": "Statement",
+     "signer": "seller.test",
+     "terms": "T1",
+     "kind": "fp:ending-kind-test",
+     "previous": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "ending": {
+     "answer": "unchecked",
+     "acts": [
+      "e1"
+     ]
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [],
+    "answer": "unchecked",
+    "rule": "WS-7",
+    "ground": "whether the agreement is ended is unchecked (5.5.2(g))"
+   }
+  },
+  {
+   "id": "ws-ending-fork",
+   "rule": "WS-7",
+   "about": "5.5.5: two endings, a fork: the agreement is not ended, and the payment is a purchase.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "ending": {
+     "answer": "fork",
+     "acts": [
+      "e1",
+      "e2"
+     ]
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-8",
+    "ground": "the two endings are a fork: the agreement is not ended (5.5.5)",
+    "for_spot": {
+     "terms_read": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "payer": "buyer-a.test",
+     "money_answer": "settled"
+    }
+   }
+  },
+  {
+   "id": "ws-gift",
+   "rule": "WS-8",
+   "about": "Money rule 11: a payment naming no payer pays the price, and has no buyer for a spot.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": null,
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-8",
+    "ground": "a gift: no payer named: no buyer for a spot (Money rule 11)",
+    "for_spot": {
+     "terms_read": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "payer": null,
+     "money_answer": "settled"
+    }
+   }
+  },
+  {
+   "id": "ws-gift-not-owed",
+   "rule": "WS-9",
+   "about": "v38 3.7w: a gift owes nothing back.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payee": "seller.test",
+     "amount": {
+      "value": 900,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": null,
+      "moved": {
+       "value": 900,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "owed_back",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not valid",
+    "rule": "WS-9",
+    "ground": "a gift: nothing owed back (Money rule 11)"
+   }
+  },
+  {
+   "id": "ws-repaid",
+   "rule": "WS-9",
+   "about": "v38 3.7w: a repayment naming the payment, received by the payer: repaid.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 900,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "r2",
+     "type": "Money: settlement receipt",
+     "signer": "buyer-a.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r2",
+     "payer": "seller.test",
+     "payee": "buyer-a.test",
+     "amount": {
+      "value": 900,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "r1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 900,
+       "unit": "fp:unit-sat-test"
+      }
+     },
+     "r2": {
+      "answer": "valid",
+      "payer": "seller.test",
+      "moved": {
+       "value": 900,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "owed_back",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not valid",
+    "rule": "WS-9",
+    "ground": "repaid",
+    "oo": "repaid"
+   }
+  },
+  {
+   "id": "ws-part-repaid",
+   "rule": "WS-9",
+   "about": "v38 3.7w: part of it repaid leaves the rest owed.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 900,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "r2",
+     "type": "Money: settlement receipt",
+     "signer": "buyer-a.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r2",
+     "payer": "seller.test",
+     "payee": "buyer-a.test",
+     "amount": {
+      "value": 400,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "r1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 900,
+       "unit": "fp:unit-sat-test"
+      }
+     },
+     "r2": {
+      "answer": "valid",
+      "payer": "seller.test",
+      "moved": {
+       "value": 400,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "owed_back",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-9",
+    "ground": "still owed: 500 of 900",
+    "oo": "owed"
+   }
+  },
+  {
+   "id": "ws-repaid-wrong-rail",
+   "rule": "WS-9",
+   "about": "v38 3.7w, Money rule 17: the payer's claim names a refund rail; a repayment on another rail repays nothing.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 900,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "r2",
+     "type": "Money: settlement receipt",
+     "signer": "buyer-a.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r2",
+     "payer": "seller.test",
+     "payee": "buyer-a.test",
+     "amount": {
+      "value": 900,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "r1"
+    },
+    {
+     "id": "c1",
+     "type": "Money: payment claim",
+     "signer": "buyer-a.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payee": "seller.test",
+     "amount": {
+      "value": 900,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1",
+     "refund_rail": {
+      "module": "fp:rail-chain-test",
+      "address": "test-address-1"
+     }
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 900,
+       "unit": "fp:unit-sat-test"
+      }
+     },
+     "r2": {
+      "answer": "valid",
+      "payer": "seller.test",
+      "moved": {
+       "value": 900,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "owed_back",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-9",
+    "ground": "still owed: repaid to another rail than the payer's claim names (Money rule 17)",
+    "oo": "owed"
+   }
+  },
+  {
+   "id": "ws-repay-unchecked",
+   "rule": "WS-9",
+   "about": "The repayment's own payment answer is unchecked.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 900,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "r2",
+     "type": "Money: settlement receipt",
+     "signer": "buyer-a.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r2",
+     "payer": "seller.test",
+     "payee": "buyer-a.test",
+     "amount": {
+      "value": 900,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "r1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 900,
+       "unit": "fp:unit-sat-test"
+      }
+     },
+     "r2": {
+      "answer": "unchecked",
+      "payer": "seller.test",
+      "moved": {
+       "value": 900,
+       "unit": "fp:unit-sat-test"
+      },
+      "ground": "pending"
+     }
+    }
+   },
+   "question": {
+    "ask": "owed_back",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [],
+    "answer": "unchecked",
+    "rule": "WS-9",
+    "ground": "a repayment's payment answer is unchecked",
+    "oo": "unchecked"
+   }
+  },
+  {
+   "id": "ws-refund-within",
+   "rule": "WS-10",
+   "about": "v38 3.7ap, 3b.7c: refund terms; a request anchored within the window: a refund owed, per clock.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ],
+       "refund": {
+        "within": 30,
+        "kind": "fp:refund-request-test"
+       }
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null,
+     "clock": "clock:test-height"
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1",
+     "anchor": 10
+    },
+    {
+     "id": "q1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "fp:refund-request-test",
+     "settlement": "r1",
+     "previous": null,
+     "anchor": 25
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "refund",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "answer": "valid",
+    "rule": "WS-10"
+   }
+  },
+  {
+   "id": "ws-refund-owed",
+   "rule": "WS-10",
+   "about": "The refund owed, in the open-obligation part's shape.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ],
+       "refund": {
+        "within": 30,
+        "kind": "fp:refund-request-test"
+       }
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null,
+     "clock": "clock:test-height"
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1",
+     "anchor": 10
+    },
+    {
+     "id": "q1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "fp:refund-request-test",
+     "settlement": "r1",
+     "previous": null,
+     "anchor": 25
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "owed_back",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-10",
+    "ground": "a refund owed, by the receiver",
+    "oo": "owed"
+   }
+  },
+  {
+   "id": "ws-refund-late",
+   "rule": "WS-10",
+   "about": "A request anchored past the window.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ],
+       "refund": {
+        "within": 30,
+        "kind": "fp:refund-request-test"
+       }
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null,
+     "clock": "clock:test-height"
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1",
+     "anchor": 10
+    },
+    {
+     "id": "q1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "fp:refund-request-test",
+     "settlement": "r1",
+     "previous": null,
+     "anchor": 50
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "refund",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "answer": "not valid",
+    "rule": "WS-10",
+    "ground": "past the window"
+   }
+  },
+  {
+   "id": "ws-refund-not-anchored",
+   "rule": "WS-10",
+   "about": "A request not anchored: its place against the window is not shown.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ],
+       "refund": {
+        "within": 30,
+        "kind": "fp:refund-request-test"
+       }
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null,
+     "clock": "clock:test-height"
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1",
+     "anchor": 10
+    },
+    {
+     "id": "q1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "fp:refund-request-test",
+     "settlement": "r1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "refund",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "answer": "not shown",
+    "rule": "WS-10",
+    "ground": "not anchored: its place against the window is not shown"
+   }
+  },
+  {
+   "id": "ws-refund-no-request",
+   "rule": "WS-10",
+   "about": "No request held.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ],
+       "refund": {
+        "within": 30,
+        "kind": "fp:refund-request-test"
+       }
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null,
+     "clock": "clock:test-height"
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1",
+     "anchor": 10
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "refund",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not shown",
+    "rule": "WS-10",
+    "ground": "no request held"
+   }
+  },
+  {
+   "id": "ws-refund-none",
+   "rule": "WS-10",
+   "about": "Words with no refund term.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "refund",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not valid",
+    "rule": "WS-10",
+    "ground": "these words give no refund"
+   }
+  },
+  {
+   "id": "ws-gives-month",
+   "rule": "WS-11",
+   "about": "v38 7.2, 7.9: what a month buys, in the open-obligation part's `gives` shape.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null,
+     "clock": "clock:test-height"
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "gives",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-11",
+    "gives": [
+     {
+      "what": "period",
+      "length": 30
+     }
+    ]
+   }
+  },
+  {
+   "id": "ws-gives-requirement",
+   "rule": "WS-11",
+   "about": "v38 6.1: what the words require (an access form), stated; whether a delivery meets it is the checker's.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "access",
+         "requires": "fp:access-form-test"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "gives",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-11",
+    "gives": [
+     {
+      "what": "access",
+      "requires": "fp:access-form-test"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ws-gives-none",
+   "rule": "WS-11",
+   "about": "No purchase: nothing given.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 900,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 900,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "gives",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "not valid",
+    "rule": "WS-11",
+    "ground": "no purchase: nothing given"
+   }
+  },
+  {
+   "id": "ws-closing-pointer",
+   "rule": "WS-12",
+   "about": "5.10.6, companion 8.11 (2): new Terms closing T1 at another price and gift change nothing of what the payment under T1 bought.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "period",
+         "length": 7
+        }
+       ]
+      }
+     },
+     "closing_pointer": [
+      "T1"
+     ],
+     "amount": {
+      "value": 2000,
+      "unit": "fp:unit-sat-test"
+     },
+     "clock": "clock:test-height",
+     "previous": null
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "ending": {
+     "answer": "valid",
+     "acts": [
+      "T2"
+     ]
+    }
+   },
+   "question": {
+    "ask": "gives",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown"
+    ],
+    "answer": "valid",
+    "rule": "WS-11",
+    "gives": [
+     {
+      "what": "delivery"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ws-disputed",
+   "rule": "WS-13",
+   "about": "5.12.6: the payment rests on an act of a branch set aside: it stands, disputed.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "disputed": [
+     "r1"
+    ]
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [
+     "as shown",
+     "disputed"
+    ],
+    "answer": "valid",
+    "rule": "WS-8",
+    "for_spot": {
+     "terms_read": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "payer": "buyer-a.test",
+     "money_answer": "settled"
+    }
+   }
+  },
+  {
+   "id": "ws-cmip-not-held",
+   "rule": "beneath",
+   "about": "§6: the verifier lacks this cMIP.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "cmip_held": false
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [],
+    "answer": "unchecked",
+    "rule": "§6",
+    "ground": "this cMIP is not held"
+   }
+  },
+  {
+   "id": "ws-body-not-fp",
+   "rule": "beneath",
+   "about": "5.2.1: the body's cMIP not named by fingerprint.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "words of sale",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [],
+    "answer": "invalid",
+    "rule": "5.2.1"
+   }
+  },
+  {
+   "id": "ws-month-no-clock",
+   "rule": "beneath",
+   "about": "5.8.6, v38 7.9: words that sell a month, Terms that state no clock: invalid.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "gives",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [],
+    "answer": "invalid",
+    "rule": "5.8.6"
+   }
+  },
+  {
+   "id": "ws-terms-not-anchored",
+   "rule": "beneath",
+   "about": "5.8.5, v38 7.9: Terms stating a clock, not yet anchored.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:words-of-sale-draft-1",
+      "params": {
+       "payment": "fp:payment-by-rail-draft-1",
+       "receiver": {
+        "party": 0
+       },
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "previous": null,
+     "clock": "clock:test-height"
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p-r1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "payment_answers": {
+     "r1": {
+      "answer": "valid",
+      "payer": "buyer-a.test",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      }
+     }
+    },
+    "terms_anchored": false
+   },
+   "question": {
+    "ask": "purchase",
+    "terms": "T1",
+    "record": "r1"
+   },
+   "expected": {
+    "qualifiers": [],
+    "answer": "not shown",
+    "rule": "5.8.5",
+    "ground": "not yet anchored"
+   }
+  }
+ ]
+}

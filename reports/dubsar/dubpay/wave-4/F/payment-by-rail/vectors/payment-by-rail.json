@@ -1,0 +1,1736 @@
+{
+ "title": "Payment by rail, draft 1: vectors",
+ "built_on": "Agreements draft 26 (tagged hash c60cc43f559f675b24413ae6d6be08b32248c5218878af71a8522fbb8ef32a7d), a draft, not a frozen core. Agreements is not to be used bare.",
+ "text": "payment-by-rail-draft-1.md",
+ "author": "Nobody, allegedly",
+ "no_bytes": "No bytes. Agreements acts are written in draft 26's field names (section 4), Money acts in Money draft 14's field names, as JSON, not in encoding 3. Encoding 3's keys for the keepers' cMIP, the closing pointer and the price are open (its open items 14, 15 and 21), so no act here can be encoded yet.",
+ "identities": "Every identity, unit, rail Module and fingerprint here is a made-up test name (*.test, fp:*).",
+ "stand_ins": "Acts typed 'stand-in: …' and every env entry are stand-ins (the text's section 10), not acts of any layer: rail_answers stands for the rail Module's verification answer (Money rule 8) and its commitment; pointer_rails for the payee's flow pointer and vault (Money rules 1, 3, 4); sameness_held for the rail Module's answer on which payment a record is (Money rule 12).",
+ "env_defaults": {
+  "specs_held": true,
+  "sameness_held": true,
+  "pointer_rails": {
+   "seller.test": [
+    "fp:rail-ln-test",
+    "fp:rail-push-test",
+    "fp:rail-chain-test"
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "pr-valid-request",
+   "rule": "PR-6",
+   "about": "A receipt on a request rail, its proof binding payee and purpose: valid, with what the payment commits to.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T1",
+       "payer": "buyer-a.test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "PR-6",
+    "qualifiers": [],
+    "commits": {
+     "payer": "buyer-a.test",
+     "purpose": "T1",
+     "payee": "seller.test"
+    },
+    "moved": {
+     "value": 1000,
+     "unit": "fp:unit-sat-test"
+    }
+   }
+  },
+  {
+   "id": "pr-spec-not-held",
+   "rule": "PR-1",
+   "about": "The rail Module's specification is not held.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T1",
+       "payer": "buyer-a.test"
+      }
+     }
+    },
+    "specs_held": false
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "PR-1",
+    "qualifiers": [],
+    "ground": "the rail Module's specification is not held"
+   }
+  },
+  {
+   "id": "pr-other-cmip",
+   "rule": "PR-2",
+   "about": "v38 3.7g: a receipt naming a rail Module that implements another payment cMIP counts for nothing.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:other-payment-test",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T1",
+       "payer": "buyer-a.test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "PR-2",
+    "qualifiers": [],
+    "ground": "the rail Module implements another payment cMIP"
+   }
+  },
+  {
+   "id": "pr-no-binds",
+   "rule": "PR-3",
+   "about": "A rail Module's specification without field 13 is no specification (Money draft 14, Rail Module).",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request"
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T1",
+       "payer": "buyer-a.test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "PR-3",
+    "qualifiers": [],
+    "ground": "no specification: field 11 or field 13 lacking"
+   }
+  },
+  {
+   "id": "pr-request-binds-too-little",
+   "rule": "PR-3",
+   "about": "A request rail (field 11, 0) whose field 13 lacks the purpose: no specification.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T1",
+       "payer": "buyer-a.test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "PR-3",
+    "qualifiers": [],
+    "ground": "no specification: a request rail binds payee and purpose"
+   }
+  },
+  {
+   "id": "pr-rail-not-in-pointer",
+   "rule": "PR-4",
+   "about": "v38 3.7g: a receipt on an on-chain rail the payee's pointer and vault never named counts for nothing.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "fp:rail-chain-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-chain-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T1",
+       "payer": "buyer-a.test"
+      }
+     }
+    },
+    "pointer_rails": {
+     "seller.test": [
+      "fp:rail-ln-test"
+     ]
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "PR-4",
+    "qualifiers": [],
+    "ground": "a rail the payee's pointer and vault do not name"
+   }
+  },
+  {
+   "id": "pr-pointer-added",
+   "rule": "PR-4",
+   "about": "v38 3.7g: a new pointer naming both rails: the on-chain receipt now counts.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "fp:rail-chain-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-chain-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T1",
+       "payer": "buyer-a.test"
+      }
+     }
+    },
+    "pointer_rails": {
+     "seller.test": [
+      "fp:rail-ln-test",
+      "fp:rail-chain-test"
+     ]
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "PR-6",
+    "qualifiers": [],
+    "commits": {
+     "payer": "buyer-a.test",
+     "purpose": "T1",
+     "payee": "seller.test"
+    },
+    "moved": {
+     "value": 1000,
+     "unit": "fp:unit-sat-test"
+    }
+   }
+  },
+  {
+   "id": "pr-pointer-not-held",
+   "rule": "PR-4",
+   "about": "The payee's pointer and vault are not held.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T1",
+       "payer": "buyer-a.test"
+      }
+     }
+    },
+    "pointer_rails": {}
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "PR-4",
+    "qualifiers": [],
+    "ground": "the payee's pointer and vault are not held"
+   }
+  },
+  {
+   "id": "pr-no-answer",
+   "rule": "PR-5",
+   "about": "No verification answer held for the proof.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {}
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "PR-5",
+    "qualifiers": [],
+    "ground": "no verification answer held"
+   }
+  },
+  {
+   "id": "pr-pending",
+   "rule": "PR-5",
+   "about": "v38 3.9z: without the rail's answer the payment is pending.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "pending",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T1",
+       "payer": "buyer-a.test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "PR-5",
+    "qualifiers": [],
+    "ground": "pending: the rail has not answered"
+   }
+  },
+  {
+   "id": "pr-rail-unknown",
+   "rule": "PR-5",
+   "about": "The rail Module answers unknown.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "unknown",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T1",
+       "payer": "buyer-a.test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "PR-5",
+    "qualifiers": [],
+    "ground": "unknown: the rail Module could not answer"
+   }
+  },
+  {
+   "id": "pr-invalid",
+   "rule": "PR-5",
+   "about": "The rail Module's rule answers invalid.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "invalid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T1",
+       "payer": "buyer-a.test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "PR-5",
+    "qualifiers": [],
+    "ground": "the rail's proof does not pass its rail Module's rule"
+   }
+  },
+  {
+   "id": "pr-trusted-party",
+   "rule": "PR-5",
+   "about": "A card rail resting on a named trusted party (Money rule 9): valid, the party named.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T1",
+       "payer": "buyer-a.test"
+      },
+      "trusted": "acquirer.test"
+     }
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "PR-6",
+    "qualifiers": [],
+    "commits": {
+     "payer": "buyer-a.test",
+     "purpose": "T1",
+     "payee": "seller.test"
+    },
+    "moved": {
+     "value": 1000,
+     "unit": "fp:unit-sat-test"
+    },
+    "trusted": "acquirer.test"
+   }
+  },
+  {
+   "id": "pr-wrong-receipt",
+   "rule": "PR-6",
+   "about": "v38 3.9z: two receipts of one proof, one naming the old Terms: the one the commitment names counts, the other is a wrong receipt.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "new Terms closing T1 (closing_pointer T1)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "r-old",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "r-new",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T2"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T2",
+       "payer": "buyer-a.test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r-old"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "PR-6",
+    "qualifiers": [],
+    "ground": "wrong receipt: its purpose is not what the proof commits to"
+   }
+  },
+  {
+   "id": "pr-right-receipt",
+   "rule": "PR-6",
+   "about": "v38 3.9z: the receipt naming the commitment's Terms.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "new Terms closing T1 (closing_pointer T1)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "r-old",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "r-new",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T2"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T2",
+       "payer": "buyer-a.test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r-new"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "PR-6",
+    "qualifiers": [],
+    "commits": {
+     "payer": "buyer-a.test",
+     "purpose": "T2",
+     "payee": "seller.test"
+    },
+    "moved": {
+     "value": 1000,
+     "unit": "fp:unit-sat-test"
+    }
+   }
+  },
+  {
+   "id": "pr-push-claim-decides",
+   "rule": "PR-6",
+   "about": "Money rule 11: on a push rail binding no purpose, the payer's claim decides what the payment fulfils.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "new Terms closing T1 (closing_pointer T1)"
+    },
+    {
+     "id": "fp:rail-push-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "push",
+     "binds": [
+      "payee"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-push-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "c1",
+     "type": "Money: payment claim",
+     "signer": "buyer-a.test",
+     "rail": "fp:rail-push-test",
+     "proof": "p1",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T2"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "PR-6",
+    "qualifiers": [
+     "as shown"
+    ],
+    "ground": "the payer's claim decides what the payment fulfils (Money rule 11); shown as a dispute on the receiver"
+   }
+  },
+  {
+   "id": "pr-push-claim-valid",
+   "rule": "PR-6",
+   "about": "The claim itself, on the same push rail: valid, its signer the payer.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "new Terms closing T1 (closing_pointer T1)"
+    },
+    {
+     "id": "fp:rail-push-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "push",
+     "binds": [
+      "payee"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-push-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "c1",
+     "type": "Money: payment claim",
+     "signer": "buyer-a.test",
+     "rail": "fp:rail-push-test",
+     "proof": "p1",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T2"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "c1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "PR-6",
+    "qualifiers": [
+     "as shown"
+    ],
+    "commits": {
+     "payer": "buyer-a.test",
+     "purpose": "T2",
+     "payee": "seller.test"
+    },
+    "moved": {
+     "value": 1000,
+     "unit": "fp:unit-sat-test"
+    }
+   }
+  },
+  {
+   "id": "pr-sameness-differs",
+   "rule": "PR-7",
+   "about": "Money rule 12: the rail Module's sameness answer not held, and the two readings differ.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "new Terms closing T1 (closing_pointer T1)"
+    },
+    {
+     "id": "fp:rail-push-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "push",
+     "binds": [
+      "payee"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-push-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "c1",
+     "type": "Money: payment claim",
+     "signer": "buyer-a.test",
+     "rail": "fp:rail-push-test",
+     "proof": "p1",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T2"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test"
+      }
+     }
+    },
+    "sameness_held": false
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "PR-7",
+    "qualifiers": [],
+    "ground": "whether the receipt and the claim are one payment is not held (Money rule 12), and the two readings differ"
+   }
+  },
+  {
+   "id": "pr-sameness-agrees",
+   "rule": "PR-7",
+   "about": "Money rule 12: sameness not held, both readings agree.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "new Terms closing T1 (closing_pointer T1)"
+    },
+    {
+     "id": "fp:rail-push-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "push",
+     "binds": [
+      "payee"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-push-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    },
+    {
+     "id": "c1",
+     "type": "Money: payment claim",
+     "signer": "buyer-a.test",
+     "rail": "fp:rail-push-test",
+     "proof": "p1",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test"
+      }
+     }
+    },
+    "sameness_held": false
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "PR-7",
+    "qualifiers": [
+     "as shown"
+    ],
+    "commits": {
+     "payer": "buyer-a.test",
+     "purpose": "T1",
+     "payee": "seller.test"
+    },
+    "moved": {
+     "value": 1000,
+     "unit": "fp:unit-sat-test"
+    }
+   }
+  },
+  {
+   "id": "pr-gift",
+   "rule": "PR-8",
+   "about": "Money rule 11: a payment naming no payer, by receipt and by no claim, is a gift.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-push-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "push",
+     "binds": [
+      "payee"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-push-test",
+     "proof": "p1",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "PR-8",
+    "qualifiers": [],
+    "commits": {
+     "payer": null,
+     "purpose": "T1",
+     "payee": "seller.test"
+    },
+    "moved": {
+     "value": 1000,
+     "unit": "fp:unit-sat-test"
+    },
+    "ground": "a gift: no payer named (Money rule 11)"
+   }
+  },
+  {
+   "id": "pr-moved-amount",
+   "rule": "PR-9",
+   "about": "Money rule 8: the rail's answer states what the hop moved; the receipt's field 4 says more.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 1200,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 1000,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T1",
+       "payer": "buyer-a.test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "PR-9",
+    "qualifiers": [],
+    "commits": {
+     "payer": "buyer-a.test",
+     "purpose": "T1",
+     "payee": "seller.test"
+    },
+    "moved": {
+     "value": 1000,
+     "unit": "fp:unit-sat-test"
+    },
+    "ground": "the rail's answer states what moved (Money rule 8); the record's amount differs"
+   }
+  },
+  {
+   "id": "pr-not-the-price",
+   "rule": "PR-10",
+   "about": "PR-10: payment by rail never matches a payment against the Terms' price: 900 moved under Terms priced 1000 is still a valid hop.",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-sat-test"
+     },
+     "note": "only its id is read here: payment by rail never reads the Terms (PR-10)"
+    },
+    {
+     "id": "fp:rail-ln-test",
+     "type": "stand-in: rail Module specification",
+     "implements": "fp:payment-by-rail-draft-1",
+     "kind": "request",
+     "binds": [
+      "payee",
+      "purpose",
+      "previous hop"
+     ]
+    },
+    {
+     "id": "r1",
+     "type": "Money: settlement receipt",
+     "signer": "seller.test",
+     "rail": "fp:rail-ln-test",
+     "proof": "p1",
+     "payer": "buyer-a.test",
+     "payee": "seller.test",
+     "amount": {
+      "value": 900,
+      "unit": "fp:unit-sat-test"
+     },
+     "fulfils": "T1"
+    }
+   ],
+   "env": {
+    "rail_answers": {
+     "p1": {
+      "verification": "valid",
+      "moved": {
+       "value": 900,
+       "unit": "fp:unit-sat-test"
+      },
+      "commitment": {
+       "payee": "seller.test",
+       "purpose": "T1",
+       "payer": "buyer-a.test"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "record",
+    "record": "r1"
+   },
+   "expected": {
+    "answer": "valid",
+    "rule": "PR-10",
+    "qualifiers": [],
+    "commits": {
+     "payer": "buyer-a.test",
+     "purpose": "T1",
+     "payee": "seller.test"
+    },
+    "moved": {
+     "value": 900,
+     "unit": "fp:unit-sat-test"
+    }
+   }
+  }
+ ]
+}
