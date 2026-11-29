@@ -215,18 +215,18 @@ Anything else is rejected. It is always written, in Terms and in Statements (§4
 terms = {
   ? 0 => hash,             ; replaces: no rule of draft 26 now uses it (P8); open, section 11, item 16
   ? 1 => hash,             ; agreement: no rule of draft 26 now uses it in Terms (P8); open, item 16
-  ? 2 => [+ party],        ; parties, in the writer's order
-  ? 3 => [+ uint],         ; authors: positions in parties
-  ? 4 => body,             ; body: [words, socket]; words: the Text act's act id (E8)
-  ? 5 => [+ any],          ; relies_on: fingerprints; an entry that is not one is left unread (5.2.3)
-  ? 6 => socket,           ; completion (K2), renamed from in_force (P11), key unchanged, open item 20; absent: 5.4.1's default
-  ? 7 => [+ power],        ; powers: [sort, rule] (K3)
-  ? 8 => keeper,           ; keeper: one keeper or several, by identifier (E6): always a list, sorted (below)
+  ? 2 => [+ party],        ; parties, in the writer's order (may be the header's: see Development)
+  ? 3 => [+ uint],         ; authors: positions in parties (may be the header's: see Development)
+  ? 4 => body,             ; body: [words, socket]; words: the Text act's act id (E8) (may be the header's: see Development)
+  ? 5 => [+ any],          ; relies_on: fingerprints; an entry that is not one is left unread (5.2.3) (may be the header's: see Development)
+  ? 6 => socket,           ; completion (K2), renamed from in_force (P11), key unchanged, open item 20; absent: 5.4.1's default (may be the header's: see Development)
+  ? 7 => [+ power],        ; powers: [sort, rule] (K3) (may be the header's: see Development)
+  ? 8 => keeper,           ; keeper: one keeper or several, by identifier (E6): always a list, sorted (below) (may be the header's: see Development)
   ? 9 => hash,             ; clock, by identifier (E6)
   ? 10 => receiver,        ; [0, position] / [2, root] (E12): no rule of draft 26 now uses it (P11); open, item 19
-  ? 11 => hash,            ; envelope: the bake's act id
-  ? 12 => hash,            ; envelope_at: the act of the envelope's chain these Terms cite
-  ? 13 => socket,          ; condition (K4): the ending condition; absent: every known party (5.5.2(e))
+  ? 11 => hash,            ; envelope: the bake's act id (may be the header's: see Development)
+  ? 12 => hash,            ; envelope_at: the act of the envelope's chain these Terms cite (may be the header's: see Development)
+  ? 13 => socket,          ; condition (K4): the ending condition; absent: every known party (5.5.2(e)) (may be the header's: see Development)
   ? 14 => socket,          ; control (K6): no rule of draft 26 now uses it (P11); open, item 19
   ? 15 => [+ call],        ; calls: no rule of draft 26 now uses it (P11); open, item 19
   ? 16 => socket,          ; data (K8): no rule of draft 26 now uses it (P11); open, item 19
@@ -274,15 +274,15 @@ One keeper and several are written the same way. A bare `hash` in key 8, or any 
 ```cddl
 statement = {
   0 => hash,               ; agreement: the root; the same act as key 1 (P8); no longer draft 26's (P11: §4.3 gives no `agreement`); open, items 16 and 19
-  1 => hash,               ; terms: the Terms act it is made within
-  2 => kind,               ; E15
+  1 => hash,               ; terms: the Terms act it is made within (may be the header's: see Development)
+  2 => kind,               ; E15 (may be the header's: see Development)
   ? 3 => any,              ; content: as the kind requires; never for 0, 1 or 3
   ? 4 => who,              ; for: the person, or the agreement by its root
   ? 5 => hash,             ; under: the Terms giving the power
   6 => [] / [hash],        ; previous
   ? 7 => [+ hash],         ; answers: no longer draft 26's (P11: one naming field, `relies_on`); open, item 19
-  ? 8 => [+ any],          ; relies_on: an entry that is not a fingerprint is left unread
-  ? 9 => hash,             ; settlement: the Money act it is tied to
+  ? 8 => [+ any],          ; relies_on: an entry that is not a fingerprint is left unread (may be the header's: see Development)
+  ? 9 => hash,             ; settlement: the Money act it is tied to (may be the header's: see Development)
   ? 10 => [+ hash],        ; resolves: the list of the tips' ids; exactly for kind 3
   ? 11 => hash,            ; continues: one of the entries of 10; exactly for kind 3
 }
@@ -563,6 +563,7 @@ Entry by entry; each is draft 26's, or follows from it; the wording is the scrib
 - **E18.** `calls` and `answers` noted.
 - **Section 4.** Key 6 renamed `completion`, key unchanged (open item 20); keys 10, 14, 15 and 16 marked as used by no rule (open item 19); case 2's list as §4.4 now has it; case 4 marked (5.4.2 deleted); the receiver's note marked.
 - **Section 5; E20.** Keys 0 and 7 marked (open item 19); the resolve's MAY list as §4.3 now has it.
+- **Sections 4 and 5, room for the header.** Each key whose field may become the header's is marked "(may be the header's: see Development)", nothing else changed: Terms keys 2 to 8, 11, 12 and 13; Statement keys 1, 2, 8 and 9 (his header concept, `docs/lead/notes/2026-11-27-header-concept-for-development.md`; the ledger, "The header's form is the MICS's", 27 November, 23:40, and "Every act links to a text", 23:18–23:19).
 - **Section 6.** The report cited to §2; K6's leg report marked as before the clean pass.
 - **E23, E24.** "The same agreement" and one signing quoted as draft 26 now has them; keys 0 and 7 open.
 - **Section 9.** Case 4 marked; case 8 quoted as 5.8.6 now has it; "in force" goes from the grammar's answer words.
