@@ -381,6 +381,9 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 - *Arrived at (to check):* the core is ingredients for cMIPs, and only that; the rulebook stays simple by keeping every cMIP's logic out of it. The form pass on Agreements is read against it: what in draft 26 is a cMIP's logic goes.
 
 
+**MOR is MOR; cMIPs and apps become Dubsar** (29 November; with the Dubsar Suite lead, his words relayed by that lead at 20:05; then with the MOR lead, 19:59 his time). He, to the Dubsar Suite lead: "A Dubsar repo?" Then, to that lead's lean: "Yes. The current repo is a mess. I think that the release repo might be a copy of a cleaned version, to decide later" The MOR lead set out what in MOR's repository depends on Dubsar's files (the apps build on MOR's own clients by folder path; MOR's tests and release workflows run them; cMIP drafts cite code in `clients/dub`), and asked whether to record a line here. He: "Yes please. I think it is cleaner this way. MOR is MOR and cMIPs and apps become Dubsar, links where needed, copies if really needed."
+- *Arrived at (to check):* Dubsar gets a repository of its own. MOR's repository keeps MOR; cMIPs and apps go to Dubsar's; MOR links to them where needed, and copies only if really needed. The release repository, a cleaned copy, is for later and not decided. The Dubsar Suite lead's proposal, to check with him: a private repository; the move after the form pass on Agreements, nothing in flight; the moved work closed in MOR with a pointer, never deleted. The MOR lead's reading, to check: "cMIPs" takes in MOR's own `cmips/` folder and its crates in the Rust workspace, not only the Dubs' drafts; the order and the split of shared client code (dub, desk) are the leads' to propose to him.
+
 ## The previous stint, 20 to 26 November: what the simulation taught
 
 **Stint from 20 November 2026: what the simulation taught.**
