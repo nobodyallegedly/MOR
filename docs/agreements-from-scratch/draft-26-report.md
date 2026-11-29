@@ -1,8 +1,30 @@
-# Agreements, draft 26: the report, after the header pass (P12) and P13
+# Agreements, draft 26: the report, after the header pass (P12), P13 and P14
 
 *The scribe's session P12, 29 November 2026, to the MOR lead and Nobody, allegedly. A record of work, not a decision: nothing in it is chosen. Marks as P11's: TRACED, COUNTED (by the scribe's check script, outside the repository), INFERRED. Draft 26 is not merged and not LATEST; draft 25, encoding 2, `spec/README.md` and the header section (pull request 433) are untouched. The report as P11 left it is kept below, under "Before the header pass", its headings one level down.*
 
 **His warning** (28 November, 14:06): "This version of agreements is not to be used bare. Big warning needs to be placed on it." "If agreements it’s always a cMIP" **The wish** (26 November, 16:46): "We need to change the current wish to updating the core after the findings"
+
+## What P14 changed
+
+*The scribe's session P14, 29 November 2026, short, to the MOR lead and Nobody, allegedly. A record of work, not a decision. Draft 26 is still not merged and not LATEST.*
+
+Three edits, each from the MOR lead's readings, "P13's four, 12:50" (`docs/lead/notes/2026-11-29-answers-p11-and-header-research.md` on main), the lead's, to check: "1: 5.14.1 governs for contests, with a pointer in §3.1. 2: standing is read for the one in whose name it counts. 3: shown as its signer's act, not as an act of the agreement, naming 5.14.1."
+
+- **(a)** §3.1 **Agreement**: "; for a contest, 5.14.1 governs". **Statement** names no acts of an agreement, and is untouched.
+- **(b)** 5.14.1: standing is read for "the one in whose name it is made, its signer or the one its `for` names (5.6.1(b))".
+- **(c)** 5.14.1: a contest by anyone else "is shown as its signer's act, and a verifier answers **not shown** for it as an act of the agreement, naming 5.14.1".
+
+Brought along: the companion's 4.8 (a P14 line) and scenario 8.40 (5); its head, encoding 3's head and E2, the hashes. P13's questions 1 to 4, below, are answered (4 as written, no edit).
+
+**The hashes**, of the final `draft-26.md` as P14 left it, computed last, after every other edit of it: E2's tagged hash, `SPEC_DRAFT_26`, by the core library's `Spec::mir_file_hash` from a scratch crate (which gives P13's `10ae12ae…` on the file as P13 left it): `c60cc43f559f675b24413ae6d6be08b32248c5218878af71a8522fbb8ef32a7d`; the plain sha256, `sha256sum draft-26.md`: `58ad8a2f5e46b6b8013d7961d65bb37a95959417bcc8059604f97df112d8eff3`. P13's values, below, name the text before P14. **Sizes** (`wc`): `draft-26.md` 298 → 298 lines, 14,379 → 14,415 words, 78,531 → 78,724 bytes.
+
+**The check** (by script, as P13 ran it, on §3.1 **Agreement**, 5.14.1 and their quotations): references resolve (5.6.1(b), 5.14.1, §3.2, §5.10, K5); §3's defined words, none twice, no word newly defined; neither changed sentence is quoted in encoding 3, and the companion's two restatements are brought along; his words in the companion (twice) and this report (once) match `docs/decisions.md` on main, typos included; nothing forbidden, no line ends in a space; only the four files touched since 07b8a73; no code, vector, byte or key changed.
+
+**What needs a choice** (for the MOR lead, the scribe's lean, INFERRED):
+
+1. **"A contest by anyone else"**, after (b): read as a contest made in the name of anyone else, whoever signs it. *Lean*: as written; "made in anyone else's name" only on the lead's word.
+
+*For Nobody, allegedly*: none.
 
 ## What P13 changed
 
