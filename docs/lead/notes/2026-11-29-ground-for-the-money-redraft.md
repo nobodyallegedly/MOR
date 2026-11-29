@@ -60,6 +60,10 @@ All nine are settled, eight by his lines (the gate in the answers note), and the
 
 After the redraft: the payment names the Terms (met by answer 7); the settlement (met); the amount, in Money's form (met, with the unit's name by answer 9); the receiver (met by answer 6, once the MICS has the common fields); a debt an agreement opens (answer 2). One sentence for the Agreements side, after the form pass: draft 26's "the payment matches the Terms (Money, §2)" points at a Money rule that does not exist, and cannot, since Money reads nothing above it: the match is Agreements' to state, in Money's form.
 
+## What the redraft touches in Dubsar (the Dubsar Suite lead, 21:25)
+
+For the redraft's report, its section for the Dubsar Suite: DubPay's stand-ins (Dubsar's repository, pull request 1, its report section 11, at 8971f71): S3, S4, S5 and S14 changed by a Credit act; S8, S10, S12, S13 and S15 may read differently; S1, S2, S6, S7, S9 and S11 unchanged. DubLaw's wave-four drafts: E, the buyer's spot (MOR #457), where a buyer's proof may be a Credit act; H, the leg report (#477), whose "still owed" lines may read as credits answered by nothing; I, the judge (#478), where what a decision awards rests on the same reading. The vow marketplace is held until the redraft. Each Dub rereads when the redraft lands.
+
 ## Not in this pass
 
 The MICS's common fields (its rewrite); Development's task table; the custody, routing, split and conversion cMIPs (Dubsar); the v38 stand-ins (v39).
