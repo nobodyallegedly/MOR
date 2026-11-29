@@ -1,6 +1,6 @@
 # Stand-ins: what the repost half rests on that is not ready
 
-*DubWeb, of the Dubsar Suite, 29 November 2026. Author: Nobody, allegedly. Every item below rests on a layer the handover lists as not ready (§5: "Money …, Development …, the MICS, Identity, Text and Envelopes rewrites. Where your work needs them, use a stand-in and say so."). Each is labelled with the rule it waits for. None is folded into `repost.md` or `cmip-repost-spot-draft.md`: those name the stand-in by its label, and this file holds it.*
+*DubWeb, of the Dubsar Suite, 29 November 2026; corrected by session G after check F2 (`corrections.md`). Author: Nobody, allegedly. Every item below rests on a layer the handover lists as not ready (§5: "Money …, Development …, the MICS, Identity, Text and Envelopes rewrites. Where your work needs them, use a stand-in and say so."). Each is labelled with the rule it waits for. None is folded into `repost.md` or `cmip-repost-spot-draft.md`: those name the stand-in by its label, and this file holds it.*
 
 > This version of agreements is not to be used bare. Big warning needs to be placed on it. "If agreements it’s always a cMIP"
 
@@ -8,6 +8,7 @@
 
 - **S-M1. The cut, its payment and its settlement.** *Stand-in:* the referrer's cut is paid by a payment that names `T` (draft 26, 5.13.2: "A payment (Money, §2) names the Terms of the agreement it read"), and proven by a settlement a Statement may name (5.9.1). Who pays it, from which pipeline, when, and whether it comes back on a refund are DubPay's half. *Waits for:* Money's redraft, its payment act and its sockets ("routing to a cMIP", the handover, §5), and DubPay's stand-in file.
 - **S-M2. The receiver line for Terms.** *Stand-in:* the header's M1 for Terms reads "the field the Money rewrite gives (today Agreements' Terms key 10, `receiver`, which no rule of draft 26 reads)". A referrer's spot has no `mid` when `T` is written, so M1 cannot name her. *Waits for:* Money's redraft (the receiver), and encoding 3's open item 19 (key 10).
+- **S-M4. A money parameter for the spot, moved out of the socket** (after check F2). *Stand-in:* the first text of the draft cMIP reserved its parameter key 11, `money`, "for DubPay's half", and said "This cMIP does not read it". Draft 26, §4: "Every socket holds a cMIP by fingerprint, with its parameters, which only that cMIP reads"; 5.10.1: "those parameters, which only that cMIP reads". A parameter the spot's cMIP does not read is read by no one, or DubPay's half would read another cMIP's parameters, against §4. So whatever DubPay's half needs to point at (a split, a pipeline, a cMIP of its own) is not in the repost spot's socket: it is DubPay's, here, until Money's redraft says where the Terms point to Money's sockets (5.9.2: "For how it is settled, it points to Money's sockets"). Key 11 is retired in the draft cMIP. *Waits for:* Money's redraft and DubPay's stand-in file.
 - **S-M3. Money 14's claim field 6, `referral`.** *Not used.* It goes ("the referral field and the purchase version go", the handover, §5), and Money keeps no referral field (settled). The round's client used it (`clients/dub/src/money.ts:760`). It is cited only as what was built. *Waits for:* nothing. It is listed so that no one reads it as a route.
 
 ## Text (rewrite pending)
@@ -30,7 +31,7 @@
 
 ## Development (not ready)
 
-- **S-D1. How the cMIP declares that it needs a clock.** *Stand-in:* the draft cMIP declares a clock where `late_window` or `closes` is a time (draft 26, 5.8.6: "in the form Development gives"). *Waits for:* Development's form for a cMIP's declaration (draft 26, §7, "How a cMIP declares what it needs").
+- **S-D1. How the cMIP declares that it needs a clock.** *Stand-in:* the draft cMIP declares a clock where `late_window` or `closes` is present (draft 26, 5.8.6: "in the form Development gives"; corrected after check F2: a count in `closes` is read on anchorings too, so it needs a clock). This declaration turns on the parameter values the Terms set, while 5.8.6 reads the declaration "from that act", the cMIP's own published text. Whether Development's form allows a declaration that turns on the Terms' parameters is this stand-in's (said here after check F2). *Waits for:* Development's form for a cMIP's declaration (draft 26, §7, "How a cMIP declares what it needs").
 - **S-D2. The cMIP's name, its tasks and its fee.** *Stand-in:* the draft cMIP has no fingerprint, so the header's D1 (`mspec`), D3 (`tasks: Agreements K5`) and D4 (`fee`) for it cannot be written yet. *Waits for:* Development's specification act and its route to a text (the header, the routes table: "a Development act type naming its specification's Text act").
 
 ## The MICS (not ready)
@@ -38,4 +39,4 @@
 - **S-X1. The header as a section of the MICS.** *Stand-in:* every line in `repost.md`, task 4, reads the header, draft 1 (pull request 433), "not a part of the MICS until they take it in". *Waits for:* the MICS's version after 37.
 - **S-X2. The client's label beside a line.** *Stand-in:* what `repost.md` proposes a client shows beside C5 ("this fills party 2 for …") is client conformance, modelled on A2's note ("shown by the client beside the line and never written in a header"). *Waits for:* the MICS's client conformance.
 
-*Counted: 16 stand-ins (3 Money, 3 Text, 4 Envelopes, 2 Identity, 2 Development, 2 MICS). A count says a text was applied, never that it works.*
+*Counted: 17 stand-ins (4 Money, S-M4 added after check F2; 3 Text; 4 Envelopes; 2 Identity; 2 Development; 2 MICS). Used is not checked: a count says a text was applied, never that it works.*
