@@ -328,6 +328,9 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 - Then (11:40), he: "Whatever comes out of it will very likely be part of development."
 - *Arrived at (to check):* what the research on transport finds goes, very likely, to the Development MIR, beside how a specification is written and declared, rather than to the MICS or Envelopes.
 
+**No authors line** (29 November, 11:50; the header section, draft 1, pull request 433, its question 1 for him: does he need to know an agreement's authors to decide?). The MOR lead leaned no: the parties line shows who is bound. He: "Parties is what matters I’d say. Do I need to know the name of the lawyer that drafted the contract? Sometimes, but I can find it easily."
+- *Arrived at (to check):* no authors line in the header; the parties line is what matters. The authors stay in the bytes, easy to find for whoever wants them.
+
 ## The previous stint, 20 to 26 November: what the simulation taught
 
 **Stint from 20 November 2026: what the simulation taught.**
