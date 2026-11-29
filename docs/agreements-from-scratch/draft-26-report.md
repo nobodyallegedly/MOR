@@ -1,8 +1,31 @@
-# Agreements, draft 26: the report, after the header pass (P12)
+# Agreements, draft 26: the report, after the header pass (P12) and P13
 
 *The scribe's session P12, 29 November 2026, to the MOR lead and Nobody, allegedly. A record of work, not a decision: nothing in it is chosen. Marks as P11's: TRACED, COUNTED (by the scribe's check script, outside the repository), INFERRED. Draft 26 is not merged and not LATEST; draft 25, encoding 2, `spec/README.md` and the header section (pull request 433) are untouched. The report as P11 left it is kept below, under "Before the header pass", its headings one level down.*
 
 **His warning** (28 November, 14:06): "This version of agreements is not to be used bare. Big warning needs to be placed on it." "If agreements it’s always a cMIP" **The wish** (26 November, 16:46): "We need to change the current wish to updating the core after the findings"
+
+## What P13 changed
+
+*The scribe's session P13, 29 November 2026, short, to the MOR lead and Nobody, allegedly. A record of work, not a decision. Draft 26 is still not merged and not LATEST. The header section's part is one commit on pull request 433.*
+
+- **(a) Who may contest: 2 edits.** His "Who may contest" (12:24–12:26): "Initially, it was agreed that only a buyer could make one. So, that means that an unknown party that has signed and fulfilled its end can, a partner can, but a nobody cannot." The MOR lead's readings, to check: the entry's "Arrived at", and 12:28, "A contest counts from a known party, or from the holder of a filling the spot's cMIP answers valid (K5, its proof named): "fulfilled its end" is what that proof shows; without the cMIP, unchecked; from anyone else, no act of the agreement. Whom it reaches and what it does stay the cMIPs'." 5.14.1's last sentence replaced: a contest counts only from a known party (§3.2), or from one holding a filling the spot's cMIP answers **valid** (K5, its proof named, §5.10); without that cMIP, **unchecked**; by anyone else, no act of the agreement; whom it reaches, a cMIP's. `parties` gains §5.14 in its read-by column (mechanical). Brought along: the companion's 4.8, scenario 8.40 (3) and (5), "For the Dubsar Suite" line 14, 6.17's P13 block.
+- **(b) The marks: 5 edits.** The MOR lead's 12:30, "9 and 11: yes, a short pass before the Dubsar package": `clock` (header: A4); `for` and `under` (header: A2); `resolves` and `continues` (header: C5), in §4.2 and §4.3; in encoding 3, Terms key 9 and Statement keys 4, 5, 10 and 11 (Terms keys 17 and 18 rest on no rule, unmarked).
+- **(c) The header, P12's 11**: on pull request 433, one commit (A1, C3, A6, the companion's row and report).
+
+P12's questions 3, 9 and 11, below, are answered.
+
+**The hashes**, of the final `draft-26.md` as P13 left it, computed last, after every other edit of it: E2's tagged hash, `SPEC_DRAFT_26`, by the core library's `Spec::mir_file_hash` from a scratch crate (which gives P12's `ca20d55f…` on the file as P12 left it): `10ae12ae60b1ee0bf6760f3be4fd4af89648348cc12c6f013e9bf889bcd6c21f`; the plain sha256, `sha256sum draft-26.md`: `8d69e98a200da7169642641435f7fdf759864c1fe5e7ff8ae45c4328773cf935`. P12's values, below, name the text before P13. **Sizes** (`wc`): `draft-26.md` 298 → 298 lines, 14,321 → 14,379 words, 78,197 → 78,531 bytes.
+
+**The check** (by script, as P12 ran it, on 5.14.1, the five rows and their quotations): references resolve, but "K6 and K8" in §6's own line, as before; §3's defined words, none twice, §3 untouched; no quotation of the words replaced stands in encoding 3 or the companion, but in the companion's section 3, which quotes the text before the clean pass, so labelled; his words in the companion (twice) and this report (once) match `docs/decisions.md` on main, typos included; nothing forbidden, no line ends in a space; only the four files touched since 194750f; no code, vector, byte or key changed.
+
+**What needs a choice** (for the MOR lead, one batch, each with the scribe's lean, INFERRED):
+
+1. **A contest that is no act of the agreement, against §3.1 and 5.6.1.** §3.1 **Agreement** makes "every Statement whose `terms` names it" an act of the agreement, and 5.6.1(a) counts any act in its signer's own name; 5.14.1 now says a contest by anyone else is no act of the agreement. *Lean*: 5.14.1 governs, as the rule for that kind; a pointer to it in §3.1 **Agreement**, on the lead's word.
+2. **A contest made for a known party under a power** (`for`, `under`, a power of sort `contest`), signed by one who is neither: 5.14.1 reads "its signer". *Lean*: the one in whose name it counts (5.6.1(b)), on the lead's word.
+3. **Whether such a contest is still shown, and with which answer**: 5.14.1's "it is shown either way" and §3.1 **Contest**'s "which a verifier shows". *Lean*: shown as its signer's act, and **not shown** as an act of the agreement, naming 5.14.1.
+4. **A holder whose filling no longer applies** (5.10.7; an agreement dissolved, §3.3): whether the K5 answer **valid** alone gives standing. *Lean*: as written: the filling the spot's cMIP answers valid.
+
+*For Nobody, allegedly*: none.
 
 ## What P12 changed
 
@@ -43,15 +66,15 @@ Four things, each from his words or the MOR lead's readings and answers, to chec
 
 1. **What is left of case 3.** The lean of 02:40 sent case 3 with the sorts; a role with no spot cMIP, or one not named by fingerprint, would then be no case (or not an Agreements act). Kept: "its spot's cMIP lacking (§5.10), or not named by fingerprint (§5.2)". *Lean*: keep, no answer changing.
 2. **Where the contest stands.** A new §5.14, 5.14.1, not the old 5.11's numbers (numbers kept with gaps). *Lean*: so.
-3. **Whom a contest reaches; whether one who is no party may make one.** Neither his words nor the reading settle it; 5.14.1 says neither. *Lean*: left to cMIPs; if the lead reads it as his, one question for him.
+3. **Whom a contest reaches; whether one who is no party may make one.** Neither his words nor the reading settle it; 5.14.1 says neither. *Lean*: left to cMIPs; if the lead reads it as his, one question for him. *Answered (P13)*: his "Who may contest", 12:24–12:26; written in 5.14.1 ("What P13 changed").
 4. **A contest after the ending** (the stranger): "shown either way" beside 5.5.3's "nothing made within it after its ending counts under it". *Lean*: as written: shown, counting under it for nothing.
 5. **The answer word for a contest** (the stranger): "A verifier shows it" names no answer of §3.6. *Lean*: **shown**, naming 5.14.1, for the act held, and nothing more.
 6. **How Terms point to Money's sockets** (5.9.2): no field says it. *Lean*: Money's rewrite says; no field in Agreements.
 7. **Who matches the amount with the payment** (the stranger: no verifier rule does). *Lean*: the client, by the header's matching; whether Money's verifier also checks, Money's rewrite.
 8. **D1 among the marks** (`body`, `completion`, `powers`, `condition`, `kind`): the prompt named C and A lines only; D1 translates those sockets. *Lean*: keep.
-9. **Fields the header translates and draft 26 leaves unmarked**: `clock` (A4), `for` and `under` (A2), `resolves` and `continues` (C5). *Lean*: mark them in the next pass.
+9. **Fields the header translates and draft 26 leaves unmarked**: `clock` (A4), `for` and `under` (A2), `resolves` and `continues` (C5). *Lean*: mark them in the next pass. *Answered (P13)*: the MOR lead's 12:30; marked.
 10. **Case 9's place and reach**: last in §4.4's order; and a Statement within invalid Terms reaches no text, so is invalid too. *Lean*: as written.
-11. **The header against draft 26**, for the header's next session: A1 shows a spot's sort and `what`, now K5's parameters; C3 lacks `contest`; A6 still says "the amount the Agreements rewrite adds". *Lean*: the header brings them along; no change here.
+11. **The header against draft 26**, for the header's next session: A1 shows a spot's sort and `what`, now K5's parameters; C3 lacks `contest`; A6 still says "the amount the Agreements rewrite adds". *Lean*: the header brings them along; no change here. *Answered (P13)*: the MOR lead's 12:30; brought along on pull request 433.
 12. **Translations made under answer 11**, to check: "the scheme of signatures it signed accepts" → "a cMIP of Terms it assented to answers valid"; "the scheme of signatures they agreed to" → "that agreement's ending condition"; "wait" → "provisional" (his word); "earned" → "its proof names", "has", "the acts that cMIP reads to name them"; "closed" → "no filling still applies". *Lean*: keep.
 13. **5.13.4's heading**, "Before or after" → "After the agreement ended, from naming", with "not shown after". *Lean*: keep.
 14. **Scenario 8.10** taken as the one nearest his locked-file purchase (scenario 8.8 is two endings, no purchase). *Lean*: so.

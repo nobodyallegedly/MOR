@@ -1,6 +1,6 @@
 # Agreements, from scratch: the encoding, third edition
 
-27 November 2026. Written by the scribe's session M8, from encoding 2 and draft 26; brought to draft 26 as the scribe's session P1 left it by the scribe's session P2 (wave five); to draft 26 as the scribe's session P3 left it, by P3; to draft 26 as the scribe's session P5 left it, by P5; to draft 26 as the scribe's session P6 left it, by P6; to draft 26 as the scribe's session P7 left it, by P7; to draft 26 as the scribe's session P8 left it, on the model of 28 November (no versions; the ending condition; the closing pointer; the keeper as a where), by P8; to draft 26 as the scribe's session P9 left it (the word "valid"; the MOR lead's eight answers of 17:20), by P9, its quotations only; and to draft 26 as the scribe's session P11 left it (the clean pass of 29 November), by P11: its E-rules brought to draft 26's numbers, no byte and no key changed; and to draft 26 as the scribe's session P12 left it (the header pass of 29 November), by P12: its quotations, notes and open items brought along, no byte and no key changed; for the MOR lead to take or change; not a decision. Where each change comes from is in `draft-26-trace.md`, under "M8", "P2", "P3", "P5", "P6" and "P7", and, for P8, in `draft-26-report.md` and section 12 below.
+27 November 2026. Written by the scribe's session M8, from encoding 2 and draft 26; brought to draft 26 as the scribe's session P1 left it by the scribe's session P2 (wave five); to draft 26 as the scribe's session P3 left it, by P3; to draft 26 as the scribe's session P5 left it, by P5; to draft 26 as the scribe's session P6 left it, by P6; to draft 26 as the scribe's session P7 left it, by P7; to draft 26 as the scribe's session P8 left it, on the model of 28 November (no versions; the ending condition; the closing pointer; the keeper as a where), by P8; to draft 26 as the scribe's session P9 left it (the word "valid"; the MOR lead's eight answers of 17:20), by P9, its quotations only; and to draft 26 as the scribe's session P11 left it (the clean pass of 29 November), by P11: its E-rules brought to draft 26's numbers, no byte and no key changed; and to draft 26 as the scribe's session P12 left it (the header pass of 29 November), by P12: its quotations, notes and open items brought along, no byte and no key changed; and to draft 26 as the scribe's session P13 left it (who may contest; five marks), by P13: five marks and E2, no byte and no key changed; for the MOR lead to take or change; not a decision. Where each change comes from is in `draft-26-trace.md`, under "M8", "P2", "P3", "P5", "P6" and "P7", and, for P8, in `draft-26-report.md` and section 12 below.
 
 ## In plain words
 
@@ -41,7 +41,7 @@ Draft 26 has three answers for an act that does not hold, and this text keeps th
 
 A spec hash is computed as the core computes a MIR's from its file (Development rule 26; `Spec::mir_file_hash` in the core library): `tagged_hash("MOR/spec", {0 => 4, 9 => text})`, where 4 is the kind of a MIR in Development's numbering, and `text` is the file's content with its final line break removed if it has one (only one; nothing else is removed), which must be canonical text. **[lead]**
 
-- `SPEC_DRAFT_26`: of `docs/agreements-from-scratch/draft-26.md` as the scribe's session P12 left it on branch `claude/draft-26-outline-vbtvu7`, after the header pass (298 lines, 78,197 bytes): `ca20d55f6ad8296bcb33a9c9c8889de1158e2af4c10fc762b3cb6d8a605f957a`, computed as this rule says, by the core library's `Spec::mir_file_hash` on the file. The plain sha256 of the file's bytes, which is not the spec hash, is `a9c614521ee039e1a8af5f9f67833ec7dd3ab9c8c071db6bdc4a6c52d6676a4f` (`sha256sum draft-26.md`). One changed byte of the file changes both. The values P11 gave (`55f50959…` and `92840aa4…`) name the text before the header pass, and no longer. The values P9 gave (`76cc16a4…` and `d9b9b2fb…`) name the text before the clean pass, and no longer. The values P8 gave (`a20fcbf1…` and `b8bde4c9…`) name the text before P9, and no longer. The values P7 gave (`eb8bfb87…` and `afadb7d5…`) name the text before P8, and no longer. The values P6 gave (`eff0648f…` and `5d63d56f…`) name the text before P7, and no longer. The values P5 gave (`783f6821…` and `a0ee4064…`) name the text before P6, and no longer. The values P3 gave (`60c0b84e…` and `c770b324…`) name the text before P5, and no longer. The values N1 gave (`04bae25c…` and `09ba9ce5…`) and M11's (`e9e5b683…` and `6ee29fc2…`) name the text before wave five, and no longer.
+- `SPEC_DRAFT_26`: of `docs/agreements-from-scratch/draft-26.md` as the scribe's session P13 left it on branch `claude/draft-26-outline-vbtvu7`, after who may contest and five marks (298 lines, 78,531 bytes): `10ae12ae60b1ee0bf6760f3be4fd4af89648348cc12c6f013e9bf889bcd6c21f`, computed as this rule says, by the core library's `Spec::mir_file_hash` on the file. The plain sha256 of the file's bytes, which is not the spec hash, is `8d69e98a200da7169642641435f7fdf759864c1fe5e7ff8ae45c4328773cf935` (`sha256sum draft-26.md`). One changed byte of the file changes both. The values P12 gave (`ca20d55f…` and `a9c61452…`) name the text after the header pass, before P13, and no longer. The values P11 gave (`55f50959…` and `92840aa4…`) name the text before the header pass, and no longer. The values P9 gave (`76cc16a4…` and `d9b9b2fb…`) name the text before the clean pass, and no longer. The values P8 gave (`a20fcbf1…` and `b8bde4c9…`) name the text before P9, and no longer. The values P7 gave (`eb8bfb87…` and `afadb7d5…`) name the text before P8, and no longer. The values P6 gave (`eff0648f…` and `5d63d56f…`) name the text before P7, and no longer. The values P5 gave (`783f6821…` and `a0ee4064…`) name the text before P6, and no longer. The values P3 gave (`60c0b84e…` and `c770b324…`) name the text before P5, and no longer. The values N1 gave (`04bae25c…` and `09ba9ce5…`) and M11's (`e9e5b683…` and `6ee29fc2…`) name the text before wave five, and no longer.
 
 **Said aloud.** The hash is of the file **as published on its branch**. A writer uses the hash as given here, never one recomputed from a copy of their own: one changed byte in a copy is another specification. Acts written under a hash stay that text's, whatever is written later; a later draft is a new specification with a hash of its own, and nothing written under this one is updated. Encoding 2's hashes (draft 25's, `dd90f8af…`, and the report block's fourth proposal's, `7b65c60f…`) and encoding 1's name other specifications: an act under them is **not this encoding**.
 
@@ -224,7 +224,7 @@ terms = {
   ? 6 => socket,           ; completion (K2), renamed from in_force (P11), key unchanged, open item 20; absent: 5.4.1's default (header: D1)
   ? 7 => [+ power],        ; powers: [sort, rule] (K3) (header: D1)
   ? 8 => keeper,           ; keeper: one keeper or several, by identifier (E6): always a list, sorted (below) (header: A7)
-  ? 9 => hash,             ; clock, by identifier (E6)
+  ? 9 => hash,             ; clock, by identifier (E6) (header: A4)
   ? 10 => receiver,        ; [0, position] / [2, root] (E12): no rule of draft 26 now uses it (P11); open, item 19
   ? 11 => hash,            ; envelope: the bake's act id (header: A5)
   ? 12 => hash,            ; envelope_at: the act of the envelope's chain these Terms cite (header: C5)
@@ -280,14 +280,14 @@ statement = {
   1 => hash,               ; terms: the Terms act it is made within (header: C4, C5)
   2 => kind,               ; E15 (header: C3; D1 where it is a socket)
   ? 3 => any,              ; content: as the kind requires; never for 0, 1 or 3
-  ? 4 => who,              ; for: the person, or the agreement by its root
-  ? 5 => hash,             ; under: the Terms giving the power
+  ? 4 => who,              ; for: the person, or the agreement by its root (header: A2)
+  ? 5 => hash,             ; under: the Terms giving the power (header: A2)
   6 => [] / [hash],        ; previous
   ? 7 => [+ hash],         ; answers: no longer draft 26's (P11: one naming field, `relies_on`); open, item 19
   ? 8 => [+ any],          ; relies_on: an entry that is not a fingerprint is left unread (header: C5)
   ? 9 => hash,             ; settlement: the Money act it is tied to (header: C5)
-  ? 10 => [+ hash],        ; resolves: the list of the tips' ids; exactly for kind 3
-  ? 11 => hash,            ; continues: one of the entries of 10; exactly for kind 3
+  ? 10 => [+ hash],        ; resolves: the list of the tips' ids; exactly for kind 3 (header: C5)
+  ? 11 => hash,            ; continues: one of the entries of 10; exactly for kind 3 (header: C5)
 }
 ```
 
@@ -455,7 +455,7 @@ Each was encoding 2's, the simplest that fits the act format in force, and the M
 20. **`completion`, renamed** (P11). Draft 26 renames `in_force` and K2 to `completion` ("Are the assents that complete these Terms present?"; the MOR lead's lean 6, to check). The key is unchanged: key 6. *For the codemeister*: the name in the library and its builders, `in_force` today, is the codemeister's to change or keep; no code is changed here.
 21. **The price's field** (P12; draft 26, §4.2, `amount`; 5.9.2: "Terms MAY carry, in `amount`, the price, in Money's own terms: a value in Money's value form, in its unit, named by fingerprint (Money, §2)"; §7, "The price's field"). *Open: for the codemeister, who proposes; nothing chosen.* Its key; its form, Money's amount (Money draft 14, Part three: `amount = [ unit: hash, value: uint ]`), is the reading that fits, and whether it is written so is the codemeister's. How the Terms point to Money's sockets (5.9.2: "For how it is settled, it points to Money's sockets") has no byte here.
 22. **The contest** (P12; draft 26, 5.14.1; §4.2, `powers`; §4.3, `kind`). Kind 2 and power sort 2, written by encoding 2 and listed unread by P11 (item 19), rest on draft 26 again: `contest` stands in the kind list and among the sorts. Whether they stand as encoding 2 wrote them is the codemeister's; no byte is chosen here.
-23. **A role's sort and `what`** (P12; draft 26, 5.10.1; §4.1; §4.4, case 3; P11's lean 1, "encoding 3's role keys 0 and 1 then listed unread" (the report, "What needs a choice" as P11 left it), to which the MOR lead's answer 1 is yes, to check). Keys 0 and 1 of E10, its note on a `what` of sort 4, and the sort and `what` parts of section 4's item 2 rest on no rule of draft 26 now. *Open: for the codemeister*: keep, retire, or move into the spot socket's parameters, which only the cMIP reads. The header's line A1 still shows a spot's sort and `what` (listed in the report).
+23. **A role's sort and `what`** (P12; draft 26, 5.10.1; §4.1; §4.4, case 3; P11's lean 1, "encoding 3's role keys 0 and 1 then listed unread" (the report, "What needs a choice" as P11 left it), to which the MOR lead's answer 1 is yes, to check). Keys 0 and 1 of E10, its note on a `what` of sort 4, and the sort and `what` parts of section 4's item 2 rest on no rule of draft 26 now. *Open: for the codemeister*: keep, retire, or move into the spot socket's parameters, which only the cMIP reads. The header's line A1 still shows a spot's sort and `what` (listed in the report; *P13*: brought along on pull request 433).
 24. **Case 9 among the acts held** (P12; draft 26, 5.2.4; §4.4, case 9). Whether the checker gives it, beside E23 and E25, or only the grammar verifier does. *Open: for the codemeister, who proposes.*
 
 Items 4, 5, 6, 8 and 10 are read as the MOR lead's readings of 27 November evening (`docs/lead/notes/2026-11-27-draft-26-readings.md`, rows C36/C45/F14, C8/C35/C34 and C33/F15), and the empty keeper list as his answer 1 of 20:41 (`docs/lead/notes/2026-11-27-readings-for-p2.md`); each is the lead's reading, not a decision of Nobody, allegedly (the trace, P2).
@@ -558,6 +558,14 @@ Entry by entry; each is draft 26's, or follows from it; the wording is the scrib
 - **Section 10.** Items 1, 2 and 4 quote §4.1 and §4.4 as they stand; the §7 values gain the closing pointer's field and how an act is anchored; item 12 names open item 16; item 23 no longer speaks of a keeper's records; item 27 withdrawn.
 - **Section 11.** Items 10, 14 and 19 of the [lead] list re-read; open item 14 is now the closing pointer's field (P6's item 14 withdrawn); item 15 re-read, P7's wording on a keeper's records withdrawn; items 16, 17 and 18 new; item 12: P8 named.
 - Every quotation of draft 26 in this text matches draft 26 as P8 left it (P8's check, the report).
+
+**The scribe's session P13, to draft 26 as P13 left it.** No byte and no key changes. From his "Who may contest" (29 November, 12:24–12:26) and the MOR lead's readings of 12:27, 12:28 and 12:30 (`docs/lead/notes/2026-11-29-answers-p11-and-header-research.md`), each the lead's, to check.
+
+- **Head line.** P13 named.
+- **Sections 4 and 5.** The header's marks, as draft 26's §4 now has them: Terms key 9, `clock` (A4); Statement keys 4 and 5, `for` and `under` (A2), 10 and 11, `resolves` and `continues` (C5).
+- **Section 11, item 23.** The header's A1 noted as brought along (pull request 433).
+- **E2.** `SPEC_DRAFT_26` and the plain sha256 of draft 26 as P13 left it.
+- 5.14.1, now saying who may contest, is quoted nowhere in this text; no byte rests on it.
 
 **The header pass (the scribe's session P12), to draft 26 as P12 left it.** No byte and no key changes, and no field removed. Each line is draft 26's words, from his entries of 29 November ("The header's lines, one by one", 10:36–10:38; "Terms carry the price, in Money's terms", 09:59–10:01) and the MOR lead's readings and answers (`docs/lead/notes/2026-11-29-answers-p11-and-header-research.md`), each the lead's, to check.
 
