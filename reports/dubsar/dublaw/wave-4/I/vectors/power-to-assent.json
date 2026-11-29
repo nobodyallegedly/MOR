@@ -1,0 +1,3986 @@
+{
+ "title": "A power to assent, draft 1: vectors",
+ "built_on": "Agreements draft 26 (tagged hash c60cc43f559f675b24413ae6d6be08b32248c5218878af71a8522fbb8ef32a7d), a draft, not a frozen core. Agreements is not to be used bare.",
+ "text": "power-to-assent-draft-1.md",
+ "cmip": "fp:power-to-assent-draft-1",
+ "author": "Nobody, allegedly",
+ "reading": "Every \"pointer\" case carries two answers: \"expect\", on the lean of question 9 of questions-mor-lead.md (\"in the name 5.6.1 counts it in\"), and \"as_written\", draft 26's 5.5.4 as it stands (\"counted in their signers' names\"). The checker computes both.",
+ "no_bytes": "No bytes: acts are written in draft 26's field names (section 4) as JSON, not in encoding 3. Encoding 3's keys for the keepers' cMIP, the closing pointer and the price are open (its open items 15, 14 and 21), so no act here can be encoded yet.",
+ "identities": "Every identity, root and fingerprint here is a made-up test name (*.test, fp:*, root:*).",
+ "env_defaults": {
+  "p_complete": true,
+  "p_ended": {
+   "answer": "not valid"
+  },
+  "holders_of_P": [],
+  "forks": []
+ },
+ "cases": [
+  {
+   "id": "pa-no-pointer",
+   "rule": "PA-6",
+   "says": "The agent assents for Ana to Terms that carry no closing pointer: it counts in her name.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "PA-6",
+    "ground": {
+     "grantor": "ana.test",
+     "agent": "agent.test"
+    }
+   }
+  },
+  {
+   "id": "pa-pointer-default-none",
+   "rule": "PA-5",
+   "says": "The new Terms close O1; the power names no `pointers`: by default it does not reach a closing pointer (INFERRED; the old 5.6.2 had the opposite default).",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "closing_pointer": [
+      "O1"
+     ]
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "PA-5",
+    "ground": {
+     "pointer": "O1"
+    }
+   }
+  },
+  {
+   "id": "pa-pointer-listed",
+   "rule": "PA-5",
+   "says": "`pointers: [O1]`: the power reaches Terms that close O1.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ],
+        "pointers": [
+         "O1"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "closing_pointer": [
+      "O1"
+     ]
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "PA-6"
+   }
+  },
+  {
+   "id": "pa-pointer-any",
+   "rule": "PA-5",
+   "says": "`pointers: any`.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ],
+        "pointers": "any"
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "closing_pointer": [
+      "O1"
+     ]
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "PA-6"
+   }
+  },
+  {
+   "id": "pa-pointer-not-listed",
+   "rule": "PA-5",
+   "says": "`pointers: [O7]`; the Terms close O1.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ],
+        "pointers": [
+         "O7"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "closing_pointer": [
+      "O1"
+     ]
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "PA-5",
+    "ground": {
+     "pointer": "O1"
+    }
+   }
+  },
+  {
+   "id": "pa-pointer-two-one-missing",
+   "rule": "PA-5",
+   "says": "The Terms close O1 and O2; the power reaches O1 only: the assent is not valid for either (one assent, one answer).",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ],
+        "pointers": [
+         "O1"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "closing_pointer": [
+      "O1",
+      "O2"
+     ]
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "PA-5",
+    "ground": {
+     "pointer": "O2"
+    }
+   }
+  },
+  {
+   "id": "pa-any-own-root",
+   "rule": "PA-5",
+   "says": "The new Terms close P1, the mandate itself; `any` does not reach the agreement that gives the power (INFERRED).",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ],
+        "pointers": "any"
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "closing_pointer": [
+      "P1"
+     ]
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "PA-5",
+    "ground": {
+     "pointer": "P1"
+    }
+   }
+  },
+  {
+   "id": "pa-own-root-listed",
+   "rule": "PA-5",
+   "says": "The power names P1 in `pointers`: the agent may close the mandate by assenting for Ana.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ],
+        "pointers": [
+         "P1"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "closing_pointer": [
+      "P1"
+     ]
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "PA-6"
+   }
+  },
+  {
+   "id": "pa-not-agent",
+   "rule": "PA-2",
+   "says": "Eve, not named among the agents, signs it.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "eve.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "PA-2"
+   }
+  },
+  {
+   "id": "pa-grantor-not-reached",
+   "rule": "PA-3",
+   "says": "`grantors: [1]` (Ben only); the assent is for Ana (position 0).",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ],
+        "grantors": [
+         1
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "PA-3"
+   }
+  },
+  {
+   "id": "pa-grantor-reached",
+   "rule": "PA-3",
+   "says": "`grantors: [0]`.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ],
+        "grantors": [
+         0
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "PA-6"
+   }
+  },
+  {
+   "id": "pa-terms-not-held",
+   "rule": "PA-4",
+   "says": "The Terms the assent names are not held.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "PA-4"
+   }
+  },
+  {
+   "id": "pa-under-not-held",
+   "rule": "beneath",
+   "says": "The mandate its `under` names is not held.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "5.13.3"
+   }
+  },
+  {
+   "id": "pa-not-assent",
+   "rule": "PA-1",
+   "says": "A counter signature, not an assent.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "counter_signature",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "PA-1"
+   }
+  },
+  {
+   "id": "pa-own-name",
+   "rule": "PA-1",
+   "says": "No `for` and no `under`: made in the agent's own name (5.6.3).",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "PA-1"
+   }
+  },
+  {
+   "id": "pa-for-agreement",
+   "rule": "PA-1",
+   "says": "`for` names an agreement by its root: this power is for signers (INFERRED).",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "root:Q1",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "PA-1"
+   }
+  },
+  {
+   "id": "pa-for-holder",
+   "rule": "beneath",
+   "says": "For Dana, who holds a filling of the mandate's spot: a filling gives no power (5.6.1(b), 5.10.7).",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "dana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "holders_of_P": [
+     "dana.test"
+    ]
+   },
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "5.6.1(b)"
+   }
+  },
+  {
+   "id": "pa-for-stranger",
+   "rule": "beneath",
+   "says": "For Zed, no party of the mandate.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "zed.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "5.6.1(b)"
+   }
+  },
+  {
+   "id": "pa-grantor-assent-missing",
+   "rule": "beneath",
+   "says": "The mandate carries Ben's assent, not Ana's.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "p_assented": [
+     "ben.test"
+    ]
+   },
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "5.6.1(b)"
+   }
+  },
+  {
+   "id": "pa-p-not-complete",
+   "rule": "beneath",
+   "says": "The mandate is not shown complete.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "p_complete": false
+   },
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "5.6.1(b)"
+   }
+  },
+  {
+   "id": "pa-p-ended-after",
+   "rule": "beneath",
+   "says": "The mandate is ended, and the assent is shown after the acts that ended it.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "p_ended": {
+     "answer": "valid",
+     "order": "after"
+    }
+   },
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "5.6.4",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "pa-p-ended-no-order",
+   "rule": "beneath",
+   "says": "The mandate is ended; no order is shown between the assent and its ending.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "p_ended": {
+     "answer": "valid",
+     "order": "none"
+    }
+   },
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "5.6.4",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "pa-p-ended-before",
+   "rule": "beneath",
+   "says": "The mandate is ended; the assent is shown before its ending: it counts.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "p_ended": {
+     "answer": "valid",
+     "order": "before"
+    }
+   },
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "PA-6"
+   }
+  },
+  {
+   "id": "pa-no-power-sort",
+   "rule": "beneath",
+   "says": "The mandate gives a power of sort contest only.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "contest",
+       "cmip": "fp:other-test",
+       "params": {}
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "5.6.1(b)"
+   }
+  },
+  {
+   "id": "pa-fork",
+   "rule": "beneath",
+   "says": "Two assents by the agent naming the same `previous`: a fork in its line (5.7.2), before this cMIP is asked.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "forks": [
+     "G1"
+    ]
+   },
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "fork",
+    "rule": "5.7.2",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "pa-previous-other",
+   "rule": "beneath",
+   "says": "The assent's `previous` names Ana's own act: invalid (5.7.1).",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": "H1"
+    },
+    {
+     "id": "H1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "ana.test",
+     "terms": "N1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "act": "G1"
+   },
+   "expect": {
+    "answer": "invalid",
+    "rule": "5.7.1"
+   }
+  },
+  {
+   "id": "pa-sign-pointer",
+   "rule": "PA-6",
+   "says": "Does the agent's valid assent sign the pointer to O1 for Ana? On the lean of question 9: yes, in her name. As 5.5.4 is written: in its signer's name, which 5.6.3 never counts it in.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ],
+        "pointers": [
+         "O1"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "closing_pointer": [
+      "O1"
+     ]
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "pointer",
+    "act": "G1",
+    "pointer": "O1"
+   },
+   "expect": {
+    "answer": "shown",
+    "rule": "PA-6",
+    "ground": {
+     "signs_for": "ana.test",
+     "pointer": "O1"
+    }
+   },
+   "as_written": {
+    "answer": "not shown",
+    "rule": "5.5.4"
+   }
+  },
+  {
+   "id": "pa-sign-pointer-any",
+   "rule": "PA-6",
+   "says": "The same with `pointers: any`.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ],
+        "pointers": "any"
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "closing_pointer": [
+      "O1"
+     ]
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "pointer",
+    "act": "G1",
+    "pointer": "O1"
+   },
+   "expect": {
+    "answer": "shown",
+    "rule": "PA-6"
+   },
+   "as_written": {
+    "answer": "not shown",
+    "rule": "5.5.4"
+   }
+  },
+  {
+   "id": "pa-sign-pointer-not-reached",
+   "rule": "PA-5",
+   "says": "The power does not reach the pointer: it signs nothing, on either reading.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "closing_pointer": [
+      "O1"
+     ]
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "pointer",
+    "act": "G1",
+    "pointer": "O1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "PA-5"
+   },
+   "as_written": {
+    "answer": "not shown",
+    "rule": "PA-5"
+   }
+  },
+  {
+   "id": "pa-sign-pointer-not-carried",
+   "rule": "PA-6",
+   "says": "Asked of O9, which the new Terms do not close.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ],
+        "pointers": "any"
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "N1",
+     "type": "Terms",
+     "signer": "cy.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "cy.test"
+      },
+      {
+       "signer": "ana.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WN",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "closing_pointer": [
+      "O1"
+     ]
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "pointer",
+    "act": "G1",
+    "pointer": "O9"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "5.5.4"
+   },
+   "as_written": {
+    "answer": "not shown",
+    "rule": "5.5.4"
+   }
+  },
+  {
+   "id": "pa-sign-pointer-unchecked",
+   "rule": "PA-4",
+   "says": "The new Terms are not held: whether it signs any pointer is unchecked.",
+   "acts": [
+    {
+     "id": "WP",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WO",
+     "type": "Text",
+     "signer": "ana.test"
+    },
+    {
+     "id": "WN",
+     "type": "Text",
+     "signer": "cy.test"
+    },
+    {
+     "id": "P1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "ben.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WP",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     },
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "fp:power-to-assent-draft-1",
+       "params": {
+        "agents": [
+         "agent.test"
+        ],
+        "pointers": "any"
+       }
+      }
+     ]
+    },
+    {
+     "id": "O1",
+     "type": "Terms",
+     "signer": "ana.test",
+     "previous": null,
+     "parties": [
+      {
+       "signer": "ana.test"
+      },
+      {
+       "signer": "cy.test"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "WO",
+      "cmip": "fp:k1-words-test",
+      "params": {}
+     }
+    },
+    {
+     "id": "G1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "agent.test",
+     "terms": "N1",
+     "for": "ana.test",
+     "under": "P1",
+     "previous": null
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "pointer",
+    "act": "G1",
+    "pointer": "O1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "PA-4"
+   },
+   "as_written": {
+    "answer": "unchecked",
+    "rule": "PA-4"
+   }
+  }
+ ]
+}

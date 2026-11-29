@@ -1,0 +1,3298 @@
+{
+ "title": "What a filling gave, draft 1: vectors",
+ "built_on": "Agreements draft 26 (tagged hash c60cc43f559f675b24413ae6d6be08b32248c5218878af71a8522fbb8ef32a7d), a draft, not a frozen core. Agreements is not to be used bare.",
+ "text": "filling-term-draft-1.md",
+ "author": "Nobody, allegedly",
+ "no_bytes": "No bytes: acts are written in draft 26's field names (section 4) as JSON, not in encoding 3. Encoding 3's keys for the keepers' cMIP, the closing pointer and the price are open (its open items 15, 14 and 21), so no act here can be encoded yet.",
+ "identities": "Every identity, clock, unit, kind and fingerprint here is a made-up test name (*.test, fp:*, clock:test-*, kind:test-*).",
+ "stand_ins": "The settlement (type \"stand-in: settlement\") rests on DubPay's S4 and S5; the clock, the anchorings and the withdrawal kind are stand-ins/ files of this folder. env entries are what the verifier holds beside the acts, not acts.",
+ "env_defaults": {
+  "clock_now": 100,
+  "anchor": {
+   "T1": 10,
+   "A1": 50,
+   "S1": 55
+  },
+  "clock_answers_held": true,
+  "terms_anchored": true,
+  "k5": {
+   "buyer.test": {
+    "answer": "valid",
+    "class": "unknown party"
+   }
+  },
+  "kinds_held": [
+   "kind:test-withdrawal"
+  ],
+  "keepers_unreachable": false,
+  "part_held": true,
+  "ending": {
+   "answer": "not valid"
+  }
+ },
+ "cases": [
+  {
+   "id": "ft-period-running",
+   "rule": "FT-4",
+   "says": "A month (30 points) from the assent anchored at 50; the clock says 70.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "clock_now": 70
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-4",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "start": 50,
+     "end": 80
+    }
+   }
+  },
+  {
+   "id": "ft-period-run-out",
+   "rule": "FT-4",
+   "says": "The same month; the clock says 100.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "FT-4",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "start": 50,
+     "end": 80
+    }
+   }
+  },
+  {
+   "id": "ft-period-edge",
+   "rule": "FT-4",
+   "says": "The clock says exactly the end point, 80: the period has run (INFERRED: the end is not inside it).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "clock_now": 80
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "FT-4",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "start": 50,
+     "end": 80
+    }
+   }
+  },
+  {
+   "id": "ft-period-not-anchored",
+   "rule": "FT-4",
+   "says": "The assent is not anchored: its end is not shown, and the part never answers no from a missing anchoring.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "anchor": {
+     "T1": 10,
+     "S1": 55
+    }
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-4",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "ft-from-settlement",
+   "rule": "FT-3",
+   "says": "`from: settlement`: the month starts at the settlement, anchored at 55; at 84 it still runs (from the assent it would have ended at 80).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ],
+       "from": "settlement"
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "clock_now": 84
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-4",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "start": 55,
+     "end": 85
+    }
+   }
+  },
+  {
+   "id": "ft-from-assent-default",
+   "rule": "FT-3",
+   "says": "No `from`: the assent starts it, as v38 7.9 has it; at 84 the month has run.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "clock_now": 84
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "FT-4",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "start": 50,
+     "end": 80
+    }
+   }
+  },
+  {
+   "id": "ft-from-settlement-none",
+   "rule": "FT-3",
+   "says": "Terms with no price, an assent with no settlement, and `from: settlement`: parameters out of form (on the lean of question 11).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ],
+       "from": "settlement"
+      }
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": null
+    }
+   ],
+   "env": {
+    "clock_now": 70
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "FT-3"
+   }
+  },
+  {
+   "id": "ft-until-before",
+   "rule": "FT-5",
+   "says": "Given until point 90; the clock says 70.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "until",
+         "point": 90
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "clock_now": 70
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-5",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "start": 50,
+     "end": 90
+    }
+   }
+  },
+  {
+   "id": "ft-until-after",
+   "rule": "FT-5",
+   "says": "Given until point 90; the clock says 95.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "until",
+         "point": 90
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "clock_now": 95
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "FT-5",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "start": 50,
+     "end": 90
+    }
+   }
+  },
+  {
+   "id": "ft-held",
+   "rule": "FT-6",
+   "says": "A licence, held: no term in time; it applies whatever the clock says (the open-obligation part answers \"nothing owed\" for the same entry: E's O1, question 3).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "held"
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-6"
+   }
+  },
+  {
+   "id": "ft-delivery",
+   "rule": "FT-6",
+   "says": "A delivery: no term in time here; whether it is delivered is the open-obligation part's (OO-3).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "delivery"
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-6"
+   }
+  },
+  {
+   "id": "ft-held-mixed",
+   "rule": "FT-6",
+   "says": "A licence held and a support period until 90; the clock says 95; asked of the licence.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "held"
+        },
+        {
+         "what": "until",
+         "point": 90
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "clock_now": 95
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-6"
+   }
+  },
+  {
+   "id": "ft-mixed-until",
+   "rule": "FT-5",
+   "says": "The same Terms, asked of the support period.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "held"
+        },
+        {
+         "what": "until",
+         "point": 90
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "clock_now": 95
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 1
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "FT-5",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "end": 90
+    }
+   }
+  },
+  {
+   "id": "ft-no-clock",
+   "rule": "FT-8",
+   "says": "A month in the parameters and no clock in the Terms: invalid (5.8.6), as v38 7.9 has it, where the companion's 5.10.8 had \"shows nothing\".",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "invalid",
+    "rule": "5.8.6"
+   }
+  },
+  {
+   "id": "ft-held-no-clock",
+   "rule": "FT-8",
+   "says": "A licence held, no clock in the Terms: no clock is needed, none is asked.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "held"
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-6"
+   }
+  },
+  {
+   "id": "ft-clock-not-held",
+   "rule": "FT-8",
+   "says": "The verifier holds no answer of the Terms' clock.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "clock_answers_held": false
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "5.8.5"
+   }
+  },
+  {
+   "id": "ft-provisional",
+   "rule": "FT-8",
+   "says": "Terms that state a clock, not yet anchored: nothing counts under them.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "terms_anchored": false
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "5.8.5"
+   }
+  },
+  {
+   "id": "ft-k5-unchecked",
+   "rule": "FT-1",
+   "says": "The spot's K5 cMIP is not held: whether there is a filling is unchecked, and so is this.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "k5": {
+     "buyer.test": {
+      "answer": "unchecked"
+     }
+    }
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "FT-1"
+   }
+  },
+  {
+   "id": "ft-no-filling",
+   "rule": "FT-1",
+   "says": "The spot's K5 cMIP answers not valid: no filling, nothing given.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "k5": {
+     "buyer.test": {
+      "answer": "not valid"
+     }
+    }
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "FT-1"
+   }
+  },
+  {
+   "id": "ft-known-party",
+   "rule": "FT-1",
+   "says": "A known party fills the spot: the known parties' rules apply; this part gives no term (friction F4: §3.6 has no \"not asked\").",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "k5": {
+     "buyer.test": {
+      "answer": "valid",
+      "class": "known party"
+     }
+    }
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "FT-1"
+   }
+  },
+  {
+   "id": "ft-later-terms",
+   "rule": "FT-2",
+   "says": "A later agreement T2, whose Terms close T1 and give a 5-point month, assented by the seller; the buyer's month is still read from T1.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 5
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null,
+     "closing_pointer": [
+      "T1"
+     ]
+    }
+   ],
+   "env": {
+    "clock_now": 70,
+    "anchor": {
+     "T1": 10,
+     "A1": 50,
+     "S1": 55,
+     "T2": 60
+    }
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-4",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "start": 50,
+     "end": 80
+    }
+   }
+  },
+  {
+   "id": "ft-ending-not-read",
+   "rule": "FT-2",
+   "says": "The agreement is ended (its K4 answers valid); the buyer's month runs on.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "clock_now": 70,
+    "ending": {
+     "answer": "valid"
+    }
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-4",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "start": 50,
+     "end": 80
+    }
+   }
+  },
+  {
+   "id": "ft-withdrawal-in-window",
+   "rule": "FT-7",
+   "says": "The spot set up a withdrawal within 10 points; the buyer withdraws at 55.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ],
+       "conditions": [
+        {
+         "what": "withdrawal",
+         "kind": "kind:test-withdrawal",
+         "within": 10
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "X1",
+     "type": "Statement",
+     "kind": "kind:test-withdrawal",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1"
+    }
+   ],
+   "env": {
+    "clock_now": 70,
+    "anchor": {
+     "T1": 10,
+     "A1": 50,
+     "S1": 55,
+     "X1": 55
+    }
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "FT-7",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "withdrawn_by": "X1",
+     "at": 55
+    }
+   }
+  },
+  {
+   "id": "ft-withdrawal-at-edge",
+   "rule": "FT-7",
+   "says": "The withdrawal anchored at 60, the last point of the window (INFERRED: \"within\" includes it).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ],
+       "conditions": [
+        {
+         "what": "withdrawal",
+         "kind": "kind:test-withdrawal",
+         "within": 10
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "X1",
+     "type": "Statement",
+     "kind": "kind:test-withdrawal",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1"
+    }
+   ],
+   "env": {
+    "clock_now": 70,
+    "anchor": {
+     "T1": 10,
+     "A1": 50,
+     "S1": 55,
+     "X1": 60
+    }
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "FT-7",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "withdrawn_by": "X1",
+     "at": 60
+    }
+   }
+  },
+  {
+   "id": "ft-withdrawal-late",
+   "rule": "FT-7",
+   "says": "The withdrawal anchored at 65, past the window: it changes nothing.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ],
+       "conditions": [
+        {
+         "what": "withdrawal",
+         "kind": "kind:test-withdrawal",
+         "within": 10
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "X1",
+     "type": "Statement",
+     "kind": "kind:test-withdrawal",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1"
+    }
+   ],
+   "env": {
+    "clock_now": 70,
+    "anchor": {
+     "T1": 10,
+     "A1": 50,
+     "S1": 55,
+     "X1": 65
+    }
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-4",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "start": 50,
+     "end": 80
+    }
+   }
+  },
+  {
+   "id": "ft-withdrawal-by-other",
+   "rule": "FT-7",
+   "says": "The seller signs the withdrawal kind for the buyer's filling: only the holder's own act counts (5.10.7).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ],
+       "conditions": [
+        {
+         "what": "withdrawal",
+         "kind": "kind:test-withdrawal",
+         "within": 10
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "X1",
+     "type": "Statement",
+     "kind": "kind:test-withdrawal",
+     "signer": "seller.test",
+     "terms": "T1",
+     "previous": "T1"
+    }
+   ],
+   "env": {
+    "clock_now": 70,
+    "anchor": {
+     "T1": 10,
+     "A1": 50,
+     "S1": 55,
+     "X1": 55
+    }
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-4",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "ft-withdrawal-for-under",
+   "rule": "FT-7",
+   "says": "An agent signs the withdrawal for the buyer under other Terms: not her own act; no power she gave in an act of her own is shown (5.10.7).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ],
+       "conditions": [
+        {
+         "what": "withdrawal",
+         "kind": "kind:test-withdrawal",
+         "within": 10
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "X1",
+     "type": "Statement",
+     "kind": "kind:test-withdrawal",
+     "signer": "agent.test",
+     "terms": "T1",
+     "previous": null,
+     "for": "buyer.test",
+     "under": "P9"
+    }
+   ],
+   "env": {
+    "clock_now": 70,
+    "anchor": {
+     "T1": 10,
+     "A1": 50,
+     "S1": 55,
+     "X1": 55
+    }
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-4",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "ft-withdrawal-not-anchored",
+   "rule": "FT-7",
+   "says": "The withdrawal is not anchored: its place against the window is not shown; it changes nothing.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ],
+       "conditions": [
+        {
+         "what": "withdrawal",
+         "kind": "kind:test-withdrawal",
+         "within": 10
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "X1",
+     "type": "Statement",
+     "kind": "kind:test-withdrawal",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1"
+    }
+   ],
+   "env": {
+    "clock_now": 70
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-4",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "ft-withdrawal-start-not-anchored",
+   "rule": "FT-7",
+   "says": "The assent is not anchored, so the window has no start; a withdrawal at 55 changes nothing.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ],
+       "conditions": [
+        {
+         "what": "withdrawal",
+         "kind": "kind:test-withdrawal",
+         "within": 10
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "X1",
+     "type": "Statement",
+     "kind": "kind:test-withdrawal",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1"
+    }
+   ],
+   "env": {
+    "clock_now": 70,
+    "anchor": {
+     "T1": 10,
+     "S1": 55,
+     "X1": 55
+    }
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-4",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "ft-withdrawal-no-condition",
+   "rule": "FT-7",
+   "says": "No withdrawal set up by the spot; the buyer signs one anyway: it changes nothing (his answer 3, 29 November, 14:29).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "X1",
+     "type": "Statement",
+     "kind": "kind:test-withdrawal",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1"
+    }
+   ],
+   "env": {
+    "clock_now": 70,
+    "anchor": {
+     "T1": 10,
+     "A1": 50,
+     "S1": 55,
+     "X1": 55
+    }
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-4",
+    "qualifiers": [
+     "per clock"
+    ],
+    "ground": {
+     "start": 50,
+     "end": 80
+    }
+   }
+  },
+  {
+   "id": "ft-withdrawal-kind-not-held",
+   "rule": "FT-7",
+   "says": "The withdrawal kind's K7 cMIP is not held.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ],
+       "conditions": [
+        {
+         "what": "withdrawal",
+         "kind": "kind:test-withdrawal",
+         "within": 10
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "X1",
+     "type": "Statement",
+     "kind": "kind:test-withdrawal",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1"
+    }
+   ],
+   "env": {
+    "clock_now": 70,
+    "anchor": {
+     "T1": 10,
+     "A1": 50,
+     "S1": 55,
+     "X1": 55
+    },
+    "kinds_held": []
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "FT-7"
+   }
+  },
+  {
+   "id": "ft-withdrawal-owed-back",
+   "rule": "FT-7",
+   "says": "A refund owed and a withdrawal in its window: the withdrawal ends what was given, never what is owed back.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "owed_back"
+        }
+       ],
+       "conditions": [
+        {
+         "what": "withdrawal",
+         "kind": "kind:test-withdrawal",
+         "within": 10
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    },
+    {
+     "id": "X1",
+     "type": "Statement",
+     "kind": "kind:test-withdrawal",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "previous": "A1"
+    }
+   ],
+   "env": {
+    "clock_now": 70,
+    "anchor": {
+     "T1": 10,
+     "A1": 50,
+     "S1": 55,
+     "X1": 55
+    }
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "FT-6"
+   }
+  },
+  {
+   "id": "ft-withdrawal-needs-clock",
+   "rule": "FT-8",
+   "says": "A licence held with a withdrawal window and no clock: the window is a condition in time (5.8.6).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "held"
+        }
+       ],
+       "conditions": [
+        {
+         "what": "withdrawal",
+         "kind": "kind:test-withdrawal",
+         "within": 10
+        }
+       ]
+      }
+     },
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "invalid",
+    "rule": "5.8.6"
+   }
+  },
+  {
+   "id": "ft-keepers-unreachable",
+   "rule": "beneath",
+   "says": "A keeper the Terms name cannot be reached (5.10.6).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "keepers_unreachable": true
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "5.10.6"
+   }
+  },
+  {
+   "id": "ft-part-not-held",
+   "rule": "beneath",
+   "says": "The verifier holds the K1 cMIP but not this part it names.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-draft-1",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "gives": [
+        {
+         "what": "period",
+         "length": 30
+        }
+       ]
+      }
+     },
+     "clock": "clock:test-blocks",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     },
+     "previous": null
+    },
+    {
+     "id": "A1",
+     "type": "Statement",
+     "kind": "assent",
+     "signer": "buyer.test",
+     "terms": "T1",
+     "settlement": "S1",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "stand-in: settlement",
+     "payer": "buyer.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test"
+     }
+    }
+   ],
+   "env": {
+    "part_held": false
+   },
+   "question": {
+    "ask": "term",
+    "signer": "buyer.test",
+    "terms": "T1",
+    "entry": 0
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "§6 K1"
+   }
+  }
+ ]
+}
