@@ -233,6 +233,9 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 **Remove what humanizing added** (29 November, 00:34). He: "I need to ensure that we remove all the stuff that was added because of this constant humanizing of a protocol. What MOR does, and what humans can do with it is not the same thing. Now, I am concerned there is plenty of rules and definitions that don’t need to be there."
 - *Arrived at (to check):* draft 26 is audited rule by rule and definition by definition for what belongs in the core, by a fresh session that has not taken part (the prompt `docs/lead/prompts/fable-what-belongs-audit.md`): keep, to a cMIP, to the companion, or delete; human words used as core terms marked. It decides nothing; the larger calls come to him one at a time, and a pass applies what he decides.
 
+**§5.11 goes: the stories go to Dubsar's cMIPs** (29 November, 00:57–01:02; Fable 5.1's audit "What belongs in the core", pull request 392, its question 1: does §5.11, the legs of a sequence, go whole, with the Control socket's accounting?). The MOR lead: the section describes how money and reports move along a chain of sales; none of it is a guarantee; leaning to remove it whole, the core keeping only the knot a payment makes. He: "Section 4 of the audit?" (sent him). He: "Yes, remove it. We will tell those stories elsewhere, in the cMIPs Dubsar builds."
+- *Arrived at (to check):* §5.11 goes whole, with the definitions that rest on it alone (leg, leg report, sequence, doer and receiving side, and the others the audit lists); the core keeps `settlement`, the knot a payment makes. How money and reports move between people is told in the cMIPs the Dubsar Suite builds.
+
 ## The previous stint, 20 to 26 November: what the simulation taught
 
 **Stint from 20 November 2026: what the simulation taught.**
