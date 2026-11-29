@@ -1,0 +1,12 @@
+# stand-in: clock and anchoring
+
+**Waits for** draft 26 §7: "**How Terms name their clock** (§4.2, `clock`; 5.8.5). What identifies a clock, and whether the `clock` field stands as written." and "**How an act is anchored to a clock** (5.8.5, 5.6.4). What the clock's layer gives as an act's anchoring, and how a verifier holds it." Not a rule of the core; not part of either cMIP's text. Built on Agreements draft 26 (tagged hash c60cc43f…), a draft. Author: Nobody, allegedly. Everything here is a proposal, INFERRED, for the two cMIPs of DubLaw wave 4 C to run in their checkers, to be swapped when the clock's layer is written.
+
+1. **A clock** is named in Terms by an identifier (draft 26 §4.1; encoding 3, E6, key 9, 32 bytes). In the vectors it is a test name, `clock:test-blocks`. What the identifier is the hash of is open.
+2. **Points.** A clock's points are whole numbers, totally ordered, compared as numbers: on a chain, a block's height (prior art: `cmips/cmip-anchoring-draft-8.md`, "The point on a clock that counts blocks", written for an older draft).
+3. **An anchoring** is what the clock's layer gives for one act: `{act, clock, point}`, the act by its act id. The verifier holds it beside the acts, as "the answers of the clock the Terms name" (§6, opening). How it is proved (a chain's headers, a tree's path) is the layer's.
+4. **The clock's current point** ("now") is among those answers: the latest point the verifier holds from the clock. Without it, an answer that turns on whether a point has passed is **unchecked**.
+5. **One point per act per clock.** Two anchorings of one act on one clock giving different points contradict (5.8.5: "holds two that contradict each other"), and every answer resting on that act is **unchecked**. *Prior art read otherwise*: draft 8 judged an act "by its earliest anchor there" (F178). Two honest readers differ here; we follow draft 26's words.
+6. **Before, at, after.** A point lower than another is before it. "By the deadline" includes the deadline; "from the point on" includes the point.
+7. **Another clock.** An anchoring on any other clock than the Terms' is read only for a reader's own answer, labelled "per anchoring X, the reader's, not the Terms'" (5.8.5).
+8. **A Statement and its clock.** Draft 26 gives a Statement no `clock` field (§4.3). Here a Statement is anchored to its Terms' clock by an anchoring the layer gives for it; "an act that names a clock" is read, for a Statement, as one made within Terms that state it.

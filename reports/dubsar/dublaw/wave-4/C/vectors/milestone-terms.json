@@ -1,0 +1,2094 @@
+{
+ "about": "Vectors for \"The milestone terms, draft 1\" (DubLaw wave 4, C). Built on Agreements draft 26 (tagged hash c60cc43f…), a draft, not a frozen core. Acts in draft 26's field names (§4), plus \"id\", \"type\" and \"signer\". The cMIP sits in the `body` socket, the lean of its section 3 (a part of K1's output), which is a finding, not a settled place. No bytes: encoding 3's keys for the keepers' cMIP (open item 15), the closing pointer (open item 14) and the price (open item 21) are open; the clock and an anchoring are the clock's layer's (draft 26 §7). Every identifier is a made-up test name. \"given\" holds what other tasks and layers answer, as stand-ins. \"label\" is v38's word (met, missed, unknown) beside draft 26's answer word.",
+ "cmip": "cmip:test-milestone-terms-draft-1",
+ "cases": [
+  {
+   "id": "MT-01",
+   "rules": [
+    "MT-5",
+    "MT-6"
+   ],
+   "steps": [
+    "1.8"
+   ],
+   "title": "Ben's delivery anchored at 700, deadline 800: met",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "D1",
+       "clock": "clock:test-blocks",
+       "point": 700
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "valid",
+    "by": "cmip:test-milestone-terms-draft-1",
+    "label": "met",
+    "qualifiers": [
+     "per clock"
+    ],
+    "rule": "MT-6",
+    "reason": "met"
+   }
+  },
+  {
+   "id": "MT-02",
+   "rules": [
+    "MT-6"
+   ],
+   "steps": [],
+   "title": "At exactly the deadline: \"by the deadline\" (proposal)",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "D1",
+       "clock": "clock:test-blocks",
+       "point": 800
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "valid",
+    "by": "cmip:test-milestone-terms-draft-1",
+    "label": "met",
+    "qualifiers": [
+     "per clock"
+    ],
+    "rule": "MT-6",
+    "reason": "met"
+   }
+  },
+  {
+   "id": "MT-03",
+   "rules": [
+    "MT-7"
+   ],
+   "steps": [],
+   "title": "A delivery anchored after the deadline",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "D1",
+       "clock": "clock:test-blocks",
+       "point": 900
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-milestone-terms-draft-1",
+    "label": "missed",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ],
+    "rule": "MT-7; 5.5.3",
+    "reason": "missed"
+   }
+  },
+  {
+   "id": "MT-04",
+   "rules": [
+    "MT-7",
+    "MT-4"
+   ],
+   "steps": [
+    "1.8"
+   ],
+   "title": "A delivery signed and never anchored, the deadline passed",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-milestone-terms-draft-1",
+    "label": "missed",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ],
+    "rule": "MT-7; 5.5.3",
+    "reason": "missed"
+   }
+  },
+  {
+   "id": "MT-05",
+   "rules": [
+    "MT-5",
+    "MT-7"
+   ],
+   "steps": [
+    "1.8"
+   ],
+   "title": "Cleo's delivery at neither of the two keepers left: missed as far as they show",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        2
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D2",
+     "type": "Statement",
+     "signer": "id:test-cleo",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "D2",
+       "clock": "clock:test-blocks",
+       "point": 700
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [
+      "D2"
+     ],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-milestone-terms-draft-1",
+    "label": "missed",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ],
+    "rule": "MT-7; 5.5.3",
+    "reason": "missed"
+   }
+  },
+  {
+   "id": "MT-06",
+   "rules": [
+    "MT-8"
+   ],
+   "steps": [],
+   "title": "No delivery yet, the deadline not passed",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 1500,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "not shown",
+    "label": "unknown",
+    "qualifiers": [
+     "per clock"
+    ],
+    "rule": "MT-8",
+    "reason": "deadline not passed"
+   }
+  },
+  {
+   "id": "MT-07",
+   "rules": [
+    "MT-1"
+   ],
+   "steps": [],
+   "title": "Terms naming this cMIP and stating no clock",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "invalid",
+    "qualifiers": [],
+    "rule": "5.8.6; §4.4 case 8",
+    "reason": "no clock stated"
+   }
+  },
+  {
+   "id": "MT-08",
+   "rules": [
+    "MT-1"
+   ],
+   "steps": [],
+   "title": "Terms naming keepers and no clock",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "invalid",
+    "qualifiers": [],
+    "rule": "5.8.6; §4.4 case 8",
+    "reason": "a keeper is not a clock"
+   }
+  },
+  {
+   "id": "MT-09",
+   "rules": [
+    "MT-2"
+   ],
+   "steps": [],
+   "title": "Parameters naming another clock than the Terms state",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ],
+       "clock": "clock:test-reader"
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "invalid",
+    "qualifiers": [],
+    "rule": "5.8.6; §4.4 case 8",
+    "reason": "another clock than theirs"
+   }
+  },
+  {
+   "id": "MT-10",
+   "rules": [
+    "MT-3"
+   ],
+   "steps": [],
+   "title": "Parameters it cannot read (no deadline)",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "not valid",
+    "qualifiers": [],
+    "rule": "MT-3",
+    "reason": "parameters unreadable"
+   }
+  },
+  {
+   "id": "MT-11",
+   "rules": [
+    "MT-4"
+   ],
+   "steps": [],
+   "title": "Terms not yet anchored: provisional",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "D1",
+       "clock": "clock:test-blocks",
+       "point": 700
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "not shown",
+    "qualifiers": [],
+    "rule": "5.8.5",
+    "reason": "not yet anchored"
+   }
+  },
+  {
+   "id": "MT-12",
+   "rules": [
+    "MT-4"
+   ],
+   "steps": [],
+   "title": "No answer of the clock held",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": false
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "unchecked",
+    "qualifiers": [],
+    "rule": "5.8.5; §3.6",
+    "reason": "no answer of the clock"
+   }
+  },
+  {
+   "id": "MT-13",
+   "rules": [
+    "MT-4"
+   ],
+   "steps": [],
+   "title": "Two anchorings of the delivery that contradict",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "D1",
+       "clock": "clock:test-blocks",
+       "point": 700
+      },
+      {
+       "act": "D1",
+       "clock": "clock:test-blocks",
+       "point": 760
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "unchecked",
+    "qualifiers": [],
+    "rule": "5.8.5",
+    "reason": "anchorings contradict"
+   }
+  },
+  {
+   "id": "MT-14",
+   "rules": [
+    "MT-9"
+   ],
+   "steps": [
+    "3.7p"
+   ],
+   "title": "A verifier (or client) that does not hold this cMIP",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": false,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "D1",
+       "clock": "clock:test-blocks",
+       "point": 700
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "unchecked",
+    "qualifiers": [],
+    "rule": "§6; §3.6",
+    "reason": "verifier lacks the cMIP"
+   }
+  },
+  {
+   "id": "MT-15",
+   "rules": [
+    "MT-5"
+   ],
+   "steps": [],
+   "title": "A keeper the delivery needs cannot be reached",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "D1",
+       "clock": "clock:test-blocks",
+       "point": 700
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": [
+      "D1"
+     ]
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "unchecked",
+    "qualifiers": [],
+    "rule": "5.8.3",
+    "reason": "a keeper cannot be reached"
+   }
+  },
+  {
+   "id": "MT-16",
+   "rules": [
+    "MT-4",
+    "MT-7"
+   ],
+   "steps": [],
+   "title": "A delivery anchored only on a clock of the reader's own choosing",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "T1",
+       "clock": "clock:test-reader",
+       "point": 100
+      },
+      {
+       "act": "D1",
+       "clock": "clock:test-reader",
+       "point": 700
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": [],
+    "reader_clock": "clock:test-reader"
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-milestone-terms-draft-1",
+    "label": "missed",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ],
+    "rule": "MT-7; 5.5.3",
+    "reason": "missed",
+    "readers_answer": {
+     "answer": "valid",
+     "per": "anchoring clock:test-reader, the reader's, not the Terms'"
+    }
+   }
+  },
+  {
+   "id": "MT-17",
+   "rules": [
+    "MT-5"
+   ],
+   "steps": [],
+   "title": "A delivery by a party the parameters do not name",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D3",
+     "type": "Statement",
+     "signer": "id:test-ana",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "D3",
+       "clock": "clock:test-blocks",
+       "point": 700
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-milestone-terms-draft-1",
+    "label": "missed",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ],
+    "rule": "MT-7; 5.5.3",
+    "reason": "missed"
+   }
+  },
+  {
+   "id": "MT-18",
+   "rules": [
+    "MT-5"
+   ],
+   "steps": [],
+   "title": "A delivery by a filling holder, not named in `by`",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D4",
+     "type": "Statement",
+     "signer": "id:test-dov",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "D4",
+       "clock": "clock:test-blocks",
+       "point": 700
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-milestone-terms-draft-1",
+    "label": "missed",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ],
+    "rule": "MT-7; 5.5.3",
+    "reason": "missed"
+   }
+  },
+  {
+   "id": "MT-19",
+   "rules": [
+    "MT-5"
+   ],
+   "steps": [],
+   "title": "A delivery that is a tip of a standing fork",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "D1",
+       "clock": "clock:test-blocks",
+       "point": 700
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [
+     "D1"
+    ],
+    "power_valid": []
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-milestone-terms-draft-1",
+    "label": "missed",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ],
+    "rule": "MT-7; 5.5.3",
+    "reason": "missed"
+   }
+  },
+  {
+   "id": "MT-20",
+   "rules": [
+    "MT-5"
+   ],
+   "steps": [],
+   "title": "A delivery made for Ben under a power whose K3 answers valid",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "signer": "id:test-cleo"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-milestone-terms-draft-1",
+      "params": {
+       "milestone": "cut delivered",
+       "deadline": 800,
+       "delivery_kind": "kind:test-delivery",
+       "by": [
+        1
+       ]
+      }
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "previous": null
+    },
+    {
+     "id": "D5",
+     "type": "Statement",
+     "signer": "id:test-cleo",
+     "terms": "T1",
+     "kind": "kind:test-delivery",
+     "content": "F1",
+     "previous": null,
+     "for": "id:test-ben",
+     "under": "T9"
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "D5",
+       "clock": "clock:test-blocks",
+       "point": 700
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "power_valid": [
+     "D5"
+    ]
+   },
+   "question": "Was this deadline met? (no task of draft 26 §6 asks it; lean: a part of K1's output)",
+   "expected": {
+    "answer": "valid",
+    "by": "cmip:test-milestone-terms-draft-1",
+    "label": "met",
+    "qualifiers": [
+     "per clock"
+    ],
+    "rule": "MT-6",
+    "reason": "met"
+   }
+  }
+ ]
+}

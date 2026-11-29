@@ -1,0 +1,3703 @@
+{
+ "about": "Vectors for \"The ending by clock, draft 1\" (DubLaw wave 4, C). Built on Agreements draft 26 (tagged hash c60cc43f…), a draft, not a frozen core. Acts are written in draft 26's field names (§4), plus \"id\", \"type\" and \"signer\" for the core's own fields. No bytes: encoding 3's keys for the keepers' cMIP (open item 15), the closing pointer (open item 14) and the price (open item 21) are open, and the clock's identifier and an anchoring are the clock's layer's (draft 26 §7); every identifier here is a made-up test name. \"given\" holds what other tasks and layers answer, as stand-ins (stand-ins/verifier-inputs.md, stand-ins/clock-and-anchoring.md); \"keeper\" is written as {keepers, cmip} with no key, the K9 socket empty. \"steps\" names the v38 steps a case walks (section.step).",
+ "cmip": "cmip:test-ending-by-clock-draft-1",
+ "cases": [
+  {
+   "id": "EC-01",
+   "rules": [
+    "EC-7"
+   ],
+   "steps": [
+    "3.9e",
+    "2.7"
+   ],
+   "title": "A fixed point the clock has passed: ended, with no further act",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "fixed_point",
+       "point": 900
+      }
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "per clock"
+    ],
+    "rule": "EC-7; 5.5.2(d)",
+    "reason": "point reached"
+   }
+  },
+  {
+   "id": "EC-02",
+   "rules": [
+    "EC-7"
+   ],
+   "steps": [
+    "3.9e"
+   ],
+   "title": "A fixed point not yet reached",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "fixed_point",
+       "point": 1500
+      }
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "per clock"
+    ],
+    "rule": "EC-7; 5.5.2(c)",
+    "reason": "point not reached"
+   }
+  },
+  {
+   "id": "EC-03",
+   "rules": [
+    "EC-7"
+   ],
+   "steps": [],
+   "title": "At exactly the point: \"from the point on\" (proposal)",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "fixed_point",
+       "point": 1000
+      }
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "per clock"
+    ],
+    "rule": "EC-7; 5.5.2(d)",
+    "reason": "point reached"
+   }
+  },
+  {
+   "id": "EC-04",
+   "rules": [
+    "EC-1"
+   ],
+   "steps": [
+    "3.9e",
+    "1.9i"
+   ],
+   "title": "Terms naming this cMIP and stating no clock, no keeper",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "fixed_point",
+       "point": 900
+      }
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "invalid",
+    "qualifiers": [],
+    "rule": "5.8.6; §4.4 case 8",
+    "reason": "no clock stated"
+   }
+  },
+  {
+   "id": "EC-05",
+   "rules": [
+    "EC-1"
+   ],
+   "steps": [],
+   "title": "Terms naming keepers and no clock: a keeper is not a clock",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "fixed_point",
+       "point": 900
+      }
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "invalid",
+    "qualifiers": [],
+    "rule": "5.8.6; §4.4 case 8",
+    "reason": "a keeper is not a clock"
+   }
+  },
+  {
+   "id": "EC-06",
+   "rules": [
+    "EC-2"
+   ],
+   "steps": [],
+   "title": "Parameters naming another clock than the Terms state",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "fixed_point",
+       "point": 900,
+       "clock": "clock:test-reader"
+      }
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "invalid",
+    "qualifiers": [],
+    "rule": "5.8.6; §4.4 case 8",
+    "reason": "another clock than theirs"
+   }
+  },
+  {
+   "id": "EC-07",
+   "rules": [
+    "EC-3"
+   ],
+   "steps": [],
+   "title": "Parameters this cMIP cannot read (an unknown shape)",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "monthly",
+       "point": 900
+      }
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [],
+    "rule": "EC-3",
+    "reason": "parameters unreadable"
+   }
+  },
+  {
+   "id": "EC-08",
+   "rules": [
+    "EC-4"
+   ],
+   "steps": [
+    "1.9i",
+    "7.7b"
+   ],
+   "title": "Terms that state a clock, not yet anchored: provisional",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "fixed_point",
+       "point": 900
+      }
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": []
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not shown",
+    "qualifiers": [],
+    "rule": "5.8.5",
+    "reason": "not yet anchored"
+   }
+  },
+  {
+   "id": "EC-09",
+   "rules": [
+    "EC-4"
+   ],
+   "steps": [],
+   "title": "No answer of the clock held",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "fixed_point",
+       "point": 900
+      }
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": false
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "unchecked",
+    "qualifiers": [],
+    "rule": "5.8.5; §3.6",
+    "reason": "no answer of the clock"
+   }
+  },
+  {
+   "id": "EC-10",
+   "rules": [
+    "EC-4"
+   ],
+   "steps": [],
+   "title": "Two anchorings of the Terms on their clock that contradict",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "fixed_point",
+       "point": 900
+      }
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 140
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "unchecked",
+    "qualifiers": [],
+    "rule": "5.8.5",
+    "reason": "anchorings contradict"
+   }
+  },
+  {
+   "id": "EC-11",
+   "rules": [
+    "EC-9"
+   ],
+   "steps": [
+    "7.7c"
+   ],
+   "title": "A verifier that does not hold this cMIP",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "minimum_term",
+       "point": 500,
+       "ending_kind": "kind:test-ending",
+       "after": {
+        "who": [
+         0
+        ],
+        "k": 1
+       }
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Statement",
+     "signer": "id:test-ana",
+     "terms": "T1",
+     "kind": "kind:test-ending",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": false,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "unchecked",
+    "qualifiers": [],
+    "rule": "5.5.2(g)",
+    "reason": "verifier lacks the cMIP"
+   }
+  },
+  {
+   "id": "EC-12",
+   "rules": [
+    "EC-6"
+   ],
+   "steps": [
+    "1.9i"
+   ],
+   "title": "A notice anchored at 400, period 500: passed at 1000",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "notice",
+       "notice_kind": "kind:test-notice",
+       "notice_by": "known_parties",
+       "period": 500
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "N1",
+     "type": "Statement",
+     "signer": "id:test-ana",
+     "terms": "T1",
+     "kind": "kind:test-notice",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "N1",
+       "clock": "clock:test-blocks",
+       "point": 400
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-6; 5.5.2(d)",
+    "reason": "period passed",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-13",
+   "rules": [
+    "EC-6"
+   ],
+   "steps": [
+    "1.9i"
+   ],
+   "title": "A notice anchored at 700, period 500: not yet passed",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "notice",
+       "notice_kind": "kind:test-notice",
+       "notice_by": "known_parties",
+       "period": 500
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "N1",
+     "type": "Statement",
+     "signer": "id:test-ana",
+     "terms": "T1",
+     "kind": "kind:test-notice",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "N1",
+       "clock": "clock:test-blocks",
+       "point": 700
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-6; 5.5.2(c)",
+    "reason": "period not passed",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-14",
+   "rules": [
+    "EC-6",
+    "EC-4"
+   ],
+   "steps": [
+    "1.9i"
+   ],
+   "title": "A notice signed and not yet anchored: it waits",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "notice",
+       "notice_kind": "kind:test-notice",
+       "notice_by": "known_parties",
+       "period": 500
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "N1",
+     "type": "Statement",
+     "signer": "id:test-ana",
+     "terms": "T1",
+     "kind": "kind:test-notice",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-6; 5.5.2(c)",
+    "reason": "no notice anchored",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-15",
+   "rules": [
+    "EC-6"
+   ],
+   "steps": [],
+   "title": "A notice by a filling holder: no say in the ending",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "notice",
+       "notice_kind": "kind:test-notice",
+       "notice_by": "known_parties",
+       "period": 500
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "N1",
+     "type": "Statement",
+     "signer": "id:test-dov",
+     "terms": "T1",
+     "kind": "kind:test-notice",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "N1",
+       "clock": "clock:test-blocks",
+       "point": 400
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-6; 5.5.2(c)",
+    "reason": "no notice anchored",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-16",
+   "rules": [
+    "EC-5"
+   ],
+   "steps": [],
+   "title": "A notice not at the stated where",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "notice",
+       "notice_kind": "kind:test-notice",
+       "notice_by": "known_parties",
+       "period": 500
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "N1",
+     "type": "Statement",
+     "signer": "id:test-ana",
+     "terms": "T1",
+     "kind": "kind:test-notice",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "N1",
+       "clock": "clock:test-blocks",
+       "point": 400
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [
+      "N1"
+     ],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-6; 5.5.2(c)",
+    "reason": "no notice anchored",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-17",
+   "rules": [
+    "EC-5"
+   ],
+   "steps": [],
+   "title": "A notice that is a tip of a standing fork",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "notice",
+       "notice_kind": "kind:test-notice",
+       "notice_by": "known_parties",
+       "period": 500
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "N1",
+     "type": "Statement",
+     "signer": "id:test-ana",
+     "terms": "T1",
+     "kind": "kind:test-notice",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "N1",
+       "clock": "clock:test-blocks",
+       "point": 400
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [
+     "N1"
+    ],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-6; 5.5.2(c)",
+    "reason": "no notice anchored",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-18",
+   "rules": [
+    "EC-5"
+   ],
+   "steps": [],
+   "title": "A keeper the notice needs cannot be reached",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "notice",
+       "notice_kind": "kind:test-notice",
+       "notice_by": "known_parties",
+       "period": 500
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "N1",
+     "type": "Statement",
+     "signer": "id:test-ana",
+     "terms": "T1",
+     "kind": "kind:test-notice",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "N1",
+       "clock": "clock:test-blocks",
+       "point": 400
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": [
+      "N1"
+     ]
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "unchecked",
+    "qualifiers": [],
+    "rule": "5.8.3",
+    "reason": "a keeper cannot be reached"
+   }
+  },
+  {
+   "id": "EC-19",
+   "rules": [
+    "EC-4",
+    "EC-6"
+   ],
+   "steps": [],
+   "title": "A notice anchored only on a clock of the reader's own choosing",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "notice",
+       "notice_kind": "kind:test-notice",
+       "notice_by": "known_parties",
+       "period": 500
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "N1",
+     "type": "Statement",
+     "signer": "id:test-ana",
+     "terms": "T1",
+     "kind": "kind:test-notice",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "T1",
+       "clock": "clock:test-reader",
+       "point": 100
+      },
+      {
+       "act": "N1",
+       "clock": "clock:test-reader",
+       "point": 400
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": [],
+    "reader_clock": "clock:test-reader"
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-6; 5.5.2(c)",
+    "reason": "no notice anchored",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ],
+    "readers_answer": {
+     "answer": "valid",
+     "per": "anchoring clock:test-reader, the reader's, not the Terms'"
+    }
+   }
+  },
+  {
+   "id": "EC-20",
+   "rules": [
+    "EC-6"
+   ],
+   "steps": [],
+   "title": "A notice anchored before the Terms' own anchoring: the period runs from the later (proposal)",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "notice",
+       "notice_kind": "kind:test-notice",
+       "notice_by": "known_parties",
+       "period": 500
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "N1",
+     "type": "Statement",
+     "signer": "id:test-ana",
+     "terms": "T1",
+     "kind": "kind:test-notice",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 600
+      },
+      {
+       "act": "N1",
+       "clock": "clock:test-blocks",
+       "point": 300
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-6; 5.5.2(c)",
+    "reason": "period not passed",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-21",
+   "rules": [
+    "EC-6"
+   ],
+   "steps": [],
+   "title": "A notice by a known party the parameters do not name",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "notice",
+       "notice_kind": "kind:test-notice",
+       "notice_by": [
+        0
+       ],
+       "period": 500
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "N1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-notice",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "N1",
+       "clock": "clock:test-blocks",
+       "point": 400
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-6; 5.5.2(c)",
+    "reason": "no notice anchored",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-22",
+   "rules": [
+    "EC-6"
+   ],
+   "steps": [],
+   "title": "A notice made for Ana under a power whose K3 answers valid",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "notice",
+       "notice_kind": "kind:test-notice",
+       "notice_by": [
+        0
+       ],
+       "period": 500
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "N1",
+     "type": "Statement",
+     "signer": "id:test-cleo",
+     "terms": "T1",
+     "kind": "kind:test-notice",
+     "content": null,
+     "previous": null,
+     "for": "id:test-ana",
+     "under": "T9"
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "N1",
+       "clock": "clock:test-blocks",
+       "point": 400
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [
+     "N1"
+    ],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-6; 5.5.2(d)",
+    "reason": "period passed",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-23",
+   "rules": [
+    "EC-4",
+    "EC-6"
+   ],
+   "steps": [],
+   "title": "Two anchorings of the notice that contradict",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "notice",
+       "notice_kind": "kind:test-notice",
+       "notice_by": "known_parties",
+       "period": 500
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "N1",
+     "type": "Statement",
+     "signer": "id:test-ana",
+     "terms": "T1",
+     "kind": "kind:test-notice",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "N1",
+       "clock": "clock:test-blocks",
+       "point": 400
+      },
+      {
+       "act": "N1",
+       "clock": "clock:test-blocks",
+       "point": 450
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "unchecked",
+    "qualifiers": [],
+    "rule": "5.8.5",
+    "reason": "anchorings contradict"
+   }
+  },
+  {
+   "id": "EC-24",
+   "rules": [
+    "EC-8"
+   ],
+   "steps": [
+    "7.7b"
+   ],
+   "title": "Minimum term: the group's side ends alone, anchored before the point",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "minimum_term",
+       "point": 500,
+       "ending_kind": "kind:test-ending",
+       "after": {
+        "who": [
+         0,
+         1
+        ],
+        "k": 1
+       }
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "E1",
+     "type": "Statement",
+     "signer": "id:test-ana",
+     "terms": "T1",
+     "kind": "kind:test-ending",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "E1",
+       "clock": "clock:test-blocks",
+       "point": 300
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-8; 5.5.2(c)",
+    "reason": "ending anchored before the point",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-25",
+   "rules": [
+    "EC-8"
+   ],
+   "steps": [
+    "7.7b"
+   ],
+   "title": "Minimum term: the group's side ends alone, anchored after the point",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "minimum_term",
+       "point": 500,
+       "ending_kind": "kind:test-ending",
+       "after": {
+        "who": [
+         0,
+         1
+        ],
+        "k": 1
+       }
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "E1",
+     "type": "Statement",
+     "signer": "id:test-ana",
+     "terms": "T1",
+     "kind": "kind:test-ending",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "E1",
+       "clock": "clock:test-blocks",
+       "point": 600
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-8; 5.5.2(d)",
+    "reason": "signatures after the point",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-26",
+   "rules": [
+    "EC-8",
+    "EC-4"
+   ],
+   "steps": [
+    "7.7b"
+   ],
+   "title": "Minimum term: an ending not anchored",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "minimum_term",
+       "point": 500,
+       "ending_kind": "kind:test-ending",
+       "after": {
+        "who": [
+         0,
+         1
+        ],
+        "k": 1
+       }
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "E1",
+     "type": "Statement",
+     "signer": "id:test-ana",
+     "terms": "T1",
+     "kind": "kind:test-ending",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-8; 5.5.2(c)",
+    "reason": "ending not yet anchored",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-27",
+   "rules": [
+    "EC-8"
+   ],
+   "steps": [
+    "7.7d"
+   ],
+   "title": "Minimum term: the label alone, after the point",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "minimum_term",
+       "point": 500,
+       "ending_kind": "kind:test-ending",
+       "after": {
+        "who": [
+         0,
+         1
+        ],
+        "k": 1
+       }
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "E1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-ending",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "E1",
+       "clock": "clock:test-blocks",
+       "point": 650
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-8; 5.5.2(d)",
+    "reason": "signatures after the point",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-28",
+   "rules": [
+    "EC-8"
+   ],
+   "steps": [
+    "7.7d"
+   ],
+   "title": "Minimum term: the label alone, before the point: ends nothing",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "minimum_term",
+       "point": 500,
+       "ending_kind": "kind:test-ending",
+       "after": {
+        "who": [
+         0,
+         1
+        ],
+        "k": 1
+       }
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "E1",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T1",
+     "kind": "kind:test-ending",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "E1",
+       "clock": "clock:test-blocks",
+       "point": 450
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-8; 5.5.2(c)",
+    "reason": "ending anchored before the point",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-29",
+   "rules": [
+    "EC-8"
+   ],
+   "steps": [],
+   "title": "Minimum term, then every known party: one signature lacking",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "minimum_term",
+       "point": 500,
+       "ending_kind": "kind:test-ending",
+       "after": {
+        "who": "known_parties"
+       }
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "E1",
+     "type": "Statement",
+     "signer": "id:test-ana",
+     "terms": "T1",
+     "kind": "kind:test-ending",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "E1",
+       "clock": "clock:test-blocks",
+       "point": 600
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-8; 5.5.2(c)",
+    "reason": "signatures lacking",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-30",
+   "rules": [
+    "EC-8"
+   ],
+   "steps": [],
+   "title": "Minimum term: a closing pointer, its Terms complete, both signatures after the point",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "minimum_term",
+       "point": 500,
+       "ending_kind": "kind:test-ending",
+       "after": {
+        "who": "known_parties"
+       }
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W2",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "closing_pointer": [
+      "T1"
+     ],
+     "previous": null
+    },
+    {
+     "id": "S2",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "T2",
+       "clock": "clock:test-blocks",
+       "point": 600
+      },
+      {
+       "act": "S2",
+       "clock": "clock:test-blocks",
+       "point": 620
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [
+     "T2"
+    ],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-8; 5.5.2(d)",
+    "reason": "signatures after the point",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-31",
+   "rules": [
+    "EC-8"
+   ],
+   "steps": [],
+   "title": "Minimum term: a closing pointer whose Terms are not complete",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "minimum_term",
+       "point": 500,
+       "ending_kind": "kind:test-ending",
+       "after": {
+        "who": "known_parties"
+       }
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W2",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "closing_pointer": [
+      "T1"
+     ],
+     "previous": null
+    },
+    {
+     "id": "S2",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "T2",
+       "clock": "clock:test-blocks",
+       "point": 600
+      },
+      {
+       "act": "S2",
+       "clock": "clock:test-blocks",
+       "point": 620
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "not valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-8; 5.5.2(c)",
+    "reason": "signatures lacking",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "EC-32",
+   "rules": [
+    "EC-8"
+   ],
+   "steps": [],
+   "title": "Two closing pointers each meeting it, neither shown after the other: a fork",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "minimum_term",
+       "point": 500,
+       "ending_kind": "kind:test-ending",
+       "after": {
+        "who": "known_parties"
+       }
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W2",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "closing_pointer": [
+      "T1"
+     ],
+     "previous": null
+    },
+    {
+     "id": "S2",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "content": null,
+     "previous": null
+    },
+    {
+     "id": "T3",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W3",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "closing_pointer": [
+      "T1"
+     ],
+     "previous": null
+    },
+    {
+     "id": "S3",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T3",
+     "kind": "assent",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "T2",
+       "clock": "clock:test-blocks",
+       "point": 600
+      },
+      {
+       "act": "S2",
+       "clock": "clock:test-blocks",
+       "point": 620
+      },
+      {
+       "act": "T3",
+       "clock": "clock:test-blocks",
+       "point": 610
+      },
+      {
+       "act": "S3",
+       "clock": "clock:test-blocks",
+       "point": 630
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [
+     "T2",
+     "T3"
+    ],
+    "power_valid": [],
+    "shown_after": []
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "fork",
+    "qualifiers": [],
+    "rule": "5.5.5",
+    "reason": "two endings, neither shown after the other"
+   }
+  },
+  {
+   "id": "EC-33",
+   "rules": [
+    "EC-8"
+   ],
+   "steps": [],
+   "title": "Two closing pointers, the second shown after the first's signatures: the first ends it",
+   "acts": [
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      },
+      {
+       "role": {
+        "cmip": "cmip:test-buyer-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W1",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "keeper": {
+      "keepers": [
+       "keeper:test-k1",
+       "keeper:test-k2"
+      ],
+      "cmip": null
+     },
+     "clock": "clock:test-blocks",
+     "condition": {
+      "cmip": "cmip:test-ending-by-clock-draft-1",
+      "params": {
+       "shape": "minimum_term",
+       "point": 500,
+       "ending_kind": "kind:test-ending",
+       "after": {
+        "who": "known_parties"
+       }
+      }
+     },
+     "previous": null
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W2",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "closing_pointer": [
+      "T1"
+     ],
+     "previous": null
+    },
+    {
+     "id": "S2",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "content": null,
+     "previous": null
+    },
+    {
+     "id": "T3",
+     "type": "Terms",
+     "signer": "id:test-ana",
+     "parties": [
+      {
+       "signer": "id:test-ana"
+      },
+      {
+       "signer": "id:test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "body": {
+      "words": "W3",
+      "cmip": "cmip:test-words",
+      "params": null
+     },
+     "closing_pointer": [
+      "T1"
+     ],
+     "previous": null
+    },
+    {
+     "id": "S3",
+     "type": "Statement",
+     "signer": "id:test-ben",
+     "terms": "T3",
+     "kind": "assent",
+     "content": null,
+     "previous": null
+    }
+   ],
+   "given": {
+    "root": "T1",
+    "verifier_holds_cmip": true,
+    "clock": {
+     "answered": true,
+     "now": 1000,
+     "anchorings": [
+      {
+       "act": "T1",
+       "clock": "clock:test-blocks",
+       "point": 100
+      },
+      {
+       "act": "T2",
+       "clock": "clock:test-blocks",
+       "point": 600
+      },
+      {
+       "act": "S2",
+       "clock": "clock:test-blocks",
+       "point": 620
+      },
+      {
+       "act": "T3",
+       "clock": "clock:test-blocks",
+       "point": 610
+      },
+      {
+       "act": "S3",
+       "clock": "clock:test-blocks",
+       "point": 630
+      }
+     ]
+    },
+    "where": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2"
+     ],
+     "absent": [],
+     "unreachable": []
+    },
+    "stopped": [],
+    "complete": [
+     "T2",
+     "T3"
+    ],
+    "power_valid": [],
+    "shown_after": [
+     [
+      "T3",
+      "S2"
+     ]
+    ]
+   },
+   "question": "Is the agreement ended by these acts? (K4, draft 26 §6)",
+   "expected": {
+    "answer": "valid",
+    "by": "cmip:test-ending-by-clock-draft-1",
+    "qualifiers": [
+     "as shown",
+     "per clock"
+    ],
+    "rule": "EC-8; 5.5.2(d)",
+    "reason": "signatures after the point",
+    "keepers": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ]
+   }
+  }
+ ]
+}
