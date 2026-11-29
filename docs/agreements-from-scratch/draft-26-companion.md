@@ -1,6 +1,6 @@
 # Agreements, draft 26: the companion
 
-*Beside `draft-26.md`, not part of it, and not hashed. Sections 1 to 6 by the scribe's session M9, 27 November 2026; sections 7 to 11 and "What draft 26 hands to other texts" by M10. Sections 6.11 and 6.12, and the few edits listed in the trace under "M11", by M11, the whole check. Section 6.13, scenarios 8.22 to 8.26, the wave-four entries of section 5, and the edits listed in the trace under "N1", by N1, the scribe's session of wave four. Sections 6.14 to 6.16, scenarios 8.27 to 8.36, the wave-five entries of section 5, the table of the 26 rules that moved, and the edits listed in the trace under "P2", by P2, the scribe's second session of wave five, on draft 26 as the scribe's session P1 left it; every quotation of a rule P1 changed is brought to its words as they now stand. The edits listed in the trace under "P3", by P3, the scribe's third session of wave five, which wrote draft 26's words for the lead's readings of 20:41, 20:55 and 21:45 and for his answers of 20:50 and 21:42, and ran the whole check; every quotation of a rule P3 changed is brought to its words as they now stand, and the scenarios written on those readings give draft 26's answer. The edits listed in the trace under "P5", by P5, the scribe's session after P3, which took out the pin by knots where keepers are named, on his entries of 22:30, 22:36 and 22:39 and the lead's readings of 22:45; every quotation of a rule P5 changed is brought to its words as they now stand, and the scenarios on the way out by knots or on a dead keeper are rewritten on the new ground. The edits listed in the trace under "P6", by P6, the scribe's session after P5, which wrote his entries of 23:22 to 23:32 (how many keepers are needed; the filling when a keeper dies; the clone) and the lead's readings of 23:22 and 23:33; every quotation of a rule P6 changed is brought to its words as they now stand, and the scenarios these reach give draft 26's answer. The edits listed in the trace under "P7", by P7, the scribe's session after P6, which marked the keepers' socket his (23:52 to 00:00) and wrote the lead's four lines of 23:55; every quotation of a rule P7 changed is brought to its words as they now stand. It explains draft 26 and changes none of its words: where a reason can be read two ways, both are given; where his words and the MOR lead's line differ, both are quoted and each is labelled. It adds no rule, settles nothing left out, and proposes no remedy. Nothing here is a grammar rule: a rule found only here would be no rule.*
+*Beside `draft-26.md`, not part of it, and not hashed. Sections 1 to 6 by the scribe's session M9, 27 November 2026; sections 7 to 11 and "What draft 26 hands to other texts" by M10. Sections 6.11 and 6.12, and the few edits listed in the trace under "M11", by M11, the whole check. Section 6.13, scenarios 8.22 to 8.26, the wave-four entries of section 5, and the edits listed in the trace under "N1", by N1, the scribe's session of wave four. Sections 6.14 to 6.16, scenarios 8.27 to 8.36, the wave-five entries of section 5, the table of the 26 rules that moved, and the edits listed in the trace under "P2", by P2, the scribe's second session of wave five, on draft 26 as the scribe's session P1 left it; every quotation of a rule P1 changed is brought to its words as they now stand. The edits listed in the trace under "P3", by P3, the scribe's third session of wave five, which wrote draft 26's words for the lead's readings of 20:41, 20:55 and 21:45 and for his answers of 20:50 and 21:42, and ran the whole check; every quotation of a rule P3 changed is brought to its words as they now stand, and the scenarios written on those readings give draft 26's answer. The edits listed in the trace under "P5", by P5, the scribe's session after P3, which took out the pin by knots where keepers are named, on his entries of 22:30, 22:36 and 22:39 and the lead's readings of 22:45; every quotation of a rule P5 changed is brought to its words as they now stand, and the scenarios on the way out by knots or on a dead keeper are rewritten on the new ground. The edits listed in the trace under "P6", by P6, the scribe's session after P5, which wrote his entries of 23:22 to 23:32 (how many keepers are needed; the filling when a keeper dies; the clone) and the lead's readings of 23:22 and 23:33; every quotation of a rule P6 changed is brought to its words as they now stand, and the scenarios these reach give draft 26's answer. The edits listed in the trace under "P7", by P7, the scribe's session after P6, which marked the keepers' socket his (23:52 to 00:00) and wrote the lead's four lines of 23:55; every quotation of a rule P7 changed is brought to its words as they now stand. It explains draft 26 and changes none of its words: where a reason can be read two ways, both are given; where his words and the MOR lead's line differ, both are quoted and each is labelled. It adds no rule, settles nothing left out, and proposes no remedy. Nothing here is a grammar rule: a rule found only here would be no rule. **P11** (the scribe's session P11, the clean pass, 29 November): the section "What left the core on 29 November, and where it went", below, one entry per item of Fable 5.1's audit that left draft 26 or was cut; the note on the scenarios at the head of section 8, and their answer words brought along; every quotation of draft 26 outside section 11 (Archaeology) and that new section matched to the text as it now stands, or marked "(as before the clean pass)".*
 
 **The text it explains.** `draft-26.md` as P9 left it on branch `claude/draft-26-outline-vbtvu7`, on the model of 28 November (no versions; the ending condition; the closing pointer; the keeper as a where), with "valid" as his 17:45 has it: `SPEC_DRAFT_26` = `76cc16a45813ac1c50ebbf1bfa60c0c14265b39e8cded84fa01454280466557b` (encoding 3, E2: the core library's `Spec::mir_file_hash`); sha256 of the file's bytes (`sha256sum draft-26.md`) `d9b9b2fbfc293dd852bdca03cc944e34f1a9f8d37f2d2e7ff5bf3bb3c0fd044e`. P8's values (`a20fcbf1…`, `b8bde4c9…`) name the text before P9. P7's values (`eb8bfb87…`, `afadb7d5…`) name the text before P8; P6's (`eff0648f…`, `5d63d56f…`) the text before P7. Not merged, and not LATEST. **P8** (the scribe's session P8, 28 November): sections 3.3, 4.6 and 4.7, section 5's first entry, 6.17, 7.3, 8 and 9 written on the model; every quotation of draft 26 outside the parts marked "as P7 left them" brought to its words as P8 left them; the parts as P7 left them kept, each marked, and the scenarios and the trace as P7 left them moved to sections 11.7 and 11.8. **P9** (the scribe's session P9, 28 November): the word "valid" (his 17:45) and the MOR lead's eight answers of 17:20 written into draft 26; every quotation of a rule P9 touched brought to its words as they now stand; 6.17 gains his 17:20 to 17:45 and the lead's 17:20; 4.3 tells "Who am I to decide?"; the scenarios that P9 reaches bring their answer word and the cMIPs it names along; the line for the MICS quoting §1 brought to §1 as it stands.
 
@@ -9,6 +9,821 @@
 **How to read it.** *The ledger* is `docs/decisions.md` on main; an exchange is cited by its bold heading and date. Each exchange ends in an "Arrived at (to check)" line: that line is the MOR lead's reading of the exchange, not his words, and is labelled *the lead's line* here. His words are quoted exactly, typos as the ledger has them. *The lead's reading* is a ruling the MOR lead gave the writing sessions on 27 November, not yet in the ledger; those of the evening are in `docs/lead/notes/2026-11-27-draft-26-readings.md` and `docs/lead/notes/2026-11-27-readings-for-p2.md` on main, every line the lead's (sections 6.14 to 6.16). *The scribe's reading* is this companion's own (the scribe being the session that writes draft 26 and this file). Words in bold or in draft 26's sense are defined in draft 26's §3. Draft 26's rules are cited by their numbers (5.5.1); draft 25's by its own (G4.8), since the reasons were first given under those. *The brief* is `draft-26-brief-2.md`, *the trace* `draft-26-trace.md`, *the outline* `draft-26-outline.md`, all beside this file. *The settled note* is `docs/lead/notes/2026-11-27-settled-by-the-lead.md` on main: every row of it is the lead's reading.
 
 ---
+## What left the core on 29 November, and where it went
+
+*The scribe's session P11, the clean pass, 29 November 2026. A record of work, not a decision: nothing here is chosen. Each entry is one item of Fable 5.1's audit "What belongs in the core" (`docs/reviews/fable-what-belongs-audit.md`, pull request 392, on branch `claude/fable-what-belongs-audit`), by its number in the audit's section 1, with the verdict as applied (the audit's, as his answers and the MOR lead's leans correct them: `docs/decisions.md` on main, "The audit's questions, answered with him" and the entries of 29 November, 00:22 to 01:14; `docs/lead/notes/2026-11-29-audit-leans-for-the-clean-pass.md`, the lead's, to check), where it went, and its source. The text each item held is quoted as it stood in draft 26 before the clean pass (P9's text: sha256 `d9b9b2fb…`, at commit 69f4d5c); where an item went to the companion, the quotation is its place now. Rule and section numbers that left the text are not given again: draft 26 keeps the numbers of what stayed, with gaps.*
+
+**In plain words.** The audit found a small core inside a large coat. The coat (how people sell, pay, report, govern and contest) left the text: to the cMIPs the Dubsar Suite builds, to Money, to the MICS, to Development, or here, to the companion; some of it was deleted, because another rule already says it or because the problem it solved is gone. The core kept the six guarantees and the language they are written in. Each entry below says where one piece went.
+
+### 1. Items that left the text
+
+**3. Grammar rule.** *to the companion*: the companion (this section). *Source*: the audit, section 1, item 3.
+
+> - **Grammar rule**: one of the validity rules of §5. It says how acts are read. It never says what people must agree. Always called a grammar rule; the word "rule" alone is never used for one.
+
+**5. Module.** *to another text*: Development (Development draft 12 defines Modules). *Source*: the audit, section 1, item 5.
+
+> - **Module**: a part a cMIP uses to give its answer: a rule that computes, a witness, a judge, a teller and the like (§6). A cMIP may use several. A module is not a task: no field of an act names it; the cMIP in a socket does.
+
+**7. Rule.** *to another text*: Development (a cMIP or a module that computes is Development's distinction). *Source*: the audit, section 1, item 7.
+
+> - **Rule**: a cMIP, or a module of one, that computes: named by fingerprint, with its parameters; the same output for the same inputs, for anyone. It is the people's own rule. The word alone always means this, and never a grammar rule. It computes; what it leans on is named by its modules (§6.1). A rule is not a task: it sits in a socket (`in_force`, a power, `condition`), or is a module of the cMIP that does (§6).
+
+**15. The set of acts (definition).** *deleted*: gone: no field holds one (§7 of draft 26 before the clean pass). *Source*: the audit, section 1, item 15.
+
+> - **The set of acts**: one value that names a set of acts: computed from their act ids, sorted, with repeats dropped, hashed with a label for a set of acts (§4.1). The same acts give the same value, whoever writes it. It says nothing of whether the set is complete, what it means, or when it was read. The empty set has the label and no members. The value names no act a verifier can read without the list it was computed from, so it is no knot by itself.
+
+**16. Report, call.** *to another text*: the MICS, its report block. *Source*: the audit, section 1, item 16.
+
+> - **Report**, **call**: words of MOR's shared language, whose block is the MICS's (§2); used here, not defined. In short: a task may carry a **call** for a report, or not; the call says whether a report is wanted and from whom; only the signers of the act that holds the task can make it. A call names no keeper and no reader: the where is implied by the leg. A **report** is a signed act that answers a call: it carries the call it answers, the acts it relied on, and its signer. Anything more is the task's to say. A report goes to the other side of its own leg, where that side receives, and no further, in every layer (the MICS). A report is data: any other path for it is one people agreed to, with their signature, by naming a data cMIP in Terms they signed (§5.11; task K8).
+
+**17. Leg report.** *to a cMIP*: the cMIPs the Dubsar Suite builds, with §5.11; its lines with K6, to Money. *Source*: the audit, section 1, item 17; his "§5.11 goes: the stories go to Dubsar's cMIPs" (29 November, 00:57–01:02): "Yes, remove it. We will tell those stories elsewhere, in the cMIPs Dubsar builds.".
+
+> - **Leg report**: a report that answers a call carried by Terms that hold the Control task (K6), about the legs carried out under those Terms (§5.11). What it carries beyond what every report carries is in K6's row (§6).
+
+**18. Payment.** *to another text*: Money (its act); the knot a payment makes stays in 5.13.2. *Source*: the audit, section 1, item 18; his "`receiver` and Control move to Money; what connects them stays" (29 November, 01:03–01:04): "Yes, move it, no reason to be there. Be we need to be sure that there is something that connects them".
+
+> - **Payment**: an act of the layer that holds value (Money), signed by the payer, which names the Terms it read (§5.13). It carries out what the offer's Terms the buyer signed require of the buyer (§5.11). It holds the task of paying, and by default carries the payer's call for the receiving side's confirmation (§5.11). This text gives it no fields.
+
+**20. Vow.** *deleted*: gone: a human word with no grammar meaning. *Source*: the audit, section 1, item 20.
+
+> - **Vow**: the same thing as an offer, without bytes attached. This text gives the word no more meaning than that. These grammar rules read a contest made against a vow exactly as one made against an offer, so no answer of a verifier turns on which of the two an agreement is.
+
+**21. Contest, buyer's contest.** *to a cMIP*: a K7 kind, for the cMIPs the Dubsar Suite builds. *Source*: the audit, section 1, item 21; his "§5.11 goes: the stories go to Dubsar's cMIPs" (29 November, 00:57–01:02): "Yes, remove it. We will tell those stories elsewhere, in the cMIPs Dubsar builds.".
+
+> - **Contest**: an act of the grammar: a Statement of kind `contest`, made against an offer or a vow (§5.11). It reaches the signers of what it is made against. A **buyer's contest** is a contest by which a buyer says that what they bought was not delivered after payment.
+
+**22. Data cMIP.** *to another text*: the MICS, its report block (with K8). *Source*: the audit, section 1, item 22; his "The audit's questions, answered with him" (29 November, from 01:14), on K8: "If it is truly the same thing twice, it is not required.".
+
+> - **Data cMIP**: the cMIP that Terms name in the field `data` (task K8): a path, beyond one leg, for the reports of the people bound by those Terms, which they agreed to with their signature (§5.11).
+
+**30. Rights.** *to a cMIP*: K1's cMIP, and the companion; "rights" translated as "what those Terms give, as K1 reads it". *Source*: the audit, section 1, item 30.
+
+> - **Rights**: what Terms offer whoever earns a filling under them, with every condition they put on it. The grammar does not say what they are, or read them (§5.10).
+
+**31. Receiver.** *to another text*: Money, as a payee pointer's cMIP. *Source*: the audit, section 1, item 31; his "`receiver` and Control move to Money; what connects them stays" (29 November, 01:03–01:04): "Yes, move it, no reason to be there. Be we need to be sure that there is something that connects them".
+
+> - **Receiver**: whoever Terms name, in the field `receiver`, as receiving on the agreement's behalf: an identity (one of the agreement's own parties) or another agreement, by its root (§5.1). The word means that field's value and nothing else; the side of a leg that receives is the receiving side.
+
+**32. Receiver for an act.** *to another text*: Money. *Source*: the audit, section 1, item 32; his "`receiver` and Control move to Money; what connects them stays" (29 November, 01:03–01:04): "Yes, move it, no reason to be there. Be we need to be sure that there is something that connects them".
+
+> - **Receiver for an act**: the receiver named by the Terms of the agreement which that act names, followed through any agreement it names until one of an agreement's own parties is reached (§5.1).
+
+**33. Work.** *deleted*: gone: a human word. *Source*: the audit, section 1, item 33.
+
+> - **Work**: an agreement whose Terms say who owns something and in what shares. A plain word for a use of the grammar, not a separate thing in it: every grammar rule reads a work as it reads any agreement.
+
+**34. Shares.** *deleted*: gone: a human word; his "It’s all in the cMIPs" (28 November, 13:55). *Source*: the audit, section 1, item 34.
+
+> - **Shares**: what an agreement's Terms say each party's part is. The grammar gives them no form: they are read from the Terms' words, as the body's cMIP gives them (task K1), and divided by whichever cMIP needs them (a power's, K3; the one that passes on, K6). What a share is, how it moves and who must sign to change it are the cMIPs'. No socket is kept for a dividing rule alone. An agreement with shares defines as much or as little of how it governs itself as it chooses (powers, §5.6); the grammar has no separate notion of a collective.
+
+**35. Service, deal.** *deleted*: gone: human words. *Source*: the audit, section 1, item 35.
+
+> - **Service**, **deal**: a service is a signer who does a job for an agreement (dividing what it is paid, holding a payment); a hand (task K6). Its deal is an agreement between the service and the agreement it serves, named as a party. A deal is signed on both sides: by the service, and by the agreement it serves, as that agreement's own Terms require (§5.1). Plain words for a use of the grammar, as "work" is: what makes an agreement a deal, and what is read from it, are the service's cMIP's (§6).
+
+**38. Constitution, executive, judicial.** *to the companion*: the companion (this section). *Source*: the audit, section 1, item 38.
+
+> - **Constitution**, **executive**, **judicial**: three words for three things these grammar rules keep apart: how the agreement ends (the ending condition), who may act under the Terms (the powers), and what the Terms set for a dispute (the contest, a judge they name, a power to resolve a fork). They are said once, in §5.6, and nowhere else.
+
+**39. Buyer.** *to the companion*: the companion (this section). *Source*: the audit, section 1, item 39.
+
+> - **Buyer**: a signer of an offer's Terms, whose identity was not known when the offer's maker drafted and signed them, and whom those Terms require to pay. A buyer signs by an assent to the Terms they buy under, as anyone fills a spot and is bound by their own assent (§5.10, §5.6). Elsewhere in this text, where only the paying matters, the same person is called the payer. Paying is a leg, with the buyer as its doer (§5.11).
+
+**40. Offer.** *to the companion*: the companion (this section). *Source*: the audit, section 1, item 40.
+
+> - **Offer**: an agreement with a participant unknown at the time of signing: one whose Terms name a party by role (a spot, §5.10), so that who takes part was not known when the Terms were signed.
+
+**41. Chain.** *deleted*: gone: the same as **Agreement**; its "two jobs" are the companion's why (this section). *Source*: the audit, section 1, item 41.
+
+> - **Chain**: an agreement's own acts: its Terms act and the Statements made within it. Its two jobs are to guard the agreement's end (§5.5) and to give the knots that order acts (§5.13). Agreements linked by closing pointers show lineage, and are not one chain. The word is used here for nothing else: not for one signer's acts (a line), not for acts that name one another (knots, §3.4), and not for anything that links one agreement to another. Two uses of the word are not this text's: **the envelope's chain**, and the chains §2 names, are the layer below's (Envelopes), named here, not defined.
+
+**42. Sequence.** *to a cMIP*: the cMIPs the Dubsar Suite builds, with §5.11. *Source*: the audit, section 1, item 42; his "§5.11 goes: the stories go to Dubsar's cMIPs" (29 November, 00:57–01:02): "Yes, remove it. We will tell those stories elsewhere, in the cMIPs Dubsar builds.".
+
+> - **Sequence**: agreements linked to one another, so that what one gives or owes reaches the next: a payment passing from a work to the works it stands on (§5.11). Never called a chain. The word is used for nothing else.
+
+**43. Succession.** *to the companion*: the companion (this section). *Source*: the audit, section 1, item 43.
+
+> - **Succession**: not a term of this text. The rights of a baker (Envelopes' word) pass by transfers in the envelope's chain (Envelopes), and no agreement passes them. No agreement succeeds another as a party: an agreement that follows another is a new party (§5.5).
+
+**44. Leg.** *to a cMIP*: the cMIPs the Dubsar Suite builds, with §5.11. *Source*: the audit, section 1, item 44; his "§5.11 goes: the stories go to Dubsar's cMIPs" (29 November, 00:57–01:02): "Yes, remove it. We will tell those stories elsewhere, in the cMIPs Dubsar builds.".
+
+> - **Leg**: one obligation carried out, between two sides: whoever carries it out, and whoever receives it (§5.11). A payment to a work is a leg between the payer and the work's receiver. A payout divided among five is five legs, each between whoever pays out and one of the five. A leg is never an agreement: an agreement of a sequence is called that.
+
+**45. Doer, receiving side.** *to a cMIP*: the cMIPs the Dubsar Suite builds, with §5.11. *Source*: the audit, section 1, item 45; his "§5.11 goes: the stories go to Dubsar's cMIPs" (29 November, 00:57–01:02): "Yes, remove it. We will tell those stories elsewhere, in the cMIPs Dubsar builds.".
+
+> - **Doer**, **receiving side**: the two sides of a leg. The doer carries out the obligation. The receiving side receives it; where what is owed is owed to an agreement, the receiving side is that agreement's receiver for the act (§5.1). These grammar rules define the two sides and nothing more: which lines of a report each side receives is the task's cMIP's (§5.11).
+
+**51. Standing obligation.** *to the companion*: the companion (this section). *Source*: the audit, section 1, item 51.
+
+> - **Standing obligation**: what an agreement owes under acts made within it before it was ended, an unknown party's filling among them, until it is delivered (§5.5).
+
+**53. Pin.** *deleted*: gone: it ordered versions, and there are none. *Source*: the audit, section 1, item 53; his "No pin, no “in force” in the core: an update is human speech" (29 November, 00:22–00:31): "Nothing is ever updated was there from the start. An update in human terms exists, but not in mor terms.".
+
+> - **Pin**: an order shown, for the signatures that put Terms in force: each party in whose name one of them is counted has made a later act within the agreement, shown after every one of them (§5.4). Knots pin (**shown after**, §3.4).
+
+**54. In force.** *deleted*: gone from the core's words; each use now says what the core answers. *Source*: the audit, section 1, item 54; his "No pin, no “in force” in the core: an update is human speech" (29 November, 00:22–00:31): "Nothing is ever updated was there from the start. An update in human terms exists, but not in mor terms.".
+
+> - **In force**: said of an agreement, its Terms, only. Terms are in force where they have come into force as §5.4 says, the order of the signatures that put them in force is shown (the pin, §5.4), any clock they state is anchored (§5.8), and the agreement is not ended (§5.5).
+
+**56. Rival.** *deleted*: gone: the same as **tip**. *Source*: the audit, section 1, item 56.
+
+> - **Rival**: each of two or more acts that compete to change the same state and that nothing orders; the tips of a fork (§5.12).
+
+**57. Apply, no longer applies.** *to a cMIP*: K1's cMIP, and the companion. *Source*: the audit, section 1, item 57.
+
+> - **Apply**, **no longer applies**: plain words, and not an answer of a verifier. A filling, and the rights it holds, apply from when the filling is earned. They last as long as the words of the Terms the filling was earned under say, counted on the clock those Terms name, as the cMIP that reads those words answers; and they change only as §5.10 says. The agreement's ending does not end them. These grammar rules do not read what the rights are: a verifier shows the cMIP's answer, and gives none of its own (§5.10).
+
+**67. Lodge.** *to another text*: the MICS, its common conventions, once. *Source*: the audit, section 1, item 67.
+
+> - **Lodge**: whoever puts an act at a relay (an uploader) lodges it there.
+
+**68. Relay (the verb).** *to another text*: the MICS, its common conventions, once. *Source*: the audit, section 1, item 68.
+
+> - **Relay**: a relay relays an act: it takes it in and passes it on, reading nothing and vouching for nothing. A keeper is a relay the Terms name as the stated where of the agreement's acts (3.4); it may do more, as a service, and the core depends on nothing more.
+
+**69. Fetch.** *to another text*: the MICS, its common conventions, once. *Source*: the audit, section 1, item 69.
+
+> - **Fetch**: a client fetches an act from a relay.
+
+**70. Client.** *to another text*: the MICS ("Client conformance"). *Source*: the audit, section 1, item 70.
+
+> - **Client**: the software through which a person reads acts and signs them. A client is not a verifier, and what a client shows a person is not an act. One duty is written for clients, in one place (§5.12).
+
+**81. §4.1, the set of acts.** *deleted*: gone: no field holds it. *Source*: the audit, section 1, item 81.
+
+> **The set of acts** (§3.1) is a value computed from a list of act ids: the ids sorted, repeats dropped, and hashed with a label for a set of acts. It is a value computed from a list, never a list written in a field: where a field holds one, the field says that what it holds is a set. The same acts give the same value, whoever computes it. It names a set of acts and nothing more: it says nothing of whether the set is complete, what it means, or when it was read. It has no order, and its members are acts only. The empty set has the label and no members. A set's value names no act a verifier can read without the list it was computed from, so it is no knot by itself (§5.13); the acts it was computed from are knots where a field of an act held names them. Where Terms, a Statement or a cMIP in any socket name a set of acts as one value, they name it by this value. It is the value form of any parameter of a cMIP that asks for acts, and of a body's evidence; whether a field of §4.2 or §4.3 takes it is open (§7). Its bytes and its label are the encoding's (encoding 3).
+
+**91. `receiver` (Terms field).** *to another text*: Money. *Source*: the audit, section 1, item 91; his "`receiver` and Control move to Money; what connects them stays" (29 November, 01:03–01:04): "Yes, move it, no reason to be there. Be we need to be sure that there is something that connects them".
+
+> | `receiver` | no | one of the parties named as a signer or a role, by its position among the parties; or an agreement, by its root, as 5.1.3 says | §5.1 |
+
+**95. `control` (Terms field).** *to another text*: Money (the Control socket, K6). *Source*: the audit, section 1, item 95; his "`receiver` and Control move to Money; what connects them stays" (29 November, 01:03–01:04): "Yes, move it, no reason to be there. Be we need to be sure that there is something that connects them".
+
+> | `control` | no | a socket (task K6): the cMIP by which what these Terms receive is passed on | §5.11 |
+
+**96. `calls` (Terms field).** *to another text*: the MICS, its report block. *Source*: the audit, section 1, item 96.
+
+> | `calls` | no | calls for reports, as the MICS's report block gives them (§2): each says the task it is attached to and from whom a report is expected. A call names no keeper and no reader (§3.1, Report). These grammar rules read only a call attached to the Control task (K6) | §5.11 |
+
+**97. `data` (Terms field).** *to another text*: the MICS, its report block (with K8). *Source*: the audit, section 1, item 97; his "The audit's questions, answered with him" (29 November, from 01:14), on K8: "If it is truly the same thing twice, it is not required.".
+
+> | `data` | no | a socket (task K8): a data cMIP, by fingerprint, with its parameters: a path beyond one leg for the reports of the people bound by these Terms, which they agree to by signing them (§5.11). Empty means no such path: one leg | §5.11 |
+
+**99. `agreement` (Statement field).** *deleted*: gone: the same act as `terms` (encoding 3 keeps its key, open). *Source*: the audit, section 1, item 99.
+
+> | `agreement` | yes | fingerprint of the root. An agreement has one Terms act, so this field and `terms` name the same act; where they do not, the Statement is **not shown** as made within those Terms, and counts for nothing there | §5.7 |
+
+**106. `answers` (Statement field).** *deleted*: gone: one naming field, `relies_on`. *Source*: the audit, section 1, item 106.
+
+> | `answers` | no | fingerprints of acts this one replies to | §5.12, §5.13; cMIPs that read replies (§6) |
+
+**113. "What a resolve carries" (paragraph).** *kept, merged*: merged into the `resolves` row of §4.3. *Source*: the audit, section 1, item 113.
+
+> **What a resolve carries.** A Statement of kind `resolve` carries `agreement`, `terms`, `kind`, `previous`, `resolves` and `continues`, and MAY carry `for` and `under` (a resolve made under a power to resolve, §5.12), `answers`, `relies_on` and `settlement`; it carries no `content`. It is a resolve and nothing more: it is not also an assent, a counter signature or a contest, and no Statement of another kind carries `resolves` or `continues`. Whether it in fact resolves a fork is §5.12's, from other acts: one that resolves nothing is read as §5.12 says, and does not stop being an Agreements act after the fact.
+
+**114. The report and payment paragraph of §4.3.** *to another text*: the MICS (the report) and Money (the payment). *Source*: the audit, section 1, item 114.
+
+> A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own. It is not a kind of Statement. These grammar rules read no report as standing in a signer's line: §5.7 reads Terms and Statements only, and no fork is seen among reports. They read a report as answering one call; whether one report may answer several is the block's (§2). What a leg report carries is in K6's row (§6). A payment (§5.11) is an act of the layer that holds value, and this text gives it no fields either.
+
+**118. 5.1.3.** *to another text*: Money. *Source*: the audit, section 1, item 118; his "`receiver` and Control move to Money; what connects them stays" (29 November, 01:03–01:04): "Yes, move it, no reason to be there. Be we need to be sure that there is something that connects them".
+
+> - **5.1.3** Terms MAY name a `receiver`: one of their own parties named as a signer or as a role, by its position among the parties; or an agreement, by its root fingerprint, whether or not it is one of their parties. The two are told apart in the bytes, not by guessing (§4.2). A receiver that names, by position, a party named as an agreement makes the act not an Agreements act: an agreement is named as receiver by its root.
+
+**119. 5.1.4.** *to another text*: Money. *Source*: the audit, section 1, item 119; his "`receiver` and Control move to Money; what connects them stays" (29 November, 01:03–01:04): "Yes, move it, no reason to be there. Be we need to be sure that there is something that connects them".
+
+> - **5.1.4** **Receiver for an act.** Whatever a payer, an act or a rule of one agreement gives or owes to an agreement, it gives or owes to that agreement's receiver for the act (§3.2, **Receiver for an act**), read from that agreement's Terms, which the act names (§5.13). An agreement has one Terms act: an act that names the agreement by its root names its Terms. Where the receiver so named is one of that agreement's own parties, the answer is that party. Where it is another agreement (5.1.3), the two are agreements of a sequence (§5.11), and a verifier reads that agreement's receiver in the same way, and so on, until one of an agreement's own parties is reached. That party is who receives: the receiving side of one leg (§5.11). These grammar rules follow a receiver no further. What that party then passes on is another leg, carried out under its own agreement's Terms and the cMIPs they name, and is read only as §5.11 says. If the Terms read name no receiver, or name as receiver a signer or a role that is not among their own parties, or the spot named is not filled, or is filled more than once (which of them receives is not said), or an agreement is met a second time on the way, no one receives, and the answer is **not shown**. Where the act that gives or owes names, as the Terms it read, an act that is not those Terms, the answer is **not shown**. Where an agreement on the way is ended, its Terms still name its receiver, and an act that names it is read under its words (5.5.3); whether a filling stood under it is §5.10's. Where it names Terms that name an envelope, the answer of Envelopes' rules for such Terms comes first (§2): where those Terms are invalid, no one receives by them, and the verifier shows the payment with them, and the answer invalid, that rule named; where that rule answers not shown or unchecked, so is the receiver. If the verifier lacks that agreement's acts, it is **unchecked** (§3.6). A verifier that stops following receivers from agreement to agreement before a party is reached answers **unchecked**, and says how far it followed (§3.6, §7).
+
+**120. 5.1.5.** *deleted*: gone: says nothing a verifier applies. *Source*: the audit, section 1, item 120.
+
+> - **5.1.5** A rule (§6), in any socket, MAY take as an input a receiver for an act, so answered, or what a leg report states (§5.11).
+
+**125. 5.3.2.** *to a cMIP*: a cMIP that leans on a judge (K3 or K7), for the Dubsar Suite; its first sentence the companion's. *Source*: the audit, section 1, item 125.
+
+> - **5.3.2** The authors are the parties who bear the failure of the words to mean one thing. A cMIP that reads a judge's decision, in whichever socket it sits (§6), MUST accept `authors` as an input.
+
+**127. 5.4.2.** *deleted*: gone: the default counts signers only. *Source*: the audit, section 1, item 127.
+
+> - **5.4.2** Terms that name a party by role MUST carry `in_force`.
+
+**129. 5.4.4.** *kept, merged*: merged into 5.4.1, one clause; its second sentence the companion's. *Source*: the audit, section 1, item 129.
+
+> - **5.4.4** A party named as an agreement is not counted by the default of 5.4.1. An `in_force` rule MAY ask for its signing; what "signed" then is, for it and for its counter signature, is 5.4.5's (5.1.2).
+
+**136. 5.5.6.** *deleted*: gone as a rule above K4; "No succession" to the companion. *Source*: the audit, section 1, item 136; his "The audit's questions, answered with him" (29 November, from 01:14), on 5.5.6: "I don’t think it should. The reason: all parties have agreed to the conditions.".
+
+> - **5.5.6** **An agreement that acts as a party.** An agreement that is a known party of another agreement (5.1.2) is ended only where each known party of every agreement it is a known party of signs an act within the agreement that ends, unknown parties excluded: they stay covered by their Terms (5.5.3). Its own ending condition is asked as well (5.5.2). While such a signature is lacking, a verifier answers **not shown** for the ending, with that reason, and never **not valid**: the missing act may exist. **No succession.** No agreement takes another's place as a party: an agreement that follows another, by a closing pointer or otherwise, is a new party. Nothing names it in the place of the old one in any agreement where the old one is a party; each other party of those agreements is asked by its own signature, and renews with the new one or exits.
+
+**138. 5.6.2.** *to a cMIP*: K3's cMIP (what a power to assent reaches). *Source*: the audit, section 1, item 138.
+
+> - **5.6.2** **An agent's assent, and an ending.** An assent MAY be made for a party under a power of sort `assent`, as any assent may (5.6.1(b)): that is acting for someone, and it is counted as that party's signing. An assent so made to Terms that carry a closing pointer signs that pointer for the party, as its own signature, and counts toward the ending condition of the agreement it names (5.5.4), unless the power's rule says otherwise (K3). Which acts a power to assent reaches is that power's rule's to say, and a verifier reads its output and nothing more.
+
+**141. 5.6.5.** *to the companion*: the companion (this section). *Source*: the audit, section 1, item 141.
+
+> - **5.6.5** **Constitution, executive and judicial.** Three things are kept apart, and this rule is the one place that says so.
+>   - (a) **The constitution is the ending condition: how the agreement ends.** An agreement ends only as its ending condition answers, who must sign included; with none named, when every known party has signed (5.5.2). It changes in nothing: a change is its end and a new agreement (5.5.1).
+>   - (b) **The executive is the powers: who may act under the Terms, and in which kinds of act.** An act made for a person or for an agreement, a Statement of a kind (5.1.2, 5.6.1(b)). A power acts under the Terms as they are. No act made under a power changes what Terms say.
+>   - (c) **The judicial is set in the Terms.** It is three things. The contest: these grammar rules give it, and whom one reaches is read from the Terms it is made against (§5.11). A judge, where Terms name one: in a socket of theirs, by the cMIP that socket names or by its parameters, fixed by fingerprint (§5.2, §6). And a power to resolve a fork: an entry of `powers` of sort `resolves` (§5.12). Each is read from the Terms.
+>   - (d) **It changes only by a new agreement.** Who the judge is, whether Terms give a power to resolve and what its rule accepts, and whom a contest reaches, change only by the agreement's end and a new agreement that says otherwise ((a)). No power can change it. A verifier MUST NOT read an act made under a power as naming or replacing a judge; as giving, widening, narrowing or removing a power to resolve; or as changing whom a contest reaches. A cMIP that leans on a judge takes who the judge is from the Terms that name that cMIP, and from no act made under a power.
+>   - (e) **Using it is not changing it.** A judge's decision binds only through a power (5.6.1(b), §6). A resolve signed under a power to resolve is that power used (§5.12). A contest made for someone under a power of sort `contest` is that person's contest. Each of these acts under what the Terms set, and changes none of it.
+>   - (f) **An agent within its limits.** An assent made for a party under a power of sort `assent` (5.6.1(b)), to Terms that carry a closing pointer included, is that party's signing where the power's rule says yes (5.6.2). That is not a power changing the judicial: the judicial changes only by the agreement's end ((d)).
+
+**142. 5.6.6.** *to the companion*: the companion (this section). *Source*: the audit, section 1, item 142.
+
+> - **5.6.6** **Nothing an agent made is set aside.** An act made for a person or an agreement under a power (5.6.1(b)), or as an agreement's signature (5.1.2), is an act like any other once made. Call the **grantor** the one in whose name it was made (the one who gave the power, or the agreement whose power it was). No act of the grantor, and no act of anyone else, sets aside, voids or undoes an act made under its grant. The grantor acts on what was made under its grant only as these grammar rules give, and as anyone may act on any act:
+>   - (a) **On the grant.** By the end of the agreement whose Terms give the power, as its ending condition decides (5.5.2), and a new agreement that gives it no more or gives it narrower; or as the power's own rule says, which answers when the power ends (task K3). An ending reaches only acts made after it; an act made before it binds as 5.6.4 says.
+>   - (b) **On what was made.** By the end of the agreement the act was made in, as its ending condition decides (5.5.2), the default being every known party. The grantor is among the known parties where it is one; an assent counted in its name, its agent's included, is its signing (5.6.2). What the agreement owes under that act is still delivered under it (5.5.3).
+>   - (c) **Before the Terms are in force.** By a counter signature in the grantor's name (5.4.5), as for any assent, while it is available (5.4.5: until the assents that put the Terms in force are shown before it). It cancels the assent counted in that name, and sets nothing aside: the agent's assent stays an act, shown as cancelled. A counter signature that comes after the completion, or one made once the Terms are in force, changes nothing (5.4.5), and only (a) and (b) remain.
+>
+>   **Who is covered.** Whoever agreed to what the agent signed keeps what those Terms gave them: Terms are never replaced (5.5.1); a known party who signed them is bound by an ending they did not sign only where 5.6.1(c) says so; and a filling is governed by the Terms its proof names, which the agreement's ending does not end (5.5.3, §5.10). A verifier MUST NOT read any act as setting aside, voiding or undoing an act made under a power, because it was made by an agent, or because the grantor later acted against it. It reads the grantor's later acts as what they are: an ending, a new agreement, or, while one is available, a counter signature. A fork is another thing: an act made under a power that is a tip of a fork stops as any tip does, and may be set aside by a resolve (§5.12); that is the reading of a fork, not the grantor acting on its grant.
+
+**148. 5.8.4.** *deleted*: gone: the same as §5.13 and 5.12.1. *Source*: the audit, section 1, item 148.
+
+> - **5.8.4** **Order.** Order between an agreement's acts is what their knots show (§5.13). A keeper gives no order, and a relay's holding an act shows nothing of when it was made. The clock gives time only (5.8.5). Where knots show no order between two acts that compete to change the same state, they are a fork (§5.12).
+
+**156. 5.10.5.** *to a cMIP*: K5's cMIP; its ending clause is 5.5.3's. *Source*: the audit, section 1, item 156.
+
+> - **5.10.5** **New identities.** Whether a spot still takes new identities is said by its K5 cMIP, applied to the Terms (the role as they state it), the acts held, and the answers of the clock the Terms name (5.8.5). These grammar rules define no act and no field for closing a spot or for opening it again: an offer stops taking new identities by what its Terms state in advance (a date, a count), as that cMIP reads them, or by its ending: once the agreement is ended, its spots take no new identities, whatever its K5 cMIP answers: that answer is the core's, beneath the cMIP (5.5.3, §6). The ending condition is not asked for this answer. A verifier MUST give that answer with its cause, as the cMIP gives it, per clock or as shown (§5.8, §5.13). A condition in time in that answer is answered per the clock the Terms name (5.8.5): an anchoring of the reader's own choosing never gives the Terms' answer (5.8.5, 5.8.6). Whatever that answer is, a filling already earned stays a filling, shown with its proof (5.10.2), and keeps the rights of the Terms it was earned under (5.10.7). Where the verifier lacks the cMIP, the answer is **unchecked** (§3.6), but once the agreement is ended (above).
+
+**159. 5.10.8.** *to a cMIP*: K1's cMIP; its ending clause is 5.10.6's. *Source*: the audit, section 1, item 159.
+
+> - **5.10.8** **How long.** What a filling gave lasts as long as the words of the Terms it was earned under say, measured on the clock those Terms name, from the anchoring of the purchase; where those Terms name no clock, no term in time can be read from them, and a verifier shows nothing about that term (5.8.6). The cMIP that reads those words (task K1), given those Terms and their acts and nothing a later agreement made, answers whether what the filling gave still applies, and so whether the obligation toward its holder is open (5.5.3); a verifier shows that answer as that cMIP's, with the ground it gives, qualified **per clock**, and gives none of its own; where it lacks that cMIP, the answer is **unchecked** (§3.6). The agreement's ending does not end what an unknown party's filling gave (§3.2). The ending condition is read in one place (5.5.2), and is never asked about a filling. Whether a spot still takes new identities is 5.10.5's. A new agreement MAY offer again, and MAY rest what it offers on values already in earlier acts, named by fingerprint (§5.2, §5.13), or on none. Who fills a spot under it is said by its own K5 cMIP (5.10.2), and a filling under it has the rights its Terms offer (5.10.7).
+
+**160. 5.11.1.** *to a cMIP*: the cMIPs the Dubsar Suite builds. *Source*: the audit, section 1, item 160; his "§5.11 goes: the stories go to Dubsar's cMIPs" (29 November, 00:57–01:02): "Yes, remove it. We will tell those stories elsewhere, in the cMIPs Dubsar builds.".
+
+> - **5.11.1** **Sequence, and leg.** A sequence, a leg, and a leg's doer and receiving side are as §3.3 defines them (**Sequence**, **Leg**, **Doer**, **receiving side**). What one agreement gives or owes reaches another through a party named as an agreement (5.1.1) or a receiver that is an agreement (5.1.3); a payment to an agreement, or a payout to one, is a leg whose receiving side is that agreement's receiver for the act (5.1.4); whoever pays out a payout divided among several is a service, or a party who receives for the others. Each leg is carried out under the Terms that hold its task (5.11.2), or, for a payment, under the offer's Terms the buyer signed, which require it, the payment itself holding the task of paying and its call (5.11.7); the cMIPs that read it are the ones those Terms name (§5.2). Nothing in one agreement's choice of cMIPs binds another agreement, and nothing is chosen for a sequence as a whole. The agreements of a sequence MAY name the same cMIPs; none is required to.
+
+**161. 5.11.2.** *to a cMIP*: the cMIPs the Dubsar Suite builds; the Control socket, to Money. *Source*: the audit, section 1, item 161; his "§5.11 goes: the stories go to Dubsar's cMIPs" (29 November, 00:57–01:02): "Yes, remove it. We will tell those stories elsewhere, in the cMIPs Dubsar builds.".
+
+> - **5.11.2** **The call.** Terms hold the Control task (K6) where their field `control` names a cMIP (§5.2); or, with that socket empty, where they name as `receiver` one of their own parties (5.1.3) and give a part to any other party, so that this party holds for the others and passing on to them is its obligation under those Terms. Whether Terms give a part to a party is read from their words, as the body's cMIP gives them (task K1): a share for any party other than the receiver. Where the verifier cannot read the body, or lacks the cMIP in `control`, whether those Terms hold the task is **unchecked** (§3.6). Terms that hold the task MAY carry a call for it, in `calls`, as the report block of the shared language gives it (the MICS, §2): from whom a report is expected (the doer, the receiving side, or both). A call names no keeper and no reader (§3.1). For K6, the doer is whoever carried out the passing on (the controller: a service, or a party that receives for the others): the party those Terms name as `receiver` among their own parties. Where the receiver those Terms name is not one of their own parties (another agreement, or none), no doer is shown under those Terms: what reaches them is passed on under the Terms of the agreement it reaches (5.1.4). And the receiving side of each leg is whoever something was passed on to; where that is an agreement, it is that agreement's receiver for the act (5.1.4), and no other of its parties. The call is made by the signers of those Terms, and binds no one else. In a deal, those signers are the service and the agreement it serves, which signs by its own signature (5.1.2): the call is that agreement's parties' as much as the service's, and each party that signature binds has signed the deal through its agreement. Whoever receives is the receiving side of its leg whether or not it signed the Terms that carry the call. Where it did not, itself or through an agreement's signature, these grammar rules do not make the path to it a signed one: closing that gap is a cMIP's (§6). A call is attached to a task, in the Terms under which that task is carried out; none is attached to a receiving side. A call in Terms that do not hold the task it is attached to is left unread, and the verifier says so (5.2.3). These grammar rules make no Terms carry a call, and make no one answer one. A call is part of signed Terms and is read as they are (§5.2), by anyone, before any payment is made.
+
+**162. 5.11.3.** *to another text*: the MICS, its report block; with K6, to Money. *Source*: the audit, section 1, item 162; his "§5.11 goes: the stories go to Dubsar's cMIPs" (29 November, 00:57–01:02): "Yes, remove it. We will tell those stories elsewhere, in the cMIPs Dubsar builds.".
+
+> - **5.11.3** **Leg report.** A leg report is a report that answers such a call. As every report does, it carries the call it answers and the acts it relied on, each by fingerprint, and its signer. Among the acts it relied on are the Terms it passed on by (§5.13) and each settlement it speaks of (5.9.1). Beyond that, it carries what K6's row says (§6). Each signer reports its own half only. What K6's row asks of a leg report MUST be readable without any cMIP those Terms name. Where one doer carries out several legs under one call (a payout to several), which lines of its report each receiving side receives (all of them, or those of its own leg) is said by the cMIP that answers the task (K6). These grammar rules do not say it. How a leg report is read is the MICS's report block's (§2).
+
+**163. 5.11.4.** *to a cMIP*: the cMIPs the Dubsar Suite builds, and the companion. *Source*: the audit, section 1, item 163; his "§5.11 goes: the stories go to Dubsar's cMIPs" (29 November, 00:57–01:02): "Yes, remove it. We will tell those stories elsewhere, in the cMIPs Dubsar builds.".
+
+> - **5.11.4** **Before paying.** Asked which agreements of a sequence carry a call for reports, a verifier answers from their Terms alone (5.11.2), one agreement at a time, as shown (§3.6), and **unchecked** where it lacks them. It answers in the same way, from the same Terms, from whom each call expects reports, and whether those Terms name a data cMIP, in `data` (task K8), by which their signers agreed to a path beyond the leg (5.11.5): **shown**, with its fingerprint, where they name one; where `data` is empty, it answers that no path beyond the leg is agreed in those Terms. For an offer, that answer is also the path a buyer agrees to for their own leg by signing its Terms (5.11.6). The agreements of a sequence, for this question, are found from the agreement asked about by following `receiver` from agreement to agreement, until one names one of its own parties, or none (5.1.4). Parties named as agreements are not walked: which of them a payment reaches is their own Terms' and cMIPs' to say.
+
+**164. 5.11.5.** *to another text*: the MICS, its report block (with K8). *Source*: the audit, section 1, item 164; his "The audit's questions, answered with him" (29 November, from 01:14), on K8: "If it is truly the same thing twice, it is not required.".
+
+> - **5.11.5** **Reports are data: a path beyond one leg.** A report is data. A path by which a report, or what it states, reaches anyone who is not a side of its leg (a partner seeing further, a request from upstream) is a path the people whose data it carries agreed to, with their signature. It is built as a cMIP about data, focused on agreements, which Terms they signed name by fingerprint (§5.2). These grammar rules give no such path themselves: no call, no field and no answer of this text carries a report beyond its leg, and a verifier MUST NOT read any as doing so. What such a cMIP says is its own: who may read what, how a reader puts together the legs it may read, how far it follows, and what a loop answers. **The data task.** Terms name such a cMIP in the field `data`: the task K8 (§6). Its one question, asked for one reader and one report of a leg carried out under those Terms: may this reader read it, or what it states, beyond its leg? It answers yes or no. These grammar rules take that output and add nothing to it. The socket speaks for the people bound by the Terms that name it (5.6.1), and for no one else. Where it is empty the answer is no: one leg. Where a report carries the data of people bound by different Terms (the two sides of a leg), the data cMIP of each is asked, and the report is read beyond its leg only where every one asked answers yes. **Which Terms are asked.** About one report: the Terms that carry the call it answers; and, for each agreement a line of the report names as passed on to or owed to, that agreement's Terms (5.1.4). A receiving side named as a signer of the Terms that carry the call is asked through those Terms. Where Terms that are to be asked are not held, the answer is **unchecked** (§3.6). What a data cMIP is beyond that socket is not said here.
+
+**165. 5.11.6.** *to a cMIP*: the cMIPs the Dubsar Suite builds (a data cMIP). *Source*: the audit, section 1, item 165; his "§5.11 goes: the stories go to Dubsar's cMIPs" (29 November, 00:57–01:02): "Yes, remove it. We will tell those stories elsewhere, in the cMIPs Dubsar builds.".
+
+> - **5.11.6** **Who has agreed.** A verifier MUST NOT read the people of a leg as having agreed to be read from beyond their leg unless Terms they signed say so (5.6.1): by naming such a data cMIP in `data` (K8), or by a rule in them under which others decide it. Which consent a data cMIP asks of the people it reads is that cMIP's to say. Which cMIP, and which rule, apply is what the signers chose when they made the agreement, and is read from the Terms they signed (§5.2). Where those Terms say that a majority decides, the majority decides (5.6.1(b)): a verifier reads a member who was outvoted as that rule says, and MUST NOT answer, beyond it, whether that member agreed. **What the buyer agreed to.** A buyer signs Terms: those of an offer, by an assent to the Terms they buy under, and paying is what those Terms require of them (5.11.7). So a buyer is bound by those Terms by their own assent (5.6.1(a), 5.10.3), its data socket included. For a report of the buyer's leg (a confirmation of a payment), the Terms asked are those the payment names (§5.13), where an assent of the payer to them is held: its data cMIP speaks for the buyer, and for the receiving side where the receiver for the payment is one of those Terms' own parties (5.1.4). Where the receiving side is reached through another agreement (5.1.4), that agreement's Terms are asked too, as for any report that carries the data of people bound by different Terms (5.11.5), and the report is read beyond its leg only where every one asked answers yes. Where those Terms' `data` is empty, the answer is no: one leg. Where no assent of the payer to the Terms its payment names is held, the payer is not shown as bound by those Terms, nothing they signed says that they agreed to be read from beyond their leg, and the answer is no for every reader who is not a side of that leg.
+
+**166. 5.11.7.** *to a cMIP*: the cMIPs the Dubsar Suite builds, with Money and the companion. *Source*: the audit, section 1, item 166; his "§5.11 goes: the stories go to Dubsar's cMIPs" (29 November, 00:57–01:02): "Yes, remove it. We will tell those stories elsewhere, in the cMIPs Dubsar builds.".
+
+> - **5.11.7** **The buyer's leg.** Paying an agreement is a leg (5.11.1). Its doer is the buyer: a signer of the offer's Terms, whose assent names the Terms they buy under, and whom those Terms require to pay (5.11.6). Paying is the consequence of the Terms the buyer signed, as for any signer of any Terms; the buyer differs only in that their identity was not known when the offer's maker drafted and signed it (§3.2, **Offer**). The buyer also signs the payment (§5.13), which carries out what those Terms require. Its receiving side is the receiver, for that payment, of the agreement paid (5.1.4). A payment is the act that holds the task of paying: the Control task (K6), with the payer as its doer. The payer, its signer, may call for the receiving side's confirmation, as the signer of any act that holds a task may (the MICS's report block, §2). These grammar rules read every payment as carrying that call: the buyer's confirmation by default is that call, made by default, and no Terms need write it. The confirmation is a report that answers it. A report names the call it answers by naming the act that holds it; for this call, made by default, it names the act that stands for it: the settlement the payment names, the act both sides can see, and never the payment itself. A report whose call names that settlement is the confirmation of that payment. The payment is the doer's half of that leg: its signer is the buyer, and it names the settlement. The confirmation is the receiving side's report, its signer's word (the MICS, §2). How a payment and its confirmation are read together is the MICS's report block's (§2). After the confirmation comes access to what was bought. What that is, and who gives it, is said by the Terms the payment names and their cMIPs (5.10.7, §5.13; delivery, §6); these grammar rules do not read it. By default the buyer is shown nothing further. What the receiving side then does with the payment is further legs, and their reports go to the two sides of each (the MICS, §2). The buyer's own leg is read beyond it only as the data cMIP of the offer's Terms the buyer signed gives (5.11.6); the buyer reads a further leg only as a data cMIP the people of that leg agreed to gives (5.11.5). The call binds only its signer, the payer: these grammar rules make no one confirm (5.11.2).
+
+**167. 5.11.8.** *to a cMIP*: a K7 kind, the contest, for the cMIPs the Dubsar Suite builds. *Source*: the audit, section 1, item 167; his "§5.11 goes: the stories go to Dubsar's cMIPs" (29 November, 00:57–01:02): "Yes, remove it. We will tell those stories elsewhere, in the cMIPs Dubsar builds.".
+
+> - **5.11.8** **The contest: an act, made against an offer or a vow.** A contest is an act of these grammar rules: a Statement of kind `contest`. It is made against an offer or a vow (§3.1, **Vow**; §3.2, **Offer**): its `agreement` names the root of that offer or vow, and its `terms` names its Terms. Whom it reaches follows from what it is made against: the signers of that offer or vow (one level, 5.1.2), and no one else. A contest made against a vow is read exactly as one made against an offer. A verifier reads a contest made against any Terms alike: whether they name a party by role is shown beside it, and changes no answer. The signers a contest reaches are the parties those Terms name as signers; a signer who fills a role is not counted among them. Its `terms` names the Terms of the agreement its `agreement` names, in force or ended; otherwise the contest is **not shown**. A contest is its signer's word, reported as such (the MICS, §2), and stands in its signer's own line (§5.7). **A buyer's contest** (§3.1, **Contest**) is made against the offer or vow the buyer bought under, names the Terms the payment read (§5.13), and names in `settlement` the settlement the payment names, the act both sides can see (5.9.1), and never the payment itself. These grammar rules read a buyer's contest for that case only. A verifier shows a contest as a buyer's where it holds a payment by the same signer that names the same settlement and the same Terms; where it holds no such payment, whether the contest is a buyer's is **unchecked** (§3.6). That it was not delivered is the buyer's word (the MICS, §2). A verifier MUST NOT read a contest as contesting anyone but the signers of what it is made against: not a service those signers picked, not a deal of theirs, not any other agreement of the sequence. It MUST NOT read a contest as giving its signer sight of any leg (5.11.5, 5.11.7). Where those signers believe the fault is their service's, they contest the service: a contest of their own, made within the deal they signed with it (5.1.2), which reaches the service and is read no further. Whether such a deal, signed by parties who were known, is an offer or a vow is not said. A baker may contest Terms for another envelope of the same work (5.11.9). Who else may make a contest, and when, is not said. What a contest does beyond standing on the record, who answers it and how, and how money comes back, are not these grammar rules' (§6).
+
+**168. 5.11.9.** *to a cMIP*: a K7 kind, for the cMIPs the Dubsar Suite builds, with Envelopes. *Source*: the audit, section 1, item 168; his "§5.11 goes: the stories go to Dubsar's cMIPs" (29 November, 00:57–01:02): "Yes, remove it. We will tell those stories elsewhere, in the cMIPs Dubsar builds.".
+
+> - **5.11.9** **A baker may contest.** The holder of the baker's rights in an envelope, as the envelope's chain names them (Envelopes, §2), MAY make a contest (5.11.8) against Terms that name another envelope of the same work. It reaches the signers of those Terms, is its signer's word (the MICS, §2), and stands on the record. The holder of the baker's rights is read at the act the contest cites: a contest names the contested Terms in `terms`, and in `relies_on` the act of the chain of its signer's own envelope that it relies on (5.13.2), and the holder is read at that act, not from the contested Terms. A contest by a signer who is not the holder at that act is shown as a contest, and **not shown** as a baker's. Who holds the baker's rights, and what follows from them, are Envelopes' (§2). That its signer is the one who made the work is not shown by any act.
+
+**175. 5.12.7.** *deleted*: gone: three pointers. *Source*: the audit, section 1, item 175.
+
+> - **5.12.7** A fork that no resolve has resolved stands: in one signer's line, as 5.7.2 says; of two endings, as 5.5.5 says; of a counter signature, as 5.4.5 says.
+
+**182. 5.13.5.** *deleted*: gone: the same as 5.8.5; its one addition moved into 5.8.5. *Source*: the audit, section 1, item 182.
+
+> - **5.13.5** **Anchoring.** Whether anything is later than an act, and what time it was, are never shown by naming. For an agreement whose Terms name a clock, every reader takes the time from that clock, by each act's own anchoring (5.8.5). A verifier MUST NOT give, per a reader's own anchoring, an answer that the clock the agreement names gives. An anchoring of the reader's own choosing, whether or not the agreement names a clock, gives an answer only as that reader's, named so, given beside the Terms' answer and never in its place: it never gives the Terms' own answer, never puts Terms in force, and never ends an agreement (5.8.5). Where the reader accepts an anchoring from which the verifier holds no answer, or holds two that contradict each other, every answer that rests on it is **unchecked** (§3.6), and not **as shown**. That nothing is later than an act is an answer of absence, given as 5.5.3 says. A verifier MUST give each answer in time **per anchoring**, with the anchoring named (**per clock** where it is the one the Terms name), or **as shown**.
+
+**189. K6, Control.** *to another text*: Money. *Source*: the audit, section 1, item 189; his "`receiver` and Control move to Money; what connects them stays" (29 November, 01:03–01:04): "Yes, move it, no reason to be there. Be we need to be sure that there is something that connects them".
+
+> | K6 | Control | Terms: `control` | Has what these Terms receive been passed on as they say? | an instruction, with the acts and the rule result behind it | the controller's signed evidence. Where the Terms that hold this task carry a call (5.11.2), a report answering it is a **leg report**. Beyond what every report carries, a leg report from the doer (the controller) states, with amounts: **what was received**, each amount with the act it came by (a settlement); **what was passed on**, each amount with to whom (a signer, or an agreement by its root) and the act it went by (a settlement); **the doer's own part**, where the doer is itself one to whom the leg's Terms give a part (a party who receives for the others): its amount, which is not a fee; **what was kept** (a fee); and, apart from both, **what is still owed**, each amount with to whom. A leg report from a receiving side (one to whom something was passed on; for an agreement, its receiver for the act, 5.11.2) confirms what it received, each amount with the act it came by. The confirmation of a buyer's payment, by the receiving side of that leg, is such a report: it answers the call the payment carries by default (5.11.7). Which of a doer's lines each receiving side receives is said by the cMIP in this socket (5.11.3). Each act so named is one of the acts the report relied on | §5.11. Empty: the task is still held where one party receives for the others (5.11.2); then what this row asks of a leg report is read with no cMIP (5.11.3) | hand (the Money layer) |
+
+**191. K8, Data.** *to another text*: the MICS, its report block. *Source*: the audit, section 1, item 191; his "The audit's questions, answered with him" (29 November, from 01:14), on K8: "If it is truly the same thing twice, it is not required.".
+
+> | K8 | Data | Terms: `data` | May this reader read this report, or what it states, beyond its own leg? | the Terms that name it; the reader asked about, as the verifier is told (the MICS, §2); the report asked about: one of a leg carried out under those Terms, or that carries the data of people bound by them (5.11.5 says which Terms are asked); or, asked about silence, the call that no report answers (the MICS, §2) | yes or no, for that reader and that report, or that call, with its ground. What else the cMIP says (how a reader puts together the legs it may read, how far it follows, what a loop answers, which consent it asks) is its own, and is not read by these grammar rules (5.11.5) | 5.11.4, 5.11.5, 5.11.6, 5.11.7; the MICS (§2). Empty: no path beyond the leg | none where the cMIP only computes; otherwise whoever its modules name |
+
+**193. The payment paragraph of §6.** *to another text*: Money. *Source*: the audit, section 1, item 193.
+
+> A payment holds the task of paying, the Control task (K6), with the payer as its doer (5.11.7). Which field of a payment holds it, and what fills it, is the layer that holds value's to say (Money, §2).
+
+**194. §6.1, modules, the table.** *to another text*: Development. *Source*: the audit, section 1, item 194.
+
+> ### 6.1 Modules: what a cMIP in a socket may lean on
+>
+> A cMIP in a socket may use modules to give its answer. A module is a way of answering, not a task: no field of an act names it; the cMIP in a socket does (§3.1, **Module**). Each says whom an answer makes you trust, and a verifier reports that with every answer (the MICS, §2).
+>
+> | Module | What it answers | Whom it makes you trust |
+> |---|---|---|
+> | **Rule** | what follows from these acts: yes or no, a list of who, or amounts; the same output for the same inputs, for anyone | none: anyone can recompute |
+> | **Identity** | who is behind this signer: signed statements by those who vouch | a witness (Sign layer) |
+> | **Assurance** | what was done to make it likely that a party was able, free and understood: signed statements of what was done; never a pass | a witness |
+> | **Witness** | what happened in the world: each named witness's signed statement | the witness |
+> | **Tally** | what a vote decided, without showing who voted how: the result, with whatever proof the method allows | the teller |
+> | **Delivery** | whether an act reached a person: the recipient's signed acknowledgment, or the Deliver layer's evidence | the recipient, or the Deliver layer |
+> | **Judge** | what the named judge decided, given the Terms (with `authors`, 5.3.2) and the acts of the dispute: a signed decision, which binds only through a power (K3, §5.6). The judge is named in the Terms, by the cMIP in a socket or its parameters, and is changed only by the agreement's end, never by a power (5.6.5) | the judge |
+
+**195. "The keeper and the clock ... not as cMIPs".** *deleted*: gone: the same as §3.4 and §5.8. *Source*: the audit, section 1, item 195.
+
+> - **The keeper** (`keeper`) and **the clock** (`clock`) are named by Terms by an identifier, not as cMIPs (the cMIP beside the keepers is K9). What the keepers hold, and the clock's anchorings, are another layer's (§5.8), and are given to every cMIP in a socket. Whether a clock is itself a module under a cMIP of another layer is that layer's to say.
+
+**196. "Standing".** *deleted*: gone: no socket and no guarantee. *Source*: the audit, section 1, item 196.
+
+> - **Standing**: what one signer's acts show about them, to anyone who looks. A reader chooses the cMIP; no act names it, so it is no task of an act. It computes from signed acts only, qualified as shown; anyone can recompute it, and nobody keeps it.
+
+**§3.5, its opening.** *to another text*: the MICS, with items 67 to 69 (the MOR lead's lean 14). *Source*: the audit, items 67 to 69.
+
+> These three verbs are MOR's, for every layer, one for each actor; this text uses them as defined here. Bytes that sit at a relay while nobody acts are **stored** there.
+
+**§7, four entries.** *deleted*, following from items 15, 81 and 119 (the scribe's, mechanical: each named only an item that left). *Source*: the audit, section 1.22 ("§7 lists two open values that this audit removes the need for").
+
+> - **The set of acts: its hash and its label** (§3.1, §4.1). Fixed by the encoding (encoding 3).
+
+> - **Which fields take the set form** (§4.1). Whether any field of §4.2 or §4.3 holds a set of acts as one value; in this text none does.
+
+> - **The empty set** (§3.1, §4.1). How its value is written, and where a field or a parameter may hold it.
+
+> - **How far a verifier follows** (5.1.4). How many agreements a receiver is followed through before a verifier stops and answers **unchecked**, saying how far it followed.
+
+### 2. Items whose verdict was not applied
+
+Two verdicts collide: item 152 sends a role's sort and `what` to the K5 cMIP's parameters, and item 80 keeps §4.1's three exceptions, the third of which is a role's sort and `what`. Applying one breaks the other, so neither part was applied, and these items stand as they were (the report, "What needs a choice", question 1):
+
+- **28. Spot, its sort sentence.** The audit's verdict: keep, cut: the sort to K5's parameters. Left as it was.
+- **82. `parties`, the sort and `what` of a role.** The audit's verdict: keep: the sort and `what` into the socket's parameters, with 5.10.1. Left as it was.
+- **123. 5.2.3, the `what` on a role of sort future.** The audit's verdict: keep, cut: it goes with 5.10.4. Left as it was.
+- **152. 5.10.1.** The audit's verdict: keep, cut: the sorts and `what` to the K5 cMIP's parameters. Left as it was.
+- **155. 5.10.4.** The audit's verdict: to a cMIP (K5), with the sorts. Left as it was.
+- **188. K5, its "Trust" cell.** The audit's verdict: keep, cut: the cell goes with the sorts. Left as it was.
+
+### 3. What the cuts left behind
+
+For each item kept, kept cut, renamed or merged whose wording changed, the sentences of draft 26 before the clean pass that do not stand word for word in the text now. Each is one of three things, and the text says which: moved here, as the explaining the cut leaves behind (the audit names it "the companion's"); rewritten in the text in the core's words (an "in force", a "bound", a "rule", a "pin" translated, the MOR lead's leans 2, 6, 7 and 12, his 00:31); or gone with an item of section 1. Found by a script that compares the two texts sentence by sentence (the scribe's; outside the repository).
+
+**paragraph: §1.**
+
+> Agreements is a grammar: the acts in which agreeing is written (Terms and Statement); the grammar rules by which a verifier decides, from acts alone, **who is bound by which Terms, and what is shown, unknown or contradicted**; and the tasks that cMIPs fill so that people can agree on anything, by rules they choose.
+> Its central idea is that an agreement can be a party to another agreement (§5.1): works, services, deals and collectives are built with it, and none is a separate thing in the grammar.
+
+**§2: Money, draft 14.**
+
+> - **Money, draft 14.** The payment, and the settlement that proves it (its settlement receipt).
+
+**§2: The MICS.**
+
+> - **The MICS.** MOR's shared language: the report block, and the rules on how any reader answers (say who said it; unchecked is not passed; how an answer is qualified), which this text applies and does not state.
+
+**definition: Task.**
+
+> One cMIP per socket, with as many modules as it needs; one cMIP may fill several sockets.
+> The nine tasks are K1 to K9 (§6).
+> The same question asked in two fields is two tasks: the rule in `in_force` and the rule of a power are not one task.
+
+**definition: cMIP.**
+
+> Many cMIPs may fit the same socket in different ways (one for land, another for shares).
+> Choosing a cMIP is how people choose their own rules.
+
+**definition: Statement.**
+
+> Four kinds are defined here:
+> **assent**, **counter signature**, **contest** and **resolve**, the last the act that resolves a fork and nothing more (§4.3, §5.12).
+
+**definition: Counter signature.**
+
+> It is available only for as long as §5.4 allows.
+> It sets nothing aside: the assent it cancels stays an act, readable, shown as cancelled (§5.6).
+
+**definition: Settlement.**
+
+> - **Settlement**: the signed evidence, from the layer that holds value (Money), that a payment was made.
+> That field names an act and no cMIP, so it is not a task.
+
+**paragraph: two classes.**
+
+> **Two classes.** The participants of an agreement are of two classes, not two situations of one class, and each has its own rules and its own protection.
+> The known parties write the Terms (§5.3), sign them (§5.4), end the agreement as its ending condition says (§5.5) and give powers (5.6.1(b)), and are bound by the Terms they sign (5.6.1(a), (c)); they are protected by their own signatures, or by the scheme of signatures they agreed to (the ending condition, the powers, the keepers' socket): nothing binds them that they, or that scheme, did not sign (§5.5, §5.6).
+> An unknown party fills a spot (§5.10), is bound by the Terms they accepted (5.4.3), gives no power (5.6.1(b)), has no say in the agreement's ending (5.5.2), and no later act reaches them (5.10.6); they are protected by the principle: bound by their Terms, and by nothing that follows them, and the agreement is not dissolved while an obligation toward them is open (5.5.3).
+> Each word is defined below.
+
+**definition: Party.**
+
+> Identity); - as a **role**: a spot for someone not yet known, linked to a signer later (§5.10); - as an **agreement**: another agreement, by its root (§5.1).
+> Signers, and signers who fill a role, are the parties who may be bound.
+> An agreement named as a party need not sign to be named, and where it has not signed it is not bound.
+> That signature binds its parties as its own Terms say.
+
+**definition: Known party.**
+
+> - **Known party**: a signer the Terms name: a party they name as a signer, or an agreement they name as a party, which signs as its own Terms require (§5.1); never one who takes part through a role.
+> A buyer whom the Terms name as a signer is a known party: a partner, bound as the known parties are, by what they signed, its ending condition included.
+
+**definition: Unknown party.**
+
+> - **Unknown party**: said of the holder of a filling: a signer who takes part through a role, and so was not known when the Terms that name that role were made.
+
+**definition: Spot.**
+
+> Whether it still takes new identities is said by its cMIP, from the Terms (§5.10).
+
+**definition: Bound.**
+
+> - **Bound**: a person is bound by an act when §5.6 says so.
+
+**definition: Power.**
+
+> - **Power**: an entry in Terms saying that a Statement of a given kind binds the parties when a given rule says yes.
+> A power is for acting under the Terms as they are.
+> A power Terms carry is given by their known parties and binds only them: an assent that fills an unknown party's spot gives no power (5.6.1(b), 5.10.7).
+
+**definition: Ending condition.**
+
+> The plain word "conditions", said of what Terms' words put on rights (§5.10) or on a role (§5.10), means those words, read where their cMIP puts them, and not this.
+
+**definition: Ended.**
+
+> An ended agreement is not in force; what it still owes is delivered under it (§5.5).
+
+**definition: Dissolved.**
+
+> - **Dissolved**: an agreement is dissolved when it is ended and no obligation toward an unknown party is open under it (§5.5).
+
+**definition: Fork.**
+
+> Terms coming into force against a counter signature that cancels one of the assents they need (§5.4); or any other such pair (§5.12).
+
+**definition: Built on a tip.**
+
+> - **Built on a tip**: an act is built on a tip when it follows the tip in its line, or rests on the tip or on an act built on it: it names it, in `terms`, `under`, `answers` or `relies_on`, or was made within or under Terms of that branch.
+
+**definition: Keeper.**
+
+> - **Keeper**: a relay that Terms name, in their keeper field, as the stated where of the agreement's acts: the way the drafters of an agreement agree on where its acts are, so that the where itself can be checked.
+> The core asks of a keeper what it asks of any relay (§3.5); it gives no order and vouches for nothing.
+> A keeper that keeps an ordered, signed record of an agreement's acts is a **keeper service**: a cMIP's, named in that socket, and not the core's (§5.8).
+
+**definition: Anchoring.**
+
+> An anchoring of a reader's own choosing gives an answer only as that reader's, named so; it never gives the Terms' own answer (§5.13).
+
+**definition: Answers.**
+
+> **in force** (of Terms) and **fork** (of competing acts) (3.3).
+> **as shown** (meaning: as far as the acts this verifier holds show), naming how many keepers the answer rests on, and which; or **per anchoring**, with the anchoring named (§5.13), written **per clock** where it is the clock the Terms name.
+> Of reports, a verifier also shows what the MICS's report block asks it to show, in that block's words, which are not answers of this text.
+> *A task's output.* Where a task answers yes or no (K2, K3, K6, K8, K9; whether a spot still takes new identities, K5; and whether what a filling gave still applies, K1, 5.10.8), a verifier passes that output on as the task's, with the cMIP named and the ground or cause it gives, and not as an answer of this text; where it lacks the cMIP, the answer is **unchecked**.
+
+**paragraph: task output.**
+
+> *A task's output.* Where a task answers yes or no (K2, K3, K6, K8, K9; whether a spot still takes new identities, K5; and whether what a filling gave still applies, K1, 5.10.8), a verifier passes that output on as the task's, with the cMIP named and the ground or cause it gives, and not as an answer of this text; where it lacks the cMIP, the answer is **unchecked**.
+
+**definition: Not shown.**
+
+> Always given with its reason: among them, that an act not held, and named by none held, might establish it; that there is nothing to resolve; that an act is not at the keepers the Terms name, or not at as many as their socket asks; that no order is shown; that the Terms are not yet anchored (§5.8).
+
+**definition: Valid.**
+
+> **valid** means that the core checked the act according to the rules of the cMIPs the agreement names, with the grammar's guarantees beneath (§6); a valid answer names the cMIPs it was checked under.
+> It is one check, made by the core under those cMIPs' rules, not two verdicts.
+> In this text the word is said of an ending (§5.5): the check made under the ending condition's cMIP (K4), named; where that socket is empty, under the default of 5.5.2(e), which the answer names as what it was checked under, with the words "by default".
+> It is given with the ground the check gives, and it is the whole answer about whether the agreement is ended, who must sign included, but what 5.5.6 asks of an agreement that acts as a party: no power is read beside it (§5.6).
+> The word is said of nothing else in this text but what a closing pointer says of the agreement it names (§3.3, **Closing pointer**).
+
+**paragraph: kinds.**
+
+> **Each field holds one kind of value**, given in its row: a fingerprint; a list of fingerprints; an identifier (of a signer, a keeper or a clock); a socket (a cMIP by fingerprint, with its parameters); the set of acts (below); or one of the words the row names.
+
+**field row: Terms authors.**
+
+> | `authors` | yes | one or more of the parties, each by its position among the parties, as `receiver` names one; each named as a signer, never by role and never as an agreement.
+
+**field row: Terms in_force.**
+
+> | `in_force` | no | a socket (task K2): the cMIP saying which assents put the Terms in force; empty means the default of §5.4 | §5.4, §5.10 |
+
+**field row: Terms powers.**
+
+> | `powers` | no | list of (sort, rule).
+> The sort is a kind of Statement: `assent`, `counter_signature`, `contest`, `resolves` (a resolve, §5.12), or a K7 fingerprint.
+> The rule of each entry is a socket of its own (task K3).
+> Where these Terms give two or more powers of one sort, an act they are for binds where any one of their rules says yes (§5.6) | §5.6, §5.12 |
+
+**field row: Terms keeper.**
+
+> Beside them, a socket (task K9): the cMIP that says at how many of them an act must be; empty means every keeper named (5.8.3) | §5.1, §5.4, §5.5, §5.8 |
+
+**field row: Terms clock.**
+
+> | `clock` | no | what says what time it was for this agreement, by the identifier its layer gives it | §5.8, §5.13 |
+
+**field row: Statement terms.**
+
+> | `terms` | yes | fingerprint of the Terms act it is made within | §5.4, §5.5, §5.6 |
+
+**field row: Statement kind.**
+
+> | `kind` | yes | `assent`, `counter_signature`, `contest`, `resolve` (the act that resolves a fork, §5.12), or a socket (task K7): the fingerprint of the cMIP that says what a Statement of this kind states | §5.4, §5.5, §5.6, §5.11, task K7 (§6) |
+
+**field row: Statement settlement.**
+
+> | `settlement` | no | fingerprint of a settlement this act is tied to | §5.9, §5.11; rules that count settlements (§6) |
+
+**field row: Statement resolves.**
+
+> | `resolves` | in a Statement of kind `resolve`, and in no other | fingerprints of every tip of a fork: the list of the tips' ids | §5.12 |
+
+**paragraph: empty content.**
+
+> A contest's `terms` field names the Terms of the offer or vow it is made against (§5.11); what its `content` holds is not read by these grammar rules.
+
+**rule 5.1.2.**
+
+> - **5.1.2** **Named, and signing.** Naming an agreement as a party asks nothing of it: it need not sign to be named, it is not counted by the default of §5.4, and where it has not signed it is not bound by any act of these Terms, and neither are its parties.
+> A party named as an agreement MAY sign: an assent to these Terms, where their `in_force` rule asks for it (§5.4), or an ending of them (§5.5).
+> Its signing covers what those Terms carry, a call among them (§5.11).
+> It signs as its own Terms require: every one of its signers, or what its own rule accepts (a vote, or a signer its Terms give a power to sign for it).
+> **An agreement's signature.** An act is signed by an agreement x when its `for` names x, by its root; its `under` names x's Terms, in force (§5.4, §5.5), which give a power for acts of that kind; and that power's rule, applied to the acts held, says yes (where they give two or more powers for that kind, any one of their rules).
+> Whoever signs such an act (a signer x's power names, or whoever the rule of a vote accepts) signs on behalf of x's parties, under the power x gave.
+> That act is x's signature.
+> An act in x's name that a pin asks for (5.4.1) is one act made for x under a power its Terms give; where they give none, it is x's signing by every one of its signers (below), which serves the pin as one act.
+> It binds every party bound by x's Terms, as x's Terms say (§5.6), and no one else; and it binds a party of x only where that party's own signature is on x's Terms, which give the power: no ending condition can give it for a party who did not sign them (§5.6).
+> It is an act within the agreement it is made in, and stands there in its signer's own line (§5.7).
+> **Which acts are one signing.** Those acts are one signing of x where they are the same act but for their signer and their place in that signer's own line: they name the same `agreement`, `terms`, `kind`, `content`, `for`, `under`, `settlement`, `resolves` and `continues`; their `previous`, `answers` and `relies_on` may differ. x has signed once an act so matched is held from every one of its signers; for an assent, that is an assent by each of them, `for` x, to the same Terms.
+> Each of those acts stands in its own signer's line (§5.7).
+> A party it names as an agreement is not one of them, and neither are that agreement's people: these grammar rules MUST NOT be read as making an agreement's signing need the signature of anyone inside an agreement it names, unless its own Terms say so.
+
+**rule 5.2.3.**
+
+> **What is left unread**, in these grammar rules, is that entry of `relies_on` and two things more, each where it is said: a call in Terms that do not hold the task it is attached to (§5.11); and a `what` on a role of sort future (§5.10).
+
+**rule 5.4.1.**
+
+> - **5.4.1** **Coming into force.** Terms come into force when the assents their `in_force` rule requires are present (task K2).
+> Where they carry no `in_force`, they come into force when there is an assent to them in the name of every party they name as a signer, the Terms act itself being its signer's (§4.3).
+> **The pin.** They are in force once the order of the signatures that put them in force is shown, by knots: each party in whose name one of those assents is counted has made an act in that same name within the agreement (a Statement of that agreement, and no other knot) that is shown after every one of those assents (§5.13).
+> Those assents are the ones its `in_force` rule requires, as K2 names them, or the default's; not every assent counted.
+> Any such act pins, a counter signature included: a counter signature so shown comes after the completion, and cancels nothing (5.4.5); one that nothing orders against those assents is a fork (5.4.5, §5.12).
+> Until then they are not yet in force: a verifier answers **not shown** for them as in force, with that reason, no order being shown.
+> Where an act named in a field of an act held is not held, and could be the later act of a party whose act the pin needs, the pin is **unchecked** (5.13.3).
+> Where the Terms name keepers, each act the pin counts counts only where it is at the stated where (5.8.2).
+> Where the Terms state a clock, they are in force only once anchored (5.8.5).
+> An agreement is in force from then until it is ended (§5.5).
+
+**rule 5.4.3.**
+
+> - **5.4.3** **What an assent binds.** An assent binds its signer only while the Terms it names are in force, with one exception: an assent by which its signer earned an unknown party's filling (§3.2) binds that signer, and binds the known parties to them, as the Terms it names say, for as long as their words say, on the clock they name, whether or not the agreement has since ended (5.5.3); nothing that follows those Terms reaches it (§5.10).
+> About an assent, a verifier answers **shown** where it is counted in a party's name and those Terms are in force, or where it earned a filling under Terms since ended, with those Terms named (§5.10); otherwise **not shown**, with the reason (those Terms are not yet in force, no order being shown, or not yet anchored; the agreement is ended, and the assent was made after its ending, 5.5.3; the assent is cancelled, 5.4.5).
+> An assent made within a branch set aside is shown as **disputed**, and binds no one (§5.12).
+
+**rule 5.4.5.**
+
+> - **5.4.5** **Counter signature.** No assent binds anyone, and nothing in Terms counts, until those Terms are in force (5.4.1, 5.4.3).
+> Made by the signer of the assent in their own name, it follows that assent in the signer's own line (§5.7): directly, or after other acts of that signer.
+> Made for a party under a power of sort `counter_signature` (§5.6), or as an agreement's signature (5.1.2), it cancels the assent counted in that party's name that it names, directly or through acts that name it.
+> It cancels that assent, and no one else's: an assent so cancelled is not counted by 5.4.1.
+> It sets nothing aside: the assent stays an act, readable, shown as cancelled, and so does what it was made within.
+> An assent made for a party by an agent, under a power (§5.6), is cancelled in the same way as one the party made itself, and in no other: by a counter signature in that party's name, which names that assent, directly or through acts that name it, while a counter signature is available (below); the party itself MAY make it, in its own name, as may the agent, as that assent's signer, or another under a power of sort `counter_signature` (§5.6; 5.6.6(c)).
+> A power is given only by Terms in force (5.6.1(b)): a power the same Terms carry acts on nothing before they are in force.
+> **Which assent.** A signer may assent, cancel, and assent again.
+> An assent is read against the first counter signature in the same name that follows it; a later counter signature is read only against the assents in that name made after the one before it.
+> Which is first is read by knots only, never by act id: two counter signatures in one name that nothing orders stand as one.
+> **Until the completion.** A counter signature is available only until the assents that put the Terms in force (5.4.1, its first sentence) are shown before it, by knots: one shown after them comes after the completion, cancels nothing, and pins as any act of its signer within the agreement does (5.4.1).
+> One made for Terms that are in force changes nothing:
+> Terms in force change in nothing; the agreement only ends (§5.5).
+> Where a party is an agreement, "signed", for that party, is whatever that agreement's own Terms require: every one of its signers, or what its own rule accepts: one level (5.1.2).
+> A verifier reads that from that agreement's Terms (5.1.2); where it lacks them, the answer is **unchecked** (§3.6).
+> A party named as an agreement is not counted by the default of 5.4.1 (5.4.4), so this has effect only where the Terms' own `in_force` rule asks for that party's signing.
+> Such a party makes a counter signature by the same act as its assent: under a power of sort `counter_signature`, or by all its signers (5.1.2).
+> **The order.** Whether the Terms were in force before the counter signature is an answer about what is latest, **as shown** (§3.6).
+> The assent the counter signature cancels is counted as not yet cancelled.
+> Only knots give an order (§5.13): where the counter signature is shown after acts enough for the Terms to come into force (5.4.1, its first sentence), it comes after the completion, and changes nothing; where, counting every act held but those shown after the counter signature, the Terms would not come into force, it came before, and the assent it cancels is not counted.
+> Where the Terms would not come into force even with every act held counted, nothing had completed them, and the counter signature cancels.
+> Otherwise the counter signature and the acts that would put the Terms in force are a fork (§5.12): two acts competing to change the same state, with no order shown.
+> While it stands, neither takes effect: the Terms are not in force.
+> A verifier answers **fork**, shows both, and MUST NOT choose between them; the fork is resolved as §5.12 says.
+> **Its answer.** About a counter signature, **shown** means that it cancels the assent it is read against;
+> **not shown** means that it is not shown as cancelling (it comes after the completion and changes nothing, or it follows no assent), with the reason;
+> **fork** means that it and the Terms' coming into force are a fork.
+> A later assent by the same signer to the same Terms is counted as any assent is.
+
+**rule 5.5.2.**
+
+> It may end the agreement by signatures, or by any other condition the bytes can check, an anchoring to a clock among them.
+> Which acts end it, whose signatures they need, and when, are that cMIP's to specify. - (a) **What it is given.** The Terms that name it, and the acts held, among them the acts that would end the agreement and the signatures counted on them: the assents to Terms in force that carry a closing pointer naming it (5.5.4), and Statements made within it of a kind that ends it; and the answers of the clock the Terms name (§5.8).
+> Terms that do not supply what the condition's cMIP declares it needs are **invalid** (5.8.6). - (b) **It runs from the bytes.** Whoever holds those bytes can apply the cMIP, and gets the same answer as anyone else (task K4).
+> Its answer waits for no one to publish anything. - (c) **Not valid.** Where the cMIP answers not valid, the agreement is not ended by those acts, whoever signed them.
+> Nothing more is asked of the ending's signatures, but what 5.5.6 asks of an agreement that acts as a party, and no power is read for it (§5.6). - (e) **The default ending condition.** Where Terms name no ending condition, the agreement is ended where every known party has signed an act that ends it (5.5.4;
+> These grammar rules name no Statement kind that ends an agreement: a kind that does is a K7 cMIP's, and an agreement ended without a new agreement is ended by a Statement of such a kind. - (f) **By a clock.** An ending by a clock needs no further act: once the clock the Terms name shows the time the ending condition states, the agreement is ended, per clock.
+> It is the one ending that comes by itself. - (g) Where the verifier lacks the cMIP, whether the agreement is ended is **unchecked** (§3.6), and so is every answer that rests on it. - (h) **Output, and nothing more.** These grammar rules name the ending condition's cMIP, take the output of that task, valid or not valid, and use it where it is needed.
+> They have no notion of a cMIP overruling the default, and no value "locked".
+> An ending condition whose cMIP answers not valid to every act is read as any other: the agreement cannot be ended, and that is all that "cannot be ended" means in this text.
+> A verifier MUST NOT answer, of itself, that an agreement is locked, or that it can never be ended: it gives the condition's answer about the acts held.
+
+**rule 5.5.3.**
+
+> - **5.5.3** **Ended, and what still binds.** An agreement is ended once its ending condition answers valid (5.5.2).
+> An ended agreement is not in force, and nothing made within it after its ending counts under it, but as this rule says.
+> What it still owes under acts made before its ending, its standing obligations, is delivered under it, by its Terms, until each is: an unknown party's filling among them, which binds the known parties to its holder as 5.4.3 and §5.10 say.
+> It MAY take a new commitment with the signatures of those the commitment is with, as any agreement does; these grammar rules write no bar on it, and how is its cMIPs'.
+> **Not dissolved while an obligation toward an unknown party is open.** An ended agreement is dissolved only once no obligation toward an unknown party is open under it: while a filling's Terms still apply to it, by their words and on their clock (5.10.8), the agreement is not dissolved, whatever its ending condition says.
+> Whether that obligation is open is the answer of the cMIP that reads those words (task K1, 5.10.8); without it, it is **unchecked**; where the acts held do not show every such obligation closed, a verifier answers **not shown** for the dissolution, with the reason, and never a yes.
+> **Once ended, with a filling open.** Its spots take no new identities, whatever their K5 cMIPs answer: that answer is the core's, beneath the cMIP (§6); no new assent through a spot counts, and a new commitment with known parties counts with their signatures (above); and a payment that names it is read under its words, as the Terms it read (5.1.4, §5.13).
+> **Answers of absence.** That an agreement is not ended, that no act ending it exists, that no obligation is open: each is given as far as the acts held show, **as shown**, naming how many keepers it rests on, and never as a proof that nothing came after (§3.6).
+
+**rule 5.5.4.**
+
+> Each says two things, and no more: the agreement it names is no longer valid, and it once existed.
+> It is no continuation of that agreement, and no reliance on it: a naming in `relies_on` says that what it names still stands, and is relied on (5.13.2).
+> It counts once those Terms are in force (5.4.1), and not before.
+> Where a pointer closes nothing, the Terms that carry it are in force among their signers as §5.4 says, each signer bound by both agreements, and the agreement it names goes on.
+> No naming of an agreement in any other field, and no act that names it without a closing pointer, ends it: an agreement made without one is a new agreement beside the old, which goes on.
+
+**rule 5.5.5.**
+
+> - **5.5.5** **Two endings.** Two acts that each end the same agreement (each meets its ending condition with the other left out), neither shown after the other, are a fork (§5.12): neither takes effect, and the agreement stays in force, until the fork is settled by its own rules (5.12.4, 5.12.5).
+> Where one is shown after acts enough for the other to meet the ending condition (§5.13), the other ends the agreement, and the later closes nothing: an act that names the agreement after its ending is read as 5.5.3 says, and Terms that carry a pointer that closes nothing are read as 5.5.4 says.
+
+**rule 5.6.1.**
+
+> - **5.6.1** A person is bound by an act if, and only if: - (a) they signed it in their own name (an act made for another under a power is not made in its signer's own name: 5.6.3), or - (b) the act's `for` names them, or names an agreement by whose Terms they are bound (5.1.2); its `under` names Terms by which they are bound and which were in force when the act was made, as 5.6.4 places it (§5.4, §5.5); their own signature is on those Terms, the Terms `under` names, as an assent counted in their name (5.6.5(f)), and they are a known party of them, or, for a filling's holder, they gave that power in an act of their own: a Statement in their own name, of a kind a K7 cMIP gives (these grammar rules name no kind for it), that names the one the power is given to and the power's sort, and that the power's rule reads through that cMIP (K3) (5.10.7); no ending condition can give a power for a person who did not sign the Terms that give it, and an assent that fills an unknown party's spot gives no power; those Terms give a power for acts of this kind; and that power's rule, applied to the acts held, says yes (where those Terms give two or more powers for that kind, the act binds where any one of their rules says yes), or - (c) the act ends an agreement by which they are bound as a known party (§3.2), meeting its ending condition (5.5.2): they are bound by that ending, as the scheme of signatures they agreed to says, and by nothing else in the act:
+> Terms that carry a closing pointer bind only their own signers (5.5.4).
+> No ending binds anyone through an unknown party's filling (§3.2): such a filling is bound by the Terms its proof names, and the agreement's ending does not end it (5.4.3, 5.5.3, §5.10).
+
+**rule 5.6.3.**
+
+> An act with `for` and `under` is made in the name its `for` names, and binds only as 5.6.1(b) says: it binds the grantor (5.6.6), who gave the power, and never its signer, the agent, as an act of the agent's own.
+> A power Terms carry is given by their known parties, and binds only them (5.6.1(b)).
+> So it is where the grantor is an agreement acting through powers its Terms give (5.1.2): the agreement is bound, as its Terms say, and the signer who acted for it is not bound by that act as an act of its own.
+
+**rule 5.6.4.**
+
+> - **5.6.4** **An act under a power whose agreement has ended.** Where whoever is bound through `for` is bound only through Terms whose agreement has ended (5.5.3), they are bound by the act if it was made before that ending, and not bound if it was made after.
+> A verifier MUST answer from knots (§5.13), **as shown**: the person is bound where the act is shown before the ending, that is, where acts enough for the ending condition to answer valid are shown after the act; not bound where the act is shown after such acts.
+> For an ending by a clock, the act's place against the time is shown only by its own anchoring to that clock (5.8.5), **per clock**; an act not anchored is not shown as before or after it.
+> Where nothing shows their order, the act is **not shown** as binding through those Terms, and nothing more: the act and the ending are no fork (§5.12).
+> What the agreement still owes after its ending is delivered under it as 5.5.3 says.
+
+**rule 5.7.2.**
+
+> Where the two acts are assents, neither counts for an ending (5.5.2), nor for Terms' coming into force (5.4.1), until that signer's line is resolved, by a resolve in it (§5.12).
+
+**rule 5.8.1.**
+
+> A keeper so named is the stated where of the agreement's acts: the way the drafters of the agreement agree on where its acts are, so that the where itself can be checked, against what others hold and what the acts name.
+> The core asks of a keeper what it asks of any relay: it accepts the lodge, relays the act and lets clients fetch it (§3.5).
+> It may do more, as a service; the core depends on nothing more.
+
+**rule 5.8.3.**
+
+> Where an act is not at as many as that cMIP, or this default, asks, a verifier answers **not shown** for it as an act of the agreement, with that reason, and names the keepers that do not hold it.
+> **A keeper that cannot be reached.** Where a keeper whose answer an act needs cannot be reached, whether the act is at the where is **unchecked**, and every signed act the verifier holds that bears on it (the act itself; a signer's reliance on it, 5.13.2; copies; the acts of others that name it) is shown beside that answer as evidence, for people, or a resolver the Terms name, to weigh.
+> **A keeper service.** A keeper that keeps an ordered, signed record of an agreement's acts is a service, not the core's: where the Terms name such a service as the cMIP in this socket, its answer is that cMIP's output, labelled as that service's, and these grammar rules read it as they read any task's output, and take no order from it otherwise.
+
+**rule 5.8.5.**
+
+> **Provisional until anchored.** Terms that state a clock are provisional until their anchoring to it is shown: until then, a verifier answers **not shown** for them as in force, with the reason "not yet anchored", and nothing counts under them; once anchored, they are read from their anchoring.
+> For a filling, the clock is the one its own Terms name (the Terms its proof names): how long what a filling gave lasts is counted on that clock (5.4.3, 5.10.2, 5.10.8).
+
+**rule 5.8.6.**
+
+> - **5.8.6** **No stated clock, no condition in time.** A condition in time that names no clock the Terms state, or names another clock than the one they state, is refused, not answered: where the bytes show it, the Terms are **invalid** (below);
+> Where the bytes show it, a verifier refuses it:
+> Terms that do not supply what a cMIP they name, in any socket, declares it needs (a clock, a keeper) are **invalid** (§4.4, case 8).
+> A keeper is not a clock:
+> A cMIP declares what it needs in its own published text, in the form Development fixes (§7), and a verifier reads it from that act; where the verifier lacks the cMIP, this rule is **unchecked** for it.
+> Where only the words show it (the words speak of a time, and no cMIP the Terms name declares a need for a clock), these grammar rules do not read the words (§5.2) and have no grammar rule for it: a verifier gives no answer of these grammar rules about that time.
+> In either case, an anchoring of the reader's own choosing gives an answer only as that reader's, named so, and never the Terms' answer (5.8.5).
+
+**rule 5.9.1.**
+
+> - **5.9.1** **Settlement.** A Statement MAY name a `settlement` it is tied to: the evidence, from the layer that holds value, that a payment was made.
+> This field is where that layer's proof plugs into Agreements; what a settlement is, is that layer's to say.
+> A settlement named is reported on the word of whoever gave it (the MICS, §2).
+> What is done with it (counting only what led to a settlement, dividing what one shows) is a rule's, in whichever socket it sits (§6).
+
+**rule 5.10.2.**
+
+> A spot MAY be filled many times; each filling is tied to the proof that earned it.
+> Whether a spot holds one filling or many is said by its K5 cMIP.
+> A verifier MUST answer each filling with its proof, each act reported by who signed it (the MICS, §2), **as shown**, naming the keepers its Terms name: a filling's keepers and clock are those of its own Terms (5.8.5).
+
+**rule 5.10.3.**
+
+> They are bound only by their own assent (§5.6).
+> Filling a spot does not bind any other party; what binds the known parties to the holder of a filling is the Terms its proof names (5.10.6).
+
+**rule 5.10.6.**
+
+> - **5.10.6** **Nothing that follows reaches a filling.** For an unknown party's filling (§3.2), what exists for the holder is the Terms the filling's proof names (5.10.7): those Terms bind the holder, by the assent that earned the filling (5.4.3), and bind the known parties to the holder, for as long as their words say, on the clock those Terms name (5.10.8), whether or not the agreement has since ended (5.5.3).
+> No ending of the agreement, no new agreement, and no closing pointer reaches a filling in any way, and no power the Terms carry is used for its holder but one they gave in an act of their own (5.10.7): its holder has no say in the agreement's ending (§3.2, 5.5.2), and no ending binds them (5.6.1(c)).
+> Where a keeper the agreement names cannot be reached, whether such a filling stands is **unchecked**, with every signed act that bears on it shown beside that answer as evidence (5.8.3), at as many keepers as 5.8.3 asks; it stays bound by its Terms for as long as their words say.
+
+**rule 5.10.7.**
+
+> - **5.10.7** **Rights.** An unknown party's filling (§3.2) has exactly the rights offered by the Terms it was earned under, with every condition they put on them.
+> A spot a known party fills is a known party's act (§3.2), and this rule does not stand for it.
+> The Terms a filling was earned under are those its proof names (§5.13), as the spot's cMIP gives them with the filling (K5's row, §6).
+> What the rights and their conditions are is those Terms' (§5.2, task K1); these grammar rules do not read them.
+> Nothing stops those rights but what those Terms' own words say (5.10.8).
+> Nothing changes what a filling earned except an assent its holder signs in their own name (5.6.1(a)), to Terms of a new agreement, or one made for them under a power they gave in an act of their own, a Statement of theirs that the power's rule reads (5.6.1(b), 5.6.5(f)).
+> An assent that fills an unknown party's spot gives no power: a power the Terms carry is given by their known parties and binds only them.
+
+**rule 5.12.1.**
+
+> Where a fork exists there may be a race between its sides, or it may be resolved among all involved; these grammar rules do not say which, and read both alike.
+> How forks are treated in different cases is not these grammar rules': it is the cMIPs' that the parties chose, and the parties' own.
+
+**rule 5.12.2.**
+
+> These grammar rules see three: a fork of one signer's line, by `previous` (5.7.2); two acts that each end the same agreement (5.5.5); and Terms coming into force against a counter signature that cancels one of the assents they need (5.4.5).
+
+**rule 5.12.3.**
+
+> - **5.12.3** **Both tips stop.** While a fork stands, neither tip counts, and nothing built on either tip counts: no act that follows a tip in the line, and no act that rests on a tip or on an act built on it (it names it, in `terms`, `under`, `answers` or `relies_on`, or was made within or under Terms of that branch), however many namings lie between.
+> For two endings, neither ends the agreement, which stays in force; the Terms that carry each pointer are read as 5.5.4 says for a pointer that closes nothing, until the fork is resolved.
+> Every act that rests on a tip (through `under`, `answers` or `relies_on`) counts for nothing while the fork stands.
+
+**rule 5.12.4.**
+
+> For two endings, or for a counter signature against Terms' coming into force, it is made within the agreement under a power to resolve its Terms give (5.12.5); with none, the fork stands (5.12.7).
+> What is built on that tip counts as these grammar rules read it.
+> A resolve is not a tip of the fork it resolves, and carries no words of its own: it carries only what §4.3 says it carries.
+
+**rule 5.12.5.**
+
+> - **5.12.5** **A power to resolve.** Terms MAY give, in advance, a power (§5.6) to sign the resolve of a fork: an entry in `powers` of sort `resolves`, whose rule (task K3) says who may sign it, and which resolve it accepts.
+> A power to resolve is part of the judicial: it is set in the Terms, and changes only by the agreement's end (5.6.5).
+> For a fork in one signer's line, it is in Terms by which that signer is bound: a power to make that act for the signer (5.6.1(b)): the resolve then stands in the line of whoever signed it, its `previous` is that signer's own, its `for` names the signer whose line forked, and it resolves by naming the tips.
+> How the fork is resolved is the power's rule's: it may accept only the resolve it computes from the acts, whoever signs it, or accept the one a named person signs (a judge, named in those Terms: 5.6.5; §6), or anything else; these grammar rules force no single way.
+> Its answer about it is **shown**, naming this rule, the power and its rule's answer, and the signer: the ending condition is not asked of it, so it is neither valid nor not valid.
+
+**rule 5.12.6.**
+
+> - **5.12.6** **What others relied on stands.** An act signed by someone who signed none of the acts of a branch whose tip is set aside, and that rests on an act of that branch (it names it, in `terms`, `under`, `answers` or `relies_on`, or was made within or under Terms of that branch), stands: it has the effect these grammar rules gave it, or would have given it had that tip stood alone.
+> A payment that names Terms of that branch as those it read (5.13.2) is such an act.
+> What stands differs by act.
+> A payment that names Terms of that branch is read as if the tip had stood alone: its receiver is read from those Terms (5.1.4), and both are shown as disputed.
+> **A filling earned within that branch** by a proof made by someone who signed none of its acts stands in the same way: it is shown as **disputed**, with the Terms it was earned under named (5.10.7).
+> An assent, or another Statement made within that branch, by someone who signed none of its acts, stands as an act, shown as disputed, and binds no one while the branch is set aside: an assent binds only while the Terms it names are in force (5.4.3).
+
+**rule 5.12.8.**
+
+> - **5.12.8** **Rival resolves.** Two resolves of the same fork, each signed as 5.12.4 asks, that continue the same tip resolve it, and are no fork.
+> That fork is resolved the same way: by a resolve that names the two rival ones in `resolves` and one of them in `continues`, signed as 5.12.4 asks or under a power given in advance (5.12.5).
+
+**rule 5.13.1.**
+
+> - **5.13.1** **What an act is read against.** An act is read against the acts it names, in any field that holds a fingerprint (`body`, `terms`, `under`, `agreement`, `closing_pointer`, `previous`, `answers`, `resolves`, `continues`, `relies_on`, `settlement`, `envelope`, `envelope_at`, the layer below's `prev` and `refs`, and any other), the body's field included.
+> A report is read in the same way, against the call and the acts it names (5.11.3).
+> Whether the act's signer is bound from then on is 5.4.3, 5.5.3 and §5.6, unchanged.
+
+**rule 5.13.2.**
+
+> A payment to a work names the Terms of the work agreement it read; how a settlement carries that name is for the layer that gives the settlement (Money, §2).
+
+**rule 5.13.3.**
+
+> An anchoring to a clock places an act in time, not after another act: an act's place against a time is shown only by its own anchoring to the clock the Terms name (5.8.5); any other anchoring, or a keeper's or a keeper service's order, is evidence a reader may show, labelled as that reader's, or a cMIP's output where it is one (5.8.3).
+> This is the one reading of "shown after" in this text, and every grammar rule that asks whether one act came after another reads it so: the pin (5.4.1), a counter signature (5.4.5), two endings (5.5.5), an act under a power whose agreement has ended (5.6.4), a fork made after an ending (5.12.3), and a signer's line (§5.7).
+
+**rule 5.13.4.**
+
+> **Before or after Terms came into force, or the agreement ended, from naming.** An act came after Terms came into force where the acts it is shown after are enough for those Terms to come into force and be pinned (5.4.1); it came after the agreement ended where they are enough for its ending condition to answer valid (5.5.2).
+
+**paragraph: §6 opening.**
+
+> The nine tasks (§3.1, **Task**) are listed here, each with its one question, what the cMIP in it accepts and produces, where these grammar rules use its output, and whom it makes you trust.
+> So an agreement may name many rules, and never two cMIPs in one socket.
+> The form of the declaration is open (§7).
+
+**task row: K1.**
+
+> | K1 | Body | Terms: `body`, the cMIP beside the words | What do these words say? | the Text act `body` names, by its act id (5.2.2) | a reading for people, and any parts for machines that other cMIPs and these grammar rules read: among them the part each party is given (5.11.2), and whether what a filling gave still applies, with its ground, and so whether an obligation toward its holder is open (5.10.8, 5.5.3).
+> It gives nothing for the baker's rights: those are read from the envelope's chain (Envelopes, §2) | §5.2, 5.5.3, 5.10.8, 5.11.2 | none: format only |
+
+**task row: K2.**
+
+> | K2 | In force | Terms: `in_force` | Are the assents that put these Terms in force present? | the Terms that name it; it may ask whether an assent in a given name counts (5.4.1, 5.4.5, 5.1.2) | yes or no, and which assents it requires (5.4.1); the same output for the same inputs, for anyone | 5.4.1; for who fills a role, K5's input (§5.10).
+
+**task row: K3.**
+
+> | K3 | Power | Terms: each entry of `powers` (its rule) | Does this act, of the kind this power's sort names, bind the parties: was it made by those who may? | the Terms that give the power; the act asked about (a Statement of that kind); receivers for acts and what leg reports state (5.1.5) | yes or no.
+> For sort `assent`: whether an assent made under it reaches Terms that carry a closing pointer (5.6.2).
+> It never answers about the Terms themselves (5.6.5) | 5.1.2, 5.6.1(b), 5.6.2, 5.12.5.
+> No entry: no power | none where the cMIP only computes; otherwise whoever its modules name (a judge, a teller) |
+
+**task row: K5.**
+
+> | K5 | Spot | Terms: the cMIP of each role in `parties` | Who fills this spot, by which proof, and on whose word; and does it still take new identities? | the role (its sort and `what`) as the Terms its proof names state it (5.10.2) | each filling: the signer who fills it, the proof that earned it (the acts it rests on), and the Terms it was earned under (5.10.7); or none; whether the spot holds one filling or many (5.10.2); whether it still takes new identities, and why (5.10.5); for sort future, also what defines the participant (5.10.4) | §5.10, 5.1.4 | whoever the cMIP names as confirming: for done, a witness or the counterparty; for received, the previous holder; for holding, as its cMIP says; for fits, those who vouch; for future, as its cMIP says |
+
+**task row: K7.**
+
+> | K7 | Kind | Statement: `kind`, where it is a fingerprint | What does a Statement of this kind state, and which cMIPs read it? | the `kind` fingerprint, the Statement's `content` | the meaning of `content`, and how rules may read it; among them, whether a Statement of this kind ends the agreement it is made within (5.5.2), or gives a power (5.6.1(b)) | 5.5.2, 5.6.1(b), with the power for that kind (K3) | none: definition only |
+
+**task row: K9.**
+
+> | K9 | Keepers | Terms: the cMIP beside the keepers in `keeper` | Is this act at enough of the keepers named? | what the keepers named hold, for the act asked about, as the verifier fetched it (§3.4) | yes or no: whether the act is at enough of them, a count or a set, never an order (5.8.3); where the cMIP is a keeper service, its own answer, labelled as that service's (5.8.3); the same output for the same inputs, for anyone | 5.8.2, 5.8.3.
+> Empty: every keeper named (5.8.3) | the keepers it counts; for a keeper service, that service; anyone can recompute what the keepers hold |
+
+---
+
 
 ## 1. The spine: "What is the minimum two people have to write"
 
@@ -34,7 +849,7 @@ On 10 November he asked windows that knew nothing of MOR to work out, from nothi
 
 **Five operations.** `agreement-grammar.md` tests the 49 against five operations a record can perform: **State** ("fix a set of words so they cannot shift"), **Sign**, **Deliver**, **Order** ("place them in a shared sequence, so "before", "after" and "latest" have an answer") and **Control** ("have power over a thing, so it moves only when a condition is met"); with a silent sixth, **Apply** ("applying a stated rule to known inputs", which "needs no trust: anyone can redo the calculation"). 33 of the 49 come out clean. **Keep** and **Check** come out as qualities, not tasks: a result must last, and an outsider must be able to test it. Draft 26 names the five operations in its §1 ("it names those operations (State, Sign, Deliver, Order, Control) where it needs them") and carries Keep and Check in its last sentence there ("What an act fixes must still be there and unaltered when needed, and an outsider holding copies must be able to test it"); draft 25 cited them by the research's numbers (#9 Keep, #10 Check), which draft 26 leaves out as history (the trace, §1).
 
-**What no record reaches.** The residue is three things: **truth** ("Whenever the agreement touches the world outside the record, someone must say what happened, and their signature proves only that they said it"), **minds** (what someone understood, wanted or knows), and **hands** ("Words can order a release; something must obey"). For minds the file says: "do not try to prove; assign in advance who bears the failure", and its task list adds that in open offers "the whole burden of Align falls on the one who writes the words". Draft 26's 5.3.2 is that sentence in the grammar: "The authors are the parties who bear the failure of the words to mean one thing" (draft 25 tagged it "#4 Align").
+**What no record reaches.** The residue is three things: **truth** ("Whenever the agreement touches the world outside the record, someone must say what happened, and their signature proves only that they said it"), **minds** (what someone understood, wanted or knows), and **hands** ("Words can order a release; something must obey"). For minds the file says: "do not try to prove; assign in advance who bears the failure", and its task list adds that in open offers "the whole burden of Align falls on the one who writes the words". Draft 26's 5.3.2 is that sentence in the grammar: "The authors are the parties who bear the failure of the words to mean one thing" (as before the clean pass) (draft 25 tagged it "#4 Align").
 
 **Four outside roles.** What the parties cannot do alone sorts into "A register: one ordered place to look", "A witness of the world", "A hand: has power over the value", and "A judge: decides when the others are disputed". Absences ("nothing later exists", "this is all of it") "can be solved, but only by a single place to look".
 
@@ -51,11 +866,11 @@ Fable read the strangers' texts the same evening, for the MOR lead (`docs/review
 - "**The operations are the layers.** State is Text, sign is Identity, deliver and order are Envelopes, control is what Money records, apply is the verifier. Agreements has no operation of its own. It is the list of what must be checked when the others are combined."
 - "**Three kinds of socket.** Every place where the core hands something to a cMIP is one of: trust this witness, apply this rule, trust this hand. What depends on a mind is a stated cost."
 
-So the strangers, starting from nothing, found MOR's other layers (the five operations) and its sockets (the four outside roles, three of which plug in as modules of a cMIP: "a rule that computes, a witness, a judge, a teller and the like", draft 26 §3.1, Module; the fourth, the register, became the keeper, §5.8). What was left for Agreements was the reading: who is bound by which Terms, and what is shown, unknown or contradicted (draft 26 §1). That is why draft 26 defines no operation of its own and names the layers it reads (§2), and why every place where people choose how they agree is a socket (§3.1, Task; §6).
+So the strangers, starting from nothing, found MOR's other layers (the five operations) and its sockets (the four outside roles, three of which plug in as modules of a cMIP: "a rule that computes, a witness, a judge, a teller and the like" (as before the clean pass), draft 26 §3.1, Module; the fourth, the register, became the keeper, §5.8). What was left for Agreements was the reading: who is bound by which Terms, and what is shown, unknown or contradicted (draft 26 §1). That is why draft 26 defines no operation of its own and names the layers it reads (§2), and why every place where people choose how they agree is a socket (§3.1, Task; §6).
 
 The same review gave the test draft 25 wrote into its §1, quoted in section 5 below: "First: is there a lie here that signed, ordered text cannot already expose? If not, it is only text. Second: does catching it hurt someone who did not choose the rule? If not, it is a task for a cMIP."
 
-**Round two, read the same way** (the scribe's reading). The simulation round of November ran on draft 25 and ended in the findings this stint answers ("updating the core after the findings"). `docs/research/round-2-what-the-language-could-not-say.md` (branch `claude/research-round-2-could-not-say`, pull request 232) counted what the windows could not say in the language. Its three most raised labels are the strangers' residue again: "hours and "by when" came from Postmark's place and Longhouse's anchors, never from the acts" (17 of 25 windows); "no act says "nothing else", "not delivered", "this is all of it"" (13); "a ladder, a photo, an arbiter's independence: only someone's word" (9). Draft 26's answers to the first two are the keeper and the clock the Terms name (§5.8) and "Missing act is always "I don’t know"" (§5.13); the third stays a witness in a socket. Whether this is what he meant by "the review" is not said: his line of 17 November was said before round two.
+**Round two, read the same way** (the scribe's reading). The simulation round of November ran on draft 25 and ended in the findings this stint answers ("updating the core after the findings"). `docs/research/round-2-what-the-language-could-not-say.md` (branch `claude/research-round-2-could-not-say`, pull request 232) counted what the windows could not say in the language. Its three most raised labels are the strangers' residue again: "hours and "by when" came from Postmark's place and Longhouse's anchors, never from the acts" (17 of 25 windows); "no act says "nothing else", "not delivered" (as before the clean pass), "this is all of it"" (13); "a ladder, a photo, an arbiter's independence: only someone's word" (9). Draft 26's answers to the first two are the keeper and the clock the Terms name (§5.8) and "Missing act is always "I don’t know"" (§5.13); the third stays a witness in a socket. Whether this is what he meant by "the review" is not said: his line of 17 November was said before round two.
 
 ---
 
@@ -131,7 +946,7 @@ Protect the unknown party. A person who takes part in an agreement through a rol
 
 The old way and the new. Draft 25 protected her by a veto: its default asked every filler to sign every update (G4.8(a)), and its G10.6(b) still let her own version's update condition change her rights. Draft 26 protects her by reach: she signs no update, and no update reaches her. "It’s the protect the unknown party expressed the old way." The cost he names: "a problem that really only impacts subscriptions models I think" (M10's stated costs, section 7).
 
-**Who she is.** Draft 26 says: "said of the holder of a filling: a signer who takes part through a role, and so was not known when the Terms that name that role were made. A spot that a known party of the same Terms fills is filled by a known party's act: that filling is no unknown party's, and the known parties' rules apply to it" (§3.2, Unknown party; P8 took out "an update reaches it as it reaches that party", there being no update). Before wave five it said, on the settled note's M15 ("A filling is any filling of a role, whenever made"), "Any filling of a role is an unknown party's, whenever it was made". That clause went with his correction of 27 November, 18:46 ("“that fills an unknown party spot”", in "A filling gives no power"), whose line, the lead's, reads: "A spot a known party fills is a known party's act, and the known parties' rule applies to it"; and with the lead's reading F17/C10 (section 6.14). His earlier words are "she is unknown at the time of creation of the agreement". The brief's other reading (item 19), a person whose identity was known when the Terms were made and who still came in through a role, is not the case the correction names: one known to the drafters, and not named in the version as a party, still takes part through a role, and is an unknown party (the scribe's reading).
+**Who she is.** Draft 26 says: "said of the holder of a filling: a signer who takes part through a role, and so was not known when the Terms that name that role were made. A spot that a known party of the same Terms fills is filled by a known party's act: that filling is no unknown party's, and the known parties' rules apply to it" (as before the clean pass) (§3.2, Unknown party; P8 took out "an update reaches it as it reaches that party", there being no update). Before wave five it said, on the settled note's M15 ("A filling is any filling of a role, whenever made"), "Any filling of a role is an unknown party's, whenever it was made". That clause went with his correction of 27 November, 18:46 ("“that fills an unknown party spot”", in "A filling gives no power"), whose line, the lead's, reads: "A spot a known party fills is a known party's act, and the known parties' rule applies to it"; and with the lead's reading F17/C10 (section 6.14). His earlier words are "she is unknown at the time of creation of the agreement". The brief's other reading (item 19), a person whose identity was known when the Terms were made and who still came in through a role, is not the case the correction names: one known to the drafters, and not named in the version as a party, still takes part through a role, and is an unknown party (the scribe's reading).
 
 **Two classes.** He (18:47): "It’s seems important to really make a point that these two are not the same class or IDs and are not bound by the same rules." Draft 26 says so in §0 and at the head of §3.2 (**Two classes**), before any entry; the list of each class's rules there is the lead's line of 18:47, which his words do not give item by item (section 5, "Wave five"; section 6.16, the lead's reading 12 of 20:55).
 
@@ -141,12 +956,12 @@ The old way and the new. Draft 25 protected her by a veto: its default asked eve
 
 *As P8 left draft 26, on the model of 28 November. The list as P7 left it follows, kept, its quotations of draft 26 before P8.*
 
-- **§3.2, Two classes**: "they are protected by the principle: bound by their Terms, and by nothing that follows them, and the agreement is not dissolved while an obligation toward them is open (5.5.3)"; and the known parties "are protected by their own signatures, or by the scheme of signatures they agreed to" (his 08:58, in "No dissolving with open obligations to unknown parties").
+- **§3.2, Two classes**: "they are protected by the principle: bound by their Terms, and by nothing that follows them, and the agreement is not dissolved while an obligation toward them is open (5.5.3)" (as before the clean pass); and the known parties "are protected by their own signatures, or by the scheme of signatures they agreed to" (as before the clean pass) (his 08:58, in "No dissolving with open obligations to unknown parties").
 - **5.10.6** "**Nothing that follows reaches a filling.**": "No ending of the agreement, no new agreement, and no closing pointer reaches a filling in any way"; where a keeper cannot be reached, "whether such a filling stands is **unchecked**, with every signed act that bears on it shown beside that answer as evidence" (the MOR lead's reading A8).
-- **5.5.3**: "An ended agreement is dissolved only once no obligation toward an unknown party is open under it"; where the acts held do not show every such obligation closed, "a verifier answers **not shown** for the dissolution, with the reason, and never a yes" (his 08:57; the MOR lead's reading of it and B10, to check). "Once ended, with a filling open. Its spots take no new identities, whatever their K5 cMIPs answer: that answer is the core's, beneath the cMIP (§6); no new assent through a spot counts, and a new commitment with known parties counts with their signatures (above); and a payment that names it is read under its words" (B5, B12; the MOR lead's answers 4 and 5 of 17:20, to check).
-- **5.5.6**: "unknown parties excluded: they stay covered by their Terms" (his 15:31 to 15:33).
+- **5.5.3**: "An ended agreement is dissolved only once no obligation toward an unknown party is open under it" (as before the clean pass); where the acts held do not show every such obligation closed, "a verifier answers **not shown** for the dissolution, with the reason, and never a yes" (his 08:57; the MOR lead's reading of it and B10, to check). "Once ended, with a filling open. Its spots take no new identities, whatever their K5 cMIPs answer: that answer is the core's, beneath the cMIP (§6); no new assent through a spot counts, and a new commitment with known parties counts with their signatures (above); and a payment that names it is read under its words" (B5, B12; the MOR lead's answers 4 and 5 of 17:20, to check).
+- **5.5.6**: "unknown parties excluded: they stay covered by their Terms" (as before the clean pass) (his 15:31 to 15:33).
 - **5.10.7**, **5.10.8**, **5.6.1(b)**: as before, "version" read as the Terms her proof names.
-- **§3.2, Known party**: "A buyer whom the Terms name as a signer is a known party: a partner" (his 08:38): the principle is for those who take part through a spot, as §0 now says.
+- **§3.2, Known party**: "A buyer whom the Terms name as a signer is a known party: a partner" (as before the clean pass) (his 08:38): the principle is for those who take part through a spot, as §0 now says.
 
 <!-- before P8 -->
 *The list as P7 left them: kept, not rewritten; quotations of draft 26 here are of draft 26 before P8 (b58e4171), and its rule numbers are that text's.*
@@ -156,7 +971,7 @@ The old way and the new. Draft 25 protected her by a veto: its default asked eve
 - **5.10.6** "**No update reaches a filling.** For an unknown party's filling (§3.2), no later update exists"; "no power a version carries is used for its holder but one they gave in an act of their own (5.10.7)". Its holder has no say in updates; no update binds them; what exists for the holder is the version the filling's proof names; "A verifier MUST NOT read any update, or any update condition's answer, as reaching an unknown party's filling"; and (P6, on his 23:22–23:29, which corrects the lead's 22:45, 4): "Where the agreement's keepers no longer show its acts, such a filling stands where a copy that the verifier holds of their signed records shows it (5.10.2, 5.8.4), as many of them as 5.8.3 asks, bound by its version for as long as its words say; with no copy held, whether it stands is **unchecked** (§3.6). Nothing reaches it, a new agreement that names that agreement included (5.8.3)." (P7, the lead's 23:55, 2: the pointer to 5.8.4, where a held copy counts for every answer about order.)
 - **5.10.7** **Rights.** "An unknown party's filling (§3.2) has exactly the rights offered by the version it was earned under"; "Nothing changes what a filling earned except an assent its holder signs in their own name (5.6.1(a)), whether or not it is counted for the later version, or one made for them under a power they gave in an act of their own, a Statement of theirs that the power's rule reads (5.6.1(b), 5.6.5(f)). An assent that fills an unknown party's spot gives no power: a power the version carries is given by its known parties and binds only them." The power clause is the lead's reading on G10.6(a) (section 6); "in an act of their own" and the sentence after it are "A filling gives no power" (27 November, 18:39–18:47) and the lead's sentence for draft 26 (section 5, "Wave five"); "counted or not" is the lead's reading F9/F10/C24 (section 6.14).
 - **5.10.8** **How long, and no trigger.** What a filling gave "lasts as long as the words of the version it was earned under say, measured on the clock that version names, from the anchoring of the purchase"; the cMIP that reads those words answers; "No update ends what an unknown party's filling gave (§3.2), and none is needed" "the clock that version names", not the clock of the Terms in force, is the lead's reading of 13:20 (section 6).
-- Beside them: 5.10.2 reads a filling already earned "from the version its proof names, its role and that role's cMIP as that version states them, whatever a later version says of the role" (the lead's reading of 13:20); 5.10.3 "what binds the known parties to the holder of a filling is the version its proof names"; 5.10.5 "a filling already earned stays a filling, shown with its proof".
+- Beside them: 5.10.2 reads a filling already earned "from the version its proof names, its role and that role's cMIP as that version states them, whatever a later version says of the role" (the lead's reading of 13:20); 5.10.3 "what binds the known parties to the holder of a filling is the version its proof names"; 5.10.5 "a filling already earned stays a filling, shown with its proof" (as before the clean pass).
 
 **§5.6, who is bound:**
 - **5.6.1(c)** binds a person by a Terms act they did not sign only "as a known party", and adds: "No update binds anyone through an unknown party's filling (§3.2): such a filling is bound by the version its proof names, and by no update (5.4.3, §5.10)"
@@ -171,7 +986,7 @@ The old way and the new. Draft 25 protected her by a veto: its default asked eve
 
 **What it protects her from** (the scribe's summary of the rules above): an update of the known parties changing what she bought, her spot or her place (5.10.6); the update condition of the version she signed reaching her (5.5.7, 5.10.6; draft 25's G10.6(b), gone); a power she never gave, the powers her version carries included, which its known parties gave and which bind only them (5.6.1(b), 5.10.7; "A filling gives no power", 27 November); a clock, a keeper or an anchoring she never accepted ending or ordering what she holds (5.10.8, 5.5.3, 5.13.5). What it does not give her: a say in updates, or any part of a version made after hers unless she signs it. She "can chose not to renew under new terms" (his words, 17:59).
 
-**Left out where it reaches** (each listed in the brief, section 7, and in the trace): which act "the anchoring of the purchase" anchors (item 12); how long a version binds a filling whose words state no term (item 11); what a verifier shows of an agreement the known parties dissolved among themselves while her version still binds (item 13); whether words such as "renewed on the terms then current" are a later version reaching her (item 14; the settled note's M28, the lead's reading: "a buyer who signs them buys that knowingly; the grammar guarantees only that no update she did not sign reaches her"); the line's list "her rights, her spot, her place in the agreement" and "close the offer, or dissolve it among themselves" beyond his words (item 29).
+**Left out where it reaches** (each listed in the brief, section 7, and in the trace): which act "the anchoring of the purchase" (as before the clean pass) anchors (item 12); how long a version binds a filling whose words state no term (item 11); what a verifier shows of an agreement the known parties dissolved among themselves while her version still binds (item 13); whether words such as "renewed on the terms then current" are a later version reaching her (item 14; the settled note's M28, the lead's reading: "a buyer who signs them buys that knowingly; the grammar guarantees only that no update she did not sign reaches her"); the line's list "her rights, her spot, her place in the agreement" and "close the offer, or dissolve it among themselves" beyond his words (item 29).
 
 <!-- end before P8 -->
 
@@ -209,7 +1024,7 @@ The lead's line: "draft 26 opens with an introduction that says: Agreements is n
 2. **Sockets for rule books; more a language.** Draft 26 §0: "It is not one unified way of agreeing. It offers the basic sockets from which rule books are drafted: more a language, used to decide how to agree, than a set of rules for agreeing. The rules people agree by are written in the cMIPs built on it." His words above, with 4.3 below. "than a set of rules for agreeing" is M2's wording (the trace, §0).
 3. **The keeper, as the drafters' way to agree where it is kept.** Draft 26 says it twice, briefly: in §0 ("Among what it offers is the keeper: the way the drafters of an agreement agree on where its acts are"; P8's words, on his 08:36 "it states a “where”") and where the keeper is defined (§3.4, Keeper; 5.8.1), since his bracket asks for it "when introducing the concept of keeper" and the assignment put it in §0. "Kept" for his "stored" is the lead's reading. Then he (07:27): "Yes, stored like on any other relay, no?", which led to the three verbs (4.5).
 4. **Knots are MOR-wide; their importance where Rely is.** Draft 26 §0: "Knots are a concept of all of MOR, not of Agreements alone. Their importance in agreements is taken up where this text treats relying on acts." Two readings of "where Rely is" (the outline, §0, item 4; neither chosen): (i) the rules on what an act names and relies on (5.13.1, 5.13.2: "An act names what it relied on"); (ii) relying as a witness act the client signs when a party signs (N10). N10 is not in draft 26 (section 5, N10), so in the text itself only (i) remains. Why knots matter is below, under 5.13.3.
-5. **What it does not say as such.** His "I don’t think it should be stated as such" answers the MOR lead's sentence that Terms naming no keeper depend on every needed signer's knots: draft 26 does not write it. The fact stays in the rules: the pin is by knots: "each party in whose name one of those assents is counted has made an act in that same name within the agreement (a Statement of that agreement, and no other knot) that is shown after every one of those assents" (5.4.1; since P8, keepers or not), and a silent signer leaves the Terms not yet in force.
+5. **What it does not say as such.** His "I don’t think it should be stated as such" answers the MOR lead's sentence that Terms naming no keeper depend on every needed signer's knots: draft 26 does not write it. The fact stays in the rules: the pin is by knots: "each party in whose name one of those assents is counted has made an act in that same name within the agreement (a Statement of that agreement, and no other knot) that is shown after every one of those assents" (as before the clean pass) (5.4.1; since P8, keepers or not), and a silent signer leaves the Terms not yet in force.
 
 Not in the entry, so not in §0: the principle (section 3, by the 16:05 line); the three verbs and the relay market (4.5, 4.6).
 
@@ -288,7 +1103,7 @@ The lead's line: "three verbs, one per actor: an uploader **lodges** an act at a
 
 ### 4.6 The keeper, "that and nothing more"
 
-**P8: the keeper as a where** (his entries of 28 November, read whole in the ledger; each "Arrived at" line the MOR lead's, to check). "The keeper's ordered record is a service, not the core" (08:27–08:34): "It’s a service people can run to serve agreements, not a must, I’d say"; then (08:36): "To me this is what the keeper line does in agreements, it states a “where” in a way that can be leveraged to check that the “where” is not cheating." "A keeper is a relay: lodge, relay, fetch" (10:00–10:01): "It can, it does not mean it has to." So draft 26's keeper is now "the stated where of the agreement's acts" and "The core asks of a keeper what it asks of any relay: it accepts the lodge, relays the act and lets clients fetch it" (5.8.1); it "gives no order and vouches for nothing" (5.8.1); "a count or a set of the keepers named, never an order" (5.8.3); a keeper that keeps an ordered, signed record is a keeper service, a cMIP's, "labelled as that service's" (5.8.3; the MOR lead's answer 13). The older lines above ("vouches for the chaining only", "only the named place's order counts") are *withdrawn by P8* where they give a keeper an order: knots order acts ("Guarding its end, and forcing the creation of knots used to order stuff", 09:15).
+**P8: the keeper as a where** (his entries of 28 November, read whole in the ledger; each "Arrived at" line the MOR lead's, to check). "The keeper's ordered record is a service, not the core" (08:27–08:34): "It’s a service people can run to serve agreements, not a must, I’d say"; then (08:36): "To me this is what the keeper line does in agreements, it states a “where” in a way that can be leveraged to check that the “where” is not cheating." "A keeper is a relay: lodge, relay, fetch" (10:00–10:01): "It can, it does not mean it has to." So draft 26's keeper is now "the stated where of the agreement's acts" and "The core asks of a keeper what it asks of any relay: it accepts the lodge, relays the act and lets clients fetch it" (5.8.1); it "gives no order and vouches for nothing" (5.8.1); "a count or a set of the keepers named, never an order" (5.8.3); a keeper that keeps an ordered, signed record is a keeper service, a cMIP's, "labelled as that service's" (as before the clean pass) (5.8.3; the MOR lead's answer 13). The older lines above ("vouches for the chaining only", "only the named place's order counts") are *withdrawn by P8* where they give a keeper an order: knots order acts ("Guarding its end, and forcing the creation of knots used to order stuff", 09:15).
 
 <!-- before P8 -->
 *The reasoning of 26 and 27 November as P7 left them: kept, not rewritten; quotations of draft 26 here are of draft 26 before P8 (b58e4171), and its rule numbers are that text's.*
@@ -309,7 +1124,7 @@ The lead's lines: "the place is the agreement's official relay. It tracks the ag
 
 Why "nothing more": the MOR lead had set "keeper" aside on 17 November ("The place is a pointer": he, "So, it's a keeper of sorts?", then "It's just a pointer to a relay then. Why the need for more grammar?"; the lead's line: "the place is a pointer to a relay, a field in Terms, with one rule: where the Terms name a place, every reader takes what is latest from it and from nothing else"). Older drafts had keeper machinery. Taking the word back was safe only if draft 26 defines the keeper as the pointer and its one rule. So draft 26's keeper is a relay the Terms name; it vouches for order and never for validity (5.8.1); copies anywhere count for nothing (5.8.2); several keepers count where they agree (5.8.3); a keeper's record gives "for each act, its id and its position" (§3.4, the lead's reading of 09:16).
 
-Left out where "nothing more" meets a choice (the brief, items 5 and 6): with several keepers, whether the pin needs every keeper or those that show it where none disagrees; and what a keeper answers beyond order (draft 25's "what is whole, who holds what, whether a period has passed, or whether something was made public"): (i) nothing, on "that and nothing more"; (ii) a period passed, on the 27 November line "Terms state their anchors (a keeper, a clock to anchor to, or both)". Draft 26 writes 5.8.4 "for order only" and says "A keeper is not a clock" (5.8.6, the lead's reading of 10:07).
+Left out where "nothing more" meets a choice (the brief, items 5 and 6): with several keepers, whether the pin needs every keeper or those that show it where none disagrees; and what a keeper answers beyond order (draft 25's "what is whole, who holds what, whether a period has passed, or whether something was made public"): (i) nothing, on "that and nothing more"; (ii) a period passed, on the 27 November line "Terms state their anchors (a keeper, a clock to anchor to, or both)". Draft 26 writes 5.8.4 "for order only" and says "A keeper is not a clock" (as before the clean pass) (5.8.6, the lead's reading of 10:07).
 
 <!-- end before P8 -->
 
@@ -336,7 +1151,7 @@ The dual agreement framework (09:17–09:18, "Collectives: the dual agreement fr
 
 **No versions** (5.5.1). "No versions: the chain guards the end and forces knots" (09:10–09:15): "It”s more a protection for dissolving the agreement than a continuation of the agreement."; "Guarding its end, and forcing the creation of knots used to order stuff". And "Nothing is updated: new acts" (08:52–08:53): "Nothing is ever updated, it’s new acts." So: "Terms are never replaced. An agreement has one Terms act, and lives until its ending condition is met" (5.5.1). What left with it: every replacement, `replaces`, the gate and pin of a replacement, lateness, the fork of Terms, the resolving update of Terms, and the word "update" (the report, "What P8 changed").
 
-**The ending condition** (5.5.2). "The ending condition" (08:54–08:56): "Dissolved, by signatures or any other conditions the bytes can check, anchoring to a clock for example." The default, every known party's signature, is the MOR lead's answer 1, to check. An ending by clock needs no further act: the MOR lead's reading B15, to check, written as "It is the one ending that comes by itself" (5.5.2(f)). Which act ends an agreement with no successor (the no-versions test's question 4) is not in the sorted readings: draft 26 gives it to a K7 kind ("These grammar rules name no Statement kind that ends an agreement: a kind that does is a K7 cMIP's", 5.5.2(e)), the least the rule needs, listed for the MOR lead (the report).
+**The ending condition** (5.5.2). "The ending condition" (08:54–08:56): "Dissolved, by signatures or any other conditions the bytes can check, anchoring to a clock for example." The default, every known party's signature, is the MOR lead's answer 1, to check. An ending by clock needs no further act: the MOR lead's reading B15, to check, written as "It is the one ending that comes by itself" (as before the clean pass) (5.5.2(f)). Which act ends an agreement with no successor (the no-versions test's question 4) is not in the sorted readings: draft 26 gives it to a K7 kind ("These grammar rules name no Statement kind that ends an agreement: a kind that does is a K7 cMIP's", 5.5.2(e)), the least the rule needs, listed for the MOR lead (the report).
 
 **Ended and dissolved** (5.5.3). "No dissolving with open obligations to unknown parties" (08:57): "Important, an agreement cannot be dissolved if it has open obligations towards unknown parties". The old agreement and what follows: "The old collective and new commitments: cMIP business" (15:28–15:30): "It can, but it needs the approval of the signatures the commitment is with. Again, cMIP business". The answers of absence: “"As far as I can see" is the honest answer” (09:53–09:59): "As far as I can see is the honest answer, and also why the core supports the multiple keepers I’d say."
 
@@ -373,13 +1188,13 @@ The dual agreement framework (09:17–09:18, "Collectives: the dual agreement fr
 
 ### §4.1 The set of acts (N3, new)
 
-*What it is*: one value form for naming a set of acts: the ids sorted, repeats dropped, hashed with a label; "It says nothing of whether the set is complete, what it means, or when it was read" (§3.1). *The exchange*: "One way to name a set of acts, in Agreements" (26 November, 16:11–16:16). Three honest readers had turned one list of acts into different fingerprints, no rule saying how a set is written as bytes. He: "You are going to expand what the set of byte is and what it does pls"; "Should it be in envelopes though? It feels like agreements stuff"; "Knots making is core core business, a" (read as option a, the grammar's own value form). *The lead's line*: "Agreements' grammar gets one byte form for naming a set of acts … so that Terms and every cMIP built on Agreements name the same set the same way." *Readings*: the empty set and "no knot by itself" are the settled note's M21 (the ledger silent, item 23); which fields take it is the lead's reading of 09:27, narrowed at 09:47 (section 6): `resolves` keeps the list of the tips' ids.
+*What it is*: one value form for naming a set of acts: the ids sorted, repeats dropped, hashed with a label; "It says nothing of whether the set is complete, what it means, or when it was read" (as before the clean pass) (§3.1). *The exchange*: "One way to name a set of acts, in Agreements" (26 November, 16:11–16:16). Three honest readers had turned one list of acts into different fingerprints, no rule saying how a set is written as bytes. He: "You are going to expand what the set of byte is and what it does pls"; "Should it be in envelopes though? It feels like agreements stuff"; "Knots making is core core business, a" (read as option a, the grammar's own value form). *The lead's line*: "Agreements' grammar gets one byte form for naming a set of acts … so that Terms and every cMIP built on Agreements name the same set the same way." *Readings*: the empty set and "no knot by itself" (as before the clean pass) are the settled note's M21 (the ledger silent, item 23); which fields take it is the lead's reading of 09:27, narrowed at 09:47 (section 6): `resolves` keeps the list of the tips' ids.
 
 ### §5.1 An agreement as a party
 
 *Draft 25's lines* (G1), still holding: *Lie exposed*: ""I receive for that work", said by someone who does not, by that work's own Terms; and "the work agreed", said of a signing its own Terms gave no one the power to make." *Protects*: "The parties of an agreement that is pointed at, who are not bound by what they did not sign; the parties of one that signs, who are bound only as their own Terms say; and the payer, who needs to know only the work."
 
-**5.1.2** (G1.2, changes). *What changed*: an agreement's signature binds a party of it "only where that party's own signature is on the version of x's Terms that gives the power: no update condition can give it for a party who did not sign that version"; "a named delegate" becomes "a signer its Terms give a power to sign for it". *The exchanges*: "Nothing about me without my signature" (18 November). He: "Absolutely, no need to even debate this. Nothing about me is accepted without my signature. But, I suspect we opened Pandora's box… how to fire an employee?" The lead's line: "a power to act for someone counts only where that person's own signature is on the version that gives it. No update condition can give it for her." And "Delegation is a leftover" (18 November). He: "I think it's best. It's a leftover of the old ways". The lead's line: "delegation is not a concept of its own. Acting for someone is Terms with a power; when the power ends is for the power's own rule, the cMIP it names, to answer."
+**5.1.2** (G1.2, changes). *What changed*: an agreement's signature binds a party of it "only where that party's own signature is on the version of x's Terms that gives the power: no update condition can give it for a party who did not sign that version"; "a named delegate" becomes "a signer its Terms give a power to sign for it" (as before the clean pass). *The exchanges*: "Nothing about me without my signature" (18 November). He: "Absolutely, no need to even debate this. Nothing about me is accepted without my signature. But, I suspect we opened Pandora's box… how to fire an employee?" The lead's line: "a power to act for someone counts only where that person's own signature is on the version that gives it. No update condition can give it for her." And "Delegation is a leftover" (18 November). He: "I think it's best. It's a leftover of the old ways". The lead's line: "delegation is not a concept of its own. Acting for someone is Terms with a power; when the power ends is for the power's own rule, the cMIP it names, to answer."
 
 **5.1.4** (G1.4, two ways in the brief; changes on the lead's reading). *What changed*: a receiver taken from Terms in force is "per the keepers that agreement's Terms name, qualified **per keeper** … or, where they name none, **as shown**"; draft 25's "per the anchoring the reader accepts" goes. *The exchange*: "Whose place counts; protect the unknown party, as a principle" (26 November, section 3). He: "I think you are right. It is worth turning it into a principle. Protect the unknown party". The reading that settled it is the lead's (section 6, the held rules: G1.4).
 
@@ -489,7 +1304,7 @@ The dual agreement framework (09:17–09:18, "Collectives: the dual agreement fr
 
 *Draft 25's lines* (G5), rewritten, the scribe's, where words changed. *Lie exposed* (draft 25): ""She bound you", "the group decided", "I was still authorised", said without a power the person bound had signed for; and "we have the power, so the rules are changed", or "so there is a new judge", said by those who may act under the Terms and may not update them; and "my agent's signature does not count any more", said by a grantor to someone who agreed to what the agent signed." This still holds; *added*: "the Terms changed, so you are bound", said to the holder of a filling (5.6.1(c)). *Protects* (draft 25): "Whoever is bound through someone else (the delegator, the outvoted member, the absent party), and whoever relies on an agent, who keeps what the agent's act gave them, as under any update." *Rewritten*: "the grantor" for "the delegator", the word delegation having gone; and the holder of a filling, whom no update binds.
 
-**5.6.1(b)** (G5.1(b), changes). *What changed*: a power binds a person only where "their own signature is on the version of those Terms that gives the power, the version `under` names, as an assent counted in their name (5.6.5(f)), and they are a known party of that version, or, for a filling's holder, they gave that power in an act of their own: a Statement in their own name, of a kind a K7 cMIP gives (these grammar rules name no kind for it), that names the one the power is given to and the power's sort, and that the power's rule reads through that cMIP (K3) (5.10.7); no update condition can give a power for a person who did not sign the version that gives it, and an assent that fills an unknown party's spot gives no power" (wave five, P3-22: "or, for a filling's holder" and the Statement are the lead's readings 5 of 20:41 and 4 of 21:45; "which were in force when the act was made, as 5.6.4 places it" is the lead's reading 8 of 20:55; "the version `under` names" is the lead's reading C18; the rest is "A filling gives no power", section 5, "Wave five"). *The exchanges*: "Nothing about me without my signature" (18 November), under 5.1.2; "A power given binds its giver" (18 November): "If you grant powers via a cMIP you take on the responsibilities". The pointer to 5.6.5(f) is the lead's reading on G5.6(f) (section 6).
+**5.6.1(b)** (G5.1(b), changes). *What changed*: a power binds a person only where "their own signature is on the version of those Terms that gives the power, the version `under` names, as an assent counted in their name (5.6.5(f)), and they are a known party of that version, or, for a filling's holder, they gave that power in an act of their own: a Statement in their own name, of a kind a K7 cMIP gives (these grammar rules name no kind for it), that names the one the power is given to and the power's sort, and that the power's rule reads through that cMIP (K3) (5.10.7); no update condition can give a power for a person who did not sign the version that gives it, and an assent that fills an unknown party's spot gives no power" (wave five, P3-22: "or, for a filling's holder" (as before the clean pass) and the Statement are the lead's readings 5 of 20:41 and 4 of 21:45; "which were in force when the act was made, as 5.6.4 places it" (as before the clean pass) is the lead's reading 8 of 20:55; "the version `under` names" is the lead's reading C18; the rest is "A filling gives no power", section 5, "Wave five"). *The exchanges*: "Nothing about me without my signature" (18 November), under 5.1.2; "A power given binds its giver" (18 November): "If you grant powers via a cMIP you take on the responsibilities". The pointer to 5.6.5(f) is the lead's reading on G5.6(f) (section 6).
 
 **5.6.1(c)** (G5.1(c), changes). *What changed*: one is bound by a Terms act one did not sign only "as a known party", and only where it passes the gate and the pin; "No update binds anyone through an unknown party's filling (§3.2)" (wave five, P1-56: his correction "“that fills an unknown party spot”"). *The exchanges*: "For the unknown party there is no update" (27 November): "There is no valid update for her anymore. Only a valid agreement, this is because she is the unknown party the network protects. No?"; "A buyer under a replaced version" (26 November, 15:52): "she has no say in the updating of it, only the known parties can"; "The gate and the pin" (26 November). "also passes the pin" is the brief's reading. Whether (c) stays at all was asked (the trace, M5's rows to check, 1): read as the assignment's plain words ("never by an update one did not sign"), (c) and 5.6.2's second way go, and a two-of-three update condition would bind no third party; draft 26 is written as the brief and the outline lay it out.
 
@@ -503,13 +1318,13 @@ The dual agreement framework (09:17–09:18, "Collectives: the dual agreement fr
 
 **5.6.5(a)** (G5.6(a), changes). *What changed*: with no update condition named, the constitution is "an update every known party has signed", passed by the gate and the pin. *The exchange*: "Who signs an update by default" (26 November): "It’s the protect the unknown party expressed the old way." The rule's ground is draft 25's quotation of him, "Update equals constitution, and the judicial, power means the executional", given in the text's own words.
 
-**5.6.6** (G5.7, changes). *What changed*: "the delegator of a delegation" becomes "the one who gave the power" (the **grantor**); "a filling is governed by the version its proof names, which no update reaches"; "bound by an update they did not sign" reaches known parties only. *The exchanges*: "Delegation is a leftover" (18 November); "Who signs an update by default" (26 November); "A buyer under a replaced version" (26 November); "For the unknown party there is no update" (27 November). The rule's ground is draft 25's quotation of him: "It’s never set aside, it’s always update. Whoever agreed to what was signed by the agent is still covered, the same way as any updates of terms."
+**5.6.6** (G5.7, changes). *What changed*: "the delegator of a delegation" becomes "the one who gave the power" (as before the clean pass) (the **grantor**); "a filling is governed by the version its proof names, which no update reaches"; "bound by an update they did not sign" reaches known parties only. *The exchanges*: "Delegation is a leftover" (18 November); "Who signs an update by default" (26 November); "A buyer under a replaced version" (26 November); "For the unknown party there is no update" (27 November). The rule's ground is draft 25's quotation of him: "It’s never set aside, it’s always update. Whoever agreed to what was signed by the agent is still covered, the same way as any updates of terms."
 
-**5.6.6(a)** (G5.7(a), changes). *What changed*: a power ends by a version of the Terms that give it, "their update condition decides, as its cMIP dictates", or "as the power's own rule says, which answers when the power ends (task K3)"; draft 25's pointer to G5.5 goes. *The exchanges*: "Delegation is a leftover" (18 November): "How does the person give the power away? To assume that there is no way out is to assume a very specific shape for the cMIp"; "Firing an employee" (18 November): "True, it is now a set of agreements, no a collective having its rules, so each agreement is separate, one is the collective, one is the employment". The lead's reading on G4.9 and G4.11(i), reaching it (section 6).
+**5.6.6(a)** (G5.7(a), changes). *What changed*: a power ends by a version of the Terms that give it, "their update condition decides, as its cMIP dictates", or "as the power's own rule says, which answers when the power ends (task K3)" (as before the clean pass); draft 25's pointer to G5.5 goes. *The exchanges*: "Delegation is a leftover" (18 November): "How does the person give the power away? To assume that there is no way out is to assume a very specific shape for the cMIp"; "Firing an employee" (18 November): "True, it is now a set of agreements, no a collective having its rules, so each agreement is separate, one is the collective, one is the employment". The lead's reading on G4.9 and G4.11(i), reaching it (section 6).
 
 **5.6.6(b)** (G5.7(b), changes). *What changed*: the default is every known party; draft 25's "and so is everyone who agreed to what the agent signed" goes with the old default; the agent's assent counts as the grantor's (5.6.5(f)). *The exchanges*: "Who signs an update by default" (26 November); "There is no unsigned act" (27 November): "Sounds right."
 
-**5.6.6(c)** (G5.7(c), changes). *What changed*: a counter signature in the grantor's name is available "until the assents that put the Terms in force are shown before it"; a later one, or one once the Terms are in force, changes nothing. *The exchanges*: "In force once pinned" (18 November): "Agreed. Let them get stuck and cook it clean"; "A fork is a fork" (27 November). The ruling on item 1 and the reading of 09:47, row 2 (section 6).
+**5.6.6(c)** (G5.7(c), changes). *What changed*: a counter signature in the grantor's name is available "until the assents that put the Terms in force are shown before it" (as before the clean pass); a later one, or one once the Terms are in force, changes nothing. *The exchanges*: "In force once pinned" (18 November): "Agreed. Let them get stuck and cook it clean"; "A fork is a fork" (27 November). The ruling on item 1 and the reading of 09:47, row 2 (section 6).
 
 **Wave five, the readings carried** (P1's edits, and P2's in encoding 3; every row the MOR lead's, `docs/lead/notes/2026-11-27-draft-26-readings.md`, in full in section 6.14). One line for each row, under the rule it shaped first:
 
@@ -544,7 +1359,7 @@ The dual agreement framework (09:17–09:18, "Collectives: the dual agreement fr
 
 **5.8.5** (G7.4, changes). *What changed*: "place" becomes keepers; the clock the Terms name stays, for every answer that turns on a time; a keeper or anchoring of the reader's own choosing, "or one named only by a rule the parties never signed, gives an answer only as that reader's". *The exchanges*: "Whose anchoring wins" (13 November), as the trace cites it: "Whatever the agreement states as reference clock is the clock everyone has to use for that agreement."; "Whose place counts" (26 November); "Ana's month" (27 November): "The clock specified in the agreement and its anchoring." How Terms name their clock is left out (item 34(a)): the `clock` field is used as draft 25 had it.
 
-**5.8.6** (N9, new). *What it says*: "A condition in time with no anchor the Terms state is refused, not answered": where the bytes show it, Terms that do not supply what a cMIP they name declares it needs (a clock, a keeper) are invalid; "A keeper is not a clock"; where only the words show it, no grammar rule answers. *The exchanges*: ""Before the close" was the simulation's" (26 November, 16:28–16:33). He: "That was a simulation artifact, they had numbered windows", then (16:33): "But let’s answer it… an agreement with no stated anchor cannot build a temporal condition". And "A condition in time with no anchor is refused" (26 November, 18:00–18:30): the MOR lead set Fable's case, Ana's "one month" under Terms naming no clock, "which no verifier could ever end". He: "Yes, condition is missing, it should be refused"; asked who refuses, the grammar not reading words: "Tools that verify that text and agreement state the same thing will be needed". *The lead's line*: "A verifier refuses where the bytes show it … Where only the words show it, a client refuses to sign (client conformance). Tools that check that the words (the Text act) and the agreement's fields say the same thing will be needed; they are built above the core." *The client half* is client conformance and not in draft 26: a client refuses to sign Terms whose words speak of a time with no anchor the Terms state (M10's "for Development"). The entry stands twice in the ledger; the six places where the two copies of the lead's line differ are not used (item 35). "Terms that do not supply what a cMIP … declares it needs" and "A keeper is not a clock" are the lead's reading of 10:07, row 6; how a cMIP declares a need is open (item 34(b), §7).
+**5.8.6** (N9, new). *What it says*: "A condition in time with no anchor the Terms state is refused, not answered": where the bytes show it, Terms that do not supply what a cMIP they name declares it needs (a clock, a keeper) are invalid; "A keeper is not a clock" (as before the clean pass); where only the words show it, no grammar rule answers. *The exchanges*: ""Before the close" was the simulation's" (26 November, 16:28–16:33). He: "That was a simulation artifact, they had numbered windows", then (16:33): "But let’s answer it… an agreement with no stated anchor cannot build a temporal condition". And "A condition in time with no anchor is refused" (26 November, 18:00–18:30): the MOR lead set Fable's case, Ana's "one month" under Terms naming no clock, "which no verifier could ever end". He: "Yes, condition is missing, it should be refused"; asked who refuses, the grammar not reading words: "Tools that verify that text and agreement state the same thing will be needed". *The lead's line*: "A verifier refuses where the bytes show it … Where only the words show it, a client refuses to sign (client conformance). Tools that check that the words (the Text act) and the agreement's fields say the same thing will be needed; they are built above the core." *The client half* is client conformance and not in draft 26: a client refuses to sign Terms whose words speak of a time with no anchor the Terms state (M10's "for Development"). The entry stands twice in the ledger; the six places where the two copies of the lead's line differ are not used (item 35). "Terms that do not supply what a cMIP … declares it needs" and "A keeper is not a clock" (as before the clean pass) are the lead's reading of 10:07, row 6; how a cMIP declares a need is open (item 34(b), §7).
 
 **Wave five, the readings carried** (P1's edits, and P2's in encoding 3; every row the MOR lead's, `docs/lead/notes/2026-11-27-draft-26-readings.md`, in full in section 6.14). One line for each row, under the rule it shaped first:
 
@@ -564,7 +1379,7 @@ No rule changed: 5.9.1 is G8.5 as draft 25 has it. Draft 25's G8 lines ("A claim
 
 **5.10.6** (N5, new). *What it says*: "For an unknown party's filling (§3.2), no later update exists; each later version exists for the agreement. No update of the known parties reaches a filling in any way, and no power a version carries is used for its holder but one they gave in an act of their own (5.10.7)" (M10's edit (j), with wave five's P1-40 and P1-41). *The exchanges*: section 3 in full. "in any way" is the lead's line of 27 November, as the assignment asked it written; the line's list ("her rights, her spot, her place in the agreement"; "close the offer, or dissolve it among themselves") is not written (items 29, 13).
 
-**5.10.6, renewal** (wave four, N1: no sentence added). *The exchange*: ""Renewed on the terms then current" cannot be built" (27 November, 16:46–16:48), the brief's item 14 and the scribe's M28. The MOR lead asked whether such words in the version Ana buys are her own deal, bought knowingly, or a later version reaching her by a back door; leaned her own deal. He: "How did they build such terms in agreements?" The MOR lead: they cannot; the grammar reads Ana under the version her proof names and nothing else; the only way to build renewal is that her month ends on the clock and she assents again, a new filling under the version then in force. He: "Yes, it’s the scenario we trying to make difficult on the “walls of terms”". *The lead's line*: "a filling cannot be moved to a later version by its words: "renews on the terms then current" is a sentence the grammar cannot act on. Renewal is a new assent by the filling's holder to the version then in force, a new filling. This is the wall of terms the protection is built against. The MOR lead's "her own deal" is withdrawn." *Why no sentence*: 5.10.6 already says it: what exists for the holder is "the version the filling's proof names"; 5.10.7, "Nothing changes what a filling earned except an assent its holder signs"; 5.10.8, a later version "MAY offer again", and "a filling under it has the rights that version offers" (the scribe's reading; the trace, N1's rows to check). The lead's "a client may do it for her automatically, her dial, above the core" is the lead's, in the exchange, and is not in the text. Scenario 8.24, the wall of terms.
+**5.10.6, renewal** (wave four, N1: no sentence added). *The exchange*: ""Renewed on the terms then current" cannot be built" (27 November, 16:46–16:48), the brief's item 14 and the scribe's M28. The MOR lead asked whether such words in the version Ana buys are her own deal, bought knowingly, or a later version reaching her by a back door; leaned her own deal. He: "How did they build such terms in agreements?" The MOR lead: they cannot; the grammar reads Ana under the version her proof names and nothing else; the only way to build renewal is that her month ends on the clock and she assents again, a new filling under the version then in force. He: "Yes, it’s the scenario we trying to make difficult on the “walls of terms”". *The lead's line*: "a filling cannot be moved to a later version by its words: "renews on the terms then current" is a sentence the grammar cannot act on. Renewal is a new assent by the filling's holder to the version then in force, a new filling. This is the wall of terms the protection is built against. The MOR lead's "her own deal" is withdrawn." *Why no sentence*: 5.10.6 already says it: what exists for the holder is "the version the filling's proof names"; 5.10.7, "Nothing changes what a filling earned except an assent its holder signs"; 5.10.8, a later version "MAY offer again" (as before the clean pass), and "a filling under it has the rights that version offers" (the scribe's reading; the trace, N1's rows to check). The lead's "a client may do it for her automatically, her dial, above the core" is the lead's, in the exchange, and is not in the text. Scenario 8.24, the wall of terms.
 
 **5.10.7** (G10.6, changes; G10.6(b) goes). *What changed*: G10.6 comes back with (a) only; "Nothing changes what a filling earned except an assent its holder signs in their own name (5.6.1(a)), whether or not it is counted for the later version, or one made for them under a power they gave in an act of their own, a Statement of theirs that the power's rule reads (5.6.1(b), 5.6.5(f))" (wave five's words, P1-42); "Nothing stops those rights but what that version's own words say". *The exchanges*: "A buyer under a replaced version" (26 November): "Version 2 is what she bought, and she has no say in the update."; "Yes, it was a bad idea. It’s the “let me drown you in terms updatable unilaterally” nightmare we already live under"; and, asked why (b) had been added at all, "Yes, but me saying something does not mean that something was necessarily a good idea". The lead's line: "this replaces "Earned rights leave the grammar" (18 November). G10.6 comes back with (a) only … A deal that ends by itself (a month's plan, a licence ending at a creator's statement) says so in its own version's words; that is not an update and (a) does not stop it." The power clause is the lead's reading on G10.6(a), answering item 18 (section 6).
 
@@ -591,7 +1406,7 @@ No rule of §5.11 changed: G11.1, G11.2, G11.3, G11.4(e), G11.6(a), G11.6(b), G1
 
 *Draft 25's lines* (G12), still holding: *Lie exposed*: ""This one is the real one", said of one tip to whoever is shown only that tip, or shown it as settled." *Protects*: "Whoever relied on a tip without causing the fork; everyone in the last shared version, which goes on while the fork stands; and the reader, who is shown every tip, and none of them as resolved." *Widened* (the scribe's): the fork now covers any two acts competing to change the same state, so the same lines hold for a coming into force against a counter signature: "we are in force" and "my signature was taken back in time" are both exposed where nothing orders them.
 
-**5.12.1** (N8, new). *What it says*: "Where two acts compete to change the same state, with no order shown between them, these grammar rules know one thing: the fork"; there may be a race inside it, or it may be resolved among all involved, and the grammar reads both alike; neither act takes effect until a new act resolves it; "How forks are treated in different cases is not these grammar rules'". *The exchange*: "A fork is a fork" (27 November, 07:01–07:08). The MOR lead set the race rule of 17 and 18 November beside the fork of 26 November and leaned to split them. He: "MOR and coffee…"; "Two valid updates? Sort of… and that”s where I struggled. The case of one buyer being on v2 while v3 exists is not a fork. Or are we talking about something else?"; "So, for you a race and a fork are two things… but from a MOR point of view they are not. (Slow start…)"; "Not that it can, from core pov it has to. If they have to be treated differently under different scenarios that is another question."; and "A fork is a fork. When a fork exists there could be a race between a white party and a black party. Or, the fork could be resolved amicably by all emvolved". *The lead's line*: "the core knows one thing, the fork … "Race" is not a term of the core: it names what may happen inside a fork, an adversarial one, as against one resolved amicably by all involved." Why one word (the scribe's reading of the exchange): a verifier cannot tell from bytes whether two competing acts are a conflict or an accident; it can tell only that nothing orders them. "Fork" is also the answer word (the brief's item 9, answered so by the outline, section 10, row 1).
+**5.12.1** (N8, new). *What it says*: "Where two acts compete to change the same state, with no order shown between them, these grammar rules know one thing: the fork"; there may be a race inside it, or it may be resolved among all involved, and the grammar reads both alike; neither act takes effect until a new act resolves it; "How forks are treated in different cases is not these grammar rules'" (as before the clean pass). *The exchange*: "A fork is a fork" (27 November, 07:01–07:08). The MOR lead set the race rule of 17 and 18 November beside the fork of 26 November and leaned to split them. He: "MOR and coffee…"; "Two valid updates? Sort of… and that”s where I struggled. The case of one buyer being on v2 while v3 exists is not a fork. Or are we talking about something else?"; "So, for you a race and a fork are two things… but from a MOR point of view they are not. (Slow start…)"; "Not that it can, from core pov it has to. If they have to be treated differently under different scenarios that is another question."; and "A fork is a fork. When a fork exists there could be a race between a white party and a black party. Or, the fork could be resolved amicably by all emvolved". *The lead's line*: "the core knows one thing, the fork … "Race" is not a term of the core: it names what may happen inside a fork, an adversarial one, as against one resolved amicably by all involved." Why one word (the scribe's reading of the exchange): a verifier cannot tell from bytes whether two competing acts are a conflict or an accident; it can tell only that nothing orders them. "Fork" is also the answer word (the brief's item 9, answered so by the outline, section 10, row 1).
 
 **5.12.2** (G12.1, changes). *What changed*: a fork is "two acts competing to change the same state, with no order shown between them": two updates of one act of a line, a coming into force against a counter signature, "or any other"; the delegation clause and "those whose assent G4.1 asks for" go. *The exchanges*: "A fork is a fork" (27 November): "Not that it can, from core pov it has to."; "Delegation is a leftover" (18 November); "Who signs an update by default" (26 November). The test for "the same state" is left out (item 8).
 
@@ -614,7 +1429,7 @@ No rule of §5.11 changed: G11.1, G11.2, G11.3, G11.4(e), G11.6(a), G11.6(b), G1
 
 **5.13.4** (G13.3, changes). *What changed*: order from naming, "with no keeper and no qualifier"; before or after Terms came into force, from naming, "where the Terms name no keeper", against the gate and the pin; per keeper, at "the first position at which, counting only the acts the keepers show at or before it, they pass the gate and the pin". *The exchanges*: "Knots are knots" (27 November): "Knots a cross acts by nature, and possibly cross layer."; "The gate and the pin" (26 November). The keepers' scope is the lead's reading of 10:07 (section 6).
 
-**5.13.5** (G13.4, changes). *What changed*: draft 25's "Only where the agreement names none does each reader accept the anchoring it chooses" goes; a reader's own anchoring, "whether or not the agreement names any, gives an answer only as that reader's, named so, given beside the Terms' answer and never in its place: it never gives the Terms' own answer, never puts Terms in force, and never makes an update late". *The exchanges*: "A condition in time with no anchor is refused" (26 November): "Yes, condition is missing, it should be refused"; "Whose place counts" (26 November): "I think you are right. It is worth turning it into a principle. Protect the unknown party". The lead's reading on G1.4, reaching it (section 6); "given beside the Terms' answer and never in its place", the lead's reading C31/F8 (section 6.14).
+**5.13.5** (G13.4, changes). *What changed*: draft 25's "Only where the agreement names none does each reader accept the anchoring it chooses" goes; a reader's own anchoring, "whether or not the agreement names any, gives an answer only as that reader's, named so, given beside the Terms' answer and never in its place: it never gives the Terms' own answer, never puts Terms in force, and never makes an update late". *The exchanges*: "A condition in time with no anchor is refused" (26 November): "Yes, condition is missing, it should be refused"; "Whose place counts" (26 November): "I think you are right. It is worth turning it into a principle. Protect the unknown party". The lead's reading on G1.4, reaching it (section 6); "given beside the Terms' answer and never in its place" (as before the clean pass), the lead's reading C31/F8 (section 6.14).
 
 **Wave five, the readings carried** (P1's edits, and P2's in encoding 3; every row the MOR lead's, `docs/lead/notes/2026-11-27-draft-26-readings.md`, in full in section 6.14). One line for each row, under the rule it shaped first:
 
@@ -631,7 +1446,7 @@ No rule of §5.11 changed: G11.1, G11.2, G11.3, G11.4(e), G11.6(a), G11.6(b), G1
 - **F19 (§1 against §5.8)**: "§1 stands with one word: no rule needs a particular server to remain *for the agreement to be left*; a dead keeper is left by a version every needed signer signs." *Shaped*: §1 (P1-2). *Its last clause withdrawn* (P5, after his 22:36 and 22:39): §1 now reads "an agreement whose keepers fall silent stays where they left it, and what its parties do next is a new agreement (5.8.3)".
 - **F18 (where the principle is written)**: "In the introduction, stated; applied by the rules; the companion carries the reasoning." *Shaped*: §0 (P1-1).
 - **C8, C35, C34 (key 8's form; sorted; key 9)**: "One form, always a list, sorted, each once; key 9 (the clock) kept, 32 bytes." *Shaped*: encoding 3, section 4 (key 8), E18 and E6 (P2).
-- **C36, C45, F14 (a set's value: fields, label, joining, empty set)**: "No grammar field holds a set's value for now; a cMIP's parameters may. The label, the joining and the empty set are encoding 3's, fixed by the codemeister's proposal and written in encoding 3 before any vector; until written, no verifier conforms to `SPEC_DRAFT_26` on a set." *Shaped*: encoding 3, section 3 ("The set of acts", "Before any vector") and section 11, items 1, 2 and 4 (P2).
+- **C36, C45, F14 (a set's value: fields, label, joining, empty set)**: "No grammar field holds a set's value for now; a cMIP's parameters may. The label, the joining and the empty set are encoding 3's, fixed by the codemeister's proposal and written in encoding 3 before any vector; until written, no verifier conforms to `SPEC_DRAFT_26` on a set." *Shaped*: encoding 3, section 3 ("The set of acts" (as before the clean pass), "Before any vector") and section 11, items 1, 2 and 4 (P2).
 - **C33, F15 (which spec hashes are `TEXT`)**: "Every Text draft, listed in encoding 3; after the Development change, the words act is named by id and the list goes." *Shaped*: encoding 3, E25 (`TEXT`) and section 11, item 10 (P2).
 - **C44 (K1's input)**: "The act id of the words." *Shaped*: encoding 3, E8 (P2); §6's K1 row already gives the act id.
 
@@ -749,7 +1564,7 @@ Every row of the settled note is the lead's reading. Those draft 26 rests on, wi
 
 1. "Item 9: a known party who assents to both rival updates forks her own line (5.7.2), and in a fork neither tip takes effect ("A fork is a fork", 27 November; draft 25's G12.2, both tips stop). Neither assent counts for either gate until her line is resolved, by a resolving act in her line as §5.12 says. The lead's reading, marked so; it keeps one signer from putting two rivals through the gate." *Shaped*: 5.5.5(a), 5.7.2 (M10's edit (a)); scenarios 8.4 and 8.7. *The other reading* (M7's rows to check, 4, the question the reading answers: "5.12.3 spares an assent to a tip of Terms, but not an assent that is also a tip of its signer's line. Whether such an assent still counts for whether the Terms tip was signed is not said"): 5.12.3's "one thing an assent to a tip still counts for" reaches it, each assent counting for whether its Terms tip was signed. The scribe's lean on it, not taken, is not recorded in the trace in its own words; read so, a verifier would answer **fork** of Terms where one known party's double assent puts two rivals through the gate, V1 staying in force; on the reading, neither rival passes the gate on her assent, and the fork is in her line alone (scenario 8.7).
 2. "Edit (f): the holder is read at the act the contest cites: a contest names the original envelope and the act of its chain it relies on, and the holder is read there, not from the contested Terms. The lead's reading." *Shaped*: 5.11.9 (M10's edit (b)). "The original envelope" is written there "its own envelope, whose baker's rights its signer holds", since draft 26's §3.3 gives "the original" to an update. Since rewritten by M11's edit (i), on the lead's reading of 15:34 (6.12, item 3): "a contest names an envelope, whose baker's rights its signer holds, and the act of that envelope's chain it relies on (5.13.2), and the holder is read at that act of the envelope the contest names". *The other reading* (M7's edit (f), and M7's rows to check, 9): the holder read at the act the contested Terms cite (their `envelope_at`), which names an act of their envelope, not the baker's.
-3. "M7's rows: 5.5.4(c) reads "nothing built on L counts: a late update is no tip and gives no previous" (own words, no pointer); the colon in 5.5.1(b) goes so the two parts read for every Terms; 5.11.6 and 5.11.7 each their heading; 5.10.8 adds "where the version names no clock, no term in time can be read from it (5.8.6)"; the one-fault list under its own heading, §4.4. 5.12.4 and §7's sixth value: keep, marked added by M7, to check." *Shaped*: 5.5.4(c), 5.5.1(b), 5.11.6, 5.10.8, §4.4 (M10's edits (c) to (g)); 5.12.4's added clause and §7's "How far a verifier follows" stand, still marked added by M7, to check, in the trace. *The other reading*: for 5.5.1(b), the pin's two parts read only where keepers are named (M7's "for earlier words", 2): for Terms naming no keeper, an update would then be pinned with no order shown against its rivals; on the reading, every update's pin has both parts. The other rows change no answer of a verifier: they are words and headings (the scribe's reading).
+3. "M7's rows: 5.5.4(c) reads "nothing built on L counts: a late update is no tip and gives no previous" (own words, no pointer); the colon in 5.5.1(b) goes so the two parts read for every Terms; 5.11.6 and 5.11.7 each their heading; 5.10.8 adds "where the version names no clock, no term in time can be read from it (5.8.6)"; the one-fault list under its own heading, §4.4. 5.12.4 and §7's sixth value: keep, marked added by M7, to check." *Shaped*: 5.5.4(c), 5.5.1(b), 5.11.6, 5.10.8, §4.4 (M10's edits (c) to (g)); 5.12.4's added clause and §7's "How far a verifier follows" (as before the clean pass) stand, still marked added by M7, to check, in the trace. *The other reading*: for 5.5.1(b), the pin's two parts read only where keepers are named (M7's "for earlier words", 2): for Terms naming no keeper, an update would then be pinned with no order shown against its rivals; on the reading, every update's pin has both parts. The other rows change no answer of a verifier: they are words and headings (the scribe's reading).
 
 ### 6.11 The reading of 14:59, on M8 and M9
 
@@ -826,7 +1641,7 @@ Every row of the settled note is the lead's reading. Those draft 26 rests on, wi
 
 - **C1, S (the signer among the authors)**: "The signer is the first author whether or not listed; `authors` names the others; no Terms are invalid for leaving the signer out." *Rests on*: "The signer of a Terms act is an author" (16:50): "by default". *Shaped*: 5.3.1 (P1-16), §3.2 **Author** (P1-4), §4.2 `authors` (P1-12), §4.4 case 5 (P1-13); encoding 3, E13 and section 9, step 7.4 (P2).
 - **C16, F11 (the act `body` names, held and unreadable, or not held)**: "Unchecked, with a note of what is lacking; several acts checked together, the note names each." *Rests on*: "Missing act is always I don't know". *Shaped*: 5.2.2 (P1-15); encoding 3, E25 (P2).
-- **C36, C45, F14 (a set's value: fields, label, joining, empty set)**: "No grammar field holds a set's value for now; a cMIP's parameters may. The label, the joining and the empty set are encoding 3's, fixed by the codemeister's proposal and written in encoding 3 before any vector; until written, no verifier conforms to `SPEC_DRAFT_26` on a set." *Rests on*: "One way to name a set of acts". *Shaped*: encoding 3, section 3 ("The set of acts", "Before any vector") and section 11, items 1, 2 and 4 (P2). *The other reading* (P1 could not carry it into draft 26's words; P2 carried it into encoding 3): a field of §4.2 or §4.3 taking the set form (draft 26's §7 lists it open); the label and the joining picked now, in encoding 3 (its reading (a), the ids concatenated, or (b), a CBOR array).
+- **C36, C45, F14 (a set's value: fields, label, joining, empty set)**: "No grammar field holds a set's value for now; a cMIP's parameters may. The label, the joining and the empty set are encoding 3's, fixed by the codemeister's proposal and written in encoding 3 before any vector; until written, no verifier conforms to `SPEC_DRAFT_26` on a set." *Rests on*: "One way to name a set of acts". *Shaped*: encoding 3, section 3 ("The set of acts" (as before the clean pass), "Before any vector") and section 11, items 1, 2 and 4 (P2). *The other reading* (P1 could not carry it into draft 26's words; P2 carried it into encoding 3): a field of §4.2 or §4.3 taking the set form (draft 26's §7 lists it open); the label and the joining picked now, in encoding 3 (its reading (a), the ids concatenated, or (b), a CBOR array).
 - **C33, F15 (which spec hashes are `TEXT`)**: "Every Text draft, listed in encoding 3; after the Development change, the words act is named by id and the list goes." *Rests on*: "The words of Terms are a Text act"; "A specification is a Text act". *Shaped*: encoding 3, E25 (`TEXT`) and section 11, item 10 (P2). *The other reading* (P1 could not carry it into draft 26's words; P2 carried it into encoding 3): Text draft 11's hash alone, since draft 26's §2 names "Text, draft 11"; an act under an earlier Text draft would then be no Text act, and Terms naming one **invalid** (5.2.2).
 - **C21, C22 (a cMIP's declared needs; a cMIP not held)**: "Declared in the cMIP's own published text, in the form Development fixes; read by the grammar verifier from that act; a cMIP not held leaves 5.8.6 unchecked." *Rests on*: "A condition in time with no anchor is refused"; "A specification is a Text act". *Shaped*: 5.8.6 (P1-38), §6 opening (P1-53), §7 (P1-54); encoding 3, section 9, step 7.7, and section 11, item 11 (P2).
 - **C44 (K1's input)**: "The act id of the words." *Rests on*: "The words of Terms are a Text act". *Shaped*: encoding 3, E8 (P2); §6's K1 row already gives the act id. *The other reading* (P1 could not carry it into draft 26's words; P2 carried it into encoding 3): K1 given the words (the Text act's content) rather than its act id; draft 26's K1 row already gives the act id, so no answer changes (the scribe's reading).
@@ -1193,47 +2008,49 @@ Draft 26's keeper costs one more thing, said by none of these: Terms that name k
 
 **In plain words.** Each scenario is a short story told in acts, in the order they are signed, with what a verifier answers under draft 26 as P8 left it, and which rule gives it. P8 rewrote all thirty-nine on the model of 28 November: an agreement has no versions; it lives until its ending condition is met; any change is that end and a new agreement whose Terms may carry a closing pointer; a keeper is the stated where of the agreement's acts, and gives no order. Where a scenario's people remain, it is told again as the model's case; where only the old mechanism was tested (a replacement, its gate and pin, lateness, a fork of Terms, a keeper's record), it says so, and tests what the model leaves of it. The scenarios as P7 left them are kept in section 11.7, unchanged.
 
-Each scenario names, after its answers: **Runs on**, the cMIPs its answers rest on, by socket, a stand-in by the name the freeze test suite v38 gives it (`spec/03-MOR-freeze-test-suite-v38.md`, Core components, "Stand-ins", on branch `claude/freeze-suite-v38-rewrite-n7xipv`), or "a test cMIP" where v38 names none (each listed in the report, "What waits on the codemeister"); each answer that is an agreement's doing is that cMIP's, and without it **unchecked** (§6, its opening); and **Beneath**, the grammar's guarantees it tests whatever the cMIPs say: who signed, what names what, a fork, the stated where, an anchoring, the unknown party's protection (the MOR lead's reading of 13:58 in the ledger's "Shares and how they move are the cMIPs'", to check). Where a step of v38 tells the same case, it is named. *P9*: a closing pointer counts once the Terms that carry it are in force (5.5.4; the MOR lead's answer 3 of 17:20, to check): in each scenario below, Terms that carry a pointer are read as in force and pinned, unless the scenario says otherwise (8.6). A **valid** or **not valid** names what it was checked under: the cMIP in K4, or the default of 5.5.2(e) (§3.6, **Valid**). *Abbreviations*: T1, T2 are Terms acts, each its own agreement; A(x, T) an assent of x to T; CS a counter signature; CP(T1) a closing pointer naming T1; R a Statement of kind `resolve`.
+Each scenario names, after its answers: **Runs on**, the cMIPs its answers rest on, by socket, a stand-in by the name the freeze test suite v38 gives it (`spec/03-MOR-freeze-test-suite-v38.md`, Core components, "Stand-ins", on branch `claude/freeze-suite-v38-rewrite-n7xipv`), or "a test cMIP" where v38 names none (each listed in the report, "What waits on the codemeister"); each answer that is an agreement's doing is that cMIP's, and without it **unchecked** (§6, its opening); and **Beneath**, the grammar's guarantees it tests whatever the cMIPs say: who signed, what names what, a fork, the stated where, an anchoring, the unknown party's protection (the MOR lead's reading of 13:58 in the ledger's "Shares and how they move are the cMIPs'", to check). Where a step of v38 tells the same case, it is named. *P9*: a closing pointer counts once the Terms that carry it are complete (5.5.4; the MOR lead's answer 3 of 17:20, to check): in each scenario below, Terms that carry a pointer are read as complete, unless the scenario says otherwise (8.6). A **valid** or **not valid** names what it was checked under: the cMIP in K4, or the default of 5.5.2(e) (§3.6, **Valid**). *Abbreviations*: T1, T2 are Terms acts, each its own agreement; A(x, T) an assent of x to T; CS a counter signature; CP(T1) a closing pointer naming T1; R a Statement of kind `resolve`.
+
+*The clean pass (P11)*: each answer word brought along to draft 26 as the clean pass left it, the scenarios kept as scenarios. "In force" is read as the core now answers it: Terms **complete** (5.4.1: the check under their completion socket, K2, or the default, answers **valid**), anchored where they state a clock (5.8.5), and not ended (5.5.3); the pin is gone, and an answer that rested on it rests now on the completion alone; a filling, a completion, an act under a power and an act at enough keepers are answered **valid** or **not valid**, naming the cMIP or the default (§3.6, *A task's output*); `in_force` reads `completion`. Rule numbers that left the text (among them 5.1.3, 5.1.4, 5.4.2, 5.4.4, 5.5.6, 5.6.2, 5.6.5, 5.6.6, 5.10.5, 5.10.8, §5.11, 5.12.7, 5.13.5) are cited as before the clean pass; where each went is in "What left the core on 29 November, and where it went". A scenario whose case was the pin's, or §5.11's, keeps its acts, and its answer on that point is as before the clean pass.
 
 ### 8.1 Ana, Ben and Carla: a withdrawal against the completing assent
 
-*Acts*: (1) T1: parties Ana, Ben and Carla, each named as a signer; author Ana; no `in_force`; no keeper. (2) A(Carla, T1). (3) A(Ben, T1), naming none of Carla's acts. (4) CS(Carla), `terms` T1, its `previous` naming (2); it names nothing of Ben's.
-*Answers*: the default of 5.4.1 asks an assent in each name; Ana's is T1 itself (§4.3). Nothing orders (3) against (4): neither is shown after the other. Counting every act held but those shown after the CS, T1 would not come into force; with every act counted, it would: **fork** between the CS and T1's coming into force (5.4.5, "The order"). T1 is not in force while it stands. It is resolved only by a resolve under a power to resolve T1 gives (5.12.4); T1 gives none, so the fork stands (5.12.7). *Unchanged by the model*: 5.4.5 never rested on a replacement; its "late" is now "comes after the completion".
-*Runs on*: none: `in_force` and `powers` are empty, and the default is the grammar's (5.4.1). *Beneath*: who signed (three names, Ana's by her Terms act); what names what (no knot orders (3) and (4)); a fork.
+*Acts*: (1) T1: parties Ana, Ben and Carla, each named as a signer; author Ana; no `completion`; no keeper. (2) A(Carla, T1). (3) A(Ben, T1), naming none of Carla's acts. (4) CS(Carla), `terms` T1, its `previous` naming (2); it names nothing of Ben's.
+*Answers*: the default of 5.4.1 asks an assent in each name; Ana's is T1 itself (§4.3). Nothing orders (3) against (4): neither is shown after the other. Counting every act held but those shown after the CS, T1 would not be complete; with every act counted, it would: **fork** between the CS and T1's completion (5.4.5, "The order"). T1 is not complete while it stands. It is resolved only by a resolve under a power to resolve T1 gives (5.12.4); T1 gives none, so the fork stands (5.12.7). *Unchanged by the model*: 5.4.5 never rested on a replacement; its "late" is now "comes after the completion".
+*Runs on*: none: `completion` and `powers` are empty, and the default is the grammar's (5.4.1). *Beneath*: who signed (three names, Ana's by her Terms act); what names what (no knot orders (3) and (4)); a fork.
 
 ### 8.2 Ana's month
 
-*The old case*: S's version 2 dropped Ana's role and named another clock; her month still ran on version 1's clock. *On the model*: there is no version 2. *Acts*: (1) T1, an offer by the seller S: S named as a signer and author; a role R (sort fits, its `what`, its K5 cMIP); `in_force` (5.4.2); clock C; words giving a buyer one month. (2) Acts that put T1 in force and pin it (5.4.1); T1 anchored to C (5.8.5). (3) A(Ana, T1), earning a filling of R. (4) S signs T2, carrying CP(T1), naming clock C2 and no role.
-*Answers*: T2's pointer: T1's ending condition is empty, so the default asks every known party, S alone: **valid**, checked under the default of 5.5.2(e), named so, "by default" (5.5.2(e)); T1 is **ended** (5.5.3) and is not dissolved while Ana's month is open (5.5.3): her filling **shown**, T1 named (5.10.2, 5.10.7). How long it applies is K1's answer on T1, counted on C, per clock, never on C2 (5.8.5, 5.10.8). Once T1 is ended: R takes no new identities, whatever its K5 cMIP answers; no new assent through a spot counts (5.5.3, 5.10.5). T2 reaches nothing of Ana's (5.10.6).
+*The old case*: S's version 2 dropped Ana's role and named another clock; her month still ran on version 1's clock. *On the model*: there is no version 2. *Acts*: (1) T1, an offer by the seller S: S named as a signer and author; a role R (sort fits, its `what`, its K5 cMIP); `completion` (5.4.2); clock C; words giving a buyer one month. (2) Acts that complete T1 (5.4.1); T1 anchored to C (5.8.5). (3) A(Ana, T1), earning a filling of R. (4) S signs T2, carrying CP(T1), naming clock C2 and no role.
+*Answers*: T2's pointer: T1's ending condition is empty, so the default asks every known party, S alone: **valid**, checked under the default of 5.5.2(e), named so, "by default" (5.5.2(e)); T1 is **ended** (5.5.3) and is not dissolved while Ana's month is open (5.5.3): her filling **valid**, checked under its K5 cMIP,, T1 named (5.10.2, 5.10.7). How long it applies is K1's answer on T1, counted on C, per clock, never on C2 (5.8.5, 5.10.8). Once T1 is ended: R takes no new identities, whatever its K5 cMIP answers; no new assent through a spot counts (5.5.3, 5.10.5). T2 reaches nothing of Ana's (5.10.6).
 *Runs on*: R's K5 cMIP (a test cMIP); `stand-in: words of sale`, K1, for what a month buys and whether it still applies; `stand-in: open obligation check`, for whether the obligation to her is open. *Beneath*: the unknown party's protection (no later act reaches her filling); an anchoring (her month on T1's clock); who signed (S alone meets the default). *v38*: 7.10.
 
 ### 8.3 Version 3 naming version 1
 
-*The old case*: a version 3 naming version 1 after version 2 replaced it, late by the makers' own lines. *On the model*: two endings of one agreement. *Acts*: (1) T1, in force and pinned, parties Ana and Ben. (2) T2, carrying CP(T1), signed by Ana and Ben. (3) Later Statements of Ana and Ben in T2, each naming T2's assents. (4) T3, carrying CP(T1); A(Ana, T3) and A(Ben, T3), each naming in `relies_on` their act of (3).
-*Answers*: T2's pointer meets T1's default (both known parties): **valid**, checked under the default of 5.5.2(e), named so, "by default" (5.5.2(e)). T3's pointer is shown after acts enough for T2's to meet it (the knots of (4) to (3) to (2)): T2's ends T1, and T3's closes nothing (5.5.5). T3 is in force among Ana and Ben, each bound by T2 and T3 (5.5.4). No answer "late": it is no longer draft 26's (the report, "What P8 changed"). *Mechanism dropped*: lateness against the gate.
+*The old case*: a version 3 naming version 1 after version 2 replaced it, late by the makers' own lines. *On the model*: two endings of one agreement. *Acts*: (1) T1, complete, parties Ana and Ben. (2) T2, carrying CP(T1), signed by Ana and Ben. (3) Later Statements of Ana and Ben in T2, each naming T2's assents. (4) T3, carrying CP(T1); A(Ana, T3) and A(Ben, T3), each naming in `relies_on` their act of (3).
+*Answers*: T2's pointer meets T1's default (both known parties): **valid**, checked under the default of 5.5.2(e), named so, "by default" (5.5.2(e)). T3's pointer is shown after acts enough for T2's to meet it (the knots of (4) to (3) to (2)): T2's ends T1, and T3's closes nothing (5.5.5). T3 is complete among Ana and Ben, each bound by T2 and T3 (5.5.4). No answer "late": it is no longer draft 26's (the report, "What P8 changed"). *Mechanism dropped*: lateness against the gate.
 *Runs on*: none: the default ending condition is the grammar's. *Beneath*: what names what (the knots order the two pointers); who signed. *v38*: 3.9w, 3.9ac.
 
 ### 8.4 Two keepers that disagree
 
-*The old case*: K1 and K2 gave two orders for two rival updates. *On the model*: keepers give no order (5.8.4). *Acts*: (1) T1 in force, naming keepers K1 and K2, nothing beside them, and an ending condition by any two of three known parties (Ana, Ben, Carla). (2) T2 carrying CP(T1), with A(Ana, T2) and A(Ben, T2). (3) T3 carrying CP(T1), with A(Carla, T3) and A(Ben, T3); neither names the other. (4) K1 and K2 each hold (2) and (3).
-*Answers*: each pointer meets T1's condition, checked under `stand-in: ending by two of three signatures`: two endings, neither shown after the other: **fork** (5.5.5). Nothing a keeper holds orders them (5.8.4): T1 stays in force until a resolve under a power to resolve T1 gives settles it (5.12.4); T1 gives none: it stands. T2 and T3 are each in force among their own signers while the fork stands (5.5.4, 5.12.3). Where K2 does not hold (3): (3) is not at the stated where of T3 only if T3 names K2; T1's where does not decide T3's acts (5.8.2, 5.5.4).
+*The old case*: K1 and K2 gave two orders for two rival updates. *On the model*: keepers give no order (5.8.4). *Acts*: (1) T1 complete, naming keepers K1 and K2, nothing beside them, and an ending condition by any two of three known parties (Ana, Ben, Carla). (2) T2 carrying CP(T1), with A(Ana, T2) and A(Ben, T2). (3) T3 carrying CP(T1), with A(Carla, T3) and A(Ben, T3); neither names the other. (4) K1 and K2 each hold (2) and (3).
+*Answers*: each pointer meets T1's condition, checked under `stand-in: ending by two of three signatures`: two endings, neither shown after the other: **fork** (5.5.5). Nothing a keeper holds orders them (5.8.4): T1 is not ended until a resolve under a power to resolve T1 gives settles it (5.12.4); T1 gives none: it stands. T2 and T3 are each complete among their own signers while the fork stands (5.5.4, 5.12.3). Where K2 does not hold (3): (3) is not at the stated where of T3 only if T3 names K2; T1's where does not decide T3's acts (5.8.2, 5.5.4).
 *Runs on*: `stand-in: ending by two of three signatures`, K4; `stand-in: fork resolver`, K3 of sort `resolves`, in the variant that names one. *Beneath*: a fork; the stated where (both keepers hold both); who signed. *v38*: 1.7a, 3.3.
 
 ### 8.5 The silent signer
 
 *Acts*: (1) T1, Ana, Ben and Carla named as signers, no keeper. (2) A(Ana, T1), A(Ben, T1), A(Carla, T1), Ana's being T1 itself. (3) Later Statements of Ana and of Ben within T1, each naming its own assent and the other two. (4) Nothing more from Carla.
-*Answers*: T1 has come into force, but the pin asks each counted name for a later act shown after every one of the assents: Carla has none: **not shown** as in force, no order shown (5.4.1). A counter signature by Carla, unordered against the completion, would be a fork (5.4.5). *Unchanged by the model*, but for one thing: with keepers named, the keepers no longer pin (5.8.4); knots always do (the report, "What needs a choice").
+*Answers*: T1 has be complete, but the pin asks each counted name for a later act shown after every one of the assents: Carla has none: **not shown** as complete, no order shown (5.4.1). A counter signature by Carla, unordered against the completion, would be a fork (5.4.5). *Unchanged by the model*, but for one thing: with keepers named, the keepers no longer pin (5.8.4); knots always do (the report, "What needs a choice").
 *Runs on*: none. *Beneath*: what names what; who signed.
 
 ### 8.6 The stall
 
-*The old case*: an update pinned through an act not held. *On the model*: an ending through an act not held. *Acts*: (1) T1 in force, Ana and Ben, no keeper. (2) T2 carrying CP(T1); A(Ben, T2) names in `previous` an act the verifier does not hold. (3) A Statement of Ana's in T1 made after (2), whose order against (2) runs through the act not held.
-*Answers*: T2's pointer counts once T2 is in force (5.5.4): no later act of Ben's in T2 is held, so T2 is **not shown** as in force (5.4.1), and T1 **not shown** as ended. Once T2 is pinned, its pointer meets T1's default: **valid**, checked under the default of 5.5.2(e), named so, "by default" (5.5.2(e)); T1 ended. Whether (3) came before the ending needs the act not held: **unchecked** (5.13.3; 5.6.4), never a yes and never a no. Ben's line in T2 is **unchecked** before his assent (5.7.1); a signer's line starts afresh in T2, so it names nothing of T1 (5.7.1).
+*The old case*: an update pinned through an act not held. *On the model*: an ending through an act not held. *Acts*: (1) T1 complete, Ana and Ben, no keeper. (2) T2 carrying CP(T1); A(Ben, T2) names in `previous` an act the verifier does not hold. (3) A Statement of Ana's in T1 made after (2), whose order against (2) runs through the act not held.
+*Answers*: T2's pointer counts once T2 is complete (5.5.4): no later act of Ben's in T2 is held, so T2 is **not shown** as complete (5.4.1), and T1 **not shown** as ended. Once T2 is pinned, its pointer meets T1's default: **valid**, checked under the default of 5.5.2(e), named so, "by default" (5.5.2(e)); T1 ended. Whether (3) came before the ending needs the act not held: **unchecked** (5.13.3; 5.6.4), never a yes and never a no. Ben's line in T2 is **unchecked** before his assent (5.7.1); a signer's line starts afresh in T2, so it names nothing of T1 (5.7.1).
 *Runs on*: none. *Beneath*: what names what (a missing act stays unchecked).
 
 ### 8.7 The double assent
 
-*Acts*: (1) T1 in force, known parties Ana, Ben and Carla, no keeper, an ending condition by any two of three (its cMIP held). (2) T2 carrying CP(T1); A(Ben, T2). (3) T3 carrying CP(T1); A(Carla, T3). (4) A(Ana, T2) and A(Ana, T3).
+*Acts*: (1) T1 complete, known parties Ana, Ben and Carla, no keeper, an ending condition by any two of three (its cMIP held). (2) T2 carrying CP(T1); A(Ben, T2). (3) T3 carrying CP(T1); A(Carla, T3). (4) A(Ana, T2) and A(Ana, T3).
 *Answers*: Ana's two assents are in two agreements, each her first act there (5.7.1): no fork of her line. Each pointer meets T1's condition, checked under `stand-in: ending by two of three signatures` (Ana and Ben; Ana and Carla), neither shown after the other: two endings, **fork** (5.5.5). *The old case changed*: the fork was of Ana's line and her resolve settled it; now her line starts afresh in each agreement (the MOR lead's reading B3), and only a resolve under a power to resolve T1 gives settles the fork of endings (5.12.4). With none, it stands.
 *Runs on*: `stand-in: ending by two of three signatures`, K4; `stand-in: fork resolver`, in a variant. *Beneath*: a fork; who signed; what names what. *v38*: 3.9ab.
 
@@ -1249,7 +2066,7 @@ Each scenario names, after its answers: **Runs on**, the cMIPs its answers rest 
 
 ### 8.10 Line 7: a buyer's assent to a replaced version, two vectors
 
-*On the model*: a buyer's assent to an agreement since ended. *Acts*: T2, an offer with a role, in force; A(Ana, T2), earning a filling; T3, in force, carrying CP(T2), meeting its ending condition; then A(Bea, T2), through the spot. (1) *With the K5 cMIP held*: Ana's filling **shown**, T2 named, as one earned under Terms since ended (5.4.3, 5.10.2); Bea's assent counts for nothing: T2 is ended, and no new assent through a spot counts (5.5.3); R takes no new identities, whatever its K5 cMIP answers (5.10.5). (2) *Without it*: Ana's filling **unchecked** (5.10.2, §3.6). A payment Bea made naming T2 is read under T2's words (5.5.3).
+*On the model*: a buyer's assent to an agreement since ended. *Acts*: T2, an offer with a role, complete; A(Ana, T2), earning a filling; T3, complete, carrying CP(T2), meeting its ending condition; then A(Bea, T2), through the spot. (1) *With the K5 cMIP held*: Ana's filling **valid**, checked under its K5 cMIP,, T2 named, as one earned under Terms since ended (5.4.3, 5.10.2); Bea's assent counts for nothing: T2 is ended, and no new assent through a spot counts (5.5.3); R takes no new identities, whatever its K5 cMIP answers (5.10.5). (2) *Without it*: Ana's filling **unchecked** (5.10.2, §3.6). A payment Bea made naming T2 is read under T2's words (5.5.3).
 *Runs on*: R's K5 cMIP (a test cMIP); `stand-in: words of sale`, for Bea's payment. *Beneath*: the unknown party's protection; who signed. *v38*: 2.7.
 
 ### 8.11 Line 8: protect the unknown parties, three vectors
@@ -1269,12 +2086,12 @@ Each scenario names, after its answers: **Runs on**, the cMIPs its answers rest 
 
 ### 8.14 Line 16: the set of acts, five vectors
 
-*Unchanged by the model* (§4.1). (1) Two ids in either order: one value (§4.1: "the ids sorted, repeats dropped, and hashed with a label for a set of acts"). (2) One id twice: the same value as once. (3) The empty set: the label and no members. (4) A set's value in a field: no knot by itself (§4.1). (5) The acts it was computed from, named in a field of an act held: knots (§4.1, 5.13.1). Bytes and label: encoding 3, open.
+*Unchanged by the model* (§4.1). (1) Two ids in either order: one value (§4.1: "the ids sorted, repeats dropped, and hashed with a label for a set of acts" (as before the clean pass)). (2) One id twice: the same value as once. (3) The empty set: the label and no members. (4) A set's value in a field: no knot by itself (§4.1). (5) The acts it was computed from, named in a field of an act held: knots (§4.1, 5.13.1). Bytes and label: encoding 3, open.
 *Runs on*: none. *Beneath*: what names what.
 
 ### 8.15 Line 18: one gate for an update, three vectors
 
-*The old case*: an update's own `in_force` left unread, valid but not in force until pinned. *On the model*: there is no update, and the case goes; what stays is an ending's one answer. (1) A closing pointer, its Terms in force (5.5.4), whose signatures the core checks under the named ending condition: **valid**, naming that cMIP; T1 **ended**; nothing more is asked of its signatures, and no power is read (5.5.2(d)). (2) The same condition answering not valid: **not valid**, naming the cMIP it was checked under, with its ground; T1 goes on, and T2 is in force among its signers (5.5.2(c), 5.5.4). (3) The condition's cMIP not held: whether T1 is ended **unchecked** (5.5.2(g)). *Mechanism dropped*: the gate and pin of a replacement, and the `in_force` of an update.
+*The old case*: an update's own `completion` left unread, valid but not complete until pinned. *On the model*: there is no update, and the case goes; what stays is an ending's one answer. (1) A closing pointer, its Terms complete (5.5.4), whose signatures the core checks under the named ending condition: **valid**, naming that cMIP; T1 **ended**; nothing more is asked of its signatures, and no power is read (5.5.2(d)). (2) The same condition answering not valid: **not valid**, naming the cMIP it was checked under, with its ground; T1 goes on, and T2 is complete among its signers (5.5.2(c), 5.5.4). (3) The condition's cMIP not held: whether T1 is ended **unchecked** (5.5.2(g)). *Mechanism dropped*: the gate and pin of a replacement, and the `completion` of an update.
 *Runs on*: K4 (`stand-in: ending by two of three signatures`). *Beneath*: who signed.
 
 ### 8.16 Line 19: the words of Terms, two vectors
@@ -1285,25 +2102,25 @@ Each scenario names, after its answers: **Runs on**, the cMIPs its answers rest 
 ### 8.17 M4's blind reader: one keeper, a buyer, a late version 3
 
 *On the model*: one keeper, a buyer, two closing pointers. *Acts*: T1 signed by two known parties, naming keeper K and no ending condition, a buyer having filled a role under it; T2 carrying CP(T1), signed by the two known parties, at K; T3 carrying CP(T1), signed by them, shown by knots after T2's assents.
-*Answers*: T2's pointer ends T1: **valid**, checked under the default of 5.5.2(e), named so, "by default" (5.5.2(e)); T3's closes nothing (5.5.5); T3 is in force among its signers (5.5.4). Where T2 is kept matters not for T1's ending: the pointer closes wherever its Terms are kept (5.5.4). The buyer's filling stands under T1 (5.10.6), T1 ended and not dissolved while it is open (5.5.3). K's holding T3 later than T2 orders nothing (5.8.4).
+*Answers*: T2's pointer ends T1: **valid**, checked under the default of 5.5.2(e), named so, "by default" (5.5.2(e)); T3's closes nothing (5.5.5); T3 is complete among its signers (5.5.4). Where T2 is kept matters not for T1's ending: the pointer closes wherever its Terms are kept (5.5.4). The buyer's filling stands under T1 (5.10.6), T1 ended and not dissolved while it is open (5.5.3). K's holding T3 later than T2 orders nothing (5.8.4).
 *Runs on*: R's K5 cMIP (a test cMIP); `stand-in: open obligation check`. *Beneath*: what names what; the stated where; the unknown party's protection.
 
 ### 8.18 M5's blind reader: two keepers, a power, a month in the words
 
-*Acts*: Terms in force name two keepers and no clock; P gave A a power to sign for her; the two keepers hold different acts for the agreement; the words say "open for one month".
+*Acts*: Terms complete name two keepers and no clock; P gave A a power to sign for her; the two keepers hold different acts for the agreement; the words say "open for one month".
 *Answers*: an act at one keeper only is not at the stated where: **not shown** as an act of the agreement, the keeper that does not hold it named (5.8.3); keepers give no order (5.8.4). The month: the Terms name no clock, so no term in time is read from them, and these grammar rules give no answer about it (5.8.6); if a cMIP they name declares it needs a clock, the Terms are **invalid** (5.8.6). A's act for P binds P as 5.6.1(b) says.
 *Runs on*: P's power's K3 (a test cMIP); K9 empty (every keeper). *Beneath*: the stated where; an anchoring (none stated, none read); who signed.
 
 ### 8.19 M6's blind reader: Ana's month, her role dropped
 
 *On the model*: Ana's month, her agreement ended. *Acts*: T1 names a clock and is anchored to it; Ana fills a role under T1, whose words give her a month; the known parties sign T2 carrying CP(T1), meeting its ending condition, with no role; three weeks have passed on T1's clock.
-*Answers*: T1 **ended**; not **dissolved**: Ana's obligation is open, as K1 reads her month on T1's clock (5.5.3, 5.10.8); her filling **shown**, T1 named (5.10.2). Without K1's cMIP: whether it is open **unchecked**, and the dissolution **not shown** (5.5.3).
+*Answers*: T1 **ended**; not **dissolved**: Ana's obligation is open, as K1 reads her month on T1's clock (5.5.3, 5.10.8); her filling **valid**, checked under its K5 cMIP,, T1 named (5.10.2). Without K1's cMIP: whether it is open **unchecked**, and the dissolution **not shown** (5.5.3).
 *Runs on*: R's K5 cMIP (a test cMIP); `stand-in: words of sale`, K1; `stand-in: open obligation check`. *Beneath*: the unknown party's protection; an anchoring. *v38*: 7.10.
 
 ### 8.20 M7's blind reader: two rival updates, and a resolve Statement
 
-*On the model*: two endings, and a resolve under a power. *Acts*: T1 in force, no keeper, no ending condition, a power of sort `resolves` whose rule accepts a resolve one named known party signs; T2 and T3, each carrying CP(T1), each signed by every known party, neither naming the other; a buyer filled a role under T1 before; then R by the named party, within T1, under that power, naming T2's and T3's first acts in `resolves`, T2's in `continues`.
-*Answers*: before R: **fork** of endings (5.5.5). R: **shown**, naming 5.12.5, the power and its rule's answer, and the signer; the ending condition is not asked of it (5.12.5). T2's pointer ends T1; T3's is set aside and closes nothing; T3 stays in force among its signers (5.12.4, 5.5.4). The buyer's filling stands under T1 (5.10.6). *The old case changed*: a resolve by one known party in her own line no longer settles a fork of the agreement: a power to resolve does.
+*On the model*: two endings, and a resolve under a power. *Acts*: T1 complete, no keeper, no ending condition, a power of sort `resolves` whose rule accepts a resolve one named known party signs; T2 and T3, each carrying CP(T1), each signed by every known party, neither naming the other; a buyer filled a role under T1 before; then R by the named party, within T1, under that power, naming T2's and T3's first acts in `resolves`, T2's in `continues`.
+*Answers*: before R: **fork** of endings (5.5.5). R: **shown**, naming 5.12.5, the power and its rule's answer, and the signer; the ending condition is not asked of it (5.12.5). T2's pointer ends T1; T3's is set aside and closes nothing; T3 is not ended among its signers (5.12.4, 5.5.4). The buyer's filling stands under T1 (5.10.6). *The old case changed*: a resolve by one known party in her own line no longer settles a fork of the agreement: a power to resolve does.
 *Runs on*: `stand-in: fork resolver`, K3 of sort `resolves`; R's K5 cMIP (a test cMIP). *Beneath*: a fork; who signed; the unknown party's protection. *v38*: 1.7a, 3.9.
 
 ### 8.21 M8's blind reader: a Terms act the checker reads
@@ -1314,19 +2131,19 @@ Each scenario names, after its answers: **Runs on**, the cMIPs its answers rest 
 
 ### 8.22 Wave four, answer 1: two keepers, one not yet showing
 
-*Acts*: (1) T1 naming Ana and Ben as signers, keepers K1 and K2, nothing beside them, no `in_force`. (2) A(Ben, T1) and later Statements of each naming both assents. (3) K1 holds them all; K2 holds none.
-*Answers*: by default every keeper named must hold an act (5.8.3): **not shown** as acts of the agreement, K2 named as not holding them; T1 **not shown** as in force (5.4.1, 5.8.2). Where K2 cannot be reached: **unchecked**, with every act held that bears on them shown as evidence (5.8.3). *The old case changed*: no keeper's record; what K2 holds, not what it places.
+*Acts*: (1) T1 naming Ana and Ben as signers, keepers K1 and K2, nothing beside them, no `completion`. (2) A(Ben, T1) and later Statements of each naming both assents. (3) K1 holds them all; K2 holds none.
+*Answers*: by default every keeper named must hold an act (5.8.3): **not shown** as acts of the agreement, K2 named as not holding them; T1 **not shown** as complete (5.4.1, 5.8.2). Where K2 cannot be reached: **unchecked**, with every act held that bears on them shown as evidence (5.8.3). *The old case changed*: no keeper's record; what K2 holds, not what it places.
 *Runs on*: K9 empty (cross verification). *Beneath*: the stated where.
 
 ### 8.23 Wave four, answer 2: Dana, added by an update
 
-*On the model*: Dana, a party of a new agreement. *Acts*: (1) T1 in force, Ana and Ben, no ending condition, no keeper. (2) T2 carrying CP(T1), naming Ana, Ben and Dana as signers; A(Ana, T2), A(Ben, T2), A(Dana, T2). (3) T3 carrying CP(T2), with A(Ana, T3) and A(Ben, T3) only.
-*Answers*: T2's pointer meets T1's default (Ana and Ben): **valid**, checked under the default of 5.5.2(e), named so, "by default"; T1 ended (5.5.2(e)). Dana is a known party of T2 (§3.2). T3's pointer misses T2's default (Dana's signature): **not shown** as ending T2, naming the default, never not valid (5.5.2(e)); T2 goes on, and T3 is in force among Ana and Ben, each bound by both (5.5.4). *The old case kept*: a party added is a known party from then on; on the model, by a new agreement.
+*On the model*: Dana, a party of a new agreement. *Acts*: (1) T1 complete, Ana and Ben, no ending condition, no keeper. (2) T2 carrying CP(T1), naming Ana, Ben and Dana as signers; A(Ana, T2), A(Ben, T2), A(Dana, T2). (3) T3 carrying CP(T2), with A(Ana, T3) and A(Ben, T3) only.
+*Answers*: T2's pointer meets T1's default (Ana and Ben): **valid**, checked under the default of 5.5.2(e), named so, "by default"; T1 ended (5.5.2(e)). Dana is a known party of T2 (§3.2). T3's pointer misses T2's default (Dana's signature): **not shown** as ending T2, naming the default, never not valid (5.5.2(e)); T2 goes on, and T3 is complete among Ana and Ben, each bound by both (5.5.4). *The old case kept*: a party added is a known party from then on; on the model, by a new agreement.
 *Runs on*: none. *Beneath*: who signed. *v38*: 1.9b, 3.7w.
 
 ### 8.24 Wave four, answer 3: the wall of terms
 
-*Acts*: (1) T1, an offer: Ben as signer; a role R of sort received, its K5 cMIP; `in_force`; a clock C; words selling a month's access "renewed on the terms then current". (2) Ana fills R: A(Ana, T1). (3) Ben signs T2 carrying CP(T1), raising the price: **valid**, checked under the default of 5.5.2(e), named so, "by default"; T1 ended (5.5.2(e)). (4) The month ends on C. (5) In a variant, Ana assents to T2, a new filling under T2.
+*Acts*: (1) T1, an offer: Ben as signer; a role R of sort received, its K5 cMIP; `completion`; a clock C; words selling a month's access "renewed on the terms then current". (2) Ana fills R: A(Ana, T1). (3) Ben signs T2 carrying CP(T1), raising the price: **valid**, checked under the default of 5.5.2(e), named so, "by default"; T1 ended (5.5.2(e)). (4) The month ends on C. (5) In a variant, Ana assents to T2, a new filling under T2.
 *Answers*: Ana's month is read under T1 on C (5.10.8); nothing of T2 reaches her (5.10.6); the words "renewed on the terms then current" are read by K1, and the grammar acts on nothing from them. In (5), her new filling is under T2, by her own assent (5.10.7). T1 is dissolved once her month is delivered (5.5.3).
 *Runs on*: R's K5 cMIP (a test cMIP); `stand-in: words of sale`, K1; `stand-in: open obligation check`. *Beneath*: the unknown party's protection; an anchoring.
 
@@ -1338,49 +2155,49 @@ Each scenario names, after its answers: **Runs on**, the cMIPs its answers rest 
 
 ### 8.26 Wave four, answer 5: Ben signs for Ana
 
-*Acts*: (1) P, Terms in force signed by Ana and Ben, a power of sort `assent` whose rule says yes to Ben signing for Ana. (2) T1 naming Ana and Carla as signers. (3) Ben's assent to T1, `for` Ana, `under` P. (4) A(Carla, T1). Both pinned by knots (5.4.1).
-*Answers*: Ben's assent is Ana's signing (5.6.1(b), 5.6.2); T1 in force once pinned (5.4.1). In a variant, T1 carries CP(T0), an earlier agreement of Ana's and Carla's: Ben's assent signs that pointer for Ana, and counts toward T0's ending condition, unless P's rule says otherwise (5.6.2; the MOR lead's reading B11).
+*Acts*: (1) P, Terms complete signed by Ana and Ben, a power of sort `assent` whose rule says yes to Ben signing for Ana. (2) T1 naming Ana and Carla as signers. (3) Ben's assent to T1, `for` Ana, `under` P. (4) A(Carla, T1). Both pinned by knots (5.4.1).
+*Answers*: Ben's assent is Ana's signing (5.6.1(b), 5.6.2); T1 complete (5.4.1). In a variant, T1 carries CP(T0), an earlier agreement of Ana's and Carla's: Ben's assent signs that pointer for Ana, and counts toward T0's ending condition, unless P's rule says otherwise (5.6.2; the MOR lead's reading B11).
 *Runs on*: P's K3 (a test cMIP). *Beneath*: who signed. *v38*: 1.10.
 
 ### 8.27 Wave five, decision 1: the seller's power over Ana
 
-*Acts*: (1) T1, an offer by S: S a signer and author; a role R (sort received, its K5 cMIP); `in_force`; a power of sort `assent` whose rule says yes to S signing for any holder of R. No keeper. (2) T1 in force and pinned. (3) A(Ana, T1), earning a filling of R. (4) S signs an assent for Ana, `under` T1, to T2, a new agreement.
+*Acts*: (1) T1, an offer by S: S a signer and author; a role R (sort received, its K5 cMIP); `completion`; a power of sort `assent` whose rule says yes to S signing for any holder of R. No keeper. (2) T1 complete. (3) A(Ana, T1), earning a filling of R. (4) S signs an assent for Ana, `under` T1, to T2, a new agreement.
 *Answers*: the power is given by T1's known parties and binds only them; an assent that fills an unknown party's spot gives no power (5.6.1(b), 5.10.7): S's assent for Ana binds her in nothing, **not shown** as hers. *Unchanged by the model*.
 *Runs on*: the power's K3 (a test cMIP); R's K5 cMIP (a test cMIP). *Beneath*: the unknown party's protection; who signed.
 
 ### 8.28 Wave five, decision 3, read again after his 22:36: a dead keeper, then a new agreement
 
-*Acts*: (1) T1 in force, naming Ana, Ben and Carla as signers, keeper K, a role R, and an ending condition any two of the three meet. (2) Dana, an unknown party, fills R under T1, at K. (3) K dies. (4) Ana, Ben and Carla sign T2, carrying CP(T1), kept at keeper K′.
+*Acts*: (1) T1 complete, naming Ana, Ben and Carla as signers, keeper K, a role R, and an ending condition any two of the three meet. (2) Dana, an unknown party, fills R under T1, at K. (3) K dies. (4) Ana, Ben and Carla sign T2, carrying CP(T1), kept at keeper K′.
 *Answers*: T2's pointer meets T1's condition, checked under `stand-in: ending by two of three signatures`, wherever T2 is kept: the where T1 states is not asked for it (5.5.4): T1 **ended**. Dana's filling: K cannot be reached: whether it stands is **unchecked**, every act held that bears on it shown as evidence (5.10.6, 5.8.3); it stays bound by T1 for as long as its words say. Without the pointer, T2 is a new agreement beside T1, which goes on (5.5.4). *The old case changed*: the old agreement no longer stays where its keepers left it (as §1 had it before P8); the pointer closes it.
 *Runs on*: `stand-in: ending by two of three signatures`, K4; R's K5 cMIP (a test cMIP). *Beneath*: the stated where; who signed; the unknown party's protection. *v38*: 1.1, 1.10.
 
 ### 8.29 Wave five, decisions 1 and 2: a known party fills its own spot
 
-*Acts*: (1) T1, an offer by S, a signer and author; a role R; `in_force`. (2) T1 in force. (3) S assents again to T1, naming A(S, T1) in `previous`, in a way R's K5 cMIP reads as a proof.
+*Acts*: (1) T1, an offer by S, a signer and author; a role R; `completion`. (2) T1 complete. (3) S assents again to T1, naming A(S, T1) in `previous`, in a way R's K5 cMIP reads as a proof.
 *Answers*: S's filling is a known party's act (§3.2): no unknown party's; S stays a known party and among the default signers of an ending (5.5.2(e); the MOR lead's reading 4 of the sixth attack). *Unchanged by the model*.
 *Runs on*: R's K5 cMIP (a test cMIP). *Beneath*: who signed.
 
 ### 8.30 The lead's reading 1: which signers an update needs, under a named condition
 
-*On the model*: which signers an ending needs. *Acts*: (1) T1 in force, Ana, Ben and Carla, keeper K, an ending condition whose cMIP requires the signatures of Ana and Ben. (2) T2 carrying CP(T1); A(Ana, T2), A(Ben, T2), at T2's own keeper. (3) K holds nothing of T2.
+*On the model*: which signers an ending needs. *Acts*: (1) T1 complete, Ana, Ben and Carla, keeper K, an ending condition whose cMIP requires the signatures of Ana and Ben. (2) T2 carrying CP(T1); A(Ana, T2), A(Ben, T2), at T2's own keeper. (3) K holds nothing of T2.
 *Answers*: **valid** on Ana's and Ben's signatures, checked under the condition's cMIP, named (5.5.2(d)); Carla is bound by that ending as the scheme she agreed to says, and by nothing in T2 (5.6.1(c)). K's not holding T2 changes nothing: the pointer is an act of T2, at T2's where (5.5.4, 5.8.2). *The old case changed*: the old update needed T1's keeper to show it.
 *Runs on*: K4 (a test cMIP: Ana and Ben). *Beneath*: who signed; the stated where.
 
 ### 8.31 The lead's reading 2: a first version every party signs, keepers named
 
-*Acts*: (1) T1 naming Ana and Ben, keepers K1 and K2, no `in_force`. (2) A(Ben, T1). (3) A Statement of Ana's and one of Ben's in T1, each naming both assents. (4) K1 holds (1) to (3); K2 holds nothing.
-*Answers*: every keeper named must hold each act (5.8.3): **not shown** as acts of the agreement, K2 named; T1 **not shown** as in force. With a cMIP in K9 that asks one of two: the pin by knots of (3) shows the order, and T1 is **in force** (5.4.1, 5.8.3).
+*Acts*: (1) T1 naming Ana and Ben, keepers K1 and K2, no `completion`. (2) A(Ben, T1). (3) A Statement of Ana's and one of Ben's in T1, each naming both assents. (4) K1 holds (1) to (3); K2 holds nothing.
+*Answers*: every keeper named must hold each act (5.8.3): **not shown** as acts of the agreement, K2 named; T1 **not shown** as complete. With a cMIP in K9 that asks one of two: the pin by knots of (3) shows the order, and T1 is **valid** under its completion (K2), by default where the socket is empty (5.4.1, 5.8.3).
 *Runs on*: K9 empty; in the variant, a test cMIP (one of two). *Beneath*: the stated where; what names what.
 
 ### 8.32 The lead's reading 3: lateness by knots, with a keeper named
 
-*On the model*: two endings by knots, with a keeper named. *Acts*: (1) T1 in force, Ana and Ben, keeper K. (2) T2 carrying CP(T1), A(Ben, T2), later acts naming both. (3) T3 carrying CP(T1); A(Ana, T3) and A(Ben, T3) naming their acts of (2) in `relies_on`. (4) K is silent from (1) on.
+*On the model*: two endings by knots, with a keeper named. *Acts*: (1) T1 complete, Ana and Ben, keeper K. (2) T2 carrying CP(T1), A(Ben, T2), later acts naming both. (3) T3 carrying CP(T1); A(Ana, T3) and A(Ben, T3) naming their acts of (2) in `relies_on`. (4) K is silent from (1) on.
 *Answers*: the knots show T3's pointer after T2's: T2's ends T1, T3's closes nothing (5.5.5). K's silence orders nothing (5.8.4) and does not stop either pointer, which are acts of T2 and T3 (5.5.4). *The old case changed*: knots now order where keepers are named too.
 *Runs on*: none. *Beneath*: what names what; the stated where.
 
 ### 8.33 The lead's reading 4, his since 20:50: the author's Terms act is her assent
 
-*Unchanged by the model.* *Acts*: (1) Ana signs T1 naming Ana and Ben, no `in_force`, no keeper. (2) A(Ben, T1). (3) A Statement of Ana's naming A(Ben, T1); a later Statement of Ben's naming Ana's. *Answers*: Ana's assent is T1 itself (§4.3); T1 **in force**, pinned by (3) (5.4.1). Ana's next act names T1 in `previous` (§4.3).
+*Unchanged by the model.* *Acts*: (1) Ana signs T1 naming Ana and Ben, no `completion`, no keeper. (2) A(Ben, T1). (3) A Statement of Ana's naming A(Ben, T1); a later Statement of Ben's naming Ana's. *Answers*: Ana's assent is T1 itself (§4.3); T1 **valid** under its completion (K2), by default where the socket is empty (5.4.1). Ana's next act names T1 in `previous` (§4.3).
 *Runs on*: none. *Beneath*: who signed; what names what.
 
 ### 8.34 The lead's reading 5: a holder's Statement giving a power
@@ -1401,19 +2218,19 @@ Each scenario names, after its answers: **Runs on**, the cMIPs its answers rest 
 
 ### 8.37 P6: two of two keepers, one cheats
 
-*Acts*: (1) T1 in force, Ana and Ben, keepers K1 and K2, nothing beside them. (2) A Statement S1 of Ana's, lodged at K1 and K2. (3) K1 provides S1; K2, asked, provides other acts and not S1.
+*Acts*: (1) T1 complete, Ana and Ben, keepers K1 and K2, nothing beside them. (2) A Statement S1 of Ana's, lodged at K1 and K2. (3) K1 provides S1; K2, asked, provides other acts and not S1.
 *Answers*: S1 is not at every keeper named: **not shown** as an act of the agreement, K2 named as not holding it (5.8.3); it makes no fork (5.8.2). Where the verifier holds S1 signed and K2 cannot be reached: **unchecked**, S1 and the acts that name it shown as evidence (5.8.3; the MOR lead's reading A6). Cross verification makes K2's omission seen: that is its point (5.8.3). *The old case changed*: no records placing acts at positions.
 *Runs on*: K9 empty (cross verification). *Beneath*: the stated where.
 
 ### 8.38 P6: two of three keepers by a named cMIP; one keeper dies
 
-*Acts*: (1) T1 in force, Ana and Ben, keepers K1, K2, K3, and beside them a cMIP Q asking two of the three. (2) K3 dies. (3) A Statement of Ana's, lodged at K1 and K2.
+*Acts*: (1) T1 complete, Ana and Ben, keepers K1, K2, K3, and beside them a cMIP Q asking two of the three. (2) K3 dies. (3) A Statement of Ana's, lodged at K1 and K2.
 *Answers*: Q answers yes for (3): it is at two of three (5.8.3); it counts. An answer of absence ("nothing ends T1") is given as far as the acts held show, naming K1 and K2 (5.5.3). In a variant Q is a keeper service that keeps an ordered, signed record: its order is its own answer, labelled so (5.8.3).
 *Runs on*: `stand-in: two of three keepers`, K9; in the variant, `stand-in: ordered keeper record`. *Beneath*: the stated where. *v38*: 1.1, 1.5.
 
 ### 8.39 P6: one keeper dies, none named beside it; the buyer's filling
 
-*Acts*: (1) T1 in force, Ana a signer, keeper K, nothing beside it, a role R. (2) Dana fills R under T1, at K. (3) K dies. (4) Ana signs T2 carrying CP(T1).
+*Acts*: (1) T1 complete, Ana a signer, keeper K, nothing beside it, a role R. (2) Dana fills R under T1, at K. (3) K dies. (4) Ana signs T2 carrying CP(T1).
 *Answers*: T2's pointer meets T1's default (Ana alone): **valid**, checked under the default of 5.5.2(e), named so, "by default"; T1 **ended** (5.5.2(e), 5.5.4); not dissolved while Dana's obligation is open, and where the verifier cannot tell, the dissolution **not shown** (5.5.3). Dana's filling: K cannot be reached: **unchecked**, with every act held that bears on it (her rely, her copies, Ana's acts naming hers) shown as evidence (5.10.6, 5.8.3; the MOR lead's reading A8). *The old case changed*: no keeper's signed record to hold a copy of.
 *Runs on*: R's K5 cMIP (a test cMIP); `stand-in: open obligation check`. *Beneath*: the stated where; the unknown party's protection; who signed.
 
@@ -1426,7 +2243,7 @@ Each scenario names, after its answers: **Runs on**, the cMIPs its answers rest 
 | Rule | P7's | What P8 did | It rests on |
 |---|---|---|---|
 | 5.1.1 | 5.1.1 | as P7 | |
-| 5.1.2 | 5.1.2 | "in force (§5.5)" read as §5.4 and §5.5; an agreement MAY sign an ending; "no update condition can give it for a party who did not sign that version" to "no ending condition can give it for a party who did not sign them" | "Nothing is updated: new acts"; "The ending condition" |
+| 5.1.2 | 5.1.2 | "in force (§5.5)" read as §5.4 and §5.5; an agreement MAY sign an ending; "no update condition can give it for a party who did not sign that version" to "no ending condition can give it for a party who did not sign them" (as before the clean pass) | "Nothing is updated: new acts"; "The ending condition" |
 | 5.1.3 | 5.1.3 | as P7 | |
 | 5.1.4 | 5.1.4 | the receiver read from the agreement's one Terms act; the version, keeper and fork-of-Terms clauses go; an ended agreement's receiver read under its words | "No versions: the chain guards the end and forces knots"; B12 |
 | 5.1.5 | 5.1.5 | as P7 | |
@@ -1437,7 +2254,7 @@ Each scenario names, after its answers: **Runs on**, the cMIPs its answers rest 
 | 5.3.2 | 5.3.2 | as P7 | |
 | 5.4.1 | 5.4.1 | "a first version" to Terms; the pin by knots only, keepers no longer pinning; an act counts at the stated where; provisional until anchored; in force until ended | "The keeper's ordered record is a service, not the core"; "An act that names a clock is anchored to it" |
 | 5.4.2 | 5.4.2 | "in every version" and the update clause go | "No versions: the chain guards the end and forces knots" |
-| 5.4.3 | 5.4.3 | "replaced" to "ended"; the reasons "not yet anchored" and "made after its ending" | "No dissolving with open obligations to unknown parties"; "An act that names a clock is anchored to it" |
+| 5.4.3 | 5.4.3 | "replaced" to "ended"; the reasons "not yet anchored" and "made after its ending" (as before the clean pass) | "No dissolving with open obligations to unknown parties"; "An act that names a clock is anchored to it" |
 | 5.4.4 | 5.4.4 | as P7 | |
 | 5.4.5 | 5.4.5 | by knots only; "late" to "comes after the completion"; a sentence: a power is given only by Terms in force | sixth 5; "The keeper's ordered record is a service, not the core" |
 | 5.5.1 | new (P7's 5.5.1 to 5.5.7 removed) | no versions | "No versions: the chain guards the end and forces knots"; "Nothing is updated: new acts" |
@@ -1506,7 +2323,7 @@ Each scenario names, after its answers: **Runs on**, the cMIPs its answers rest 
 | Where | What P8 did |
 |---|---|
 | §4.2 | `replaces`, `agreement`, `resolves`, `continues` go; `closing_pointer` new (its name and key the codemeister's); `parties`, `authors`, `body` required of every Terms act; `powers` without `replaces`; `keeper` by its identifier as a relay (sixth 11), K9 "at how many"; `condition` the ending condition; `previous` none for a Terms act |
-| §4.3 | `agreement` the same act as `terms`; `kind` resolve the act that resolves a fork; "What a resolve carries", a Statement only |
+| §4.3 | `agreement` the same act as `terms`; `kind` resolve the act that resolves a fork; "What a resolve carries" (as before the clean pass), a Statement only |
 | §4.4 | case 1 loses the fields that went; case 8 "names no clock the Terms state" |
 | §6, head | what an agreement does is always a cMIP's answer; the guarantees beneath (the lead's reading of 13:58, to check) |
 | K1 | whether an obligation toward a filling's holder is open |
@@ -1589,7 +2406,7 @@ Each scenario names, after its answers: **Runs on**, the cMIPs its answers rest 
 | G5.6(d) | stays | 5.6.5(d) |
 | G5.6(e) | stays | 5.6.5(e) |
 | G5.6(f) | two ways: stays / changes; read "stays" by the lead (6.3) | 5.6.5(f) |
-| G5.7 | changes | 5.6.6 (with its paragraph "Who is covered") |
+| G5.7 | changes | 5.6.6 (with its paragraph "Who is covered" (as before the clean pass)) |
 | G5.7(a) | changes | 5.6.6(a) |
 | G5.7(b) | changes | 5.6.6(b) |
 | G5.7(c) | changes | 5.6.6(c) |
@@ -2748,19 +3565,19 @@ COUNTED (`trace10.py`): 68 rows in 9.1, one for each numbered rule of draft 26, 
 | G7.3 | G7, Place to look (no heading of its own) | the MICS | With no place named, every answer about what is latest is qualified **as shown**, or **per anchoring** with the anchoring named; never given as latest or whole without saying what it stands on. | §3.6 **Answers** (the qualifiers); 5.5.3; 5.13.5 |
 | G8.1 | G8, Say who said it (none) | the MICS | For any answer about the world, about time, or about value under Control, a verifier reports who stated it. | §2 (the MICS: "say who said it"); 5.9.1, 5.11.8, 5.11.9 ("the MICS, §2") |
 | G8.2 | G8, Say who said it (none) | the MICS | A time written inside an act is its signer's claim; only a place gives a position; the time is the clock's, or a reader's anchoring, named. | §2; 5.8.5 (the clock the Terms name), 5.13.5 |
-| G8.3 | G8, Say who said it (none) | the MICS | No value is reported as moved on an Agreements act alone; whether Control obeyed is the controller's or the receiver's signed word. | §2; 5.11.7 ("its signer's word") |
-| G8.4 | G8, Say who said it (none) | the MICS | Who fills a spot, and what a leg received and passed on, are answers about the world, reported with whoever confirmed them. | 5.10.2 ("each act reported by who signed it (the MICS, §2)"); 5.11.3 |
+| G8.3 | G8, Say who said it (none) | the MICS | No value is reported as moved on an Agreements act alone; whether Control obeyed is the controller's or the receiver's signed word. | §2; 5.11.7 ("its signer's word" (as before the clean pass)) |
+| G8.4 | G8, Say who said it (none) | the MICS | Who fills a spot, and what a leg received and passed on, are answers about the world, reported with whoever confirmed them. | 5.10.2 ("each act reported by who signed it (the MICS, §2)" (as before the clean pass)); 5.11.3 |
 | G9.1 | G9, Unchecked is not passed (none) | the MICS | Lacking a cMIP, an act, an agreement's acts or a place's answer it needs, a verifier answers **unchecked** for every answer that depends on it. | §3.6 **Unchecked**; §2 |
-| G9.2 | Where a verifier stops | the MICS | A verifier that stops following answers **unchecked** for what lies beyond and says how far it followed, never **not shown** or **invalid**; how far is not fixed. | §3.6 **Unchecked** (its last sentence, wave five, P1-11: "A verifier that stops before it has applied a grammar rule answers **unchecked** for what it did not reach, and says how far it went"); 5.1.4; §7, "How far a verifier follows" |
-| G11.4 | Reading across legs | the MICS | A result that depends on a sequence is read leg by leg, from the reports held, each leg's part given with who signed it. | 5.11.3 ("How a leg report is read is the MICS's report block's") |
+| G9.2 | Where a verifier stops | the MICS | A verifier that stops following answers **unchecked** for what lies beyond and says how far it followed, never **not shown** or **invalid**; how far is not fixed. | §3.6 **Unchecked** (its last sentence, wave five, P1-11: "A verifier that stops before it has applied a grammar rule answers **unchecked** for what it did not reach, and says how far it went"); 5.1.4; §7, "How far a verifier follows" (as before the clean pass) |
+| G11.4 | Reading across legs | the MICS | A result that depends on a sequence is read leg by leg, from the reports held, each leg's part given with who signed it. | 5.11.3 ("How a leg report is read is the MICS's report block's" (as before the clean pass)) |
 | G11.4(a) | Where to look | the MICS | From the Terms that hold a Control task, whether they carry a call and from whom; a leg's reports are with its two sides. | 5.11.2, 5.11.4 |
-| G11.4(b) | The tie | the MICS | Two halves of a leg are tied by the act both name (a settlement); shown **matched**, **mismatched** or **one side only**. | 5.11.7 ("How a payment and its confirmation are read together is the MICS's report block's") |
+| G11.4(b) | The tie | the MICS | Two halves of a leg are tied by the act both name (a settlement); shown **matched**, **mismatched** or **one side only**. | 5.11.7 ("How a payment and its confirmation are read together is the MICS's report block's" (as before the clean pass)) |
 | G11.4(c) | Amounts | the MICS | Two leg reports naming one settlement match where they state the same amount; otherwise both are shown, neither chosen. | K6's row (§6); 5.11.3 |
-| G11.4(d) | Silence | the MICS | A call with no report is **unanswered**; Terms holding Control and carrying no call, **no report called for**; neither read as kept or failed. | K8's row (§6: "the call that no report answers (the MICS, §2)") |
-| G11.6 | One leg | the MICS | A report answers the call of its own leg and goes to the other side of that leg and no one else; the grammar never follows a receiver beyond one leg. | §3.1 **Report** ("A report goes to the other side of its own leg ... (the MICS)"); 5.1.4; 5.11.5 |
+| G11.4(d) | Silence | the MICS | A call with no report is **unanswered**; Terms holding Control and carrying no call, **no report called for**; neither read as kept or failed. | K8's row (§6: "the call that no report answers (the MICS, §2)" (as before the clean pass)) |
+| G11.6 | One leg | the MICS | A report answers the call of its own leg and goes to the other side of that leg and no one else; the grammar never follows a receiver beyond one leg. | §3.1 **Report** ("A report goes to the other side of its own leg ... (the MICS)" (as before the clean pass)); 5.1.4; 5.11.5 |
 | G14.1 | G14, The baker (none) | Envelopes | Terms MAY name an `envelope`; the holder of the baker's rights is read from the envelope's chain, at the act the Terms cite. | §2 (Envelopes); §4.2 `envelope`, `envelope_at` |
 | G14.2 | G14, The baker (none) | Envelopes | Terms naming an envelope count only if the holder at the act they cite is one of their parties, bound by them, and they are not late. | §4.2 `envelope_at` ("What follows from the act it names ... is Envelopes'"); §4.4, case 7 |
-| G14.3 | Without the holder, nothing | Envelopes | A verifier asked anything resting on such Terms first reads the envelope, its baker, the act cited and the holder at it. | 5.1.4 ("the answer of Envelopes' rules for such Terms comes first") |
+| G14.3 | Without the holder, nothing | Envelopes | A verifier asked anything resting on such Terms first reads the envelope, its baker, the act cited and the holder at it. | 5.1.4 ("the answer of Envelopes' rules for such Terms comes first" (as before the clean pass)) |
 | G14.3(a) | Invalid | Envelopes | Where the holder at the act cited is not among the Terms' parties, nothing lacking, the Terms are **invalid**, and count for nothing. | §4.4, case 7; 5.1.4 |
 | G14.3(b) | Not shown | Envelopes | Where the holder is named but not shown bound, the answer, and every answer resting on the Terms, is **not shown**. | 5.1.4 |
 | G14.3(c) | Unchecked | Envelopes | Lacking the envelope, the act cited or the chain between, the answer is **unchecked**. | 5.1.4 |
@@ -2768,7 +3585,7 @@ COUNTED (`trace10.py`): 68 rows in 9.1, one for each numbered rule of draft 26, 
 | G14.4 | G14, The baker (none) | Envelopes | A work edited and baked again has another envelope and another baker. | none |
 | G14.5 | The same work, baked again | Envelopes | Anyone may bake the same bytes again; Terms naming that envelope and its baker count; made legible, not forbidden. | none |
 | G14.5(a) | Shown beside a bake | Envelopes | Holding several envelopes of the same work, a verifier shows each beside the others, **as shown**. | none |
-| G14.5(b) | Never picks | Envelopes | A verifier never chooses between bakes of the same work, nor answers which baker made it. | 5.11.9 ("That its signer is the one who made the work is not shown by any act") |
+| G14.5(b) | Never picks | Envelopes | A verifier never chooses between bakes of the same work, nor answers which baker made it. | 5.11.9 ("That its signer is the one who made the work is not shown by any act" (as before the clean pass)) |
 | G14.5(c) | A client may rank | Envelopes | A client MAY rank such bakes for its person, by knots or an anchoring; the ranking is the client's. | none |
 | G14.5(d) | Judging is a cMIP's, or an arbiter's | Envelopes | Which bake has the better claim needs judgment: a cMIP's or a named judge's, reported with whoever it rests on. | 5.11.9 (a baker may contest) |
 
@@ -2787,7 +3604,7 @@ Draft 26's §2 says that the rules it leaves to the MICS "are listed in this tex
 - **The MICS v37's "another way to the result"** for a collective's way out does not outlive draft 25; the MICS is rewritten after draft 26 (the settled note's M24). From §2.
 - **The answer words across layers**: where "invalid" stops (draft 25's P19); "rejected" as a checker's verdict, not an answer word (the settled note's M5; item 24, left out). From §3.6. INFERRED (the outline, section 8).
 - **G9.2's first sentence, now in part draft 26's own** (checked against the text as P1 left it): §3.6 **Unchecked** says "A verifier that stops before it has applied a grammar rule answers **unchecked** for what it did not reach, and says how far it went" (P1-11, the lead's reading C29). When the MICS is rewritten, whether G9.2 stays there whole, or draft 26's sentence points to it, is to check. INFERRED.
-- **§1's constraint** (checked against §1 as it stands, P9): "No grammar rule needs a particular server, platform or software author to remain for an agreement to be left: its parties may end it by a new agreement whose closing pointer meets its ending condition, wherever the new one is kept (§5.5); those who take part through a spot do not go on with it, and stay bound by their Terms (§5.10)" (P8, on the model; before P8, P1-2, the lead's reading F19; P3-16, his 21:42; P5-2, his 22:36 and 22:39). Where the MICS states MOR's own constraint on servers beside the evidence-and-accounting line, the two say the same thing. INFERRED.
+- **§1's constraint** (checked against §1 as it stands, P9): "No grammar rule needs a particular server, platform or software author to remain for an agreement to be left: its parties may end it by a new agreement whose closing pointer meets its ending condition, wherever the new one is kept (§5.5); those who take part through a spot do not go on with it, and stay bound by their Terms (§5.10)" (as before the clean pass) (P8, on the model; before P8, P1-2, the lead's reading F19; P3-16, his 21:42; P5-2, his 22:36 and 22:39). Where the MICS states MOR's own constraint on servers beside the evidence-and-accounting line, the two say the same thing. INFERRED.
 
 **The thirteen rules, as draft 25 has them** (its rule numbers and references are draft 25's):
 
@@ -2800,7 +3617,7 @@ Draft 26's §2 says that the rules it leaves to the MICS "are listed in this tex
 - **G9.2** **Where a verifier stops.** A verifier that stops following (powers through powers, G5; receivers from agreement to agreement, G1.4; the versions of a long chain) answers **unchecked** for what lies beyond where it stopped, and says how far it followed. It MUST NOT answer **not shown** or **invalid** because it stopped. A verifier MAY also stop following counter signatures that lean on one another (G4.10): where a signer assents and cancels many times and nothing names anything, the reading of one counter signature asks about the others, and past a number of such readings it answers **unchecked**, and says that it stopped. How far a verifier must follow is not fixed (P2, P8). Where forks, and powers to resolve them, lean on one another so that a verifier's reading of a set of acts does not settle, every answer that rests on a fork in that set is **unchecked**, and the verifier says so.
 - **G11.4** **Reading across legs.** A verifier asked about a result that depends on a sequence MUST read it leg by leg, from the reports it holds (G11.6), and give each leg's part with who signed it (G8.4).
 - **G11.4(a)** **Where to look.** The verifier reads, from the Terms that hold a Control task, whether they carry a call, and from whom it expects reports. No call says where: a leg's reports are with the two sides of that leg (G11.6), and a verifier reads those it holds. Where a leg report states something as passed on to an agreement, the receiving side is that agreement's receiver for the act (G1.4). Where that party is a service under a deal, or holds for others, it is the doer of the legs that follow, under the Terms that name it as `receiver` and hold its task (G11.2, G11.5). The reports of those legs are the ones that answer the call of those Terms, between their own sides; they are not looked for within the agreement the first report names.
-- **G11.4(b)** **The tie.** Two halves are tied by the act both name. Neither report names the other. Where the layer that holds value records one payment as two acts (a claim by the one who paid, a receipt by the one who received), the two halves are tied by that layer's answer to "the same payment", as it gives it: a report that names the claim and a report that names the receipt are then tied, where that layer answers that the two are of the same payment. This text calls what a report names for a payment its settlement (G8.5), and reads "the same settlement" so. At each leg the two halves are the doer's report and the receiving side's confirmation, which answer the same call (G11.5). As the block asks, the verifier shows, for each such act, **matched**, **mismatched** (both shown, neither chosen), or **one side only**. Where the verifier does not hold the settlement two reports name, or cannot get that layer's answer, the tie is **unchecked** (G9), and what each side states is still shown. A report ties only where its signer is a side of the leg: a doer's report where its signer is the doer the Terms name (G11.2), a confirmation where its signer is the receiving side as G1.4 reads it. A report by anyone else is listed, as its signer's word (G8), and ties nothing. **Who received.** Who something was passed on to is known only from reports. A doer's line that states something passed on to X makes X, or, where X is an agreement, X's receiver for the act (G1.4), the receiving side of that line, and only that signer's confirmation ties to it. A confirmation by a party those Terms name as a signer, of which no doer's report held speaks, is shown as **one side only**. A confirmation by anyone else is listed, and ties nothing. **When halves are compared.** Matched, mismatched and one side only are answered only where the call expects reports from both sides, or where the act that holds the call is itself one side's signed word of the act both name: a payment, signed by the buyer and naming its settlement, is the doer's half of the buyer's leg (G11.7). Where a call expects one side only, each report held is shown as stated, and no tie is answered.
+- **G11.4(b)** **The tie.** Two halves are tied by the act both name. Neither report names the other. Where the layer that holds value records one payment as two acts (a claim by the one who paid, a receipt by the one who received), the two halves are tied by that layer's answer to "the same payment", as it gives it: a report that names the claim and a report that names the receipt are then tied, where that layer answers that the two are of the same payment. This text calls what a report names for a payment its settlement (G8.5), and reads "the same settlement" (as before the clean pass) so. At each leg the two halves are the doer's report and the receiving side's confirmation, which answer the same call (G11.5). As the block asks, the verifier shows, for each such act, **matched**, **mismatched** (both shown, neither chosen), or **one side only**. Where the verifier does not hold the settlement two reports name, or cannot get that layer's answer, the tie is **unchecked** (G9), and what each side states is still shown. A report ties only where its signer is a side of the leg: a doer's report where its signer is the doer the Terms name (G11.2), a confirmation where its signer is the receiving side as G1.4 reads it. A report by anyone else is listed, as its signer's word (G8), and ties nothing. **Who received.** Who something was passed on to is known only from reports. A doer's line that states something passed on to X makes X, or, where X is an agreement, X's receiver for the act (G1.4), the receiving side of that line, and only that signer's confirmation ties to it. A confirmation by a party those Terms name as a signer, of which no doer's report held speaks, is shown as **one side only**. A confirmation by anyone else is listed, and ties nothing. **When halves are compared.** Matched, mismatched and one side only are answered only where the call expects reports from both sides, or where the act that holds the call is itself one side's signed word of the act both name: a payment, signed by the buyer and naming its settlement, is the doer's half of the buyer's leg (G11.7). Where a call expects one side only, each report held is shown as stated, and no tie is answered.
 - **G11.4(c)** **Amounts.** Two leg reports that name the same settlement match where they state the same amount for it (K6's row). Where they do not, the verifier MUST show both, with the amount each states, and MUST NOT choose between them. What the layer that holds value counts toward a debt, and what a reader of reports is shown, are two questions. This text answers the second: it shows both halves and chooses neither. The first is Money's: where that layer counts one of two amounts as received, that counting is Money's, and a verifier that gives it says that it is Money's answer and not this text's.
 - **G11.4(d)** **Silence.** As the block asks, the verifier shows a call with no report as **unanswered**, and Terms that hold the Control task and carry no call as **no report called for**. Neither is read as anything else: not as kept, not as failed. From such a leg, nothing ties what lies beyond it to what reached it: as part of this result, the legs beyond are **not shown**, though their own reports are read as any are. **Unanswered** is said only by a verifier that reads as a side of that leg, or along a path the people of that leg signed for (G11.6(a)). **Who is a side, for silence.** With no report, no line says who received. A reader is then a side of a leg carried out under Terms that hold the Control task where it is the doer those Terms name (G11.2), or a party they name as a signer, or, for a party they name as an agreement, that agreement's receiver for the act (G1.4). It reads along a signed path where the data cMIP of those Terms answers yes for that reader, asked about the call that no report answers (K8's row). On whose behalf a verifier reads is not in the acts: whoever asks tells it. A verifier told nothing reads as no side of any leg. The reports a verifier holds are read whoever is reading: it does not ask how they reached it. A verifier that does not, because that leg's reports travel no further than the leg (G11.6), MUST NOT show the call as unanswered: for it, that leg's reports are **not shown**. Where the verifier lacks an act a report names, or the Terms that hold a leg's task, that part is **unchecked** (G9).
 - **G11.6** **One leg.** A report answers the call of its own leg (G11.2, G11.7) and is addressed to the other side of that leg, where that side receives, and to no one else. That is the report block's, for every layer of MOR (section 8.1); these grammar rules add nothing to it. A call MUST NOT be read as naming a place, or a reader. A call MUST NOT be read as expecting a report on a task held by other Terms than the ones that carry it. No one who did not sign the act that holds a leg's task can call for that leg's reports (G11.2), however far upstream of the payment they stand. No report is read as carrying another leg's reports onward. **These grammar rules never follow a receiver beyond one leg.** G1.4 finds who receives, which is the receiving side of one leg, and stops there. What that side then passes on, to whom, through how many further legs, and whether it comes round to an agreement already passed (a loop), are not read by these grammar rules: they are for whoever follows further, along a path of (a), and are that data cMIP's to answer (P8).
@@ -2824,7 +3641,7 @@ Draft 26's §2 says that the rules it leaves to the MICS "are listed in this tex
 
 ### For Development
 
-- **What a cMIP declares it needs** (a clock, a keeper), and how it declares it: "a line for Development to carry" (the settled note's Q26). *Checked against the text as P1 left it*: draft 26 now says where: "A cMIP declares what it needs in its own published text, in the form Development fixes (§7), and a verifier reads it from that act; where the verifier lacks the cMIP, this rule is **unchecked** for it" (5.8.6, P1-38; §6's opening, P1-53; §7, P1-54; the lead's reading C21/C22). Item 34(b) is so answered as the lead's reading; the form is Development's. From 5.8.6, §6's opening, §7.
+- **What a cMIP declares it needs** (a clock, a keeper), and how it declares it: "a line for Development to carry" (the settled note's Q26). *Checked against the text as P1 left it*: draft 26 now says where: "A cMIP declares what it needs in its own published text, in the form Development fixes (§7), and a verifier reads it from that act; where the verifier lacks the cMIP, this rule is **unchecked** for it" (as before the clean pass) (5.8.6, P1-38; §6's opening, P1-53; §7, P1-54; the lead's reading C21/C22). Item 34(b) is so answered as the lead's reading; the form is Development's. From 5.8.6, §6's opening, §7.
 - **N9's client half**: a client refuses to sign Terms whose words speak of a time with no anchor the Terms state (client conformance, "A condition in time with no anchor is refused", 26 November); and tools that check the words against the fields, built above the core (he: "Tools that verify that text and agreement state the same thing will be needed"). From 5.8.6.
 - **N10, as client conformance**: when a party signs an agreement, its client also signs a witness act relying on the words' Text act (the lead's reading of 09:16: "N10 (the client's reliance) is client conformance in the companion, not a rule"); whether it relies on the other parties' assents too is item 21, and that private words' key is delivered to each party first is item 22. From §3.6 Client; section 5, N10.
 - **The client duty draft 26 keeps** (5.12.9: a client shows a fork as unresolved), beside the others, wherever client duties are written. From 5.12.9.

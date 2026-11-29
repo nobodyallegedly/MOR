@@ -1,10 +1,10 @@
 # Agreements, from scratch: the encoding, third edition
 
-27 November 2026. Written by the scribe's session M8, from encoding 2 and draft 26; brought to draft 26 as the scribe's session P1 left it by the scribe's session P2 (wave five); to draft 26 as the scribe's session P3 left it, by P3; to draft 26 as the scribe's session P5 left it, by P5; to draft 26 as the scribe's session P6 left it, by P6; to draft 26 as the scribe's session P7 left it, by P7; to draft 26 as the scribe's session P8 left it, on the model of 28 November (no versions; the ending condition; the closing pointer; the keeper as a where), by P8; and to draft 26 as the scribe's session P9 left it (the word "valid"; the MOR lead's eight answers of 17:20), by P9, its quotations only; for the MOR lead to take or change; not a decision. Where each change comes from is in `draft-26-trace.md`, under "M8", "P2", "P3", "P5", "P6" and "P7", and, for P8, in `draft-26-report.md` and section 12 below.
+27 November 2026. Written by the scribe's session M8, from encoding 2 and draft 26; brought to draft 26 as the scribe's session P1 left it by the scribe's session P2 (wave five); to draft 26 as the scribe's session P3 left it, by P3; to draft 26 as the scribe's session P5 left it, by P5; to draft 26 as the scribe's session P6 left it, by P6; to draft 26 as the scribe's session P7 left it, by P7; to draft 26 as the scribe's session P8 left it, on the model of 28 November (no versions; the ending condition; the closing pointer; the keeper as a where), by P8; to draft 26 as the scribe's session P9 left it (the word "valid"; the MOR lead's eight answers of 17:20), by P9, its quotations only; and to draft 26 as the scribe's session P11 left it (the clean pass of 29 November), by P11: its E-rules brought to draft 26's numbers, no byte and no key changed; for the MOR lead to take or change; not a decision. Where each change comes from is in `draft-26-trace.md`, under "M8", "P2", "P3", "P5", "P6" and "P7", and, for P8, in `draft-26-report.md` and section 12 below.
 
 ## In plain words
 
-Draft 26 (`draft-26.md`) says what each act of Agreements carries: Terms say what is agreed; a Statement is anything else said within an agreement (an assent, a counter signature, a contest, a resolve, or a kind a cMIP defines). This text says how each is written as bytes, so that two verifiers written apart agree on every act. It is `encoding-2.md` brought to draft 26, and changes only what draft 26 changed: the words of Terms are a Text act, named by its act id; the place is now the keeper, and Terms may name one keeper or several; the set of acts is a new kind of value; the report has gone to the MICS, with its bytes; and the checker's order of the cases of invalid is draft 26's, with one case more. `encoding-2.md` stays as it was; acts written under its spec hashes are not acts of this encoding. As the scribe's session P8 left draft 26, an agreement has no versions: its Terms are never replaced, it lives until its ending condition is met, and a new agreement's Terms may carry a closing pointer to an old one. No byte changes for it: the fields a replacement used are kept, as open items, for the codemeister to keep or retire (section 11, items 14 to 18).
+Draft 26 (`draft-26.md`) says what each act of Agreements carries: Terms say what is agreed; a Statement is anything else said within an agreement (an assent, a counter signature, a contest, a resolve, or a kind a cMIP defines). This text says how each is written as bytes, so that two verifiers written apart agree on every act. It is `encoding-2.md` brought to draft 26, and changes only what draft 26 changed: the words of Terms are a Text act, named by its act id; the place is now the keeper, and Terms may name one keeper or several; the set of acts is a new kind of value; the report has gone to the MICS, with its bytes; and the checker's order of the cases of invalid is draft 26's, with one case more. `encoding-2.md` stays as it was; acts written under its spec hashes are not acts of this encoding. As the scribe's session P8 left draft 26, an agreement has no versions: its Terms are never replaced, it lives until its ending condition is met, and a new agreement's Terms may carry a closing pointer to an old one. No byte changes for it: the fields a replacement used are kept, as open items, for the codemeister to keep or retire (section 11, items 14 to 18). *P11.* As the clean pass left draft 26, Terms no longer carry `receiver`, `control`, `calls` or `data`, a Statement no longer carries `agreement` or `answers`, the contest is no longer a fixed kind or sort, the set of acts is gone, and `in_force` is renamed `completion` (K2). No byte or key changes for it: each key no rule now uses is kept, as open item 19, and the renamed field keeps key 6 (open item 20), for the codemeister.
 
 The acts are written in the act format MOR already has (Envelopes, Part three): every act has an outside, which relays see, and a locked inside, which holds its specification, its type, its payload, and its place in its signer's sequence. A Terms act and a Statement are ordinary everyday acts, signed by one signer, under draft 26's own spec hash. Their payloads are small maps with numbered fields, in deterministic CBOR, closed: a field this text does not give makes the act rejected. A report is no longer written here: it is the MICS's act type, and its bytes are the MICS's (section 6).
 
@@ -24,7 +24,7 @@ Draft 26 has three answers for an act that does not hold, and this text keeps th
 
 - **rejected**: the checker's word for bytes that are **not an Agreements act** (draft 26, §3.6, §4): bytes that never reach the grammar rules. The core calls such an act **invalid** as an act: outside its specification's format (MICS, "Common conventions"), or refused by the act format. "Rejected" is the checker's verdict and no answer of the grammar. A checker names the rule of this text (or of the act format) that gives the form at fault (draft 26, §4.4, "One fault, one grammar rule", case 1).
 - **invalid**: draft 26's word for an act of this encoding that shows, by itself or with the acts held, that it cannot count (§3.6, "Invalid"; §4.4, cases 2 to 8). A checker names the grammar rule.
-- **left unread**: a value draft 26 says is not read and changes nothing. 5.2.3 lists them all: an entry of `relies_on` that is not a fingerprint; a call in Terms that do not hold the task it is attached to (§5.11); and a `what` on a role of sort future (5.10.4). A checker gives a note for each of these its bytes show: all but the call, since whether Terms hold a call's task needs their cMIPs, the grammar verifier's (E16). *Draft 26 as P8 left it no longer lists a power of sort `replaces` or the answer of `in_force` in a Terms act that carries `replaces`: no rule of it now reads either (section 11, open items 16 and 17).*
+- **left unread**: a value draft 26 says is not read and changes nothing. 5.2.3 lists them all: an entry of `relies_on` that is not a fingerprint; and a `what` on a role of sort future (5.10.4). A checker gives a note for each of these its bytes show. *P11: draft 26's 5.2.3 no longer lists a call in Terms that do not hold its task: calls are no longer draft 26's (open item 19).* *Draft 26 as P8 left it no longer lists a power of sort `replaces` or the answer of `in_force` in a Terms act that carries `replaces`: no rule of it now reads either (section 11, open items 16 and 17).*
 
 ## 2. The act
 
@@ -45,7 +45,7 @@ A spec hash is computed as the core computes a MIR's from its file (Development 
 
 **Said aloud.** The hash is of the file **as published on its branch**. A writer uses the hash as given here, never one recomputed from a copy of their own: one changed byte in a copy is another specification. Acts written under a hash stay that text's, whatever is written later; a later draft is a new specification with a hash of its own, and nothing written under this one is updated. Encoding 2's hashes (draft 25's, `dd90f8af…`, and the report block's fourth proposal's, `7b65c60f…`) and encoding 1's name other specifications: an act under them is **not this encoding**.
 
-Under `SPEC_DRAFT_26`, a type other than 0 or 1 is rejected. An act under any other spec hash is **not this encoding**. *A report is not one of draft 26's act types (draft 26, §4.3: "one act type, defined once, in the MICS's report block"): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*
+Under `SPEC_DRAFT_26`, a type other than 0 or 1 is rejected. An act under any other spec hash is **not this encoding**. *A report is not one of draft 26's act types (draft 26, §2: the report block is the MICS's; P11: §4.3's paragraph on the report left draft 26): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*
 
 **E3. No `objects`, no `acks`.** An act of this encoding MUST NOT carry `objects` or `acks` in its inside; one that does is rejected. Its lines (an agreement's chain, by `replaces`; a signer's line within an agreement, by `previous`) and everything it names are in its payload, where draft 26 reads them (5.13.1). It MAY carry `refs` and a `hint` (Envelopes rules 6 and 20). **[lead]** **`refs` and `prev` are knots** (draft 26, 5.13.1: "the layer below's `prev` and `refs`"; "a verifier reads the fields of every layer of the core (§2)"): each fingerprint in them is a naming, which the grammar verifier reads for "shown after" as it reads one in a field of the payload (5.13.3). The checker reads `prev` only as E1 says (present, of one entry or none) and does not read `refs`: whether one act is shown after another is the grammar's, not the checker's (section 9). A `hint` names no act and is no knot.
 
@@ -65,26 +65,26 @@ Draft 26, §4.1: "Each field holds one kind of value". Each kind is written once
 | a cMIP (in a socket, a K7 kind, a power's K7 kind) | its spec hash, `tagged_hash("MOR/spec", content)` | its specification's encoded content, as Development gives it for its kind (E2's map is that content for a MIR's text) |
 | an envelope (`envelope`) | the bake's act id (Envelopes' bake: draft 26, §4.2, `envelope`) | as any act |
 | the act of the envelope's chain cited (`envelope_at`) | that act's id: the bake's, where the Terms cite the bake (then `envelope` and `envelope_at` are equal, draft 26, §4.2); a transfer's otherwise | as any act |
-| a settlement (`settlement`) | the act id of the Money act that is the settlement (a receipt or a claim), the act both sides can see; never the payment's own id, where the two are different acts (draft 26, 5.9.1, 5.11.7) | as any act |
+| a settlement (`settlement`) | the act id of the Money act that is the settlement (a receipt or a claim), the act both sides can see; never the payment's own id, where the two are different acts (draft 26, 5.9.1; 5.11.7 as before the clean pass) | as any act |
 | a role's `what` | a fingerprint its spot's cMIP (K5) reads | as that cMIP says |
 | a signer (a party, `for`) | the identity hash | its genesis |
-| *a set of acts: reading (i) of "The set of acts", below* | *its value, as below* | *as below* |
+| *a set of acts: reading (i) of "The set of acts" (as before the clean pass), below* | *its value, as below* | *as below* |
 
-**The set of acts** (draft 26, §3.1, **The set of acts**; §4.1; §7). **Open: where it is written**, a row of E5's table (reading (i), the row above) or an E-rule of its own (reading (ii), numbered E26 if taken). The bytes below are the same under both readings; only where the rule stands differs. *Under reading (i), a set's value is one more kind of fingerprint, and "One fault, one rule" names E5 for it; under reading (ii), a fault in it is named by its own rule.*
+**The set of acts** (draft 26 before the clean pass, §3.1, **The set of acts**; §4.1; §7). *P11: draft 26 no longer has the set of acts (the audit's items 15 and 81, deleted: no field holds one); its quotations below are of draft 26 as before the clean pass. This section rests on no rule of draft 26 now, and is kept, not removed, as open item 19.* **Open: where it is written**, a row of E5's table (reading (i), the row above) or an E-rule of its own (reading (ii), numbered E26 if taken). The bytes below are the same under both readings; only where the rule stands differs. *Under reading (i), a set's value is one more kind of fingerprint, and "One fault, one rule" names E5 for it; under reading (ii), a fault in it is named by its own rule.*
 
 A set of acts is named by one value, computed from a list of act ids and never written as a list in its field (§4.1):
 
 1. Each member is an act id: 32 bytes (E5's first row). Members are acts only (§4.1).
-2. The ids are sorted in the bytewise order of their 32 bytes, and an id that appears more than once is kept once (§4.1: "the ids sorted, repeats dropped").
+2. The ids are sorted in the bytewise order of their 32 bytes, and an id that appears more than once is kept once (§4.1: "the ids sorted, repeats dropped" (as before the clean pass)).
 3. The sorted ids are hashed with a label for a set of acts: `tagged_hash(LABEL, members)`, where `tagged_hash` is Identity's (Identity, "Encoding and conventions").
 4. The value is `hash`: 32 bytes, bare, as any fingerprint; a field that holds one says that what it holds is a set (§4.1).
 5. The empty set has the label and no members (§4.1): its value is `tagged_hash(LABEL, members)` with no member.
 
 **Open, and not chosen here:**
 
-- **The label's bytes** (draft 26, §7, "its hash and its label"). A tag text for `tagged_hash`, which Identity's list of the core's tags would then name (Identity, "Encoding and conventions": "Every tag the core uses begins with `MOR/`"). No text gives its string.
+- **The label's bytes** (draft 26, §7, "its hash and its label" (as before the clean pass)). A tag text for `tagged_hash`, which Identity's list of the core's tags would then name (Identity, "Encoding and conventions": "Every tag the core uses begins with `MOR/`"). No text gives its string.
 - **`members`: how the sorted ids are joined.** Reading (a): the ids concatenated, 32 bytes after 32 bytes, nothing between (the MOR lead's recipe in the exchange of 26 November: "joined"); the empty set is then the label over no bytes. Reading (b): the deterministic CBOR array of the ids as byte strings, as the rest of the payload is written; the empty set is then the label over the one byte of an empty array. Draft 26 says only "sorted, repeats dropped, and hashed with a label".
-- **Which fields may hold a set's value** (draft 26, §7: "in this text none does"). No grammar field holds a set's value: no key of section 4 or 5 is written as one. A parameter of a cMIP may (E7): a cMIP that asks for acts names them by this value (§4.1), in its own parameters, which only that cMIP reads, and the checker does not read them.
+- **Which fields may hold a set's value** (draft 26, §7: "in this text none does" (as before the clean pass)). No grammar field holds a set's value: no key of section 4 or 5 is written as one. A parameter of a cMIP may (E7): a cMIP that asks for acts names them by this value (§4.1), in its own parameters, which only that cMIP reads, and the checker does not read them.
 
 **Before any vector.** The label's bytes, the joining and the empty set's value are this text's to fix. They are fixed by the codemeister's proposal and written here before any vector of a set is written; none is picked in this text. Until they are written, no verifier conforms to `SPEC_DRAFT_26` on a set of acts.
 
@@ -101,7 +101,7 @@ A set of acts is named by one value, computed from a list of act ids and never w
 socket = [ cmip: any, params: any ]   ; exactly two items
 ```
 
-`params` is any value, which only that cMIP reads; a cMIP that takes none is given `null` (its parameters are still written: there is one form). **[lead]** An **empty socket is the field left out**: draft 26's defaults (5.4.1 for `in_force`, 5.5.2(e) for `condition`, one leg for `data`, 5.11.2 for `control`) then apply. A socket that is not an array of exactly two items is rejected: a socket written as a bare text address is rejected, not invalid (§4.1: "a socket that is not written as a socket at all … not Agreements acts"). In Terms, a `cmip` that is not a fingerprint, in that place of a socket, does not make the act rejected: it reaches the grammar rules, and the Terms are **invalid** (5.2.1).
+`params` is any value, which only that cMIP reads; a cMIP that takes none is given `null` (its parameters are still written: there is one form). **[lead]** An **empty socket is the field left out**: draft 26's defaults (5.4.1 for `completion`, key 6; 5.5.2(e) for `condition`) then apply. *P11: "one leg for `data`" and "5.11.2 for `control`" rest on no rule of draft 26 now (open item 19).* A socket that is not an array of exactly two items is rejected: a socket written as a bare text address is rejected, not invalid (§4.1: "a socket that is not written as a socket at all … not Agreements acts"). In Terms, a `cmip` that is not a fingerprint, in that place of a socket, does not make the act rejected: it reaches the grammar rules, and the Terms are **invalid** (5.2.1).
 
 **E8. The body** (draft 26, §4.2, `body`; 5.2.2) is the words, named by the act id of the Text act that carries them, and the socket of the cMIP that reads them (task K1):
 
@@ -143,14 +143,14 @@ who = [0, signer: hash] / [2, root: hash]
 
 the same first items as E9; a role is never written here. Anything else is rejected.
 
-**E12. The receiver** (draft 26, 5.1.3) names one of these Terms' parties, by its position, or an agreement, by its root, and says which in its first item:
+**E12. The receiver** (draft 26 before the clean pass, 5.1.3). *P11: draft 26 no longer gives `receiver`: it left for Money (the ledger, "`receiver` and Control move to Money; what connects them stays", 29 November, 01:03–01:04). This rule rests on no rule of draft 26 now; it is kept, not removed, as open item 19, and its quotations are of draft 26 as before the clean pass.* It names one of these Terms' parties, by its position, or an agreement, by its root, and says which in its first item:
 
 ```cddl
 receiver = [0, position: uint]   ; one of these Terms' parties named as a signer or a role, by its position in parties (counting from 0)
          / [2, root: hash]       ; an agreement, by its root, whether or not it is one of the parties
 ```
 
-Anything else is rejected, under E12: a bare number or a bare hash, `[0, h]` with `h` a hash (a signer is named by its position, never by its identity hash), and any other first item. A position that names a party named as an agreement is **rejected**, the checker naming E12 (5.1.3: "makes the act not an Agreements act"): an agreement is named as receiver by its root, `[2, root]`. A position beyond the list is read: draft 26 answers that no one receives by these Terms, **not shown** (5.1.4: "name as receiver a signer or a role that is not among their own parties"); the checker gives it as a note. **[lead]**: the first items 0 and 2 are E11's, "a party of ours" and "an agreement".
+Anything else is rejected, under E12: a bare number or a bare hash, `[0, h]` with `h` a hash (a signer is named by its position, never by its identity hash), and any other first item. A position that names a party named as an agreement is **rejected**, the checker naming E12 (5.1.3: "makes the act not an Agreements act" (as before the clean pass)): an agreement is named as receiver by its root, `[2, root]`. A position beyond the list is read: draft 26 answers that no one receives by these Terms, **not shown** (5.1.4: "name as receiver a signer or a role that is not among their own parties" (as before the clean pass)); the checker gives it as a note. **[lead]**: the first items 0 and 2 are E11's, "a party of ours" and "an agreement".
 
 **E13. Authors** (draft 26, §4.2, `authors`; 5.3.1) are positions in `parties`:
 
@@ -171,7 +171,7 @@ power = [ sort: 0 / 1 / 2 / 3 / 4 / hash, rule: socket ]
 ; 0 assent, 1 counter_signature, 2 contest, 3 resolves, 4 replaces; hash: a K7 kind's cMIP
 ```
 
-Anything else is rejected, a sort written as text included (§4.1: "a power's sort that is neither one of its words nor a fingerprint"). Sort 4, `replaces`, was written so that draft 26's case could be: an entry of that sort gave no power and was left unread (a note). **Open** (section 11, item 16): draft 26 as P8 left it has no sort `replaces` (§4.2, `powers`: "`assent`, `counter_signature`, `contest`, `resolves` (a resolve, §5.12), or a K7 fingerprint"); sort 4 is kept here, unread, not removed, for the codemeister. **[lead]** **What a power is for** (§4.2, `powers`): sort 0, 1 and 2 for a Statement of that kind; sort 3, `resolves`, for a resolve, a Statement of kind 3, `resolve` (E15; 5.12.5); a hash, for every Statement whose K7 kind's `cmip` is that hash, whatever its parameters. Two entries of one sort, with different rules, are two entries of the set (E18): an act they are for binds where any one of their rules says yes (§4.2; 5.6.1(b)). Which power a verifier reads is the grammar's; the checker reads none.
+Anything else is rejected, a sort written as text included (§4.1: "a power's sort that is neither one of its words nor a fingerprint"). Sort 4, `replaces`, was written so that draft 26's case could be: an entry of that sort gave no power and was left unread (a note). **Open** (section 11, item 16): draft 26 as P8 left it has no sort `replaces` (§4.2, `powers`: "`assent`, `counter_signature`, `contest`, `resolves` (a resolve, §5.12), or a K7 fingerprint" (as before the clean pass)); sort 4 is kept here, unread, not removed, for the codemeister. *P11: draft 26's `powers` now reads "`assent`, `counter_signature`, `resolves` (a resolve, §5.12), or a K7 fingerprint" (§4.2): sort 2, `contest`, rests on no rule of draft 26 now, the contest being a K7 kind; it is kept, unread, as open item 19.* **[lead]** **What a power is for** (§4.2, `powers`): sort 0, 1 and 2 for a Statement of that kind; sort 3, `resolves`, for a resolve, a Statement of kind 3, `resolve` (E15; 5.12.5); a hash, for every Statement whose K7 kind's `cmip` is that hash, whatever its parameters. Two entries of one sort, with different rules, are two entries of the set (E18): an act they are for binds where any one of their rules says yes (§4.2; 5.6.1(b)). Which power a verifier reads is the grammar's; the checker reads none.
 
 **E15. A Statement's kind** (draft 26, §4.3, `kind`):
 
@@ -179,9 +179,9 @@ Anything else is rejected, a sort written as text included (§4.1: "a power's so
 kind = 0 / 1 / 2 / 3 / [ cmip: hash, params: any ]   ; assent, counter_signature, contest, resolve, or a K7 socket
 ```
 
-Anything else is rejected, a K7 kind whose `cmip` is not a fingerprint included: the grammar rules give no invalid case for a Statement's kind (§4.4's list has none), so that is a field of the wrong kind. Kind 3, **resolve**, is the act that resolves a fork and nothing more (§3.1, **Statement**; §4.3; E20). A K7 kind is its cMIP, whatever its parameters: a power's K7 kind (E14) matches it where its hash is the socket's `cmip`. **[lead]**: a K7 kind is a socket, with parameters, as "every socket holds a cMIP by fingerprint, with its parameters" (§4).
+Anything else is rejected, a K7 kind whose `cmip` is not a fingerprint included: the grammar rules give no invalid case for a Statement's kind (§4.4's list has none), so that is a field of the wrong kind. Kind 3, **resolve**, is the act that resolves a fork and nothing more (§3.1, **Statement**; §4.3; E20). *P11: kind 2, `contest`, rests on no rule of draft 26 now (§4.3, `kind`: "`assent`, `counter_signature`, `resolve`", or a K7 socket); it is kept as open item 19.* A K7 kind is its cMIP, whatever its parameters: a power's K7 kind (E14) matches it where its hash is the socket's `cmip`. **[lead]**: a K7 kind is a socket, with parameters, as "every socket holds a cMIP by fingerprint, with its parameters" (§4).
 
-**E16. A call** (draft 26, §4.2, `calls`: "as the MICS's report block gives them"):
+**E16. A call** (draft 26 before the clean pass, §4.2, `calls`: "as the MICS's report block gives them" (as before the clean pass)). *P11: `calls` left draft 26 for the MICS's report block (the audit's item 96): this rule rests on no rule of draft 26 now, and is kept, not removed, as open item 19.*
 
 ```cddl
 call = [ task: 1..8, from: 0 / 1 / 2 ]   ; the task K1 to K8 by its number; 0 the doer, 1 the receiving side, 2 both
@@ -200,7 +200,7 @@ Anything else is rejected. It is always written, in Terms and in Statements (§4
 **E18. Lists** (draft 26, §4.1, §4.2, §4.3).
 
 - **No empty list.** A list field holds one or more entries. A list with nothing in it is left out: absent means none (no power, no call, no keeper, nothing relied on). An empty list is rejected. The one exception is `previous` (E17), which writes "none" as `[]`, as `prev` does.
-- **Sets are sorted.** `authors`, `relies_on`, `powers`, `calls`, `answers`, `resolves` and the keeper field (key 8) are sets: their entries are in the bytewise lexicographic order of their deterministic encodings (byte by byte, a shorter encoding first where it is a prefix of a longer one), and each entry appears once. An entry out of order, or twice, is rejected. Order carries no meaning in them. **[lead]** *A sorted list of act ids, written in a field, is not the set of acts of section 3: that is one value computed from such a list, and no field of this text holds one. `resolves` is written as the list of the tips' ids (5.12.4), sorted as a set is.*
+- **Sets are sorted.** `authors`, `relies_on`, `powers`, `calls`, `answers`, `resolves` and the keeper field (key 8) are sets (*P11*: `calls` and `answers` rest on no rule of draft 26 now, open item 19): their entries are in the bytewise lexicographic order of their deterministic encodings (byte by byte, a shorter encoding first where it is a prefix of a longer one), and each entry appears once. An entry out of order, or twice, is rejected. Order carries no meaning in them. **[lead]** *A sorted list of act ids, written in a field, is not the set of acts of section 3: that is one value computed from such a list, and no field of this text holds one. `resolves` is written as the list of the tips' ids (5.12.4), sorted as a set is.*
 - **The keeper field** (key 8, section 4) is always a list, and a set: its identifiers sorted as the sets above, each keeper once. Draft 26 gives the keepers no order (5.8.3: "a count or a set of the keepers named, never an order"). **[lead]** A keeper list that is present and empty is rejected under this rule, as any empty list is: the MOR lead's answer 1 to the codemeister of 20:41 (`docs/lead/notes/2026-11-27-readings-for-p2.md`): "A keeper list that is present and empty is E18's fault." Draft 26 names it in §4.4's case 1: "a `keeper` present and holding no keeper (encoding 3, E18)".
 - **One list keeps the writer's order**, because positions in it are named: `parties` (by `authors` and `receiver`). The same party twice in `parties` (the same bytes) is rejected (§4.2, `parties`): a spot that several fill is **one role, filled more than once** (5.10.2), not two identical roles. A signer named directly and the same signer able to fill a role are two different entries.
 - **Named in two fields.** An act named in `relies_on` that another field of the same act also names is read once, as one naming, and is not rejected (§4.3, `relies_on`).
@@ -219,17 +219,17 @@ terms = {
   ? 3 => [+ uint],         ; authors: positions in parties
   ? 4 => body,             ; body: [words, socket]; words: the Text act's act id (E8)
   ? 5 => [+ any],          ; relies_on: fingerprints; an entry that is not one is left unread (5.2.3)
-  ? 6 => socket,           ; in_force (K2); absent: 5.4.1's default
+  ? 6 => socket,           ; completion (K2), renamed from in_force (P11), key unchanged, open item 20; absent: 5.4.1's default
   ? 7 => [+ power],        ; powers: [sort, rule] (K3)
   ? 8 => keeper,           ; keeper: one keeper or several, by identifier (E6): always a list, sorted (below)
   ? 9 => hash,             ; clock, by identifier (E6)
-  ? 10 => receiver,        ; [0, position] / [2, root] (E12)
+  ? 10 => receiver,        ; [0, position] / [2, root] (E12): no rule of draft 26 now uses it (P11); open, item 19
   ? 11 => hash,            ; envelope: the bake's act id
   ? 12 => hash,            ; envelope_at: the act of the envelope's chain these Terms cite
   ? 13 => socket,          ; condition (K4): the ending condition; absent: every known party (5.5.2(e))
-  ? 14 => socket,          ; control (K6)
-  ? 15 => [+ call],        ; calls
-  ? 16 => socket,          ; data (K8); absent: one leg
+  ? 14 => socket,          ; control (K6): no rule of draft 26 now uses it (P11); open, item 19
+  ? 15 => [+ call],        ; calls: no rule of draft 26 now uses it (P11); open, item 19
+  ? 16 => socket,          ; data (K8): no rule of draft 26 now uses it (P11); open, item 19
   ? 17 => [+ hash],        ; resolves: no rule of draft 26 now uses it in Terms (P8); open, item 16
   ? 18 => hash,            ; continues: no rule of draft 26 now uses it in Terms (P8); open, item 16
   19 => [] / [hash],       ; previous
@@ -244,7 +244,7 @@ The keys follow the order of draft 26's table (§4.2) as it stood before P8, whi
 keeper = [+ hash]              ; one keeper is a list of one; sorted, each keeper once (E18)
 ```
 
-One keeper and several are written the same way. A bare `hash` in key 8, or any form but a list of identifiers, is rejected under E6, the rule that gives the keeper's form; an empty list, one out of order, or one keeper twice, under E18. **[lead]** The keepers named are no socket (§3.4, **Keeper**: "not a cMIP, so the keepers named are not a task; the cMIP beside them is (K9)"), each entry is an identifier (E6), and the list is a set (E18). Draft 26 now names a socket beside the keepers (§4.2, `keeper`: "Beside them, a socket (task K9): the cMIP that says at how many of them an act must be; empty means every keeper named (5.8.3)"); where it is written, and under which key, is open (section 11, item 15): this section writes no byte for it. A keeper is not a clock: key 8 never stands for key 9 (5.8.6). A keeper is not an act, and a list of keepers is not the set of acts (§4.1: "its members are acts only").
+One keeper and several are written the same way. A bare `hash` in key 8, or any form but a list of identifiers, is rejected under E6, the rule that gives the keeper's form; an empty list, one out of order, or one keeper twice, under E18. **[lead]** The keepers named are no socket (§3.4, **Keeper**: "not a cMIP, so the keepers named are not a task; the cMIP beside them is (K9)"), each entry is an identifier (E6), and the list is a set (E18). Draft 26 now names a socket beside the keepers (§4.2, `keeper`: "Beside them, a socket (task K9): the cMIP that says at how many of them an act must be; empty means every keeper named (5.8.3)"); where it is written, and under which key, is open (section 11, item 15): this section writes no byte for it. A keeper is not a clock: key 8 never stands for key 9 (5.8.6). A keeper is not an act, and a list of keepers is not the set of acts (§4.1: "its members are acts only" (as before the clean pass)).
 
 **E19. Presence** (draft 26, §4.2's "Required" column, as it stood before P8; §4.3, "What a resolving update carries", before P8). *P8: draft 26's §4.2 now requires `parties`, `authors`, `body` and `previous` of every Terms act, and gives no `replaces`, `agreement`, `resolves` or `continues`; §4.3's paragraph is now "What a resolve carries", of a Statement only. The bullets below on keys 0, 1, 17 and 18, and on a resolving update, rest on no rule of draft 26 now; they are kept, not removed, as open item 16, for the codemeister.*
 
@@ -259,28 +259,28 @@ One keeper and several are written the same way. A bare `hash` in key 8, or any 
 
 **What Terms show by themselves** (the checker answers **invalid**, the rule named), in draft 26's order (§4.4, "One fault, one grammar rule", cases 2 to 5 and 8; cases 6 and 7, and the second part of case 2, need other acts: section 7, section 9):
 
-1. Case 2, 5.2.1: the body's `words` (an act id is a fingerprint: 32 bytes, E5), then the `cmip` of the body's socket, of `in_force`, of `condition`, of `control`, of `data`, and of each power's rule (in the order of `powers`), is not a fingerprint.
+1. Case 2, 5.2.1: the body's `words` (an act id is a fingerprint: 32 bytes, E5), then the `cmip` of the body's socket, of `completion` (key 6), of `condition`, and of each power's socket (in the order of `powers`), is not a fingerprint (§4.4, case 2). *P11: draft 26's case 2 no longer names `control` and `data`; a checker that reads keys 14 and 16 as encoding 3 before P11 did rests on no rule now (open item 19).*
 2. Case 3, for each role in `parties`, in their order: 5.10.1, its sort lacking or not one of the five; then 5.10.1, its `what` lacking or not a fingerprint (but for sort future); then 5.10.1, its spot socket lacking, or 5.2.1, its spot's `cmip` not a fingerprint (E10).
-3. Case 4, 5.4.2: a party is named by role, and `in_force` is absent.
+3. Case 4, 5.4.2 (as before the clean pass): a party is named by role, and `in_force` is absent. *P11: 5.4.2 is deleted, and draft 26's §4.4 says "cases 4 and 7 are no longer this text's"; whether the checker stops giving it is the codemeister's (open item 19).*
 4. Case 5, 5.3.1: an author is beyond the parties, or names a party named by role or as an agreement (E13), in the order of `authors`. Then, as 5.3.1 now says (the MOR lead's reading 6 of 20:41, `docs/lead/notes/2026-11-27-readings-for-p2.md`), the act's signer named by no party `[0, signer]` (E13, "A signer who is no party"). Leaving the signer out of `authors` is no case (5.3.1).
 5. Case 8, 5.8.6: Terms that do not supply what a cMIP they name declares it needs. A cMIP declares it in its own published text, and a verifier reads it from that act (5.8.6). **Open**: no byte of a Terms act says what a cMIP it names declares; section 9, step 7, gives the readings.
 
 *Case 7 (Envelopes' rules for Terms that name an envelope, §4.4) needs the envelope's chain and Envelopes' rules: a checker of these bytes does not give it.*
 
-**Notes the checker gives** (the act passes): an entry of `relies_on` that is not a fingerprint, left unread (5.2.3); a `what` on a role of sort future, not read (5.10.4); a receiver whose position is beyond the parties, by which no one receives (5.1.4, not shown). *P8: three notes rest on no rule of draft 26 now, and are kept as open item 17, not given until the codemeister says: a power of sort `replaces`; `in_force` in a Terms act that carries `replaces`; and `resolves` with no `continues` in Terms.*
+**Notes the checker gives** (the act passes): an entry of `relies_on` that is not a fingerprint, left unread (5.2.3); a `what` on a role of sort future, not read (5.10.4); a receiver whose position is beyond the parties, by which no one receives (5.1.4, not shown; *P11: no rule of draft 26 now, open item 19*). *P8: three notes rest on no rule of draft 26 now, and are kept as open item 17, not given until the codemeister says: a power of sort `replaces`; `in_force` in a Terms act that carries `replaces`; and `resolves` with no `continues` in Terms.*
 
 ## 5. Statement (type 1)
 
 ```cddl
 statement = {
-  0 => hash,               ; agreement: the root; the same act as key 1, an agreement having one Terms act (§4.3, P8); open, item 16
+  0 => hash,               ; agreement: the root; the same act as key 1 (P8); no longer draft 26's (P11: §4.3 gives no `agreement`); open, items 16 and 19
   1 => hash,               ; terms: the Terms act it is made within
   2 => kind,               ; E15
   ? 3 => any,              ; content: as the kind requires; never for 0, 1 or 3
   ? 4 => who,              ; for: the person, or the agreement by its root
   ? 5 => hash,             ; under: the Terms giving the power
   6 => [] / [hash],        ; previous
-  ? 7 => [+ hash],         ; answers
+  ? 7 => [+ hash],         ; answers: no longer draft 26's (P11: one naming field, `relies_on`); open, item 19
   ? 8 => [+ any],          ; relies_on: an entry that is not a fingerprint is left unread
   ? 9 => hash,             ; settlement: the Money act it is tied to
   ? 10 => [+ hash],        ; resolves: the list of the tips' ids; exactly for kind 3
@@ -292,17 +292,17 @@ statement = {
 
 - `agreement`, `terms`, `kind` and `previous` are required.
 - `for` and `under` are written together, or neither.
-- `content` is left out for an assent, a counter signature and a resolve (§4.3: "An assent's `content` is empty", and a counter signature's and a resolve's too); written there, the act is rejected. For a contest it is optional, any value, and not read by the grammar rules. For a K7 kind it is as that cMIP says: optional, any value. "By fingerprint or inline as the kind says": a fingerprint is written as `hash`, inline as any value; the bytes do not tell them apart, the kind's cMIP does. **[lead]**
-- **A resolve** (kind 3) carries `resolves` and `continues`, `continues` one of the entries of `resolves`; one that lacks either is rejected. No Statement of another kind carries `resolves` or `continues`: one that does is rejected (§4.3: "no Statement of another kind carries `resolves` or `continues`"). So, for a Statement, `resolves` without `continues` cannot be written. A resolve MAY carry `for` and `under` (made under a power of sort `resolves`, 5.12.5), `answers`, `relies_on` and `settlement`, as §4.3 says.
+- `content` is left out for an assent, a counter signature and a resolve (§4.3: "An assent's `content` is empty", and a counter signature's and a resolve's too); written there, the act is rejected. For a contest it is optional, any value, and not read by the grammar rules (*P11*: kind 2 rests on no rule now, open item 19). For a K7 kind it is as that cMIP says: optional, any value. "By fingerprint or inline as the kind says": a fingerprint is written as `hash`, inline as any value; the bytes do not tell them apart, the kind's cMIP does. **[lead]**
+- **A resolve** (kind 3) carries `resolves` and `continues`, `continues` one of the entries of `resolves`; one that lacks either is rejected. No Statement of another kind carries `resolves` or `continues`: one that does is rejected (§4.3, the `continues` row: "a Statement of another kind that carries either" is not an Agreements act). So, for a Statement, `resolves` without `continues` cannot be written. A resolve MAY carry `for` and `under` (made under a power of sort `resolves`, 5.12.5), `relies_on` and `settlement`, as §4.3 says (its `resolves` row: "MAY carry `for` and `under` (a resolve made under a power to resolve, §5.12), `relies_on` and `settlement`"); *P11*: `answers` no longer, open item 19.
 - `resolves` is the list of the tips' ids (5.12.4), and `continues` is one of its entries (§4.3), as for Terms.
 
 A Statement shows no case of invalid by itself: the one draft 26 lists for a Statement (§4.4, case 6; 5.7.1) needs the acts held (section 7).
 
 ## 6. The report
 
-A report is the MICS's act type, defined once, in the MICS's report block (draft 26, §3.1, **Report**; §4.3: "this text uses it and gives it no fields of its own"). Its bytes, a call's reference, its lines and how a report is read go with the block to the MICS. This text gives a report no bytes, and its checker answers an act under the block's hash **not this encoding** (E2). Encoding 2's section 6 (E21, E22) stays where it is, as the record of the block's fourth proposal; nothing in this text reads it.
+A report is the MICS's act type, defined once, in the MICS's report block (draft 26, §2; *P11*: draft 26's §3.1 **Report** and §4.3's paragraph on reports left it for the MICS). Its bytes, a call's reference, its lines and how a report is read go with the block to the MICS. This text gives a report no bytes, and its checker answers an act under the block's hash **not this encoding** (E2). Encoding 2's section 6 (E21, E22) stays where it is, as the record of the block's fourth proposal; nothing in this text reads it.
 
-What draft 26 asks of a leg report is in K6's row (§6): the acts it relied on are named by act id (E5), each amount as Money writes one. Those bytes are the MICS's to give.
+*P11: K6 left draft 26 for Money; the sentence that follows is of draft 26 as before the clean pass.* What draft 26 asked of a leg report was in K6's row (§6): the acts it relied on are named by act id (E5), each amount as Money writes one. Those bytes are the MICS's to give.
 
 ## 7. Among the acts held
 
@@ -310,7 +310,7 @@ A checker handed several acts reads them as the acts a verifier holds. It reads 
 
 **E23. `previous`** (draft 26, 5.7.1; §4.4, case 6). For each Terms act and Statement whose `previous` names an act among them:
 
-- **The same agreement.** An act is within the agreement its `agreement` field names (a Statement's `agreement`); a Terms act is within the agreement it is the root of: its own act id (§3.1, **Agreement**). *P8: a Terms act's `agreement` (key 1) is no longer draft 26's.*
+- **The same agreement.** An act is within the agreement its `agreement` field names (a Statement's `agreement`); a Terms act is within the agreement it is the root of: its own act id (§3.1, **Agreement**). *P8: a Terms act's `agreement` (key 1) is no longer draft 26's.* *P11: nor a Statement's (key 0); draft 26 reads a Statement as made within the agreement whose Terms its `terms` names (§3.1, **Agreement**: "every Statement whose `terms` names it"). Whether E23 reads key 1 in place of key 0 is the codemeister's (open item 19).*
 - Where the act named opens and is a Terms act or a Statement of this encoding, by the same signer (the outside's field 0), within the same agreement, nothing is found.
 - Where it is held and **cannot be opened** (a private act held without its key), what it is cannot be read: the act counts, its signer's line is **unchecked** before it (5.7.1), a note, and the act is **not invalid**.
 - Otherwise the act is **invalid** (5.7.1): `previous` names an act of another signer, an act within another agreement, a report, a payment, an act of another specification (a Text act among them), or an act held that is **rejected** (a record that is no Terms act and no Statement, 5.7.1: "An act held that is not an Agreements act … an act whose `previous` names it is **invalid**").
@@ -328,7 +328,7 @@ Where `previous` names no act held, the act counts and its signer's line is unch
 
 ## 8. One signing
 
-**E24. One signing of an agreement** (draft 26, 5.1.2, "Which acts are one signing"). The core has no act signed by several at once (MICS: "One signer per act"). So an agreement that signs by all its signers signs by one act of each: Statements whose payloads have the same bytes under the keys 0 (`agreement`), 1 (`terms`), 2 (`kind`), 3 (`content`), 4 (`for`), 5 (`under`), 9 (`settlement`), 10 (`resolves`) and 11 (`continues`), a key absent in one being absent in the other; their `previous`, `answers` and `relies_on` may differ. Whether their signers are that agreement's signers is the grammar's.
+**E24. One signing of an agreement** (draft 26, 5.1.2, "Which acts are one signing"). The core has no act signed by several at once (MICS: "One signer per act"). So an agreement that signs by all its signers signs by one act of each: Statements whose payloads have the same bytes under the keys 0 (`agreement`), 1 (`terms`), 2 (`kind`), 3 (`content`), 4 (`for`), 5 (`under`), 9 (`settlement`), 10 (`resolves`) and 11 (`continues`), a key absent in one being absent in the other; their `previous`, `answers` and `relies_on` may differ. Whether their signers are that agreement's signers is the grammar's. *P11: draft 26's 5.1.2 now reads "they name the same `terms`, `kind`, `content`, `for`, `under`, `settlement`, `resolves` and `continues`; their `previous` and `relies_on` may differ"; keys 0 and 7 are open item 19.*
 
 **Building an act, ready to sign.** A client builds the payload, writes sets in their order, and refuses what would be rejected, naming the rule. The existing everyday act seals and signs it, with its place in the signer's sequence, under the spec hash and type of E2. The core library's builders and checker (`Terms::to_payload`, `Statement::to_payload`, `check`, `check_held`, `tools/agreements-check`, and their WebAssembly bindings) are encoding 2's: none is yet written for encoding 3, and this text changes no code.
 
@@ -345,18 +345,18 @@ For one act, in this order, the first failing step giving the answer (invalid be
 7. **Invalid** (draft 26, §4.4, cases 2 to 8), every case found listed in `invalid`, in this order, and `rule` the first of them:
    1. case 2, 5.2.1: what is not a fingerprint, in section 4's order (its item 1); then, with several acts, 5.2.2: the act `body` names, held, opened, and not a Text act (E25);
    2. case 3, 5.10.1 and 5.2.1: each role, in the order of `parties` (section 4, item 2);
-   3. case 4, 5.4.2: a role and no `in_force` (section 4, item 3);
+   3. case 4, 5.4.2 (as before the clean pass): a role and no `in_force` (section 4, item 3; *P11*: no longer draft 26's, open item 19);
    4. case 5, 5.3.1: each author at fault, in the order of `authors`; then the act's signer named by no party `[0, signer]` (5.3.1: "so are Terms whose signer is not one of the parties they name as signers"; the MOR lead's reading 6 of 20:41, `docs/lead/notes/2026-11-27-readings-for-p2.md`; E13; section 4, item 4). No step asks that `authors` name the signer (5.3.1: "No Terms are invalid for leaving their signer out of `authors`");
    5. case 6, 5.7.1: with several acts, `previous` among the acts held (E23);
    6. case 7: not given (section 4);
-   7. case 8, 5.8.6 (§4.4's case 8, "the case it names, of a condition in time that names no clock the Terms state, or another clock than theirs", is 5.8.6's test: "Terms that do not supply what a cMIP they name, in any socket, declares it needs (a clock, a keeper) are **invalid**"): **open**. Draft 26 says where the need is declared: "A cMIP declares what it needs in its own published text, in the form Development fixes (§7), and a verifier reads it from that act; where the verifier lacks the cMIP, this rule is **unchecked** for it" (5.8.6). No byte of the Terms act shows it, and the form is Development's, not yet fixed (draft 26, §7, "How a cMIP declares what it needs"). Two readings, neither chosen: (a) the checker is handed, beside the acts, each named cMIP's own published act, reads its declaration in the form Development fixes, and finds the case where a declared need for a clock finds no key 9, or a declared need for a keeper finds no key 8 (a keeper never supplies a clock, 5.8.6), naming the socket; where a cMIP named is not handed, 5.8.6 is **unchecked** for it, a note; (b) the case is not the checker's: the grammar verifier, which reads each cMIP's act, gives it, and the checker gives no note. Until one is chosen, the checker gives no case 8, and an act that would show it passes this step.
+   7. case 8, 5.8.6 (§4.4's case 8, "the case it names, of a condition in time that names no clock the Terms state, or another clock than theirs", is 5.8.6's test: "So are Terms that do not supply what a cMIP they name, in any socket, declares it needs (a clock, a keeper)", invalid): **open**. Draft 26 says where the need is declared: "A cMIP declares what it needs in its own published text, in the form Development gives (§2, §7), and a verifier reads it from that act; where the verifier lacks the cMIP, this rule is **unchecked** for it" (5.8.6). No byte of the Terms act shows it, and the form is Development's, not yet fixed (draft 26, §7, "How a cMIP declares what it needs"). Two readings, neither chosen: (a) the checker is handed, beside the acts, each named cMIP's own published act, reads its declaration in the form Development fixes, and finds the case where a declared need for a clock finds no key 9, or a declared need for a keeper finds no key 8 (a keeper never supplies a clock, 5.8.6), naming the socket; where a cMIP named is not handed, 5.8.6 is **unchecked** for it, a note; (b) the case is not the checker's: the grammar verifier, which reads each cMIP's act, gives it, and the checker gives no note. Until one is chosen, the checker gives no case 8, and an act that would show it passes this step.
 8. A scheme not implemented: **unknown**, E1. Otherwise **pass**, with the notes: section 4's; E23's (a signer's line unchecked before the act, where `previous` names an act not held, or held and not opened); and E25's (the act `body` names not held, or held and not opened: unchecked, naming 5.2.2 and that act).
 
 **One fault, one rule** (draft 26, §4.4). A fault is rejected under the rule that gives the form of the field it is in, the innermost: E9 for a party (its signer's fingerprint included), E10 for a role's map, E7 for a socket wherever it sits (a role's spot, a power's rule, the body's socket), E8 for the body, E11 for `for`, E12 for the receiver, E13 for an author, E14 for a power, E15 for a Statement's kind, E16 for a call, E17 for `previous`, E6 for a keeper and a clock (key 8's form: a list of identifiers, section 4); E5 only for a field whose form is a bare fingerprint (`agreement`, `envelope`, `envelope_at`, `continues`, `under`, `settlement`, an entry of `resolves` or `answers`); E18 for a list's emptiness, order and repeats, a keeper list present and empty included (the MOR lead's answer 1 to the codemeister of 20:41, `docs/lead/notes/2026-11-27-readings-for-p2.md`); E4 for a key; E19 and E20 for presence. A fault that fits two grammar rules is invalid under one (§4.4, its last paragraph): 5.2.1 for a body or a cMIP not named by fingerprint, 5.10.1 for a role's kind or `what`; a Terms act whose signer is named by no party `[0, signer]`, 5.3.1, at case 5, after the authors (the MOR lead's reading 6 of 20:41, the same note). A note names its grammar rule as an invalid case does: the note on the words (E25) names 5.2.2 (draft 26, §4.4, case 2: "the note of what is lacking names 5.2.2") (the MOR lead's answer 2 to the codemeister of 20:41, the same note: "5.2.2 names the fault on a words note"); the note on `previous` (E23), 5.7.1.
 
 **Several faults.** Where an act is rejected for several faults, the checker names the first it meets and stops; which one is not fixed by this text, so each rejected vector has one fault only. Where an act shows several cases of invalid, all are listed, in step 7's order, and the first is named, as §4.4 asks of a verifier that names one.
 
-**The answer is written**: `{ verdict, act, id, signer, rule, says, invalid: [{ rule, says }], notes: [{ rule, says }] }`, `verdict` one of `pass`, `rejected`, `invalid`, `unknown`, `cannot open`, `not this encoding`. These words are the checker's: the grammar's answer words (shown, not shown, unchecked, invalid; valid, not valid, in force, fork; with their qualifiers, draft 26, §3.6; "late" and "per keeper" are no longer draft 26's, P8) are the grammar verifier's.
+**The answer is written**: `{ verdict, act, id, signer, rule, says, invalid: [{ rule, says }], notes: [{ rule, says }] }`, `verdict` one of `pass`, `rejected`, `invalid`, `unknown`, `cannot open`, `not this encoding`. These words are the checker's: the grammar's answer words (shown, not shown, unchecked, invalid; valid, not valid, fork; with their qualifiers, draft 26, §3.6; "late" and "per keeper" are no longer draft 26's, P8; "in force" is no longer draft 26's, P11) are the grammar verifier's.
 
 ## 10. The encoding tasks of draft 26, item by item
 
@@ -365,7 +365,7 @@ Draft 26 gives no list of tasks for the encoding, as draft 25's section 10 did. 
 **Where draft 26 names the encoding.**
 
 1. **§4.1, "How each kind is written as bytes is the encoding's (encoding 3)."** Section 3: E5 (fingerprint), E6 (identifier: a keeper, a clock), E7 (socket), the set of acts, E8 to E17; the words of §4.1 written as small numbers (E10, E14, E15, E16).
-2. **§4.1, the set of acts: "Its bytes and its label are the encoding's (encoding 3)."** Section 3, "The set of acts": the recipe written; the label's bytes, the joining, and where the rule stands open.
+2. **§4.1, the set of acts: "Its bytes and its label are the encoding's (encoding 3)." (as before the clean pass)** *P11: no longer draft 26's; open item 19.* Section 3, "The set of acts" (as before the clean pass): the recipe written; the label's bytes, the joining, and where the rule stands open.
 3. **§4.4, case 1, "under the encoding's rule that gives the form at fault".** Section 9, "One fault, one rule".
 4. **§4.4, its last paragraph: "A field whose bytes are of the wrong kind is not an Agreements act, under the encoding's rule that gives that field's form, and under no grammar rule."** The same.
 
@@ -376,7 +376,7 @@ Draft 26 gives no list of tasks for the encoding, as draft 25's section 10 did. 
 7. **The empty set.** Its value is written by the same recipe with no member (section 3); its bytes wait on the joining.
 8. **How Terms name their clock.** Key 9, 32 bytes, kept from encoding 2, and it stands (E6); what identifies a clock is the layer's (draft 26, §7).
 9. **How a cMIP declares what it needs.** In the cMIP's own published text, read from that act (5.8.6), in a form Development fixes; not in a Terms act's bytes; case 8 open (section 9, step 7).
-10. **How far a verifier follows.** Not in these bytes: the grammar verifier's. The checker follows nothing beyond one `previous` and one `body` (E23, E25).
+10. **How far a verifier follows.** *P11: no longer in draft 26's §7 (it went with 5.1.4).* Not in these bytes: the grammar verifier's. The checker follows nothing beyond one `previous` and one `body` (E23, E25).
 
 *Values of draft 26's §7 written after this list:* **the keepers' cMIP** (P6), open (section 11, item 15); **the closing pointer's field** (P8, in place of P6's "which field of a first act names an earlier agreement"), open (section 11, item 14); **how an act is anchored to a clock** (P8), the clock's layer's, no byte of these acts. None renumbers the list.
 
@@ -391,7 +391,7 @@ Draft 26 gives no list of tasks for the encoding, as draft 25's section 10 did. 
 17. **A call** (item 7). Stays in bytes (E16); its form is the MICS block's to give (section 11, item 12).
 18. **A report** (item 8). Goes: the MICS's (section 6).
 19. **An amount** (item 9). Goes from this text with the report's lines; Money writes one.
-20. **A payment and a settlement** (item 10). Stays, cited to 5.9.1 and 5.11.7: a settlement is named by its Money act's id (E5); the buyer's assent and the payment are two acts.
+20. **A payment and a settlement** (item 10). Stays, cited to 5.9.1 (and 5.11.7, as before the clean pass): a settlement is named by its Money act's id (E5); the buyer's assent and the payment are two acts.
 21. **Signatures by several people** (item 11). Stays: one act by each signer, matched as E24 says (5.1.2).
 22. **The parts for machines of a body** (item 12). Stays: a cMIP's output (K1), not bytes of an act.
 23. **The place's answer, the clock's answer, an envelope and its chain** (item 13). Changes: what a keeper holds (P8: a keeper keeps no record in draft 26, 5.8.1) and the clock's anchorings are another layer's, not fields of these acts; this encoding writes only `keeper` and `clock` as identifiers (E6), and `envelope` and `envelope_at` as act ids (E5). The checker gives no answer about `envelope_at`: Envelopes' rules for such Terms are case 7 (section 4).
@@ -423,8 +423,8 @@ Each was encoding 2's, the simplest that fits the act format in force, and the M
 15. A contest's content, and a K7 kind's, is any value, by fingerprint or inline (E20). **Kept**.
 16. A report names one call, by `[act]` or `[act, task]` (E21). **Dropped**: the MICS's.
 17. "Still owed" is named by `[report, line]` (E22). **Dropped**: the MICS's.
-18. The receiver's two forms are `[0, position]` and `[2, root]`, E11's first items (E12). **Kept**; draft 26 says the two forms are "told apart in the bytes, not by guessing" (5.1.3).
-19. A resolving update of Terms may carry `relies_on` (E19). **No longer draft 26's** (P8): a resolve is a Statement only, and "MAY carry `for` and `under` (a resolve made under a power to resolve, §5.12), `answers`, `relies_on` and `settlement`" (§4.3); item 16 below.
+18. The receiver's two forms are `[0, position]` and `[2, root]`, E11's first items (E12). **Kept**; draft 26 said the two forms are "told apart in the bytes, not by guessing" (as before the clean pass) (5.1.3); *P11*: `receiver` is no longer draft 26's, open item 19.
+19. A resolving update of Terms may carry `relies_on` (E19). **No longer draft 26's** (P8): a resolve is a Statement only, and "MAY carry `for` and `under` (a resolve made under a power to resolve, §5.12), `relies_on` and `settlement`" (§4.3, the `resolves` row, as P11 left it); item 16 below.
 
 **Open in this text, not yet chosen** (listed in the trace, under M8's "Open", by its numbers). None is picked here. Each is for the codemeister, who proposes; where the choice changes a verifier's answer, it is for Nobody, allegedly, too.
 
@@ -446,6 +446,9 @@ Each was encoding 2's, the simplest that fits the act format in force, and the M
 16. **Fields and values no rule of draft 26 now uses** (P8). Kept in the bytes above, not removed, each for the codemeister to keep, retire or give again: Terms keys 0 (`replaces`), 1 (`agreement`), 17 (`resolves`) and 18 (`continues`); E19's bullets on a resolving update of Terms; power sort 4 (`replaces`, E14); and a Statement's key 0 (`agreement`), which now names the same act as key 1 (`terms`), an agreement having one Terms act (draft 26, §4.3). Until the codemeister says, a checker of this text reads them as encoding 3 before P8 did; that reading rests on no rule of draft 26 now. *Open: for the codemeister, who proposes.*
 17. **Notes that rest on no rule now** (P8): a power of sort `replaces`, left unread; `in_force` in a Terms act that carries `replaces`; Terms with `resolves` and no `continues`. Draft 26's 5.2.3 no longer lists them. *Open: for the codemeister*, with item 16.
 18. **A Statement kind that ends an agreement** (draft 26, 5.5.2(e): "These grammar rules name no Statement kind that ends an agreement: a kind that does is a K7 cMIP's, and an agreement ended without a new agreement is ended by a Statement of such a kind"). No byte: a K7 kind (E15). Listed so that no kind number is given to it here. Which act ends an agreement with no successor was the no-versions test's question 4; the MOR lead's answer 2 of 17:20, to check, is the sentence quoted.
+
+19. **Fields and values no rule of draft 26 now uses** (P11, the clean pass). Kept in the bytes above, not removed, each for the codemeister to keep, retire or give again: Terms keys 10 (`receiver`, E12), 14 (`control`), 15 (`calls`, E16) and 16 (`data`); a Statement's key 0 (`agreement`, with item 16) and key 7 (`answers`); power sort 2 and Statement kind 2 (`contest`, now a K7 kind); the set of acts (section 3, items 1 to 3 above); invalid case 4 (5.4.2, deleted) and the receiver's note (5.1.4); E23's reading of "the same agreement" by key 0, where draft 26 reads `terms`; E7's defaults for `data` and `control`. Until the codemeister says, a checker of this text reads them as encoding 3 before P11 did; that reading rests on no rule of draft 26 now. *Open: for the codemeister, who proposes.*
+20. **`completion`, renamed** (P11). Draft 26 renames `in_force` and K2 to `completion` ("Are the assents that complete these Terms present?"; the MOR lead's lean 6, to check). The key is unchanged: key 6. *For the codemeister*: the name in the library and its builders, `in_force` today, is the codemeister's to change or keep; no code is changed here.
 
 Items 4, 5, 6, 8 and 10 are read as the MOR lead's readings of 27 November evening (`docs/lead/notes/2026-11-27-draft-26-readings.md`, rows C36/C45/F14, C8/C35/C34 and C33/F15), and the empty keeper list as his answer 1 of 20:41 (`docs/lead/notes/2026-11-27-readings-for-p2.md`); each is the lead's reading, not a decision of Nobody, allegedly (the trace, P2).
 
@@ -547,6 +550,24 @@ Entry by entry; each is draft 26's, or follows from it; the wording is the scrib
 - **Section 10.** Items 1, 2 and 4 quote §4.1 and §4.4 as they stand; the §7 values gain the closing pointer's field and how an act is anchored; item 12 names open item 16; item 23 no longer speaks of a keeper's records; item 27 withdrawn.
 - **Section 11.** Items 10, 14 and 19 of the [lead] list re-read; open item 14 is now the closing pointer's field (P6's item 14 withdrawn); item 15 re-read, P7's wording on a keeper's records withdrawn; items 16, 17 and 18 new; item 12: P8 named.
 - Every quotation of draft 26 in this text matches draft 26 as P8 left it (P8's check, the report).
+
+**The clean pass (the scribe's session P11), to draft 26 as P11 left it.** No byte and no key changes, and no field removed. Each line is draft 26's words, or the audit's verdict as his answers and the MOR lead's leans correct them (the companion, "What left the core on 29 November, and where it went").
+
+- **Head line; In plain words.** P11 named; the fields and values that left draft 26 listed.
+- **Section 1.** The left-unread list is 5.2.3's two: `relies_on` and the `what` of sort future; the call goes (open item 19).
+- **E2.** `SPEC_DRAFT_26` and the plain sha256 of draft 26 as P11 left it; the report's act type cited to §2.
+- **E5.** The settlement row cites 5.9.1; the set of acts marked as resting on no rule now (open item 19).
+- **E7.** The defaults: `completion` (key 6) and `condition`; those of `data` and `control` rest on no rule now.
+- **E12, E16.** The receiver and the call rest on no rule now (open item 19).
+- **E14, E15.** Sort 2 and kind 2 (`contest`) rest on no rule now (open item 19).
+- **E18.** `calls` and `answers` noted.
+- **Section 4.** Key 6 renamed `completion`, key unchanged (open item 20); keys 10, 14, 15 and 16 marked as used by no rule (open item 19); case 2's list as §4.4 now has it; case 4 marked (5.4.2 deleted); the receiver's note marked.
+- **Section 5; E20.** Keys 0 and 7 marked (open item 19); the resolve's MAY list as §4.3 now has it.
+- **Section 6.** The report cited to §2; K6's leg report marked as before the clean pass.
+- **E23, E24.** "The same agreement" and one signing quoted as draft 26 now has them; keys 0 and 7 open.
+- **Section 9.** Case 4 marked; case 8 quoted as 5.8.6 now has it; "in force" goes from the grammar's answer words.
+- **Section 10, 11.** Quotations of rules that left marked "as before the clean pass"; open items 19 and 20 new.
+- Every quotation of draft 26 in this text matches draft 26 as P11 left it, or is marked "as before the clean pass" (P11's check, the report).
 
 **The scribe's session P9, to draft 26 as P9 left it.** No byte changes; quotations only.
 
