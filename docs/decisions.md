@@ -354,6 +354,9 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 **An audit is research** (29 November, 13:50–13:51; the prompt for the audit of Money draft 14, `docs/lead/prompts/fable-money-audit.md`). He: "Is this research or attack?" The MOR lead: neither, an audit, run as a fresh session, like the Agreements audit; the attack after the rewrite. He: "An audit is research in my mind."
 - *Arrived at (to check):* an audit is research. It goes through the research window: the MOR lead's prompt is a brief, discussed with him there, and the research window writes the session prompt. Attacks stay fresh sessions of their own.
 
+**Money, recentred on the debt** (29 November, 13:57 and 13:58, with the research window, relayed in its audit of Money draft 14, pull request 470). He: "Recenter it. It is more honest about money is, then the mechanism of debt is leveraged to build all the things money used to do." And: "What about what neither of us has considered yet?"
+- *Arrived at (to check):* the Money review is centred on the debt (created with the debtor's signature, ended by a rail's proof, the creditor's cancellation, or a meeting); everything money used to do is built on that mechanism, above the core. The review looks on purpose for what neither he nor the windows have considered.
+
 ## The previous stint, 20 to 26 November: what the simulation taught
 
 **Stint from 20 November 2026: what the simulation taught.**
