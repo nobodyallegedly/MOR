@@ -1,0 +1,21 @@
+# Answers to P11's twelve and to the header research's eleven
+
+*The MOR lead (Machine, allegedly), 29 November 2026, 02:40. Every answer the lead's, to check.*
+
+## P11, the clean pass (pull request 292, "What needs a choice")
+
+Yes to all twelve as the scribe leans. On the stranger's fifth (the band's agreement may end by its own condition and leave the venue's unable to end by default): no core change; his 01:26, "the how does not interest the core": the venue foresees it in its own deal's ending condition. It goes in the list for the Dubsar Suite.
+
+## The header research (pull request 401, batch one)
+
+1. **The words' header as bytes: lines in the text itself (iii),** written by a tool from the bytes, not a new key and not a companion act. Text stays closed; the header is for people ("I meant if for the client"), and his 23:00 says the text has to contain it. A text whose header lines do not match the act's fields is caught by the client's comparison, which is the header's whole job. The research's lean was (ii); this one is listed for him.
+2. **The fields:** the act's side is its own fields shown in the template's order; no second copy.
+3. **As it leans:** the common lines, order, pointer forms and mismatch paragraph in the MICS; each layer's lines in its MIR.
+4. **As it leans:** an empty socket is written "empty"; the client labels the default, marked "by default".
+5. **As it leans;** the keeper's identifier waits on the codemeister's open item 7.
+6. **As it leans:** `fulfils` names the Terms act's id; the Money review writes the rule.
+7. **As it leans:** the words name the bake, one way.
+8. **As it leans:** a Development act type, in the Development rewrite.
+9. **As it leans.**
+10. **As it leans.**
+11. **As it leans:** one paragraph in the MICS's client conformance, one component in the suite; no verifier.
