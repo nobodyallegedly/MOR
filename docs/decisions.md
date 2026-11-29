@@ -239,6 +239,9 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 **`receiver` and Control move to Money; what connects them stays** (29 November, 01:03–01:04; the audit's question 3). The MOR lead: they route what is paid to an agreement and account for passing it on; no guarantee rests on them; leaning to move them to Money, as a payee pointer's cMIP. He: "Yes, move it, no reason to be there. Be we need to be sure that there is something that connects them"
 - *Arrived at (to check):* `receiver` and the Control socket (K6) leave Agreements for Money. What connects the two layers is knots, kept on both sides: a payment names, by fingerprint, the Terms it pays under (Money); a Statement's `settlement` names the payment (Agreements); and Money's payee pointer may name an agreement's root. The Money review keeps "a payment names the Terms it read" as a rule, so the connection never depends on a cMIP.
 
+**The header first** (29 November, 01:12; after his walk of a locked-file purchase, 01:11). He: "I think this header needs to be defined first. So all work on layers can benefit from it when running scenarios"
+- *Arrived at (to check):* the header is defined before the layers' rewrites go on, so that every layer and every scenario use it: one form, the MICS's ("The header's form is the MICS's", 27 November, 23:40), carried by the compulsory text of every act ("Every act links to a text"). This brings forward that part of Development ahead of the order of 27 November, 14:53 ("We finish this rewrite of agreements, then we turn our attention to money, and after that we’ll tackle development."). The MOR lead's reading, to check: the audit's remaining questions are answered first; the pass that applies them waits for the header.
+
 ## The previous stint, 20 to 26 November: what the simulation taught
 
 **Stint from 20 November 2026: what the simulation taught.**
