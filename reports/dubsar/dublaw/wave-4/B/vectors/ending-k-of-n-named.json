@@ -1,0 +1,3420 @@
+{
+ "cmip": "ending-k-of-n-named",
+ "title": "Ending by k of n named parties, draft 1",
+ "built_on": "Agreements draft 26, PR 292, commit 6b058a9a32779b3837348fed0c8c662c392df2d0, tagged hash c60cc43f559f675b24413ae6d6be08b32248c5218878af71a8522fbb8ef32a7d: a draft, not a frozen core. Agreements is not to be used bare (draft 26, section 0).",
+ "no_bytes": "No bytes. Acts are written in draft 26's field names (section 4), with only the fields this cMIP's rules, or the grammar beneath them, read (`body`, `completion` and the rest are left out). Encoding 3 leaves open the key of the closing pointer (open item 14), of the keepers' cMIP (15) and of the price (21): no case depends on a key. A cMIP is named by its working name, not by a spec hash (stand-ins/spec-hash.md).",
+ "identities": "Every identity is a made-up test name (test-ana, test-ben ...), standing for an identity hash (stand-ins/test-identities.md); agreement roots and act ids are labels (R, T2, agr-x ...). No real identity, key or relay.",
+ "model": {
+  "acts": "Terms: id, signer, parties ({signer} | {role} | {agreement}), authors (positions, from 0, as encoding 3, E13), previous, and where present closing_pointer, condition ({cmip, params}), keeper, powers ([{sort, cmip}]). Statement: id, signer, terms, kind (assent | counter_signature | {cmip, params} for a K7 kind), previous, and where present for, under, relies_on, content.",
+  "given": "What the cMIP is given and does not compute (5.5.2(a), section 6): complete[Terms id] = the completion's answer, K2 or 5.4.1 (absent: valid); at_where[act id] = whether the act is at its stated where, 5.8.2 and K9 (absent: valid, or no keeper named); kind_ends[K7 cMIP] = that K7 cMIP's answer, 'ends' or 'does not end' (absent: the verifier lacks it); power[act id] = the K3 answer for an act made for another (absent: unchecked); ended[root] = whether an agreement named as a party is ended (5.5.3); fillings = unknown parties' fillings answered valid by their K5 cMIP; cmip_held = false where the verifier lacks the condition's cMIP.",
+  "ask": "{ended: root}: is this agreement ended by the acts held? {pointer: Terms id, closes: root}: does this closing pointer meet that agreement's ending condition (5.5.4)?",
+  "expect": "answer (a word of 3.6), checked_under (the cMIP, or the default with \"by default\"), qualifier, rule (named by the answer), and where given: ending (the pointer, \"statements\" for the Statements of a kind that ends, or the tips of a fork), names (the parties counted), fillings_not_reached."
+ },
+ "cases": [
+  {
+   "id": "KN-01",
+   "suite_step": "v38 1.10",
+   "rules": [
+    "KN-R7"
+   ],
+   "about": "Step 10: Ana and Ben sign a new agreement pointing to the deal, kept at another keeper; two of three.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     },
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ],
+     "keeper": [
+      "test-keeper-2"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R7",
+    "ending": "T2",
+    "names": [
+     "test-ana",
+     "test-ben"
+    ]
+   }
+  },
+  {
+   "id": "KN-02",
+   "suite_step": "v38 1.10",
+   "rules": [
+    "KN-R10"
+   ],
+   "about": "Step 10, \"Ana alone signs such a pointer\": her new Terms name her alone, so no act can bring two of the three.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    }
+   ],
+   "ask": {
+    "pointer": "T3",
+    "closes": "R"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": null,
+    "rule": "KN-R10",
+    "ending": "T3"
+   }
+  },
+  {
+   "id": "KN-03",
+   "rules": [
+    "KN-R4",
+    "KN-R9"
+   ],
+   "about": "Ana signs Terms naming Ana and Ben, carrying the pointer; Ben has not assented: the Terms are not complete, the pointer does not count yet (5.5.4).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    }
+   ],
+   "given": {
+    "complete": {
+     "T3": "not shown"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R9"
+   }
+  },
+  {
+   "id": "KN-04",
+   "suite_step": "v38 1.10",
+   "rules": [
+    "KN-R7"
+   ],
+   "about": "Step 10, the old keeper dead: the deal's keeper answers nothing; the pointer is at the new agreement's keeper and closes the deal all the same.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     },
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ],
+     "keeper": [
+      "test-keeper-2"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "given": {
+    "at_where": {
+     "R": "unchecked"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R7",
+    "ending": "T2",
+    "names": [
+     "test-ana",
+     "test-ben"
+    ]
+   }
+  },
+  {
+   "id": "KN-05",
+   "suite_step": "v38 1.10",
+   "rules": [
+    "KN-R9"
+   ],
+   "about": "Step 10, without the pointer: Ana and Ben sign a new agreement naming no old one; the deal is not ended.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R9"
+   }
+  },
+  {
+   "id": "KN-06",
+   "suite_step": "v38 1.10",
+   "rules": [
+    "KN-R7"
+   ],
+   "about": "Step 10, several pointers: one new agreement points to the third film's deal (two of three) and to a fourth whose condition is the default (Ana, Ben, Dee). The third is closed.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "R4",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-dee"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R",
+      "R4"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R7",
+    "ending": "T2",
+    "names": [
+     "test-ana",
+     "test-ben"
+    ]
+   }
+  },
+  {
+   "id": "KN-07",
+   "suite_step": "v38 1.10",
+   "rules": [],
+   "about": "Step 10, several pointers, the fourth film: its condition is empty, the default asks Dee too: not shown, never not valid (5.5.2(e)).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "R4",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-dee"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R",
+      "R4"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "ask": {
+    "ended": "R4"
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "the default of 5.5.2(e), by default",
+    "qualifier": "as shown",
+    "rule": "5.5.2(e)"
+   }
+  },
+  {
+   "id": "KN-08",
+   "suite_step": "v38 1.10",
+   "rules": [
+    "KN-R5",
+    "KN-R7"
+   ],
+   "about": "Step 10, an agent signs for the giver: Eve assents to the new Terms for Ben, under a power Ben gave (P); its K3 answers valid; it counts in Ben's name.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "P",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-eve"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-power"
+      },
+      {
+       "sort": "test-kind-ends",
+       "cmip": "test-power"
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-eve-for-ben",
+     "act": "Statement",
+     "signer": "test-eve",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null,
+     "for": "test-ben",
+     "under": "P"
+    }
+   ],
+   "given": {
+    "power": {
+     "a-eve-for-ben": "valid"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R7",
+    "ending": "T2",
+    "names": [
+     "test-ana",
+     "test-ben"
+    ]
+   }
+  },
+  {
+   "id": "KN-09",
+   "rules": [
+    "KN-R5",
+    "KN-R9"
+   ],
+   "about": "Eve signs an ending Statement for Ben under P, whose K3 answers not valid: it counts in no name, not even Eve's (5.6.3). Ana's alone is one of two.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "P",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-eve"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-power"
+      },
+      {
+       "sort": "test-kind-ends",
+       "cmip": "test-power"
+      }
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-eve-for-ben",
+     "act": "Statement",
+     "signer": "test-eve",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": null,
+     "for": "test-ben",
+     "under": "P"
+    }
+   ],
+   "given": {
+    "kind_ends": {
+     "test-kind-ends": "ends"
+    },
+    "power": {
+     "e-eve-for-ben": "not valid"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R9"
+   }
+  },
+  {
+   "id": "KN-10",
+   "rules": [
+    "KN-R7"
+   ],
+   "about": "No new agreement: Ana and Cy each sign, within the deal, a Statement of a kind that ends it (a K7 kind, another cMIP's).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-cy",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "kind_ends": {
+     "test-kind-ends": "ends"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R7",
+    "ending": "statements",
+    "names": [
+     "test-ana",
+     "test-cy"
+    ]
+   }
+  },
+  {
+   "id": "KN-11",
+   "rules": [
+    "KN-R4",
+    "KN-R9"
+   ],
+   "about": "Ana and Cy sign Statements of a kind whose K7 cMIP answers that it does not end the agreement.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "n-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "n-cy",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "kind_ends": {
+     "test-kind-note": "does not end"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R9"
+   }
+  },
+  {
+   "id": "KN-12",
+   "rules": [
+    "KN-R4",
+    "KN-R11"
+   ],
+   "about": "Ana and Cy sign Statements of a K7 kind the verifier lacks: whether each ends the agreement is unchecked.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-cy",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": null
+    }
+   ],
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": null,
+    "rule": "KN-R11"
+   }
+  },
+  {
+   "id": "KN-13",
+   "rules": [
+    "KN-R6",
+    "KN-R9",
+    "KN-R12"
+   ],
+   "about": "Dana, an unknown party, holds a filling of the deal's spot; she and Ana sign ending Statements. Hers is never counted; no answer reaches her filling.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      },
+      {
+       "role": {
+        "cmip": "test-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-dana",
+     "act": "Statement",
+     "signer": "test-dana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "kind_ends": {
+     "test-kind-ends": "ends"
+    },
+    "fillings": [
+     {
+      "holder": "test-dana",
+      "terms": "R",
+      "role": 3
+     }
+    ]
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R9",
+    "fillings_not_reached": [
+     "test-dana"
+    ]
+   }
+  },
+  {
+   "id": "KN-14",
+   "rules": [
+    "KN-R1",
+    "KN-R9"
+   ],
+   "about": "Two of Ana and Ben only (named [0, 1]); Cy, a known party not named, signs with Ana: Cy is not counted.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-cy",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "kind_ends": {
+     "test-kind-ends": "ends"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R9"
+   }
+  },
+  {
+   "id": "KN-15",
+   "rules": [
+    "KN-R6",
+    "KN-R9"
+   ],
+   "about": "The deal names a keeper; Cy's ending Statement is not at it: no act of the agreement (5.8.2).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     },
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-cy",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "kind_ends": {
+     "test-kind-ends": "ends"
+    },
+    "at_where": {
+     "e-cy": "not valid"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R9"
+   }
+  },
+  {
+   "id": "KN-16",
+   "rules": [
+    "KN-R11"
+   ],
+   "about": "The keeper cannot be reached for Cy's ending Statement: whether it is at the where is unchecked (5.8.3).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     },
+     "keeper": [
+      "test-keeper-1"
+     ]
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-cy",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "kind_ends": {
+     "test-kind-ends": "ends"
+    },
+    "at_where": {
+     "e-cy": "unchecked"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": null,
+    "rule": "KN-R11"
+   }
+  },
+  {
+   "id": "KN-17",
+   "rules": [
+    "KN-R6",
+    "KN-R9"
+   ],
+   "about": "Ben's line in the deal forks: two acts both naming no previous, one of them his ending Statement. Neither counts while the fork stands.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": null
+    },
+    {
+     "id": "n-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "kind_ends": {
+     "test-kind-ends": "ends",
+     "test-kind-note": "does not end"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R9"
+   }
+  },
+  {
+   "id": "KN-18",
+   "rules": [
+    "KN-R6",
+    "KN-R7"
+   ],
+   "about": "Ben forks his line after the ending: his second act names no previous but relies on Ana's and his ending Statements. The fork does not reach back (5.12.3).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "e-ana",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": "R"
+    },
+    {
+     "id": "e-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": null
+    },
+    {
+     "id": "n-ben",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-note",
+      "params": null
+     },
+     "previous": null,
+     "relies_on": [
+      "e-ana",
+      "e-ben"
+     ]
+    }
+   ],
+   "given": {
+    "kind_ends": {
+     "test-kind-ends": "ends",
+     "test-kind-note": "does not end"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R7",
+    "ending": "statements",
+    "names": [
+     "test-ana",
+     "test-ben"
+    ]
+   }
+  },
+  {
+   "id": "KN-19",
+   "rules": [
+    "KN-R6",
+    "KN-R7"
+   ],
+   "about": "New Terms naming Ana, Ben and Cy; Cy assents, then counter-signs, naming her assent and nothing of Ben's: her assent is cancelled (5.4.5); the completion (a K2 cMIP asking two) answers valid. Two of three still sign.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-cy-T2",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "cs-cy-T2",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "T2",
+     "kind": "counter_signature",
+     "previous": "a-cy-T2"
+    }
+   ],
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R7",
+    "ending": "T2",
+    "names": [
+     "test-ana",
+     "test-ben"
+    ]
+   }
+  },
+  {
+   "id": "KN-20",
+   "rules": [
+    "KN-R4",
+    "KN-R9"
+   ],
+   "about": "Ben's counter signature is unordered against the completion of the new Terms: a fork (5.4.5); the Terms are not complete while it stands, and their pointer does not count.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "cs-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "counter_signature",
+     "previous": "a-ben-T2"
+    }
+   ],
+   "given": {
+    "complete": {
+     "T2": "fork"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R9"
+   }
+  },
+  {
+   "id": "KN-21",
+   "rules": [
+    "KN-R6",
+    "KN-R7"
+   ],
+   "about": "Ben counter-signs after the completion (his counter signature names his assent, which names the Terms): it cancels nothing (5.4.5).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "cs-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "counter_signature",
+     "previous": "a-ben-T2"
+    }
+   ],
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R7",
+    "ending": "T2",
+    "names": [
+     "test-ana",
+     "test-ben"
+    ]
+   }
+  },
+  {
+   "id": "KN-22",
+   "companion": "8.4",
+   "rules": [
+    "KN-R8"
+   ],
+   "about": "Two endings: Ana and Ben sign T2, Cy and Ben sign T3, each pointing to the deal; neither names the other: a fork (5.5.5).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-cy",
+     "parties": [
+      {
+       "signer": "test-cy"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T3",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T3",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "fork",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R8",
+    "ending": [
+     "T2",
+     "T3"
+    ]
+   }
+  },
+  {
+   "id": "KN-23",
+   "companion": "8.3",
+   "rules": [
+    "KN-R8"
+   ],
+   "about": "Two endings, ordered: T3 is signed by Cy relying on T2's two signatures, and Ben's assent to T3 names them too: T2 ends the deal, T3 closes nothing.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-cy",
+     "parties": [
+      {
+       "signer": "test-cy"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ],
+     "relies_on": [
+      "T2",
+      "a-ben-T2"
+     ]
+    },
+    {
+     "id": "a-ben-T3",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T3",
+     "kind": "assent",
+     "previous": null,
+     "relies_on": [
+      "a-ben-T2"
+     ]
+    }
+   ],
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R8",
+    "ending": "T2",
+    "names": [
+     "test-ana",
+     "test-ben"
+    ]
+   }
+  },
+  {
+   "id": "KN-24",
+   "companion": "8.8",
+   "rules": [
+    "KN-R8",
+    "KN-R11"
+   ],
+   "about": "Two endings whose order runs through an act named and not held: unchecked (5.13.3), never a yes and never a no.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-cy",
+     "parties": [
+      {
+       "signer": "test-cy"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T3",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T3",
+     "kind": "assent",
+     "previous": null,
+     "relies_on": [
+      "act-not-held"
+     ]
+    }
+   ],
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": null,
+    "rule": "KN-R11"
+   }
+  },
+  {
+   "id": "KN-25",
+   "rules": [
+    "KN-R5",
+    "KN-R7"
+   ],
+   "about": "A party named as an agreement (agr-x, signers Xa and Xb, no power) signs the new Terms by 5.1.2: one act by each of its signers, the same but for signer and line.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-xa-T2",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null,
+     "for": "agr-x",
+     "under": "agr-x"
+    },
+    {
+     "id": "a-xb-T2",
+     "act": "Statement",
+     "signer": "test-xb",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null,
+     "for": "agr-x",
+     "under": "agr-x"
+    }
+   ],
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R7",
+    "ending": "T2",
+    "names": [
+     "agr-x",
+     "test-ana"
+    ]
+   }
+  },
+  {
+   "id": "KN-26",
+   "rules": [
+    "KN-R5",
+    "KN-R9"
+   ],
+   "about": "As KN-25, but only Xa signs for agr-x: agr-x has not signed (5.1.2).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-xa-T2",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null,
+     "for": "agr-x",
+     "under": "agr-x"
+    }
+   ],
+   "given": {
+    "complete": {
+     "T2": "valid"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "not shown",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R9"
+   }
+  },
+  {
+   "id": "KN-27",
+   "rules": [
+    "KN-R5",
+    "KN-R7"
+   ],
+   "about": "agr-x's Terms give a power of sort assent; Xa alone signs for agr-x under it, its K3 answering valid: agr-x has signed (5.1.2).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "powers": [
+      {
+       "sort": "assent",
+       "cmip": "test-power"
+      }
+     ]
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-xa-T2",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null,
+     "for": "agr-x",
+     "under": "agr-x"
+    }
+   ],
+   "given": {
+    "power": {
+     "a-xa-T2": "valid"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R7",
+    "ending": "T2",
+    "names": [
+     "agr-x",
+     "test-ana"
+    ]
+   }
+  },
+  {
+   "id": "KN-28",
+   "rules": [
+    "KN-R5",
+    "KN-R11"
+   ],
+   "about": "As KN-25, but the verifier does not hold agr-x's Terms: who its signers are is unchecked (5.1.2).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-xa-T2",
+     "act": "Statement",
+     "signer": "test-xa",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null,
+     "for": "agr-x",
+     "under": "agr-x"
+    },
+    {
+     "id": "a-xb-T2",
+     "act": "Statement",
+     "signer": "test-xb",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null,
+     "for": "agr-x",
+     "under": "agr-x"
+    }
+   ],
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": null,
+    "rule": "KN-R11"
+   }
+  },
+  {
+   "id": "KN-29",
+   "report_line": 13,
+   "rules": [
+    "KN-R7"
+   ],
+   "about": "The band and the venue: the deal names the venue and the band (an agreement), its condition one of [the venue]; the band has ended and signs no more; the venue alone can still end the deal.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      },
+      {
+       "agreement": "agr-x"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "agr-x",
+     "act": "Terms",
+     "signer": "test-xa",
+     "parties": [
+      {
+       "signer": "test-xa"
+      },
+      {
+       "signer": "test-xb"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-venue",
+     "parties": [
+      {
+       "signer": "test-venue"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    }
+   ],
+   "given": {
+    "ended": {
+     "agr-x": "valid"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R7",
+    "ending": "T2",
+    "names": [
+     "test-venue"
+    ]
+   }
+  },
+  {
+   "id": "KN-30",
+   "rules": [
+    "KN-R3"
+   ],
+   "about": "Parameters out of form: a position names a role.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "role": {
+        "cmip": "test-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        2
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": null,
+    "rule": "KN-R3"
+   }
+  },
+  {
+   "id": "KN-31",
+   "rules": [
+    "KN-R3"
+   ],
+   "about": "Parameters out of form: k is 4 with three positions named.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 4
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": null,
+    "rule": "KN-R3"
+   }
+  },
+  {
+   "id": "KN-32",
+   "rules": [],
+   "about": "The verifier lacks this cMIP: whether the deal is ended is unchecked (5.5.2(g)).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "given": {
+    "cmip_held": false
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": null,
+    "rule": "5.5.2(g)"
+   }
+  },
+  {
+   "id": "KN-33",
+   "companion": "8.7",
+   "rules": [
+    "KN-R8"
+   ],
+   "about": "The double assent: Ben signs T2, Cy signs T3, Ana assents to both; her two assents are in two agreements, no fork of her line; two endings: a fork.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ben",
+     "parties": [
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-ana"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ana-T2",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "T3",
+     "act": "Terms",
+     "signer": "test-cy",
+     "parties": [
+      {
+       "signer": "test-cy"
+      },
+      {
+       "signer": "test-ana"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ana-T3",
+     "act": "Statement",
+     "signer": "test-ana",
+     "terms": "T3",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "fork",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R8",
+    "ending": [
+     "T2",
+     "T3"
+    ]
+   }
+  },
+  {
+   "id": "KN-34",
+   "rules": [
+    "KN-R5",
+    "KN-R10"
+   ],
+   "about": "Ana's new Terms carry the pointer and a spot; Cy, a known party of the deal, fills that spot by her assent. A filling is no signature on a pointer: the Terms name Ana alone among the deal's parties.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "role": {
+        "cmip": "test-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-cy-T2",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "given": {
+    "fillings": [
+     {
+      "holder": "test-cy",
+      "terms": "T2",
+      "role": 1
+     }
+    ]
+   },
+   "ask": {
+    "pointer": "T2",
+    "closes": "R"
+   },
+   "expect": {
+    "answer": "not valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": null,
+    "rule": "KN-R10",
+    "ending": "T2"
+   }
+  },
+  {
+   "id": "KN-35",
+   "rules": [
+    "KN-R7"
+   ],
+   "about": "One of three (k = 1): Cy alone signs an ending Statement.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 1
+      }
+     }
+    },
+    {
+     "id": "e-cy",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "R",
+     "kind": {
+      "cmip": "test-kind-ends",
+      "params": null
+     },
+     "previous": null
+    }
+   ],
+   "given": {
+    "kind_ends": {
+     "test-kind-ends": "ends"
+    }
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R7",
+    "ending": "statements",
+    "names": [
+     "test-cy"
+    ]
+   }
+  },
+  {
+   "id": "KN-36",
+   "rules": [
+    "KN-R7",
+    "KN-R12"
+   ],
+   "about": "As KN-01, a buyer Dana holding a filling of the deal's spot: the deal is ended, and the answer reaches nothing of her filling (5.10.6).",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      },
+      {
+       "role": {
+        "cmip": "test-spot",
+        "params": null
+       }
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 2
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "given": {
+    "fillings": [
+     {
+      "holder": "test-dana",
+      "terms": "R",
+      "role": 3
+     }
+    ]
+   },
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R7",
+    "ending": "T2",
+    "names": [
+     "test-ana",
+     "test-ben"
+    ],
+    "fillings_not_reached": [
+     "test-dana"
+    ]
+   }
+  },
+  {
+   "id": "KN-37",
+   "rules": [
+    "KN-R7"
+   ],
+   "about": "k = n: all three named and needed; all three sign the new Terms.",
+   "acts": [
+    {
+     "id": "R",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "condition": {
+      "cmip": "ending-k-of-n-named",
+      "params": {
+       "named": [
+        0,
+        1,
+        2
+       ],
+       "k": 3
+      }
+     }
+    },
+    {
+     "id": "T2",
+     "act": "Terms",
+     "signer": "test-ana",
+     "parties": [
+      {
+       "signer": "test-ana"
+      },
+      {
+       "signer": "test-ben"
+      },
+      {
+       "signer": "test-cy"
+      }
+     ],
+     "authors": [
+      0
+     ],
+     "previous": null,
+     "closing_pointer": [
+      "R"
+     ]
+    },
+    {
+     "id": "a-ben-T2",
+     "act": "Statement",
+     "signer": "test-ben",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "a-cy-T2",
+     "act": "Statement",
+     "signer": "test-cy",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    }
+   ],
+   "ask": {
+    "ended": "R"
+   },
+   "expect": {
+    "answer": "valid",
+    "checked_under": "ending-k-of-n-named",
+    "qualifier": "as shown",
+    "rule": "KN-R7",
+    "ending": "T2",
+    "names": [
+     "test-ana",
+     "test-ben",
+     "test-cy"
+    ]
+   }
+  }
+ ]
+}
