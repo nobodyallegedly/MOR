@@ -1,0 +1,2076 @@
+{
+ "title": "Vectors for \"Keepers: k of n\", draft 1",
+ "built_on": "Agreements draft 26 (tagged hash c60cc43f...), a draft, not a frozen core. Commit 6b058a9a32779b3837348fed0c8c662c392df2d0.",
+ "warning": "Agreements is not to be used bare. (draft 26, section 0)",
+ "author": "Nobody, allegedly",
+ "cmip": "cmip:test-keepers-k-of-n-draft-1",
+ "no_bytes": "No bytes. Encoding 3's keys for the keepers' cMIP (open item 15), the closing pointer (open item 14) and the price (open item 21) are open. The K9 socket is written here as keeper.beside, a label for \"Beside them, a socket (task K9)\" (section 4.2), not a field name or a key.",
+ "identities": "Made-up test names only (test:ana, test:ben, test:dana; keeper:test-k1..k3; relay:test-r8, r9). A keeper identifier is a stand-in (stand-ins/keeper-identifier.md).",
+ "fetch_answers": "Per keeper: holds, not held, wrong bytes (served bytes of another fingerprint), unreachable: a stand-in (stand-ins/reaching-a-keeper.md).",
+ "how_to_read": "expected lists only the fields a case tests; the checker compares those.",
+ "cases": [
+  {
+   "id": "KN-01",
+   "rules": [
+    "KN-R1",
+    "KN-R4"
+   ],
+   "about": "Two of three; all three hold it.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "valid",
+    "names": "cmip:test-keepers-k-of-n-draft-1",
+    "rule": "5.8.3",
+    "counted": [
+     "keeper:test-k1",
+     "keeper:test-k2",
+     "keeper:test-k3"
+    ],
+    "not_holding": [],
+    "unreached": []
+   }
+  },
+  {
+   "id": "KN-02",
+   "rules": [
+    "KN-R4"
+   ],
+   "about": "Two of three; k3 cannot be reached (it died); k1 and k2 hold it. v38 1.1: the deal runs on the two.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "unreachable"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "valid",
+    "names": "cmip:test-keepers-k-of-n-draft-1",
+    "counted": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ],
+    "unreached": [
+     "keeper:test-k3"
+    ]
+   }
+  },
+  {
+   "id": "KN-03",
+   "rules": [
+    "KN-R5"
+   ],
+   "about": "Two of three; only k1 holds it, k2 and k3 answer not held.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "not held",
+     "keeper:test-k3": "not held"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "names": "cmip:test-keepers-k-of-n-draft-1",
+    "rule": "5.8.3",
+    "qualifier": "as shown",
+    "not_holding": [
+     "keeper:test-k2",
+     "keeper:test-k3"
+    ],
+    "words": "no act of the agreement (5.8.2)"
+   }
+  },
+  {
+   "id": "KN-04",
+   "rules": [
+    "KN-R6"
+   ],
+   "about": "Two of three; k1 holds it, k2 cannot be reached, k3 not held: k2 is needed.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "unreachable",
+     "keeper:test-k3": "not held"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "names": "cmip:test-keepers-k-of-n-draft-1",
+    "unreached": [
+     "keeper:test-k2"
+    ],
+    "evidence": [
+     "act:test-ana-names-a1",
+     "act:test-rely-ben-1"
+    ]
+   },
+   "bearing": {
+    "act:test-a1": [
+     "act:test-rely-ben-1",
+     "act:test-ana-names-a1"
+    ]
+   }
+  },
+  {
+   "id": "KN-05",
+   "rules": [
+    "KN-R5",
+    "KN-R8"
+   ],
+   "about": "v38 1.1: an act held only in a party's copy; k1 and k2 reached and not holding it, k3 dead.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "not held",
+     "keeper:test-k2": "not held",
+     "keeper:test-k3": "unreachable"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "qualifier": "as shown",
+    "not_holding": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ],
+    "unreached": [
+     "keeper:test-k3"
+    ],
+    "evidence": [
+     "copy at relay:test-r9"
+    ]
+   },
+   "elsewhere": {
+    "act:test-a1": [
+     "relay:test-r9"
+    ]
+   },
+   "bearing": {
+    "act:test-a1": [
+     "act:test-rely-ben-1"
+    ]
+   }
+  },
+  {
+   "id": "KN-06",
+   "rules": [
+    "KN-R8"
+   ],
+   "about": "Copies at two relays the Terms do not name count for nothing.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "not held",
+     "keeper:test-k3": "not held"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "evidence": [
+     "copy at relay:test-r8",
+     "copy at relay:test-r9"
+    ]
+   },
+   "elsewhere": {
+    "act:test-a1": [
+     "relay:test-r9",
+     "relay:test-r8"
+    ]
+   }
+  },
+  {
+   "id": "KN-07",
+   "rules": [
+    "KN-R7"
+   ],
+   "about": "k2 serves bytes whose fingerprint is not the act id: it does not hold it.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "wrong bytes",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "valid",
+    "counted": [
+     "keeper:test-k1",
+     "keeper:test-k3"
+    ],
+    "not_holding": [
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "KN-08",
+   "rules": [
+    "KN-R1",
+    "KN-R4"
+   ],
+   "about": "A set {k1, k3}; both hold it; k2 does not and is not asked.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "set": [
+        "keeper:test-k1",
+        "keeper:test-k3"
+       ]
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "not held",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "valid",
+    "names": "cmip:test-keepers-k-of-n-draft-1",
+    "counted": [
+     "keeper:test-k1",
+     "keeper:test-k3"
+    ]
+   }
+  },
+  {
+   "id": "KN-09",
+   "rules": [
+    "KN-R5"
+   ],
+   "about": "A set {k1, k3}; k3 does not hold it.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "set": [
+        "keeper:test-k1",
+        "keeper:test-k3"
+       ]
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "not held"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "not_holding": [
+     "keeper:test-k3"
+    ],
+    "qualifier": "as shown"
+   }
+  },
+  {
+   "id": "KN-10",
+   "rules": [
+    "KN-R6"
+   ],
+   "about": "A set {k1, k3}; k3 cannot be reached.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "set": [
+        "keeper:test-k1",
+        "keeper:test-k3"
+       ]
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "unreachable"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "unreached": [
+     "keeper:test-k3"
+    ],
+    "evidence": [
+     "act:test-rely-ben-1"
+    ]
+   },
+   "bearing": {
+    "act:test-a1": [
+     "act:test-rely-ben-1"
+    ]
+   }
+  },
+  {
+   "id": "KN-11",
+   "rules": [
+    "KN-R4"
+   ],
+   "about": "A set {k1, k3}; k2, outside the set, cannot be reached: its answer is not needed.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "set": [
+        "keeper:test-k1",
+        "keeper:test-k3"
+       ]
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "unreachable",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "valid",
+    "counted": [
+     "keeper:test-k1",
+     "keeper:test-k3"
+    ],
+    "unreached": [
+     "keeper:test-k2"
+    ]
+   }
+  },
+  {
+   "id": "KN-12",
+   "rules": [
+    "KN-R3"
+   ],
+   "about": "k = 0: parameters this cMIP cannot read.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 0
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "KN-R3",
+    "names": "cmip:test-keepers-k-of-n-draft-1",
+    "words": "parameters this cMIP cannot read"
+   }
+  },
+  {
+   "id": "KN-13",
+   "rules": [
+    "KN-R1",
+    "KN-R3"
+   ],
+   "about": "Both k and set given.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2,
+       "set": [
+        "keeper:test-k1",
+        "keeper:test-k2"
+       ]
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "KN-R3"
+   }
+  },
+  {
+   "id": "KN-14",
+   "rules": [
+    "KN-R2"
+   ],
+   "about": "k = 4 with three keepers named: the Terms do not supply what it needs.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 4
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {},
+   "question": {
+    "ask": "terms"
+   },
+   "expected": {
+    "answer": "invalid",
+    "rule": "5.8.6",
+    "names": "cmip:test-keepers-k-of-n-draft-1"
+   }
+  },
+  {
+   "id": "KN-15",
+   "rules": [
+    "KN-R2"
+   ],
+   "about": "A set naming a keeper the Terms do not name.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "set": [
+        "keeper:test-k1",
+        "keeper:test-k9"
+       ]
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {},
+   "question": {
+    "ask": "terms"
+   },
+   "expected": {
+    "answer": "invalid",
+    "rule": "5.8.6"
+   }
+  },
+  {
+   "id": "KN-16",
+   "rules": [
+    "KN-R13"
+   ],
+   "about": "The verifier lacks this cMIP.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "section 3.6; 5.8.3",
+    "words": "the verifier lacks the cMIP"
+   },
+   "verifier_lacks_cmip": true
+  },
+  {
+   "id": "KN-17",
+   "rules": [
+    "KN-R10"
+   ],
+   "about": "v38 1.1 and companion 8.38: \"nothing ends T1\", k3 dead, k1 and k2 reached and hold no ending.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [],
+   "fetched": {},
+   "question": {
+    "ask": "absence",
+    "what": "an act that ends act:test-t1",
+    "keepers": {
+     "keeper:test-k1": "reached",
+     "keeper:test-k2": "reached",
+     "keeper:test-k3": "unreachable"
+    }
+   },
+   "expected": {
+    "answer": "not shown",
+    "qualifier": "as shown",
+    "rests_on": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ],
+    "rests_on_count": 2,
+    "unreached": [
+     "keeper:test-k3"
+    ]
+   }
+  },
+  {
+   "id": "KN-18",
+   "rules": [
+    "KN-R10"
+   ],
+   "about": "Two of three, k2 and k3 not reached: an ending could count at those two alone.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [],
+   "fetched": {},
+   "question": {
+    "ask": "absence",
+    "what": "an act that ends act:test-t1",
+    "keepers": {
+     "keeper:test-k1": "reached",
+     "keeper:test-k2": "unreachable",
+     "keeper:test-k3": "unreachable"
+    }
+   },
+   "expected": {
+    "answer": "unchecked",
+    "unreached": [
+     "keeper:test-k2",
+     "keeper:test-k3"
+    ]
+   }
+  },
+  {
+   "id": "KN-19",
+   "rules": [
+    "KN-R10"
+   ],
+   "about": "Redundancy, one of three, k3 not reached: an act at k3 alone would count.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 1
+      }
+     }
+    }
+   },
+   "acts": [],
+   "fetched": {},
+   "question": {
+    "ask": "absence",
+    "what": "an act later in test:ben's line",
+    "keepers": {
+     "keeper:test-k1": "reached",
+     "keeper:test-k2": "reached",
+     "keeper:test-k3": "unreachable"
+    }
+   },
+   "expected": {
+    "answer": "unchecked",
+    "unreached": [
+     "keeper:test-k3"
+    ]
+   }
+  },
+  {
+   "id": "KN-20",
+   "rules": [
+    "KN-R12"
+   ],
+   "about": "Two acts of Ben naming the same previous (none), both at two of three.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "act:test-a2",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "not held"
+    },
+    "act:test-a2": {
+     "keeper:test-k1": "not held",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "fork",
+    "acts": [
+     "act:test-a1",
+     "act:test-a2"
+    ]
+   },
+   "expected": {
+    "answer": "fork",
+    "rule": "5.7.2"
+   }
+  },
+  {
+   "id": "KN-21",
+   "rules": [
+    "KN-R12"
+   ],
+   "about": "The second act only at k1: no act of the agreement, no fork.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "act:test-a2",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    },
+    "act:test-a2": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "not held",
+     "keeper:test-k3": "not held"
+    }
+   },
+   "question": {
+    "ask": "fork",
+    "acts": [
+     "act:test-a1",
+     "act:test-a2"
+    ]
+   },
+   "expected": {
+    "answer": "not shown",
+    "rule": "5.7.2; 5.8.2"
+   }
+  },
+  {
+   "id": "KN-22",
+   "rules": [
+    "KN-R12"
+   ],
+   "about": "The second act at k1, k2 not reached, k3 not held: whether it is a tip is unchecked.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "act:test-a2",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    },
+    "act:test-a2": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "unreachable",
+     "keeper:test-k3": "not held"
+    }
+   },
+   "question": {
+    "ask": "fork",
+    "acts": [
+     "act:test-a1",
+     "act:test-a2"
+    ]
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "5.7.2; 5.8.3"
+   }
+  },
+  {
+   "id": "KN-23",
+   "rules": [
+    "KN-R11"
+   ],
+   "about": "Dana, an unknown party, fills the role; her act at k1 and k2, k3 dead. Literal 5.10.6 would say unchecked.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "role": {
+       "cmip": "cmip:test-spot",
+       "parameters": {}
+      }
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-dana-fills",
+     "signer": "test:dana",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-dana-fills": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "unreachable"
+    }
+   },
+   "question": {
+    "ask": "filling",
+    "act": "act:test-dana-fills"
+   },
+   "expected": {
+    "answer": "valid",
+    "names": "cmip:test-keepers-k-of-n-draft-1",
+    "literal_5_10_6": "unchecked"
+   }
+  },
+  {
+   "id": "KN-24",
+   "rules": [
+    "KN-R11"
+   ],
+   "about": "Dana's act at k1 only, k2 and k3 not reached: unchecked, her rely shown, she stays under her Terms.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "role": {
+       "cmip": "cmip:test-spot",
+       "parameters": {}
+      }
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-dana-fills",
+     "signer": "test:dana",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-dana-fills": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "unreachable",
+     "keeper:test-k3": "unreachable"
+    }
+   },
+   "question": {
+    "ask": "filling",
+    "act": "act:test-dana-fills"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "5.10.6; 5.8.3",
+    "evidence": [
+     "act:test-dana-rely"
+    ],
+    "words": "stays under its Terms for as long as their words say"
+   },
+   "bearing": {
+    "act:test-dana-fills": [
+     "act:test-dana-rely"
+    ]
+   }
+  },
+  {
+   "id": "KN-25",
+   "rules": [
+    "section 6 (default)"
+   ],
+   "about": "The socket empty: every keeper named, by default; k3 dead makes every act unchecked.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": null
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "unreachable"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "names": "the default of 5.8.3, by default"
+   }
+  },
+  {
+   "id": "KN-26",
+   "rules": [
+    "section 4.4 case 1"
+   ],
+   "about": "A keeper field present and holding no keeper (encoding 3, E18): not an Agreements act.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 1
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {},
+   "question": {
+    "ask": "terms"
+   },
+   "expected": {
+    "answer": "not an Agreements act"
+   }
+  },
+  {
+   "id": "KN-27",
+   "rules": [
+    "KN-R9"
+   ],
+   "about": "As KN-01, with the order k1 received it in and a record k2 signs given: neither is read; the same answer.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "valid",
+    "counted": [
+     "keeper:test-k1",
+     "keeper:test-k2",
+     "keeper:test-k3"
+    ]
+   },
+   "ignored_inputs": {
+    "received_order": [
+     "keeper:test-k3",
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ],
+    "records": [
+     {
+      "id": "rec:test-1",
+      "signer": "keeper:test-k2",
+      "order": [
+       "act:test-a1"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "KN-28",
+   "rules": [
+    "KN-R2"
+   ],
+   "about": "This cMIP named beside no keeper (if the bytes can carry it: encoding 3, open item 15).",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 1
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {},
+   "question": {
+    "ask": "terms"
+   },
+   "expected": {
+    "answer": "invalid",
+    "rule": "5.8.6"
+   }
+  },
+  {
+   "id": "KN-29",
+   "rules": [
+    "KN-R4"
+   ],
+   "about": "One keeper named, k = 1, it holds the act.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 1
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "valid",
+    "counted": [
+     "keeper:test-k1"
+    ]
+   }
+  }
+ ]
+}

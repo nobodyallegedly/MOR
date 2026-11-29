@@ -1,0 +1,1428 @@
+{
+ "title": "Vectors for \"Keeper service: the ordered record\", draft 1",
+ "built_on": "Agreements draft 26 (tagged hash c60cc43f...), a draft, not a frozen core. Commit 6b058a9a32779b3837348fed0c8c662c392df2d0.",
+ "warning": "Agreements is not to be used bare. (draft 26, section 0)",
+ "author": "Nobody, allegedly",
+ "service": "keeper:test-s",
+ "no_bytes": "No bytes. Encoding 3's keys for the keepers' cMIP (open item 15), the closing pointer (open item 14) and the price (open item 21) are open. keeper.beside labels the K9 socket (section 4.2), not a field or key. A record is a stand-in (stand-ins/record-act-type.md).",
+ "identities": "Made-up test names only (test:ana, test:ben, test:carla, test:agent, test:collective; keeper:test-k1, k2, test-s).",
+ "how_to_read": "expected lists only the fields a case tests; the checker compares those. Powers name test cMIPs doing only what their parameters say.",
+ "cases": [
+  {
+   "id": "OR-01",
+   "rules": [
+    "OR-R2",
+    "OR-R3",
+    "OR-R4"
+   ],
+   "suite_steps": [
+    "1.5",
+    "1.5b"
+   ],
+   "about": "Neither act names the other; the service's record places A before B; no cMIP the Terms name reads it.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-s"
+     ],
+     "beside": null
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a",
+     "signer": "test:ana",
+     "terms": "act:test-t1",
+     "kind": "cmip:test-kind-note",
+     "previous": [
+      "act:test-t1"
+     ]
+    },
+    {
+     "id": "act:test-b",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "records": [
+    {
+     "id": "rec:test-1",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-a",
+      "act:test-b"
+     ]
+    }
+   ],
+   "question": {
+    "ask": "order",
+    "a": "act:test-a",
+    "b": "act:test-b"
+   },
+   "expected": {
+    "answer": "not shown",
+    "rule": "5.13.3; 5.13.4",
+    "evidence": [
+     "rec:test-1: the record of keeper service keeper:test-s, its answer, not the Terms'; labelled as this reader's"
+    ]
+   }
+  },
+  {
+   "id": "OR-02",
+   "rules": [
+    "OR-R4"
+   ],
+   "suite_steps": [],
+   "about": "B names A in relies_on: shown after, by the knot; the record agrees.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-s"
+     ],
+     "beside": null
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a",
+     "signer": "test:ana",
+     "terms": "act:test-t1",
+     "kind": "cmip:test-kind-note",
+     "previous": [
+      "act:test-t1"
+     ]
+    },
+    {
+     "id": "act:test-b",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": [],
+     "relies_on": [
+      "act:test-a"
+     ]
+    }
+   ],
+   "records": [
+    {
+     "id": "rec:test-1",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-a",
+      "act:test-b"
+     ]
+    }
+   ],
+   "question": {
+    "ask": "order",
+    "a": "act:test-a",
+    "b": "act:test-b"
+   },
+   "expected": {
+    "answer": "shown",
+    "rule": "5.13.3",
+    "record_contradicted": false
+   }
+  },
+  {
+   "id": "OR-03",
+   "rules": [
+    "OR-R7"
+   ],
+   "suite_steps": [
+    "1.5b"
+   ],
+   "about": "B names A, the record places B before A: the knots win; the record shown, contradicted.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-s"
+     ],
+     "beside": null
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a",
+     "signer": "test:ana",
+     "terms": "act:test-t1",
+     "kind": "cmip:test-kind-note",
+     "previous": [
+      "act:test-t1"
+     ]
+    },
+    {
+     "id": "act:test-b",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": [],
+     "relies_on": [
+      "act:test-a"
+     ]
+    }
+   ],
+   "records": [
+    {
+     "id": "rec:test-1",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-b",
+      "act:test-a"
+     ]
+    }
+   ],
+   "question": {
+    "ask": "order",
+    "a": "act:test-a",
+    "b": "act:test-b"
+   },
+   "expected": {
+    "answer": "shown",
+    "record_contradicted": true,
+    "evidence": [
+     "rec:test-1: the record of keeper service keeper:test-s, its answer, not the Terms'; labelled as this reader's"
+    ]
+   }
+  },
+  {
+   "id": "OR-04",
+   "rules": [
+    "OR-R4"
+   ],
+   "suite_steps": [
+    "3.4",
+    "3.7o"
+   ],
+   "about": "Two acts of Ben naming the same previous; the record orders them: still a fork (5.7.2, \"whatever else orders them\").",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-s"
+     ],
+     "beside": null
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-ben-x",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": [
+      "act:test-ben-0"
+     ]
+    },
+    {
+     "id": "act:test-ben-y",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": [
+      "act:test-ben-0"
+     ]
+    }
+   ],
+   "records": [
+    {
+     "id": "rec:test-2",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-ben-x",
+      "act:test-ben-y"
+     ]
+    }
+   ],
+   "question": {
+    "ask": "fork",
+    "acts": [
+     "act:test-ben-x",
+     "act:test-ben-y"
+    ]
+   },
+   "expected": {
+    "answer": "fork",
+    "rule": "5.7.2",
+    "evidence": [
+     "rec:test-2: the record of keeper service keeper:test-s, its answer, not the Terms'; labelled as this reader's"
+    ]
+   }
+  },
+  {
+   "id": "OR-05",
+   "rules": [
+    "OR-R5"
+   ],
+   "suite_steps": [
+    "3.7o"
+   ],
+   "about": "A power of sort resolves whose cMIP names the service; it accepts the resolve continuing the tip the record has first.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-s"
+     ],
+     "beside": null
+    },
+    "powers": [
+     {
+      "sort": "resolves",
+      "socket": {
+       "cmip": "cmip:test-resolver-reading-record",
+       "parameters": {
+        "ordered_record_service": "keeper:test-s"
+       }
+      }
+     }
+    ]
+   },
+   "acts": [
+    {
+     "id": "act:test-ben-x",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": [
+      "act:test-ben-0"
+     ]
+    },
+    {
+     "id": "act:test-ben-y",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": [
+      "act:test-ben-0"
+     ]
+    },
+    {
+     "id": "act:test-resolve",
+     "signer": "test:ana",
+     "terms": "act:test-t1",
+     "kind": "resolve",
+     "previous": [
+      "act:test-a"
+     ],
+     "for": "test:ben",
+     "under": "act:test-t1",
+     "resolves": [
+      "act:test-ben-x",
+      "act:test-ben-y"
+     ],
+     "continues": "act:test-ben-x"
+    }
+   ],
+   "records": [
+    {
+     "id": "rec:test-2",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-ben-x",
+      "act:test-ben-y"
+     ]
+    }
+   ],
+   "question": {
+    "ask": "resolve",
+    "resolve": "act:test-resolve"
+   },
+   "expected": {
+    "answer": "shown",
+    "rule": "5.12.4",
+    "power_check": "valid",
+    "names": "cmip:test-resolver-reading-record",
+    "set_aside": [
+     "act:test-ben-y"
+    ]
+   }
+  },
+  {
+   "id": "OR-06",
+   "rules": [
+    "OR-R5"
+   ],
+   "suite_steps": [
+    "3.9r",
+    "3.7o"
+   ],
+   "about": "A publication racing a revocation, no knot between them; the power's cMIP names the service, whose record has the publication first.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-s"
+     ],
+     "beside": null
+    },
+    "powers": [
+     {
+      "sort": "cmip:test-grant-kind",
+      "socket": {
+       "cmip": "cmip:test-collective-power",
+       "parameters": {
+        "ordered_record_service": "keeper:test-s"
+       }
+      }
+     }
+    ]
+   },
+   "acts": [
+    {
+     "id": "act:test-p4",
+     "signer": "test:agent",
+     "terms": "act:test-t1",
+     "kind": "cmip:test-grant-kind",
+     "previous": [],
+     "for": "test:collective",
+     "under": "act:test-t1"
+    },
+    {
+     "id": "act:test-revocation",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "cmip:test-revocation-kind",
+     "previous": []
+    }
+   ],
+   "records": [
+    {
+     "id": "rec:test-3",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-p4",
+      "act:test-revocation"
+     ]
+    }
+   ],
+   "question": {
+    "ask": "power",
+    "act": "act:test-p4",
+    "against": "act:test-revocation"
+   },
+   "expected": {
+    "answer": "valid",
+    "names": "cmip:test-collective-power",
+    "rests_on": "the record of keeper:test-s",
+    "evidence": [
+     "rec:test-3: the record of keeper service keeper:test-s, its answer, not the Terms'; read by cmip:test-collective-power"
+    ]
+   }
+  },
+  {
+   "id": "OR-07",
+   "rules": [
+    "OR-R6"
+   ],
+   "suite_steps": [
+    "3.9r"
+   ],
+   "about": "The same race, where the revocation is the ending of the agreement the publication is made under: 5.6.4 answers from knots only.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-s"
+     ],
+     "beside": null
+    },
+    "powers": [
+     {
+      "sort": "cmip:test-grant-kind",
+      "socket": {
+       "cmip": "cmip:test-collective-power",
+       "parameters": {
+        "ordered_record_service": "keeper:test-s"
+       }
+      }
+     }
+    ]
+   },
+   "acts": [
+    {
+     "id": "act:test-p4",
+     "signer": "test:agent",
+     "terms": "act:test-t1",
+     "kind": "cmip:test-grant-kind",
+     "previous": [],
+     "for": "test:collective",
+     "under": "act:test-t1"
+    },
+    {
+     "id": "act:test-revocation",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "cmip:test-revocation-kind",
+     "previous": []
+    }
+   ],
+   "records": [
+    {
+     "id": "rec:test-3",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-p4",
+      "act:test-revocation"
+     ]
+    }
+   ],
+   "question": {
+    "ask": "power",
+    "act": "act:test-p4",
+    "against": "act:test-revocation",
+    "revocation_is_ending": true
+   },
+   "expected": {
+    "answer": "not shown",
+    "rule": "5.6.4"
+   }
+  },
+  {
+   "id": "OR-08",
+   "rules": [
+    "OR-R9"
+   ],
+   "suite_steps": [
+    "1.5"
+   ],
+   "about": "The record names an act X that no keeper holds: it confers nothing; X is no act of the agreement.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-s"
+     ],
+     "beside": null
+    }
+   },
+   "acts": [],
+   "records": [
+    {
+     "id": "rec:test-4",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-x"
+     ]
+    }
+   ],
+   "question": {
+    "ask": "at-where",
+    "act": "act:test-x"
+   },
+   "expected": {
+    "answer": "not valid",
+    "names": "the default of 5.8.3, by default",
+    "evidence": [
+     "rec:test-4: the record of keeper service keeper:test-s, its answer, not the Terms'; labelled as this reader's"
+    ]
+   },
+   "fetched": {
+    "act:test-x": {
+     "keeper:test-k1": "not held",
+     "keeper:test-s": "not held"
+    }
+   }
+  },
+  {
+   "id": "OR-09",
+   "rules": [
+    "OR-R10"
+   ],
+   "suite_steps": [],
+   "about": "The service cannot be reached; k1 holds the act; a copy of the service's record listing it is held: a copy is no fetch.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-s"
+     ],
+     "beside": null
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-b",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "records": [
+    {
+     "id": "rec:test-5",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-b"
+     ]
+    }
+   ],
+   "question": {
+    "ask": "at-where",
+    "act": "act:test-b"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "unreached": [
+     "keeper:test-s"
+    ],
+    "evidence": [
+     "rec:test-5: the record of keeper service keeper:test-s, its answer, not the Terms'; labelled as this reader's"
+    ]
+   },
+   "fetched": {
+    "act:test-b": {
+     "keeper:test-k1": "holds",
+     "keeper:test-s": "unreachable"
+    }
+   }
+  },
+  {
+   "id": "OR-10",
+   "rules": [
+    "OR-R1"
+   ],
+   "suite_steps": [],
+   "about": "Two of three, the service one of them: counted by what it serves, like any keeper.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-s"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-b",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "records": [],
+   "question": {
+    "ask": "at-where",
+    "act": "act:test-b"
+   },
+   "expected": {
+    "answer": "valid",
+    "names": "cmip:test-keepers-k-of-n-draft-1",
+    "counted": [
+     "keeper:test-k1",
+     "keeper:test-s"
+    ]
+   },
+   "fetched": {
+    "act:test-b": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "not held",
+     "keeper:test-s": "holds"
+    }
+   }
+  },
+  {
+   "id": "OR-11",
+   "rules": [
+    "OR-R8"
+   ],
+   "suite_steps": [
+    "3.9r"
+   ],
+   "about": "Two records of the service contradict on the race: it gives no order; the power answers as with no record.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-s"
+     ],
+     "beside": null
+    },
+    "powers": [
+     {
+      "sort": "cmip:test-grant-kind",
+      "socket": {
+       "cmip": "cmip:test-collective-power",
+       "parameters": {
+        "ordered_record_service": "keeper:test-s"
+       }
+      }
+     }
+    ]
+   },
+   "acts": [
+    {
+     "id": "act:test-p4",
+     "signer": "test:agent",
+     "terms": "act:test-t1",
+     "kind": "cmip:test-grant-kind",
+     "previous": [],
+     "for": "test:collective",
+     "under": "act:test-t1"
+    },
+    {
+     "id": "act:test-revocation",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "cmip:test-revocation-kind",
+     "previous": []
+    }
+   ],
+   "records": [
+    {
+     "id": "rec:test-6",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-p4",
+      "act:test-revocation"
+     ]
+    },
+    {
+     "id": "rec:test-7",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-revocation",
+      "act:test-p4"
+     ]
+    }
+   ],
+   "question": {
+    "ask": "power",
+    "act": "act:test-p4",
+    "against": "act:test-revocation"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rests_on": "nothing"
+   }
+  },
+  {
+   "id": "OR-12",
+   "rules": [
+    "OR-R13"
+   ],
+   "suite_steps": [],
+   "about": "The verifier lacks the power's cMIP: unchecked; the record still shown.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-s"
+     ],
+     "beside": null
+    },
+    "powers": [
+     {
+      "sort": "cmip:test-grant-kind",
+      "socket": {
+       "cmip": "cmip:test-collective-power",
+       "parameters": {
+        "ordered_record_service": "keeper:test-s"
+       }
+      }
+     }
+    ]
+   },
+   "acts": [
+    {
+     "id": "act:test-p4",
+     "signer": "test:agent",
+     "terms": "act:test-t1",
+     "kind": "cmip:test-grant-kind",
+     "previous": [],
+     "for": "test:collective",
+     "under": "act:test-t1"
+    },
+    {
+     "id": "act:test-revocation",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "cmip:test-revocation-kind",
+     "previous": []
+    }
+   ],
+   "records": [
+    {
+     "id": "rec:test-3",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-p4",
+      "act:test-revocation"
+     ]
+    }
+   ],
+   "question": {
+    "ask": "power",
+    "act": "act:test-p4",
+    "against": "act:test-revocation"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "section 3.6",
+    "evidence": [
+     "rec:test-3: the record of keeper service keeper:test-s, its answer, not the Terms'; read by cmip:test-collective-power"
+    ]
+   },
+   "verifier_lacks_cmip": true
+  },
+  {
+   "id": "OR-13",
+   "rules": [
+    "OR-R11"
+   ],
+   "suite_steps": [],
+   "about": "The record leaves out an act both keepers hold: it says nothing of it; the act is at the where.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-s"
+     ],
+     "beside": null
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-b",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "records": [
+    {
+     "id": "rec:test-8",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-a"
+     ]
+    }
+   ],
+   "question": {
+    "ask": "at-where",
+    "act": "act:test-b"
+   },
+   "expected": {
+    "answer": "valid",
+    "evidence": []
+   },
+   "fetched": {
+    "act:test-b": {
+     "keeper:test-k1": "holds",
+     "keeper:test-s": "holds"
+    }
+   }
+  },
+  {
+   "id": "OR-14",
+   "rules": [
+    "OR-R5"
+   ],
+   "suite_steps": [
+    "3.9r"
+   ],
+   "about": "The power's cMIP does not name the service (\"only where the agreement names it\"): the record is a reader's evidence only.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-s"
+     ],
+     "beside": null
+    },
+    "powers": [
+     {
+      "sort": "cmip:test-grant-kind",
+      "socket": {
+       "cmip": "cmip:test-collective-power",
+       "parameters": {}
+      }
+     }
+    ]
+   },
+   "acts": [
+    {
+     "id": "act:test-p4",
+     "signer": "test:agent",
+     "terms": "act:test-t1",
+     "kind": "cmip:test-grant-kind",
+     "previous": [],
+     "for": "test:collective",
+     "under": "act:test-t1"
+    },
+    {
+     "id": "act:test-revocation",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "cmip:test-revocation-kind",
+     "previous": []
+    }
+   ],
+   "records": [
+    {
+     "id": "rec:test-3",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-p4",
+      "act:test-revocation"
+     ]
+    }
+   ],
+   "question": {
+    "ask": "power",
+    "act": "act:test-p4",
+    "against": "act:test-revocation"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rests_on": "nothing",
+    "evidence": [
+     "rec:test-3: the record of keeper service keeper:test-s, its answer, not the Terms'; labelled as this reader's"
+    ]
+   }
+  },
+  {
+   "id": "OR-15",
+   "rules": [
+    "OR-R12"
+   ],
+   "suite_steps": [
+    "1.5",
+    "1.5b",
+    "3.4",
+    "3.7o",
+    "3.9r"
+   ],
+   "about": "v38's \"in the keepers' socket\": asked of the K9 socket, an order has no answer.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-s"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-k-of-n-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a",
+     "signer": "test:ana",
+     "terms": "act:test-t1",
+     "kind": "cmip:test-kind-note",
+     "previous": [
+      "act:test-t1"
+     ]
+    },
+    {
+     "id": "act:test-b",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "records": [
+    {
+     "id": "rec:test-1",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-a",
+      "act:test-b"
+     ]
+    }
+   ],
+   "question": {
+    "ask": "k9-order",
+    "a": "act:test-a",
+    "b": "act:test-b"
+   },
+   "expected": {
+    "answer": "not shown",
+    "rule": "5.8.3"
+   }
+  },
+  {
+   "id": "OR-16",
+   "rules": [
+    "OR-R5"
+   ],
+   "suite_steps": [],
+   "about": "After OR-05's resolve, Carla's act relying on the tip set aside stands, disputed.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "signer": "test:carla"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-s"
+     ],
+     "beside": null
+    },
+    "powers": [
+     {
+      "sort": "resolves",
+      "socket": {
+       "cmip": "cmip:test-resolver-reading-record",
+       "parameters": {
+        "ordered_record_service": "keeper:test-s"
+       }
+      }
+     }
+    ]
+   },
+   "acts": [
+    {
+     "id": "act:test-ben-x",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": [
+      "act:test-ben-0"
+     ]
+    },
+    {
+     "id": "act:test-ben-y",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": [
+      "act:test-ben-0"
+     ]
+    },
+    {
+     "id": "act:test-resolve",
+     "signer": "test:ana",
+     "terms": "act:test-t1",
+     "kind": "resolve",
+     "previous": [
+      "act:test-a"
+     ],
+     "for": "test:ben",
+     "under": "act:test-t1",
+     "resolves": [
+      "act:test-ben-x",
+      "act:test-ben-y"
+     ],
+     "continues": "act:test-ben-x"
+    },
+    {
+     "id": "act:test-carla",
+     "signer": "test:carla",
+     "terms": "act:test-t1",
+     "kind": "cmip:test-kind-note",
+     "previous": [],
+     "relies_on": [
+      "act:test-ben-y"
+     ]
+    }
+   ],
+   "records": [
+    {
+     "id": "rec:test-2",
+     "signer": "keeper:test-s",
+     "order": [
+      "act:test-ben-x",
+      "act:test-ben-y"
+     ]
+    }
+   ],
+   "question": {
+    "ask": "disputed",
+    "act": "act:test-carla",
+    "resolve": "act:test-resolve"
+   },
+   "expected": {
+    "answer": "shown",
+    "qualifier": "disputed",
+    "rule": "5.12.6"
+   }
+  }
+ ]
+}

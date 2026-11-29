@@ -1,0 +1,1166 @@
+{
+ "title": "Vectors for \"Keepers: every one named (cross verification)\", draft 1",
+ "built_on": "Agreements draft 26 (tagged hash c60cc43f...), a draft, not a frozen core. Commit 6b058a9a32779b3837348fed0c8c662c392df2d0.",
+ "warning": "Agreements is not to be used bare. (draft 26, section 0)",
+ "author": "Nobody, allegedly",
+ "cmip": "cmip:test-keepers-every-named-draft-1",
+ "no_bytes": "No bytes. Encoding 3's keys for the keepers' cMIP (open item 15), the closing pointer (open item 14) and the price (open item 21) are open. The K9 socket is written here as keeper.beside, a label for \"Beside them, a socket (task K9)\" (section 4.2), not a field name or a key.",
+ "identities": "Made-up test names only. A keeper identifier is a stand-in (stand-ins/keeper-identifier.md).",
+ "fetch_answers": "Per keeper: holds, not held, wrong bytes, unreachable: a stand-in (stand-ins/reaching-a-keeper.md).",
+ "how_to_read": "expected lists only the fields a case tests; the checker compares those.",
+ "cases": [
+  {
+   "id": "EV-01",
+   "rules": [
+    "EV-R3"
+   ],
+   "about": "Every keeper named holds it.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1"
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "valid",
+    "names": "cmip:test-keepers-every-named-draft-1",
+    "rule": "5.8.3",
+    "counted": [
+     "keeper:test-k1",
+     "keeper:test-k2",
+     "keeper:test-k3"
+    ]
+   }
+  },
+  {
+   "id": "EV-02",
+   "rules": [
+    "EV-R4"
+   ],
+   "about": "k3 does not hold it.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1"
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "not held"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "names": "cmip:test-keepers-every-named-draft-1",
+    "qualifier": "as shown",
+    "not_holding": [
+     "keeper:test-k3"
+    ]
+   }
+  },
+  {
+   "id": "EV-03",
+   "rules": [
+    "EV-R5"
+   ],
+   "about": "k3 cannot be reached (v38 1.1 without the two-of-three cMIP): every act after is unchecked.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1"
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "unreachable"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "names": "cmip:test-keepers-every-named-draft-1",
+    "unreached": [
+     "keeper:test-k3"
+    ],
+    "evidence": [
+     "act:test-rely-ben-1"
+    ]
+   },
+   "bearing": {
+    "act:test-a1": [
+     "act:test-rely-ben-1"
+    ]
+   }
+  },
+  {
+   "id": "EV-04",
+   "rules": [
+    "EV-R4"
+   ],
+   "about": "k2 does not hold it and k3 cannot be reached: k2 settles it.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1"
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "not held",
+     "keeper:test-k3": "unreachable"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "not_holding": [
+     "keeper:test-k2"
+    ],
+    "unreached": [
+     "keeper:test-k3"
+    ]
+   }
+  },
+  {
+   "id": "EV-05",
+   "rules": [
+    "section 6 (default)"
+   ],
+   "about": "As EV-01, the socket empty: the same yes, by default.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": null
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "valid",
+    "names": "the default of 5.8.3, by default"
+   }
+  },
+  {
+   "id": "EV-06",
+   "rules": [
+    "EV-R11"
+   ],
+   "about": "The verifier lacks this cMIP; with the socket empty it would answer valid by default.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1"
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "section 3.6; 5.8.3"
+   },
+   "verifier_lacks_cmip": true
+  },
+  {
+   "id": "EV-07",
+   "rules": [
+    "EV-R2"
+   ],
+   "about": "The socket gives it a parameter it does not take.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1",
+      "parameters": {
+       "k": 2
+      }
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "rule": "EV-R2"
+   }
+  },
+  {
+   "id": "EV-08",
+   "rules": [
+    "EV-R1"
+   ],
+   "about": "This cMIP named beside no keeper (if the bytes can carry it: encoding 3, open item 15).",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1"
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {},
+   "question": {
+    "ask": "terms"
+   },
+   "expected": {
+    "answer": "invalid",
+    "rule": "5.8.6"
+   }
+  },
+  {
+   "id": "EV-09",
+   "rules": [
+    "EV-R6"
+   ],
+   "about": "All three hold it, and a copy is at a relay not named: shown, counting for nothing.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1"
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "valid",
+    "evidence": [
+     "copy at relay:test-r9"
+    ]
+   },
+   "elsewhere": {
+    "act:test-a1": [
+     "relay:test-r9"
+    ]
+   }
+  },
+  {
+   "id": "EV-10",
+   "rules": [
+    "EV-R6"
+   ],
+   "about": "k1 does not hold it; a reachable copy at a relay not named does not stand in for it.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1"
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "not held",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "not_holding": [
+     "keeper:test-k1"
+    ],
+    "evidence": [
+     "copy at relay:test-r9"
+    ]
+   },
+   "elsewhere": {
+    "act:test-a1": [
+     "relay:test-r9"
+    ]
+   }
+  },
+  {
+   "id": "EV-11",
+   "rules": [
+    "EV-R8"
+   ],
+   "about": "No ending held, k3 not reached: as shown, resting on k1 and k2 (an act that counts is at each of them).",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1"
+     }
+    }
+   },
+   "acts": [],
+   "fetched": {},
+   "question": {
+    "ask": "absence",
+    "what": "an act that ends act:test-t1",
+    "keepers": {
+     "keeper:test-k1": "reached",
+     "keeper:test-k2": "reached",
+     "keeper:test-k3": "unreachable"
+    }
+   },
+   "expected": {
+    "answer": "not shown",
+    "qualifier": "as shown",
+    "rests_on": [
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ],
+    "rests_on_count": 2
+   }
+  },
+  {
+   "id": "EV-12",
+   "rules": [
+    "EV-R8"
+   ],
+   "about": "No keeper reached.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1"
+     }
+    }
+   },
+   "acts": [],
+   "fetched": {},
+   "question": {
+    "ask": "absence",
+    "what": "an act that ends act:test-t1",
+    "keepers": {
+     "keeper:test-k1": "unreachable",
+     "keeper:test-k2": "unreachable",
+     "keeper:test-k3": "unreachable"
+    }
+   },
+   "expected": {
+    "answer": "unchecked"
+   }
+  },
+  {
+   "id": "EV-13",
+   "rules": [
+    "EV-R10"
+   ],
+   "about": "Two acts of Ben naming the same previous, both at every keeper.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1"
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "act:test-a2",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    },
+    "act:test-a2": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "fork",
+    "acts": [
+     "act:test-a1",
+     "act:test-a2"
+    ]
+   },
+   "expected": {
+    "answer": "fork",
+    "rule": "5.7.2"
+   }
+  },
+  {
+   "id": "EV-14",
+   "rules": [
+    "EV-R10"
+   ],
+   "about": "The second act is not at k2: no fork.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1"
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    },
+    {
+     "id": "act:test-a2",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    },
+    "act:test-a2": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "not held",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "fork",
+    "acts": [
+     "act:test-a1",
+     "act:test-a2"
+    ]
+   },
+   "expected": {
+    "answer": "not shown"
+   }
+  },
+  {
+   "id": "EV-15",
+   "rules": [
+    "EV-R9"
+   ],
+   "about": "Dana fills the role; k3 cannot be reached: her filling unchecked, her rely shown; 5.10.6 literal and 5.8.3 agree here.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     },
+     {
+      "role": {
+       "cmip": "cmip:test-spot",
+       "parameters": {}
+      }
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1"
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-dana-fills",
+     "signer": "test:dana",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-dana-fills": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "unreachable"
+    }
+   },
+   "question": {
+    "ask": "filling",
+    "act": "act:test-dana-fills"
+   },
+   "expected": {
+    "answer": "unchecked",
+    "rule": "5.10.6; 5.8.3",
+    "evidence": [
+     "act:test-dana-rely"
+    ],
+    "literal_5_10_6": "unchecked"
+   },
+   "bearing": {
+    "act:test-dana-fills": [
+     "act:test-dana-rely"
+    ]
+   }
+  },
+  {
+   "id": "EV-16",
+   "rules": [
+    "EV-R3",
+    "EV-R4"
+   ],
+   "about": "One keeper named; it serves bytes of another fingerprint.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1"
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "wrong bytes"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "not valid",
+    "not_holding": [
+     "keeper:test-k1"
+    ]
+   }
+  },
+  {
+   "id": "EV-17",
+   "rules": [
+    "EV-R7"
+   ],
+   "about": "As EV-01, with the order the keepers received it in and a record k2 signs given: neither is read.",
+   "terms": {
+    "id": "act:test-t1",
+    "signer": "test:ana",
+    "parties": [
+     {
+      "signer": "test:ana"
+     },
+     {
+      "signer": "test:ben"
+     }
+    ],
+    "authors": [
+     0
+    ],
+    "body": {
+     "act": "act:test-words-1",
+     "socket": {
+      "cmip": "cmip:test-body-reader"
+     }
+    },
+    "previous": [],
+    "keeper": {
+     "keepers": [
+      "keeper:test-k1",
+      "keeper:test-k2",
+      "keeper:test-k3"
+     ],
+     "beside": {
+      "cmip": "cmip:test-keepers-every-named-draft-1"
+     }
+    }
+   },
+   "acts": [
+    {
+     "id": "act:test-a1",
+     "signer": "test:ben",
+     "terms": "act:test-t1",
+     "kind": "assent",
+     "previous": []
+    }
+   ],
+   "fetched": {
+    "act:test-a1": {
+     "keeper:test-k1": "holds",
+     "keeper:test-k2": "holds",
+     "keeper:test-k3": "holds"
+    }
+   },
+   "question": {
+    "ask": "at-enough",
+    "act": "act:test-a1"
+   },
+   "expected": {
+    "answer": "valid",
+    "counted": [
+     "keeper:test-k1",
+     "keeper:test-k2",
+     "keeper:test-k3"
+    ]
+   },
+   "ignored_inputs": {
+    "received_order": [
+     "keeper:test-k3",
+     "keeper:test-k1",
+     "keeper:test-k2"
+    ],
+    "records": [
+     {
+      "id": "rec:test-1",
+      "signer": "keeper:test-k2",
+      "order": [
+       "act:test-a1"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
