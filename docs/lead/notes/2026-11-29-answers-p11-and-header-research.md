@@ -31,3 +31,7 @@ Yes to all twelve as the scribe leans. On the stranger's fifth (the band's agree
 ## P12's fourteen, 12:30
 
 *Yes to every lean, the lead's, to check; 3 goes to him.* 1, 2, 4 to 8, 10, 12 to 14: as the scribe leans. 9 and 11: yes, a short pass before the Dubsar package.
+
+## P13's four, 12:50
+
+*Yes to every lean, the lead's, to check.* 1: 5.14.1 governs for contests, with a pointer in §3.1. 2: standing is read for the one in whose name it counts. 3: shown as its signer's act, not as an act of the agreement, naming 5.14.1. 4: so: a holder whose filling no longer applies keeps standing, since a grievance may come after the term.
