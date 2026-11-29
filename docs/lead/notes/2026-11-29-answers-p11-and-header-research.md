@@ -27,3 +27,7 @@ Yes to all twelve as the scribe leans. On the stranger's fifth (the band's agree
 ## H2's four, 12:05
 
 *Yes to every lean, the lead's, to check.* 1: the Envelopes rewrite moves the encryption key to Identity. 2: left out; the price tag (Money type 5) is a remnant of draft 24's publications, since Terms now carry the price ("Terms carry the price, in Money's terms"); the Money redraft decides whether the tag stays at all. 3: renumber when the MICS takes the section in. 4: so.
+
+## P12's fourteen, 12:30
+
+*Yes to every lean, the lead's, to check; 3 goes to him.* 1, 2, 4 to 8, 10, 12 to 14: as the scribe leans. 9 and 11: yes, a short pass before the Dubsar package.
