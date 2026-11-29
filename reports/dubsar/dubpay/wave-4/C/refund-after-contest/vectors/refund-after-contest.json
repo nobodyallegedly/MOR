@@ -1,0 +1,7869 @@
+{
+ "title": "Refund after a contest, draft 1: vectors",
+ "built_on": "Agreements draft 26 (tagged hash c60cc43f559f675b24413ae6d6be08b32248c5218878af71a8522fbb8ef32a7d), a draft, not a frozen core. Agreements is not to be used bare.",
+ "text": "refund-after-contest-draft-1.md",
+ "author": "Nobody, allegedly",
+ "cmip": "fp:refund-after-contest-draft-1",
+ "no_bytes": "No bytes: acts are written in draft 26's field names (section 4) as JSON, not in encoding 3. Encoding 3's keys for the keepers' cMIP, the closing pointer and the price are open (its open items 15, 14 and 21), so no act here can be encoded yet. Money acts are written as \"Money act (stand-in)\", named by the stand-in they rest on; they are not Money draft 14's bytes.",
+ "identities": "Every identity, rail, clock, unit and fingerprint here is a made-up test name (*.test, fp:*, rail:test-*, clock:test-*). Clock values are plain numbers standing for points on clock:test-1.",
+ "stand_ins": "Every env entry is a stand-in's answer: settlements (stand-in: settlement as a receipt or claim; stand-in: price matched with payment), k5 (the spot's cMIP, DubLaw's), decision (stand-ins/contest-answer.md), baker (stand-ins/baker-holder.md), clock_latest and after_ending (stand-ins/clock-and-anchoring.md), payer_vault_limit (stand-in: flow or vault by Money's rule 3). Money stand-ins by name from reports/dubsar/dubpay/wave-4/A/stand-ins-money.md on branch claude/dubpay-w4-stand-ins.",
+ "questions": {
+  "power": "K3: does this power, as the Terms carry it, pass this cMIP's check?",
+  "release": "K3 under this cMIP: does release R count in the name of the one released to?",
+  "owed": "What does contest C ask of Money: what is owed back, to whom, by whom, through which route?",
+  "paid": "Is the refund owed shown paid?"
+ },
+ "env_defaults": {
+  "cmip_held": true,
+  "contest_cmip_held": true,
+  "ended": false,
+  "clock_latest": 50,
+  "k5": {
+   "buyer-a.test": "valid"
+  },
+  "settlements": {
+   "S1": {
+    "check": "valid",
+    "match": "matches"
+   }
+  },
+  "decision": {
+   "C1": {
+    "answer": "upheld",
+    "judge": "judge.test"
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "power-ok",
+   "rule": "RC-1",
+   "what": "The power as Terms carry it: holder apart from the seller, a judge apart from the holder, dates on a stated clock.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "terms": "T1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "RC-1",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "power-no-clock",
+   "rule": "RC-3",
+   "what": "decide_by and release_by set, and the Terms state no clock: beneath, the Terms are invalid.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "terms": "T1"
+   },
+   "expect": {
+    "answer": "invalid",
+    "rule": "5.8.6",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "power-not-fp",
+   "rule": "5.2.1",
+   "what": "The power's cMIP is not named by fingerprint: beneath, invalid.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "refund-after-contest",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "terms": "T1"
+   },
+   "expect": {
+    "answer": "invalid",
+    "rule": "5.2.1",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "power-silence-half",
+   "rule": "RC-1",
+   "what": "decide_by without on_silence.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "terms": "T1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "RC-1",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "power-receiver-not-holder",
+   "rule": "RC-1",
+   "what": "The payment goes to the seller, while the power names another party as holder: the holder holds nothing.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 0
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "terms": "T1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "RC-1",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "power-judge-is-holder",
+   "rule": "RC-2",
+   "what": "The judge is the holder, and the Terms do not say so.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "hold.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "terms": "T1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "RC-2",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "power-judge-is-holder-stated",
+   "rule": "RC-2",
+   "what": "The judge is the holder, and the Terms say so (holder_decides: stated).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "hold.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150,
+         "holder_decides": "stated"
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "power",
+    "terms": "T1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "RC-1",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "power-cmip-not-held",
+   "rule": "§3.6",
+   "what": "The verifier lacks this cMIP.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "cmip_held": false
+   },
+   "question": {
+    "ask": "power",
+    "terms": "T1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "§3.6",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "release-refund-ok",
+   "rule": "RC-5",
+   "what": "The holder releases the whole payment back, for the seller under T1, on an upheld contest.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "release",
+    "release": "R1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "RC-5",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "release-not-holder",
+   "rule": "RC-5",
+   "what": "The seller signs the release itself: it does not hold the money.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "seller.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "previous": null,
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "release",
+    "release": "R1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "RC-5",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "release-no-for",
+   "rule": "RC-5",
+   "what": "The holder releases in its own name, not for the seller.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "release",
+    "release": "R1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "RC-5",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "release-other-settlement",
+   "rule": "RC-4",
+   "what": "The release names another settlement than the contest does.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S9",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "release",
+    "release": "R1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "RC-4",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "release-against-decision",
+   "rule": "RC-7",
+   "what": "The contest is rejected; the holder writes a refund anyway.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "decision": {
+     "C1": {
+      "answer": "rejected",
+      "judge": "judge.test"
+     }
+    }
+   },
+   "question": {
+    "ask": "release",
+    "release": "R1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "RC-7",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "release-to-seller-ok",
+   "rule": "RC-5",
+   "what": "The contest is rejected; the holder releases the payment to the seller.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "release",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "release_to"
+     }
+    }
+   ],
+   "env": {
+    "decision": {
+     "C1": {
+      "answer": "rejected",
+      "judge": "judge.test"
+     }
+    }
+   },
+   "question": {
+    "ask": "release",
+    "release": "R1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "RC-5",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "release-wrong-amount",
+   "rule": "RC-8",
+   "what": "Upheld for the whole; the release refunds 600.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 600,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "release",
+    "release": "R1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "RC-8",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "release-no-decision",
+   "rule": "RC-7",
+   "what": "No decision held, and decide_by not passed.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "decision": {}
+   },
+   "question": {
+    "ask": "release",
+    "release": "R1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "RC-7",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "release-silence-refund",
+   "rule": "RC-7",
+   "what": "No decision by decide_by (100), the clock at 120: on_silence refund, per clock.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "decision": {},
+    "clock_latest": 120
+   },
+   "question": {
+    "ask": "release",
+    "release": "R1"
+   },
+   "expect": {
+    "answer": "valid",
+    "rule": "RC-5",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "release-judge-was-holder",
+   "rule": "RC-2",
+   "what": "The contest's cMIP answers upheld, but its answer was signed by the holder, unstated.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "decision": {
+     "C1": {
+      "answer": "upheld",
+      "judge": "hold.test"
+     }
+    }
+   },
+   "question": {
+    "ask": "release",
+    "release": "R1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "RC-2",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "release-contest-cmip-not-held",
+   "rule": "RC-7",
+   "what": "The verifier lacks the contest's cMIP.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "contest_cmip_held": false
+   },
+   "question": {
+    "ask": "release",
+    "release": "R1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "RC-7",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "release-final",
+   "rule": "RC-10",
+   "what": "A first release to the seller, then a refund shown after it in the holder's line.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "R0",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    },
+    {
+     "id": "R0",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "release",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "release_to"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "release",
+    "release": "R1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "RC-10",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "release-fork",
+   "rule": "5.7.2",
+   "what": "Two releases by the holder naming the same previous act: beneath, a fork.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    },
+    {
+     "id": "R2",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "release",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "release_to"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "release",
+    "release": "R1"
+   },
+   "expect": {
+    "answer": "fork",
+    "rule": "5.7.2",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "release-previous-other",
+   "rule": "5.7.1",
+   "what": "The release names the buyer's act as its previous: beneath, invalid.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "a1",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "release",
+    "release": "R1"
+   },
+   "expect": {
+    "answer": "invalid",
+    "rule": "5.7.1",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "release-after-ending",
+   "rule": "5.6.4",
+   "what": "T1 ended; the holder's release for the seller is made after the ending: beneath, it counts for nothing (friction F2).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     },
+     "after_ending": true
+    }
+   ],
+   "env": {
+    "ended": true
+   },
+   "question": {
+    "ask": "release",
+    "release": "R1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "5.6.4",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "owed-upheld",
+   "rule": "RC-9",
+   "what": "Upheld: the whole payment, to the buyer, by the holder, through the buyer's refund rail.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "owed",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "shown",
+    "rule": "RC-9",
+    "qualifiers": [
+     "as shown"
+    ],
+    "owed": {
+     "value": 1000,
+     "unit": "fp:unit-test-sat",
+     "to": "buyer-a.test",
+     "by": "hold.test",
+     "route": "refund rail"
+    }
+   }
+  },
+  {
+   "id": "owed-partial",
+   "rule": "RC-9",
+   "what": "Upheld for 400: owed 400.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "decision": {
+     "C1": {
+      "answer": "upheld",
+      "judge": "judge.test",
+      "amount": {
+       "value": 400,
+       "unit": "fp:unit-test-sat"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "owed",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "shown",
+    "rule": "RC-9",
+    "qualifiers": [
+     "as shown"
+    ],
+    "owed": {
+     "value": 400,
+     "unit": "fp:unit-test-sat",
+     "to": "buyer-a.test",
+     "by": "hold.test",
+     "route": "refund rail"
+    }
+   }
+  },
+  {
+   "id": "owed-more-than-paid",
+   "rule": "RC-9",
+   "what": "The decision asks 1500 on a payment of 1000.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "decision": {
+     "C1": {
+      "answer": "upheld",
+      "judge": "judge.test",
+      "amount": {
+       "value": 1500,
+       "unit": "fp:unit-test-sat"
+      }
+     }
+    }
+   },
+   "question": {
+    "ask": "owed",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "RC-9",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "owed-rejected",
+   "rule": "RC-9",
+   "what": "Rejected: nothing owed back.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "decision": {
+     "C1": {
+      "answer": "rejected",
+      "judge": "judge.test"
+     }
+    }
+   },
+   "question": {
+    "ask": "owed",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "RC-9",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "owed-silence-release",
+   "rule": "RC-9",
+   "what": "No decision by decide_by, on_silence release: nothing owed back, per clock.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "release",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "decision": {},
+    "clock_latest": 120
+   },
+   "question": {
+    "ask": "owed",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "RC-9",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "owed-no-standing",
+   "rule": "5.14.1",
+   "what": "A contest by a stranger who holds no filling: no standing.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "stranger.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "k5": {
+     "buyer-a.test": "valid"
+    }
+   },
+   "question": {
+    "ask": "owed",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "5.14.1",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "owed-standing-unchecked",
+   "rule": "RC-6",
+   "what": "The spot's cMIP not held: standing unchecked.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "k5": {
+     "buyer-a.test": "unchecked"
+    }
+   },
+   "question": {
+    "ask": "owed",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "5.14.1",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "owed-not-own-settlement",
+   "rule": "RC-6",
+   "what": "The buyer's contest names a settlement its own payment does not name.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S2",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    },
+    {
+     "id": "S2",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-b.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     }
+    }
+   ],
+   "env": {
+    "settlements": {
+     "S1": {
+      "check": "valid",
+      "match": "matches"
+     },
+     "S2": {
+      "check": "valid",
+      "match": "matches"
+     }
+    }
+   },
+   "question": {
+    "ask": "owed",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "RC-6",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "owed-settlement-not-held",
+   "rule": "RC-6",
+   "what": "The settlement the contest names is not held.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "settlements": {
+     "S1": {
+      "held": false
+     }
+    }
+   },
+   "question": {
+    "ask": "owed",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "RC-6",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "owed-amount-unknown",
+   "rule": "RC-9",
+   "what": "The settlement checks, but what it moved is pending (stand-in: price matched with payment answers unknown).",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "settlements": {
+     "S1": {
+      "check": "valid",
+      "match": "unknown"
+     }
+    }
+   },
+   "question": {
+    "ask": "owed",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "RC-9",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "owed-fork",
+   "rule": "5.7.2",
+   "what": "Two releases by the holder naming the same previous act: what is owed is a fork.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    },
+    {
+     "id": "R2",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "release",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "release_to"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "owed",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "fork",
+    "rule": "5.7.2",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "owed-after-ending",
+   "rule": "RC-13",
+   "what": "T1 ended after the decision: the refund owed stands.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "ended": true
+   },
+   "question": {
+    "ask": "owed",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "shown",
+    "rule": "RC-9",
+    "qualifiers": [
+     "as shown"
+    ],
+    "owed": {
+     "value": 1000,
+     "unit": "fp:unit-test-sat",
+     "to": "buyer-a.test",
+     "by": "hold.test",
+     "route": "refund rail"
+    }
+   }
+  },
+  {
+   "id": "owed-no-power",
+   "rule": "5.14.1",
+   "what": "Terms with no power of this cMIP: the contest asks nothing of Money.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "owed",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "5.14.1",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "owed-no-holder",
+   "rule": "RC-9",
+   "what": "No holder apart from the payee: the seller was paid directly, holds and refunds by its own word.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 0
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 0,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "seller.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "owed",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "shown",
+    "rule": "RC-9",
+    "qualifiers": [
+     "as shown"
+    ],
+    "owed": {
+     "value": 1000,
+     "unit": "fp:unit-test-sat",
+     "to": "buyer-a.test",
+     "by": "seller.test",
+     "route": "refund rail"
+    }
+   }
+  },
+  {
+   "id": "owed-payee-pointer",
+   "rule": "RC-9",
+   "what": "The payer's claim names no refund rail: owed to the payer's payee pointer.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     }
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "owed",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "shown",
+    "rule": "RC-9",
+    "qualifiers": [
+     "as shown"
+    ],
+    "owed": {
+     "value": 1000,
+     "unit": "fp:unit-test-sat",
+     "to": "buyer-a.test",
+     "by": "hold.test",
+     "route": "payee pointer"
+    }
+   }
+  },
+  {
+   "id": "paid-shown",
+   "rule": "RC-11",
+   "what": "A refund fulfilling S1, 1000, held.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    },
+    {
+     "id": "F1",
+     "type": "Money act (stand-in)",
+     "stand_in": "refund naming the settlement it refunds (lacking: finding P1)",
+     "signer": "buyer-a.test",
+     "payer": "hold.test",
+     "fulfils": "S1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "paid",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "shown",
+    "rule": "RC-11",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "paid-none",
+   "rule": "RC-11",
+   "what": "No refund held, release_by not passed.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {},
+   "question": {
+    "ask": "paid",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "RC-11",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "paid-overdue",
+   "rule": "RC-11",
+   "what": "No refund held, release_by (150) passed, the clock at 160: owed and overdue, per clock, the holder named.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    }
+   ],
+   "env": {
+    "clock_latest": 160
+   },
+   "question": {
+    "ask": "paid",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "RC-11",
+    "qualifiers": [
+     "per clock"
+    ]
+   }
+  },
+  {
+   "id": "paid-vault-bound",
+   "rule": "RC-11",
+   "what": "A refund of 1000 to the refund rail, the payer's vault limit 500: counted up to 500 only.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    },
+    {
+     "id": "F1",
+     "type": "Money act (stand-in)",
+     "stand_in": "refund naming the settlement it refunds (lacking: finding P1)",
+     "signer": "buyer-a.test",
+     "payer": "hold.test",
+     "fulfils": "S1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     }
+    }
+   ],
+   "env": {
+    "payer_vault_limit": 500
+   },
+   "question": {
+    "ask": "paid",
+    "contest": "C1"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "RC-11",
+    "qualifiers": [
+     "as shown"
+    ]
+   }
+  },
+  {
+   "id": "baker-no-standing",
+   "rule": "5.14.1",
+   "what": "The baker is no party of the copier's Terms and holds no filling: shown as its signer's act, asks nothing of Money.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    },
+    {
+     "id": "W2",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "copier.test",
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "market.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W2",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       }
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "baker",
+         "decided_by": "fp:bakers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test"
+        }
+       }
+      }
+     ],
+     "envelope": "E2",
+     "envelope_at": "E2",
+     "previous": null
+    },
+    {
+     "id": "S3",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "market.test",
+     "payer": "buyer-b.test",
+     "fulfils": "T2",
+     "amount": {
+      "value": 700,
+      "unit": "fp:unit-test-sat"
+     }
+    },
+    {
+     "id": "aB",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "C2",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T2",
+     "kind": "contest",
+     "previous": "aB",
+     "relies_on": [
+      "E1b"
+     ],
+     "content": {
+      "says": "a copy of my work"
+     }
+    }
+   ],
+   "env": {
+    "settlements": {
+     "S1": {
+      "check": "valid",
+      "match": "matches"
+     },
+     "S3": {
+      "check": "valid",
+      "match": "matches"
+     }
+    },
+    "decision": {
+     "C2": {
+      "answer": "upheld",
+      "judge": "judge.test"
+     }
+    },
+    "baker": {
+     "C2": "holder"
+    }
+   },
+   "question": {
+    "ask": "owed",
+    "contest": "C2",
+    "settlement": "S3"
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "5.14.1",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "baker-spot-upheld",
+   "rule": "RC-12",
+   "what": "The copier's Terms give a spot for the holder of the baker's rights; upheld: the buyer's 700 is owed back to the buyer, by the marketplace.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    },
+    {
+     "id": "W2",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "copier.test",
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "market.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      },
+      {
+       "role": {
+        "cmip": "fp:rights-holder-spot-test",
+        "params": {}
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W2",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       }
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "baker",
+         "decided_by": "fp:bakers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test"
+        }
+       }
+      }
+     ],
+     "envelope": "E2",
+     "envelope_at": "E2",
+     "previous": null
+    },
+    {
+     "id": "S3",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "market.test",
+     "payer": "buyer-b.test",
+     "fulfils": "T2",
+     "amount": {
+      "value": 700,
+      "unit": "fp:unit-test-sat"
+     }
+    },
+    {
+     "id": "aB",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "C2",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T2",
+     "kind": "contest",
+     "previous": "aB",
+     "relies_on": [
+      "E1b"
+     ],
+     "content": {
+      "says": "a copy of my work"
+     }
+    }
+   ],
+   "env": {
+    "settlements": {
+     "S1": {
+      "check": "valid",
+      "match": "matches"
+     },
+     "S3": {
+      "check": "valid",
+      "match": "matches"
+     }
+    },
+    "decision": {
+     "C2": {
+      "answer": "upheld",
+      "judge": "judge.test"
+     }
+    },
+    "baker": {
+     "C2": "holder"
+    },
+    "k5": {
+     "buyer-a.test": "valid",
+     "baker.test": "valid"
+    }
+   },
+   "question": {
+    "ask": "owed",
+    "contest": "C2",
+    "settlement": "S3"
+   },
+   "expect": {
+    "answer": "shown",
+    "rule": "RC-9",
+    "qualifiers": [
+     "as shown"
+    ],
+    "owed": {
+     "value": 700,
+     "unit": "fp:unit-test-sat",
+     "to": "buyer-b.test",
+     "by": "market.test",
+     "route": "payee pointer"
+    }
+   }
+  },
+  {
+   "id": "baker-to-baker",
+   "rule": "RC-12",
+   "what": "The same, asked what is owed to the baker: nothing, by this cMIP.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    },
+    {
+     "id": "W2",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "copier.test",
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "market.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      },
+      {
+       "role": {
+        "cmip": "fp:rights-holder-spot-test",
+        "params": {}
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W2",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       }
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "baker",
+         "decided_by": "fp:bakers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test"
+        }
+       }
+      }
+     ],
+     "envelope": "E2",
+     "envelope_at": "E2",
+     "previous": null
+    },
+    {
+     "id": "S3",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "market.test",
+     "payer": "buyer-b.test",
+     "fulfils": "T2",
+     "amount": {
+      "value": 700,
+      "unit": "fp:unit-test-sat"
+     }
+    },
+    {
+     "id": "aB",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "C2",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T2",
+     "kind": "contest",
+     "previous": "aB",
+     "relies_on": [
+      "E1b"
+     ],
+     "content": {
+      "says": "a copy of my work"
+     }
+    }
+   ],
+   "env": {
+    "settlements": {
+     "S1": {
+      "check": "valid",
+      "match": "matches"
+     },
+     "S3": {
+      "check": "valid",
+      "match": "matches"
+     }
+    },
+    "decision": {
+     "C2": {
+      "answer": "upheld",
+      "judge": "judge.test"
+     }
+    },
+    "baker": {
+     "C2": "holder"
+    },
+    "k5": {
+     "buyer-a.test": "valid",
+     "baker.test": "valid"
+    }
+   },
+   "question": {
+    "ask": "owed",
+    "contest": "C2",
+    "settlement": "S3",
+    "to_baker": true
+   },
+   "expect": {
+    "answer": "not shown",
+    "rule": "RC-12",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "baker-not-holder",
+   "rule": "RC-6",
+   "what": "The signer fills the spot but does not hold the baker's rights at the act it relies on.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    },
+    {
+     "id": "W2",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "copier.test",
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "market.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      },
+      {
+       "role": {
+        "cmip": "fp:rights-holder-spot-test",
+        "params": {}
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W2",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       }
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "baker",
+         "decided_by": "fp:bakers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test"
+        }
+       }
+      }
+     ],
+     "envelope": "E2",
+     "envelope_at": "E2",
+     "previous": null
+    },
+    {
+     "id": "S3",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "market.test",
+     "payer": "buyer-b.test",
+     "fulfils": "T2",
+     "amount": {
+      "value": 700,
+      "unit": "fp:unit-test-sat"
+     }
+    },
+    {
+     "id": "aB",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "C2",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T2",
+     "kind": "contest",
+     "previous": "aB",
+     "relies_on": [
+      "E1b"
+     ],
+     "content": {
+      "says": "a copy of my work"
+     }
+    }
+   ],
+   "env": {
+    "settlements": {
+     "S1": {
+      "check": "valid",
+      "match": "matches"
+     },
+     "S3": {
+      "check": "valid",
+      "match": "matches"
+     }
+    },
+    "decision": {
+     "C2": {
+      "answer": "upheld",
+      "judge": "judge.test"
+     }
+    },
+    "baker": {
+     "C2": "not holder"
+    },
+    "k5": {
+     "buyer-a.test": "valid",
+     "baker.test": "valid"
+    }
+   },
+   "question": {
+    "ask": "owed",
+    "contest": "C2",
+    "settlement": "S3"
+   },
+   "expect": {
+    "answer": "not valid",
+    "rule": "RC-6",
+    "qualifiers": []
+   }
+  },
+  {
+   "id": "baker-holder-unchecked",
+   "rule": "RC-6",
+   "what": "Envelopes' answer on the holder not held.",
+   "acts": [
+    {
+     "id": "W1",
+     "type": "Text",
+     "signer": "seller.test"
+    },
+    {
+     "id": "T1",
+     "type": "Terms",
+     "signer": "seller.test",
+     "parties": [
+      {
+       "signer": "seller.test"
+      },
+      {
+       "signer": "hold.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W1",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       },
+       "payment_cmip": "fp:payment-by-rail-test"
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "buyer",
+         "decided_by": "fp:buyers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test",
+         "decide_by": 100,
+         "on_silence": "refund",
+         "release_by": 150
+        }
+       }
+      }
+     ],
+     "clock": "clock:test-1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "previous": null
+    },
+    {
+     "id": "aH",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "S1",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "hold.test",
+     "payer": "buyer-a.test",
+     "fulfils": "T1",
+     "amount": {
+      "value": 1000,
+      "unit": "fp:unit-test-sat"
+     },
+     "refund_rail": "rail:test-buyer-a"
+    },
+    {
+     "id": "a1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "assent",
+     "previous": null,
+     "settlement": "S1"
+    },
+    {
+     "id": "C1",
+     "type": "Statement",
+     "signer": "buyer-a.test",
+     "terms": "T1",
+     "kind": "contest",
+     "previous": "a1",
+     "settlement": "S1",
+     "content": {
+      "says": "not delivered"
+     }
+    },
+    {
+     "id": "R1",
+     "type": "Statement",
+     "signer": "hold.test",
+     "terms": "T1",
+     "kind": {
+      "cmip": "fp:refund-after-contest-draft-1",
+      "params": {}
+     },
+     "for": "seller.test",
+     "under": "T1",
+     "previous": "aH",
+     "relies_on": [
+      "C1"
+     ],
+     "settlement": "S1",
+     "content": {
+      "outcome": "refund",
+      "amount": {
+       "value": 1000,
+       "unit": "fp:unit-test-sat"
+      },
+      "to": "payer"
+     }
+    },
+    {
+     "id": "W2",
+     "type": "Text",
+     "signer": "copier.test"
+    },
+    {
+     "id": "T2",
+     "type": "Terms",
+     "signer": "copier.test",
+     "parties": [
+      {
+       "signer": "copier.test"
+      },
+      {
+       "signer": "market.test"
+      },
+      {
+       "role": {
+        "cmip": "fp:buyer-spot-test",
+        "params": {
+         "holds": "many"
+        }
+       }
+      },
+      {
+       "role": {
+        "cmip": "fp:rights-holder-spot-test",
+        "params": {}
+       }
+      }
+     ],
+     "authors": [
+      0,
+      1
+     ],
+     "body": {
+      "text": "W2",
+      "cmip": "fp:k1-words-test",
+      "params": {
+       "receiver": {
+        "party": 1
+       }
+      }
+     },
+     "powers": [
+      {
+       "sort": "fp:refund-after-contest-draft-1",
+       "socket": {
+        "cmip": "fp:refund-after-contest-draft-1",
+        "params": {
+         "reads": "baker",
+         "decided_by": "fp:bakers-contest-test",
+         "holder": 1,
+         "release_to": 0,
+         "judge": "judge.test"
+        }
+       }
+      }
+     ],
+     "envelope": "E2",
+     "envelope_at": "E2",
+     "previous": null
+    },
+    {
+     "id": "S3",
+     "type": "Money act (stand-in)",
+     "stand_in": "settlement as a receipt or claim",
+     "signer": "market.test",
+     "payer": "buyer-b.test",
+     "fulfils": "T2",
+     "amount": {
+      "value": 700,
+      "unit": "fp:unit-test-sat"
+     }
+    },
+    {
+     "id": "aB",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T2",
+     "kind": "assent",
+     "previous": null
+    },
+    {
+     "id": "C2",
+     "type": "Statement",
+     "signer": "baker.test",
+     "terms": "T2",
+     "kind": "contest",
+     "previous": "aB",
+     "relies_on": [
+      "E1b"
+     ],
+     "content": {
+      "says": "a copy of my work"
+     }
+    }
+   ],
+   "env": {
+    "settlements": {
+     "S1": {
+      "check": "valid",
+      "match": "matches"
+     },
+     "S3": {
+      "check": "valid",
+      "match": "matches"
+     }
+    },
+    "decision": {
+     "C2": {
+      "answer": "upheld",
+      "judge": "judge.test"
+     }
+    },
+    "baker": {
+     "C2": "unchecked"
+    },
+    "k5": {
+     "buyer-a.test": "valid",
+     "baker.test": "valid"
+    }
+   },
+   "question": {
+    "ask": "owed",
+    "contest": "C2",
+    "settlement": "S3"
+   },
+   "expect": {
+    "answer": "unchecked",
+    "rule": "RC-6",
+    "qualifiers": []
+   }
+  }
+ ]
+}
