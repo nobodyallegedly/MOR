@@ -298,6 +298,9 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 - *Arrived at (to check):* an envelope line wherever Terms name one: the what of the offer.
 - Then (10:36–10:38), he: "Curiosity… is a vow purely an agreement now?" The MOR lead: today an act type of Envelopes; by this weekend's logic an agreement whose envelope does not yet exist, the work's envelope later pointing to the same text; leaning that Envelopes drops the act type. He: "Yes, it is not an envelope. It’s agreement for a specific case. It’s a cMIP. But, we keep the contest, and we apply it to all agreements"
 - *Arrived at (to check):* a vow is not an envelope: it is an agreement for a specific case, built by a cMIP; Envelopes drops the vow act type in its rewrite. The contest stays in the core, as an act of Agreements, and applies to every agreement, not only to offers and vows; it is kept out of what left with §5.11.
+- **A Statement's kind** is the kind line above.
+- **A Statement's settlement.** The MOR lead leaned yes. He: "What’s the act chain here pls" The MOR lead laid it out: the text; the envelope; the Terms; the payment, naming the Terms; the yes, naming the Terms and, in `settlement`, the payment; the key delivery; and asked whether the chain line already shows it. He: "It needs to apply I suspect, because it’s how that act finds a text"
+- *Arrived at (to check):* the settlement needs no line of its own: it is part of the chain, shown by the common chain line, which is also how an act finds its text, indirectly.
 
 ## The previous stint, 20 to 26 November: what the simulation taught
 
