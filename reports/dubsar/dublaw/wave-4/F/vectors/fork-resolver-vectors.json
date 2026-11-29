@@ -1,0 +1,3488 @@
+{
+  "title": "Fork resolver, draft 1: vectors",
+  "built_on": "Agreements draft 26 (tagged hash c60cc43f559f675b24413ae6d6be08b32248c5218878af71a8522fbb8ef32a7d; commit 6b058a9a on PR 292), a draft, not a frozen core.",
+  "warning": [
+    "Agreements is not to be used bare. (draft 26, §0)",
+    "His words (29 November 2026): \"This version of agreements is not to be used bare. Big warning needs to be placed on it.\" and \"If agreements it's always a cMIP\""
+  ],
+  "no_bytes": "No bytes. Acts are written in draft 26's field names (§4.2, §4.3), not in encoding 3: its keys for the keepers' cMIP, the closing pointer and the price are open (encoding 3, open items 15, 14, 21). Act ids (T1, A-ben-T1, ...) stand for fingerprints; W-<id> stands for the Text act a body names, which no case holds or reads.",
+  "conventions": {
+    "identities": "ana, ben, carla, erin, dana: made-up test names, never real ones. signer is the field the core gives every act (§3.1).",
+    "positions": "a position in parties counts from 0.",
+    "cmip": "test:fork-resolver-d1 stands for this cMIP's fingerprint (stand-in: Development names a cMIP by its spec hash). Other cmip values beginning \"stand-in:\" are stand-ins, each in its own file under stand-ins/.",
+    "layer_below": "layer_below.prev is Envelopes' prev, a knot (5.13.1): stand-in, Envelopes.",
+    "facts": "answers of other sockets or layers a case assumes, each a stand-in: anchoring (the clock's layer), fillings (a K5 spot cMIP's answer), not_at_where (a K9 answer), lacks (cMIPs the verifier lacks), not_held (acts named and not held).",
+    "question": "fork, client, resolve, power, counts, ended, complete or terms; expected gives the answer word, a rule it names, and where it matters the qualifiers, the reason, the tips and the cMIP named."
+  },
+  "bases": {
+    "agreed": {
+      "note": "T1 complete: four known parties; a power of sort resolves, shape named, the resolver party 3 (erin); no ending condition (the default: every known party).",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T1",
+          "previous": null,
+          "powers": [
+            {
+              "sort": "resolves",
+              "socket": {
+                "cmip": "test:fork-resolver-d1",
+                "params": {
+                  "shape": "named",
+                  "forks": [
+                    "line",
+                    "endings",
+                    "completion"
+                  ],
+                  "resolver": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "A-ben-T1",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "A-carla-T1",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "A-erin-T1",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": null
+        }
+      ]
+    },
+    "endings": {
+      "note": "agreed, and two endings: T2 (a fourth keeper, say) and T3 (other words), each carrying a closing pointer to T1, each assented by every known party, neither naming the other. v38 1.7a in acts.",
+      "base": "agreed",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T2",
+          "previous": null,
+          "closing_pointer": [
+            "T1"
+          ]
+        },
+        {
+          "id": "A-ben-T2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T2",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "A-carla-T2",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T2",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "A-erin-T2",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T2",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "T3",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T3",
+          "previous": null,
+          "closing_pointer": [
+            "T1"
+          ]
+        },
+        {
+          "id": "A-ben-T3",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T3",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "A-carla-T3",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T3",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "A-erin-T3",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T3",
+          "kind": "assent",
+          "previous": null
+        }
+      ]
+    },
+    "resolved": {
+      "note": "endings, resolved by R1: erin, the named resolver, within T1, for T1 under T1, continuing T2.",
+      "base": "endings",
+      "acts": [
+        {
+          "id": "R1",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-erin-T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        }
+      ]
+    },
+    "k1": {
+      "note": "endings, the power of shape k_of_n, 1 of parties 0 and 1 (ana, ben).",
+      "base": "endings",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T1",
+          "previous": null,
+          "powers": [
+            {
+              "sort": "resolves",
+              "socket": {
+                "cmip": "test:fork-resolver-d1",
+                "params": {
+                  "shape": "k_of_n",
+                  "forks": [
+                    "endings"
+                  ],
+                  "among": [
+                    0,
+                    1
+                  ],
+                  "k": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "k2": {
+      "note": "endings, the power of shape k_of_n, 2 of parties 0, 1 and 2.",
+      "base": "endings",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T1",
+          "previous": null,
+          "powers": [
+            {
+              "sort": "resolves",
+              "socket": {
+                "cmip": "test:fork-resolver-d1",
+                "params": {
+                  "shape": "k_of_n",
+                  "forks": [
+                    "endings"
+                  ],
+                  "among": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "k": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "clock": {
+      "note": "endings, the power computed, first_anchored; T1 states a clock and is anchored (stand-in: anchoring).",
+      "base": "endings",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T1",
+          "previous": null,
+          "powers": [
+            {
+              "sort": "resolves",
+              "socket": {
+                "cmip": "test:fork-resolver-d1",
+                "params": {
+                  "shape": "computed",
+                  "forks": [
+                    "endings",
+                    "line"
+                  ],
+                  "rule": "first_anchored",
+                  "tie": "none"
+                }
+              }
+            }
+          ],
+          "clock": "clock:test-1"
+        }
+      ],
+      "facts": {
+        "anchoring": {
+          "T1": 1,
+          "T2": 10,
+          "T3": 12
+        }
+      }
+    },
+    "most": {
+      "note": "three known parties; ending condition stand-in k=2; the power computed, most_assents. T2 has the assents of ana, ben, carla; T3 of carla and ben.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T1",
+          "previous": null,
+          "condition": {
+            "cmip": "stand-in:ending-k-of-known",
+            "params": {
+              "k": 2
+            }
+          },
+          "powers": [
+            {
+              "sort": "resolves",
+              "socket": {
+                "cmip": "test:fork-resolver-d1",
+                "params": {
+                  "shape": "computed",
+                  "forks": [
+                    "endings",
+                    "line"
+                  ],
+                  "rule": "most_assents",
+                  "tie": "none"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "A-ben-T1",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "A-carla-T1",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T2",
+          "previous": null,
+          "closing_pointer": [
+            "T1"
+          ]
+        },
+        {
+          "id": "A-ben-T2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T2",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "A-carla-T2",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T2",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "T3",
+          "type": "Terms",
+          "signer": "carla",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T3",
+          "previous": null,
+          "closing_pointer": [
+            "T1"
+          ]
+        },
+        {
+          "id": "A-ben-T3",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T3",
+          "kind": "assent",
+          "previous": null
+        }
+      ]
+    },
+    "line": {
+      "note": "agreed, and ben's line in T1 forked: two contests K1 and K2, both naming his assent as previous.",
+      "base": "agreed",
+      "acts": [
+        {
+          "id": "K1",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "contest",
+          "previous": "A-ben-T1"
+        },
+        {
+          "id": "K2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "contest",
+          "previous": "A-ben-T1"
+        }
+      ]
+    },
+    "completion": {
+      "note": "Scenario 8.1 with a resolver: T1 (ana); carla, erin and ben assent; carla's counter signature names her assent and erin's; nothing orders it against ben's assent.",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T1",
+          "previous": null,
+          "powers": [
+            {
+              "sort": "resolves",
+              "socket": {
+                "cmip": "test:fork-resolver-d1",
+                "params": {
+                  "shape": "named",
+                  "forks": [
+                    "line",
+                    "endings",
+                    "completion"
+                  ],
+                  "resolver": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "A-carla-T1",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "A-erin-T1",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "A-ben-T1",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "CS",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T1",
+          "kind": "counter_signature",
+          "previous": "A-carla-T1",
+          "relies_on": [
+            "A-erin-T1"
+          ]
+        }
+      ]
+    },
+    "ended": {
+      "note": "agreed, ended by T2 alone (every known party assented), no fork.",
+      "base": "agreed",
+      "acts": [
+        {
+          "id": "T2",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T2",
+          "previous": null,
+          "closing_pointer": [
+            "T1"
+          ]
+        },
+        {
+          "id": "A-ben-T2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T2",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "A-carla-T2",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T2",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "A-erin-T2",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T2",
+          "kind": "assent",
+          "previous": null
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "F01",
+      "title": "Two endings, nothing ordering them: a fork",
+      "rules": [
+        "5.5.5",
+        "5.12.2"
+      ],
+      "steps": [
+        "v38 1.7a",
+        "v38 3.3"
+      ],
+      "base": "endings",
+      "question": {
+        "ask": "fork",
+        "agreement": "T1",
+        "class": "endings"
+      },
+      "expected": {
+        "answer": "fork",
+        "rule": "5.5.5",
+        "tips": [
+          "T2",
+          "T3"
+        ],
+        "qualifiers": [
+          "as shown"
+        ]
+      }
+    },
+    {
+      "id": "F02",
+      "title": "While it stands, T1 is not ended",
+      "rules": [
+        "5.5.5",
+        "5.12.3"
+      ],
+      "steps": [
+        "v38 1.7a"
+      ],
+      "base": "endings",
+      "question": {
+        "ask": "ended",
+        "agreement": "T1"
+      },
+      "expected": {
+        "answer": "fork",
+        "rule": "5.5.5",
+        "reason": "not ended"
+      }
+    },
+    {
+      "id": "F03",
+      "title": "A third pointer one party alone signs is no tip",
+      "rules": [
+        "5.5.5",
+        "5.5.2(e)"
+      ],
+      "steps": [
+        "v38 1.7a"
+      ],
+      "base": "endings",
+      "acts": [
+        {
+          "id": "T4",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T4",
+          "previous": null,
+          "closing_pointer": [
+            "T2"
+          ]
+        },
+        {
+          "id": "T5",
+          "type": "Terms",
+          "signer": "ben",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T5",
+          "previous": null,
+          "closing_pointer": [
+            "T1"
+          ]
+        }
+      ],
+      "question": {
+        "ask": "fork",
+        "agreement": "T1",
+        "class": "endings"
+      },
+      "expected": {
+        "answer": "fork",
+        "tips": [
+          "T2",
+          "T3"
+        ]
+      }
+    },
+    {
+      "id": "F04",
+      "title": "An act built on a tip counts for nothing while the fork stands",
+      "rules": [
+        "5.12.3"
+      ],
+      "steps": [
+        "v38 1.7a"
+      ],
+      "base": "endings",
+      "acts": [
+        {
+          "id": "T9",
+          "type": "Terms",
+          "signer": "dana",
+          "parties": [
+            {
+              "signer": "dana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T9",
+          "previous": null,
+          "relies_on": [
+            "T3"
+          ]
+        }
+      ],
+      "question": {
+        "ask": "counts",
+        "act": "T9"
+      },
+      "expected": {
+        "answer": "fork",
+        "rule": "5.12.3"
+      }
+    },
+    {
+      "id": "F05",
+      "title": "The named resolver's resolve: the power's check",
+      "rules": [
+        "5.12.5"
+      ],
+      "steps": [
+        "v38 1.7a",
+        "v38 3.3"
+      ],
+      "base": "resolved",
+      "question": {
+        "ask": "power",
+        "act": "R1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "FR-5",
+        "names": "fork resolver, draft 1"
+      }
+    },
+    {
+      "id": "F06",
+      "title": "The named resolver's resolve resolves",
+      "rules": [
+        "5.12.4",
+        "5.12.5"
+      ],
+      "steps": [
+        "v38 1.7a",
+        "v38 3.3"
+      ],
+      "base": "resolved",
+      "question": {
+        "ask": "resolve",
+        "act": "R1"
+      },
+      "expected": {
+        "answer": "shown",
+        "rule": "5.12.4"
+      }
+    },
+    {
+      "id": "F07",
+      "title": "Once resolved, T2's pointer ends T1",
+      "rules": [
+        "5.12.4",
+        "5.5.2(e)"
+      ],
+      "steps": [
+        "v38 1.7a"
+      ],
+      "base": "resolved",
+      "question": {
+        "ask": "ended",
+        "agreement": "T1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "5.5.2(e)",
+        "by": "by default",
+        "qualifiers": [
+          "as shown"
+        ]
+      }
+    },
+    {
+      "id": "F08",
+      "title": "A stranger who relied on T3, set aside, keeps it, disputed",
+      "rules": [
+        "5.12.6"
+      ],
+      "steps": [
+        "v38 1.7a"
+      ],
+      "base": "resolved",
+      "acts": [
+        {
+          "id": "T9",
+          "type": "Terms",
+          "signer": "dana",
+          "parties": [
+            {
+              "signer": "dana"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T9",
+          "previous": null,
+          "relies_on": [
+            "T3"
+          ]
+        }
+      ],
+      "question": {
+        "ask": "counts",
+        "act": "T9"
+      },
+      "expected": {
+        "answer": "shown",
+        "rule": "5.12.6",
+        "qualifiers": [
+          "disputed"
+        ]
+      }
+    },
+    {
+      "id": "F09",
+      "title": "One who signed T3's ending is not protected for what they built on it (lean: the ending's signatures are acts of the branch)",
+      "rules": [
+        "5.12.6"
+      ],
+      "steps": [],
+      "base": "resolved",
+      "acts": [
+        {
+          "id": "T8",
+          "type": "Terms",
+          "signer": "ben",
+          "parties": [
+            {
+              "signer": "ben"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T8",
+          "previous": null,
+          "relies_on": [
+            "T3"
+          ]
+        }
+      ],
+      "question": {
+        "ask": "counts",
+        "act": "T8"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.12.6",
+        "reason": "signed that branch"
+      }
+    },
+    {
+      "id": "F10",
+      "title": "A resolve signed by another than the resolver: the power's check",
+      "rules": [
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "endings",
+      "acts": [
+        {
+          "id": "R1",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-carla-T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "R1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "FR-5",
+        "names": "fork resolver, draft 1"
+      }
+    },
+    {
+      "id": "F11",
+      "title": "The same resolve resolves nothing",
+      "rules": [
+        "5.12.4"
+      ],
+      "steps": [],
+      "base": "endings",
+      "acts": [
+        {
+          "id": "R1",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-carla-T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "R1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.12.4",
+        "reason": "not signed as this rule asks"
+      }
+    },
+    {
+      "id": "F12",
+      "title": "A resolve naming one tip and a hash nobody holds settles nothing",
+      "rules": [
+        "5.12.4"
+      ],
+      "steps": [
+        "v38 1.7a"
+      ],
+      "base": "endings",
+      "acts": [
+        {
+          "id": "R1",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-erin-T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "H-unheld"
+          ],
+          "continues": "T2"
+        }
+      ],
+      "facts": {
+        "not_held": [
+          "H-unheld"
+        ]
+      },
+      "question": {
+        "ask": "resolve",
+        "act": "R1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.12.4",
+        "reason": "not naming every tip"
+      }
+    },
+    {
+      "id": "F13",
+      "title": "A resolve naming both tips and one more act, not held, resolves (it MAY name more)",
+      "rules": [
+        "5.12.4"
+      ],
+      "steps": [
+        "v38 1.7a"
+      ],
+      "base": "endings",
+      "acts": [
+        {
+          "id": "R1",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-erin-T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3",
+            "H-unheld"
+          ],
+          "continues": "T2"
+        }
+      ],
+      "facts": {
+        "not_held": [
+          "H-unheld"
+        ]
+      },
+      "question": {
+        "ask": "resolve",
+        "act": "R1"
+      },
+      "expected": {
+        "answer": "shown",
+        "rule": "5.12.4"
+      }
+    },
+    {
+      "id": "F14",
+      "title": "No power to resolve: the fork stands",
+      "rules": [
+        "5.12.4"
+      ],
+      "steps": [],
+      "base": "resolved",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T1",
+          "previous": null
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "R1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.12.4",
+        "reason": "no power to resolve"
+      }
+    },
+    {
+      "id": "F15",
+      "title": "A resolve with no for and no under: the power's check",
+      "rules": [
+        "5.12.5",
+        "5.6.3"
+      ],
+      "steps": [],
+      "base": "endings",
+      "acts": [
+        {
+          "id": "R1",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-erin-T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "R1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "FR-4",
+        "names": "fork resolver, draft 1"
+      }
+    },
+    {
+      "id": "F16",
+      "title": "A resolve made in its signer's own name resolves nothing",
+      "rules": [
+        "5.6.3",
+        "5.12.4"
+      ],
+      "steps": [],
+      "base": "endings",
+      "acts": [
+        {
+          "id": "R1",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-erin-T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "R1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.6.3"
+      }
+    },
+    {
+      "id": "F17",
+      "title": "Two resolves continuing different tips are a fork",
+      "rules": [
+        "5.12.8"
+      ],
+      "steps": [
+        "v38 3.7o"
+      ],
+      "base": "k1",
+      "acts": [
+        {
+          "id": "Ra",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        },
+        {
+          "id": "Rb",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-ben-T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T3"
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "Ra"
+      },
+      "expected": {
+        "answer": "fork",
+        "rule": "5.12.8",
+        "tips": [
+          "Ra",
+          "Rb"
+        ]
+      }
+    },
+    {
+      "id": "F18",
+      "title": "While they stand, every tip stays stopped",
+      "rules": [
+        "5.12.8",
+        "5.12.3"
+      ],
+      "steps": [],
+      "base": "k1",
+      "acts": [
+        {
+          "id": "Ra",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        },
+        {
+          "id": "Rb",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-ben-T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T3"
+        }
+      ],
+      "question": {
+        "ask": "ended",
+        "agreement": "T1"
+      },
+      "expected": {
+        "answer": "fork",
+        "rule": "5.12.3"
+      }
+    },
+    {
+      "id": "F19",
+      "title": "A resolve of the two resolves, under the same power",
+      "rules": [
+        "5.12.8"
+      ],
+      "steps": [],
+      "base": "k1",
+      "acts": [
+        {
+          "id": "Ra",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        },
+        {
+          "id": "Rb",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-ben-T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T3"
+        },
+        {
+          "id": "Rc",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "Ra",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "Ra",
+            "Rb"
+          ],
+          "continues": "Ra"
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "Rc"
+      },
+      "expected": {
+        "answer": "shown",
+        "rule": "5.12.8"
+      }
+    },
+    {
+      "id": "F20",
+      "title": "Then T2 ends T1",
+      "rules": [
+        "5.12.8",
+        "5.12.4"
+      ],
+      "steps": [],
+      "base": "k1",
+      "acts": [
+        {
+          "id": "Ra",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        },
+        {
+          "id": "Rb",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-ben-T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T3"
+        },
+        {
+          "id": "Rc",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "Ra",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "Ra",
+            "Rb"
+          ],
+          "continues": "Ra"
+        }
+      ],
+      "question": {
+        "ask": "ended",
+        "agreement": "T1"
+      },
+      "expected": {
+        "answer": "valid",
+        "by": "by default"
+      }
+    },
+    {
+      "id": "F21",
+      "title": "Two resolves continuing the same tip are no fork",
+      "rules": [
+        "5.12.8"
+      ],
+      "steps": [],
+      "base": "k1",
+      "acts": [
+        {
+          "id": "Ra",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        },
+        {
+          "id": "Rb",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-ben-T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "Rb"
+      },
+      "expected": {
+        "answer": "shown",
+        "rule": "5.12.4"
+      }
+    },
+    {
+      "id": "F22",
+      "title": "A second resolve shown after the first, continuing the other tip: nothing to resolve (INFERRED: 5.12.8 is silent on order)",
+      "rules": [
+        "5.12.8"
+      ],
+      "steps": [
+        "v38 1.7a"
+      ],
+      "base": "k1",
+      "acts": [
+        {
+          "id": "Ra",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        },
+        {
+          "id": "Rb",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-ben-T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T3",
+          "relies_on": [
+            "Ra"
+          ]
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "Rb"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.12.8",
+        "reason": "nothing to resolve"
+      }
+    },
+    {
+      "id": "F23",
+      "title": "One of the two signatures k of n needs: not valid, as shown",
+      "rules": [
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "k2",
+      "acts": [
+        {
+          "id": "Ra",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "Ra"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "FR-6",
+        "qualifiers": [
+          "as shown"
+        ],
+        "names": "fork resolver, draft 1"
+      }
+    },
+    {
+      "id": "F24",
+      "title": "With one signature the resolve is not shown",
+      "rules": [
+        "5.12.4"
+      ],
+      "steps": [],
+      "base": "k2",
+      "acts": [
+        {
+          "id": "Ra",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "Ra"
+      },
+      "expected": {
+        "answer": "not shown",
+        "reason": "not signed as this rule asks"
+      }
+    },
+    {
+      "id": "F25",
+      "title": "Two matched resolves from parties 0 and 1: valid",
+      "rules": [
+        "5.12.5",
+        "5.1.2"
+      ],
+      "steps": [],
+      "base": "k2",
+      "acts": [
+        {
+          "id": "Ra",
+          "type": "Statement",
+          "signer": "ana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        },
+        {
+          "id": "Rb",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-ben-T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "Ra"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "FR-6",
+        "qualifiers": [
+          "as shown"
+        ],
+        "names": "fork resolver, draft 1"
+      }
+    },
+    {
+      "id": "F26",
+      "title": "A resolve by one not among the n",
+      "rules": [
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "k2",
+      "acts": [
+        {
+          "id": "Re",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-erin-T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "Re"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "FR-6",
+        "reason": "not among"
+      }
+    },
+    {
+      "id": "F27",
+      "title": "Computed, first anchored: the resolve continuing T2 (anchored first), signed by anyone",
+      "rules": [
+        "5.12.5",
+        "5.8.5"
+      ],
+      "steps": [],
+      "base": "clock",
+      "acts": [
+        {
+          "id": "Rd",
+          "type": "Statement",
+          "signer": "dana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": null,
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "Rd"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "FR-7",
+        "qualifiers": [
+          "per clock"
+        ],
+        "names": "fork resolver, draft 1"
+      }
+    },
+    {
+      "id": "F28",
+      "title": "Computed, first anchored: a resolve continuing T3",
+      "rules": [
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "clock",
+      "acts": [
+        {
+          "id": "Rd",
+          "type": "Statement",
+          "signer": "dana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": null,
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T3"
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "Rd"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "FR-7",
+        "qualifiers": [
+          "per clock"
+        ]
+      }
+    },
+    {
+      "id": "F29",
+      "title": "Computed, first anchored: T3's anchoring not held",
+      "rules": [
+        "5.12.5",
+        "5.8.5"
+      ],
+      "steps": [],
+      "base": "clock",
+      "acts": [
+        {
+          "id": "Rd",
+          "type": "Statement",
+          "signer": "dana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": null,
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        }
+      ],
+      "facts": {
+        "anchoring": {
+          "T3": null
+        }
+      },
+      "question": {
+        "ask": "power",
+        "act": "Rd"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "FR-7"
+      }
+    },
+    {
+      "id": "F30",
+      "title": "Terms naming first_anchored and no clock are invalid",
+      "rules": [
+        "5.8.6"
+      ],
+      "steps": [],
+      "base": "endings",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T1",
+          "previous": null,
+          "powers": [
+            {
+              "sort": "resolves",
+              "socket": {
+                "cmip": "test:fork-resolver-d1",
+                "params": {
+                  "shape": "computed",
+                  "forks": [
+                    "endings"
+                  ],
+                  "rule": "first_anchored",
+                  "tie": "none"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "question": {
+        "ask": "terms",
+        "agreement": "T1"
+      },
+      "expected": {
+        "answer": "invalid",
+        "rule": "5.8.6"
+      }
+    },
+    {
+      "id": "F31",
+      "title": "Terms stating a clock, not yet anchored: nothing counts under them, so no resolve under their power",
+      "rules": [
+        "5.8.5",
+        "5.6.1(b)"
+      ],
+      "steps": [],
+      "base": "clock",
+      "acts": [
+        {
+          "id": "Rd",
+          "type": "Statement",
+          "signer": "dana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": null,
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2"
+        }
+      ],
+      "facts": {
+        "anchoring": {
+          "T1": null
+        }
+      },
+      "question": {
+        "ask": "resolve",
+        "act": "Rd"
+      },
+      "expected": {
+        "answer": "not shown",
+        "reason": "not yet anchored"
+      }
+    },
+    {
+      "id": "F32",
+      "title": "Computed, most assents, from the acts the resolve names",
+      "rules": [
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "most",
+      "acts": [
+        {
+          "id": "Rm",
+          "type": "Statement",
+          "signer": "dana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": null,
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2",
+          "relies_on": [
+            "A-ben-T2",
+            "A-carla-T2",
+            "A-ben-T3"
+          ]
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "Rm"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "FR-8",
+        "names": "fork resolver, draft 1"
+      }
+    },
+    {
+      "id": "F33",
+      "title": "Computed, most assents: naming fewer acts, a tie, and no tip computed",
+      "rules": [
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "most",
+      "acts": [
+        {
+          "id": "Rm",
+          "type": "Statement",
+          "signer": "dana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": null,
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2",
+          "relies_on": [
+            "A-ben-T2",
+            "A-ben-T3"
+          ]
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "Rm"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "FR-9",
+        "reason": "a tie"
+      }
+    },
+    {
+      "id": "F34",
+      "title": "The same tie, broken by the lowest id as the parameters say",
+      "rules": [
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "most",
+      "acts": [
+        {
+          "id": "Rm",
+          "type": "Statement",
+          "signer": "dana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": null,
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "T2",
+            "T3"
+          ],
+          "continues": "T2",
+          "relies_on": [
+            "A-ben-T2",
+            "A-ben-T3"
+          ]
+        },
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T1",
+          "previous": null,
+          "condition": {
+            "cmip": "stand-in:ending-k-of-known",
+            "params": {
+              "k": 2
+            }
+          },
+          "powers": [
+            {
+              "sort": "resolves",
+              "socket": {
+                "cmip": "test:fork-resolver-d1",
+                "params": {
+                  "shape": "computed",
+                  "forks": [
+                    "endings",
+                    "line"
+                  ],
+                  "rule": "most_assents",
+                  "tie": "lowest_id"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "Rm"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "FR-8"
+      }
+    },
+    {
+      "id": "F35",
+      "title": "Computed, most assents, asked of a line fork",
+      "rules": [
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "most",
+      "acts": [
+        {
+          "id": "K1",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "contest",
+          "previous": "A-ben-T1"
+        },
+        {
+          "id": "K2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "contest",
+          "previous": "A-ben-T1"
+        },
+        {
+          "id": "Rk",
+          "type": "Statement",
+          "signer": "dana",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": null,
+          "for": "ben",
+          "under": "T1",
+          "resolves": [
+            "K1",
+            "K2"
+          ],
+          "continues": "K1"
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "Rk"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "FR-8",
+        "reason": "two endings only"
+      }
+    },
+    {
+      "id": "F36",
+      "title": "Ben's line forked",
+      "rules": [
+        "5.7.2",
+        "5.12.2"
+      ],
+      "steps": [],
+      "base": "line",
+      "question": {
+        "ask": "fork",
+        "agreement": "T1",
+        "class": "line",
+        "signer": "ben"
+      },
+      "expected": {
+        "answer": "fork",
+        "rule": "5.7.2",
+        "tips": [
+          "K1",
+          "K2"
+        ]
+      }
+    },
+    {
+      "id": "F37",
+      "title": "Ben resolves his own line",
+      "rules": [
+        "5.12.4"
+      ],
+      "steps": [],
+      "base": "line",
+      "acts": [
+        {
+          "id": "RB",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-ben-T1",
+          "resolves": [
+            "K1",
+            "K2"
+          ],
+          "continues": "K1"
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "RB"
+      },
+      "expected": {
+        "answer": "shown",
+        "rule": "5.12.4"
+      }
+    },
+    {
+      "id": "F38",
+      "title": "Ben's resolve naming one tip is a third tip",
+      "rules": [
+        "5.12.4"
+      ],
+      "steps": [],
+      "base": "line",
+      "acts": [
+        {
+          "id": "RB",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-ben-T1",
+          "resolves": [
+            "K1"
+          ],
+          "continues": "K1"
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "RB"
+      },
+      "expected": {
+        "answer": "fork",
+        "rule": "5.12.4",
+        "tips": [
+          "K1",
+          "K2",
+          "RB"
+        ]
+      }
+    },
+    {
+      "id": "F39",
+      "title": "Erin resolves ben's line under the power ben gave in T1: the power's check",
+      "rules": [
+        "5.12.5",
+        "5.6.1(b)"
+      ],
+      "steps": [],
+      "base": "line",
+      "acts": [
+        {
+          "id": "RE",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-erin-T1",
+          "for": "ben",
+          "under": "T1",
+          "resolves": [
+            "K1",
+            "K2"
+          ],
+          "continues": "K2"
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "RE"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "FR-5",
+        "names": "fork resolver, draft 1"
+      }
+    },
+    {
+      "id": "F40",
+      "title": "And it resolves, standing in erin's line",
+      "rules": [
+        "5.12.4",
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "line",
+      "acts": [
+        {
+          "id": "RE",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-erin-T1",
+          "for": "ben",
+          "under": "T1",
+          "resolves": [
+            "K1",
+            "K2"
+          ],
+          "continues": "K2"
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "RE"
+      },
+      "expected": {
+        "answer": "shown",
+        "rule": "5.12.4"
+      }
+    },
+    {
+      "id": "F41",
+      "title": "Erin's resolve naming ben's shared act as its previous is invalid",
+      "rules": [
+        "5.7.1",
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "line",
+      "acts": [
+        {
+          "id": "RE",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-ben-T1",
+          "for": "ben",
+          "under": "T1",
+          "resolves": [
+            "K1",
+            "K2"
+          ],
+          "continues": "K2"
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "RE"
+      },
+      "expected": {
+        "answer": "invalid",
+        "rule": "5.7.1"
+      }
+    },
+    {
+      "id": "F42",
+      "title": "A filling's holder gave no power: erin cannot resolve dana's line",
+      "rules": [
+        "5.6.1(b)",
+        "5.10.7"
+      ],
+      "steps": [],
+      "base": "agreed",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            },
+            {
+              "role": {
+                "cmip": "stand-in:buyer-spot",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T1",
+          "previous": null,
+          "powers": [
+            {
+              "sort": "resolves",
+              "socket": {
+                "cmip": "test:fork-resolver-d1",
+                "params": {
+                  "shape": "named",
+                  "forks": [
+                    "line",
+                    "endings",
+                    "completion"
+                  ],
+                  "resolver": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "A-dana-T1",
+          "type": "Statement",
+          "signer": "dana",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "KD1",
+          "type": "Statement",
+          "signer": "dana",
+          "terms": "T1",
+          "kind": "contest",
+          "previous": "A-dana-T1"
+        },
+        {
+          "id": "KD2",
+          "type": "Statement",
+          "signer": "dana",
+          "terms": "T1",
+          "kind": "contest",
+          "previous": "A-dana-T1"
+        },
+        {
+          "id": "RD",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-erin-T1",
+          "for": "dana",
+          "under": "T1",
+          "resolves": [
+            "KD1",
+            "KD2"
+          ],
+          "continues": "KD1"
+        }
+      ],
+      "facts": {
+        "fillings": {
+          "dana": "T1"
+        }
+      },
+      "question": {
+        "ask": "resolve",
+        "act": "RD"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.6.1(b)",
+        "reason": "fills an unknown party"
+      }
+    },
+    {
+      "id": "F43",
+      "title": "Ben's two assents, both naming no previous: a fork with no shared act",
+      "rules": [
+        "5.7.2",
+        "5.12.2"
+      ],
+      "steps": [],
+      "base": "agreed",
+      "acts": [
+        {
+          "id": "A2-ben-T1",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": null
+        }
+      ],
+      "question": {
+        "ask": "fork",
+        "agreement": "T1",
+        "class": "line",
+        "signer": "ben"
+      },
+      "expected": {
+        "answer": "fork",
+        "tips": [
+          "A-ben-T1",
+          "A2-ben-T1"
+        ]
+      }
+    },
+    {
+      "id": "F44",
+      "title": "While they stand, T1 is not complete",
+      "rules": [
+        "5.7.2",
+        "5.4.1"
+      ],
+      "steps": [],
+      "base": "agreed",
+      "acts": [
+        {
+          "id": "A2-ben-T1",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": null
+        }
+      ],
+      "question": {
+        "ask": "complete",
+        "agreement": "T1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.4.1",
+        "reason": "forked line",
+        "by": "by default"
+      }
+    },
+    {
+      "id": "F45",
+      "title": "Ben's resolve naming no previous resolves them",
+      "rules": [
+        "5.12.4"
+      ],
+      "steps": [],
+      "base": "agreed",
+      "acts": [
+        {
+          "id": "A2-ben-T1",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "RB",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": null,
+          "resolves": [
+            "A-ben-T1",
+            "A2-ben-T1"
+          ],
+          "continues": "A-ben-T1"
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "RB"
+      },
+      "expected": {
+        "answer": "shown",
+        "rule": "5.12.4"
+      }
+    },
+    {
+      "id": "F46",
+      "title": "Under the power, erin cannot resolve ben's forked assents: the power rests on them",
+      "rules": [
+        "5.6.1(b)",
+        "5.12.5",
+        "5.7.2"
+      ],
+      "steps": [],
+      "base": "agreed",
+      "acts": [
+        {
+          "id": "A2-ben-T1",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "assent",
+          "previous": null
+        },
+        {
+          "id": "RE",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-erin-T1",
+          "for": "ben",
+          "under": "T1",
+          "resolves": [
+            "A-ben-T1",
+            "A2-ben-T1"
+          ],
+          "continues": "A-ben-T1"
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "RE"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.6.1(b)",
+        "reason": "in the fork"
+      }
+    },
+    {
+      "id": "F47",
+      "title": "A power for one line only (lines_of) asked of another",
+      "rules": [
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "agreed",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T1",
+          "previous": null,
+          "powers": [
+            {
+              "sort": "resolves",
+              "socket": {
+                "cmip": "test:fork-resolver-d1",
+                "params": {
+                  "shape": "named",
+                  "forks": [
+                    "line"
+                  ],
+                  "resolver": 3,
+                  "lines_of": [
+                    1
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "KC1",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T1",
+          "kind": "contest",
+          "previous": "A-carla-T1"
+        },
+        {
+          "id": "KC2",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T1",
+          "kind": "contest",
+          "previous": "A-carla-T1"
+        },
+        {
+          "id": "RE",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-erin-T1",
+          "for": "carla",
+          "under": "T1",
+          "resolves": [
+            "KC1",
+            "KC2"
+          ],
+          "continues": "KC1"
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "RE"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "FR-3"
+      }
+    },
+    {
+      "id": "F48",
+      "title": "The completion against carla's counter signature: a fork",
+      "rules": [
+        "5.4.5",
+        "5.12.2"
+      ],
+      "steps": [],
+      "base": "completion",
+      "question": {
+        "ask": "fork",
+        "agreement": "T1",
+        "class": "completion"
+      },
+      "expected": {
+        "answer": "fork",
+        "rule": "5.4.5",
+        "tips": [
+          "CS",
+          "A-ben-T1"
+        ]
+      }
+    },
+    {
+      "id": "F49",
+      "title": "T1 is not complete while it stands",
+      "rules": [
+        "5.4.5",
+        "5.4.1"
+      ],
+      "steps": [],
+      "base": "completion",
+      "question": {
+        "ask": "complete",
+        "agreement": "T1"
+      },
+      "expected": {
+        "answer": "fork",
+        "rule": "5.4.5"
+      }
+    },
+    {
+      "id": "F50",
+      "title": "The resolver's check passes on its own terms",
+      "rules": [
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "completion",
+      "acts": [
+        {
+          "id": "RX",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-erin-T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "CS",
+            "A-ben-T1"
+          ],
+          "continues": "A-ben-T1"
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "RX"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "FR-5",
+        "names": "fork resolver, draft 1"
+      }
+    },
+    {
+      "id": "F51",
+      "title": "BREAKING: yet the resolve cannot resolve: the power is in Terms that are not complete",
+      "rules": [
+        "5.4.5",
+        "5.12.4",
+        "5.6.1(b)",
+        "5.1.2"
+      ],
+      "steps": [],
+      "base": "completion",
+      "acts": [
+        {
+          "id": "RX",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-erin-T1",
+          "for": "T1",
+          "under": "T1",
+          "resolves": [
+            "CS",
+            "A-ben-T1"
+          ],
+          "continues": "A-ben-T1"
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "RX"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.6.1(b)",
+        "reason": "not complete"
+      }
+    },
+    {
+      "id": "F52",
+      "title": "Ben's line in T2 forks after the ending: the ending stands",
+      "rules": [
+        "5.12.3"
+      ],
+      "steps": [],
+      "base": "ended",
+      "acts": [
+        {
+          "id": "X1",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T2",
+          "kind": "contest",
+          "previous": null,
+          "relies_on": [
+            "T2",
+            "A-ben-T2",
+            "A-carla-T2",
+            "A-erin-T2"
+          ]
+        }
+      ],
+      "question": {
+        "ask": "ended",
+        "agreement": "T1"
+      },
+      "expected": {
+        "answer": "valid",
+        "rule": "5.5.2(e)",
+        "by": "by default"
+      }
+    },
+    {
+      "id": "F53",
+      "title": "That fork is ben's, in his line",
+      "rules": [
+        "5.12.3",
+        "5.7.2"
+      ],
+      "steps": [],
+      "base": "ended",
+      "acts": [
+        {
+          "id": "X1",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T2",
+          "kind": "contest",
+          "previous": null,
+          "relies_on": [
+            "T2",
+            "A-ben-T2",
+            "A-carla-T2",
+            "A-erin-T2"
+          ]
+        }
+      ],
+      "question": {
+        "ask": "fork",
+        "agreement": "T2",
+        "class": "line",
+        "signer": "ben"
+      },
+      "expected": {
+        "answer": "fork",
+        "rule": "5.7.2",
+        "tips": [
+          "A-ben-T2",
+          "X1"
+        ]
+      }
+    },
+    {
+      "id": "F54",
+      "title": "A competing act not shown after the ending: T1 not shown as ended",
+      "rules": [
+        "5.12.3"
+      ],
+      "steps": [],
+      "base": "ended",
+      "acts": [
+        {
+          "id": "X1",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T2",
+          "kind": "contest",
+          "previous": null,
+          "relies_on": []
+        }
+      ],
+      "question": {
+        "ask": "ended",
+        "agreement": "T1"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.12.3",
+        "reason": "a line whose act it counts forked"
+      }
+    },
+    {
+      "id": "F55",
+      "title": "A resolve under T1's power, made after T1 ended, does not count",
+      "rules": [
+        "5.6.4",
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "ended",
+      "acts": [
+        {
+          "id": "K1",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "contest",
+          "previous": "A-ben-T1",
+          "relies_on": [
+            "T2",
+            "A-ben-T2",
+            "A-carla-T2",
+            "A-erin-T2"
+          ]
+        },
+        {
+          "id": "K2",
+          "type": "Statement",
+          "signer": "ben",
+          "terms": "T1",
+          "kind": "contest",
+          "previous": "A-ben-T1",
+          "relies_on": [
+            "T2",
+            "A-ben-T2",
+            "A-carla-T2",
+            "A-erin-T2"
+          ]
+        },
+        {
+          "id": "RE",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "resolve",
+          "previous": "A-erin-T1",
+          "for": "ben",
+          "under": "T1",
+          "resolves": [
+            "K1",
+            "K2"
+          ],
+          "continues": "K1"
+        }
+      ],
+      "question": {
+        "ask": "resolve",
+        "act": "RE"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.6.4"
+      }
+    },
+    {
+      "id": "F56",
+      "title": "The order of the two endings needs an act named and not held",
+      "rules": [
+        "5.13.3",
+        "5.5.5"
+      ],
+      "steps": [],
+      "base": "endings",
+      "acts": [
+        {
+          "id": "T3",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T3",
+          "previous": null,
+          "closing_pointer": [
+            "T1"
+          ],
+          "relies_on": [
+            "U1"
+          ]
+        }
+      ],
+      "facts": {
+        "not_held": [
+          "U1"
+        ]
+      },
+      "question": {
+        "ask": "fork",
+        "agreement": "T1",
+        "class": "endings"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "5.13.3"
+      }
+    },
+    {
+      "id": "F57",
+      "title": "The verifier lacks the resolver cMIP",
+      "rules": [
+        "§6",
+        "§3.6"
+      ],
+      "steps": [],
+      "base": "resolved",
+      "facts": {
+        "lacks": [
+          "test:fork-resolver-d1"
+        ]
+      },
+      "question": {
+        "ask": "power",
+        "act": "R1"
+      },
+      "expected": {
+        "answer": "unchecked",
+        "rule": "§6"
+      }
+    },
+    {
+      "id": "F58",
+      "title": "Lacking it, whether T1 is ended is unchecked",
+      "rules": [
+        "§6",
+        "5.5.2(g)"
+      ],
+      "steps": [],
+      "base": "resolved",
+      "facts": {
+        "lacks": [
+          "test:fork-resolver-d1"
+        ]
+      },
+      "question": {
+        "ask": "ended",
+        "agreement": "T1"
+      },
+      "expected": {
+        "answer": "unchecked"
+      }
+    },
+    {
+      "id": "F59",
+      "title": "An ending not at the stated where makes no fork",
+      "rules": [
+        "5.8.2",
+        "5.5.5"
+      ],
+      "steps": [],
+      "base": "endings",
+      "facts": {
+        "not_at_where": [
+          "T3"
+        ]
+      },
+      "question": {
+        "ask": "fork",
+        "agreement": "T1",
+        "class": "endings"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.5.5",
+        "reason": "no fork shown"
+      }
+    },
+    {
+      "id": "F60",
+      "title": "The client's duty: the fork shown unresolved",
+      "rules": [
+        "5.12.9"
+      ],
+      "steps": [
+        "v38 1.7a"
+      ],
+      "base": "endings",
+      "question": {
+        "ask": "client",
+        "agreement": "T1",
+        "class": "endings"
+      },
+      "expected": {
+        "answer": "fork",
+        "tips": [
+          "T2",
+          "T3"
+        ]
+      }
+    },
+    {
+      "id": "F61",
+      "title": "The power asked of a Statement of another kind",
+      "rules": [
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "endings",
+      "acts": [
+        {
+          "id": "Q1",
+          "type": "Statement",
+          "signer": "erin",
+          "terms": "T1",
+          "kind": "contest",
+          "previous": "A-erin-T1",
+          "for": "T1",
+          "under": "T1"
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "Q1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "FR-1"
+      }
+    },
+    {
+      "id": "F62",
+      "title": "A power for line forks only, asked of two endings",
+      "rules": [
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "resolved",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T1",
+          "previous": null,
+          "powers": [
+            {
+              "sort": "resolves",
+              "socket": {
+                "cmip": "test:fork-resolver-d1",
+                "params": {
+                  "shape": "named",
+                  "forks": [
+                    "line"
+                  ],
+                  "resolver": 3
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "R1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "FR-2"
+      }
+    },
+    {
+      "id": "F63",
+      "title": "The resolver's position holds a role, not a signer",
+      "rules": [
+        "5.12.5"
+      ],
+      "steps": [],
+      "base": "resolved",
+      "acts": [
+        {
+          "id": "T1",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            },
+            {
+              "role": {
+                "cmip": "stand-in:buyer-spot",
+                "params": {}
+              }
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T1",
+          "previous": null,
+          "powers": [
+            {
+              "sort": "resolves",
+              "socket": {
+                "cmip": "test:fork-resolver-d1",
+                "params": {
+                  "shape": "named",
+                  "forks": [
+                    "line",
+                    "endings",
+                    "completion"
+                  ],
+                  "resolver": 4
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "question": {
+        "ask": "power",
+        "act": "R1"
+      },
+      "expected": {
+        "answer": "not valid",
+        "rule": "FR-5",
+        "reason": "holds no signer"
+      }
+    },
+    {
+      "id": "F64",
+      "title": "v38 3.3, recorded one after the other: the second names the first's acts, no fork",
+      "rules": [
+        "5.5.5",
+        "5.13.3"
+      ],
+      "steps": [
+        "v38 3.3"
+      ],
+      "base": "endings",
+      "acts": [
+        {
+          "id": "T3",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T3",
+          "previous": null,
+          "closing_pointer": [
+            "T1"
+          ],
+          "relies_on": [
+            "A-ben-T2",
+            "A-carla-T2",
+            "A-erin-T2"
+          ],
+          "layer_below": {
+            "prev": "T2"
+          }
+        }
+      ],
+      "question": {
+        "ask": "fork",
+        "agreement": "T1",
+        "class": "endings"
+      },
+      "expected": {
+        "answer": "not shown",
+        "rule": "5.5.5",
+        "reason": "one ending is shown after the other"
+      }
+    },
+    {
+      "id": "F65",
+      "title": "v38 3.3: and the first ends T1",
+      "rules": [
+        "5.5.5"
+      ],
+      "steps": [
+        "v38 3.3"
+      ],
+      "base": "endings",
+      "acts": [
+        {
+          "id": "T3",
+          "type": "Terms",
+          "signer": "ana",
+          "parties": [
+            {
+              "signer": "ana"
+            },
+            {
+              "signer": "ben"
+            },
+            {
+              "signer": "carla"
+            },
+            {
+              "signer": "erin"
+            }
+          ],
+          "authors": [
+            0
+          ],
+          "body": "W-T3",
+          "previous": null,
+          "closing_pointer": [
+            "T1"
+          ],
+          "relies_on": [
+            "A-ben-T2",
+            "A-carla-T2",
+            "A-erin-T2"
+          ],
+          "layer_below": {
+            "prev": "T2"
+          }
+        }
+      ],
+      "question": {
+        "ask": "ended",
+        "agreement": "T1"
+      },
+      "expected": {
+        "answer": "valid",
+        "by": "by default"
+      }
+    },
+    {
+      "id": "F66",
+      "title": "v38 3.7o, \"an act after both\", where it names both: counts for nothing while the fork stands",
+      "rules": [
+        "5.12.3"
+      ],
+      "steps": [
+        "v38 3.7o"
+      ],
+      "base": "endings",
+      "acts": [
+        {
+          "id": "Y1",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T1",
+          "kind": "contest",
+          "previous": "A-carla-T1",
+          "relies_on": [
+            "T2",
+            "T3"
+          ]
+        }
+      ],
+      "question": {
+        "ask": "counts",
+        "act": "Y1"
+      },
+      "expected": {
+        "answer": "fork",
+        "rule": "5.12.3"
+      }
+    },
+    {
+      "id": "F67",
+      "title": "v38 3.7o, an act within T1 naming neither tip: counts under T1",
+      "rules": [
+        "5.12.3"
+      ],
+      "steps": [
+        "v38 3.7o"
+      ],
+      "base": "endings",
+      "acts": [
+        {
+          "id": "Y1",
+          "type": "Statement",
+          "signer": "carla",
+          "terms": "T1",
+          "kind": "contest",
+          "previous": "A-carla-T1"
+        }
+      ],
+      "question": {
+        "ask": "counts",
+        "act": "Y1"
+      },
+      "expected": {
+        "answer": "shown",
+        "rule": "5.12.3"
+      }
+    }
+  ]
+}
