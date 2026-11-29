@@ -242,6 +242,10 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 **The header first** (29 November, 01:12; after his walk of a locked-file purchase, 01:11). He: "I think this header needs to be defined first. So all work on layers can benefit from it when running scenarios"
 - *Arrived at (to check):* the header is defined before the layers' rewrites go on, so that every layer and every scenario use it: one form, the MICS's ("The header's form is the MICS's", 27 November, 23:40), carried by the compulsory text of every act ("Every act links to a text"). This brings forward that part of Development ahead of the order of 27 November, 14:53 ("We finish this rewrite of agreements, then we turn our attention to money, and after that we’ll tackle development."). The MOR lead's reading, to check: the audit's remaining questions are answered first; the pass that applies them waits for the header.
 
+**The audit's questions, answered with him** (29 November, from 01:14; Fable 5.1's audit, pull request 392). He: "Let’s do the questions now, about the audit, and then the overnight questions about the header, for you and for me."
+- **The data socket (K8), its question 4.** The MOR lead: it is about reports, and the MICS's report block is the text that says where reports go; leaning to move it there. He: "If it is truly the same thing twice, it is not required."
+- *Arrived at (to check):* K8 leaves Agreements where the MICS's report block says the same thing; it is not kept twice. The MICS's rewrite checks that the block covers it whole; whatever the block does not cover is raised then, not kept here.
+
 ## The previous stint, 20 to 26 November: what the simulation taught
 
 **Stint from 20 November 2026: what the simulation taught.**
