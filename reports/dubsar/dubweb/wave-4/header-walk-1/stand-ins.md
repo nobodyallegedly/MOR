@@ -1,6 +1,6 @@
 # DubWeb, wave 4, session A: stand-ins for the header walk
 
-*DubWeb, 29 November 2026. Author: Nobody, allegedly. Beside `walk.md`. Everything here rests on Money or Development, neither ready (the MOR lead's handover of 29 November, section 5: "Money (its redraft is next …), Development (the header's cMIP lines, …)"). Each item is a stand-in, labelled with the rule it waits for; none is folded into the walk. Built on drafts, not on a frozen core. Draft 26's warning: "Agreements is not to be used bare." No cMIP is written here: the letters stand for cMIPs DubLaw builds, each named with its task.*
+*DubWeb, 29 November 2026; S-L6 corrected by session G after check F1 (`corrections.md`). Author: Nobody, allegedly. Beside `walk.md`. Everything here rests on Money or Development, neither ready (the MOR lead's handover of 29 November, section 5: "Money (its redraft is next …), Development (the header's cMIP lines, …)"). Each item is a stand-in, labelled with the rule it waits for; none is folded into the walk. Built on drafts, not on a frozen core. Draft 26's warning: "Agreements is not to be used bare." No cMIP is written here: the letters stand for cMIPs DubLaw builds, each named with its task.*
 
 **Marks** as in `walk.md`. Letters as in `walk.md`, "The letters".
 
@@ -36,19 +36,20 @@
 **[W6]'s block 1, the lines left out of `walk.md`:**
 
 ```
-receiver: party 1, [A]
 amount: 1000 [U]
 ```
+
+**No `receiver` line on the Terms today** (corrected after check F1). TEXT: draft 26 §4.2 gives Terms no `receiver`; §4: an act that "carries a field these tables do not give, is **not an Agreements act**". So a tool following draft 26 writes no M1 line on [W6]'s block today. The line `receiver: party 1, [A]` the first text wrote here is a line *once Money's rewrite gives the Terms a field for it*, and only then; the header's M1 row says "for Terms, the field the Money rewrite gives (today Agreements' Terms key 10, `receiver`, which no rule of draft 26 reads)". Walk B reads the same (its S1).
 
 **Later acts, compared with block 1** (no block; the lead's answer 8):
 
 | Act | Its lines | Against block 1 | Said |
 | --- | --- | --- | --- |
-| [CL6], [Y]'s payment claim | M1 `receiver` [A] (field 2); M2 `refund route: exists, through [L]` (field 7); A6 `amount: 1000 [U]` (field 3) | M1 match; A6 match; M2 **not in the header** (no pipeline-side byte today) | C4 through [T6] by `fulfils` (field 4), resting on Money writing it |
-| [R6], [A]'s receipt | M1 [A] (field 3); A6 1000 [U] (field 4) | match; match | the payer takes no line |
+| [CL6], [Y]'s payment claim | M1 `receiver` [A] (field 2); M2 `refund route: exists, through [L]` (field 7); A6 `amount: 1000 [U]` (field 3) | M1 **not in the header** today (no Terms line; once Money's rewrite gives one, compared with it); A6 match; M2 **not in the header** (no pipeline-side byte today) | C4 through [T6] by `fulfils` (field 4), resting on Money writing it |
+| [R6], [A]'s receipt | M1 [A] (field 3); A6 1000 [U] (field 4) | M1 **not in the header** today; A6 match | the payer takes no line |
 | A claim of 900 [U] | A6 `amount: 900 [U]` | **not matching** | what follows is the client's and Money's (the companion's 8.10) |
 
-**Where a lie would show**: words saying *pay [A]'s partner* over M1 naming party 1 [A]; words saying *1000* over a claim of 900 (A6, not matching). **Silent**: the payer; whether a refund will be made (M2's form: "never that a refund will be made"). **Missing**: M2 before paying, until Money's pipeline names one.
+**Where a lie would show**: once the Terms have a receiver field, words saying *pay [A]'s partner* over M1 naming party 1 [A]; today no line on the Terms says who is paid, so that lie cannot show. Words saying *1000* over a claim of 900 (A6, not matching). **Silent**: the payer; whether a refund will be made (M2's form: "never that a refund will be made"). **Missing**: M2 before paying, until Money's pipeline names one.
 
 ## S-Q5. The buyer's leg: payment and access
 
