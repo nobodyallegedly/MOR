@@ -69,7 +69,7 @@ His order (the ledger, 09:41–09:47, and 09:54–09:58): the envelope's text, t
 1. [WB], a Text act by [S]: the envelope's words, with its header.
 2. [B], a bake by [S]: media [M], work [W], 7340032 bytes once unlocked, its media key absent; its text field naming [WB] (no byte today: Envelopes adds it).
 3. [WT], a Text act by [S]: the agreement's words, with its header.
-4. [T], Terms by [S]: parties 1 [S], 2 [P] (signers), 3 a spot of sort fits, `what` [w], its cMIP [k5]; `authors` the first (in the bytes; no line); `body` [WT] with [k1]; `completion` [k2]; `condition` [k4]; `keeper` [q1], [q2], the K9 socket empty; `clock` [c]; `envelope` and `envelope_at` [B]; the receiver, party 2 (encoding 3's key 10, which no rule of draft 26 reads, moving to Money); an amount of 1000 in [U] (no byte today: Agreements adds it).
+4. [T], Terms by [S]: parties 1 [S], 2 [P] (signers), 3 a spot, its cMIP [k5], what it asks in [k5]'s parameters; `authors` the first (in the bytes; no line); `body` [WT] with [k1]; `completion` [k2]; `condition` [k4]; `keeper` [q1], [q2], the K9 socket empty; `clock` [c]; `envelope` and `envelope_at` [B]; the receiver, party 2 (encoding 3's key 10, which no rule of draft 26 reads, moving to Money); an amount of 1000 in [U] (no byte today: Agreements adds it).
 5. [AP], a Statement by [P]: kind assent, `terms` [T], `previous` none.
 6. Later: [AY], [Y]'s assent (kind assent, `terms` [T]), filling spot 3; [CL], [Y]'s payment claim (rail [L], payee [P], amount 1000 [U], `fulfils` [T], refund to a rail of [L]); [R], [P]'s receipt (rail [L], payer [Y], payee [P], amount 1000 [U], `fulfils` [T]); [D], [S]'s key delivery to [Y], field 0 [B], field 2 present.
 
@@ -111,7 +111,7 @@ signer: [S]
 text: this text, directly, by body
 chain: envelope_at [B]
 receiver: party 2, [P]
-parties: party 1, signer [S]; party 2, signer [P]; party 3, spot fits, what [w], under [k5]
+parties: party 1, signer [S]; party 2, signer [P]; party 3, spot, under [k5]
 ending: conditions exist under [k4]
 clock: [c]
 envelope: [B]
@@ -145,7 +145,7 @@ MOR header end
 | A3 `ending` | conditions exist under [k4] | `condition` [k4] (key 13) | match |
 | A4 `clock` | [c] | `clock` [c] (key 9) | match |
 | A5 `envelope` | [B] | `envelope` [B] (key 11) | match |
-| A6 `amount` | 1000 [U] | the amount field | match; **no byte behind it today** (Agreements adds it) |
+| A6 `amount` | 1000 [U] | the amount field | match; **no byte behind it today** (draft 26 has the field, `amount`; its key is encoding 3's open item 21) |
 | A7 `keepers` | [q1]; [q2]; at how many: empty | `keeper` (key 8); the K9 socket: no key | match; the "at how many" part has **no byte today**: every Terms reads `empty` until the encoding gives the socket a key |
 | D1 and D3, four groups | as written | the sockets of keys 4, 6, 13 and party 3; each cMIP's field 2 | match, if each specification declares those tasks; D3's Agreements K numbers have no task reference in Development draft 12's table |
 | D4 `fee` | none written | none of the four states a fee | match (no line either side) |
@@ -343,7 +343,7 @@ Of these, the MOR lead's own answers of 02:40 (`docs/lead/notes/2026-11-29-answe
 | Money | The price tag's route through field 0 only, field 1 naming a publication that draft 26 has not | the route | draft 26, §3.1 (no publication) |
 | Money | The vault's grammar, after which its line is read | a later line | the same entry, a vault's limits (the lead's) |
 | Money | Its acts' routes, and how a verifier answers an act that reaches no text, as for Envelopes | every route | the lead's reading, to check; the lead's answer 10 |
-| Agreements | An optional amount field in Terms, in Money's terms (value, unit by fingerprint), pointing to Money's sockets for how it is settled | A6 | "Terms carry the price, in Money's terms" (09:59–10:01) (the lead's) |
+| Agreements | An optional amount field in Terms, in Money's terms (value, unit by fingerprint), pointing to Money's sockets for how it is settled. *Written*: draft 26 at P13, `amount` (§4.2, 5.9.2), sha256 `8d69e98a200da7169642641435f7fdf759864c1fe5e7ff8ae45c4328773cf935`; its key, encoding 3's open item 21 | A6 | "Terms carry the price, in Money's terms" (09:59–10:01) (the lead's) |
 | Agreements | A key for the K9 socket beside `keeper` (encoding 3, open item 15) | A7 | "Keepers: cross verification by default …" (00:00); draft 26 §7; the lead's answer 9 (11:55): the codemeister writes it before the Dubsar Suite's test |
 | Agreements | A key for `closing_pointer` (encoding 3, open item 14) | C5 | draft 26, §4.2; "The header's lines, one by one", the closing pointer |
 | Agreements | The receiver's key 10 left with no rule, its field moving to Money | M1 | "`receiver` and Control move to Money …" (01:03–01:04) |
@@ -516,4 +516,19 @@ Of these, the MOR lead's own answers of 02:40 (`docs/lead/notes/2026-11-29-answe
 
 **For Nobody, allegedly:** none.
 
-*End of the companion. The scribe's sessions H1 and H2; a proposal; nothing here is decided.*
+### P13
+
+*The scribe's session P13 (a session of the Agreements pass, not proposal P13 of section 5), 29 November 2026, one commit on this branch: the header brought along to draft 26 as P13 left it on pull request 292 (sha256 `8d69e98a200da7169642641435f7fdf759864c1fe5e7ff8ae45c4328773cf935`). The MOR lead's 12:30, P12's question 11 (`docs/lead/notes/2026-11-29-answers-p11-and-header-research.md` on main, "P12's fourteen, 12:30": "9 and 11: yes, a short pass before the Dubsar package."), the lead's, to check. Nothing decided here.*
+
+| # | Edit | Where | Source |
+| --- | --- | --- | --- |
+| 1 | A1: a spot no longer shows a sort or `what`; what it asks is its K5 cMIP's parameters, shown through the spot's D group | the section | the lead's 12:30; draft 26, 5.10.1 |
+| 2 | C3: a Statement's kinds gain `contest` | the section | the lead's 12:30; draft 26, §4.3, 5.14.1 |
+| 3 | A6: Terms' `amount`, an optional field of Terms, in Money's terms, as draft 26 has it; no longer "the amount the Agreements rewrite adds" | the section | the lead's 12:30; draft 26, §4.2, 5.9.2 |
+| 4 | The "must add" row for the amount marked written (draft 26 at P13, its sha256) | 4 | mechanical |
+| 5 | 2.1: [T]'s spot and its `parties` line without sort or `what`; A6's row: draft 26 has the field, its key open | 2.1 | mechanical |
+| 6 | The section's opening note names P13 | the section | mechanical |
+
+**P13's run** (COUNTED, by the scribe's check script, outside the repository, as H2's was run, on the lines P13 changed): every line still traces to a field, A6's Terms amount now to draft 26's `amount` (its key open, so 2.6's "no byte today" stands); no line the ledger says has no line; every quotation P13 added found in `docs/decisions.md` or the MOR lead's note on main, draft 26 or this section as H2 left it; nothing forbidden, but one hexadecimal hash, draft 26's sha256, in this section 8 and in section 4's row, which P13's prompt asks for; no line ending in a space, no tab; the standing check: none of its words added; only the two files of `docs/header/` differ. Counts unchanged: 22 lines; "must add", 26 rows, one marked written.
+
+*End of the companion. The scribe's sessions H1, H2 and P13; a proposal; nothing here is decided.*
