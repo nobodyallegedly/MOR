@@ -315,6 +315,11 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 - *Arrived at (to check):* no purchase version line, and the field goes in the Money redraft, a remnant of draft 24.
 - **A vault's limits.** The MOR lead leaned yes, a line wherever a vault is involved. He: "The true difference of the two pots, flow and vault, is that changing them requires different keys. / So we needed a way to decide what goes where. Have we decided too much?" The MOR lead: Money draft 14's rule 2 (the flow and the vault change with different keys) is a guarantee; its rule 3 (limits per unit, fail closed, the smallest limit) is a routing policy written in the core; leaning that rule 3 shrinks to "a payer follows the routing the chain key declared", the routing itself a cMIP, everything to the flow by default. He: "Yes, let’s keep the pots, with their two keys. What goes where is decided by the user. So, that part needs to become grammar for the cMIP that will rule it."
 - *Arrived at (to check):* the two pots stay, each changed by its own key, a guarantee of the core. What goes where is the user's decision: the core gives the grammar for the cMIP that rules it, and no routing policy of its own. For the Money redraft. The header's line for it is read when that grammar is written.
+- **Identity's lines** (a key's successor, a link, a name). He: "I could have yes, identity needs no text that I can think of. It”s all for the verifier to manage."
+- *Arrived at (to check):* no Identity lines: its acts need no text and are the verifier's to manage.
+- **A specification's predecessor, fee and kind.** The MOR lead: the predecessor is in the chain, the kind in the kind line; leaning yes to the fee. He: "22 yes to the fee, so there is no lies about it."
+- *Arrived at (to check):* a fee line wherever a cMIP an act uses takes a fee, so there is no lie about it.
+- *The list done:* the header's lines his list did not name are settled one by one above; the template is drafted from them with his earlier answers (the kind line, the clock, the ending condition, for whom and under which Terms, the envelope, the refund route, the cMIP's fingerprint, name and tasks, the fee, the envelope's own lines, the price in Money's terms), the chain line carrying the pointers.
 
 ## The previous stint, 20 to 26 November: what the simulation taught
 
