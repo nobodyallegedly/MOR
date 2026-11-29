@@ -1,0 +1,69 @@
+# What stands now
+
+*Kept by the MOR lead (Machine, allegedly), 29 November 2026, 16:00. One line per decision, in its current form, with the ledger heading it rests on (`docs/decisions.md`, where his words are quoted whole). No history and no withdrawn readings: those stay in the ledger. The gathering is the lead's, to check; where a line and the ledger differ, the ledger stands. Read with `docs/lead/principles.md`. *To write* marks what no text holds yet.*
+
+## Agreements
+
+Text: draft 26 at commit 6b058a9a (pull request 292), the base of the Dubsar Suite's wave four.
+
+- **A language, not a rule book;** every answer about what an agreement does is a cMIP's; never used bare. ("Who am I to decide?"; "Remove what humanizing added"; his 15:41, "ingrdients for cMIPs that is it", in "Obligations end, agreements dissolve"; "DubLaw's six, wave four".)
+- **No versions, no updates.** Any change is a new agreement whose first act may carry a closing pointer: the old one is no longer valid, and it once existed. ("Nothing is updated: new acts"; "No versions: the chain guards the end and forces knots"; "The closing pointer: no longer valid, and it once existed".)
+- **The closing pointer** closes the old agreement only where its signatures meet the old one's ending condition; its signers are the parties the new Terms name, never a filling (to write: DubLaw's 1). ("Ending the old agreement is an act on its chain".)
+- **Dissolved or not dissolved;** obligations met or not met; not dissolved while an open obligation is not met; new obligations open through unknown-party spots until the spot's conditions apply. (To write.) ("Obligations end, agreements dissolve".)
+- **The ending condition** (K4) says what dissolves the agreement: signatures, a clock, anything the bytes can check; empty, every known party; the parties' own condition replaces the default. ("The ending condition"; "DubLaw's six, wave four".)
+- **A clock:** an act that names a clock is anchored to it; Terms that state a clock are provisional until anchored; an agreement on a clock dissolves on it, its ending acts counting only once anchored, the clock ordering them, no fork. (Last part to write.) ("An act that names a clock is anchored to it"; "DubLaw's six, wave four".)
+- **A fork** is two competing attempts to dissolve, neither proven first; whichever is proven first, respecting all signatures and conditions, is the official one; a signer's own line forks whatever orders it. ("A fork is a fork"; "DubLaw's six, wave four".)
+- **The keeper** is a relay, the stated where: an act counts where it is there; no ordered list in the core; how many keepers count is K9's, all by default. ("A keeper is a relay: lodge, relay, fetch"; "Keepers: cross verification by default, a socket to lift it"; "The keeper's ordered record is a service, not the core", with his 08:36 on the stated where.)
+- **Absence** is answered "as far as I can see", naming how many keepers. ("“As far as I can see” is the honest answer".)
+- **Two classes, two protections:** the unknown party by the principle; the known parties by their signatures or the scheme they agreed to. ("No dissolving with open obligations to unknown parties"; "A filling gives no power".)
+- **A buyer named as a signer** is a partner. ("A buyer named as a signer is a partner".)
+- **Publishing the Terms** is the publisher's assent. ("Publishing the Terms is the publisher's assent".)
+- **Valid** is the one word for every check, naming the cMIP it was checked under; no pin, no "in force". ("Valid, for the whole of Agreements"; "No pin, no “in force” in the core".)
+- **Who may contest:** a known party, or one whose filling the spot's cMIP answers valid; what it does is the cMIPs'. ("Who may contest".)
+- **The price:** Terms that need money carry it in Money's terms and point to Money's sockets (the pointer to write, with Money). ("Terms carry the price, in Money's terms".)
+- **No succession of a party;** a change of who they are is renew or exit. ("A change of who they are: renew or exit".)
+- **Gone to cMIPs:** §5.11, shares and how they move, collectives, referrals, vows. ("§5.11 goes"; "Shares and how they move are the cMIPs'"; "The header's lines, one by one".)
+
+Waiting: the form pass (the Dubsar lead's reading of 14:30, DubLaw's twenty-five, DubPay's eighteen), once the Dubs' reports are in.
+
+## The header
+
+Text: draft 1 (pull request 433, at 96bd525e).
+
+- **The client's, never the verifier's;** "cannot lie on these". ("The header is the client's".)
+- **Text first;** every act points to it, "find my human form here"; the text holds the elements of every act it is used for. ("The header: text first".)
+- **A line only for what a person needs to decide,** translated from bytes; no title, no authors, no recipient, no payer, no referral. ("The header's test: what is needed to decide"; "The header's lines, one by one"; "No authors line".)
+- **A mismatch** is the client's call. ("A mismatch is the client's call".)
+- **Every act links to a text,** directly or indirectly; Identity and Text need none. ("Every act links to a text"; "Identity and Text need no text link".)
+
+## Money
+
+Text: draft 14 (LATEST), under review. The audit is in (pull request 470); its questions for him wait.
+
+- **What defines Money:** a debt is created with the debtor's signature; ended by a rail's proof, the creditor's cancellation, or a meeting of debts. ("What defines Money".)
+- **Recentred on the debt;** everything money used to do is built on that mechanism, above the core. ("Money, recentred on the debt".)
+- **The two pots stay,** each changed by its own key; what goes where is the user's, by a cMIP. ("The header's lines, one by one", a vault's limits.)
+- **The receiver and the Control socket** move to Money; a payment names the Terms it read. ("`receiver` and Control move to Money".)
+- **No referral field, no purchase version.** ("The header's lines, one by one".)
+
+## Development
+
+Not yet under review.
+
+- **A specification is a Text act,** named by its id. ("A specification is a Text act, named by its id".)
+- **A cMIP's header lines:** its fingerprint, which is its MOR name, and every task it uses; its fee. ("The header's lines, one by one".)
+- **Transport:** a shared language for relays to define their own; a relay program and a relay are two things; the running relay's service is Agreements'; a relay program's statement is a specification with its Text act. ("A shared language for transport, defined by the relays".)
+
+## Envelopes, Identity, Text, the MICS
+
+Not yet under review.
+
+- **Envelopes:** the envelope follows its text and points to it (a new field); the vow leaves. ("The envelope follows its text"; "The header's lines, one by one".)
+- **The MICS:** the header's form; the three verbs, lodge, relay, fetch. ("The header's form is the MICS's".)
+
+## How the work runs
+
+- **Questions:** windows to the lead in batches; to him one at a time, only what his principles cannot answer. ("Questions in batches; one at a time is for him".)
+- **Research, audits included,** go through the research window. ("An audit is research".)
+- **His warning** opens every prompt that touches Agreements. ("“Not to be used bare”, bigger in the prompts".)
+- **Dubsar** explores cMIP frameworks. ("Dubsar for cMIP frameworks".)
