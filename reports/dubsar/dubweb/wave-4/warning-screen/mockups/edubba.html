@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edubba: the agreements notice (mockup)</title>
+<style>
+:root{--bg:#f7f6f2;--fg:#1c1b19;--muted:#5e5b55;--line:#d9d5cc;--card:#fff;
+--notice:#8a5a00;--notice-bg:#fff6e0;--ok:#2f6b3a;--unk:#7a5d00;--ref:#a1261c;}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--fg:#ecebe6;--muted:#a8a59e;--line:#3a3833;--card:#1f1e1b;
+--notice:#f0b84a;--notice-bg:#2b2416;--ok:#7cc48a;--unk:#e6c35c;--ref:#f08a80;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1rem;padding:.6rem 1rem;border-bottom:1px solid var(--line);background:var(--card)}
+.bar b{font-size:1.05rem}.bar span{color:var(--muted);font-size:.85rem}
+.mock{max-width:1100px;margin:0 auto;padding:.75rem 1rem 3rem}
+.tag{font-size:.8rem;color:var(--muted);border:1px dashed var(--line);padding:.35rem .6rem;margin:.5rem 0 1rem;border-radius:4px}
+.wrap{display:grid;grid-template-columns:1fr;gap:1rem}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.notice{border:2px solid var(--notice);background:var(--notice-bg);border-radius:8px;padding:1rem 1.1rem}
+.notice h1{font-size:1.3rem;margin:0 0 .6rem;line-height:1.25}
+.mark{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;font-weight:600;color:var(--notice);margin-right:.35rem}
+.quote{margin:.4rem 0;padding-left:.7rem;border-left:3px solid var(--notice)}
+.quote small{display:block;color:var(--muted)}
+.plain{margin:.8rem 0 .2rem;font-weight:600}
+.notice ul{margin:.2rem 0 .6rem;padding-left:1.2rem}
+.bare{font-weight:600;border-top:1px solid var(--notice);padding-top:.5rem}
+.draft{font-size:.9rem;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 .3rem}
+.btn{display:inline-block;padding:.5rem .9rem;border-radius:6px;border:1px solid var(--fg);color:var(--fg);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--fg);color:var(--bg)}
+.btn.off{opacity:.45;border-style:dashed}
+.name{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;color:var(--muted)}
+.lines{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem}
+.lines h2,.act h2{font-size:1rem;margin:0 0 .5rem}
+.count{font-size:.9rem;color:var(--muted);margin:0 0 .5rem}
+.l{display:grid;grid-template-columns:7.2rem 1fr;gap:.5rem;padding:.35rem 0;border-top:1px solid var(--line);font-size:.92rem}
+.w{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:.82rem}
+.w.ok{color:var(--ok)}.w.unk{color:var(--unk)}.w.ref{color:var(--ref)}
+.act{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem}
+pre{font:13px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:.4rem 0;background:var(--bg);padding:.6rem;border-radius:6px}
+.short{border:2px solid var(--notice);background:var(--notice-bg);border-radius:8px;padding:.5rem .8rem;font-size:.92rem}
+.stop{border:2px solid var(--fg);border-radius:8px;padding:.8rem 1rem;background:var(--card)}
+.muted{color:var(--muted)}
+.col{display:flex;flex-direction:column;gap:1rem}
+</style></head>
+<body>
+<header class="bar"><b>Edubba</b><span>The desk › bare Terms, before an assent</span></header>
+<main class="mock">
+<div class="wrap"><div class="col"><section class="notice" role="note" aria-label="notice: Agreements is not to be used bare">
+<h1><span class="mark">[notice]</span><span aria-hidden="true">⚠</span> Agreements is not to be used bare.</h1>
+
+<div class="quote">"This version of agreements is not to be used bare."<small>Nobody, allegedly, 26 November 2026</small></div>
+<div class="quote">"If agreements it’s always a cMIP"<small>Nobody, allegedly, 28 November 2026</small></div>
+
+<p class="plain">In plain words (DubWeb):</p>
+<ul>
+<li>Agreements gives the parts that rule books are written from. It is not one way of agreeing.</li>
+<li>What an agreement does is always decided by the rule books, called cMIPs, that its Terms name.</li>
+<li>Look next: which rule books these Terms name, and whether this app checked each one.</li>
+<li>This notice is the same on every agreement. It is not a verdict on this one.</li>
+</ul>
+<p class="bare">These Terms name no rule book of their own for completing, ending or acting in the parties' names. Only the draft's defaults apply.</p>
+<p class="draft">Built on a draft (Agreements, draft 26), not a frozen core.</p>
+<div class="btns"><a class="btn primary" href="#act">I have read this</a><a class="btn" href="#act">Go to the act</a></div><p class="draft">Shown in full: these Terms are bare, and this step signs under them.</p>
+<p class="name">(agreements-not-bare)</p>
+</section><section class="lines" aria-label="rule books these Terms name"><h2>Rule books these Terms name</h2><p class="count">1 rule book named: 1 checked, 0 unchecked, 0 refused; 2 sockets empty, by default; no powers. A count says a rule book is named, never that it works.</p><div class="l"><span class="w ok">[checked]</span><span>Reading the words (K1): valid under [k1]</span></div><div class="l"><span class="w ok">[checked]</span><span>Completion (K2): empty. By default: an assent in the name of every party named as a signer (5.4.1)</span></div><div class="l"><span class="w ok">[checked]</span><span>Power (K3): no entry. By default: no power</span></div><div class="l"><span class="w ok">[checked]</span><span>Ending (K4): empty. By default: ended when every known party has signed an act that ends it (5.5.2(e))</span></div></section></div><div class="col" id="act"><section class="act"><h2>The desk › a draft to approve</h2>
+<p class="muted">Draft from the drafts folder: an assent by your identity [P] to Terms [T]. The desk never asks for signing words.</p>
+<pre>act 2
+kind      Agreements, Statement, assent
+signer    [P]
+text      through [T], by terms
+chain     terms [T]
+
+the Terms [T]:
+parties   party 1, signer [S]; party 2, signer [P]
+ending    empty
+cmip      [k1], in body</pre>
+<p class="muted">Header lines: 5 of 5 matching.</p>
+<div class="stop"><b>Approve and sign</b><p class="muted">The one stop: the full notice, with its bare line, was shown first, before the draft (DubLaw's to place: seam act, item 4).</p><div class="btns"><a class="btn primary" href="#">Approve</a><a class="btn" href="#">Decline</a><a class="btn" href="#">Send back with a note</a></div></div>
+</section></div></div>
+<footer class="tag">Mockup, DubWeb W4-D, 29 November 2026. DubLaw's app: DubWeb's draft of its screen, for DubLaw to take, change or refuse. Static, no script. Every id is a bracketed label ([T], [k4]), illustrative: no act on MOR. Built on a draft (Agreements, draft 26; header, draft 1), not a frozen core. Entry: <code>agreements-not-bare</code>.</footer>
+</main></body></html>

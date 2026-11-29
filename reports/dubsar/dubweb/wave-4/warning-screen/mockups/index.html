@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>agreements-not-bare: five mockups</title><style>
+:root{--bg:#f7f6f2;--fg:#1c1b19;--muted:#5e5b55;--line:#d9d5cc;--card:#fff;
+--notice:#8a5a00;--notice-bg:#fff6e0;--ok:#2f6b3a;--unk:#7a5d00;--ref:#a1261c;}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--fg:#ecebe6;--muted:#a8a59e;--line:#3a3833;--card:#1f1e1b;
+--notice:#f0b84a;--notice-bg:#2b2416;--ok:#7cc48a;--unk:#e6c35c;--ref:#f08a80;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1rem;padding:.6rem 1rem;border-bottom:1px solid var(--line);background:var(--card)}
+.bar b{font-size:1.05rem}.bar span{color:var(--muted);font-size:.85rem}
+.mock{max-width:1100px;margin:0 auto;padding:.75rem 1rem 3rem}
+.tag{font-size:.8rem;color:var(--muted);border:1px dashed var(--line);padding:.35rem .6rem;margin:.5rem 0 1rem;border-radius:4px}
+.wrap{display:grid;grid-template-columns:1fr;gap:1rem}
+@media (min-width:900px){.wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.notice{border:2px solid var(--notice);background:var(--notice-bg);border-radius:8px;padding:1rem 1.1rem}
+.notice h1{font-size:1.3rem;margin:0 0 .6rem;line-height:1.25}
+.mark{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;font-weight:600;color:var(--notice);margin-right:.35rem}
+.quote{margin:.4rem 0;padding-left:.7rem;border-left:3px solid var(--notice)}
+.quote small{display:block;color:var(--muted)}
+.plain{margin:.8rem 0 .2rem;font-weight:600}
+.notice ul{margin:.2rem 0 .6rem;padding-left:1.2rem}
+.bare{font-weight:600;border-top:1px solid var(--notice);padding-top:.5rem}
+.draft{font-size:.9rem;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 .3rem}
+.btn{display:inline-block;padding:.5rem .9rem;border-radius:6px;border:1px solid var(--fg);color:var(--fg);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--fg);color:var(--bg)}
+.btn.off{opacity:.45;border-style:dashed}
+.name{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;color:var(--muted)}
+.lines{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem}
+.lines h2,.act h2{font-size:1rem;margin:0 0 .5rem}
+.count{font-size:.9rem;color:var(--muted);margin:0 0 .5rem}
+.l{display:grid;grid-template-columns:7.2rem 1fr;gap:.5rem;padding:.35rem 0;border-top:1px solid var(--line);font-size:.92rem}
+.w{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:.82rem}
+.w.ok{color:var(--ok)}.w.unk{color:var(--unk)}.w.ref{color:var(--ref)}
+.act{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem}
+pre{font:13px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:.4rem 0;background:var(--bg);padding:.6rem;border-radius:6px}
+.short{border:2px solid var(--notice);background:var(--notice-bg);border-radius:8px;padding:.5rem .8rem;font-size:.92rem}
+.stop{border:2px solid var(--fg);border-radius:8px;padding:.8rem 1rem;background:var(--card)}
+.muted{color:var(--muted)}
+.col{display:flex;flex-direction:column;gap:1rem}
+</style></head><body>
+<header class="bar"><b>agreements-not-bare</b><span>DubWeb W4-D mockups</span></header>
+<main class="mock"><p class="tag">Static mockups, no script, for phone (from 320px) and desktop (from 900px) widths. Built on a draft, not a frozen core. A proposal of DubWeb's, for Nobody, allegedly.</p>
+<section class="act"><ul>
+<li><a href="dub.html">Dub</a>: a post linking to Terms (DubWeb's)</li>
+<li><a href="ummia.html">Ummia</a>: a text whose header holds an Agreements block; empty sockets by default (DubWeb's)</li>
+<li><a href="kisib.html">Kišib</a>: a collective's Terms on the owner's record; short form, a refused line (DubWeb's)</li>
+<li><a href="damgar.html">Damgar</a>: a payment naming Terms, before paying (DubPay's app; DubWeb's draft)</li>
+<li><a href="edubba.html">Edubba</a>: bare Terms at the desk, before an assent (DubLaw's app; DubWeb's draft)</li>
+</ul></section></main></body></html>
