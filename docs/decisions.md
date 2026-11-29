@@ -371,6 +371,9 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 - DubLaw (A): a stated refusal, a kind of the core or a cMIP's? He: "In agreements, everything is a cMIP. Never to be used bare"
 - *Arrived at (to check):* a cMIP's, a K7 kind DubLaw writes.
 
+**Obligations end, agreements dissolve** (29 November, 14:47–15:08; the Dubsar Suite's DubPay, its question 18, `_team/dubpay/wave-4/report.md` on the Mac; his words quoted whole by the Dubsar Suite lead, 15:11). He: "An agreement cannot end if money is still owed" He: "I’d say that obligations under an agreement are ended, and an agreement dissolves," To DubPay's reading, that obligations end one by one and the agreement dissolves once nothing is owed: "yes, different terms to clearly seperate them, to be discussed with MOR lead"
+- *Arrived at (to check):* separate words for an obligation's end and an agreement's dissolution: obligations under an agreement are ended, one by one; an agreement dissolves, and not while money is still owed under it. The words and the rule are to be settled with the MOR lead. Against draft 26, 5.5.3: an agreement may end while money is owed, dissolution held back only while a filling still applies. The Dubsar Suite lead's reading, to check: one question with DubLaw's question 3.
+
 ## The previous stint, 20 to 26 November: what the simulation taught
 
 **Stint from 20 November 2026: what the simulation taught.**
