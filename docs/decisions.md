@@ -330,6 +330,8 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 
 **No authors line** (29 November, 11:50; the header section, draft 1, pull request 433, its question 1 for him: does he need to know an agreement's authors to decide?). The MOR lead leaned no: the parties line shows who is bound. He: "Parties is what matters I’d say. Do I need to know the name of the lawyer that drafted the contract? Sometimes, but I can find it easily."
 - *Arrived at (to check):* no authors line in the header; the parties line is what matters. The authors stay in the bytes, easy to find for whoever wants them.
+- Then (11:51–11:52), the MOR lead asked whether "Fingerprint was the first one, its MOR name, then the tasks it uses" (10:33) meant one line, the fingerprint being its MOR name, given "It’s just a replacement for the hash" (09:52). He: "My fault in my unstructured dumping of thoughts. Should have been, it’s fingerprint aka its MOR name"
+- *Arrived at (to check):* a cMIP's lines are its fingerprint, which is its MOR name, and every task it uses; no separate name line. The entry "The header's lines, one by one", a cMIP in the header, is read so.
 
 ## The previous stint, 20 to 26 November: what the simulation taught
 
