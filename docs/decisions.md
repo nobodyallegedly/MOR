@@ -348,6 +348,9 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 - Then (11:51–11:52), the MOR lead asked whether "Fingerprint was the first one, its MOR name, then the tasks it uses" (10:33) meant one line, the fingerprint being its MOR name, given "It’s just a replacement for the hash" (09:52). He: "My fault in my unstructured dumping of thoughts. Should have been, it’s fingerprint aka its MOR name"
 - *Arrived at (to check):* a cMIP's lines are its fingerprint, which is its MOR name, and every task it uses; no separate name line. The entry "The header's lines, one by one", a cMIP in the header, is read so.
 
+**Who may contest** (29 November, 12:24–12:26; P12, pull request 292, its question 3: whom a contest reaches, and whether one who is no party may make one). The MOR lead leaned that anyone may make one, a contest being a signed word, and what it does a cMIP's. He: "Initially, it was agreed that only a buyer could make one. So, that means that an unknown party that has signed and fulfilled its end can, a partner can, but a nobody cannot."
+- *Arrived at (to check):* a contest counts only from one with standing in the agreement: a known party (a partner), or an unknown party who has signed and fulfilled its end. A contest from anyone else is no act of the agreement. The MOR lead's "anyone may make one" is withdrawn. The MOR lead's reading, to check: whom a contest reaches, and what it does, stay the cMIPs'.
+
 ## The previous stint, 20 to 26 November: what the simulation taught
 
 **Stint from 20 November 2026: what the simulation taught.**
