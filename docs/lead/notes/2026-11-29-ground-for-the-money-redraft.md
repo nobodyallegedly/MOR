@@ -20,6 +20,8 @@ His, 29 November, 13:57: "Recenter it. It is more honest about money is, then th
 
 10. **Credit and debt: Money forgot credit** (29 November, 21:05): three statements, Credit, Debt, Ended; a credit can open a debt or an obligation above Money; the balance sheet is a cMIP's. This reopens the gate's answer 2 below (a creditor's ask is no Money act: withdrawn) and gives the push-rail package its creditor's side. The lead's readings on its form are in the ledger entry, to check.
 
+*A public credit names its giver* (the Dubsar Suite lead's question, 21:15; the lead's answer, to check). A credit is signed by the giver, so a public one shows who gave: that is its stated cost, said in the text. Nothing new is needed for the giver who wants it otherwise, since the layers below already give three ways: sign as a nym (Identity); seal the credit in an envelope (Envelopes), the debt or obligation naming it by act id, which reveals nothing of it; or write no credit, the receiver's settlement naming no payer, as an open book's flow does today.
+
 ## The audit's sixteen, with the lead's answers
 
 From `docs/lead/notes/2026-11-29-answers-money-audit.md`, brought up to date:
