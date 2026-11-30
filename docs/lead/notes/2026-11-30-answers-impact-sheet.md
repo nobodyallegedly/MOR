@@ -27,3 +27,20 @@
 23. As leaned.
 
 Next, as the codemeister proposes: one session writes encoding 3's keys again on the text as it stands, then the vectors; verifier 3's code after.
+
+## PR 518's twelve (the build log's "Vectors on the form pass")
+
+*The MOR lead, 30 November 2026, 17:59. Every answer the lead's, to check.*
+
+1. As leaned: 5.2.5 everywhere, as draft 26's case 2 says.
+2. As leaned: as written; rejected (E19).
+3. As leaned: the stories written again without keys 0 and 1; the answers hold.
+4. As leaned: the tips written again as other acts of hers.
+5. As leaned: as written.
+6. As leaned: a fork, by his "A fork is a fork" (two competing attempts to dissolve, neither proven first); where the Terms name a clock, the clock orders them and there is none (5.5.5). The sentence goes to the scribe for 5.5.5.
+7. As leaned: as written.
+8. **Against the lean.** Since P16 and P17, draft 26's §3.6 lists "dissolved or not dissolved" among the verifier's answers, his pair ("It is dissolved or not dissolved"). The vectors answer **dissolved** and **not dissolved** as answers of their own, not "shown" with a reason. The re-signing on P17 moves these answers; that move is expected and is this answer's, not a fault.
+9. As leaned: rejected.
+10. As leaned: to the scribe.
+11. As leaned: as written.
+12. As leaned: 341 closed unmerged with a pointer to 518; 518 merged into `claude/verifier-3` once the re-signing on P17 is in and its script shows only the moves answer 8 expects.
