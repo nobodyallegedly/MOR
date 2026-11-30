@@ -1,0 +1,1486 @@
+{
+  "about": "The grammar cases of core/vectors/agreements-26/grammar.json, as written on draft 26 at b58e417 (commit 2cff1a12), that the impact sheet on the form pass marks waiting for Money draft 15: each copied whole, as it was, with what it waits for and the sentence quoted. None is written again under the present spec hash until Money draft 15 is settled. Written once. TEST DATA.",
+  "from": "core/vectors/agreements-26/grammar.json at commit 2cff1a12",
+  "cases": [
+    {
+      "index": 64,
+      "name": "v2 66: the receiver for an act: the receiver named by the version it read, in force or not",
+      "marks": {
+        "story": "waiting for Money draft 15",
+        "answer": "waiting for Money draft 15"
+      },
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 7.2, row 64",
+        "rule": "what-stands-now, Money",
+        "quoted": "**The receiver and the Control socket** move to Money; a payment names the Terms it read.",
+        "what_changes": "the receiver moves to Money",
+        "claim": "traced"
+      },
+      "waits_for": {
+        "what": "Money draft 15 (pull request 509, under review)",
+        "rule": "what-stands-now, Money",
+        "says": [
+          "what-stands-now, Money (docs/lead/what-stands-now.md on main): \"**The receiver and the Control socket** move to Money; a payment names the Terms it read.\""
+        ],
+        "ground": "the receiver moves to Money"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a600582047026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef170158200858c2606efede4dbc2bd4538f87b3c6369e517e238f9d2b41109d1be2b50ecc0258202afec97359dd3fbe2bf3f9d8651baf8942100a15ec46cb8b593d76480cb45ef40358203c00983cc2a44a307c258116299334d413f8bbc608134d71fc5ec474deda99b3045818753de29fc60171d9a0ff98e3c94f735ce3328c146bc2d9c505582075dc021da714ee7b51c4358444e6be48f18c48b8335b57ecce67d700fa0437c85896dfeba13771eef6a164cd5a538a468f8f5ee2be2f0fa306024b44c853de6ee11e6eedf500daabbbae224ab13f16330f31010b8c9f1effe03547035f950a30511296eb1f7285091b4d605ed5e5e79cc602cc0fc40c891822e089aa0299ab33c9c058f162b8f1cdb72453c6a5beedcab06b2f7f4645ae43247af6eac5a5a99256fb48d84f02084f955e446a7e9b87722e22cdf602f521ba830158200bf5ab67621ba5b35bcff84c4d6ef0b55f13fd4f83742fa9e179ae9f5459971758408b5758d2bc064cf548372b5f5989b631a10c1f158c0127a09697d9264578ccbd1c12c1443f81f54a016015c17b312b025bc8046af56abe7ba4223e56a95f2d52",
+            "id": "3a86bd83596e46ba1f1c2485596d483c3983ad9fb8120ec31b7b845bea9b64f7",
+            "key": null,
+            "label": "v2/receiver/X/its words",
+            "payload": "a100782254686520776f726473206f662076322f72656365697665722f58202874657374292e"
+          },
+          {
+            "bytes": "83a600582047026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef170158200858c2606efede4dbc2bd4538f87b3c6369e517e238f9d2b41109d1be2b50ecc02582033636275fec42c3f154134b335a95717adfd3d48549869278f9c1bbec63b141c0358202c6f77c76ea718ed26952cb69e1f553e41941f6db0f6da08da848586ea34d3c2045818c41b10758591ecb15dbb069949e92f7cde59043de4f77af10558208a5b851cd5b97009cab7ea80f1efed36e424329d1f905105589f8f894dcc5e3359010aebc6c3d1d3395051ed98c44800f7b589e84680b1e9cddc62e173963cd5bf04bc6e73b33c9ba2fd4bd5790d283ffb37442c0a77aea196b6ca0d9af9c551e9e2a8065861cbef30864ac59518d0768012634a21a7af590b8991ae76821fe21afe51e85737f87d2520f088cbb3a03712d9903d536d2e23575a6c5b4c20ef27f8f53130e26648a6a8bdbe41dba64b7d97f2ab8d272f44acf2eb922a947658e0db5bfc5e5a5a2c216ee5f45c5df448c5dd5bfddccfe8a2e8361491e5e9382ffa58d19852d631258cf0a0c741b8f0248fef5a1abb9628a47ec198dcebad1a2245ac72d788886798cad348b578fb8f0a95cfe5d602f119276d6d8020ee9e93416a096680d64a108cd4e7e73fbfa7830158200bf5ab67621ba5b35bcff84c4d6ef0b55f13fd4f83742fa9e179ae9f5459971758406016e76e4a7924bfffc7acb50823cde99aafd7d1e07e83bd1aa3d7eca7da80c04bbf9245593fb674b341579b336631c7a4413cd36d1b1ddb88c730450112a089",
+            "id": "b16301996cb1b64050933427af768dc177794175b017d7b975f2f83ad9e2b762",
+            "key": null,
+            "label": "v2/receiver/X",
+            "payload": "a502818200582047026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef17038100048258203a86bd83596e46ba1f1c2485596d483c3983ad9fb8120ec31b7b845bea9b64f7825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f60a8200001380"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820475eab547018fbaf3055beba605bf62dbcd87a4086926f35bfb59af20ba44c370358205a1fdbb659d398ba52f16d52659000610f011af32ce131ae24752a8cf7a1496c045818d0e553ea287e18e157a16e7bb943a82149a29e5cf5b4553b055820f7f58ff473a514252ca2c7de8ffe1631d28906880d6a71fe2c0e8e46333a494e58a2c4774a4e58b53ffbafcae9eec5f041e3fbaf70c8c4d70de0220302850143d2df236b0186f7b0e0b87ed1eafb18f86a7728566bdda0cfdbe79975a7113ccffae7016466407b53e4edf0f1085e6864f7ef00c0018240a037379e6f88adee8dacf646c604e866ab662080f80f3887c1c1eda3bfd25fb72f5e088691b216c7284423fd6eaf07b3ec23eae3a66ba93500a18f7a9f97101d47bd5fc7ab5f734e946e4aeae683015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958405f085b5b0c0203d3a17109dba9db03e34acadb161bca407dc38bf60d5bff41a7d7aecb6994b2f68f40b592e1be67bf03f6de44b7a38b0541bab7ebd26e6e78dd",
+            "id": "1179631d6ee41bf88b657799f6bae7e888450eece147393b2b4e38c3d2da3932",
+            "key": null,
+            "label": "v2/receiver/W, receiver X/its words",
+            "payload": "a100782e54686520776f726473206f662076322f72656365697665722f572c2072656365697665722058202874657374292e"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258202e1ac103ec151529e11fda877df0be7da1fbac5dc69397dca42bd1c98480d91d0358207ad0554b35d48751e8bc822746ff0e99747648e638c5a42f91c47b2d80e84f0b0458183c527e9c6be7a1e039d358a777dc73636022fb299581e86b0558204366b770e94c7bc7305ea8fb3c350bdd313a990080c54344b77a7dbc84439c2059014f2573ac171426f5f21e4eb25bdf4cb5097c10cce27cea22f65c484bf260ee53bbdac9a0bcc60eeeb791f8528dc542b17bf1b4319bb7c1ec9a95b7ffcd48ef9808c48608b810730e5d928ba3c76ab3e092d20679bed9042b2023260cf0d1ee6ee461595fd497cf1ca751fd9430e80b2a026e2a80cbe51a4ec11e85f75b79cf79de5a6aa136b2d927764eacab0760d9ef4420383bd0688afa0cceef943ac61b9846d0a3c7aa55dd87b1f4e84bff225c2d6038e4f3b9cb12289302852d68124835450895d21d20321fd14249b1245357b6b85ae36360870d7c3100e0d08eff00eb39bae1d481fc3777af489730aae6f98706d6cb2c86c8dc25183e36d06813ab53bd6a3d61cf3df57574a3ca63340662ec6e894a7776a8cc8cded2c6dacf73227d59098ef09ac64b6426449b65592f41b84ebce6a1f74286eb60b06cb5fd0fb04dc7e6ab5170116aff753f40c82d53676283015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840b95fb2952cf79229e4fd8ae2aeec5698a8124d559e1c840227441bcca1768ebd9fe9ef98ff9fad6cf28b9a4281b8c68fd0ab778d01d9582a78c178324edd79b4",
+            "id": "03d7fcdeff7ad81bc646dfd3b9f597dac51e1e044e3de8dfac62665f566d4b6c",
+            "key": null,
+            "label": "v2/receiver/W, receiver X",
+            "payload": "a5028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35038100048258201179631d6ee41bf88b657799f6bae7e888450eece147393b2b4e38c3d2da3932825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f60a82025820b16301996cb1b64050933427af768dc177794175b017d7b975f2f83ad9e2b7621380"
+          },
+          {
+            "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258200d1ea0cd1739d89ba7b83b27b6bf5ddaffc0815b6dd92f3d7973fc84a0f06d890358208d85fed5c78b424990a6691ce3484234b7b73662c4d757a5837cc4c3deabead00458183cc483c7dae0fb9771f78205491ac7caa7b37fe49485838b0558204b96efc7b4537aff2d9932e9ae3e2ccc58a93829af61fa991cc0222cfefd2c5658bbbe3eeacd3052cb2bec80e31267a4f9f36520e352d16c8202b382161fe7a551174c47710b9cf0845a1cb012f69527abd799eefbc1b964db7c7bee0dd9792d7fad82467f3c015999455ed6a236f44a274f5984d1aa30fe2aec99184a4f777d4b1d2d3fd73f99b3e35ff8b52de200b94314e0f22b629e4d56832b04e5927771259a4b79a0d562d7591da14df2ae6960ede1bcb5ba71636b42871ee19e14236d6e349bc29ee632702be461cb2844d09ecff3d58ae10c11c40e2303342c83015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea58404afc63f26c17f94987cf8de1e993100dcca0fbaf1990b5c7824fffa2eed2e2a2f4166519d4db5bfb4caf896388c5bf8c31cfa3f7b408544f6af3fb569b196a2c",
+            "id": "069c18614cc264328f205daf9057099b811eded4a9a261075c9b26ebcd57b606",
+            "key": null,
+            "label": "v2/receiver/B's assent to W",
+            "payload": "a400582003d7fcdeff7ad81bc646dfd3b9f597dac51e1e044e3de8dfac62665f566d4b6c01582003d7fcdeff7ad81bc646dfd3b9f597dac51e1e044e3de8dfac62665f566d4b6c02000680"
+          }
+        ],
+        "against_sheet": null,
+        "also": [],
+        "answer": {
+          "disputed": false,
+          "keepers_counted": [],
+          "keepers_not_showing": [],
+          "qualifier": "as shown",
+          "reason": "the version named, X, names party 0, J",
+          "rule": "5.1.4",
+          "who": {
+            "id": "47026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef17",
+            "label": "identity J (test)"
+          },
+          "word": "shown"
+        },
+        "decides": [
+          "draft 26, 5.1.4: \"Whatever a payer, an act or a rule of one agreement gives or owes to an agreement, it gives or owes to that agreement's receiver for the act (§3.2, **Receiver for an act**), read from the version of that agreement that the act names (§5.13).\"",
+          "draft 26, 5.1.4: \"any version shown as a version of that agreement serves, in force or not, and whether a filling stood under it is §5.10's.\"",
+          "draft 26, 5.1.4: \"Where the receiver so named is one of that agreement's own parties, the answer is that party.\""
+        ],
+        "identities": [
+          {
+            "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "label": "identity A (test)"
+          },
+          {
+            "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+            "label": "identity B (test)"
+          },
+          {
+            "id": "47026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef17",
+            "label": "identity J (test)"
+          }
+        ],
+        "layers": {
+          "clocks": [],
+          "envelope_chain": null,
+          "keepers": [],
+          "money": []
+        },
+        "limits": null,
+        "name": "v2 66: the receiver for an act: the receiver named by the version it read, in force or not",
+        "not_held": [],
+        "part": "4.2",
+        "question": {
+          "args": [
+            {
+              "id": "b16301996cb1b64050933427af768dc177794175b017d7b975f2f83ad9e2b762",
+              "label": "v2/receiver/X"
+            },
+            {
+              "id": "b16301996cb1b64050933427af768dc177794175b017d7b975f2f83ad9e2b762",
+              "label": "v2/receiver/X"
+            }
+          ],
+          "ask": "receiver"
+        },
+        "reader": {
+          "anchoring": null,
+          "on_behalf_of": null
+        },
+        "reading": [
+          "the ledger, \"Publishing the Terms is the publisher's assent\" (27 November, 20:49–20:50): \"Yes, I don’t see the need to have her sign twice\": verifier 2's separate assent by the signer of the Terms, to those Terms, is not written again",
+          "the lead's note of 27 November, row C6: \"Any version shown as a version of that agreement; whether a filling stood under it is 5.10's.\" The lead's reading"
+        ],
+        "sheet_line": null,
+        "status": "rewritten",
+        "stubs_asked": [],
+        "tests": "5.1.4",
+        "verifier_2_case": 66
+      }
+    },
+    {
+      "index": 65,
+      "name": "v2 67: a receiver that is another agreement, no version named, W's Terms not in force: not shown",
+      "marks": {
+        "story": "waiting for Money draft 15",
+        "answer": "waiting for Money draft 15"
+      },
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 7.2, row 65",
+        "rule": "what-stands-now, Money",
+        "quoted": "**The receiver and the Control socket** move to Money; a payment names the Terms it read.",
+        "what_changes": "the receiver moves to Money",
+        "claim": "traced"
+      },
+      "waits_for": {
+        "what": "Money draft 15 (pull request 509, under review)",
+        "rule": "what-stands-now, Money",
+        "says": [
+          "what-stands-now, Money (docs/lead/what-stands-now.md on main): \"**The receiver and the Control socket** move to Money; a payment names the Terms it read.\""
+        ],
+        "ground": "the receiver moves to Money"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a600582047026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef170158200858c2606efede4dbc2bd4538f87b3c6369e517e238f9d2b41109d1be2b50ecc0258202afec97359dd3fbe2bf3f9d8651baf8942100a15ec46cb8b593d76480cb45ef40358203c00983cc2a44a307c258116299334d413f8bbc608134d71fc5ec474deda99b3045818753de29fc60171d9a0ff98e3c94f735ce3328c146bc2d9c505582075dc021da714ee7b51c4358444e6be48f18c48b8335b57ecce67d700fa0437c85896dfeba13771eef6a164cd5a538a468f8f5ee2be2f0fa306024b44c853de6ee11e6eedf500daabbbae224ab13f16330f31010b8c9f1effe03547035f950a30511296eb1f7285091b4d605ed5e5e79cc602cc0fc40c891822e089aa0299ab33c9c058f162b8f1cdb72453c6a5beedcab06b2f7f4645ae43247af6eac5a5a99256fb48d84f02084f955e446a7e9b87722e22cdf602f521ba830158200bf5ab67621ba5b35bcff84c4d6ef0b55f13fd4f83742fa9e179ae9f5459971758408b5758d2bc064cf548372b5f5989b631a10c1f158c0127a09697d9264578ccbd1c12c1443f81f54a016015c17b312b025bc8046af56abe7ba4223e56a95f2d52",
+            "id": "3a86bd83596e46ba1f1c2485596d483c3983ad9fb8120ec31b7b845bea9b64f7",
+            "key": null,
+            "label": "v2/receiver/X/its words",
+            "payload": "a100782254686520776f726473206f662076322f72656365697665722f58202874657374292e"
+          },
+          {
+            "bytes": "83a600582047026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef170158200858c2606efede4dbc2bd4538f87b3c6369e517e238f9d2b41109d1be2b50ecc02582033636275fec42c3f154134b335a95717adfd3d48549869278f9c1bbec63b141c0358202c6f77c76ea718ed26952cb69e1f553e41941f6db0f6da08da848586ea34d3c2045818c41b10758591ecb15dbb069949e92f7cde59043de4f77af10558208a5b851cd5b97009cab7ea80f1efed36e424329d1f905105589f8f894dcc5e3359010aebc6c3d1d3395051ed98c44800f7b589e84680b1e9cddc62e173963cd5bf04bc6e73b33c9ba2fd4bd5790d283ffb37442c0a77aea196b6ca0d9af9c551e9e2a8065861cbef30864ac59518d0768012634a21a7af590b8991ae76821fe21afe51e85737f87d2520f088cbb3a03712d9903d536d2e23575a6c5b4c20ef27f8f53130e26648a6a8bdbe41dba64b7d97f2ab8d272f44acf2eb922a947658e0db5bfc5e5a5a2c216ee5f45c5df448c5dd5bfddccfe8a2e8361491e5e9382ffa58d19852d631258cf0a0c741b8f0248fef5a1abb9628a47ec198dcebad1a2245ac72d788886798cad348b578fb8f0a95cfe5d602f119276d6d8020ee9e93416a096680d64a108cd4e7e73fbfa7830158200bf5ab67621ba5b35bcff84c4d6ef0b55f13fd4f83742fa9e179ae9f5459971758406016e76e4a7924bfffc7acb50823cde99aafd7d1e07e83bd1aa3d7eca7da80c04bbf9245593fb674b341579b336631c7a4413cd36d1b1ddb88c730450112a089",
+            "id": "b16301996cb1b64050933427af768dc177794175b017d7b975f2f83ad9e2b762",
+            "key": null,
+            "label": "v2/receiver/X",
+            "payload": "a502818200582047026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef17038100048258203a86bd83596e46ba1f1c2485596d483c3983ad9fb8120ec31b7b845bea9b64f7825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f60a8200001380"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820475eab547018fbaf3055beba605bf62dbcd87a4086926f35bfb59af20ba44c370358205a1fdbb659d398ba52f16d52659000610f011af32ce131ae24752a8cf7a1496c045818d0e553ea287e18e157a16e7bb943a82149a29e5cf5b4553b055820f7f58ff473a514252ca2c7de8ffe1631d28906880d6a71fe2c0e8e46333a494e58a2c4774a4e58b53ffbafcae9eec5f041e3fbaf70c8c4d70de0220302850143d2df236b0186f7b0e0b87ed1eafb18f86a7728566bdda0cfdbe79975a7113ccffae7016466407b53e4edf0f1085e6864f7ef00c0018240a037379e6f88adee8dacf646c604e866ab662080f80f3887c1c1eda3bfd25fb72f5e088691b216c7284423fd6eaf07b3ec23eae3a66ba93500a18f7a9f97101d47bd5fc7ab5f734e946e4aeae683015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958405f085b5b0c0203d3a17109dba9db03e34acadb161bca407dc38bf60d5bff41a7d7aecb6994b2f68f40b592e1be67bf03f6de44b7a38b0541bab7ebd26e6e78dd",
+            "id": "1179631d6ee41bf88b657799f6bae7e888450eece147393b2b4e38c3d2da3932",
+            "key": null,
+            "label": "v2/receiver/W, receiver X/its words",
+            "payload": "a100782e54686520776f726473206f662076322f72656365697665722f572c2072656365697665722058202874657374292e"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258202e1ac103ec151529e11fda877df0be7da1fbac5dc69397dca42bd1c98480d91d0358207ad0554b35d48751e8bc822746ff0e99747648e638c5a42f91c47b2d80e84f0b0458183c527e9c6be7a1e039d358a777dc73636022fb299581e86b0558204366b770e94c7bc7305ea8fb3c350bdd313a990080c54344b77a7dbc84439c2059014f2573ac171426f5f21e4eb25bdf4cb5097c10cce27cea22f65c484bf260ee53bbdac9a0bcc60eeeb791f8528dc542b17bf1b4319bb7c1ec9a95b7ffcd48ef9808c48608b810730e5d928ba3c76ab3e092d20679bed9042b2023260cf0d1ee6ee461595fd497cf1ca751fd9430e80b2a026e2a80cbe51a4ec11e85f75b79cf79de5a6aa136b2d927764eacab0760d9ef4420383bd0688afa0cceef943ac61b9846d0a3c7aa55dd87b1f4e84bff225c2d6038e4f3b9cb12289302852d68124835450895d21d20321fd14249b1245357b6b85ae36360870d7c3100e0d08eff00eb39bae1d481fc3777af489730aae6f98706d6cb2c86c8dc25183e36d06813ab53bd6a3d61cf3df57574a3ca63340662ec6e894a7776a8cc8cded2c6dacf73227d59098ef09ac64b6426449b65592f41b84ebce6a1f74286eb60b06cb5fd0fb04dc7e6ab5170116aff753f40c82d53676283015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840b95fb2952cf79229e4fd8ae2aeec5698a8124d559e1c840227441bcca1768ebd9fe9ef98ff9fad6cf28b9a4281b8c68fd0ab778d01d9582a78c178324edd79b4",
+            "id": "03d7fcdeff7ad81bc646dfd3b9f597dac51e1e044e3de8dfac62665f566d4b6c",
+            "key": null,
+            "label": "v2/receiver/W, receiver X",
+            "payload": "a5028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35038100048258201179631d6ee41bf88b657799f6bae7e888450eece147393b2b4e38c3d2da3932825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f60a82025820b16301996cb1b64050933427af768dc177794175b017d7b975f2f83ad9e2b7621380"
+          },
+          {
+            "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258200d1ea0cd1739d89ba7b83b27b6bf5ddaffc0815b6dd92f3d7973fc84a0f06d890358208d85fed5c78b424990a6691ce3484234b7b73662c4d757a5837cc4c3deabead00458183cc483c7dae0fb9771f78205491ac7caa7b37fe49485838b0558204b96efc7b4537aff2d9932e9ae3e2ccc58a93829af61fa991cc0222cfefd2c5658bbbe3eeacd3052cb2bec80e31267a4f9f36520e352d16c8202b382161fe7a551174c47710b9cf0845a1cb012f69527abd799eefbc1b964db7c7bee0dd9792d7fad82467f3c015999455ed6a236f44a274f5984d1aa30fe2aec99184a4f777d4b1d2d3fd73f99b3e35ff8b52de200b94314e0f22b629e4d56832b04e5927771259a4b79a0d562d7591da14df2ae6960ede1bcb5ba71636b42871ee19e14236d6e349bc29ee632702be461cb2844d09ecff3d58ae10c11c40e2303342c83015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea58404afc63f26c17f94987cf8de1e993100dcca0fbaf1990b5c7824fffa2eed2e2a2f4166519d4db5bfb4caf896388c5bf8c31cfa3f7b408544f6af3fb569b196a2c",
+            "id": "069c18614cc264328f205daf9057099b811eded4a9a261075c9b26ebcd57b606",
+            "key": null,
+            "label": "v2/receiver/B's assent to W",
+            "payload": "a400582003d7fcdeff7ad81bc646dfd3b9f597dac51e1e044e3de8dfac62665f566d4b6c01582003d7fcdeff7ad81bc646dfd3b9f597dac51e1e044e3de8dfac62665f566d4b6c02000680"
+          }
+        ],
+        "against_sheet": null,
+        "also": [],
+        "answer": {
+          "disputed": false,
+          "keepers_counted": [],
+          "keepers_not_showing": [],
+          "qualifier": "as shown",
+          "reason": "no version is named, and W has no Terms in force (A has no act within W shown after B's assent)",
+          "rule": "5.1.4",
+          "who": null,
+          "word": "not shown"
+        },
+        "decides": [
+          "draft 26, 5.1.4: \"Where that act names no version, a verifier MUST take the receiver from that agreement's Terms in force, per the keepers that agreement's Terms name, qualified **per keeper** with those keepers named, or, where they name none, **as shown** (§5.5, §5.8, §5.13).\"",
+          "draft 26, 5.4.1: \"Where it names none, knots show it: each party in whose name one of those assents is counted has made an act in that same name within the agreement (a Terms act or a Statement of that agreement, and no other knot) that is shown after every one of those assents (§5.13).\""
+        ],
+        "identities": [
+          {
+            "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "label": "identity A (test)"
+          },
+          {
+            "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+            "label": "identity B (test)"
+          },
+          {
+            "id": "47026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef17",
+            "label": "identity J (test)"
+          }
+        ],
+        "layers": {
+          "clocks": [],
+          "envelope_chain": null,
+          "keepers": [],
+          "money": []
+        },
+        "limits": null,
+        "name": "v2 67: a receiver that is another agreement, no version named, W's Terms not in force: not shown",
+        "not_held": [],
+        "part": "4.1",
+        "question": {
+          "args": [
+            {
+              "id": "03d7fcdeff7ad81bc646dfd3b9f597dac51e1e044e3de8dfac62665f566d4b6c",
+              "label": "v2/receiver/W, receiver X"
+            }
+          ],
+          "ask": "receiver"
+        },
+        "reader": {
+          "anchoring": null,
+          "on_behalf_of": null
+        },
+        "reading": [
+          "the ledger, \"Publishing the Terms is the publisher's assent\" (27 November, 20:49–20:50): \"Yes, I don’t see the need to have her sign twice\": verifier 2's separate assent by the signer of the Terms, to those Terms, is not written again"
+        ],
+        "sheet_line": null,
+        "status": "changed",
+        "stubs_asked": [],
+        "tests": "5.1.4",
+        "verifier_2_case": 67
+      }
+    },
+    {
+      "index": 66,
+      "name": "v2 68: a verifier that would stop following receivers after one agreement: W's Terms not in force before the limit: not shown",
+      "marks": {
+        "story": "waiting for Money draft 15",
+        "answer": "waiting for Money draft 15"
+      },
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 7.2, row 66",
+        "rule": "what-stands-now, Money",
+        "quoted": "**The receiver and the Control socket** move to Money; a payment names the Terms it read.",
+        "what_changes": "the receiver moves to Money",
+        "claim": "traced"
+      },
+      "waits_for": {
+        "what": "Money draft 15 (pull request 509, under review)",
+        "rule": "what-stands-now, Money",
+        "says": [
+          "what-stands-now, Money (docs/lead/what-stands-now.md on main): \"**The receiver and the Control socket** move to Money; a payment names the Terms it read.\""
+        ],
+        "ground": "the receiver moves to Money"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a600582047026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef170158200858c2606efede4dbc2bd4538f87b3c6369e517e238f9d2b41109d1be2b50ecc0258202afec97359dd3fbe2bf3f9d8651baf8942100a15ec46cb8b593d76480cb45ef40358203c00983cc2a44a307c258116299334d413f8bbc608134d71fc5ec474deda99b3045818753de29fc60171d9a0ff98e3c94f735ce3328c146bc2d9c505582075dc021da714ee7b51c4358444e6be48f18c48b8335b57ecce67d700fa0437c85896dfeba13771eef6a164cd5a538a468f8f5ee2be2f0fa306024b44c853de6ee11e6eedf500daabbbae224ab13f16330f31010b8c9f1effe03547035f950a30511296eb1f7285091b4d605ed5e5e79cc602cc0fc40c891822e089aa0299ab33c9c058f162b8f1cdb72453c6a5beedcab06b2f7f4645ae43247af6eac5a5a99256fb48d84f02084f955e446a7e9b87722e22cdf602f521ba830158200bf5ab67621ba5b35bcff84c4d6ef0b55f13fd4f83742fa9e179ae9f5459971758408b5758d2bc064cf548372b5f5989b631a10c1f158c0127a09697d9264578ccbd1c12c1443f81f54a016015c17b312b025bc8046af56abe7ba4223e56a95f2d52",
+            "id": "3a86bd83596e46ba1f1c2485596d483c3983ad9fb8120ec31b7b845bea9b64f7",
+            "key": null,
+            "label": "v2/receiver/X/its words",
+            "payload": "a100782254686520776f726473206f662076322f72656365697665722f58202874657374292e"
+          },
+          {
+            "bytes": "83a600582047026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef170158200858c2606efede4dbc2bd4538f87b3c6369e517e238f9d2b41109d1be2b50ecc02582033636275fec42c3f154134b335a95717adfd3d48549869278f9c1bbec63b141c0358202c6f77c76ea718ed26952cb69e1f553e41941f6db0f6da08da848586ea34d3c2045818c41b10758591ecb15dbb069949e92f7cde59043de4f77af10558208a5b851cd5b97009cab7ea80f1efed36e424329d1f905105589f8f894dcc5e3359010aebc6c3d1d3395051ed98c44800f7b589e84680b1e9cddc62e173963cd5bf04bc6e73b33c9ba2fd4bd5790d283ffb37442c0a77aea196b6ca0d9af9c551e9e2a8065861cbef30864ac59518d0768012634a21a7af590b8991ae76821fe21afe51e85737f87d2520f088cbb3a03712d9903d536d2e23575a6c5b4c20ef27f8f53130e26648a6a8bdbe41dba64b7d97f2ab8d272f44acf2eb922a947658e0db5bfc5e5a5a2c216ee5f45c5df448c5dd5bfddccfe8a2e8361491e5e9382ffa58d19852d631258cf0a0c741b8f0248fef5a1abb9628a47ec198dcebad1a2245ac72d788886798cad348b578fb8f0a95cfe5d602f119276d6d8020ee9e93416a096680d64a108cd4e7e73fbfa7830158200bf5ab67621ba5b35bcff84c4d6ef0b55f13fd4f83742fa9e179ae9f5459971758406016e76e4a7924bfffc7acb50823cde99aafd7d1e07e83bd1aa3d7eca7da80c04bbf9245593fb674b341579b336631c7a4413cd36d1b1ddb88c730450112a089",
+            "id": "b16301996cb1b64050933427af768dc177794175b017d7b975f2f83ad9e2b762",
+            "key": null,
+            "label": "v2/receiver/X",
+            "payload": "a502818200582047026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef17038100048258203a86bd83596e46ba1f1c2485596d483c3983ad9fb8120ec31b7b845bea9b64f7825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f60a8200001380"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820475eab547018fbaf3055beba605bf62dbcd87a4086926f35bfb59af20ba44c370358205a1fdbb659d398ba52f16d52659000610f011af32ce131ae24752a8cf7a1496c045818d0e553ea287e18e157a16e7bb943a82149a29e5cf5b4553b055820f7f58ff473a514252ca2c7de8ffe1631d28906880d6a71fe2c0e8e46333a494e58a2c4774a4e58b53ffbafcae9eec5f041e3fbaf70c8c4d70de0220302850143d2df236b0186f7b0e0b87ed1eafb18f86a7728566bdda0cfdbe79975a7113ccffae7016466407b53e4edf0f1085e6864f7ef00c0018240a037379e6f88adee8dacf646c604e866ab662080f80f3887c1c1eda3bfd25fb72f5e088691b216c7284423fd6eaf07b3ec23eae3a66ba93500a18f7a9f97101d47bd5fc7ab5f734e946e4aeae683015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958405f085b5b0c0203d3a17109dba9db03e34acadb161bca407dc38bf60d5bff41a7d7aecb6994b2f68f40b592e1be67bf03f6de44b7a38b0541bab7ebd26e6e78dd",
+            "id": "1179631d6ee41bf88b657799f6bae7e888450eece147393b2b4e38c3d2da3932",
+            "key": null,
+            "label": "v2/receiver/W, receiver X/its words",
+            "payload": "a100782e54686520776f726473206f662076322f72656365697665722f572c2072656365697665722058202874657374292e"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258202e1ac103ec151529e11fda877df0be7da1fbac5dc69397dca42bd1c98480d91d0358207ad0554b35d48751e8bc822746ff0e99747648e638c5a42f91c47b2d80e84f0b0458183c527e9c6be7a1e039d358a777dc73636022fb299581e86b0558204366b770e94c7bc7305ea8fb3c350bdd313a990080c54344b77a7dbc84439c2059014f2573ac171426f5f21e4eb25bdf4cb5097c10cce27cea22f65c484bf260ee53bbdac9a0bcc60eeeb791f8528dc542b17bf1b4319bb7c1ec9a95b7ffcd48ef9808c48608b810730e5d928ba3c76ab3e092d20679bed9042b2023260cf0d1ee6ee461595fd497cf1ca751fd9430e80b2a026e2a80cbe51a4ec11e85f75b79cf79de5a6aa136b2d927764eacab0760d9ef4420383bd0688afa0cceef943ac61b9846d0a3c7aa55dd87b1f4e84bff225c2d6038e4f3b9cb12289302852d68124835450895d21d20321fd14249b1245357b6b85ae36360870d7c3100e0d08eff00eb39bae1d481fc3777af489730aae6f98706d6cb2c86c8dc25183e36d06813ab53bd6a3d61cf3df57574a3ca63340662ec6e894a7776a8cc8cded2c6dacf73227d59098ef09ac64b6426449b65592f41b84ebce6a1f74286eb60b06cb5fd0fb04dc7e6ab5170116aff753f40c82d53676283015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840b95fb2952cf79229e4fd8ae2aeec5698a8124d559e1c840227441bcca1768ebd9fe9ef98ff9fad6cf28b9a4281b8c68fd0ab778d01d9582a78c178324edd79b4",
+            "id": "03d7fcdeff7ad81bc646dfd3b9f597dac51e1e044e3de8dfac62665f566d4b6c",
+            "key": null,
+            "label": "v2/receiver/W, receiver X",
+            "payload": "a5028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35038100048258201179631d6ee41bf88b657799f6bae7e888450eece147393b2b4e38c3d2da3932825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f60a82025820b16301996cb1b64050933427af768dc177794175b017d7b975f2f83ad9e2b7621380"
+          },
+          {
+            "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258200d1ea0cd1739d89ba7b83b27b6bf5ddaffc0815b6dd92f3d7973fc84a0f06d890358208d85fed5c78b424990a6691ce3484234b7b73662c4d757a5837cc4c3deabead00458183cc483c7dae0fb9771f78205491ac7caa7b37fe49485838b0558204b96efc7b4537aff2d9932e9ae3e2ccc58a93829af61fa991cc0222cfefd2c5658bbbe3eeacd3052cb2bec80e31267a4f9f36520e352d16c8202b382161fe7a551174c47710b9cf0845a1cb012f69527abd799eefbc1b964db7c7bee0dd9792d7fad82467f3c015999455ed6a236f44a274f5984d1aa30fe2aec99184a4f777d4b1d2d3fd73f99b3e35ff8b52de200b94314e0f22b629e4d56832b04e5927771259a4b79a0d562d7591da14df2ae6960ede1bcb5ba71636b42871ee19e14236d6e349bc29ee632702be461cb2844d09ecff3d58ae10c11c40e2303342c83015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea58404afc63f26c17f94987cf8de1e993100dcca0fbaf1990b5c7824fffa2eed2e2a2f4166519d4db5bfb4caf896388c5bf8c31cfa3f7b408544f6af3fb569b196a2c",
+            "id": "069c18614cc264328f205daf9057099b811eded4a9a261075c9b26ebcd57b606",
+            "key": null,
+            "label": "v2/receiver/B's assent to W",
+            "payload": "a400582003d7fcdeff7ad81bc646dfd3b9f597dac51e1e044e3de8dfac62665f566d4b6c01582003d7fcdeff7ad81bc646dfd3b9f597dac51e1e044e3de8dfac62665f566d4b6c02000680"
+          }
+        ],
+        "against_sheet": null,
+        "also": [],
+        "answer": {
+          "disputed": false,
+          "keepers_counted": [],
+          "keepers_not_showing": [],
+          "qualifier": "as shown",
+          "reason": "W, the first agreement read, has no Terms in force, so no receiver is followed and the limit is not reached",
+          "rule": "5.1.4",
+          "who": null,
+          "word": "not shown"
+        },
+        "decides": [
+          "draft 26, 5.1.4: \"Where that act names no version, a verifier MUST take the receiver from that agreement's Terms in force, per the keepers that agreement's Terms name, qualified **per keeper** with those keepers named, or, where they name none, **as shown** (§5.5, §5.8, §5.13).\"",
+          "draft 26, 5.1.4: \"A verifier that stops following receivers from agreement to agreement before a party is reached answers **unchecked**, and says how far it followed (§3.6, §7).\""
+        ],
+        "identities": [
+          {
+            "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "label": "identity A (test)"
+          },
+          {
+            "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+            "label": "identity B (test)"
+          },
+          {
+            "id": "47026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef17",
+            "label": "identity J (test)"
+          }
+        ],
+        "layers": {
+          "clocks": [],
+          "envelope_chain": null,
+          "keepers": [],
+          "money": []
+        },
+        "limits": {
+          "receivers": 1
+        },
+        "name": "v2 68: a verifier that would stop following receivers after one agreement: W's Terms not in force before the limit: not shown",
+        "not_held": [],
+        "part": "4.1",
+        "question": {
+          "args": [
+            {
+              "id": "03d7fcdeff7ad81bc646dfd3b9f597dac51e1e044e3de8dfac62665f566d4b6c",
+              "label": "v2/receiver/W, receiver X"
+            }
+          ],
+          "ask": "receiver"
+        },
+        "reader": {
+          "anchoring": null,
+          "on_behalf_of": null
+        },
+        "reading": [
+          "the ledger, \"Publishing the Terms is the publisher's assent\" (27 November, 20:49–20:50): \"Yes, I don’t see the need to have her sign twice\": verifier 2's separate assent by the signer of the Terms, to those Terms, is not written again",
+          "the lead's note of 27 November, row C29: \"Unchecked, saying how far.\" The lead's reading"
+        ],
+        "sheet_line": null,
+        "status": "changed",
+        "stubs_asked": [],
+        "tests": "5.1.4",
+        "verifier_2_case": 68
+      }
+    },
+    {
+      "index": 67,
+      "name": "v2 69: a version that names no receiver: no one receives, not shown",
+      "marks": {
+        "story": "waiting for Money draft 15",
+        "answer": "waiting for Money draft 15"
+      },
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 7.2, row 67",
+        "rule": "what-stands-now, Money",
+        "quoted": "**The receiver and the Control socket** move to Money; a payment names the Terms it read.",
+        "what_changes": "the receiver moves to Money",
+        "claim": "traced"
+      },
+      "waits_for": {
+        "what": "Money draft 15 (pull request 509, under review)",
+        "rule": "what-stands-now, Money",
+        "says": [
+          "what-stands-now, Money (docs/lead/what-stands-now.md on main): \"**The receiver and the Control socket** move to Money; a payment names the Terms it read.\""
+        ],
+        "ground": "the receiver moves to Money"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a600582047026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef170158200858c2606efede4dbc2bd4538f87b3c6369e517e238f9d2b41109d1be2b50ecc0258202afec97359dd3fbe2bf3f9d8651baf8942100a15ec46cb8b593d76480cb45ef40358203c00983cc2a44a307c258116299334d413f8bbc608134d71fc5ec474deda99b3045818753de29fc60171d9a0ff98e3c94f735ce3328c146bc2d9c505582075dc021da714ee7b51c4358444e6be48f18c48b8335b57ecce67d700fa0437c85896dfeba13771eef6a164cd5a538a468f8f5ee2be2f0fa306024b44c853de6ee11e6eedf500daabbbae224ab13f16330f31010b8c9f1effe03547035f950a30511296eb1f7285091b4d605ed5e5e79cc602cc0fc40c891822e089aa0299ab33c9c058f162b8f1cdb72453c6a5beedcab06b2f7f4645ae43247af6eac5a5a99256fb48d84f02084f955e446a7e9b87722e22cdf602f521ba830158200bf5ab67621ba5b35bcff84c4d6ef0b55f13fd4f83742fa9e179ae9f5459971758408b5758d2bc064cf548372b5f5989b631a10c1f158c0127a09697d9264578ccbd1c12c1443f81f54a016015c17b312b025bc8046af56abe7ba4223e56a95f2d52",
+            "id": "3a86bd83596e46ba1f1c2485596d483c3983ad9fb8120ec31b7b845bea9b64f7",
+            "key": null,
+            "label": "v2/receiver/X/its words",
+            "payload": "a100782254686520776f726473206f662076322f72656365697665722f58202874657374292e"
+          },
+          {
+            "bytes": "83a600582047026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef170158200858c2606efede4dbc2bd4538f87b3c6369e517e238f9d2b41109d1be2b50ecc02582033636275fec42c3f154134b335a95717adfd3d48549869278f9c1bbec63b141c0358202c6f77c76ea718ed26952cb69e1f553e41941f6db0f6da08da848586ea34d3c2045818c41b10758591ecb15dbb069949e92f7cde59043de4f77af10558208a5b851cd5b97009cab7ea80f1efed36e424329d1f905105589f8f894dcc5e3359010aebc6c3d1d3395051ed98c44800f7b589e84680b1e9cddc62e173963cd5bf04bc6e73b33c9ba2fd4bd5790d283ffb37442c0a77aea196b6ca0d9af9c551e9e2a8065861cbef30864ac59518d0768012634a21a7af590b8991ae76821fe21afe51e85737f87d2520f088cbb3a03712d9903d536d2e23575a6c5b4c20ef27f8f53130e26648a6a8bdbe41dba64b7d97f2ab8d272f44acf2eb922a947658e0db5bfc5e5a5a2c216ee5f45c5df448c5dd5bfddccfe8a2e8361491e5e9382ffa58d19852d631258cf0a0c741b8f0248fef5a1abb9628a47ec198dcebad1a2245ac72d788886798cad348b578fb8f0a95cfe5d602f119276d6d8020ee9e93416a096680d64a108cd4e7e73fbfa7830158200bf5ab67621ba5b35bcff84c4d6ef0b55f13fd4f83742fa9e179ae9f5459971758406016e76e4a7924bfffc7acb50823cde99aafd7d1e07e83bd1aa3d7eca7da80c04bbf9245593fb674b341579b336631c7a4413cd36d1b1ddb88c730450112a089",
+            "id": "b16301996cb1b64050933427af768dc177794175b017d7b975f2f83ad9e2b762",
+            "key": null,
+            "label": "v2/receiver/X",
+            "payload": "a502818200582047026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef17038100048258203a86bd83596e46ba1f1c2485596d483c3983ad9fb8120ec31b7b845bea9b64f7825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f60a8200001380"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820475eab547018fbaf3055beba605bf62dbcd87a4086926f35bfb59af20ba44c370358205a1fdbb659d398ba52f16d52659000610f011af32ce131ae24752a8cf7a1496c045818d0e553ea287e18e157a16e7bb943a82149a29e5cf5b4553b055820f7f58ff473a514252ca2c7de8ffe1631d28906880d6a71fe2c0e8e46333a494e58a2c4774a4e58b53ffbafcae9eec5f041e3fbaf70c8c4d70de0220302850143d2df236b0186f7b0e0b87ed1eafb18f86a7728566bdda0cfdbe79975a7113ccffae7016466407b53e4edf0f1085e6864f7ef00c0018240a037379e6f88adee8dacf646c604e866ab662080f80f3887c1c1eda3bfd25fb72f5e088691b216c7284423fd6eaf07b3ec23eae3a66ba93500a18f7a9f97101d47bd5fc7ab5f734e946e4aeae683015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958405f085b5b0c0203d3a17109dba9db03e34acadb161bca407dc38bf60d5bff41a7d7aecb6994b2f68f40b592e1be67bf03f6de44b7a38b0541bab7ebd26e6e78dd",
+            "id": "1179631d6ee41bf88b657799f6bae7e888450eece147393b2b4e38c3d2da3932",
+            "key": null,
+            "label": "v2/receiver/W, receiver X/its words",
+            "payload": "a100782e54686520776f726473206f662076322f72656365697665722f572c2072656365697665722058202874657374292e"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258202e1ac103ec151529e11fda877df0be7da1fbac5dc69397dca42bd1c98480d91d0358207ad0554b35d48751e8bc822746ff0e99747648e638c5a42f91c47b2d80e84f0b0458183c527e9c6be7a1e039d358a777dc73636022fb299581e86b0558204366b770e94c7bc7305ea8fb3c350bdd313a990080c54344b77a7dbc84439c2059014f2573ac171426f5f21e4eb25bdf4cb5097c10cce27cea22f65c484bf260ee53bbdac9a0bcc60eeeb791f8528dc542b17bf1b4319bb7c1ec9a95b7ffcd48ef9808c48608b810730e5d928ba3c76ab3e092d20679bed9042b2023260cf0d1ee6ee461595fd497cf1ca751fd9430e80b2a026e2a80cbe51a4ec11e85f75b79cf79de5a6aa136b2d927764eacab0760d9ef4420383bd0688afa0cceef943ac61b9846d0a3c7aa55dd87b1f4e84bff225c2d6038e4f3b9cb12289302852d68124835450895d21d20321fd14249b1245357b6b85ae36360870d7c3100e0d08eff00eb39bae1d481fc3777af489730aae6f98706d6cb2c86c8dc25183e36d06813ab53bd6a3d61cf3df57574a3ca63340662ec6e894a7776a8cc8cded2c6dacf73227d59098ef09ac64b6426449b65592f41b84ebce6a1f74286eb60b06cb5fd0fb04dc7e6ab5170116aff753f40c82d53676283015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840b95fb2952cf79229e4fd8ae2aeec5698a8124d559e1c840227441bcca1768ebd9fe9ef98ff9fad6cf28b9a4281b8c68fd0ab778d01d9582a78c178324edd79b4",
+            "id": "03d7fcdeff7ad81bc646dfd3b9f597dac51e1e044e3de8dfac62665f566d4b6c",
+            "key": null,
+            "label": "v2/receiver/W, receiver X",
+            "payload": "a5028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35038100048258201179631d6ee41bf88b657799f6bae7e888450eece147393b2b4e38c3d2da3932825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f60a82025820b16301996cb1b64050933427af768dc177794175b017d7b975f2f83ad9e2b7621380"
+          },
+          {
+            "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258200d1ea0cd1739d89ba7b83b27b6bf5ddaffc0815b6dd92f3d7973fc84a0f06d890358208d85fed5c78b424990a6691ce3484234b7b73662c4d757a5837cc4c3deabead00458183cc483c7dae0fb9771f78205491ac7caa7b37fe49485838b0558204b96efc7b4537aff2d9932e9ae3e2ccc58a93829af61fa991cc0222cfefd2c5658bbbe3eeacd3052cb2bec80e31267a4f9f36520e352d16c8202b382161fe7a551174c47710b9cf0845a1cb012f69527abd799eefbc1b964db7c7bee0dd9792d7fad82467f3c015999455ed6a236f44a274f5984d1aa30fe2aec99184a4f777d4b1d2d3fd73f99b3e35ff8b52de200b94314e0f22b629e4d56832b04e5927771259a4b79a0d562d7591da14df2ae6960ede1bcb5ba71636b42871ee19e14236d6e349bc29ee632702be461cb2844d09ecff3d58ae10c11c40e2303342c83015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea58404afc63f26c17f94987cf8de1e993100dcca0fbaf1990b5c7824fffa2eed2e2a2f4166519d4db5bfb4caf896388c5bf8c31cfa3f7b408544f6af3fb569b196a2c",
+            "id": "069c18614cc264328f205daf9057099b811eded4a9a261075c9b26ebcd57b606",
+            "key": null,
+            "label": "v2/receiver/B's assent to W",
+            "payload": "a400582003d7fcdeff7ad81bc646dfd3b9f597dac51e1e044e3de8dfac62665f566d4b6c01582003d7fcdeff7ad81bc646dfd3b9f597dac51e1e044e3de8dfac62665f566d4b6c02000680"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820cb267a52155a42865a7f7de8f941358ba22b1c9cb3736753ba76037d7473b1b60358207a2e7576418dc73cfa597801d27e06cb7ceb29e6ef7731b326c6acfffc24a9fe0458189e362ad66cd9f11c7f05508433867ac8a16b32f2d23514be055820c737c712996e14faf9558001be37cb73e3a5848a2da2bc8b8073519a4695b48058c6698796f9c2eb74c609bcec3b1d25237e9b1806f6d234ac7fcfc8a16395821afc539099b048c69f4e8bb5ed3ecbaeaecc7900977b69ef188818899437ae5e5dac3985934c601ebed0afcf37b4afa1056129cb6b73593892ce08d9a1ec40b210ce7a23ff5122827b8e58762976ce871ace6e8665add89d661b96abfc2efa12f2df04cc443a94bc7916a63570c6cdf51f129f500f705d7b1d702fb08d5775ec9662036d481ad83a5eebdbc06e4455c52beff77289dd0a3ae1c546147eecaf7dd2c8326d8bda7f6183015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840e9b4f9111b26f03cb0f10007ee3adbcc2b1fe6d301e9fcd38ee36816b2a1bceade6a8d23e6c3fd3ed7f45465f5fc7ab74a2685eea55652266f2b32a6c37555a2",
+            "id": "d1f9f82646416dd8f5e002dfb74a0ec7373e370f1b72ce0376a6c1d433eb3f36",
+            "key": null,
+            "label": "v2/receiver/W2, no receiver/its words",
+            "payload": "a100783054686520776f726473206f662076322f72656365697665722f57322c206e6f207265636569766572202874657374292e"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582089098505622a9bfc47f3aa312b49ba27406f733ac8f749823a3ed8ac3baf800e03582063f6b68ead3946172a71893e303d9d0b329e0b1b27bb5ac6f7809c26aa5f44df0458187d98fd4e47329a399469668b440646509d1a2ead85722c7e0558209da244f6ab038d0437b34bb7d2457735562782a0b4f46584685e0de6778dea6659012ad3b591b747af17940f33ef0f9fa6319cd8c6cc3c9e62050d597599414ad72a7cc4100964d5e1a090c07f3f59f6cbedc47e08be9a4d9361c2cb4059af9e130547e7e05bfdf59021d75237ac8e6b4e9d332d8560a97e8d0cd1c42c4907005c81d8b36a96b9725794baa46526dd6dae3f8c58bd81368151753692792e9b54a6b3f8bc2590dcc76afeb21e8e9483f420961a9f690ab3ba6d70295409c4bf3e2327b9450a889673ce2a13c61196b5468e492d54f9f71a5d2043b3cac35d354bfed304173e80e10c4b98eed53477229dc0520a27131191bc3219083e29f68e91a4c984fe67df80a2175b3b7126ecb5407d4d1af960283efca2b453d1dc6aec27f0db3596e36548d4789647ad15a74cb8a11f07c1f4ee93ddfe3cbe20a3c55f878d256d5efc605916637eff7c3c83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840e410d656a6c52a20eecc31db04488ace2df8a52a7e81166cc7abed65d145e1e717c8dc3114c9e7779e1a1b9d0c343143031700ebcb723d04d1f82d1d3eeb1e5c",
+            "id": "d8f7e11b0ac98ac5aa5bf0558f3af5deb43e15f404cf3b982aadde2aeeae78da",
+            "key": null,
+            "label": "v2/receiver/W2, no receiver",
+            "payload": "a4028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e3503810004825820d1f9f82646416dd8f5e002dfb74a0ec7373e370f1b72ce0376a6c1d433eb3f36825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f61380"
+          }
+        ],
+        "against_sheet": null,
+        "also": [],
+        "answer": {
+          "disputed": false,
+          "keepers_counted": [],
+          "keepers_not_showing": [],
+          "qualifier": "none",
+          "reason": "the version named, W2, names no receiver",
+          "rule": "5.1.4",
+          "who": null,
+          "word": "not shown"
+        },
+        "decides": [
+          "draft 26, 5.1.4: \"If a version read names no receiver, or names as receiver a signer or a role that is not among its own parties, or the spot named is not filled, or is filled more than once (which of them receives is not said), or an agreement is met a second time on the way, no one receives, and the answer is **not shown**.\""
+        ],
+        "identities": [
+          {
+            "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "label": "identity A (test)"
+          },
+          {
+            "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+            "label": "identity B (test)"
+          },
+          {
+            "id": "47026557400ecd4b14d0341e92af00b6f56d102bfeb2b3319f418e694cd5ef17",
+            "label": "identity J (test)"
+          }
+        ],
+        "layers": {
+          "clocks": [],
+          "envelope_chain": null,
+          "keepers": [],
+          "money": []
+        },
+        "limits": null,
+        "name": "v2 69: a version that names no receiver: no one receives, not shown",
+        "not_held": [],
+        "part": "4.1",
+        "question": {
+          "args": [
+            {
+              "id": "d8f7e11b0ac98ac5aa5bf0558f3af5deb43e15f404cf3b982aadde2aeeae78da",
+              "label": "v2/receiver/W2, no receiver"
+            },
+            {
+              "id": "d8f7e11b0ac98ac5aa5bf0558f3af5deb43e15f404cf3b982aadde2aeeae78da",
+              "label": "v2/receiver/W2, no receiver"
+            }
+          ],
+          "ask": "receiver"
+        },
+        "reader": {
+          "anchoring": null,
+          "on_behalf_of": null
+        },
+        "reading": [
+          "the ledger, \"Publishing the Terms is the publisher's assent\" (27 November, 20:49–20:50): \"Yes, I don’t see the need to have her sign twice\": verifier 2's separate assent by the signer of the Terms, to those Terms, is not written again"
+        ],
+        "sheet_line": null,
+        "status": "rewritten",
+        "stubs_asked": [],
+        "tests": "5.1.4",
+        "verifier_2_case": 69
+      }
+    },
+    {
+      "index": 68,
+      "name": "v2 70: a receiver asked of Y2 with no version named, Y2 not in force: no one receives, not shown (the loop not reached)",
+      "marks": {
+        "story": "waiting for Money draft 15",
+        "answer": "waiting for Money draft 15"
+      },
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 7.2, row 68",
+        "rule": "what-stands-now, Money",
+        "quoted": "**The receiver and the Control socket** move to Money; a payment names the Terms it read.",
+        "what_changes": "the receiver moves to Money",
+        "claim": "traced"
+      },
+      "waits_for": {
+        "what": "Money draft 15 (pull request 509, under review)",
+        "rule": "what-stands-now, Money",
+        "says": [
+          "what-stands-now, Money (docs/lead/what-stands-now.md on main): \"**The receiver and the Control socket** move to Money; a payment names the Terms it read.\""
+        ],
+        "ground": "the receiver moves to Money"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258203f0ee6f1c0957c559ab748a8dd713f2db92c56ef407251cc8fd808c53b741eb403582011ab56bf9b92872db244ab4018930c183ff91baf939b191fee85800caf29f6d8045818ca57576c2c70cb2ecbcd45adc635df762914569dcb4e8fe605582003dc28cbfaa864ada13714a13c70dfc9dba6fbc16da48cc258c5c1565f4633ab58a00937563df88885c943a31d9b8c1415abac7a598a97272c84d19d3463d841a17b191d8bc353d0d730e48781d8a20b4e29614cb415663ed3aef4248bcdeeee12a7b21409d36af939bc929b3b781afa300d8f82dbffc50090ff700779a39e4151035961f262c0daa93d0c164fe68e28633b89e26aae3c6b283e510e42f2fb61fbb4c1120284162355f9aad38c852b3c62285d4af24b5c1eaa55eecce9dca051a43f83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840a7d85bdc339a2eb449b21b64ae07d9f5de30383b6d198c925c0ed4db7bd8434a4c2d400327fa9fe89f9a6dc5a301d3596f3bee87bbe4064f452b56633aabc991",
+            "id": "61288ddcfdba090b85faf9b7aeedda24fe0658ea31d44e0da2d55ad25dc1f95e",
+            "key": null,
+            "label": "v2/loop/Y1, no receiver/its words",
+            "payload": "a100782c54686520776f726473206f662076322f6c6f6f702f59312c206e6f207265636569766572202874657374292e"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258205b4df77e6f555f5709457aadf97c7fc53d936ed3ca03e0214cbaed207141e0880358206d054d0496892fa9d0edbba051177bb70acb227aac1bf0f5e3d18b56356669c304581831cc6ce100cea1890194a5e90417173da96285e484bedec605582021756cd93f2491fff76b86cde5fc20d04c3a267295cd2694fb871db9b7f7689b590106cf5c6b8d2cec5274129fe3f3fac2f8b04ccfc80df77e8500bb3c897ab338000f440c94b26cf0c74fbd6c903fec05b7316ddbae2f90af6d6e89cf6ffbfc97f60ca6dad6f4e6d993f3eb35bb7b4bdef0bf40cc6da1b62a46efee18e4e2efe62020880744f3808d1028c83a0f4253c830efb1e9aebcf6f797de7a936a711a02cc0f633c02843956c295a0e851d3cb274c4b52c990e2fb671755fe253ae12551941a2259de7137c10368eec71c93e2a6d66315c94ff94b3b4314f6b7d15e17e263fc47c091c74c55986cdec94a3a8cc071bdb5f462e24945bf7c3f559680812ca31d90e9c8ebf3ec181d2a2b2fbfa8c75aed9201506ddd43574dbdef8de181b2525f5ff81eee1be383015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584067c8feea5070bbc06c441312b721984054bc7d314b6e48aef286e5a3b834d41f9bf8522002a3cb4dfe3f25b3ccbb6a07d59f42bd56d64532560fc30dffb50a6a",
+            "id": "3ed872264c6e7fbb157bc1ca10e13fedb7617dc551508f3f93c06333e148ffdc",
+            "key": null,
+            "label": "v2/loop/Y1, no receiver",
+            "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd60381000482582061288ddcfdba090b85faf9b7aeedda24fe0658ea31d44e0da2d55ad25dc1f95e825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f61380"
+          },
+          {
+            "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820f957d1b2a8d4a14f5b7b27bbb7929d0e7715bf8a8cfc5d8f36f6199274a0603903582099e246947e40f8f53b13f7c673192ad3eba6d83a9e2ed7be34456e94153824200458188bf05d19228b752e715a7bbc888a9769d5a42a5ec09abc90055820fd2ca3f3b0b8664fe674befd57e1a989ba93ca03ee34a8d89a2867748f0e104358a0c586b08f0c35f19c7be1d0159f5fd9be942f5f9d9bd982295eddc4829577435b2ad923c0ebc56dca9b94823a137610f2add4fd77c0b6209785503b87fd27c70dfe4e1c5147062284fcdfa7266c638cac4ed8f685e5bf89e4f7393e7b5c8729a93a5a471ac79b430629184ef5f0b799ba89c6335b528c88d73d35a3342ec5629d3b07ae0fad383033bb18f7636d9579ea95053616740ea46e71678a2031c7142d83015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea584022af38af49286a898061c05ea4254a2c80811ad2b0109e004016ae41ffaf0783d8cff08f2ae587a5bd4bfc2ca6cf16e40544d9e893e3b3c4005ca2609f0197d9",
+            "id": "ca8b67e20605ab053eaa29441e49093dea324b1979a8bc676c9e6c450d13b398",
+            "key": null,
+            "label": "v2/loop/Y2, receiver Y1/its words",
+            "payload": "a100782c54686520776f726473206f662076322f6c6f6f702f59322c207265636569766572205931202874657374292e"
+          },
+          {
+            "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820c57fd88dc8746bfd41b544e28826bdc18c0b2f50f156b44da28b81cf879fbd7b03582050c031273c973279517f3f930dbcb7ce4391f5c2b9523838a5286f7d6aa1835f0458183f45b14690e996d846da0c52e88e398fd36c88e9778369ec055820c2f8132eb82d52c0d6dbcf505563225e7feab7fb8ea0337bbd9f1cd1448ae5f259012bc3533ddb639305ef6db35319f2b07434b3b44fe9757e35f802bfe8de8f764db333675fbc57e5a45df692e369f347f03f367ed86d707a1c332898689ee6593010c2940a0faff8809efb00ad16c80057b4b5123c65a8ed2f1a4e95cf98238ea5dd20341dbf95edd43c79916be37e304d7b5a240441edff09d6857c2a3bf9d1350c09cfb569a13d1a373f52e5c46cde29a4f74971cb56c943ca2de70603e606a50f5dd748dee8e1b5fdc01949b8d27498d764fe7cec0c6aed4530be8c640bf35e534cb713abb934104bec998485287a27355017efff6a7942a9c67b277f00911811ca98e6f70f1b1b0c64625eb5fb95e67903712665a4a1494905388da6fabaea6e937cd0d5b18ba9efea934f403cac41639254bd5df1f94510bec90080387927bd6add1721f1cdde9067484683015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea584094fd4758f53e1b0c378a09dd9c26aedafa39c510f1962ae4be08ea1bd86cb0a69f723264522fb11f32cf142d6e914e12324ef509a79093bd10a880c479f631c7",
+            "id": "284fc8907b35de50d38fd711adcbb94ab5997517c7bfcdc4b0609863397dc967",
+            "key": null,
+            "label": "v2/loop/Y2, receiver Y1",
+            "payload": "a50281820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e3503810004825820ca8b67e20605ab053eaa29441e49093dea324b1979a8bc676c9e6c450d13b398825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f60a820258203ed872264c6e7fbb157bc1ca10e13fedb7617dc551508f3f93c06333e148ffdc1380"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820573920c53a93ae496d4c5f611222cab3782950faeb22fe51dbf4e129aced7e940358202c21d13df5013698b08b1c4126222dd0f93b506a2498b9cc432a35ddba5b95dc0458183ce0723c43992086465e5fd4a56c65dd7ce56205c3815326055820b0dab3dc3733a41ae9ca658b0bb492c522625ac47c1c7b2dceefc44ef2e4857658c5b362f2180573ccc25e4f3783e11381a7df8c8a947dbc69670a067ec4c56c70c259ec0a9db9a36eaa1bf26ea10b756667f54b758163841d4ff8b556c5decfd6bb859f988c23d76d961074516598b4ec1a3557cd4da4c289d2793614e851867f0608d8a22b10b02aa6aabd56d10934e3d8c26496f236e40b7161d89950164f8a2f5a2a2ee92140319357f735d7ff1ead89c60733bdd3515ecc164ee684cce83cb6dcf4f1f004002c4d60e0ecf1d9598f39b2eaf550336ab53c1fca0cc980034b07d673df9fd483015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840e78aea420c932c7d212923b5ac241a02a6d215df00dd7cb6a3734f75607529c9955fa27ab532fb74c76ae6cf07065936ff723e6a2bc6d550679384f54b31d415",
+            "id": "4444eb446ff59c09f46365bfe93bf52378f1af09c2c2189c984197eba24e03b7",
+            "key": null,
+            "label": "v2/loop/Y1 v2, receiver Y2/its words",
+            "payload": "a100782f54686520776f726473206f662076322f6c6f6f702f59312076322c207265636569766572205932202874657374292e"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820bbe207643eead188956f745d32a428b1e13716c1dd7e72ec7fd9117e557da51c03582065273441a842c837766f59dc575dbefcc051457dc4c9ebfd3125173de9bbd911045818d998486332f2bc4b09d1e8a987b700a494993c8114f4fe95055820fdd74cc58f25224bef99999597600499eead5b93e8cae44ed87cedfbf2fb5ef25901937c8d49ef8a31a3298b99aac2095b16b276216a1f767f5ab0b7ddc9da61afed20f5e192335327aa30de8036c6e640ee853c487f259c1b1eafdc2405398f30dfa5c1da242ea0145a99a13157fb915638356a0d96faede1d52251f981ba8745b7e2c24a0f3df34d6d3f6b59950c81ed012ef9097e3689e611af6d23d277d17494973fa11b39e8de7189a81c51742f97cb20b2bd6012b0b2f45cbb4468c064d06a8eea6ca27bb990a636936c6842e93ba19f23cd14602a6b37139b2a420043221fb5259cc638159953320d44621985cdd1ab9a9ff285d93c1dbd7c1bfa7a9e9dbacef0009abd62aa55132676da62b22d2c019c632bb6e8d7cdce932dbf6e8889d0148e6f066fd372ee844e6b938095b93a45d1c9f1caaf249ffdedd668d30b74f46760e4a24a17dc55c99899ec4729ca02379c5608faefd1ce98fb165ce291b476fa816b0132881cd93ea81fb139a7dd22a9f7910c62e482a593e6e25c2a0d68925fe45681c78fbe09902186eb70eeac7c69bdc4de88aac04aee494ea153d16df5a3a2442846d8d852de71a42ebc46e9bfbeda9a8683015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840dcb689c47d69fa013556c3d76ad6c6fc77fd425bb349889882bd10639bf875f758c59ed15c1c4bfa36e3f29b1b8aa81bd9a53eb338def9e0611453eee15e21b6",
+            "id": "58111feaa3b6cfc11fa319032955befbeb7391234adfa425a3b51d70f5b98dbe",
+            "key": null,
+            "label": "v2/loop/Y1 v2, receiver Y2",
+            "payload": "a70058203ed872264c6e7fbb157bc1ca10e13fedb7617dc551508f3f93c06333e148ffdc0158203ed872264c6e7fbb157bc1ca10e13fedb7617dc551508f3f93c06333e148ffdc028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6038100048258204444eb446ff59c09f46365bfe93bf52378f1af09c2c2189c984197eba24e03b7825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f60a82025820284fc8907b35de50d38fd711adcbb94ab5997517c7bfcdc4b0609863397dc967138158203ed872264c6e7fbb157bc1ca10e13fedb7617dc551508f3f93c06333e148ffdc"
+          }
+        ],
+        "against_sheet": null,
+        "also": [],
+        "answer": {
+          "disputed": false,
+          "keepers_counted": [],
+          "keepers_not_showing": [],
+          "qualifier": "as shown",
+          "reason": "Y2 has no Terms in force (B has no act within Y2 after its Terms act), so the agreement met a second time on the way is never reached",
+          "rule": "5.1.4",
+          "who": null,
+          "word": "not shown"
+        },
+        "decides": [
+          "draft 26, 5.1.4: \"Where that act names no version, a verifier MUST take the receiver from that agreement's Terms in force, per the keepers that agreement's Terms name, qualified **per keeper** with those keepers named, or, where they name none, **as shown** (§5.5, §5.8, §5.13).\"",
+          "draft 26, 5.1.4: \"If a version read names no receiver, or names as receiver a signer or a role that is not among its own parties, or the spot named is not filled, or is filled more than once (which of them receives is not said), or an agreement is met a second time on the way, no one receives, and the answer is **not shown**.\"",
+          "draft 26, 5.4.1: \"Where it names none, knots show it: each party in whose name one of those assents is counted has made an act in that same name within the agreement (a Terms act or a Statement of that agreement, and no other knot) that is shown after every one of those assents (§5.13).\""
+        ],
+        "identities": [
+          {
+            "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "label": "identity A (test)"
+          },
+          {
+            "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+            "label": "identity B (test)"
+          }
+        ],
+        "layers": {
+          "clocks": [],
+          "envelope_chain": null,
+          "keepers": [],
+          "money": []
+        },
+        "limits": null,
+        "name": "v2 70: a receiver asked of Y2 with no version named, Y2 not in force: no one receives, not shown (the loop not reached)",
+        "not_held": [],
+        "part": "4.1",
+        "question": {
+          "args": [
+            {
+              "id": "284fc8907b35de50d38fd711adcbb94ab5997517c7bfcdc4b0609863397dc967",
+              "label": "v2/loop/Y2, receiver Y1"
+            }
+          ],
+          "ask": "receiver"
+        },
+        "reader": {
+          "anchoring": null,
+          "on_behalf_of": null
+        },
+        "reading": [
+          "the ledger, \"Publishing the Terms is the publisher's assent\" (27 November, 20:49–20:50): \"Yes, I don’t see the need to have her sign twice\": verifier 2's separate assent by the signer of the Terms, to those Terms, is not written again"
+        ],
+        "sheet_line": null,
+        "status": "rewritten",
+        "stubs_asked": [],
+        "tests": "5.1.4",
+        "verifier_2_case": 70
+      }
+    },
+    {
+      "index": 73,
+      "name": "v2 75: the receiver named by an offer: its maker",
+      "marks": {
+        "story": "waiting for Money draft 15",
+        "answer": "waiting for Money draft 15"
+      },
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 7.2, row 73",
+        "rule": "what-stands-now, Money",
+        "quoted": "**The receiver and the Control socket** move to Money; a payment names the Terms it read.",
+        "what_changes": "the receiver moves to Money",
+        "claim": "traced"
+      },
+      "waits_for": {
+        "what": "Money draft 15 (pull request 509, under review)",
+        "rule": "what-stands-now, Money",
+        "says": [
+          "what-stands-now, Money (docs/lead/what-stands-now.md on main): \"**The receiver and the Control socket** move to Money; a payment names the Terms it read.\""
+        ],
+        "ground": "the receiver moves to Money"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a6005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa1015820a2463a8072638fb759bc348ea74d5c8d0660daf8bafc6a6e65f0340371bea07202582090e18c60760346daf802273829da545ebd0a412ae56fd0a5077d726ae5e0e76403582088a9342e6ede40b00028dbca36262c7007c65a2308ba6d73104a674c765b8de5045818d694382bb2a481db1e248f47a3c33e2870f8d1010e4d7bf9055820b78fe97a2ed0043681ed0420880e8cfcdfc1c5b3aecae1707a8d7d5c293510085898f655d5c91562eaa109ddedd673ffa826c6ca7398758384f81acde0c4e9fab4582ffdbb101144119a3ec4791d3da0e35f9e9f66f5a550a2de658be9d016da108415b5efa89866609b3b791f7289db3c9a53df41f987f72aad52de270b88ab5a1382c237c34ec94cfa3ad239e65e230253ea6e9b49c0d743c1dcaf28859385e8e4ecbb9a67e25b9342569987faa00fbeffd9186f651e2862aa8301582047768fe03fcc6e64070bba718d81337da0be66e2fcab8ac89c54bd422e5730ad5840660320248b10ec138fef96ac1e670cae2cad7650e96f854b9451af6d07a3940008d8850cb4f238a0a0087f1929644cdf9b38c63201c764f0c450064ab789869a",
+            "id": "01469e3894035102647089d70fd96a66ccffb92bd65daf2e70303c146cc3b272",
+            "key": null,
+            "label": "v2/spot/offer O/its words",
+            "payload": "a100782454686520776f726473206f662076322f73706f742f6f66666572204f202874657374292e"
+          },
+          {
+            "bytes": "83a6005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa1015820a2463a8072638fb759bc348ea74d5c8d0660daf8bafc6a6e65f0340371bea07202582076ea42553ff6b2a77937465a11cb3d05cb9440d4749be3c4b9bab8800aa59d0e0358203538389de025742cf5f4e3548c0ae092a38df411d0b684dfef3462132632a5860458182724846c6cfd5fad11a80ca18b7b86936a4f6d221f263881055820d5cb09bc60b6bb734370cfdaafe91ce00ea7923622b5b2ceb5e0ae4ac4ee04b45901c401647a3f7b85497e107ae9b9a9f56302ff810c8165caefa195d9700e27431fd299531a56f9a5922245a5b47621bafeef6cda691f1bb43b22b582a330d1c063f4953b6feb83dc0fc7b291309b1f90920671d63ba92a8616a02fc76ac0180c07f98b36caea102ba04b70740a5bccabf809812f5f7993a026e6ee4898fc0a5950cacf0d334192c3c915620fbcba849e46c4d6c8be760cd2df725bc1c6474f36e374b0ac6c33ef8079bc01784f526efd97d4253a513812593fa60c821e95059e90effad600815aef37a7c1783cf2d8054d7ddf3629a4b4d1240b098a12924310288153fa0db52869af56afaf6748468b8f6d0a9726ddf7de565ac5ed1e226cbbdcc06d4b13ca943dbd164f1812f5a4a75c8ae20f70a249a1251244520ef10a5b3e65404f6c6c4de8fa7ac128f74cb5080f04bf72d859188647ccdcc7859024e9d04ac9988a640c096d39e96832ec14b9d777fd056f9233ddba0179f0208c6d0e1c74fbd73f517b9b09b73b11a8adc58fe20ae3a84eb92815c8c882ff94189b93380ffa9162d0ea97ed4e68bd0cf0a0d6b79cf680a0d95953d254ca4e758c7a4aa2359e76b1fe9266014d41c8eb84521749f2e3b39137ce10e0a223f5040b5921dd110edcf5488301582047768fe03fcc6e64070bba718d81337da0be66e2fcab8ac89c54bd422e5730ad584059786973def8fe9bf7ba4d3942c7c3091731e16e0483ee4a9c51bb0463d9a5afe694eddf460be6b731aa5258cb893c32c2098f6b206c3bd4627934fb78cb73ac",
+            "id": "3aeb35f3864e90468ea03fd962ba4fbbf192e428b4b29a05533f813fff00d242",
+            "key": null,
+            "label": "v2/spot/offer O",
+            "payload": "a6028282005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa18201a30000015820fc8813789687eec7217bdb95fb43e69135f70a96de5512e01dbe66ab7857160302825820025e1098490f817d7c7a51179755dd8aeac55b5589a7776884425b19e08e5c0a8281582083b505a7c7b368c8e2d6326b8839fef247e59073b1967dc8aa75d1e6cb4f89d6f50381000482582001469e3894035102647089d70fd96a66ccffb92bd65daf2e70303c146cc3b272825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f606825820df7321657bc15c23bc51f10a1f5aa7f3ebd203fe6dfad65a2cd7b016803b26d08182005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa10a8200001380"
+          },
+          {
+            "bytes": "83a600582083b505a7c7b368c8e2d6326b8839fef247e59073b1967dc8aa75d1e6cb4f89d6015820cfeda10ef435e99af8acf9b3d82c7d7016bcaaf7e17dc9f22c82ff9aca69411702582020895e457b72561b930d799408031208e323e739dcd944fcbb4b54d730d7407e03582014a953ab8406187081df1f0d3fef63b3318f7d6818d53d5a48d4221998ea7ccf0458180d3e9e79eb2acf4a9a1cdabd3520e1c660cbd0c2c20599b30558204e6491a76f765a79a89d5f4f36c670faace02864396a7101966b818dd438010c58bb9dd152fbab69abd1b79e2b6443b6dc6636b5d414cbaa10783900eb655c985efec791e8852759ecd53338a790e54bba4d81a42a4a26b04415b473c27a09b28a61098b2c80ee79b345cd0a2bd75e6c170a74122b62fb77d48f3e544b182dfd4464ca0b3dee91624b9f820225093ebbfde2d75c0d5b34854ecc1bd9f2b10117750409cb61c6fc77952f55c62cc73b2488daa145d19c6c6d7aa04db2369a101671a2e7aa02bfe39b48bae7c087cdf391f37cf5e8a2aa931326b754d14d83015820eb6f0c6f779f31fd84cff1bb53abd2862bd69c17850f98f8f455f359f74bcec4584055ad48b5e214e3a49ad5c0c6cea0b5e95d190baa6072166be9e8a48673ec2281b76df501df747e62758a7eedef3f0397e9e7de50f050d192b4c53df1e638de35",
+            "id": "860a77f99739b094a505efefd057bf45a248d2aecdba731cbff2ad9314397eb2",
+            "key": null,
+            "label": "v2/spot/U's assent to O (the proof)",
+            "payload": "a40058203aeb35f3864e90468ea03fd962ba4fbbf192e428b4b29a05533f813fff00d2420158203aeb35f3864e90468ea03fd962ba4fbbf192e428b4b29a05533f813fff00d24202000680"
+          },
+          {
+            "bytes": "83a6005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa1015820a2463a8072638fb759bc348ea74d5c8d0660daf8bafc6a6e65f0340371bea0720258207e146cc72b8746b7a490393626e974acf3d995dcb9f2a438bc1f20ce6646056c03582011ef89751770a5bd69378f0b1e4f4cf280d701f65c15761f98d5a052ea00840d045818332ce9550bc0b744aaf67582cff80bd7f22eb08ae694769d055820cbf2702689e9f1d25b785a2f711b4e6113dc0ccfa8e610d7f1b5bafced87a61158b7113d69b481ca891ba65645602ae6df66662783894b56d2e20cd9eebdc678fb77b3e60da11640ad2395cbe188cf6736e4440b1d622a12dd138e848ba109464e5cd922afee08e24bb1cbe66366b007f25501992b961442b904685dbcc2b2876fafeb4b738459add9d91ec427b0b8001f8395a90bf30cfba6cf9043b2798fbe48e31d6849e352154f07dbe4d219c061f35a485132944575b6869e4ecde5bcd6e17dcff0c6baad49dbe82a6c32d87d8f460e798e027fe748928301582047768fe03fcc6e64070bba718d81337da0be66e2fcab8ac89c54bd422e5730ad584099afc76805e6f5fdf3e6e8d86ec1d4a86874f9151ea0440a64e20aaf99ddeb82ac72453c069fdc654649e1327563a189859d58b159cbfbd507d54c78c5f15ef5",
+            "id": "51b93e7c7acf91f39147167e78eccb902909ccf271e5578556f0228ed0946650",
+            "key": null,
+            "label": "v2/spot/O v2/its words",
+            "payload": "a100782154686520776f726473206f662076322f73706f742f4f207632202874657374292e"
+          },
+          {
+            "bytes": "83a6005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa1015820a2463a8072638fb759bc348ea74d5c8d0660daf8bafc6a6e65f0340371bea0720258208ffe09166cd0f2a6d5b1278cedbbaaccd0563322a1d6f59b7a39cf3dcf604077035820932c517882c3900e659a4b59fe978f5cc111c5ed38b1686c04c1cbd26e72a4150458188333ced7945cbc8db7c891764e4f46e7f1cfcc32a3be9368055820c83f54bc5311a611f3e7de1eba66ddab8e6ede30c950ce50551b228faca251955902524f48c7602c8947c68143d675f62be05e49f7d92d2ef21943b9b27e5441d7c8f2916770d642fdd2fe1e15d2a280a062518afb1e4d6290b50a14c7705ec85c5df177bc50c6557e9cba4624ab7ca24237fef600ce0f8f20a844e0f67dd88f7ba7774b9f6d78ef2d90758513a6613daece46a6b0f442232d2089547a51014e95dcab95ee9ebc9f85cd9e0a1eb756522a5dfa3b101e8372ea103b9417170dbbb33093c15d90cbc977acb74fac277ae437fb088bca651d0f04aff9a7412f24a35ef300b22a641e2def73cc8e925147c46712a23726f6a8efd78740c955a5f032987e11e3ff82bf010fe77ba52e7ff98fa8fcaf4bf09a6ef6a02ac98acab397652db73a89d7dbc2b784eff32a367be5fc5cc21110a367df77ab72264b0bdc5021cbfead8576e88b3f2d937a96e77a5e08a33857931874c5f4cd0983279875e5d7882bd827a2244b93ac4ec8a992a4c7699dc9b95aa8d02764b5d315c36136a7cbfe132bd905fcce1b5ff9af633c2d1500d54683e431f3376bdc35517da4152ef5b78c2d77a3c918d004c75471c96f326ec09307def9be39862fb6a0ed5f41425c80f4caf77bd371c5626960f51266e5b08bed6d1d727bfc0a366fb07a674a3afb897ee5f487c65855d521b252a86483884bded5a286119a33e3e67a7623b8ff8e99092ab5b36f49688deb6470fdbc43d28d7fb70953141dc9a5c00c5a67fd2204220ebbb4f0395846dd33ad2df58fe29e072a1cfebc6d6d1d1388eced5444fb99315c03300f1cf4d1998518769a1072a5920494a97c5dcf0848f6d5f699eeb574c5437e2ca0c4e5572c3f3e6dc009a17ab96f70e7558301582047768fe03fcc6e64070bba718d81337da0be66e2fcab8ac89c54bd422e5730ad58409afbdf25198c949858bf0a3a16be1d577463040bb54459846e4c31d983577c5442c271333add752b9bba1657bac047f778fdec811c501d0e4976cac9ec4a8168",
+            "id": "f434d55f4ac125617ae852a3a038c8be9b1bb908b81053386128fb03de2ccadd",
+            "key": null,
+            "label": "v2/spot/O v2",
+            "payload": "a90058203aeb35f3864e90468ea03fd962ba4fbbf192e428b4b29a05533f813fff00d2420158203aeb35f3864e90468ea03fd962ba4fbbf192e428b4b29a05533f813fff00d242028282005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa18201a30000015820fc8813789687eec7217bdb95fb43e69135f70a96de5512e01dbe66ab7857160302825820025e1098490f817d7c7a51179755dd8aeac55b5589a7776884425b19e08e5c0a8281582083b505a7c7b368c8e2d6326b8839fef247e59073b1967dc8aa75d1e6cb4f89d6f50381000482582051b93e7c7acf91f39147167e78eccb902909ccf271e5578556f0228ed0946650825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f606825820df7321657bc15c23bc51f10a1f5aa7f3ebd203fe6dfad65a2cd7b016803b26d08182005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa10a8200000d825820334888cce7e1e63582850c4bfe3ef0a44da2a499b1a4916780e39e861808e5c98102138158203aeb35f3864e90468ea03fd962ba4fbbf192e428b4b29a05533f813fff00d242"
+          }
+        ],
+        "against_sheet": null,
+        "also": [],
+        "answer": {
+          "disputed": false,
+          "keepers_counted": [],
+          "keepers_not_showing": [],
+          "qualifier": "as shown",
+          "reason": "O v2, in force, names party 0, M, as receiver",
+          "rule": "5.1.4",
+          "who": {
+            "id": "a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa1",
+            "label": "identity M (test)"
+          },
+          "word": "shown"
+        },
+        "decides": [
+          "draft 26, 5.1.4: \"Where that act names no version, a verifier MUST take the receiver from that agreement's Terms in force, per the keepers that agreement's Terms name, qualified **per keeper** with those keepers named, or, where they name none, **as shown** (§5.5, §5.8, §5.13).\"",
+          "draft 26, 5.1.4: \"Where the receiver so named is one of that agreement's own parties, the answer is that party.\""
+        ],
+        "identities": [
+          {
+            "id": "a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa1",
+            "label": "identity M (test)"
+          },
+          {
+            "id": "83b505a7c7b368c8e2d6326b8839fef247e59073b1967dc8aa75d1e6cb4f89d6",
+            "label": "identity U (test)"
+          }
+        ],
+        "layers": {
+          "clocks": [],
+          "envelope_chain": null,
+          "keepers": [],
+          "money": []
+        },
+        "limits": null,
+        "name": "v2 75: the receiver named by an offer: its maker",
+        "not_held": [],
+        "part": "4.2",
+        "question": {
+          "args": [
+            {
+              "id": "3aeb35f3864e90468ea03fd962ba4fbbf192e428b4b29a05533f813fff00d242",
+              "label": "v2/spot/offer O"
+            }
+          ],
+          "ask": "receiver"
+        },
+        "reader": {
+          "anchoring": null,
+          "on_behalf_of": null
+        },
+        "reading": [
+          "the ledger, \"Publishing the Terms is the publisher's assent\" (27 November, 20:49–20:50): \"Yes, I don’t see the need to have her sign twice\": verifier 2's separate assent by the signer of the Terms, to those Terms, is not written again",
+          "the lead's note of 27 November (docs/lead/notes/2026-11-27-draft-26-readings.md), row C2: \"Only the assents the agreement's own rule requires; the cMIP in `in_force` names which (K2's output). Not every assent counted.\" The lead's reading"
+        ],
+        "sheet_line": null,
+        "status": "rewritten",
+        "stubs_asked": [],
+        "tests": "5.1.4",
+        "verifier_2_case": 75
+      }
+    },
+    {
+      "index": 74,
+      "name": "v2 76: a receiver named as a role, filled once: the one who fills it receives",
+      "marks": {
+        "story": "waiting for Money draft 15",
+        "answer": "waiting for Money draft 15"
+      },
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 7.2, row 74",
+        "rule": "what-stands-now, Money",
+        "quoted": "**The receiver and the Control socket** move to Money; a payment names the Terms it read.",
+        "what_changes": "the receiver moves to Money",
+        "claim": "traced"
+      },
+      "waits_for": {
+        "what": "Money draft 15 (pull request 509, under review)",
+        "rule": "what-stands-now, Money",
+        "says": [
+          "what-stands-now, Money (docs/lead/what-stands-now.md on main): \"**The receiver and the Control socket** move to Money; a payment names the Terms it read.\""
+        ],
+        "ground": "the receiver moves to Money"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a6005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa1015820a2463a8072638fb759bc348ea74d5c8d0660daf8bafc6a6e65f0340371bea0720258200d541215dcdb3ed593a287062bb0c732cc5aefc50018f74f903a49aa9772e680035820e08d91a52f4fb4208dac315c0183ef4ead2f71ca8ea03173a94c0af7db6649e604581891ddc439477b103c74c14f20c0b944c454e1cd552cf75157055820159f134f0edfac34ffe213c4b029dbe9fb7ce2c2ab9b33f7c1849471617ba105589b587dcab7b2191da8b839dc0d189fe7abcd791e1b16b5974e76cf9c1fd33301ff8330a61229d4eed4f4c474097c4f3354c3b0d6ecd3efbc304095b7492b0f57214f8340e0852eccae3918f853b691ed2552dc93288cfb007a9c2ee0a9c52ba41e02c951723916e76fa245594fda7c8e2ac04042c32a0b8b72d996edbd9a1a316b9bb5f756f2a3fd03d0a6bcb7e0471632e5b99df9312ed3d2daf9f08301582047768fe03fcc6e64070bba718d81337da0be66e2fcab8ac89c54bd422e5730ad58405615e96d08425e50d708817523dc93bc30bcd44e763ab2295dcd614bce7f5d94773afce339047bdad4552ebbd4343f9a1733938ec6345e83e9e1a9db251fd18b",
+            "id": "84f89caa7326263ef3a2d9dc8ff0eaeb061442943e51ca7ae0363e6d96560369",
+            "key": null,
+            "label": "v2/spot receiver/X/its words",
+            "payload": "a100782754686520776f726473206f662076322f73706f742072656365697665722f58202874657374292e"
+          },
+          {
+            "bytes": "83a6005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa1015820a2463a8072638fb759bc348ea74d5c8d0660daf8bafc6a6e65f0340371bea0720258208f491d8ded05563d63944ea89342ef0b9eff55aa9d1f62360e2b29eb40c0617f035820e8269b87e39750164ca51440d41ba0fafa2be4fb94001d6562fefcb0f95286bd04581850fc346ea9004484bb9840ec20e4990cbfb2488782f0cfc80558209061cd1b16abd13b29122a4ef125cf57fb94bc9ff3eabad35cf5e57bf8f7f7725901c4fe1fde679d35be49010a58b947abfc5751b6ce6090a0140643714a28f5f1cbf989520779962a04d11fc40b3fa465e53d120415cd21719328b6b9210bfdfba797ea805de3dfcab5a5a10e7eb93bac8e2db75e0ddea4eaae2994e06efff4a982d2073ef6f70fcbaaaab52d3d6983a09ae71ddc76c73e7c4f6c507f9e96c8b5f0f30fe3f09fcb5bcff81c536058f4b636f3f44d60b9599831ef9d6da27db451e39f7c249a1862325b7970cc6fed21bc854ab98a2e1d738b8bf4dfd4c90c1accf8b511aa8b37d7cd8775cc4f601176aa80a3b3f3d476124b4b2c8032db74cce4b38c9df1f826b025b3ecce0d88e59e4c72aa308bd00f8d8a0fc0be802439e3d273bf228b777e306282752c52a443e65729e8e470052b5037dadc24cb7dd068fbc821c30d029a5aae118ebac352faa09e4fe8caa3bb216c5516269ac1755e07c76aa05d55c83fd660dbbfbb0d7ff6376f12051c320610c91e184fa9b91f8b9a8e585c97a0e67fc5a50ae53e5d90f1b299412607fc488bfcc55c7e663176ab391493934a276be94a3d7dab65918e5311f6f8c19cb032d0ee962ecb7e726689955c71ae0843788efc2ff5e2467bdab5a1545b7cefb7cf225bf0997ea7c562e25cc4cb88cb64731d8301582047768fe03fcc6e64070bba718d81337da0be66e2fcab8ac89c54bd422e5730ad5840bffbd1bc5446078d595a7bdaac04e9bfee080cce692dea5e9d24a6758fe14e64fe731d136299b194ecc1af1a5c7f8c8c4a81e6bcadec5d3dcfdf50ee2884f0d4",
+            "id": "79d3b559f9874c3a5ab6c10d3eee7f192bc74c44c5d69999b3683a71867a8e42",
+            "key": null,
+            "label": "v2/spot receiver/X",
+            "payload": "a6028282005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa18201a30003015820fc8813789687eec7217bdb95fb43e69135f70a96de5512e01dbe66ab7857160302825820025e1098490f817d7c7a51179755dd8aeac55b5589a7776884425b19e08e5c0a8281582083b505a7c7b368c8e2d6326b8839fef247e59073b1967dc8aa75d1e6cb4f89d6f50381000482582084f89caa7326263ef3a2d9dc8ff0eaeb061442943e51ca7ae0363e6d96560369825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f606825820df7321657bc15c23bc51f10a1f5aa7f3ebd203fe6dfad65a2cd7b016803b26d08182005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa10a8200011380"
+          },
+          {
+            "bytes": "83a600582083b505a7c7b368c8e2d6326b8839fef247e59073b1967dc8aa75d1e6cb4f89d6015820cfeda10ef435e99af8acf9b3d82c7d7016bcaaf7e17dc9f22c82ff9aca694117025820b77cfcacf8c33dbad8221615fa8cf3c05abe9b863264d8aa302ca42b3490beca0358205bd2f3a21b0a87ef4fc01cf6ef4cde79508826e94c597e1345393e01708e4fcd04581822f1bbb1219fbad8bde9f39b42e83dfdad2960a85937d482055820d84080a83be8a69c269914db1deb844b6106484fdfd045d455e13345b39614e058bbdc5d975e0ad4ea220d0b0b547073b7426e8624b25deae371f09211116734675e6c53d79660a9affa9036f80ab0b5cad7574c84325c4087f89d74fd00de0520215ccf696a1de73a72b43847b62184de669fbb37c07a8b556b41c1ac08c7d098378da55a96de489e87fc9a0e0de846fe9e5a734241e7119e9f94d1b199e73c37b1fe7ec94944ae6411d81b227c09acbb6c7c0ea7788232c0d64c05a466a87eaf15d68bf14cd1aa156572f897e08d905c817bff8348cfbf45680b098483015820eb6f0c6f779f31fd84cff1bb53abd2862bd69c17850f98f8f455f359f74bcec45840c04a64fdf832eea79274744adaa2eed2fb074b51f5a2da3ad09234937211340c946af3add7a1c4e0f9a8b7dc3ad20d7efd462ed8ffa5a8bf7b308a43e505a5e0",
+            "id": "6a62b2da77cdd9bf61f15b9ea4d8cb9e5518b07d3cc54411a8123535e745d24f",
+            "key": null,
+            "label": "v2/spot receiver/U's assent to X (the proof)",
+            "payload": "a400582079d3b559f9874c3a5ab6c10d3eee7f192bc74c44c5d69999b3683a71867a8e4201582079d3b559f9874c3a5ab6c10d3eee7f192bc74c44c5d69999b3683a71867a8e4202000680"
+          }
+        ],
+        "against_sheet": null,
+        "also": [],
+        "answer": {
+          "disputed": false,
+          "keepers_counted": [],
+          "keepers_not_showing": [],
+          "qualifier": "as shown",
+          "reason": "X names the role at position 1 as receiver; it is filled once, by U",
+          "rule": "5.1.4",
+          "who": {
+            "id": "83b505a7c7b368c8e2d6326b8839fef247e59073b1967dc8aa75d1e6cb4f89d6",
+            "label": "identity U (test)"
+          },
+          "word": "shown"
+        },
+        "decides": [
+          "draft 26, 5.1.4: \"Whatever a payer, an act or a rule of one agreement gives or owes to an agreement, it gives or owes to that agreement's receiver for the act (§3.2, **Receiver for an act**), read from the version of that agreement that the act names (§5.13).\"",
+          "draft 26, 5.1.4: \"any version shown as a version of that agreement serves, in force or not, and whether a filling stood under it is §5.10's.\"",
+          "draft 26, 5.1.4: \"If a version read names no receiver, or names as receiver a signer or a role that is not among its own parties, or the spot named is not filled, or is filled more than once (which of them receives is not said), or an agreement is met a second time on the way, no one receives, and the answer is **not shown**.\""
+        ],
+        "identities": [
+          {
+            "id": "a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa1",
+            "label": "identity M (test)"
+          },
+          {
+            "id": "83b505a7c7b368c8e2d6326b8839fef247e59073b1967dc8aa75d1e6cb4f89d6",
+            "label": "identity U (test)"
+          }
+        ],
+        "layers": {
+          "clocks": [],
+          "envelope_chain": null,
+          "keepers": [],
+          "money": []
+        },
+        "limits": null,
+        "name": "v2 76: a receiver named as a role, filled once: the one who fills it receives",
+        "not_held": [],
+        "part": "4.2",
+        "question": {
+          "args": [
+            {
+              "id": "79d3b559f9874c3a5ab6c10d3eee7f192bc74c44c5d69999b3683a71867a8e42",
+              "label": "v2/spot receiver/X"
+            },
+            {
+              "id": "79d3b559f9874c3a5ab6c10d3eee7f192bc74c44c5d69999b3683a71867a8e42",
+              "label": "v2/spot receiver/X"
+            }
+          ],
+          "ask": "receiver"
+        },
+        "reader": {
+          "anchoring": null,
+          "on_behalf_of": null
+        },
+        "reading": [
+          "the ledger, \"Publishing the Terms is the publisher's assent\" (27 November, 20:49–20:50): \"Yes, I don’t see the need to have her sign twice\": verifier 2's separate assent by the signer of the Terms, to those Terms, is not written again",
+          "the lead's note of 27 November, row C6: \"Any version shown as a version of that agreement; whether a filling stood under it is 5.10's.\" The lead's reading",
+          "the K5 stub as the framework now gives it: a filling for each assent, to a version naming the role, by a signer its parameters list (test data)",
+          "U's assent to X is written as the proof: verifier 2's stub listed the filling in its parameters"
+        ],
+        "sheet_line": null,
+        "status": "rewritten",
+        "stubs_asked": [
+          {
+            "answered": "one filling: U, by U's assent to X",
+            "asked": "who fills the spot at position 1 of X? (parameters [[U], true])",
+            "cmip": "025e1098490f817d7c7a51179755dd8aeac55b5589a7776884425b19e08e5c0a",
+            "stub": "K5 spot: a filling for each assent, to a version naming the role, by a signer its parameters list",
+            "task": "K5"
+          }
+        ],
+        "tests": "5.1.4",
+        "verifier_2_case": 76
+      }
+    },
+    {
+      "index": 75,
+      "name": "v2 77: a receiver named as a role whose cMIP the verifier lacks: unchecked",
+      "marks": {
+        "story": "waiting for Money draft 15",
+        "answer": "waiting for Money draft 15"
+      },
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 7.2, row 75",
+        "rule": "what-stands-now, Money",
+        "quoted": "**The receiver and the Control socket** move to Money; a payment names the Terms it read.",
+        "what_changes": "the receiver moves to Money",
+        "claim": "traced"
+      },
+      "waits_for": {
+        "what": "Money draft 15 (pull request 509, under review)",
+        "rule": "what-stands-now, Money",
+        "says": [
+          "what-stands-now, Money (docs/lead/what-stands-now.md on main): \"**The receiver and the Control socket** move to Money; a payment names the Terms it read.\""
+        ],
+        "ground": "the receiver moves to Money"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a6005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa1015820a2463a8072638fb759bc348ea74d5c8d0660daf8bafc6a6e65f0340371bea0720258201bd43c7aba7ed44120b28be2b6f816583093ab65640f4dd26abe77bc929e3acf035820932e7208b4b118c6ad49fef2defd1aaf09eb40df851a7e4d85b485a41a51aa1e045818774c4fbe6e19be91278ca9059e5710e21770a3de92395822055820324135008bbf79d1b7adcd6e0e288c3bf6e6abd5cc3b0e0255c640162b828e7c589a8381e1f75637bef722f54eb9ceb6f6f9700820cc317babba8081d14c7dc709dd58cdb12cc55af245308a8adb19fa6c91437660596bb8e9fbad81bbfa05caa609dd9604e018c1e290682f33b55c4cae916388390d7a4b1bd56d46fc508bd06564c1073f21b601c05c96213d8c12c7ef38735fe410fb8e7baca98d5eeb0dcf7b67cd7c394d0633d7e80e9047a68f5160730506f8a3e2666fd17cdb8301582047768fe03fcc6e64070bba718d81337da0be66e2fcab8ac89c54bd422e5730ad584023b71810803bfe90b099a5045f2a184c8e8e982835d489514257bad9f8cd79c13d05de0aa29aa13634c11540a5e4000d2b74cf2c4558f9fc0da77e152393055f",
+            "id": "ffbb9868d8a55f7be24b3a3a9e45fb25c33b68ad136ab468cb0961d93a921fc4",
+            "key": null,
+            "label": "v2/spot unknown/X/its words",
+            "payload": "a100782654686520776f726473206f662076322f73706f7420756e6b6e6f776e2f58202874657374292e"
+          },
+          {
+            "bytes": "83a6005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa1015820a2463a8072638fb759bc348ea74d5c8d0660daf8bafc6a6e65f0340371bea07202582009dcc8f88c7c2b355ee327013e01c1413209feec46f799a68e5080765772e11f03582027daf0e68cd07a5cf894e98defdf4b7c75468b57a942b073bcea54411b016e7404581851f70031eab56522f56a3e6792332766058c114e5b689aa2055820eecc38a27cbdfa7feaad2e6467ba8038ece8af063cde84a52b0602893fdc4d1d5901a09987b6d43202b661c125806eb1eb5c0e4257c5bf444a0277f72a7e7bb20d7b9796e80147bc71a6fd8b0a68c6328d591c6fc62aacb243ed39005d1120fbaaed3c8c49e62d40c1769995f2fdd19ae981aff81f4b834949b7b8dc5e6e89677a9362d96658b13e1343a95d80443ff6ca1174bcab911cea30e28a1bae9510601fac80631b17077ce044c74455e91d0a1bc129a2d5cd9f8c0552e1d210a173b2bb85a88639fa21e4afc6c2220a74cbddffbdd84fb7afd7375ad62d1cad6789beedb4954e48a273acddb5881ec9c58b94a9952d09cb147aca6f836db15063fe2aaa31ab9396f3d5c4eca8a2f5b1068075fdc1e7ad957dd877c0179245fcbc5f98799c7f14037cffed7947e253c7f9203f3de6300c8d7bb2d8f8401a0aab3aaca85daabca2cfb78cc32ecdf08cea2870675aae30594fbf4e776fa90fc5a2165c4d622c8913a79da6d55f679714b505e4183ececb17912f72abc8ec7c5b52103ff9904fe742d37af91cf1c9c13f1df4fd2a9d10f91d30120e9fce493a9d46b3d845585b2e068d8553ff02934192fb074885deee71b253b1dbd7ebe99c1b6f230aa8cf40018301582047768fe03fcc6e64070bba718d81337da0be66e2fcab8ac89c54bd422e5730ad584077e31ef2e7c57f5bad53032cf9ca92ed79edd892ea6eaf33c691c903a3cd071bae9e5b923861715b178a7ef7f4eda47396b9bbb5d69c3da2f090a9ee2ddebbe3",
+            "id": "9a578e4ef67e88d8d00a0dea2b78d685e1308ce247ab921afe8fbd40241b5860",
+            "key": null,
+            "label": "v2/spot unknown/X",
+            "payload": "a6028282005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa18201a30003015820fc8813789687eec7217bdb95fb43e69135f70a96de5512e01dbe66ab7857160302825820a8f09984d5f658400de66000b985b74470ce1621a74f2fe6766513d497e6474af603810004825820ffbb9868d8a55f7be24b3a3a9e45fb25c33b68ad136ab468cb0961d93a921fc4825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f606825820df7321657bc15c23bc51f10a1f5aa7f3ebd203fe6dfad65a2cd7b016803b26d08182005820a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa10a8200011380"
+          }
+        ],
+        "against_sheet": null,
+        "also": [],
+        "answer": {
+          "disputed": false,
+          "keepers_counted": [],
+          "keepers_not_showing": [],
+          "qualifier": "none",
+          "reason": "the role's spot cMIP (task K5) is not held",
+          "rule": "5.1.4",
+          "who": null,
+          "word": "unchecked"
+        },
+        "decides": [
+          "draft 26, 5.1.4: \"If the verifier lacks that agreement's acts, it is **unchecked** (§3.6).\"",
+          "draft 26, §3.6: \"where it lacks the cMIP, the answer is **unchecked**.\""
+        ],
+        "identities": [
+          {
+            "id": "a78b60c1ae7f87ee1154e7fdb3183f0cc3aaf4c1b89979bca46dda9ae392faa1",
+            "label": "identity M (test)"
+          }
+        ],
+        "layers": {
+          "clocks": [],
+          "envelope_chain": null,
+          "keepers": [],
+          "money": []
+        },
+        "limits": null,
+        "name": "v2 77: a receiver named as a role whose cMIP the verifier lacks: unchecked",
+        "not_held": [],
+        "part": "4.2",
+        "question": {
+          "args": [
+            {
+              "id": "9a578e4ef67e88d8d00a0dea2b78d685e1308ce247ab921afe8fbd40241b5860",
+              "label": "v2/spot unknown/X"
+            },
+            {
+              "id": "9a578e4ef67e88d8d00a0dea2b78d685e1308ce247ab921afe8fbd40241b5860",
+              "label": "v2/spot unknown/X"
+            }
+          ],
+          "ask": "receiver"
+        },
+        "reader": {
+          "anchoring": null,
+          "on_behalf_of": null
+        },
+        "reading": [
+          "the ledger, \"Publishing the Terms is the publisher's assent\" (27 November, 20:49–20:50): \"Yes, I don’t see the need to have her sign twice\": verifier 2's separate assent by the signer of the Terms, to those Terms, is not written again"
+        ],
+        "sheet_line": null,
+        "status": "rewritten",
+        "stubs_asked": [],
+        "tests": "5.1.4",
+        "verifier_2_case": 77
+      }
+    },
+    {
+      "index": 76,
+      "name": "v2 79: Terms whose `control` names a cMIP hold the Control task",
+      "marks": {
+        "story": "waiting for Money draft 15",
+        "answer": "waiting for Money draft 15"
+      },
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 7.2, row 76",
+        "rule": "what-stands-now, Money",
+        "quoted": "**The receiver and the Control socket** move to Money; a payment names the Terms it read.",
+        "what_changes": "the Control socket moves to Money",
+        "claim": "traced"
+      },
+      "waits_for": {
+        "what": "Money draft 15 (pull request 509, under review)",
+        "rule": "what-stands-now, Money",
+        "says": [
+          "what-stands-now, Money (docs/lead/what-stands-now.md on main): \"**The receiver and the Control socket** move to Money; a payment names the Terms it read.\""
+        ],
+        "ground": "the Control socket moves to Money"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a6005820f4d485d979b3bce166fddc145c5e99e1f1226114acd6484fa54d3e07455aa64701582024ed187a62d1e2d3f56220c0adbfa25b79314ff0e46ca621bbc75e46143d8e720258202c1d27db61ba9fc1b757df9f2f16587cf9304128b94f244341cb4d01e2ffa1d403582096b2e49035d26de86593ed3b460e194a5ebc9d84df787cab69d57070a926ca9d0458189c8fd57ece9034529991e73daf7ee6345c149722d85fa6d00558203f85c71082cab0a970fac6a95c0db9e4a026cc91e25602f9db9710df76b341c158ac6f81dcc7fbf9c07f34c5d8e0335d3dd21f9d04678b350ef92c0a485c07c98b8f7e1b2162ba12d9fbf4201e18b503e0c0bd66146a5eb312e5c1010578cccca98c56ed48c83a066adceb7ee4e95263a13965a4ca373a9845b39ef287e62a5bf7df98e01cc19b2f00b4a81759c3bae5985ca90194e86f285554da63379b7ace44202aec83168dd4f389df53d29d33b65c463845a28ac951a732ad661987097a8600897dd0583dbee6566a1d22b183015820fc0cae8baffdc4ac16cdcb5f98f36336eab6f8e42c14dd8fa46fbaebfd8838395840d91a24653885f97adb140fc2da358065fd232f42aa887e175e1b6d0c591a44e50a58a5ccd672e22b6dbb656ee8c5053816b332aa89012c6ee456d4d5c23aaf01",
+            "id": "ef754f9b3430a7f8bd110b17f7a6015dacd124babea7b10ae32423af749a2cc7",
+            "key": null,
+            "label": "v2/leg/W, a service passing on to P/its words",
+            "payload": "a100783854686520776f726473206f662076322f6c65672f572c206120736572766963652070617373696e67206f6e20746f2050202874657374292e"
+          },
+          {
+            "bytes": "83a6005820f4d485d979b3bce166fddc145c5e99e1f1226114acd6484fa54d3e07455aa64701582024ed187a62d1e2d3f56220c0adbfa25b79314ff0e46ca621bbc75e46143d8e72025820f05f0c36c6fcb3d8526275f90d97b70cb4325785b95ae29b4e45ebc218c915920358204e47c56df9e5e697b6a43b3b01eebc573caefead277abcd7df62033f2a55b3dc045818918c941a0bd7a2ca3881403b65ad4185bf297fc3fc65a471055820c12776217612547e1a14d0b0a775bba264a40aa135257719c80a190ea275217d5901582eb885666f8cdf65a6b412ebe984ec8e7ab41febdf648223726c04fc9c79520cb223805d60fe5eae3ff289233701b7236fb2708ca3139767a0a83f5ea1efbf1dbc26818cfe2c6e3907a12743d41eb3ac0bc9e79933991fb9afae0f2df40ba4a385204265541496e242c46c09de89adf9a197d4f7c9777e270a4b28645e54c94ac3cdfcefe9e9a652fa3f9e1025b0c0421d102c23d9800b0146c10cb5c65c7393b4496520f7942c683ca9445a7f052373e87e6bf93e0b964547a2288f42a52d9690d62ed0bf26590a5042b71ea4e1758d9fee56de63cf0b92839c19356d6bcf190e13812065bfedee6b207308bbf0afbbafed684cf1a518c5894b7ca4116d3179dd2a7f87211ece9211b74c90194a331ed246a27a00937d8e2294de25786d9264f2aa388f1dab16d0ca3cc9e64af39a640df0dc64c2294829148c9484e896128497574b6f313379eea2f1c90de52b27d84fd0e10aa9e34e3283015820fc0cae8baffdc4ac16cdcb5f98f36336eab6f8e42c14dd8fa46fbaebfd883839584003533d943b5b6558bd47eb338136065c83b0672f70abee5c6c1578daebd6d7fbc7fb200ef50cdd8782421047e274b58577213ce0e756ffd6c355aa404bdca706",
+            "id": "76a4a7d98e10ee9f5c3987fa6e0ba674713747ab55eb91d052911c6b6cfc21f3",
+            "key": null,
+            "label": "v2/leg/W, a service passing on to P",
+            "payload": "a7028282005820f4d485d979b3bce166fddc145c5e99e1f1226114acd6484fa54d3e07455aa64782005820351d8a4c24863e633ef1819f4a4ccd71f54228a618815eba498c2574aaa7ba2b03810004825820ef754f9b3430a7f8bd110b17f7a6015dacd124babea7b10ae32423af749a2cc7825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f60a8200000e82582017d80c65870e3172cf1035aa1b0db0b8be104b1ed364edcf39dcc4bb978289f6f60f818206021380"
+          },
+          {
+            "bytes": "83a6005820351d8a4c24863e633ef1819f4a4ccd71f54228a618815eba498c2574aaa7ba2b0158208c4f67396ec402654eb09411b270cc82f3637668016bf7cd5dbb6b92ce48ef62025820e06d4b88ef248d46e34969a09666c3feb5b950061ac051dca8c898f0db5bd4ef0358206a03220bb7d4c7657500d4f073914ee78f8adf0f4751d8e74f3d29c4235baa970458181a0ef5c20f8831832d8732e3e6a9cf30ee27ea6a3e82d7150558207186f0190515cd90c45b88b1f0b57dca26219bf98d732a501469ac48bd42600a58bb011306bcd233dfda866b180766ea8dab8c82c0a68a4388e8470121df0617b24dea029573ec6b9570a12a2f3aaccf57d18593765aca4e638e1465384185a519ab442c90852cc9a4ac066a9ba5f36f9b5663597c8e8e70539f54aca35854b20c2d049d3ce8c16c51f2791931651f8f9a755aa899fc48c107005fa44ae67a4a6ccc90c37683264157f8e8914c9e642fbee1a10b0cb6be1aaba3b4f07de1cf9a4b46bcdbe2d3924032e1094edb5b33283cdf2f04cccd52ca2ef0cc1ea3830158209947bcd55a0854b4e60d3c17684e1b02e404b8a257078e3c9fa3f446f5ab5f3a58408e4d37a7b4e5902d459af280e222d50408fad9bf7caa5466263eed0e5ed8443ed57f652e4a7c856cfede2c4732f66f3ca1ead4ad055331ada0ef30d9e884e064",
+            "id": "e96c1d2986961463116ad93f0ee530db548c65d4f6d05c9e1ba2a404ec48c7c1",
+            "key": null,
+            "label": "v2/leg/P's assent",
+            "payload": "a400582076a4a7d98e10ee9f5c3987fa6e0ba674713747ab55eb91d052911c6b6cfc21f301582076a4a7d98e10ee9f5c3987fa6e0ba674713747ab55eb91d052911c6b6cfc21f302000680"
+          }
+        ],
+        "against_sheet": null,
+        "also": [],
+        "answer": {
+          "disputed": false,
+          "keepers_counted": [],
+          "keepers_not_showing": [],
+          "qualifier": "none",
+          "reason": "their `control` names a cMIP (the K6 stub)",
+          "rule": "5.11.2",
+          "who": null,
+          "word": "shown"
+        },
+        "decides": [
+          "draft 26, 5.11.2: \"Terms hold the Control task (K6) where their field `control` names a cMIP (§5.2); or, with that socket empty, where they name as `receiver` one of their own parties (5.1.3) and give a part to any other party\""
+        ],
+        "identities": [
+          {
+            "id": "351d8a4c24863e633ef1819f4a4ccd71f54228a618815eba498c2574aaa7ba2b",
+            "label": "identity P (test)"
+          },
+          {
+            "id": "f4d485d979b3bce166fddc145c5e99e1f1226114acd6484fa54d3e07455aa647",
+            "label": "identity S (test)"
+          }
+        ],
+        "layers": {
+          "clocks": [],
+          "envelope_chain": null,
+          "keepers": [],
+          "money": []
+        },
+        "limits": null,
+        "name": "v2 79: Terms whose `control` names a cMIP hold the Control task",
+        "not_held": [],
+        "part": "4.1",
+        "question": {
+          "args": [
+            {
+              "id": "76a4a7d98e10ee9f5c3987fa6e0ba674713747ab55eb91d052911c6b6cfc21f3",
+              "label": "v2/leg/W, a service passing on to P"
+            }
+          ],
+          "ask": "holds_control"
+        },
+        "reader": {
+          "anchoring": null,
+          "on_behalf_of": null
+        },
+        "reading": [
+          "the ledger, \"Publishing the Terms is the publisher's assent\" (27 November, 20:49–20:50): \"Yes, I don’t see the need to have her sign twice\": verifier 2's separate assent by the signer of the Terms, to those Terms, is not written again"
+        ],
+        "sheet_line": null,
+        "status": "rewritten",
+        "stubs_asked": [],
+        "tests": "5.11.2",
+        "verifier_2_case": 79
+      }
+    },
+    {
+      "index": 77,
+      "name": "v2 87: with `control` empty, a receiver among the parties who holds for others holds the Control task",
+      "marks": {
+        "story": "waiting for Money draft 15",
+        "answer": "waiting for Money draft 15"
+      },
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 7.2, row 77",
+        "rule": "what-stands-now, Money",
+        "quoted": "**The receiver and the Control socket** move to Money; a payment names the Terms it read.",
+        "what_changes": "the Control socket moves to Money",
+        "claim": "traced"
+      },
+      "waits_for": {
+        "what": "Money draft 15 (pull request 509, under review)",
+        "rule": "what-stands-now, Money",
+        "says": [
+          "what-stands-now, Money (docs/lead/what-stands-now.md on main): \"**The receiver and the Control socket** move to Money; a payment names the Terms it read.\""
+        ],
+        "ground": "the Control socket moves to Money"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a6005820f4d485d979b3bce166fddc145c5e99e1f1226114acd6484fa54d3e07455aa64701582024ed187a62d1e2d3f56220c0adbfa25b79314ff0e46ca621bbc75e46143d8e72025820d5957b74f71fddfbec70e4f74971736f49a877b086aff484833cc5853cd764e1035820c5352a629fbfb5051ca801af2fd0f910b07f396ee5e6905375a3409c321673f604581836140c2cec515ca9cd91d0895c99a3b6801abe535f9f130805582038cd81b768ca9de5996981c7fc0a30ce2f56fb993ed4d8e56a246db9806ec60458afb787be45d1b90d1ee8bd9e2207c24114c6661aa2b73c90ec50460f5bd5e8b0fdbc05b0403665661fcbb56cd0f3fc58d85a717b47ded8db71fec823b74e7661cb8e4a34d5d58bc57fe49bf47d43d63b965bada03e909e8f5c23d664aaccb5d51a1d9e02f68e6311e0f0957e1920fc5e620248fc0fd5edc58223eb9645db086442c62af468d98a26ecbf8cf0b45316e5547a7cd1fc4f2a744ce7a0dcbd429eff60713a2f96f44ff9d5aa8e0e1f28727d83015820fc0cae8baffdc4ac16cdcb5f98f36336eab6f8e42c14dd8fa46fbaebfd88383958403c4a59f958ecd89c36731f82fbe5ea00093a10a7b3c86304c2c98e82441800da2bedb02ab7c7c727d1ba5a3e497282ef6d4e1e19839b67405fb4615b5f5cf951",
+            "id": "f76bb0c9fa373a20451e023ffc8782e3d865445f5bb04425b1b0b87ca334f501",
+            "key": null,
+            "label": "v2/leg/W1, empty control, a part for P/its words",
+            "payload": "a100783b54686520776f726473206f662076322f6c65672f57312c20656d70747920636f6e74726f6c2c2061207061727420666f722050202874657374292e"
+          },
+          {
+            "bytes": "83a6005820f4d485d979b3bce166fddc145c5e99e1f1226114acd6484fa54d3e07455aa64701582024ed187a62d1e2d3f56220c0adbfa25b79314ff0e46ca621bbc75e46143d8e720258206b137c6fdf955ec70a943fb6e9eb7b1d397622f65024b93cb75bf90d689ea5e2035820935e8a034979b0ac28a0f440780fd6137a679ec0e4566f11a42ba65a9e1f3a4e0458185bd19c570264c644c47730e41d07d6348095b7428f53a12e0558201ccca65d1d4dfe37191d7e6cc020ec7a9634cfdf61d97ce80a466caeb00220a9590132d4908c3e9d061774ccb085508d503456ac0f4173a84534e5f4e8039ba07b88e7c863481b6caa930374ef3c83cf9807582d838dfab9b38a4407056e8ef6fb2bd6e8444612cce6f5fa0eb49428d5ff028cb383222365e0da285a700ff88be3c026360e09ef2bcba215a7dd9228413337cb77ebf40526049db1277b197ae2d999982a0981526e3e991e217885d617edee563749c8d6c73570f7adc1edd3f1e62f27f2f5ba81e6c01b7ecb6c1039b22234ae1dd485f1b083b28285537289aaa90519ff500f4a845fde20abf8da9812642630a5bebdfc1243a8be58443c3af81ae4aa73fb7c2547336dfde7ce3403bbdb1eef725a5a4b6df55a50b244a5430ac0694430c927690ae86e032a50608b529e05f957ec444d4f8323526a97ecdd098a76e7c76150f7acd61cb7906109ba35a8bd0c278e83015820fc0cae8baffdc4ac16cdcb5f98f36336eab6f8e42c14dd8fa46fbaebfd88383958403d554768bd3560db274c3f7b4b1355640790777b691cd90372af9ebcbdcd0ff43548d1f17232162ef4317c6a8921f0d0c12a879dfab8f1cb47cb90a34b7797ff",
+            "id": "ebf3ed53739c3306b3cfc0903a1ea33e468d6bbc3edc6999421673460d399bf5",
+            "key": null,
+            "label": "v2/leg/W1, empty control, a part for P",
+            "payload": "a5028282005820f4d485d979b3bce166fddc145c5e99e1f1226114acd6484fa54d3e07455aa64782005820351d8a4c24863e633ef1819f4a4ccd71f54228a618815eba498c2574aaa7ba2b03810004825820f76bb0c9fa373a20451e023ffc8782e3d865445f5bb04425b1b0b87ca334f501825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5a1008200010a8200001380"
+          }
+        ],
+        "against_sheet": null,
+        "also": [],
+        "answer": {
+          "disputed": false,
+          "keepers_counted": [],
+          "keepers_not_showing": [],
+          "qualifier": "none",
+          "reason": "the receiver is party 0, S, and the body's cMIP gives a part to party 1, P",
+          "rule": "5.11.2",
+          "who": null,
+          "word": "shown"
+        },
+        "decides": [
+          "draft 26, 5.11.2: \"Terms hold the Control task (K6) where their field `control` names a cMIP (§5.2); or, with that socket empty, where they name as `receiver` one of their own parties (5.1.3) and give a part to any other party\"",
+          "draft 26, 5.11.2: \"Whether Terms give a part to a party is read from their words, as the body's cMIP gives them (task K1): a share for any party other than the receiver.\""
+        ],
+        "identities": [
+          {
+            "id": "351d8a4c24863e633ef1819f4a4ccd71f54228a618815eba498c2574aaa7ba2b",
+            "label": "identity P (test)"
+          },
+          {
+            "id": "f4d485d979b3bce166fddc145c5e99e1f1226114acd6484fa54d3e07455aa647",
+            "label": "identity S (test)"
+          }
+        ],
+        "layers": {
+          "clocks": [],
+          "envelope_chain": null,
+          "keepers": [],
+          "money": []
+        },
+        "limits": null,
+        "name": "v2 87: with `control` empty, a receiver among the parties who holds for others holds the Control task",
+        "not_held": [],
+        "part": "4.1",
+        "question": {
+          "args": [
+            {
+              "id": "ebf3ed53739c3306b3cfc0903a1ea33e468d6bbc3edc6999421673460d399bf5",
+              "label": "v2/leg/W1, empty control, a part for P"
+            }
+          ],
+          "ask": "holds_control"
+        },
+        "reader": {
+          "anchoring": null,
+          "on_behalf_of": null
+        },
+        "reading": [
+          "the ledger, \"Publishing the Terms is the publisher's assent\" (27 November, 20:49–20:50): \"Yes, I don’t see the need to have her sign twice\": verifier 2's separate assent by the signer of the Terms, to those Terms, is not written again"
+        ],
+        "sheet_line": null,
+        "status": "rewritten",
+        "stubs_asked": [
+          {
+            "answered": "parties 0 and 1",
+            "asked": "what do these words say: which parties are given a part? (parameters {0: [0, 1]})",
+            "cmip": "c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5",
+            "stub": "K1 body: parts, and whether what a filling gave still applies, from its parameters",
+            "task": "K1"
+          }
+        ],
+        "tests": "5.11.2",
+        "verifier_2_case": 87
+      }
+    },
+    {
+      "index": 78,
+      "name": "v2 88: with `control` empty and no part given to another party: the Control task is not held",
+      "marks": {
+        "story": "waiting for Money draft 15",
+        "answer": "waiting for Money draft 15"
+      },
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 7.2, row 78",
+        "rule": "what-stands-now, Money",
+        "quoted": "**The receiver and the Control socket** move to Money; a payment names the Terms it read.",
+        "what_changes": "the Control socket moves to Money",
+        "claim": "traced"
+      },
+      "waits_for": {
+        "what": "Money draft 15 (pull request 509, under review)",
+        "rule": "what-stands-now, Money",
+        "says": [
+          "what-stands-now, Money (docs/lead/what-stands-now.md on main): \"**The receiver and the Control socket** move to Money; a payment names the Terms it read.\""
+        ],
+        "ground": "the Control socket moves to Money"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a6005820f4d485d979b3bce166fddc145c5e99e1f1226114acd6484fa54d3e07455aa64701582024ed187a62d1e2d3f56220c0adbfa25b79314ff0e46ca621bbc75e46143d8e72025820fca106390e756ee83fe35e48d828174e71f1b1d901e69983a57d83ed7c9c8d4903582048773435f42af3e96768c7e70f4b2b752251a236e944aec0759bda64439f0d520458187a15f3bbd93161aea3ce92781da2c32d0380fb5a60a1bab9055820db3d212aebc4b1ece7ea301d77b51c1131d9955a5858c723420d1d3aabbaace958aa9100d7377da17993a8ae98aa62e4453f30ee132610d106f4c5a7d6045e2fef78559cac13c0fd6b8748000c919025e41db11af26f4bb660fcef1a6f615921382c3accd80c82de6b1f40264f84bd0a6e2a5cf8c2dff52c2edcc3f27e7803e5de106896fdfc8c677141930f0f063f33eddf0f3a6c33a9d0b5c780924e5c1aa141ec68dda25612a5c6e037cc2f8ac85e2c907c3fe860f4f88da35f2bd127969f532ea60e1f6a9d13dab2887f83015820fc0cae8baffdc4ac16cdcb5f98f36336eab6f8e42c14dd8fa46fbaebfd8838395840780abfe62bdfa3a519db97f30f21050d7d527632ee2b0733247b96f27b0e9d8982ff423918fc23a8021a09a90853b1e6904b6ecbfa93010289294a6808e9513a",
+            "id": "9ad312a00cc9c593e523c39e303512b717f8653ed139a9d71c6c266b66d783c5",
+            "key": null,
+            "label": "v2/leg/W2, empty control, no part/its words",
+            "payload": "a100783654686520776f726473206f662076322f6c65672f57322c20656d70747920636f6e74726f6c2c206e6f2070617274202874657374292e"
+          },
+          {
+            "bytes": "83a6005820f4d485d979b3bce166fddc145c5e99e1f1226114acd6484fa54d3e07455aa64701582024ed187a62d1e2d3f56220c0adbfa25b79314ff0e46ca621bbc75e46143d8e720258204d6cbd1b13f19848259c3d3ec2959a70e274153db3aba370223cdc1b586fd71c0358208f52ca5c9ad400c12bb6d866d35e2ccba5c7481f40bbd37f1e08445bd68949200458185ecba1458275d362c62bd5736c155b18a5eaca9005510fcf055820070ef3293c3b24a5c40704d36c83844e9bfe88b7c6fab0d77fff448e2194ce9c59012e2c88cd7cf49611355f94db4fc8de39089d58101b7925319e3365fd8cf8a192a39c6c3cf1ecd7aa69f7fd8f69cfce416f2b75999db3538ac4a831961006e39e76c310c917f00404f20df746e07e84d966599249126762e9a35d1df7408ba3abde260ebe6abe23cf94c120b55a4f12b09a90587c76cd627a0506d3bd13fdb4297671351bacf5ad176dddbac7f282d7aef512ceaff229996bb9a660c4e8f1f3f045a7b5b3901ecef2655da2126a7fa18b1a5f06e3e0dfd4b179c2fb3903a3965289f5f6dcbd355d26b21dc9378ed545e567350f7a85c35e7769ec49429f292a5b462de79c5e42618b2f06ca0c2d2b69b10744073a068531865de25257d193fba9d8c9c177de7fc8a1ec3606e6f12c64868113123e7be03110dd5371d44a546e84f85431e3961269fa4ff3d72fbf1d4c83015820fc0cae8baffdc4ac16cdcb5f98f36336eab6f8e42c14dd8fa46fbaebfd8838395840edbc600b3c39c9f6177d9a36784ab663b034e8d9a680cf1404da1105d399ba4b08f466283762036062bb37f25800c1dec2e3df1630d494a594b39f8b5092df96",
+            "id": "8fd71afe54af56f784695befda356c50a760b0f403dcb99fae0a043ab008b0ba",
+            "key": null,
+            "label": "v2/leg/W2, empty control, no part",
+            "payload": "a5028282005820f4d485d979b3bce166fddc145c5e99e1f1226114acd6484fa54d3e07455aa64782005820351d8a4c24863e633ef1819f4a4ccd71f54228a618815eba498c2574aaa7ba2b038100048258209ad312a00cc9c593e523c39e303512b717f8653ed139a9d71c6c266b66d783c5825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f60a8200001380"
+          }
+        ],
+        "against_sheet": null,
+        "also": [],
+        "answer": {
+          "disputed": false,
+          "keepers_counted": [],
+          "keepers_not_showing": [],
+          "qualifier": "none",
+          "reason": "the body's cMIP gives no part to any party other than the receiver",
+          "rule": "5.11.2",
+          "who": null,
+          "word": "not shown"
+        },
+        "decides": [
+          "draft 26, 5.11.2: \"Whether Terms give a part to a party is read from their words, as the body's cMIP gives them (task K1): a share for any party other than the receiver.\""
+        ],
+        "identities": [
+          {
+            "id": "351d8a4c24863e633ef1819f4a4ccd71f54228a618815eba498c2574aaa7ba2b",
+            "label": "identity P (test)"
+          },
+          {
+            "id": "f4d485d979b3bce166fddc145c5e99e1f1226114acd6484fa54d3e07455aa647",
+            "label": "identity S (test)"
+          }
+        ],
+        "layers": {
+          "clocks": [],
+          "envelope_chain": null,
+          "keepers": [],
+          "money": []
+        },
+        "limits": null,
+        "name": "v2 88: with `control` empty and no part given to another party: the Control task is not held",
+        "not_held": [],
+        "part": "4.1",
+        "question": {
+          "args": [
+            {
+              "id": "8fd71afe54af56f784695befda356c50a760b0f403dcb99fae0a043ab008b0ba",
+              "label": "v2/leg/W2, empty control, no part"
+            }
+          ],
+          "ask": "holds_control"
+        },
+        "reader": {
+          "anchoring": null,
+          "on_behalf_of": null
+        },
+        "reading": [
+          "the ledger, \"Publishing the Terms is the publisher's assent\" (27 November, 20:49–20:50): \"Yes, I don’t see the need to have her sign twice\": verifier 2's separate assent by the signer of the Terms, to those Terms, is not written again"
+        ],
+        "sheet_line": null,
+        "status": "rewritten",
+        "stubs_asked": [
+          {
+            "answered": "none",
+            "asked": "what do these words say: which parties are given a part? (parameters null)",
+            "cmip": "c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5",
+            "stub": "K1 body: parts, and whether what a filling gave still applies, from its parameters",
+            "task": "K1"
+          }
+        ],
+        "tests": "5.11.2",
+        "verifier_2_case": 88
+      }
+    },
+    {
+      "index": 93,
+      "name": "line 4: a payment naming no version; Terms naming no keeper, their receiver A; the reader accepts an anchoring of its own: the receiver from the Terms in force, as shown, the reader's answer beside it, as the reader's",
+      "marks": {
+        "story": "waiting for Money draft 15",
+        "answer": "waiting for Money draft 15"
+      },
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 7.2, row 93",
+        "rule": "what-stands-now, Money",
+        "quoted": "**The receiver and the Control socket** move to Money; a payment names the Terms it read.",
+        "what_changes": "the receiver for a payment moves to Money",
+        "claim": "traced"
+      },
+      "waits_for": {
+        "what": "Money draft 15 (pull request 509, under review)",
+        "rule": "what-stands-now, Money",
+        "says": [
+          "what-stands-now, Money (docs/lead/what-stands-now.md on main): \"**The receiver and the Control socket** move to Money; a payment names the Terms it read.\""
+        ],
+        "ground": "the receiver for a payment moves to Money"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820fc3f8a5d53f5236fdb656a7a00468f36a54cf80a70b99b598d9bb923ca760784035820cf5755d3a6882a60dd8725aa92d7c0dbc24b4736764b70f483a14e427d3506ba0458183c016886732fcd3887d6db75f04d1547d48e0fc6122e08a6055820e074b995625b5c0e8eb9afbe7b243fda20ecaeb5988376aa42c6dce805142e9e589a54a7b10ab074540668cbb77b7bb09249d4b18eff8941b35cc3fe17435c8d50b4b7b790707c8befb451f8cfe26aa96f92ec1c1bafb480806c7ca0d56bdf8157582b144a827503b851bef5b799cca97bf05b8fef0e08d86a954175eb4e2e5d5002540845ed648b65bc8b3383aefb1a9f2fc3eba702380cf9299e1dddfacf14191160c62ca619dcc577a79d8c68705cdae45317a5c0acbb5b61deee83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958406c03048ee1266c525f594f0b06e8883bd385f6b6cd5b477e64c50487db0f69e10fb8f5587aa2c4762a39708efc51f3a6607aca5d0fda05860c750fa85a29caa4",
+            "id": "bdae2311f75b2ea134a1d17e42606458747270a82f5726c1764006192eb7794b",
+            "key": null,
+            "label": "line 4/root, by A/its words",
+            "payload": "a100782654686520776f726473206f66206c696e6520342f726f6f742c2062792041202874657374292e"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582050e22323a6451a2cd1ba9aa22e966dac1dd01b4ef5dd9496204e0a61288b5bd70358205e551f369345c8380e28c3b9ae6a867b76614d2ed469dee79eb7067e07b586da045818d8d58c5ed4b2eafc2bd2e1a13a56b6b37e23c19a4c014ac40558202e61f87b5b9f7ceee3546ec1258eac5fec228f4fc92c56fd9ceb11ccf2da5f3b59012e26d2634afbab4cbac68b658d5ae28badc46aab8c3a12ce6f879e85d81e0b21f2915da98cc39564fb2dc91c3b13390b759ac486d83259e8fe8bcdafdf44406ef8c39571ab0876789ec3198f1f4a15cae614085e71121514f08b70c5fe728d33c0626d44a4e62c97a9e9332db5e9422c5d418775be527fcc5024229e6b2de5e2354cfa61928d529d239ab9b4a99e3e10109c862ee29dbb31fb1a5ad1de2d8d4969444be3f84b463f969d15e59583db890dcdc263824df5776e2a9097f7da05c8f2011e4634a0cb809db467886a7cfca4c7b77907ea2874b04f9e06f458716876e515fd20f9f2e8fa20f5270e7a76562d181384ff39a93cbbedae3400b6a68056880c7a2a18075c46540fff891805bd212e8c40145ed0c43844b4900276a15cdc5c3f6b9820eeedc23c3fa2ebbc8cae83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840b5d05eecc270ee1ce19004da4da116e2d3fbcd87e8ba6b9a6292de2feb12bdaecd7380958e7ed2401873ce2def5876babaa511f6881fb76d28ed101b58e45d63",
+            "id": "01c0c5b19643541e44a22e70fe3f192b28cbbfbc965b8038cd8217fea7910003",
+            "key": null,
+            "label": "line 4/root, by A",
+            "payload": "a5028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e3503810004825820bdae2311f75b2ea134a1d17e42606458747270a82f5726c1764006192eb7794b825820c2bd196c5ae44cb666a961d9add7941d70af1bfd9fcd833e242af7896db155b5f60a8200001380"
+          },
+          {
+            "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258207830b23ca33e11685d8a847316efb79e6943f5eaac63b67b8a52eba48c8be42f0358201587aaa00d353e2c407b9a81a73834ebabd25193b6ae87d360c643212d0a6b3d04581860882a007e033b798071b0bec67379b19912b6b50d82c750055820989479cf1248d43642420bdc5f8f2a7450aa77fbb593f946c300236a2e7eb68358bb82d75a6b7bee7eb64ae0156b7f61e46dfbb704828426c6e2fb5918c0fe35e88fcf0d36b2d50d987d9adf9604804ef1155ffdcd51c5a1b2e6867f2d8d5f03702f43bbc652c48dd4f37c36e4e5295c2240337cb0504670593b07d9aa8683f5185031982f625b76feeabb05253539e02cc1e06b58f25f489ae57c120dfa9c8cd21714552cbabf0ec2e532f462061978231a4e1b9931b8c59ab77030994b488ba63c903dd0d2c7d9922177bb150479bfe3d42594f1ac4dc212a63653ec83015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea584076f7d6da2820303a01a895053ae31221bc1e296dc77280e3d6ca200b4dbe87c64430b4e4619f889bc8ed1103ac9f95ab6dab907300931e60b87bd0144b659d06",
+            "id": "3b5eaeb3bbe6f9c000d9a6e5c597bc4c1cac613f3478bb14c0f5f2d364b3ad24",
+            "key": null,
+            "label": "line 4/B's assent",
+            "payload": "a400582001c0c5b19643541e44a22e70fe3f192b28cbbfbc965b8038cd8217fea791000301582001c0c5b19643541e44a22e70fe3f192b28cbbfbc965b8038cd8217fea791000302000680"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258207cf51c398250c8189825ff7c92a5979a0c8363f76f32e6b6a8cb5f606a0c8c5c03582063298307155c7a6b4f1f091e53ebfd938494b22fab0b79a3d6f3aef76d1751ab045818f1d9382aa7616ec47c9f2c04d03c7662427d8d153bbb959805582053d36771c94982f3638f194640ab82868ac60511df58a245b69c469cf15a6a4b590146d02e3f30019bae7b965af3f03e0a5d99d3cef5cd2b2bf15554238b92f7a87b5a41b281bd8318dbc35551f7abc012c36dcd90d48ab3b7578f5c4bcb2a76e7804589bb75c794457d657f8f3cb4e51a0b6b51b3e4f4392916d1496a12da22977f65addd05439c65338ffffead8717e0cdf8afc7a5976a8283d7e9cad50cbdc5e027aa059e31033585d0606af9352bb272a45a879705a77e0f05ab99796db2cb922def6837a1f52b5d48aee308ce98ec7656dde04283420198aaaadd58891f06f3fa2211bc5f1ef6a27787181056d46ca29c0a4bf5fb5db65a6b64c81a10508fa65802152e2923d03e9cff91545159ea8229688b070ed775fea85be2bb7f7f5af35f3ff2fd5fab6eb54befe3e9f1d3c7dc298680ac835781a6c0a1f95c7ca7f8951e8547c30e79a6c71746de835810b93b3f8f20877abc16bb735705d1e084df02753c34a8daf61183015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958407d2dd1edb1e0534b2c49aac1d587c9361047839cae1103c6a9eecce8ccffd787530fdd9c55e9c25dc676a070277e8001a20b6d0bf16e23352187976b2cb931fe",
+            "id": "b71302ff2043b74f027a4cf7cfc9bb9d3790b301c17365f2e1b50d482bc73984",
+            "key": null,
+            "label": "line 4/A's next act, naming B's assent",
+            "payload": "a500582001c0c5b19643541e44a22e70fe3f192b28cbbfbc965b8038cd8217fea791000301582001c0c5b19643541e44a22e70fe3f192b28cbbfbc965b8038cd8217fea791000302825820a742a3b53ac2cc1f512e74357608e905c98ae061c645ec79f165cd1c2550bd19f60681582001c0c5b19643541e44a22e70fe3f192b28cbbfbc965b8038cd8217fea7910003088158203b5eaeb3bbe6f9c000d9a6e5c597bc4c1cac613f3478bb14c0f5f2d364b3ad24"
+          },
+          {
+            "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820a3deb1066e2d3abae2454fbec20f9cf7cb153ba27ebc3ba1617c92ca5137f1c3035820a5fa6da175f9bf4f8321a113c0aa1288e05a55c5d619d89c1cb2219467b8bff20458180505327f6ffe927c09aea3d388a30a200aa50a87e193dbef055820e668c45451c3a173cfc7a16694dbc8e8d111b7c38c06d95fc86bb2fff1c15a9859012283cf4bd90b7a35a622ff0a8c34207c39602a1bb3508b039670f42b04e330fa96ce32dcd8bcbb747ccacff0e19c367f64df4b886dc2d681971165e15c913562f6127a12312cbcb98b457427795fba460e71bb01daea6b21147f2615f82444df11b9e1a7c63b27a1c1ff6839e518af5c9f42f42b243ed1029af5277315459afc19291f32da7e6eeaddb3df5ee71656df25d2306ef4a83b29484a5ad80dd130689c138cf776b5f08cd05ae014cb1eba591b2060cfe8cb0ca3d0ef28adef65e2c90a3b51a9da635f4e87e366fb3f0b18b936f8c3354e19b55b9481b1aecb7e99c37fe4c34698f638fdba097bc3b5877451b4e003749ab5619ed843959729059debf23c29c4806a72cc6bbb0e010353f0da1de58e7bcf6197f316295b553e844468be855583015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840c2237691dee1f53a5dd024d825afe32185049c39d49f35f67face5db97c938da35df75304ae5d5803e0755902434cf08824842c71c264046a70b8da8c7b14a3d",
+            "id": "6f6873815d4b04eda56876e8b3af1fbd3cf2831c8143fef7313683f2a2f03778",
+            "key": null,
+            "label": "line 4/B's next act",
+            "payload": "a400582001c0c5b19643541e44a22e70fe3f192b28cbbfbc965b8038cd8217fea791000301582001c0c5b19643541e44a22e70fe3f192b28cbbfbc965b8038cd8217fea791000302825820a742a3b53ac2cc1f512e74357608e905c98ae061c645ec79f165cd1c2550bd19f6068158203b5eaeb3bbe6f9c000d9a6e5c597bc4c1cac613f3478bb14c0f5f2d364b3ad24"
+          }
+        ],
+        "against_sheet": null,
+        "also": [
+          {
+            "disputed": false,
+            "keepers_counted": [],
+            "keepers_not_showing": [],
+            "qualifier": "per anchoring",
+            "reason": "the reader's own answer, named as the reader's, beside the Terms' answer and never in its place",
+            "rule": "5.1.4",
+            "who": {
+              "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+              "label": "identity A (test)"
+            },
+            "word": "shown"
+          }
+        ],
+        "answer": {
+          "disputed": false,
+          "keepers_counted": [],
+          "keepers_not_showing": [],
+          "qualifier": "as shown",
+          "reason": "the Terms in force (the root, pinned by knots) name A, by position, as receiver",
+          "rule": "5.1.4",
+          "who": {
+            "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "label": "identity A (test)"
+          },
+          "word": "shown"
+        },
+        "decides": [
+          "draft 26, 5.1.4: \"Where that act names no version, a verifier MUST take the receiver from that agreement's Terms in force, per the keepers that agreement's Terms name, qualified **per keeper** with those keepers named, or, where they name none, **as shown** (§5.5, §5.8, §5.13).\"",
+          "draft 26, 5.1.4: \"Where the receiver so named is one of that agreement's own parties, the answer is that party.\"",
+          "draft 26, 5.13.5: \"An anchoring of the reader's own choosing, whether or not the agreement names any, gives an answer only as that reader's, named so, given beside the Terms' answer and never in its place\""
+        ],
+        "identities": [
+          {
+            "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "label": "identity A (test)"
+          },
+          {
+            "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+            "label": "identity B (test)"
+          },
+          {
+            "id": "83b505a7c7b368c8e2d6326b8839fef247e59073b1967dc8aa75d1e6cb4f89d6",
+            "label": "identity U (test)"
+          }
+        ],
+        "layers": {
+          "clocks": [],
+          "envelope_chain": null,
+          "keepers": [],
+          "money": [
+            {
+              "amount": 10,
+              "payer": "83b505a7c7b368c8e2d6326b8839fef247e59073b1967dc8aa75d1e6cb4f89d6",
+              "payment": "f2cd689c9a8d9f12b8770989924d758de4423fb74d36d1ed205b77567e8a1409",
+              "settlement": "1f0b03a8db17319eda69f766ca7abde400fb7b50951cea5af59d962a76cbabd6",
+              "to_agreement": "01c0c5b19643541e44a22e70fe3f192b28cbbfbc965b8038cd8217fea7910003",
+              "version": null
+            }
+          ]
+        },
+        "limits": null,
+        "name": "line 4: a payment naming no version; Terms naming no keeper, their receiver A; the reader accepts an anchoring of its own: the receiver from the Terms in force, as shown, the reader's answer beside it, as the reader's",
+        "not_held": [],
+        "part": "4.4",
+        "question": {
+          "args": [
+            {
+              "id": "f2cd689c9a8d9f12b8770989924d758de4423fb74d36d1ed205b77567e8a1409",
+              "label": "line 4/U's payment, naming no version (stand-in)"
+            }
+          ],
+          "ask": "receiver_for_payment"
+        },
+        "reader": {
+          "anchoring": {
+            "id": "d4ddb032137c116b1712bdaa57a1a56d29b3db198c9c6651c4100fc897e1c3ad",
+            "label": "an anchoring of the reader's own choosing (test)",
+            "order": [
+              {
+                "act": "01c0c5b19643541e44a22e70fe3f192b28cbbfbc965b8038cd8217fea7910003",
+                "label": "line 4/root, by A"
+              },
+              {
+                "act": "3b5eaeb3bbe6f9c000d9a6e5c597bc4c1cac613f3478bb14c0f5f2d364b3ad24",
+                "label": "line 4/B's assent"
+              },
+              {
+                "act": "b71302ff2043b74f027a4cf7cfc9bb9d3790b301c17365f2e1b50d482bc73984",
+                "label": "line 4/A's next act, naming B's assent"
+              },
+              {
+                "act": "6f6873815d4b04eda56876e8b3af1fbd3cf2831c8143fef7313683f2a2f03778",
+                "label": "line 4/B's next act"
+              }
+            ]
+          },
+          "on_behalf_of": null
+        },
+        "reading": [
+          "the lead's note of 27 November, row C31, F8: \"Given beside the Terms' answer, labelled the reader's, never in its place.\" The lead's reading, resting on \"Whose place counts\"",
+          "the first version in force, as shown: A's Terms act (her assent) and B's assent, each side pinned by a later act shown after both (5.4.1)"
+        ],
+        "sheet_line": "4",
+        "status": "new",
+        "stubs_asked": [],
+        "tests": "5.1.4",
+        "verifier_2_case": null
+      }
+    }
+  ]
+}
