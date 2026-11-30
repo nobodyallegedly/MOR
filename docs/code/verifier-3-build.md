@@ -100,6 +100,236 @@ One subagent, limited to `encoding-3.md` alone, was given X1, X2 and X7 in words
 
 No byte of its differs from this builder's where encoding 3 chooses; it differs only where encoding 3 leaves the choice open, and says so.
 
-## Next
+## Next (session 1's)
 
-The grammar vectors, in a later session, with this builder. When the closing pass lands: set `SPEC_DRAFT_26`, write the vectors again, and write the waiting five.
+The grammar vectors, in a later session, with this builder. When the closing pass lands: set `SPEC_DRAFT_26`, write the vectors again, and write the waiting five. *(Done in session 2, below.)*
+
+## Stage one, session 2: draft 26 final, the waiting five, the grammar vectors
+
+*27 to 28 November 2026, by a session under the codemeister (Machine, allegedly, narrow hat), overnight, unattended. A record of work, not a decision. The wish, quoted from `docs/decisions.md`, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). Every reading below is a ledger entry or a lead's row, named; every byte choice is the codemeister's taking, to check.*
+
+**In plain words.** Draft 26 is now the scribe's final text (P7, commit b58e417). This session copied it in, wrote every checker vector again under its hash, wrote the five that waited, and wrote the grammar vectors: about two hundred small stories of acts, each with the question a verifier is asked about them and the answer draft 26 gives. No verifier code was written. Where no text, ledger entry or lead's note settles an answer, no vector was written: it is a question below.
+
+Marks: [traced] read from a file or a command's output; [counted] counted by script; [inferred] a reading.
+
+### What was done, part by part
+
+1. **The refresh** [traced]. `draft-26.md` copied from b58e417: plain sha256 `afadb7d5…4307`, spec hash `eb8bfb87…6fcc`, both as encoding 3's E2 gives them. `gen_vectors_26` run again: only bytes, act ids and the spec hash moved; every checker answer is the same (compared by script).
+2. **The checker's vectors** [counted]: 14 new (4 passing, 10 not): V 1, V 7, V 12, V 43, line 84; the signer named by no party; F11's Text act carrying `acks`; key 20 (five: its pass, E19 twice, 5.2.1, E7); a first act naming an earlier agreement's tip (its pass, and E19 for `agreement` on a first act); one reference payload with the writer's order unsorted. V 7's retirement confirmed. Encoding 3's quotations brought to its text at b58e417 (texts only; no answer moved).
+3. **The grammar format** (`grammar.json`, `retired/grammar-retired.json`; README). The builder gains `agreements_26_grammar.rs`: a scenario whose signers' sequences start in the case (no `prev` names an act not held); every Terms act names a Text act held; keepers as signed-record tables (state live or dead, records held or none); stubs K1 to K9 with their parameter tables (K5's names signers, not acts, so a version can name its fillings' signers before they assent); answers with word, rule, qualifier, keepers counted and not showing, who, disputed; `also` for second answers. `gen_vectors_26` takes an optional output directory.
+4. **The grammar vectors**, written by four parts of the builder (three by forks of this session, each in its own worktree, merged file by file) [counted]:
+
+| Part | Written | Of which rewritten (answer kept) | Changed | New | Retired | Waiting |
+|---|---|---|---|---|---|---|
+| (a) verifier 2's 120 cases (sheet 4.1 to 4.3) | 89 | 63 | 26 | 0 | 13 | 3 (and the 15 of (g)) |
+| (b) sheet 4.4, lines 1 to 45 | 49 | | | 49 | | 3 lines |
+| (b) sheet 4.4, lines 46 to 79 | 34 | | | 34 | | 3 (lines 58 to 60, 61's second half, 64) |
+| (c) the evening vectors | 6 | | | 6 | | |
+| (d) the lead's five, and his P7 pair | 11 | | | 11 | | |
+| (e) K9 lifting the default | 2 | | | 2 | | |
+| (f) the Terms act as its signer's assent | 2 | | | 2 | | |
+| (g) the 15 G14 cases | 0 | | | | | 15 |
+| **Total** | **193** | 63 | 26 | 104 | 13 | 24 entries |
+
+Retired (13): the eleven leg cases 78, 80 to 86, 92 to 94 (§4.3: the report is the MICS's; the lead's row F21, C40); 64 (5.5.3; the lead's row C9); 58 (5.6.6(a); the sheet's 4.3). Changed (26): verifier 2's cases 1, 2, 5, 10, 12, 14, 22, 26, 29, 35, 36, 37, 43, 44, 46, 49, 50, 52, 53, 55, 56, 63, 65, 67, 68, 91. Waiting: G 99 to 113 (G14, the sheet's question 11), G 89, 90, 98 (data asked of a report, which has no bytes until the MICS's block), lines 9, 32, 36 (no Identity table for a key change or a witness act, no `pieces`), lines 58 to 60, 61's second half, 64 (questions below).
+
+5. **The checks** [traced]. `cargo test -p mor-core --locked`: 35 runs, 574 passed (verifier 2's 570 and verifier 3's 4), 0 failed, 1 ignored. `gen_vectors_26` run twice: the same bytes. `gen_vectors`, then `git diff --exit-code core/vectors/agreements-new`: clean. Every quotation in `decides` (and the retired files' `says`), by script: 621 parts, of which 537 of draft 26 at b58e417, 82 of encoding 3 at b58e417, 2 of Text draft 11, all found word for word. A scan of every file written for `/Users/`, onion and web addresses, hosts, ports and private keys: nothing; the only people named are the texts' own story names (Ana, Gil) and test identities; every key and identifier is a labelled stand-in.
+
+### Changed against the sheet's prediction
+
+- V 12, V 43 (sheet 4.2: invalid if the signer must be in `authors`): **pass**, 5.3.1 "No Terms are invalid for leaving their signer out of `authors`".
+- Line 12 (sheet: invalid): **in force**; and a second case, the signer who is no party, **invalid**, 5.3.1.
+- Line 17 (sheet: two readings): **not shown**, per keeper, the silent keeper named (5.8.3's default).
+- Line 31 (sheet: late): **fork**: a knot to v2's words shows v3 after the words, never after v2 (5.13.3).
+- Line 65 (sheet: two readings): **changed**, 5.10.7 "whether or not it is counted for the later version".
+- Line 71: an assent cannot carry `resolves` (§4.3): written as C's resolve, **not shown**, nothing to resolve.
+- G 22 (4.2): shown → **valid**, also in force (the lead's row C7).
+- G 37 (renamed only, not shown): **fork**, 5.4.5.
+- G 43, G 44 (renamed only, shown): **fork** and **not shown**: the Terms giving the power to resolve are not pinned (5.6.1(b) asks Terms in force when the act was made).
+- G 63 (renamed only, unchecked): **not shown**: a keeper whose two records contradict "counts as one not showing the act" (5.8.3; the lead's P6 line 4).
+- G 9, G 70: word kept, the reason now the missing pin.
+
+### Vectors resting on each taking [counted]
+
+- Item 4 (no field holds a set's value): checker line 83.
+- Items 5, 6, 7 (key 8 a sorted list; a keeper's identifier its identity hash): 52, 49, 48 vectors: checker lines 85, 86 (1 of 2), V 1, item 14's two, item 15 (1 of 5); every grammar case naming a keeper (G 60, 61, 62, 63, 65; lines 5, 16, 17, 37, 43, 49, 50, 52 to 57, 66 to 68, 70, 78; the evening, the lead's five, K9).
+- Item 8 (key 9): checker 86 (2 of 2), V 1; grammar lines 66, 67, 68.
+- Item 9 (the words note): checker 91, 95.
+- Item 10 (`TEXT`): checker 97.
+- Item 13 (Text's own rules applied): checker F11.
+- Item 14 (`relies_on`, the tip): checker item 14's two; grammar, the lead's five 2a, 2b.
+- Item 15 (key 20): checker item 15's five; grammar K9's two and the cases resting on an empty K9 socket (lines 17, 43, 50, 54, 55; the three keepers one silent; the P7 pair).
+- Items 1, 2, 3 (the set's bytes): `sets.json`, X7. Items 11, 12: no vector (11 gives no case 8; 12 is the test).
+
+### Where the texts differ from the prompt's summary
+
+- Item 9 as the prompt states it ("gives a note naming 5.2.2 and the act lacking") drops session 1's "only when several acts are checked". The vectors keep session 1's reading (encoding 3, section 7: "A checker handed several acts reads them as the acts a verifier holds"): one act handed alone gets no E23 or E25 note. Question 2.
+- Encoding 3's E17 says a resolving update's `previous` names the shared act; draft 26's 5.7.1 asks for the signer's own previous act within the agreement. Question 1.
+- His words "(Which needs to be in the header)" place K9's socket in the header (Development's, the MICS's form); item 15 puts it in the Terms payload, key 20. Question 14.
+
+### Questions, one batch, those that change an answer first
+
+1. **A resolving update's `previous`** (E17 against 5.7.1). Draft 26: the signer's last act in the agreement; E17: the shared act, which forks the signer's own line once she has acted after it. Grammar cases G 22, 27 and line 75 follow 5.7.1; the checker's V 43 follows E17 (pass either way). *Lean:* draft 26; E17 to be corrected, V 43's bytes then written again.
+2. **One act handed alone: the E23 and E25 notes.** Kept as session 1 had it (none); item 9's wording here would add a 5.2.2 note to every single-act Terms vector (about fifteen answers). *Lean:* keep, several acts only.
+3. **An update not shown at the keeper: is the condition asked?** Evening 2 answers **not shown**, 5.5.1(a), and does not ask K4; 5.5.7(c) asks the cMIP "on the assents the keepers show". *Lean:* not asked: "an update not shown so is no update of that version".
+4. **A resolving update's pin** (line 75): the tips it resolves read as no rivals of it under 5.5.1(b). *Lean:* as written; a sentence in 5.12.4.
+5. **Line 61, second half**: v2 names no role at that position; no K5 to ask. *Lean:* not shown.
+6. **Line 64**: a power for a filling's holder from her own K7 grant, K3 reading it, `under` while v1 is replaced. *Lean:* shown, G acting under v1 before v2 passes its gate.
+7. **Lines 58 to 60**: a cMIP's declared needs, "in the form Development fixes". *Lean:* wait for Development, or a stand-in "declared needs" table.
+8. **G 89, 90, 98**: data asked of a report: wait for the MICS (as now) or retire with the leg cases. *Lean:* wait.
+9. **Lines 9, 32, 36**: Identity tables (a key change, a witness act) and `pieces` for the format. *Lean:* add them with Identity's stand-ins in a later session.
+10. **The word for Terms that pass when asked `act`** (lines 7, 8): "shown". *Lean:* keep.
+11. **The rule named on a keeper's "not shown"**: 5.8.3, and 5.5.1(a) for an update. *Lean:* keep.
+12. **G 4's substitute acts** (A's note for A's second assent): *lean* yes. **G 58** retired rather than changed: *lean* retire.
+13. **Line 55's rule** (disagreement and contradiction both): 5.8.3, both reasons given. **Line 53**: no word for the reader's relay. **Lines 78, 79**: the reader's answers beside the Terms'. *Lean:* as written.
+14. **K9's socket "in the header"** (his 00:00) against key 20 in the payload (item 15). *Lean:* key 20 now; it moves when the header's form is the MICS's.
+15. **The format: a position for questions about a spot** (`fillings` carries it in `limits`). *Lean:* a slot of its own in `question`.
+16. **`TEXT`'s files** (carried from session 1, question 6). *Lean:* unchanged.
+
+## Vectors on the form pass
+
+*30 November 2026, by a session under the codemeister of MOR (Machine, allegedly, narrow hat). A record of work, not a decision: every answer is read from the texts and quoted beside it; every reading is the codemeister's session's, to check.*
+
+**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", pull request 380): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP". **His words** (`docs/lead/principles.md`): "Nothing is ever updated, it’s new acts."
+
+**In plain words.** Every vector of draft 26 is brought to the text as it stands at df056f6d (draft 26 after the form pass and the lead's answers to P15; encoding 3 with the codemeister's bytes, pull request 516). What the impact sheet on the form pass (`docs/code/impact-form-pass.md`, branch `claude/agreements-impact-sheet-4czo79`) marked kept was written again under the present spec hash; what it marked rewritten was written again as its row says; what it marked retired, or waiting for Money draft 15, was moved to `retired/` and `waiting/`, copied whole with its rule quoted. Then the new vectors: the checker's for encoding 3's new keys, nine reference examples (Y1 to Y9), and grammar vectors for the rules that had none. No verifier code was written. Verifier 2's vectors did not move.
+
+**The ground** (traced). Draft 26 at df056f6d: plain sha256 `62bf3960…311a`, as the prompt gives; copied unchanged to `docs/agreements-from-scratch/draft-26.md`. `SPEC_DRAFT_26` set to E2's value `ef76c34a…928e` in the builder (the grammar builder takes it from there); `spec_draft_26_is_the_file` passes, so E2's value is the file's.
+
+**The base** (traced). This work stands on `claude/draft-26-vectors-encoding-3-mlnijn` at 2cff1a12 (pull request 341, open against `claude/verifier-3`), whose files the sheet's part B, section 7, marks. The prompt's `core/tests/agreements_26_grammar.rs` does not exist on any branch read: the grammar file is checked by `core/tests/agreements_26_vectors.rs`.
+
+### The counts, by part (counted, from the files)
+
+| | kept | rewritten | retired | waiting | new |
+|---|---|---|---|---|---|
+| Checker cases (stage one and the encoding-3 branch: 39) | 22 | 9 | 8 | 0 | |
+| Checker cases, part 3 (encoding 3's new bytes) | | | | | 49 |
+| Reference payloads (X: 10 entries) | 6 | 0 | 4 | 0 | |
+| Reference payloads, Y1 to Y9 | | | | | 9 |
+| `sets.json` (5 cases) | 0 | 0 | 5 | 0 | |
+| Verifier 2's records (`retired.json` 13, `grammar-retired.json` 13), quoted again | 1 | 25 | | | |
+| Grammar cases of 2cff1a12 (193), as written | 19 | 74 | 89 | 12 | |
+| Grammar cases, part 5 (rules with no vector) | | | | | 47 |
+
+The 74 grammar cases rewritten: 43 answers rewritten (story kept), 28 story and answer rewritten, 2 stories rewritten (answer kept), and case 10, whose answer is retired and whose story is written again. Two more stories whose answers are retired (cases 80 and 182) are written again among part 5's cases, so `grammar.json` holds 142 cases: 93 carried, 49 new. Of the 89 retired, 86 are retired whole and 3 are answers only. The grammar file's old `waiting` list (24 entries) is retired with them. `valid.json` holds 19 cases, `invalid.json` 61 (41 rejected, 17 invalid, 3 not this encoding).
+
+**The marks applied** (traced): "valid, by default", naming the default (the lead's answer 7), in every completion by default; two counter signatures in one name, "shown" (cancelled), its reason rewritten (answer 8, case 114); the note on unheld words names 5.2.5 (the codemeister's answer to B's question 12); updates retired, not retold; the author's second assent retired as a story (X6, the author's).
+
+### Where an answer differs from the sheet's prediction (one line each)
+
+- Checker, key 20 beside key 8: **pass** (the sheet: rejected, E4; encoding 3 now writes key 20).
+- Checker, key 20 without key 8: **rejected, E19** (the sheet: E4).
+- Checker, key 20's cMIP not a fingerprint: **invalid, 5.2.1** (the sheet: E4).
+- Checker, key 20 not a socket: **rejected, E7** (the sheet: E4).
+- Checker, a first act naming an earlier root under key 1: **rejected, E4** (the sheet gives E19 while key 1 stands, E4 once retired; it is retired).
+- Grammar 39: **valid, by default** (the sheet names 5.7.2 and leaves the word; the completion needs only A's Terms act, no tip).
+- Grammar 44: **valid, by default** (the sheet ties the completion to the resolve; Y's one party's assent is the Terms act).
+- Grammar 56: **shown, 5.6.1(a)** (the sheet: Y not complete; D is complete with G's assent, so G's assent for A counts).
+- Grammar 181: **valid, by default**, the old keeper's unreachable where evidence beside it (the sheet: unchecked; 5.13.2 makes it evidence).
+
+Inferred rows of the sheet that the text confirms as predicted: 1, 2, 5, 6, 35, 36, 37, 42, 43, 46, 49, 50, 52, 53, 58, 160, 172 (traced against the quoted sentences).
+
+### Y1 to Y9: the checker's answer, the act handed alone (traced)
+
+| | Answer | Rule | Payload sha256 (first 16) |
+|---|---|---|---|
+| Y1 | pass | | `b72b8ad37125ca3f` |
+| Y2 | rejected | E19 (key 20 without key 8) | `32ca39d0ef1a7ee0` |
+| Y3 | pass | | `8cef155305ff0b63` |
+| Y4 | pass | | `5e4e5d59464b116f` |
+| Y5 | pass (no note alone; with other acts not holding `test:terms-1`, a note naming 5.2.4) | | `7e615fbde2852e15` |
+| Y6 | rejected | E20 (`role` on a counter signature) | `9f4cb01c3d349a62` |
+| Y7 | rejected | E18 (`test:root-a` closed and relied on) | `a478eaa5c6b17b68` |
+| Y8 | rejected | E18 (the stand-in twice) | `83218aede545e50c` |
+| Y9 | rejected | E4 (key 10, retired) | `1f8b6f5e8b0d4152` |
+
+### Stand-ins, each labelled in its case
+
+A keeper's fetch answer (`answers` and what it `holds`, or `cannot be reached`, a held copy shown as `evidence`); an anchoring to a clock (`anchorings`); the stubs K1 (met or not met; no part; a payment-side cMIP in its parameters, §3.1), K2, K3, K4 (the ending condition), K5 (a filling by an assent naming its role), K7 (a note; a kind that would dissolve), K9; a cMIP's declared needs (5.8.4); an identity's key change (5.2.5); a keeper's identifier, the operator's identity hash (E6).
+
+### No vector, because no text settles it
+
+- `amount` written `[]`: E19 (`amount`'s form) or E18 (an empty list).
+- 5.10.7, a power a filling's holder gives "in an act of her own": which `under` the act made for her names, and how her act names "the power's sort", have no bytes.
+- Two attempts to dissolve signed by the same signers in opposite orders of their own sequences (each `prev` a knot): 5.5.5's test then reads each as shown after the other. The vectors use attempts signed by different people.
+
+### The checks (counted unless marked)
+
+- `cargo test -p mor-core --locked`: 35 runs, 573 passed, 0 failed, 1 ignored (`verifier2_export`); 574 before, less `sets_follow_the_recipe`, retired. Verifier 2's own tests (`core/src/agreements_new`) untouched.
+- `gen_vectors_26` run twice: every file the same bytes (sha256 of each, compared).
+- `gen_vectors`, then `git diff --exit-code core/vectors/agreements-new`: clean.
+- Every `decides` and `says` sentence, 713 of them, found word for word by script in draft 26 or encoding 3 at df056f6d (or what-stands-now on main, for a retirement); 2 more quote Text draft 11, as before. The builder also refuses to write a grammar case whose draft 26 quotation is not in the file.
+- A scan of the changed files: no personal name, no "/Users/", no server or onion address, no port, no key but labelled test stand-ins (the hexadecimal strings are spec hashes, act ids and test content keys).
+
+### Questions, one batch, those that change an answer first
+
+1. **Encoding 3 names two rules for the words note.** E25 says "a note naming 5.2.5"; its section 9, step 8, and "One fault, one rule" still say 5.2.2. Written 5.2.5, as draft 26's case 2 and the codemeister's answer say. *Lean:* the scribe brings step 8 and "One fault, one rule" to 5.2.5.
+2. **Y2: "Y1 without the keepers".** Read as written, Y1 less key 8 and still carrying key 20: rejected, E19. If the keepers' socket goes with them: pass. *Lean:* as written; it is the trap a stranger should see.
+3. **Stories kept by the marks that still hold an update.** Case 58 (D2, an update of D), 163 (v2a, v2b) and 168 (v2) carry Terms keys 0 and 1, so those acts are rejected (E4). The answers given hold (58: shown, 5.6.1(b); 163: not shown, 5.12.7; 168: shown, 5.13.4). *Lean:* retire 58 as a story ("updates are retired, not retold": its point was an update ending a power); write 163 and 168 again without versions.
+4. **Cases 38 to 44: A's line forks by two later assents to her own Terms**, the author's second assent the codemeister retired as a story. The marks keep them. *Lean:* write the tips again as notes (K7), the answers unchanged.
+5. **Cases 156 and 157: Terms that state a clock.** Draft 26 makes them provisional until anchored, nothing counting under them; an anchoring of v1 was added to the clock's stand-in so the K1 answer (valid, not valid, per clock) stands. Without it the answer is not shown, "not yet anchored". *Lean:* as written.
+6. **Two attempts ordered both ways by their signers' own sequences** (above): fork, or each later? *Lean:* fork; a sentence in 5.5.5 for the scribe.
+7. **5.6.1(c): two answers.** An act that dissolves X counts in C's name "as that" (shown), and as Terms only in its own signers' names (not shown, in `also`). *Lean:* as written.
+8. **The word for a dissolved agreement.** §3.6 lists "not dissolved"; "dissolved" is written `shown`, the reason "dissolved". *Lean:* as written.
+9. **`amount` written `[]`** (no vector). *Lean:* E19, the rule of `amount`'s form.
+10. **5.10.7's own act** (no vector). *Lean:* to the scribe: the bytes of a power given by a filling's holder.
+11. **Stage one's invalid 8 and 9**: A's act after her Terms act is written as a contest, not an assent (the author's second assent). Marked kept, the answer unchanged. *Lean:* as written.
+12. **This pull request carries pull request 341's commits** (the encoding-3 branch), on which it stands. *Lean:* merge 341 first, or this in its place.
+
+## Re-signed on P17
+
+*30 November 2026, by a session under the codemeister of MOR (Machine, allegedly, narrow hat). A record of work, not a decision: every reading is the codemeister's session's, to check.*
+
+**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", pull request 380): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP".
+
+**In plain words.** The scribe's session P17 changed draft 26's wording, and with it the spec hash every act carries. So every act of draft 26 was signed again under the new spec hash, and a script checked that every answer stayed where it was. One change was asked on purpose: since P16 and P17, §3.6 lists "dissolved" as an answer of its own, so the two cases that wrote it as `shown` now write it `dissolved` (the codemeister's addition, on the MOR lead's answer 8 of 30 November, `docs/lead/notes/2026-11-30-answers-impact-sheet.md`, pull request 520; the lead's, to check). Nothing else moved.
+
+**The ground** (traced). Draft 26 at 927ac990 (branch `claude/draft-26-outline-vbtvu7`): plain sha256 `f116472d…be75`, as the prompt gives; copied unchanged to `docs/agreements-from-scratch/draft-26.md`. `SPEC_DRAFT_26` set to encoding 3's E2 value at 927ac990, `ff4f4700…5d39`, in `core/examples/support/agreements_26.rs` (the grammar builder takes it from there: one constant serves both builders); `spec_draft_26_is_the_file` passes. The spec block in the files and the files' `about` lines now name 927ac990; the README's "Which texts" says so, and that the vectors were first written at df056f6d.
+
+### The counts (counted, by script)
+
+- Cases compared: **237** (`valid.json` 19, `invalid.json` 61, `grammar.json` 142, `reference-payloads.json` 15). Every act id mapped by its label, one to one in every case: 770 acts, 605 re-signed (new id), 165 unchanged, every one a Text act (signed under Text's spec hash, not draft 26's).
+- Answers unchanged: **235**.
+- Moved by answer 8: **2**. Moved otherwise: **0**.
+- Every field but bytes and ids unchanged: 232 cases (the 3 below re-quoted, the 2 moved).
+
+### Moved by answer 8 (the word only; rule, qualifier and reason as before)
+
+Quoted for it, added to both cases' `decides`: draft 26, §3.6, **Answers**: "a verifier's answer is one of: **shown**, **not shown**, **unchecked**, **invalid**, **valid** or **not valid** (below); **fork** (of competing acts) (§3.3); and, of an agreement, dissolved or not dissolved (§3.3), where 5.5.3 gives it."
+
+- Grammar 98, "5.5.3: the ending condition valid by default, and the K1 stub answers every obligation met: X dissolved": old **shown**, 5.5.3, as shown; new **dissolved**, 5.5.3, as shown.
+- Grammar 103, "five 2b (form pass): the old agreement, closed by a pointer …; X dissolved": old **shown**, 5.5.3, as shown; new **dissolved**, 5.5.3, as shown (its `also`, valid, 5.5.4, unchanged).
+
+No case wrote "not dissolved" as anything but its own word (grammar 99, 102 and 125 already answer **not dissolved**). Cases answering `not shown` or `unchecked` about a dissolution (100, 101, 128) are those words, not "not dissolved", and did not move. The `asks` entry for `dissolved` and the file's `words` line now name `dissolved`.
+
+### Re-quoted (P17's wording; the rule decides each case the same way)
+
+- Grammar 112 and 113, draft 26, 5.6.4, now: "Where an act counts in a name through `for` only through Terms whose agreement is dissolved (5.5.3), it counts if it was made before the agreement was dissolved, and not if it was made after, the dissolution standing where 5.5.3 says (**Where a dissolution stands**)." The clause P17 added points to 5.5.3's **Where a dissolution stands**, which stood word for word at df056f6d; in both cases the dissolving acts and the K1 stub give no later ground, so 112 (made after) stays **not shown** and 113 (made before) stays **shown**.
+- Invalid 10, draft 26, §4.4, case 2, now: "under §5.2: the body's words, then the cMIP of the body's socket, of `completion`, of `condition`, and of each power's socket, in the order of `powers`, and of the keepers' socket, not named by fingerprint; then the act `body` names, held and not a Text act." The act carries no key 20 (decoded: keys 2, 3, 4, 6, 19), so the added step finds nothing; **invalid, 5.2.2** stands.
+
+Every `decides` sentence of the files the builder writes, 545 of them, is found word for word in draft 26 or encoding 3 at 927ac990 (2 more quote Text draft 11, as before).
+
+### §4.1's rejections (E18 to E20)
+
+Every case resting on them gives the same rule as before: 23 checker cases (E18 8, E19 8, E20 7) and 4 reference payloads (Y2 E19, Y6 E20, Y7 E18, Y8 E18).
+
+### Not changed
+
+- The records written once (`retired/`, `waiting/`) are records ("Nothing is ever updated, it’s new acts."): their acts were signed under earlier spec hashes and are not signed again. Three of their quotations no longer stand word for word at 927ac990 (draft 26's Numbering list, now with 5.5.6; 5.6.4, twice); each already says "(draft 26 at df056f6d)".
+- P17's "Listed, not changed" (encoding 3's section 4 opening, "cases 2 to 5 and 8; cases 6 and 7"; section 9, step 7, no line for case 8): no vector quotes either. The two grammar cases on a cMIP's declared needs name 5.8.4, as P17's item 5 now does.
+- `reference-payloads.json`: no byte moved (payloads are before signing); its `about` still says "a checker of encoding 3 (at df056f6d)", true at 927ac990 too, P17 changing no byte, key or E-rule.
+
+### The checks (counted)
+
+- `cargo test -p mor-core --locked`: 35 runs, 573 passed, 0 failed, 1 ignored (`verifier2_export`), as before.
+- `gen_vectors_26` run twice: every file it writes the same bytes (compared with `cmp`).
+- `git diff --exit-code core/vectors/agreements-new core/src` against `claude/verifier-3`: clean.
+- A scan of the changed lines: no personal name, no "/Users/", no server or onion address, no port, no key but labelled test stand-ins (the new 64-hex strings are the spec hash, the plain sha256, act ids and test signatures).
+- Files changed beyond the spec hash, the draft-26.md copy, `core/vectors/agreements-26/` and this log: the builders' quotations (`agreements_26_checker.rs`, `agreements_26_grammar_new.rs`), the answer-8 word and its quotation (`agreements_26_grammar_new.rs`), and the commit named in the spec block and `about` lines (`agreements_26_checker.rs`, `agreements_26_grammar.rs`).
+
+### Questions, one batch
+
+1. **Question 8 above** (the word for a dissolved agreement) is settled by answer 8 as written here. *Lean:* mark it so.
+2. **The "not dissolved" cases (99, 102, 125)** did not move, so they were not given §3.6's sentence. *Lean:* leave them; add it only if the codemeister wants every dissolution answer to quote §3.6.
+3. **The commit named in `about` lines and the spec block** was brought to 927ac990, beyond the constant itself, since the old lines would misname the text the acts are signed under. *Lean:* keep; it is the spec hash's label.
+4. **The three stale quotations in the records** (`retired/`, already marked "at df056f6d"). *Lean:* leave them; records are not written again.

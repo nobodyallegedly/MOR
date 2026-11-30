@@ -1,42 +1,14 @@
 {
-  "about": "Acts of Agreements draft 26, in the bytes of encoding 3, that the checker must pass. Each case lists the acts handed to the checker, in order (each act's label, id, complete bytes in hex, its content key where it is private and given, and its payload's bytes); the answer is about the last act. Every answer is taken from the texts, quoted in `decides`, never from code: no checker of encoding 3 exists yet. `reading` names what the answer rests on. TEST DATA: every identity, key, cMIP, keeper and clock is a stand-in derived from a label; draft 26 is not final, and its spec hash, which every act carries, will change: the bytes are written again then, the answers stay.",
+  "about": "Acts of Agreements draft 26, in the bytes of encoding 3 (both at commit 927ac990, as the scribe's session P17 left them), that the checker must pass, some with notes. Each case lists the acts handed to the checker, in order (label, id, complete bytes in hex, content key where it is private and given, payload); the answer is about the last act. Every answer is the texts', quoted in `decides`, never code's: no checker of encoding 3 exists yet. `origin` and `mark` say where the case comes from and its mark on the impact sheet on the form pass (kept, rewritten, new). TEST DATA: every identity, key, cMIP, keeper, operator and root is a stand-in derived from a label.",
   "cases": [
     {
       "acts": [
         {
-          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820bcdeb3260a87ab61db7b4c06d47e057cdfc4d6980d6339b0e8780bad816c055f035820daa26b4ae99b21c58d8282257dcece5c05d669bcc1e600b84c7629adcca998bb0458186187b6d241e2e3743ae1d3a007b313a34efaa80d6e116ea50558206ff91e884e5a090995bb0c5728e39855e9ef1bdc531cde8458c2906fe04dd5d4590123a0c69497fb7a76d38e3b3a072335e0920a8321e4dde7d1bfff15f789aec5db6a68ac789c8344294967c804246e2f0b92c4da89debcd8fd45c700196242465efcecf71820e40148efc6a02a01ceb9c80a18b05d828c05c28cd5a8664dff014f9403d29348f312319ea84a4d1d7b5fa52d58f7bce3b70f436c612b23e758962953f81934c1a31f87c47e6181f6c4c00bb13ed9d77293c25b5edb10894409c2499edd272cf951f0d21cb284b9fb2eed8e7b824c908bbb7ae7cbf5c50e53036227988058c171fbadea0579db02977f91d50d4aacab2fba3ec52076190de3a33c854ac637806e16fda1c3dd8bbb430550e68cabcf2b98d1ed38603cb264b232048fec6bbeeaea0537254c00ef31532d765cf605e3a8eb39b5a17d641e11146d48f6572487bc83015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840c43d005ad1a8875df7de440f27b893a1c393bfdd6609da81eebd750d286dd54017f1a854995020b9cea798643534df0390ec499f0742f9785e3065ccf0d69249",
-          "id": "ffcad559f944ee9a5fb551991d73f1890e4569700a885e3fb35eef91f2975997",
-          "key": null,
-          "label": "statement/a set in relies_on",
-          "payload": "a50058208358dc123f9e1535f2cd143fcb2dde9b929a329a74d535837b11851fb3a83f500158208358dc123f9e1535f2cd143fcb2dde9b929a329a74d535837b11851fb3a83f50020206815820244e2f8cfda52fa09ab0042d831753aab60e538ad33d1a9fd32820e6b0a3022708815820c9650f9e5f88919226e104e3a926cd6cf1b6f29ca23d75dbbfdfd2ec294f3dd6"
-        }
-      ],
-      "answer": {
-        "invalid": [],
-        "notes": [],
-        "rule": null,
-        "verdict": "pass"
-      },
-      "decides": [
-        "encoding 3, \"The set of acts\": \"*The checker cannot tell a set's value from an act id by its bytes: where one stands in a field that holds act ids (an entry of `relies_on`, say), it is read as an act id, which no act held has.*\"",
-        "encoding 3, section 7: \"A checker handed several acts reads them as the acts a verifier holds. It reads two things among them: what `previous` names (E23), and what `body` names (E25).\" One act is handed here, so neither is read."
-      ],
-      "line": "83",
-      "name": "statement: an entry of relies_on holding a set's value (of the root and its words), nothing else held: read as an act id, which no act held has",
-      "reading": [
-        "the lead's note of 27 November, row C36, C45, F14: \"No grammar field holds a set's value for now; a cMIP's parameters may.\" The lead's reading, resting on the ledger's \"One way to name a set of acts\"",
-        "the set's value computed as the builder computes it (items 1 to 3); the answer does not depend on its bytes",
-        "taken by the codemeister, to check: encoding 3, section 11, item 4"
-      ]
-    },
-    {
-      "acts": [
-        {
-          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258208030addcc61d1ff6ffb77deb266a8aca31cd23f90d9dd6ac8cdd837022dfcf54035820f54a1b7e599cdc44183324675bbf64af9611668ed97ca0b5ce85c7ddfafefd60045818ef76ddf1383e8baf0dbb04abd15a8d4659c837e290fc7a170558201965a3420206de1ca98b950cc44fdca7fd009fca9732e345b5949025302cc6c959012af84ef10010eed12ddd73d0ccb0371350718dcff45c4b9272ab7a0b45154a7679c2bc658b41bf076b25b4fa6996d5ab49968c901a66ddd5f375985fa0b1d88eb5c80538d70beeade826fb47a32d37d64dd7a82a8c5138a932a0641074230cb15dbaa6f1331429910a73f6c60cabd7093d658535001390acef374ab8fd9aa1103e99409bb3da44ee018da4cb13f173c5f2856090bfe7d9ef19d42043bf215b349f38b3318799a4dc6123f7364c6316f6664ba9b5a4ddb0897c750d6e02930cb7c4a1f1eb759ad6d7baf462a8165f061c33fd477acfba16d29b1a49ecc162e8a3108e60e40a0932b683f9401ea45278d1ac2f180276decc0fc92d331c55337bec77d0e5c07b14b56b4ab7a6f9d132ba420c531c6b808d0e745992774daf9daf7a12107d701300a0a9ec461b83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584039ebce4273343afb2abcd231f2b22b8467ca63d596ed234122673708cee75aca87b33bc5bc71112c85a4e9c79cc444e5a89ee18235f2660248abf6549ee3d379",
-          "id": "ff0b0c34fe332a906d1ba23e4779834bd4f857882405814fafe222b9bd6ebff5",
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582061d462bcf9880d8b89dce5001e85d8fd9f399c46fbc4b19b97771147ece0dc7d035820aced9fde99d4f2ccf0b700bf543da9ab452aa591f58ceb843cc2ff3712785538045818ef76ddf1383e8baf0dbb04abd15a8d4659c837e290fc7a170558201965a3420206de1ca98b950cc44fdca7fd009fca9732e345b5949025302cc6c959012af84ef100eb1b7471002f13cfcc6a876fa243415f719def06d2b8adceaae8b40b600da1b641bf076b25b43b83190b9bb1e05812f984e7861d2fb1f045131aed2e8a26fa2693aa311fd58647a32d37d64dd7a82a8c5138a932a0641074230cb15dbaa6f1331429910a73f6c60cabd7093d658535001390acef378b52724491e8484dc27851e017005ba40b2eb133105eb0a6a26127a34518eaa92043bf215b349f38b3318799a4dc6123f7364c6316f6664ba9b5a4ddb0897c750d6e02930cb7c4a1f1eb759ad6d7baf462a8165f061c33fd477acfba16d29b1a49ecc162e8a3108e60e40a0932b683f56f4832a38ba7a16ce0d72614a1869d2651c4a33d6ede5c8c9fc6beb9f3d7d4b7a6f9d132ba420c531c6b808d0e745992777c0861e073cc7a2b814c6ce9db7e61cd83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958400ab666fd53599ae6bd314a763ccd5fe176376f3699ee58d80a68b48109b3b242ed767d784ab53f256cf919ce8ae541cfc2856ecd707be17c92f7c091ad27539f",
+          "id": "be9353d1c49629e3e42f2c01fe4279c1c60ef4a2a70c7e923cd7c34a89e3f36f",
           "key": null,
           "label": "terms/one keeper",
-          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6038100048258204ac20817c9052447142658af382584b58c70d2875ed6323734ec0db072aea3498258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f60881582054bf12204ac8f622e0b28d5cbb7323a00e411d23b6cbe3cf16f2ae29a69a02371380"
+          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6038100048258208b2887c9f9fd529396c5ba956bcbde9c239570453d4d7014f61d95f4ee5950348258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f60881582054bf12204ac8f622e0b28d5cbb7323a00e411d23b6cbe3cf16f2ae29a69a02371380"
         }
       ],
       "answer": {
@@ -46,24 +18,25 @@
         "verdict": "pass"
       },
       "decides": [
-        "encoding 3, section 4, key 8, reading (i): \"keeper = [+ hash]              ; one keeper is a list of one\""
+        "encoding 3, section 4, \"Key 8, the keeper field\": \"keeper = [+ hash]              ; one keeper is a list of one; sorted, each keeper once (E18)\"",
+        "encoding 3, section 4, \"Key 8, the keeper field\": \"One keeper and several are written the same way. A bare `hash` in key 8, or any form but a list of identifiers, is rejected under E6, the rule that gives the keeper's form; an empty list, one out of order, or one keeper twice, under E18.\""
       ],
-      "line": "85 (1 of 7)",
+      "differs_from_sheet": null,
+      "mark": "kept",
       "name": "terms: one keeper, written as a list of one",
+      "origin": "stage one, valid 1 (sheet 6.1, v 1)",
       "reading": [
-        "the lead's note of 27 November (docs/lead/notes/2026-11-27-draft-26-readings.md), row C8, C35, C34: \"One form, always a list, sorted, each once; key 9 (the clock) kept, 32 bytes.\" The lead's reading, resting on the ledger's \"More than one place\" and \"Ana's month ends by the clock\"",
-        "taken by the codemeister, to check: encoding 3, section 11, item 5",
-        "taken by the codemeister, to check: encoding 3, section 11, item 7"
+        "the text alone"
       ]
     },
     {
       "acts": [
         {
-          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820d665c4be38930dc5ffc108d21adbd359792573be2d9515102d6e6c8253682bb6035820778d041b06adf160442ac08a05494141f0814ab6287cc3a2c08f71bd387462570458181382ce014ce86d48647f1cb23a939182e11bfc101de4c99105582051ce4fd4249e826fd004c083ee0fe75549f164d6daa3d84a4cfc6b3ce78564a559014c8bfba14db113fc1ff24d090c40db7a67c07f3d8e5284aacd8520b6e172c47a0178b1b14c676b6fafd435db39faecec4b778cc9f51bd16d45752027261f0fe6f35acbd493c94c9819cb46b704d6b93960b8cdb953f0872fa0ba0873b9bfa7e5d4747846de2120056200641c1ee5b4166838b11fc4cb38bf18506f294b01f5dc41eaf9f38bad3ee30308e5b82214680a04c2c3a632ecc6358963ee265c644af73538c287b75b95b37278ed894b5c07e7484a9d99e222f0c3ddeda06a52cd890ae5f85012b29c4d1893669397129aecee61ca17f6d1610dbcd8c480427982b058f48dc4716d346f80119fe1a83a578936cb1ba0fd5d5a05f1ed5082eaf1dfc8923ce1a5c01e6ffcc4a34a67b8133617e6fcb25fa91d8f71b1a6b7cb6d12f613e98f3bc2e5e25992fae49f6c6214fed72efe18d5a7c41744a1b163e5aa256e4c59cb0dc6b3bab06df5a2cf0824e783015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840c430d5941ea8268089151d0bcada1e8a002b6c984dc1e36fb5bf90d53dbf06233133002d46c572c2b4c8de3c430e8a1ff2be1771cbd4a766ad498699db3f9321",
-          "id": "45674d88bb632d4161db6ef8975dad6c46fa930b7d11088ccdda2f6f15f2c67c",
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258205845282fd23a1dc66e3dbedb238199f2724533fe6783c5c4cf1da02b1c344cdd035820885da533935e56431d935006060bbd8f2a4f97019d71c66fa527c639e84c87a20458181382ce014ce86d48647f1cb23a939182e11bfc101de4c99105582051ce4fd4249e826fd004c083ee0fe75549f164d6daa3d84a4cfc6b3ce78564a559014c8bfba14d4ae659432f11ca0f3c86ee5813b1b3257f52d7b9fce2106acd66b873da007571676b6fafd435097ebed5eb46fc45ff5d784d3f8596ef463dcb3abcbaf7ecf61631736bd646bcb704d6b93960b8cdb953f0872fa0ba0873b9bfa7e5d4747846de2120056200641c1ee5b4166838b11fc4cb38bf1850bd6e0f38f2d1ca23cf5be8316c23e0c784a3f6213243a9e5e123cad335fa0499ee265c644af73538c287b75b95b37278ed894b5c07e7484a9d99e222f0c3ddeda06a52cd890ae5f85012b29c4d1893669397129aecee61ca17f6d1610dbcd8c480427982b058f48dc4716d346f80119fe1a83a578936cb1ba0fd5d5a05f1ed5082eaf1dfc8923ce1a5c01e6ffcc4a34a67e6ab4df5e99b7e5d237b43f00681d87afc7938b6f695e4af40b0c09c1074034d6214fed72efe18d5a7c41744a1b163e5aa25ec52f15a59cf86d640e808bfc2872ce683015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958406246a662fc9a0692b54ed375016e208bbdf0bc2ae4a433afd56fdea020c37a29d036800a1334417030ddcc8095194dd312040588fc3c00c31ab859c71559cf0b",
+          "id": "0c0a0cd5d760d039782fa2509cb9a511a202a8f054710c122c317c114ba892f7",
           "key": null,
           "label": "terms/two keepers",
-          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd603810004825820e5d2e13348b1f1e983d2d770e5b8bfa00341594ccd1afdba71fe4f3387aefd048258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f60882582054bf12204ac8f622e0b28d5cbb7323a00e411d23b6cbe3cf16f2ae29a69a02375820d58d9cb05375bcfe19ab97d6d835e9196bfa29f98a7852027264bc9fbca344401380"
+          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6038100048258203795a50a4fbc7a20b57ab4ecb7785c6f625a8d799753509d537bb70c746170fe8258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f60882582054bf12204ac8f622e0b28d5cbb7323a00e411d23b6cbe3cf16f2ae29a69a02375820d58d9cb05375bcfe19ab97d6d835e9196bfa29f98a7852027264bc9fbca344401380"
         }
       ],
       "answer": {
@@ -73,99 +46,71 @@
         "verdict": "pass"
       },
       "decides": [
-        "encoding 3, section 4, key 8, reading (i): \"keeper = [+ hash]              ; one keeper is a list of one\"",
-        "encoding 3, E18: \"**Sets are sorted.** ... their entries are in the bytewise lexicographic order of their deterministic encodings\""
+        "encoding 3, section 4, \"Key 8, the keeper field\": \"keeper = [+ hash]              ; one keeper is a list of one; sorted, each keeper once (E18)\"",
+        "encoding 3, E18: \"`authors`, `relies_on`, `powers`, `resolves`, the keeper field (key 8) and `closing_pointer` (key 21) are sets: their entries are in the bytewise lexicographic order of their deterministic encodings\""
       ],
-      "line": "85 (3 of 7)",
+      "differs_from_sheet": null,
+      "mark": "kept",
       "name": "terms: two keepers, in the bytewise order of their encodings",
+      "origin": "stage one, valid 2 (sheet 6.1, v 2)",
       "reading": [
-        "the lead's note of 27 November (docs/lead/notes/2026-11-27-draft-26-readings.md), row C8, C35, C34: \"One form, always a list, sorted, each once; key 9 (the clock) kept, 32 bytes.\" The lead's reading, resting on the ledger's \"More than one place\" and \"Ana's month ends by the clock\"",
-        "taken by the codemeister, to check: encoding 3, section 11, item 5",
-        "taken by the codemeister, to check: encoding 3, section 11, item 6",
-        "taken by the codemeister, to check: encoding 3, section 11, item 7"
+        "the text alone"
       ]
     },
     {
       "acts": [
         {
-          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582056b20dfb17144beebc6124a4e5c294e39f15abd188a2e6af26ee26835b20916e035820e388f599f5a4559e8c88f26f46f7fa64c2cb36c029a2e5a5a14b465637b4256a0458185fc16038dd5736096a1841e4fb2e95564760d096abc97cd5055820796383e2beb0a54ebe41aaf6637206a112666700d09b8393fa8b3ec5b13988265901936a5f2fc3d8f0b4e81a2272941606f906a4b68ab65a7088d53ac5f491dafc1c108515328aa4531efa11a173147d1a6ea95e34a4973f0a15020c24cdb169f19ea867f29f6b3c66ef6f7442e0f83a3b01683433601c628c8981593549b8312457b83f6a1fd9f24b61a42ec14517657af12d77d69a1f2f31f9d72adcfd100258d2c27b13a47e21273ebf7d2b7d8cb478c74d6849d82375f02ccdbb8270c398e38a0b84087e9892aedc4ffc6417deebb38735e89f4787419c6a4ebae52f348201c025eb819b9a3f1c09d4571b80a59eba274c302718b81a0ce7cff0fc3ca73f7694519278523637533305a23e434d3e391341f441ebdae36c7822ef2f8df7c75eb30d260d942f5479784b548a9c889c8f418d2a0a4801f3c4dc67909231b080f406f296930a34a0fbaf723865c36926d84792a67421495882418ebf2cfd4f0e6af5577c8e8d4e5ed4faa9071e3695d1f9083ade6406d0c3347908737a8ab227f59b216393831fffcff89193aa041e0a2e0bc49502dee4cedb46a49dfa7f4d3a0a2057dfb253f6c44016325520c2c43af222402c150283015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958408fcb383f2421d2a1fbb7268405c7527082657c9e196f45405189a3196e5ec0c7bfa3807254c1e6f6b65c01b31a69d7772d2612cd08b2ef68d8429e1b94783476",
-          "id": "dd706f292c91e87349365e7639d517b1d986c628d71a08800604e32e8cffd8cb",
-          "key": null,
-          "label": "terms/update with in_force",
-          "payload": "a70058208358dc123f9e1535f2cd143fcb2dde9b929a329a74d535837b11851fb3a83f500158208358dc123f9e1535f2cd143fcb2dde9b929a329a74d535837b11851fb3a83f50028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd60381000482582059d3517da2a76a20c44a2bea1ca3dc58672509e8ec8de6a9a255a95656ab22668258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f606825820e47337c07faf8267349fe5700b6d2695a4a690917c532dd6dcbe14a4c14230f1f6138158208358dc123f9e1535f2cd143fcb2dde9b929a329a74d535837b11851fb3a83f50"
-        }
-      ],
-      "answer": {
-        "invalid": [],
-        "notes": [
-          "5.2.3"
-        ],
-        "rule": null,
-        "verdict": "pass"
-      },
-      "decides": [
-        "encoding 3, section 4, \"Notes the checker gives\": \"`in_force` in a Terms act that carries `replaces`, its answer on coming into force left unread, still read for who fills a role (5.2.3, 5.4.2)\"",
-        "draft 26, 5.2.3: \"and the answer of `in_force` on coming into force, in a Terms act that carries `replaces` (5.4.2, §5.5). A verifier says of each that it left it unread.\""
-      ],
-      "line": "87",
-      "name": "terms: an update carrying in_force: its answer on coming into force left unread",
-      "reading": [
-        "the text alone: no choice is needed",
-        "the note named 5.2.3, as encoding 3's list of notes cites it first; draft 26's 5.4.2 also points to 5.5.1, which the scribe's closing pass changes (a question in the build log)"
-      ]
-    },
-    {
-      "acts": [
-        {
-          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820e7861be96a2ef2eca64bfe72097f6360c6706cb4a29b348d7cbe5c0ebae064210358207143e6dc278df921846093d76a77f6cc918716e0bf3d5d75eef73bff833193b504581855834af6c06113a50d2121eb3ee0dbc94fe4c6ac2541ac33055820fca202fe2ea0ad930e4465d0cf9fac340f05be17963fb5fbad3958ad1f97b66358b934412b905ad0105837fc3a6885b7e525cfccfe92d783b65dfb01ce032ec92bd4e70244e179ce37fe9ed6422c1838ccac9bb2bd28c125d5540c85b3a128654d7cdc069195e8302dd88dc54610029e70d112940b5903998664f7f13305dde42592cdcb702d3ccf4c36640c7b0477b9bc6b4b8223bc7871e9a0a98a92508080f795250bc22d39ccc3b44bf1954f9b5e61af18a525dcfc0e3910f9bdec2c7d702f546cc2936ff79129e8bf761243ea02d2f35de5ea44df292e074383015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958403cc0fdfba99fb127b9448586851952cf19f6762b0c588a46d4236f1ad10427e52855e65f46309f58611dd42b19ab20ac6e06b2936fdb5deb2f6d9d1fa76deaff",
-          "id": "4f8da38240d1dcd0a714fe60851ade0bb4464bbe1883f1c00d7e7d29cff6eccf",
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820a38ce78c95a05e9578c495f716feca6a9c196dacfa71896486248dd6ca8c1aff0358203b9eb779b6b1c99719719a5d1503897738a6d11b484d9ed5268cfa4fecd7edf904581855834af6c06113a50d2121eb3ee0dbc94fe4c6ac2541ac33055820fca202fe2ea0ad930e4465d0cf9fac340f05be17963fb5fbad3958ad1f97b66358b834412b905ad0105837fc3a6885b7e525cfccfe92d783b65dfb01ce032ec92bd4e70244e179ce37fe9ed63b27d08b45f0edd7f8cdfcf9233358191aeccccd649655a2574ef482696065354610029e70d112940b5903998664f7f13305dde42592cdcb702d3ccf4c36640c7b0477b9bc6b4b822da026096901aadd3c3bd36c7e6c6034538f6918f71faa5b6535df24017e2d12741223662d4a3020f16269193babef4c0122ecf78ba9c8b2d5a193edf350463b79914a789ee683015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584088b529ccea5945065076ba59386a4b139e67d9b3ad0481e7e1ea4389f432466a1064f7bf241b4a69d4ed876540de7411ba7f4a029178b399aafc7059e543ea07",
+          "id": "bedf43e7e45f9336f3714b2e54d2dbe3e3d38add9b209f2e2b5e4a0858bf1119",
           "key": null,
           "label": "words/held, another",
           "payload": "a100782254686520776f726473206f662068656c642c20616e6f74686572202874657374292e"
         },
         {
-          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820111bde34a773384dd3a42b28de56fe2dbbd9532d81a9b44be80b4a123456e296035820e615a36ce7c4d1015352cb8588563575af7a35716fb085e0b0fd6f9035073e2b04581878a04933acc1f697412dea4889e093256398660eaa28712e055820b2aab19919d07f04812cde4e7a75ecfa8690d8f7c649abfbdc504ac5694dbeb859010744a6218582a53abb7ba748a14e48d9eb9b1a74703cf44a3db8af3fa885730f7a2651e6ec5c4a7a1c20e9e47d4e5467b27d047f80051825d7b7bd5229516aa0c16195929e372679a18631752cdd350b8635ceceb0d5156da63cc039d06d7b15b364aea31c99735623eb2797f13be7a5adaad5630c17a13b86faae18fb6e556c2753b6415027225141b4fa4629382791639b198236e93496b0e30d9f2dba1d8da36984435a9eab8be356d82ef03e9443511b6e5950ae47d5a88d3b0226071430d996cb633145553d3b3094b8a305957dccf0d42e8ed1194fec2af81544a8696630608a52af1743355bd890fd04e7f881b3a996e701723bbc6e82ff8eabb69a269880e9fbdd5fa69583015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840c552349ed5eff08cec38109cbab7e7f2d53dd17e1a832a1aa32eb29965af5388269cc3ba6964bdd6ff3146e4e19daf84385d72710ec2cf95b6a0e4f25bf1fcaa",
-          "id": "ec50483083b4d078b9654d336b4f8b8b710275324a962419927bbe01688b258f",
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820a1792bb1cd47ef8663db11d0f7cc28cf552486b74b805ce53a8a676e0213ccb10358200fe0fe2321d5d32bfe7c026f02e14930d5d1c93fc7f5a96ff368237325c4e21904581878a04933acc1f697412dea4889e093256398660eaa28712e055820b2aab19919d07f04812cde4e7a75ecfa8690d8f7c649abfbdc504ac5694dbeb859010644a6218579509fe7a6fb8ba232154dd448d4fadb11223749c16d99233ad1cd0884e022d15c4a7a1c20e9152fae31c33c32e22be5b056f41fb25505bc900923620f7bb4be0007eee87be7752cdd350b8635ceceb0d5156da63cc039d06d7b15b364aea31c99735623eb2797f13be7a5adaad5630c17a13b86fad71333dddc305136f3a46dfbd4361528530bcd900e7bea3fdf592a5b702e58130d9f2dba1d8da36984435a9eab8be356d82ef03e9443511b6e5950ae47d5a88d3b0226071430d999d63d493403984403de886e6bebe6ec93ecd22457b733bf2edc8a370d535fa6299a2bc53e192c715352ba1b18bd778db5c203110d4b1a884399bc7333224a2abcfb10f436e883015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840915c261cddeba85acf097a7c36228dc4f5bea4b2506fb78d4117abdbcb701e5980a78f856aeae67e8d4f04e73440517e469b6c4eb00c52222a0a4a90d20f3c72",
+          "id": "25ed658d90a03b1263b23099ce73f02bf914a7effe08bcb4b6c0d2376b38b223",
           "key": null,
           "label": "terms/words not held",
-          "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6038100048258202980d2eaa5f7f18aaeda45df78b8f2683a1f76f2a4fd764b52ea00b6836cb5ec8258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
+          "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd603810004825820508b1a592cab87efeb3f78038edfa6f49352925a8d17ffef94311c04c7d45d1c8258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
         }
       ],
       "answer": {
         "invalid": [],
         "notes": [
-          "5.2.2"
+          "5.2.5"
         ],
         "rule": null,
         "verdict": "pass"
       },
       "decides": [
-        "encoding 3, E25: \"Where the act it names is **not held**, the Terms are not invalid. **Open**, as for the act that cannot be opened: a note (unchecked) or nothing (not read).\"",
-        "draft 26, §3.6: \"**Unchecked**: the verifier lacks something it needs to apply a grammar rule: a cMIP the Terms name, or an act named in a field that it does not hold. A missing act never becomes a yes, and never a no.\""
+        "draft 26, §4.4, case 2: \"Where that act is not held, or cannot be opened, there is no case: the note of what is lacking names 5.2.5.\"",
+        "draft 26, 5.2.5: \"Where the act `body` names is not held, or is held and cannot be opened, whether the Terms are invalid under 5.2.2 is **unchecked**, with a note of what is lacking; where several acts are checked together, the note names each.\"",
+        "encoding 3, E25: \"The checker passes the act with a note naming 5.2.5 and the act lacking, by its act id, and whether it is not held or held and not opened\""
       ],
-      "line": "91",
-      "name": "held: Terms, with another Text act held but not the one body names: not invalid, a note (the words unchecked)",
+      "differs_from_sheet": null,
+      "mark": "rewritten",
+      "name": "held: Terms, with another Text act held but not the one body names: not invalid, a note naming 5.2.5 (the words unchecked)",
+      "origin": "stage one, valid 4 (sheet 6.1, v 4)",
       "reading": [
-        "the lead's note of 27 November, row C16, F11: \"Unchecked, with a note of what is lacking; several acts checked together, the note names each.\" The lead's reading, resting on the ledger's \"Missing act is always I don't know\" (27 November, \"Knots are knots\")",
-        "the note named 5.2.2, the rule whose test the words act would need, as E23's note is named 5.7.1: taken by the codemeister, to check (encoding 3 names no rule for E25's note)",
-        "taken by the codemeister, to check: encoding 3, section 11, item 9"
+        "the note names 5.2.5: the codemeister's answer to part B's question 12, \"the note names 5.2.5, as draft 26's case 2 says.\" Encoding 3's E25 says 5.2.5; its section 9, step 8 and \"One fault, one rule\" still say 5.2.2 (a question in the build log)",
+        "the note names the act lacking, `words/not held`, not held"
       ]
     },
     {
       "acts": [
         {
-          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820ed6b6d8f7c7107a749f884dc1eaa90c1a7fa651b714f24dda4a46ff78cb2a0ab03582077a26924a01ce659558044d6e145424a0cade1517a974f897db72522a3465f11045818525d682b55877a9bc08f1a28c261c247e5cfda8e69da7591055820e0ccf6be7f2ddc70a950f05d6195a130861ec5c62f5d66feba698c315d5d4a3058b8da515e7771ff1120ea7a96da2a0c4a9821f52fd7120651152f52e2735d74f7924887b2344faecbbecbbb568b1fdacbe92f2d9d4aa0332fe09390c50353366e9e3eca10cd9c41478616b05708a8d872b2e98af8502f74ef44403783fe4c344aec4b6b86dcc96514aa5e4ac005c68b6acc5deb492b25663a5c351e16a6252b7065d2b55c5128d3bca7bcf3b539f9570f26f942e63d7f8ebab625339874f4a16ac36ed77509c743b139509e19f470f417e342327c81ee5fa1b783015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840a713a5f311cc0c3b6e503cd352f1449d9e18e3ef97e0af140ffcec7498cd95ac0c1af490894429cdf8e2a476e4ff6f6505719f7d8092a43ef0779a21bfd9725e",
-          "id": "a1fa03dce3f063a005559d55dc31c0eac19c38b22bbb84516fe126fd1f91a78c",
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258200f348ad15b81483f3b32adc7dd542ca52690552b5f79222cdcb61ff3004abf0b03582068d4e2676532436bb9a8e385d7cdcf9f9cb5c8899a28d99601babe62d6b10d46045818525d682b55877a9bc08f1a28c261c247e5cfda8e69da7591055820e0ccf6be7f2ddc70a950f05d6195a130861ec5c62f5d66feba698c315d5d4a3058b8da515e7771ff1120ea7a96da2a0c4a9821f52fd7120651152f52e2735d74f7924887b2344faecbbecbbb9f363267d8fdc447479ddd998adce8304d1581ebda00a6673476f0774435811c5708a8d872b2e98af8502f74ef44403783fe4c344aec4b6b86dcc96514aa5e4ac005c68b6acc5deb4d2b2566b5ae9931f6729389ea3175ffb7a22196e19b5cbae49725495f2247616572a71cbab625339874f4a16ac36ed77509c743b1391a77b6a7ff4bf8d37e8c97074de65e7983015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584071f07ae9a03029941afb0fe8edd40c28cb241c9258afb41c0e50f054d05f281125fa5037d2be83b97b4e29c0570e43e7ba2e98c5b4f9411bb6699a07555e54d4",
+          "id": "4d5acca109ac353a8c13d6bce14590a59ae3eca010a99d0ee8808ae1ea273a40",
           "key": null,
           "label": "words/held, public",
           "payload": "a100782154686520776f726473206f662068656c642c207075626c6963202874657374292e"
         },
         {
-          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820b15b77f93177cec2b29d3c2733cbee2b0cec04b0252fff3a33c0bec4236b50c3035820bf2f26c95977ce5c6e300aaa6ab9ee9fa0745846b3815f28ab0988e2e32711c7045818b1822579f055ac666b168c6fa93bd528fada971fb038581505582032c94502b2b7a23c21499e34aff0345e63019663dca3289261c0791eac015d9c5901072608cf48ee332842c340b298eff79e4c993c912a1fb14d1893c8660b8bb8c1f4023a42f42b181cda6e700d52ac21db7abafdeb9f49b4770cb01b91238deb3c569c995a5ecab2530e7ac3c00b8bfcb58eafb1e89848ba0d769d438ebf53ecd152a536c1cb8a51bca3ecf4e395fdabf3898298779a5513e3638e34e57ac8c8d739474ce2793d1062fc69abea0c0673fa99b16b89b47ec832dbed97c2a6ad9d485224b7227cf81960810c636fc81c473f6c84acdc8f7f5212c205596a835fc273a5407f08776cb8fdbc597b4ba24703a581437c826c5b209e7d6da3c2992e564ae452c83b913f4716670b462ff1ea7b6aa23ddf42ae9a723f227ba6a81463e81f1b22d3cf3ded850b83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958404671d7c92939f5f56e92d8aa92f0c74bb871153a224585a0e2c228a63766630bbaa13e91143687c2ee24915261816dc2eee68a76460ee8085164f56071508493",
-          "id": "a4d59df6a611e41dcf523651498729062fe62935729bc18bc742b80247bbea4a",
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582080044b7507cfc674a310a225fa2516fbb3f5b606b31ed5b724d6ee710235bc0f035820d8762c99eacbea3147ccfb907a6c444091b78063c7c6c753000ec6d9ea619a91045818b1822579f055ac666b168c6fa93bd528fada971fb038581505582032c94502b2b7a23c21499e34aff0345e63019663dca3289261c0791eac015d9c5901072608cf4815c68d1e1e1c719b93aa0a734af21f813267306cea0ac080341a0386a08b86c92b181cda6e70e1f2635c3126ec6762d9025d4a78e054ca5c59f9074485c6dd3f66aea6b8e70fc00b8bfcb58eafb1e89848ba0d769d438ebf53ecd152a536c1cb8a51bca3ecf4e395fdabf3898298779a5513e3638ed845b5b5228b6fddc5a432d42d16ac26f095d81448e880eeece818623d84462197c2a6ad9d485224b7227cf81960810c636fc81c473f6c84acdc8f7f5212c205596a835fc273a5407b08776cfa58c5886407bf315198e6d8e2525133e912d6cba99fd464c60fb804ebe064904716670b462ff1ea7b6aa23ddf42ae9a723fa9adbb66a62c286aa3591bfb104e6b1683015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840717fa4943c7f87fe0542dc5afcd5cf81aff6ef936bea28e380f1cb0ce3e13cade2607ff538fc245ac24f9cca4129cfb341f6d6d14e77f6beb065fd66d584f4d8",
+          "id": "3997a0e1e7dc299aa0f79267074d95beafa82814af5cdc61542dfaaeef86c83a",
           "key": null,
           "label": "terms/words held",
-          "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd603810004825820a1fa03dce3f063a005559d55dc31c0eac19c38b22bbb84516fe126fd1f91a78c8258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
+          "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6038100048258204d5acca109ac353a8c13d6bce14590a59ae3eca010a99d0ee8808ae1ea273a408258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
         }
       ],
       "answer": {
@@ -176,67 +121,70 @@
       },
       "decides": [
         "encoding 3, E25: \"Where the act it names is held, opens, and is a **Text act**, nothing is found.\"",
-        "encoding 3, E25: \"A Text act is an act under Text's spec hash, `TEXT`, of type 0, whose payload is as Text's Part three gives it (Text, rule 14 and \"Text act (type 0)\").\""
+        "encoding 3, E25: \"A Text act is an act under a Text spec hash, `TEXT` (below), of type 0, whose payload is as that Text draft's Part three gives it (Text, rule 14 and \"Text act (type 0)\").\""
       ],
-      "line": "92",
+      "differs_from_sheet": null,
+      "mark": "kept",
       "name": "held: Terms, with the Text act their body names held and public",
+      "origin": "stage one, valid 5 (sheet 6.1, v 5)",
       "reading": [
-        "the text alone: no choice is needed",
-        "the Text act under Text draft 11's spec hash, in every reading of item 10"
+        "the text alone"
       ]
     },
     {
       "acts": [
         {
-          "bytes": "83a5005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820f8279f10fa32fa39e3fa132da9ae60b894850636d3809f4bfd439a3e69e5ba8c035820949d9b954c0240a22f0b579157fe51d31eb18484b45d9810244a097ec75d6eef045818ce8fa5f78e09c65b61ab6cf1fd4753d8bd793c7a47d5aad158ab43cc6b8c0d8b6d3fa00230363d2a3e287f242f3ccabc84dbd1c088a4ba05b9ca4210aa79f9f9e818da729c15588b93f914af00923f945e9a2d2e81d280aca5237ab91acbb44f2a5ac141d73189ab1e7aeeeb7994c8764a804509fb3ab7dca7d5334001976dcbe8a39a6ee41d2ed93d14c01d0cdc88fce15db438247c2c8328c72e68c369c8c6d2775b368f6d6ec8093c3d7487253585ae394f8047589ca339e3eba0d0af59befef513fd1b83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584077fb819ef4cff72afa346860c342b4b210338716e58cea3425b8c77b7fd0ae9cfa0e08b475d2d633190640ac38a6cc192aba1b80593aeb6a0930c218eff506b6",
-          "id": "4673cc45414bdf75d60157b742e16b19fe6c885dd73456ff11e13715d1342dbc",
+          "bytes": "83a5005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258200ac8fc89675a8ed2613245aaf265119c5fff8c81abf3ee046896f29cfc54f71403582091420621202378189de32fefa254d0d52f2a87c545ab189c9e937ac10888b9e7045818ce8fa5f78e09c65b61ab6cf1fd4753d8bd793c7a47d5aad158ab43cc6b8c0d8b6d3fa00230363d2a3e287f242f3ccabc84dbd1c088a4ba05b9ca4210aa79f9f9e818da72f2632abc62bc65e4ae2a31f642d9294f0dd76880a1a8545e1d98ec490fe79a09d73189ab1e7aeeeb7994c8764a804509fb3ab7dca7d5334001976df7e8a39ab437bd6eebb6d430f14966a32aa9a6c58bb166054ce6866d6182e38dd941275d368f6d6ec8093c3d7487253585ae394f8047c8c01eb296d687724c6533192862d1ee83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840eb2f4e7c973bf3efc6ceb3090a6cf5ea45c603fcd2c41c5317d1e942131a21dc5af71600a76dd3eb9e3f1456ca7f52710c610c5e3aa947989f8379411f74a81c",
+          "id": "8c007a3fa0dea54ab603f4e7b027802f34aaa10b8092849f9bdebf63a99580b0",
           "key": null,
           "label": "words/private",
           "payload": "a100755072697661746520776f726473202874657374292e"
         },
         {
-          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258204f16d768857ba961ad76357366a1f9bd5836f2da74c4b8e84c87bc7185962f5f035820f6d54088e8f5e5573921be209cfb8de769e09e0e6f37f97b6a811b77f5d9fe4a045818cbb8da4aef97e7e63ac8e8ee7602853789230cd288a837cb0558207ca52ecee180a9688fa67761d7ba5f26185500b928950bc0aaa6bfb6ea45f55a590107d634a5bd684748ccbe829457933d47ed0e82ea55450998878c9938b98b7f7e016cbc133907da0da7bd4420c4b9f3df8192b096f04bcebe004758fc5bce8c5c1e412783e4070a8d2c208b11c76872f16758f369571180a1a7881d78d53234b17055db6b852ddb42fa0907c5570432855883e5a758fd019bda692dad56c2edf2af1df3fea6d282d89c8b92d885d3c562747c32f97a4e3de6efe45db309d224d7e35c37005fa54a079add2e286b0d97c5c07dfd9d6c068bc237bd793bb8b0f6449d82b3b2ad03b35ac633fba47e16d9c07669dbf23b21f7d0cb5eca04d719790c53243e4bd27ad62a123963fc7f24ec4ccee3772d8626e3820c46fccfec84e478ab6101121024649183015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958405022bcb8d18334bf327e4f99306bca148f5a64466ba9007cc7e553ae3436a17c09c22a7631c6b0cabae5573f765d92ca0ef2382b56373bb8ce510447b6a9975a",
-          "id": "866a838f8f1c9894e8b215c1ad86ae82ae760d700a679eb29e09a41b9831e018",
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582095d2e0b35422dd51a80eadd0c08b92808640c949d19a65c263978e86ab026a64035820f62dc873a0d7dc5395d7f47b49eb1ca5aab20c63b3b8f52fcaeea985d64cc157045818cbb8da4aef97e7e63ac8e8ee7602853789230cd288a837cb0558207ca52ecee180a9688fa67761d7ba5f26185500b928950bc0aaa6bfb6ea45f55a590107d634a5bd93b2ed9063de5754ef60d3d2dd4c64fe68dfe5f3f55b9e3234ddbc73ce0dd70407da0da7bd44eab70f893e14e88ff6f2e89e4cc6ac6e369de7da0bb8934709db8f7cf58d8d8711c76872f16758f369571180a1a7881d78d53234b17055db6b852ddb42fa0907c5570432855883e5a758fd019bda69e7dee0b80c67d52293fc0582701e77bd581eac8592c4a61cb8c6f238454742e85db309d224d7e35c37005fa54a079add2e286b0d97c5c07dfd9d6c068bc237bd793bb8b0f6449d82b7b2ad03fcf084fc9be78c63799cc0305d5781271d6864d0b86a306ee27f26a4d38620fcd62a123963fc7f24ec4ccee3772d8626e3822948c95d183adf4678a27e993bd39ed683015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584026b9f30e9a35bbd83695e75aa253a7997fd9e34a3d4f54c8ea9a28eaf5f747088c1f71cf856315c4f1d4ac9ad8eb3d29e45395033b5e5e14072165dacadc839c",
+          "id": "b293830ea89db3556340267dc58957b65ed4e0438b6f4d60714a95651901dac5",
           "key": null,
           "label": "terms/words private",
-          "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6038100048258204673cc45414bdf75d60157b742e16b19fe6c885dd73456ff11e13715d1342dbc8258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
+          "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6038100048258208c007a3fa0dea54ab603f4e7b027802f34aaa10b8092849f9bdebf63a99580b08258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
         }
       ],
       "answer": {
         "invalid": [],
         "notes": [
-          "5.2.2"
+          "5.2.5"
         ],
         "rule": null,
         "verdict": "pass"
       },
       "decides": [
-        "encoding 3, E25: \"Where it is held and **cannot be opened** (a private Text act, held without its key), what it is cannot be read, and the Terms are **not invalid** (§3.6: \"If an act the verifier does not hold could change the answer, the answer is never invalid\").\"",
-        "draft 26, §3.6: \"**Unchecked**: the verifier lacks something it needs to apply a grammar rule: a cMIP the Terms name, or an act named in a field that it does not hold. A missing act never becomes a yes, and never a no.\""
+        "draft 26, §4.4, case 2: \"Where that act is not held, or cannot be opened, there is no case: the note of what is lacking names 5.2.5.\"",
+        "draft 26, 5.2.5: \"Where the act `body` names is not held, or is held and cannot be opened, whether the Terms are invalid under 5.2.2 is **unchecked**, with a note of what is lacking; where several acts are checked together, the note names each.\"",
+        "encoding 3, E25: \"The checker passes the act with a note naming 5.2.5 and the act lacking, by its act id, and whether it is not held or held and not opened\""
       ],
-      "line": "95",
-      "name": "held: Terms whose body names a private Text act held without its key: not invalid, a note (the words unchecked)",
+      "differs_from_sheet": null,
+      "mark": "rewritten",
+      "name": "held: Terms whose body names a private Text act held without its key: not invalid, a note naming 5.2.5 (the words unchecked)",
+      "origin": "stage one, valid 6 (sheet 6.1, v 6)",
       "reading": [
-        "the lead's note of 27 November, row C16, F11: \"Unchecked, with a note of what is lacking; several acts checked together, the note names each.\" The lead's reading, resting on the ledger's \"Missing act is always I don't know\" (27 November, \"Knots are knots\")",
-        "the note named 5.2.2, the rule whose test the words act would need, as E23's note is named 5.7.1: taken by the codemeister, to check (encoding 3 names no rule for E25's note)",
-        "taken by the codemeister, to check: encoding 3, section 11, item 9"
+        "the note names 5.2.5: the codemeister's answer to part B's question 12, \"the note names 5.2.5, as draft 26's case 2 says.\" Encoding 3's E25 says 5.2.5; its section 9, step 8 and \"One fault, one rule\" still say 5.2.2 (a question in the build log)",
+        "the note names the act lacking, `words/private`, held and not opened"
       ]
     },
     {
       "acts": [
         {
-          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820d35be2ab2bb6e520f5067dc772140654a09b7ea68214ed302e13f1e96a1fb945035820cadbe3a9dc66270c6b45c2263fb73d4df744121d0187d743739d1c3adebb344d045818c3903046528f0173a20068899179ed9619592ab9587a5343055820ceeff96128fd1d1f40b5a1ec5682aea45fa775c0185b48bea52281625989cda258b8704fa7a33533c945fc5e29100598026a19aa211bf2459e64150978d67e6aa7d5d2449edcaea9045e190cb94dd0d1d0658c1f289a5b1ae0983668540beb61b2b8a3cab12b23d96dbc6a6cad5454d4b764258f270753f81104d12db8d387e084bfe5dd2fbe9bb65e51ba38e83b6d4b805d3b033444d6e7c8d37c4c907618f65efda0a189c047cd037626b4275cb6357ce3f2c306fbf347ddec886830b03ed34728d6f1618ef3f9c7b871ded6565ceb5e91e78bce44c165bbfc83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958401ed628002fdc8dccf7738f1963fefb4229f0091794e475187d43f7b15db01f398d11296bcfc02a184925daa75c27a9124c74ea8b46986351261267ebc7e8519f",
-          "id": "4259c74773ab3abbca7aa895f92bfd5ee6afaac5c977c5f60d9510074afdcd4b",
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258205e3b640d5f827044679a5fa35d32d537b8f88f383f0e59b4f8da190ddd9746ec035820c165ef6653ae752bb5f3c23fd2da8e56b76ee8d1498808bc97ec07174c7aedb6045818c3903046528f0173a20068899179ed9619592ab9587a5343055820ceeff96128fd1d1f40b5a1ec5682aea45fa775c0185b48bea52281625989cda258b8704fa7a33533c945fc5e29100598026a19aa211bf2459e64150978d67e6aa7d5d2449edcaea9045e190cf6a9e95d4e451b37b9580d771aaa2f0a2ccd8edb9fb5edbb7c3fd244c3e48f95ad5454d4b764258f270753f81104d12db8d387e084bfe5dd2fbe9bb65e51ba38e83b6d4b805d3b033044d6e7b3e6c07b53141896e1a011dd64059f4148b73186b33c03e6476ce18b149b6429ddec886830b03ed34728d6f1618ef3f9c7b81a10fa2c7dba2b87fc6c1add5fd516c283015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958400c9d333fb57688833505700de11ecf938555cb0d25eed321265d9d0b117c20077f63ac1f26b51b85c33eede55441d4b73df390f544db8a8b0fa5361c4809e5dd",
+          "id": "5db6a8328819d69c2bd18f331386cb9627d6ba820685b33df178a02c10653b6d",
           "key": null,
           "label": "words/Text draft 10",
           "payload": "a1007821576f72647320756e6465722054657874206472616674203130202874657374292e"
         },
         {
-          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258202b34172a0c4386b26fec2fc65cb446fb7c95abd034f90a12028af2dc72344035035820b42f9e5a8df9bbb5e5bd31d41e78a959002e7cb076544a629ab1d13e3670661d045818e6a6f035e26de7c01896f85b67cbe41be35edda39e67dbb50558205ed00e663558b0a860b6e70a1897fc4b3adfd7f42e3968c910f54acdf7407658590107cb439314c442f5122418b51ba964534a0df07f1fc60e267873cf3ca58b56fba61bbf3ebd4c0b1f7594fa0db53c8f020b22853f3a6256f7325d69531bdda65a6d956054b419e9f89372cf743ec757a9d3b95d8c42b223c8926af6138218dee2dc67870b083966d632ad2e99debef8283b2c9a990ce4b1a61740ccbd5aca4660d6ed98f84ec81b0f71579cddfc672bd8cc4c23dcd4b9f8b0f16fc261b51a78bec91b5cb895c8c7e75a4db4680787a8e57e763820e5253c40bc90efbc4ff50a0a80ec500a46bbc3c45cbc8ffbb75d52d3331cc0f77e3a01e894768015765d954cfc0cc8c130a392f355e7fdc48d941f042d65db13d38ff18bda6312b14c2803e6bafdfb0494acac6883015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840876f153014a26634f3e72254da26d745ae7837dd2aef8ea2834908e5a1d23fd810842014676adc92dae5f854845018905a316b61f0997f2a9f976100f61fe399",
-          "id": "dbf2d8f363542c3e4f2d6d1494460171a6f43abf6c14db948cd704a2adaa48a4",
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258209a6cc80091aa101c721ae1b134831edfa00a56a2d9c57dfbf1f26015731215e2035820ada86194112c2ad755bc35f7465b8dab80b46e10685ec102725ad1f45d41774a045818e6a6f035e26de7c01896f85b67cbe41be35edda39e67dbb50558205ed00e663558b0a860b6e70a1897fc4b3adfd7f42e3968c910f54acdf7407658590107cb4393143fb7504ef9447618d539c775de3ef1b4ebd85b0c0a0d9a2e34f439d4b90efa804c0b1f7594fa125a53faf9b9cea2de9145f01d9f6ba19262cde1959fe3aba859a9c2a20b84e9743ec757a9d3b95d8c42b223c8926af6138218dee2dc67870b083966d632ad2e99debef8283b2c9a990ce4b1a61740d35235bfbdd23aca7953696ef1a2479f5da4ec20e42aba87df316492a2280749c261b51a78bec91b5cb895c8c7e75a4db4680787a8e57e763820e5253c40bc90efbc4ff50a0a80ec540a46bba34feee15cf4145e42d485a45b5f7dc6c7ccccdcba0e76e6c2c0d9d25698a2f392f355e7fdc48d941f042d65db13d38ff18b5234c0bb9725edae02ef889326e87fc583015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584008905f4d5d874b85f5f94a7963ddaca7856ee30e0e7c95fbed3567d73807fe52d9230bc1a37126af6cc2b465e8d14fd6dfc0d35185fb72ed1d2b1ab4ce2ed1d1",
+          "id": "96756f7bedf133f15f594746947e492cac34ed7136a0b4c2e1b5226364d58665",
           "key": null,
           "label": "terms/words Text draft 10",
-          "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6038100048258204259c74773ab3abbca7aa895f92bfd5ee6afaac5c977c5f60d9510074afdcd4b8258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
+          "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6038100048258205db6a8328819d69c2bd18f331386cb9627d6ba820685b33df178a02c10653b6d8258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
         }
       ],
       "answer": {
@@ -246,31 +194,481 @@
         "verdict": "pass"
       },
       "decides": [
-        "encoding 3, E25: \"**Open**: which spec hashes are `TEXT`: Text draft 11's alone (draft 26, §2, names \"Text, draft 11\"), or any draft of Text. An act under an earlier Text draft's spec hash is a Text act under the second reading, and not one under the first.\"",
+        "encoding 3, E25: \"**`TEXT`**: the spec hash of any draft of Text, each listed here.\"",
         "encoding 3, E25: \"Where the act it names is held, opens, and is a **Text act**, nothing is found.\""
       ],
-      "line": "97",
+      "differs_from_sheet": null,
+      "mark": "kept",
       "name": "held: Terms whose body names a Text act made under an earlier Text draft's spec hash (Text draft 10)",
+      "origin": "stage one, valid 7 (sheet 6.1, v 7)",
       "reading": [
-        "the lead's note of 27 November, row C33, F15: \"Every Text draft, listed in encoding 3; after the Development change, the words act is named by id and the list goes.\" The lead's reading",
-        "taken by the codemeister, to check: encoding 3, section 11, item 10"
+        "the text alone"
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820dc2291a2f8aa44a3c36fd9167d9bb49f417c46dde54c9bf7bf17d6e1e0fde4dc035820ba9eac45bc9426da3b37f456fc522bdbd21536f2ae8d2b87d456abc99f9f9a6a0458187a9443a60658d27f0f04985f8db0f59b9ba2d1effc652d11055820b60a79636a84a8d9fe0c001fe719c649e35faba194b95fb864208ec183d2f596590173385a52a85ecc2e2ee5c3a225e04daf1fd76ae33cf723a207b2a9e35119769a589620a32b0caef02fc1cedf2b897d33b38863fe1d7f3dcef7213d55b5093b444b179bee61b08cf4f48b8bb5a2ceb796d939ee7c9888ee50b81e361ddca81df0d06904c9b7a5e2291e4f5215bf6c1245969793cfb36758db3c6020725febef2e44119c8f53822c6aaaed02b1c09400a0c2f814f8c5a07cdac554245128089ba797951f635fdc38da4bd336577c86a34b7a6aabadc6af17aabd9bd9fad9a1ffbb972b2e764ee8b2e460fd45d7051222bd7f1d1a21c9b6befa0e4ef570f67ab798c93e379e9cbebc852e5cf7b2e02edb926dbc25aec80819b40d97bec7f5bfb22297820694936e61cb8948b8832336bb8676640c2b69873fa791248cb3f96f1ddf84ee8c449583f1e982fa99a293d482046ee2fe88090ae60d40ab30f91f760a394ed4df5e8c7577bc6c0d9c3d350b9752e52b33e201ef04b74ccb32973fcc0b2ee8ef17e972c0d437cc20016fa3425bcaa94b2e9583015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840800dc08972006db8cb70d87f25254ea9cc9103466bac1a3294d7830b865cbdec53b8c94f42ac9eb5a24563fc4030889980cc3d50c7a55416aa13452860cde88b",
+          "id": "5806f88ccd4b63358daf7bfd552dce9275905af78ca9c9b16a7a33c3f2dedc97",
+          "key": null,
+          "label": "terms/key 20 beside key 8",
+          "payload": "a6028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd603810004825820fe941c662587d2046bc8b3cc4af9fba95f18988beca609fe2d177b5ecfcfa5298258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f60882582054bf12204ac8f622e0b28d5cbb7323a00e411d23b6cbe3cf16f2ae29a69a02375820d58d9cb05375bcfe19ab97d6d835e9196bfa29f98a7852027264bc9fbca3444013801482582017c3a6243d0441871fbb63718f90709e12b06942cadf3058e4f2f0553381d0218101"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "decides": [
+        "encoding 3, section 4, \"Key 20, the keepers' socket\": \"It is a socket, as E7 writes one: `[cmip, params]`.\"",
+        "draft 26, §4.2, `keeper`: \"Beside them, a socket (task K9): the cMIP that says at how many of them an act must be; empty means every keeper named (5.8.3)\""
+      ],
+      "differs_from_sheet": "the sheet predicted rejected, E4: encoding 3 as it stood then listed no key 20. Encoding 3 at df056f6d writes key 20 (section 4), so the text gives this answer",
+      "mark": "rewritten",
+      "name": "terms: two keepers (key 8) and, beside them, the keepers' socket (task K9) under key 20",
+      "origin": "encoding-3 branch, valid 10 (sheet 7.1); part 3, key 20, passing",
+      "reading": [
+        "the MOR lead's answer 6 of 30 November, to check: \"As leaned: keys 12, 20, 21 and 22 written fresh; key 22's form is Money draft 15's `amount`.\""
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820f04862f63d91b6b2f13ab38cfa3788ba8f9147881b4003964887fa63bed6a9bc035820ef10e391a7bcfe817060a7a8d1ea95a85741ab0b1f6df044b15806ce8dc6613204581894f52f9a2e6852beeed43a46b78a75487b6e3fac5953754b055820ace03c2fa16014d59777ba459b98e92f45053c8342f45fd7807495dcad4d465858c0c76e70566840d10e43233b19790416546bfff36b86ac8b39391c878b21a186c4d111fbac4c259a967dba178903ecccf4aa76470325dd080c539cc151ba3a4f42702f1fc0a529a48bced327bb0f7cc3d7ee0324cddbbe32f99d253a01c219bd8676921c8b19b91554320ea215e7e8f58f048700e93c6e1e6fc02656d0c04e6b763f88ff26c90770da54b0573733ec116a616cdc790aca855113df41689561b1069c109d01a53c6d983c90091690f6b942cfba6dbfd2913c9ca967ef768fdadd5383015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840be23b4f298b138e2c3e4d5d44a55c3fd4d80fe048aaa3e5883a9a703f9231bb3f61c726dd089dbc608618f048127f4dcb42bc426ae1049cac138f7bd58986d57",
+          "id": "8e0440559859aa04773a0a7da7bab5905b689a272dbec4752dbc34e19a3d8ca9",
+          "key": null,
+          "label": "words/an earlier agreement",
+          "payload": "a100782954686520776f726473206f6620616e206561726c6965722061677265656d656e74202874657374292e"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820b5f58d7011b9ed7e2e73fde7f05d70af678353dd1d280c29efece595c496966a0358200e3388c9e21cb4e9c719ae2ac8e67b5e2c1e51f14e874ae3820bc9f44dbffadf045818c1c8b82c904308772a5136415661bdbd30c46e96c30bf9d1055820ef2170dde2963a3faf30f39b11e8c311203cf9147a10cc3b4ad93025163cd57b59012b684935707a3b37db16d67a01cedd608da49b6e23766bb2d6521c26d3215f8e7636b6d7b754813c863a5b0a91a075b332cdda443f8496fc5290a2332de135e689113de8da4ae00a96e05acd7e3e7364045628505f8f50d1f4c14bf2f8d849170ad9288931ba023b91a1015f333184caf56b3c6e08374a366ac4e25e2a5f64841bac1f145f66fd65b4cae38f575ba4218b4d26cda5ceb80c2a8fd86376bf764acb7655174c87ea2d1756a0ead650e9faeb75966136174921ffb1a46a9a824d13dc47cfa2d76a7af1029ea77534150e35b8617b67f5898b3287d14456c2af01eddfb8187b5bd38a5fce584d16679fcf156e5fb7cfcf7c0e21a0e9c35f2eef043db3ed47ebd3710519af8389577ab8f1363dcf6111bef6a34066c7ba15ddb40963342ebc902c611e4bae6cc94083015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840e34b40dcfa803bbadb46730b739866b9e0ed6f88122eb4ba52a8d9f3cfa7d81bde3ff3d19f6c7e03446f5c7b0b83c672eebc879e32f6183bb82088daca0e446d",
+          "id": "e1924f34f2adae626acbf63cff269bce453486b7a53b4711f72d9dd55b3450d0",
+          "key": null,
+          "label": "terms/an earlier agreement's root",
+          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6038100048258208e0440559859aa04773a0a7da7bab5905b689a272dbec4752dbc34e19a3d8ca98258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f60881582054bf12204ac8f622e0b28d5cbb7323a00e411d23b6cbe3cf16f2ae29a69a02371380"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582010be93b726a18050708fe6c7a9ebbd40ee95e56b4678f3f171dc7a0e8452726a035820929782d311f88acebd017927ba115b3e5fdf3151c449a08fa69cca8ff50b93ec0458188548985ea967897b9f1c34980125e78587199e0f36614095055820e7e63281f111b694af379c19dbf2d83e16bf9b41fa3691752c3377f67b4533f058d326bf18375721fd329586fe841f3f5da418b230f615d84a6ce5159b833cacdfe541363b8c781f4fc31544cb1b459ceef33affa6f49dac7f78b5dce66fdcaba8803206809afc8e218031f4524483e6bad6693b27d063f50a2ae89befe8e460f29b3a9e54bae2783ccdb13260b1c193512bce2d0af079c61d556703e54a2643b2aa74d64f3c5928fb84cd731c0413af665183e86fc0b118c04f0fa59be005d30027e5751da195676d97e2e8abffd351f29cfdbf77d0df415e91bd906c6db2ba5ca82925cee230ab68795e9b8ab0d9db1850c921cf83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840935137c951193aa16279170fd72a4176ed79e1a77ff28495e1b799199fedad77695af0413a41d06912c8e17a72ea827d33c4cb7f51aca6d8db436d8f26fe08c0",
+          "id": "d768bacf2f85d252f5f670be98f3b7bf42dc8ae29bc9cefa53ce1065afc656de",
+          "key": null,
+          "label": "words/a new agreement closing the earlier one",
+          "payload": "a100783c54686520776f726473206f662061206e65772061677265656d656e7420636c6f73696e6720746865206561726c696572206f6e65202874657374292e"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820cd0e8f67d170423581e5adb75ff39c351649a9c097dca45bc48b8817a772a2fc03582070ca5d7bd02e5b08e700d8bb94aa3abde94ed06bee0456783223820bcf7aa4920458183a161b88d241db295a19e49e60241033b4631c9c18e3b342055820baaddbd81c483f0f03d09eae2705b1b96c814fc9e4faae77459829c38264411959014f9ccc854eae5a9211fb5dbcb2ba80f6f5dcfd10ef7a4ecb944e3c5f53943e09e299cf4b8844b8e1f7accbb761a748ab6fa073a8e9b8e8396e926787a445ae353b07f59d5ff05e85c86f96ab4c1b2bf7534ef83d2239147a701f689aa14ceb393336ed63b92c0c195b62e62c81b5f6306d8c7327eb04e9785ff3044965e893fd0c9c55e86e85254de2821e590d8d1bdfdefcb24407417d6978cc16e9f973fbdc3c149c2343bbb14b2a2c31d7103f251040992590eca63c893add60a8826194f21546b66eacb766e27aff64ae6091b894bfc6c32a0ea13ac0a7f5503acfc91a12b8f0795926784df0ee773e418732569165da33642cc525485392fdd0d43ca3f20b92cb99dc5935a485c4004fe01c63a0f551ce34341d149c644ff8ac096050c7b96bd65ff2de259582eb9e00498f653bdba26947bb628465f9fb32c13a66203931e2873ed0696ceefd159d864abe1c7a83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584008db7e7a0563ab86b86fda3160b9877e29dda7e86f23baa2d6d126df31a6640892c34e26db2463a16d4fedec62395f48cfe4d340c0f4c49db864036b3f433e52",
+          "id": "ab07e3ae22d726c41ac7b5bf5b086e3cb6d174e41271946b0fd20a1da839bb37",
+          "key": null,
+          "label": "terms/a new first act, its closing pointer naming the earlier root",
+          "payload": "a6028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd603810004825820d768bacf2f85d252f5f670be98f3b7bf42dc8ae29bc9cefa53ce1065afc656de8258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f608815820d58d9cb05375bcfe19ab97d6d835e9196bfa29f98a7852027264bc9fbca34440138015815820e1924f34f2adae626acbf63cff269bce453486b7a53b4711f72d9dd55b3450d0"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "decides": [
+        "draft 26, 5.5.4: \"Terms MAY carry, in `closing_pointer`, one or more closing pointers, each naming an earlier agreement by its root.\"",
+        "encoding 3, section 4, \"Key 21, `closing_pointer`\": \"`[+ hash]`: the roots of the agreements these Terms attempt to dissolve, each the act id of that agreement's Terms act (E5), sorted, each once (E18).\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "rewritten",
+      "name": "held: an earlier agreement (its one Terms act, naming keeper 1), and a new first act, naming keeper 2, whose `closing_pointer` names the earlier root",
+      "origin": "encoding-3 branch, valid 11 (sheet 7.1)",
+      "reading": [
+        "the MOR lead's answer 6 of 30 November, to check: \"As leaned: keys 12, 20, 21 and 22 written fresh; key 22's form is Money draft 15's `amount`.\"",
+        "whether the pointer dissolves the earlier agreement is the grammar's (encoding 3, section 4, key 21: \"Whether a pointer dissolves the agreement it names is the grammar's (5.5.4), from other acts: the checker reads no more of it.\")"
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820c14125600648d02b5da8be53b8dbb94fdfae94c5adcc3924df3a5c4399a47b0603582089883deae67d887b4bd51d4c3d25aae8720aa5eb75fe00f5487d16c43e101cbe04581883b874fecf111474f03f9d478ff6e27bf97e2fcf89e0f9ca055820b9969ae5057166e84d4d8b691258038d5c0ba2e49691498212a5c665964a968b58bcd9c9b1718378049d00c8762d982481acf5cdd3fed3d3574963c05b99e21517f3e77d2be57eb3f82192c142e5edb1d00fad87a21cb87394ae63ce262f5eda152aeb9961b5837cf18dbe01b81353514e52526888ef39664cc36e2128894189c3a0acf26e3008fb054e1f339d5112138470d702448911a014371d87394d8dbefc00a089ff8bd370bdc6f193cd2c5060223a7493f5d6b77ff4c0aab9a07197403da1225faf7f3779186c8027e7637f88150449ee9b9e044d2b02bdc62d4583015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840dae20289297f39dece4dc87b8a584fc695e831cc54b905ae6b42a947c809de7a3cb557792205e9c181845f9d076df6f76da9047060e098c08718d725cd625904",
+          "id": "20f807e8d392a330cf281846e2090ae11557f55be3a789d05fe78d237433ef0c",
+          "key": null,
+          "label": "statement/B's assent filling the role at position 1",
+          "payload": "a4015820b3a1b25098b206da47000a036a09e190e20ee378a06c5e82fe6228675351d2e8020006800c01"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "decides": [
+        "encoding 3, section 5, \"Key 12, `role`\": \"`? 12 => uint`: the role's position in the `parties` of the Terms its `terms` names, counted from 0, as E13 counts authors.\"",
+        "draft 26, 5.10.2: \"an assent that fills a spot names the role's position in `role` (§4.3)\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "statement: an assent naming the role it fills, `role` 1 (key 12)",
+      "origin": "part 3, key 12, passing",
+      "reading": [
+        "the MOR lead's answer 6 of 30 November, to check: \"As leaned: keys 12, 20, 21 and 22 written fresh; key 22's form is Money draft 15's `amount`.\""
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820b113a25aab3b7b8b170dd83da9c23caffd04aafe32656433adb466f5eb575a70035820f2880ee7c647eab4e109e6ced743655eb8457b849d267dc02fc6835910a07dc90458185f8e3554a5d7825c23938db953a05111009c7d2542e650cf055820a3646a18f5c60f55feaa494975fb269a9fb8064a4a4b8b00a36a51700fec933358c0d5e3b98f8abdfd8fd5becde8490c79e618fbfb35652202ff7cb2d1f6953af4453a28acde89806a69d03ab042cfe1f51623912898b67dff45cb9f657aaecc4cbc00dca4ee2b37c625f2fade4be76c1e262f166a4bac6a11968ce37766fc939a1eb2d22bd2c2df095efb70a54fa072ac34512bbce1c72fb49e5e37102ab829b347632e343139761289f9bb7ef4359a3267edbf68031d35f6d51d676f989889b2002df3e68d7b56841b819e5eb11140fc9158a1d04b1dc29cc02c07aca0eccfbc7d83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958402e8bbf005fc1857c78211dbc4a544017c3eb7b57aa22d92aa3d09c5c83178166e287049ecbf649cc0f1c8f2f9df976f763156f3168aca842def9cd21a58646f0",
+          "id": "3621e7e975f23d74b051f23045c9b16a9d8c674df0f55bd0cd478a8ebc36e74d",
+          "key": null,
+          "label": "words/an offer with a role",
+          "payload": "a100782954686520776f726473206f6620616e206f666665722077697468206120726f6c65202874657374292e"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582072bf65445deb58f230d6ef7506fcc5f1f668a76e3566d84a5aad9bfd26b1da3b0358207f78dfa1b60d736fcfca0e3eadd793ce9cb44c93c3aa35d1259ddfe9c030914804581894199d005dbf531b014bb20b4d5d6f12598bbc60315e96d8055820b641192c16d8dcfdcec56e182d71757367d2a427c88fe7d70d3581b05e59190d59012f6333c72ca9c7c4e994479076349d12b1b603c01766413775506a65a436ead573b316f3c7a0c48c8425ebe92b4c087ef13d010744f3c69dde96e80c8c0cbe911043e68edda51b14e82c964b2206ffc9c6ffec47824d5ad82bae74adacb631cc46804a9c4b5421966d9d5c9f98392cb2d7a8cdce084cf04ac2d51176451944528e349166bcc34b470c28b6688f50c02550b278ff2b41da2cb49694eebc99c7f05fe332e8617e191aa1e03a68354b27af837a60266412a1f0839022e83ff0ffa4763115034928c4a1d20eb6b6546a3c8f330e84ba6dddb0899376116fc7a7ed498f62f367ad9e09a66b9bef476247f382248bf848ed76116c0d1faa81b8ff4edd186e3d5d87b008d6db6043fce57e031d90a9f65471b656b2a0e680b1e9afe7406ce30dab2370922de9e644a211a7b73583015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840305004a64fbd5b422dd18cc802cf7f86e643b6d7e6e2ec5fca8f5dcff22297610da68cc269b2c73f5311d03b243e023e342b40f56b6920faf6e092f19c616c7f",
+          "id": "b3a1b25098b206da47000a036a09e190e20ee378a06c5e82fe6228675351d2e8",
+          "key": null,
+          "label": "terms/an offer: A, and a role",
+          "payload": "a4028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd68201a10282582071ed528a72ea8c27b2fe356217feab02137a17ff038d265f56dc0990be90ab42f6038100048258203621e7e975f23d74b051f23045c9b16a9d8c674df0f55bd0cd478a8ebc36e74d8258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
+        },
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f02582051900ead60674fb8f269df992045f7031329195ecab745f5f4108bff3fd8c4aa035820f34db3029672cde78a8ac98d77884701f3921dff8922df0d5427e940b4811e4e04581892a97ace6c5d645a3ddea311508b00fdacbb1e366d766d690558207f10edabb656bc4b9f2c49cc12e6402f5036a1bad0157346382ed9650f0ba80758bc3f4146e0cd14c98917ecee1db76fdccf1dfb95b881b5c3f5d450d7f2143975cb67e86b6f55dffb691fc62c61e02bbaaafe714ebbc9a3221d7a8e4afbc727416073477e75574b78902313f7471834d8bd827d3a9898a6a65d62a38c6144e89995feff7bdc04d6dab4b7d2a967421ba39e4d7b8d02f069b8172d2706494407d1ed83954865d7af46b250b5cc83ceded355b60c47d7ba467429ecfd0a687f1e2351104667a5d0d34fa4fdda13bf013d92ada6f79f39989d62836a28495983015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840f220f29d127e39c704031847fa19f1b88a98fbe948679a26d62d4c5b290dfc994a829e42353fdfaacd1ae71862a6772fd3476d53654edc94388bb06bfbe4235c",
+          "id": "909eff2b73d2b10cd8ce2c2ed7514cf076bc3e1c3342f6d13ae50649598258ee",
+          "key": null,
+          "label": "statement/B's assent, role at position 0 (a signer)",
+          "payload": "a4015820b3a1b25098b206da47000a036a09e190e20ee378a06c5e82fe6228675351d2e8020006800c00"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "decides": [
+        "encoding 3, section 5, \"Key 12, `role`\": \"A position that names no role of those Terms (beyond the list, or an entry that names a signer or an agreement) is the K5 cMIP's, answered **not valid**; it is no case of invalid here, and the checker gives none\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "held: an assent whose `role` names position 0 of the Terms held, a party named as a signer, not a role: the K5 cMIP's, no case for the checker",
+      "origin": "part 3, key 12, a position that names no role",
+      "reading": [
+        "the MOR lead's answer 3 of 30 November, to check: \"As leaned: the K5 cMIP's, answered not valid.\""
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820f85f31df90661ea3116aab6bb31499e84cbc2b3df62a5f90c2ff3086e2fbc4a1035820de50579652a60b22060b44ed15f3c70d9c6540403ab9b292a82d26ddfc3130fd0458188043057688be254575474c7b2eda8feb97ea492ebafc3c66055820ab205f2a4ba9b4e57acf274bd1b6eef2f83bcce30e4965dfa6684c09e0ceb1bb59014d61a6fbfe48a5379cd09f2aa7f6d343555a0cb721ff38ad8d1cbc2d08e4332d686cd2260dec74e78ca0764afcb9df1f88ee8482482fbe91b81345a18c3e402e61a65ee99092a9a8810109da2633557cc966de93d79e19f73f2253e82696ced8b611056710f666912ea946f7e54536812f4441ec90e0c4a5c7e1fc8ea07bdb863b2bfb2a68303a3b2010a4d118887776ef5df1ed1a6d0fa606c87b97c8880abd9b3ca73c2fe763a4de12fdaf7d0e14e2cacb42e17322744ab23e887fa846bce360326ce74870ee8348173ff53cdf075d07e4a3eae85c95c957a7ffe0c9b2ae5437d5d5f476c2ba33ec6614d5441d8042b8e32b701bcdf717ea4f8ae5737c4dbd609eed556eea5157dbe3fa7684491be872fa6d0f92feb124f7ea4cb2e45282bcff75e40b7adc7374bb651892ec1e5cc29e4cef7397928dc82406d8c0f8ec893ced30e13302140af4fca61231a19d83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840d271713ff66279f303cd402420250fc7433357180e26dab5bdab66470750910a9f11944865c259ff1d75ba0f3506069ad8dbe048a0ec6a61ed52f81cdba92b8c",
+          "id": "44430cdf71c7129b435d0610ef666b72d484e13812f3910402bc256be2660d84",
+          "key": null,
+          "label": "terms/closing pointer, two roots sorted",
+          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6038100048258202f0c9d5ea7033ca3e8dd6e11e27ae9c668e0e4482fd69866954f9455da5e38268258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f6138015825820638fb47e233811cf4a3c92565dc3120b00fbd724f060c3f2d659abaacd941f405820f678bc85d5fa165d4ac1c175ae2a7d707f319b1d9e1cc77682f4a74e9aecab20"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "decides": [
+        "encoding 3, section 4, \"Key 21, `closing_pointer`\": \"`[+ hash]`: the roots of the agreements these Terms attempt to dissolve, each the act id of that agreement's Terms act (E5), sorted, each once (E18).\"",
+        "draft 26, 5.5.4: \"Terms MAY carry, in `closing_pointer`, one or more closing pointers, each naming an earlier agreement by its root.\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "terms: `closing_pointer` (key 21) naming two roots, sorted",
+      "origin": "part 3, key 21, passing",
+      "reading": [
+        "the MOR lead's answer 6 of 30 November, to check: \"As leaned: keys 12, 20, 21 and 22 written fresh; key 22's form is Money draft 15's `amount`.\""
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258209b8483900a5f68daed207fdbd0fab90f1281755c85097fabba7c150901ef8f3e035820f7788f5f12806209cba60563c309eb743e7d76c2363d00ec967753ea146b6dac04581846ff34f4c4a2dcbce79b6a7f07a6087f894955b9a029201a0558205748a6acd1c5c7b8e753c2a79d4bb5e08dd31f6217ed509577be293a6c3329de59012e653fd62b81b556d956c3829caeccd292835e4475c4d25b3f79533e84e0d8a45cfc5ca9817d920d1c98d803080e8480ea049d599c71d2397d620876c026505bcb8a99a271ab31e737e9addf892235406251a1b8e43586e9f2d8b376ef237b511a103b4217b44a1bb0ba6c82ec6cfd35e386abd5330b3a11d46354fe32ab55309f413b80771e7607399c4d5ef5dbe707c7c16172f789ad79281de13460f28da9df6918b39f61ddfcf197d9dbf979cf2de895f5ab123201b4fdfcc46caeb3430db0f377c0773717441ee80c894000cf49eb00fd314be2ea582429e1c5d408acd47949a68660bcde8dcf9e7c80cf39415ebd95d592c52d8bad0ad6e31b61e733b250b83d99b1c721456f06561c88128262d435f79793a587121daca1cd51f01d989f38ee90a3d3c39f4a44981b41d63d83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840cbe9bd721e04f3870d7ba4e311b0f7f08655ef72845d05fcc1b5ae0649da1aeba0063547351e39ebe7c923d8ebbb8d96bf2c36fb7ffde379851407d8bcacaf3b",
+          "id": "c564dad4f2a699fa20abb964f850666760afec9cb1965f2f763868273fed3d00",
+          "key": null,
+          "label": "terms/amount, Money draft 15's form",
+          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd603810004825820dca1faccb789f0d942d82cf3d945cd9dcf6cdfd68645e30727258f23767ec98c8258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f6138016825820cb8c198ac672b76ad587b40a2279b99473f3490144b055a5b45378cd6c755c4c1905dc"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "decides": [
+        "encoding 3, section 4, \"Key 22, `amount`\": \"Its form is Money draft 15's, `amount = [ unit: hash, value: uint ]`\"",
+        "draft 26, 5.9.2: \"Terms MAY carry, in `amount`, the price, in Money's own terms: a value in Money's value form, in its unit, named by fingerprint (Money, §2).\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "terms: `amount` (key 22), `[unit, 1500]`, Money draft 15's form",
+      "origin": "part 3, key 22, passing",
+      "reading": [
+        "the MOR lead's answer 6 of 30 November, to check: \"As leaned: keys 12, 20, 21 and 22 written fresh; key 22's form is Money draft 15's `amount`.\"",
+        "Money draft 15 is under review (pull request 509): the form follows it at commit d0f77ae1, as encoding 3 says"
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582095181a9107bb5a5ffabda3222ffd7de2a8e8fc31624186bf9e70779bfb86c21a03582092384ac870a4b8b103f60111c7e484c403325823701da65b9354c152d23dccc10458181c937a398a6124779788da1c27766d73e285012872799ece0558202eed39a9e78b8adad352b66536596c6b7ce73ea5cbe46d6e1d21c17a19b3a8bb5894b9643d06355e53a621f3054f2038e82077aabfff7aa22f2d2b9d0702595e7f483184a0de944ce2f6c32de957b922ed91c9a15229abbe01b0afa8c178c358c9be3a7cf507638ec224505ee03532ce9b2ab36a6c06d4caaf073264dd0808f65d5327dbda39faa55b9bf16a472f1612462e6fb82194630ce4f1388d608ba1588b529d8a45557b0fb339cfc0d7321f4bbb2d002a9d9683015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584020b555eecdd918fae00c10105073ff4d2aff2972c45d153bd7cbf9ac6473e3a375e6f4c656bd2f083fcc53d16362583e2885ed17a38c35a609cf39dac77c8ffa",
+          "id": "59d3517da2a76a20c44a2bea1ca3dc58672509e8ec8de6a9a255a95656ab2266",
+          "key": null,
+          "label": "words/root",
+          "payload": "a100782054686520776f726473206f66207468657365205465726d73202874657374292e"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820ea273c9fbafb676bdd7b2e3987ff7d97d3aa43b6d8e9a1d4bab899923f829353035820b3d6dfa56e831408768e70a583f3df0e14942a415b18ca81e6cb94582748b18504581889b004359517d8c710a54582e3cab93468c03911746438a605582012de176f10d693378232446161b1d184a57c46c510889804eefa5be76870fd8a590106be1c45442032b45da113e6b288cdd6b0f647cde4e6dd158451d203bc2be5e24c8f4495f74336d68b255f5dabf8d734328c7af4e386ca2eca1de1888fd679c3a4635931ab20bbc16ff77a4b465d73b998f9cc2c6d344ac42d36c8461c79ca91accd6dfc490d4ca5c80df060dc6874d39912d45d6e8409c1d0c3b0407a27e6f783903c37833c72d40b7be15ee593c95b79182a825bfd9388f4ff509e03c885e1491934ad6b12781995e1639f5dc93c51ad5d5f1ebe6556fa32d988a351844e8c74648eab96992c74c30ef8584b0aab25843c7af09b879c9e88ee91a8658c2b9020ca7cb78195b5eadec8f155e05b4dd08124610737fece12d8ee599282fd7aa1e76d311f2e642c83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958408c8786d92732ffc742c36071ae71d6249d1c13b4f0af444f26d5736546eb1b0eb98d10f715c424d8a3aaeb3fd422656972af2ceaff6e9cac62e6bd675a01c017",
+          "id": "a0eb0ec2c613d66776e157d2e8c816b62bf17b91d43de825cda41a001feb9e5b",
+          "key": null,
+          "label": "terms/root",
+          "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd60381000482582059d3517da2a76a20c44a2bea1ca3dc58672509e8ec8de6a9a255a95656ab22668258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
+        },
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820c929ae74497b8744d4bff5b37ec9a6e009f85ee06c4961e3aae83a3d63f42fd9035820b86a8250459e4d778d54da0d9501e1e95a178be98c0ff0c332c95faaceadd14c0458183be10f47639de5f29878cc8cdbbbefde5dbd0a47efb17be405582031d3825d2132d910793ee406384b1a3f2151242d092a58e5aa25f79e202f209b58ba05e99dd0b828d377ff0f900240dbdae20a63c0fe142640e6e91d29392b04a131f4e8459342cd688ffa4afd96a6242a410aa7757db383bc6ed34b7f1abb22e0ea8722bb70002b393639f07df5db5aa77cc258c278f11453529a6a0b4f9958416f30975c547c7eb069223864fd0feb7b70e0bc49cd2ad768ddef3c11871bab83231219c5cbccae15b52b8d4e71d0250334906c38bc7a128fe1d0e88a40805534c3b2414e00dc4af2a88a6fcd511f0044840ad8856dadce2fd9654483015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840319b72245f7fc45c2eb318380b8aa90788ee2dc58524995779ca475f395bb67dbf024087c6fc2e2435ba0434cf57f575b2483aaacaeee0bddc9f7f484558d3a7",
+          "id": "eb4e4bfd92f4ec12d4934f7ba4d5e78a35bb9f850e22cb8afc940fdc911c83a2",
+          "key": null,
+          "label": "statement/B's contest naming the root held",
+          "payload": "a3015820a0eb0ec2c613d66776e157d2e8c816b62bf17b91d43de825cda41a001feb9e5b02020680"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "decides": [
+        "encoding 3, E27: \"Where the act it names opens and is a Terms act of this encoding (under `SPEC_DRAFT_26`, type 0), nothing is found here.\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "held: a Statement whose `terms` names a Terms act of this encoding, held: nothing found",
+      "origin": "part 3, E27, passing",
+      "reading": [
+        "the MOR lead's answer 4 of 30 November, to check: \"As leaned: yes, E27.\""
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820ea273c9fbafb676bdd7b2e3987ff7d97d3aa43b6d8e9a1d4bab899923f829353035820b3d6dfa56e831408768e70a583f3df0e14942a415b18ca81e6cb94582748b18504581889b004359517d8c710a54582e3cab93468c03911746438a605582012de176f10d693378232446161b1d184a57c46c510889804eefa5be76870fd8a590106be1c45442032b45da113e6b288cdd6b0f647cde4e6dd158451d203bc2be5e24c8f4495f74336d68b255f5dabf8d734328c7af4e386ca2eca1de1888fd679c3a4635931ab20bbc16ff77a4b465d73b998f9cc2c6d344ac42d36c8461c79ca91accd6dfc490d4ca5c80df060dc6874d39912d45d6e8409c1d0c3b0407a27e6f783903c37833c72d40b7be15ee593c95b79182a825bfd9388f4ff509e03c885e1491934ad6b12781995e1639f5dc93c51ad5d5f1ebe6556fa32d988a351844e8c74648eab96992c74c30ef8584b0aab25843c7af09b879c9e88ee91a8658c2b9020ca7cb78195b5eadec8f155e05b4dd08124610737fece12d8ee599282fd7aa1e76d311f2e642c83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958408c8786d92732ffc742c36071ae71d6249d1c13b4f0af444f26d5736546eb1b0eb98d10f715c424d8a3aaeb3fd422656972af2ceaff6e9cac62e6bd675a01c017",
+          "id": "a0eb0ec2c613d66776e157d2e8c816b62bf17b91d43de825cda41a001feb9e5b",
+          "key": null,
+          "label": "terms/root",
+          "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd60381000482582059d3517da2a76a20c44a2bea1ca3dc58672509e8ec8de6a9a255a95656ab22668258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
+        },
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258209924f16a690e7b3c148cd9b7848f0014b5d0faa9e201241d938abb759fb1b0bb035820aeb08224ff136fc95946bab36da76c352d0db23c6998e6b3dc2b1b6ea13e320f045818c1d423ce4b21a5ad474e77d81a8d3d14693b6df407602e35055820c3168446ff54594de66193cebf2051c03c43120ba084eb89b1a6d18c863273a858ba57d049517f6aefe64af21a3b5203e1de1db6c3e27a440fd875c36f18486c1daa89687928df593745b1b48fa799656e460b2d1c4bcf675b0cd097cea7ab6b8b4350b674231e205bc2aed5396d878bfeb0de38c4bce3b0c73649fbd0a4cc43478cf00990551750a3515513bf7f1c756d1203102cdaea776069b37758227c7d5a605d4b2ab9c15acdc3f96a83207a91c9e7156d4aab2e5d95f8a66cfc9993b0e08bfd99634e86f4c6701446848d2d1f5bc2762e336493f89548e79783015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea584052bed74840be51e5aaea96bd2ecf1598a662bf18f16171cfdec4f1afbf0b9061c6f8dfb350ba7001618925429805d68bd5e4bdf7c101ec1fc25e18af887c1956",
+          "id": "ca3b03a0f8d9ad91dcf4ccc7292f47cc639c44071eda4e376dfa7b4cf5a0732f",
+          "key": null,
+          "label": "statement/terms names an act not held",
+          "payload": "a30158201f79a1b443d4bd0bd3c587b2d46a223c9940ebd683a0fc299173c8bedbbcb80802000680"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [
+          "5.2.4"
+        ],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "decides": [
+        "encoding 3, E27: \"Where the act it names is not held, or is held and cannot be opened, the Statement is not invalid: a note, **unchecked**, naming 5.2.4 and the act lacking, by its act id, and whether it is not held or held and not opened.\"",
+        "draft 26, 5.2.4: \"An act whose fields reach no text is **invalid**; one whose route runs through an act the verifier does not hold is **unchecked** (§3.6).\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "held: a Statement whose `terms` names an act not held, another act held beside it: a note naming 5.2.4, unchecked",
+      "origin": "part 3, E27, not held",
+      "reading": [
+        "the MOR lead's answer 4 of 30 November, to check: \"As leaned: yes, E27.\"",
+        "the note names the act lacking (Terms not held, a stand-in id), not held"
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a5005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820bd8a6f81a0c7a2963a9ffdb28add12be6518433e0e306dc3738b638808db736d035820b372e2c86574bba4138751334f2f545b08bd381b1d90bb270d0c0202d72fa5440458185329a039e58d3f97a808de17a6c97475b88d35fb0e25a6a059010706c4be658d9f6017704de1178828b11ec6561aab2d6272c01937771ac07846a1359751e6387e57142890127d71aa8be889e1c706c151f30405b0bb546f070be2e04c8a36e19b640a72a4ee16cdf6bfa9d8550db05d579fa3e57de3d3d53b96ef03b09735d2b9ded81d2a31cff9fed437bbda9e896e8b1cb64d65a7e55f638c4324bd7fd8891ea81f865358be679f3ba2ba5ea1073901ec7b8d776ba185c3f79433d61b57d4ac69149361f9c01fb0935a692d9c72eac3dc32f39c56e493c03007c3c8def292e2c9c47d5c3c6cf83cb39647ae814de2064c55e85eab28f40ababc4573635564c9851de5224406d5f06346311e20f503db27c1a937d9426cc0e0426c781ab7def0a683015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584013fabd1f9980c52cfe2e26a2179a27873b2877df28e55d69bcc449521b02a366e62625caf3e14625d19f51c0a2e40f1d2cd0c473572bbfe4150698236046d096",
+          "id": "9706d22b200756c4075b334391646d7f9eef0c532c71922be9dbd8c6c71d8a32",
+          "key": null,
+          "label": "terms/private Terms",
+          "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd603810004825820620f1de4f005c5e59692b808479bbeb676281f1d741c38d6f50e8366d222017a8258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
+        },
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258202d7be3a64604ad1bb4369d6a05ed1de31be541344ff767c9478dfc004eedabc3035820eada20e94c0334f4bb891b37aa1edbd3e1635d1524550e75e7f5a9bd3503f68304581813f66124b0a27212fd5b9be11a8797865c141961b876174e055820207f8dc359d04d66cdcba500111e63a37c78814a3fa51c022ee94a992676ccaf58baa6c3a33b62c931b9f96d173f167387cb1f454ee8732fc9c81ccdbd4d54f90041effc3a888d481b0a745db44678fc443241125850562ba7798c0c6131b409573f01af3a3752c842b8a2a07302e51cd23ae4e21a415e338dcc58f953da21eb7063351240e39005632fd12c675cbcdf1cc420f6c22179d360de98c1c4e7f0f59259fb32cd40f96c9c5d75976bc0544610c8a57e952f3798cc23b8f82be43c1b048a9025c56d70ec423fa473df3ea35a3185f256bde8729ef6bfcfb983015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea584072371dc3d38e032ebeb77cbd099fec35daa27d304fc20bc4d64cc889fce35afeb859370b763fe699bb260d195c77c2691c9ba99f536d0f240e78adeed66bfdbe",
+          "id": "07952ec3a2ef1841693b0e4cba73d4e97bc65f36b32b5eda5ff8ae39978b1f75",
+          "key": null,
+          "label": "statement/terms names private Terms held without key",
+          "payload": "a30158209706d22b200756c4075b334391646d7f9eef0c532c71922be9dbd8c6c71d8a3202000680"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [
+          "5.2.4"
+        ],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "decides": [
+        "encoding 3, E27: \"Where the act it names is not held, or is held and cannot be opened, the Statement is not invalid: a note, **unchecked**, naming 5.2.4 and the act lacking, by its act id, and whether it is not held or held and not opened.\"",
+        "draft 26, 5.2.4: \"An act whose fields reach no text is **invalid**; one whose route runs through an act the verifier does not hold is **unchecked** (§3.6).\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "held: a Statement whose `terms` names a private Terms act held without its key: a note naming 5.2.4, unchecked",
+      "origin": "part 3, E27, held and not opened",
+      "reading": [
+        "the MOR lead's answer 4 of 30 November, to check: \"As leaned: yes, E27.\"",
+        "the note names the act lacking, `terms/private Terms`, held and not opened"
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820ea273c9fbafb676bdd7b2e3987ff7d97d3aa43b6d8e9a1d4bab899923f829353035820b3d6dfa56e831408768e70a583f3df0e14942a415b18ca81e6cb94582748b18504581889b004359517d8c710a54582e3cab93468c03911746438a605582012de176f10d693378232446161b1d184a57c46c510889804eefa5be76870fd8a590106be1c45442032b45da113e6b288cdd6b0f647cde4e6dd158451d203bc2be5e24c8f4495f74336d68b255f5dabf8d734328c7af4e386ca2eca1de1888fd679c3a4635931ab20bbc16ff77a4b465d73b998f9cc2c6d344ac42d36c8461c79ca91accd6dfc490d4ca5c80df060dc6874d39912d45d6e8409c1d0c3b0407a27e6f783903c37833c72d40b7be15ee593c95b79182a825bfd9388f4ff509e03c885e1491934ad6b12781995e1639f5dc93c51ad5d5f1ebe6556fa32d988a351844e8c74648eab96992c74c30ef8584b0aab25843c7af09b879c9e88ee91a8658c2b9020ca7cb78195b5eadec8f155e05b4dd08124610737fece12d8ee599282fd7aa1e76d311f2e642c83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958408c8786d92732ffc742c36071ae71d6249d1c13b4f0af444f26d5736546eb1b0eb98d10f715c424d8a3aaeb3fd422656972af2ceaff6e9cac62e6bd675a01c017",
+          "id": "a0eb0ec2c613d66776e157d2e8c816b62bf17b91d43de825cda41a001feb9e5b",
+          "key": null,
+          "label": "terms/root",
+          "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd60381000482582059d3517da2a76a20c44a2bea1ca3dc58672509e8ec8de6a9a255a95656ab22668258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
+        },
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820921e7fbd2e751ff7af9c707c1a1b6ed642d333fb1e77762d47475c29a6b9d98803582091b0a6bd1d8d11ae9084df977428d5468b4bd336036fcdbf093021e6ca2fb2020458184cffbcd334ac2fe8e3168b754f3127534e650f8bff2e9a0c055820f1d3d32b3f03ab26b2f174df486009996a121292ba2beb398251aff92b7b074258980bb8bec5329929caa889ce6d6dab7450bc148eb0104da52822bb68b052b030af7e54a6d3f73006209fe52cb6b847c109ed76479a99e756ebe079b5dca7f5928ba3ea933244c1b6732ebae566cf9ac80ab14d20e85b9bbe1dbdc3240af8dbc594a13e2d1e5db27413fdfac4d69ae93bcd320525c2e0393215e11c22d353d8921fde9bfabbf66c0b31f43710f0704caae78ba0d4aa039d97c883015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea58408ffa3c35e308f878526367bc4b849186b18fdbc7940c1151bc3abdc2fcd2ce9e216f42622d72d34e57cebc86ab92ee3d7b63f5dcc8c43953a5b04f85631a016a",
+          "id": "d567b74fb943dd277ee32bc1e2c4d1852a6f6197eccbe4ef66264382a0efc3f9",
+          "key": null,
+          "label": "statement/B's assent",
+          "payload": "a3015820a0eb0ec2c613d66776e157d2e8c816b62bf17b91d43de825cda41a001feb9e5b02000680"
+        },
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258207886c69c74ca74046e64cf942b62814540280bd11df27e9e6fa12e6835f74adb035820bece6335f3d26e16e42c086adb36cbedf7cd70bcab57890c7eecf550b615fb28045818cc634543a12faa7b239810bce3cebcb03d847f5b0cd4890f05582045012e89f2d83e9fdb9aa36669a65928a0b716b96bf94c8aafd5d507afea036158dc217666a864429c0b2163acc14545bc73550af039c968ba9849372f21865c8fd20128a9c9e70e74c253beba95a056c8d3c9601a5aee6fb46da9522e4f8788a54428636221721a50fd9c07ac6931dab004b4ad0895b583aaa0a9b5197b4c4440f6a4019a728ee8aed840a99417178a3facf4f68379e5dcac93df70801a8051c44e097fd90b7b80935c3dc7fc3632651f924199593359ff709c6d23520cdb5d5668bb58080d1df7a460345fb4e060fccaaa647a163c4ef43fb9cc15a2488aa676f47ef23cda26823622f441b980ef9d8b58249320cc4e0e58c2ad42afe183015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840747528f9d77dcb88f26950e959f676736c21cf741255c947474faa9c7660952335365b873ca098aabab854bfb401363f75c6a11d031086fc87f4500aa4de734d",
+          "id": "9e8e907947f2664970dcfff9931c337166a909220923d802efd2cb0a1904207b",
+          "key": null,
+          "label": "statement/B's contest after his assent",
+          "payload": "a3015820a0eb0ec2c613d66776e157d2e8c816b62bf17b91d43de825cda41a001feb9e5b020206815820d567b74fb943dd277ee32bc1e2c4d1852a6f6197eccbe4ef66264382a0efc3f9"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "decides": [
+        "encoding 3, E23: \"For a Statement, \"the same agreement\" is the Terms its key 1, `terms`, names; for a Terms act, its own act id, the root of the agreement it is\"",
+        "encoding 3, E23: \"Where the act named opens and is a Terms act or a Statement of this encoding, by the same signer (the outside's field 0), within the same agreement, nothing is found.\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "held: B's contest naming the root in `terms` and his assent to the root in `previous`: the same agreement, by key 1",
+      "origin": "part 3, E23 by key 1, passing",
+      "reading": [
+        "the text alone"
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820ea273c9fbafb676bdd7b2e3987ff7d97d3aa43b6d8e9a1d4bab899923f829353035820b3d6dfa56e831408768e70a583f3df0e14942a415b18ca81e6cb94582748b18504581889b004359517d8c710a54582e3cab93468c03911746438a605582012de176f10d693378232446161b1d184a57c46c510889804eefa5be76870fd8a590106be1c45442032b45da113e6b288cdd6b0f647cde4e6dd158451d203bc2be5e24c8f4495f74336d68b255f5dabf8d734328c7af4e386ca2eca1de1888fd679c3a4635931ab20bbc16ff77a4b465d73b998f9cc2c6d344ac42d36c8461c79ca91accd6dfc490d4ca5c80df060dc6874d39912d45d6e8409c1d0c3b0407a27e6f783903c37833c72d40b7be15ee593c95b79182a825bfd9388f4ff509e03c885e1491934ad6b12781995e1639f5dc93c51ad5d5f1ebe6556fa32d988a351844e8c74648eab96992c74c30ef8584b0aab25843c7af09b879c9e88ee91a8658c2b9020ca7cb78195b5eadec8f155e05b4dd08124610737fece12d8ee599282fd7aa1e76d311f2e642c83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958408c8786d92732ffc742c36071ae71d6249d1c13b4f0af444f26d5736546eb1b0eb98d10f715c424d8a3aaeb3fd422656972af2ceaff6e9cac62e6bd675a01c017",
+          "id": "a0eb0ec2c613d66776e157d2e8c816b62bf17b91d43de825cda41a001feb9e5b",
+          "key": null,
+          "label": "terms/root",
+          "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd60381000482582059d3517da2a76a20c44a2bea1ca3dc58672509e8ec8de6a9a255a95656ab22668258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258204c0064ccc092a6114884708fbdccc0fec81062d1dbf0e048a175203bc5e3e4fc035820cf95453f3b1efc7886ddf2783e8c54b5156d67ab44e8a0e51ae8fdb39feb873304581824955a4db1fd393d7ff92b1786d2e8da0abe22ae8be4e9f8055820c2bae79c161ac95d629e0d625018c9d4d37a6c97be833aead5b93efce2baf82e58dde6ced7552d38bfd59636b0bf6a8126e11361780501454d7b93044e165a64ab7c473563d6d7faf81083700fd50a5a62b662b3e392e766ce3d4321f88b458639712d768914e0e0f4c5c7b01ab9b2c9e0220abef33d4703ac1897accd581b4375a0ccb85470d9791459e6dfa1bfcdf9244af1c56b290473eb1479b0ffd88763382b7fa232911357593cbe9a784c657a124dff57d53a4a40d84c995618a2185315b2c68c1d2c195f26ed750391907cdbbab97924900a83a83a2d800ff410f54f84a7b6db66fdea9f0db5587dd21b0a0f23d8317a86e85cfb76a0429eeafb5d83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584004eb9e75b5dd63b40b4a6dea45faa4ce2d6022902014f2e7f4e47c7e3b2303ba37be07982080b1ee018bfc6f8ec09e1a6a0e4e396d4cb054c50c563c5cafdbaf",
+          "id": "9f43fbb5950ca54a93f82610895602cfc877c71b98a93efdb3b6384159da9afd",
+          "key": null,
+          "label": "statement/A's contest after her Terms act",
+          "payload": "a3015820a0eb0ec2c613d66776e157d2e8c816b62bf17b91d43de825cda41a001feb9e5b020206815820a0eb0ec2c613d66776e157d2e8c816b62bf17b91d43de825cda41a001feb9e5b"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "decides": [
+        "encoding 3, E23: \"For a Statement, \"the same agreement\" is the Terms its key 1, `terms`, names; for a Terms act, its own act id, the root of the agreement it is\"",
+        "encoding 3, E17: \"The author's first act** (§4.3, \"An author's first act\"): the Terms act is its signer's first act within its agreement, so that signer's next act there, whatever it is, names it, or the act after it, in `previous`; never `[]`.\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "held: A's contest naming her own Terms act in `terms` and in `previous` (her next act within the agreement it is the root of)",
+      "origin": "part 3, E23 by key 1, a Terms act's own id",
+      "reading": [
+        "the text alone"
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820222fe746473fae56374ccd4dd2c384c23aaa4114302571890d91213bec24885b03582043a2e95459e3d5515dba8fac843b83ba5f00574862bfb6f384a161a61e03d8dd045818282c1c5c6939f9d96f260e445415694f68f2194badfe47310558206ac15117f9911debd48f23bf43a841318f97235c5bcfe36d1b3c7c86da41919559012b84458c5292a881623702093ebfecfea7b9d013dee516ed954e9d77334d6160c50104c63439d092a3f979f383032a2507a25d283d957b053c8d63c7e0839f761a53c7697b0faf210aac75e1cc81413c65deca2f1c432855fde108bb17745509b002375454d656096b8897cc9afd1f8edc0202af8ee30cbe794680ef3f9c52c3151e59f0a72b25cf51ce50d72dd7dbe7f608b5d0d5d810cc9d3f8fa07d877a49bfbd013956d79a0f78d571b340ca99e4a56195fa928d3d14ed1765b7feeff8fbcf70e6d5803152a5fad968327f1f228e483129ace3770c667d29ba944130a026371e14ab716d11a29ac87c78543f2e3d13159d560f326418a1b193748dab8c8846c4d012d6d1cc34f426d6b24131acfe9b8fc747468a03407fdde3507e647139b3c5082dddacfa12980663fa83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958409bd4b47a61c31310e5c4d6edec626b5b32ecdd2f202bd381eb46d805f4b3c240c782e65bdd5e5510feccbf8d477af853159002264564d38d695d9f6abfc2c2a2",
+          "id": "babbbea0307af09a6436b9ab549516fef3da625116e5bc49453d22f8cf1afecc",
+          "key": null,
+          "label": "terms/one keeper, its operator's identity hash",
+          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd603810004825820abe6e53fd2ee73079a121645d67a6f710ea133ef959d28aaeed8f4025340bf608258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f6088158202bbd2b9710788a9c6911d39180bcab774aeceef53a629de681b2b05f7bff736b1380"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "decides": [
+        "encoding 3, E6: \"**Until their rewrites give it**, the 32 bytes are the identity hash of the relay's operator (the act id of the operator's genesis, as a signer is named, E5), **labelled a stand-in**: they name who operates the relay, not the relay.\"",
+        "encoding 3, E6: \"of a keeper or of a clock is `hash`. Anything else is rejected, under E6.\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "terms: one keeper, named by the identity hash of the relay's operator (a labelled stand-in)",
+      "origin": "part 3, E6, a keeper's identifier",
+      "reading": [
+        "a keeper's identifier: the identity hash of a test operator, a labelled stand-in (encoding 3, E6; the MOR lead's answer 9 of 30 November, to check)"
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820154b2905cf62da78c93d1c8fcadfa53c1a610f83be641b0ff27a739d169f842e035820b50dd792fdf1885af3c4fc0f244d47c6d6c6d126ce9b6f12f695fef0971c2607045818926e9920793a76c97b64875b13d83d014b774ad8c27841d5055820171383753ccae2b0216c4933c01c1aaa6bf72b83b84221a5ee3ba44fd882477b59014dbaede2134e8bfce8d95245c631c088b5eeb454124690930afdf8bbcbd7efcb855c22c83050023e0dca85ba590d09646af02c76519f745773e06b6d4e1831b078d0d7cb6c690c87a029ce434c749dc2da7cb911a6f935bc137565d2b69f9b7932d3dfb91d9386d60b3cbaa012ad1c7c3d0178c7adaec774ce0bef6993a5f5b1604db9a5fab556bf15dc996c6c193c6b995468f706ebfd21c2b9ed75d80f5063381c5f13d8c99e7c7d36dc5618858c4c5ad33a1bf5d2bdb2a8e24c806897da04b2e5bb48c10da099568245cb76e47dc388e9dd9e08aa10de338fdb92b1a0824f2c2db4c577b91867bb0232f03f39aa3506ded858b80b85e0a5d0a0e709a3187c9a17c2e74e8917109ba7155faae3464ee1771706fe54060ecd69ea7649d9c15fc5b4d263f3f4fc75c8c85133f8bea0f4bdb02ebe6887a74a343f514ec8feb05a02958ea8be681338a047c865a76183015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840b67e15b56e0403f05337f784b3c6e53fca27236068437b1ced8dcebb01330933e191a64b301735a423baffde4e7572678c3cf70fe7d0aad53d0cafb0b8474903",
+          "id": "a0496982d3bba9e7c525cf0f23241b85aad4cc9fcebfc0315243dde9bb86a6ae",
+          "key": null,
+          "label": "terms/two keepers, two operators",
+          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd603810004825820311b373cd43cbb3a8fa00abe02135b7f251f28692ecdf2e0180e3a0cd6f451118258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f6088258202bbd2b9710788a9c6911d39180bcab774aeceef53a629de681b2b05f7bff736b582071795ef6fd71d69e94243683e3450e6eb306b5371f0e393effaff4f7de4a02521380"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "decides": [
+        "encoding 3, E6: \"**Until their rewrites give it**, the 32 bytes are the identity hash of the relay's operator (the act id of the operator's genesis, as a signer is named, E5), **labelled a stand-in**: they name who operates the relay, not the relay.\"",
+        "encoding 3, E18: \"`authors`, `relies_on`, `powers`, `resolves`, the keeper field (key 8) and `closing_pointer` (key 21) are sets: their entries are in the bytewise lexicographic order of their deterministic encodings\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "terms: two keepers, relays of two operators, each named by its operator's identity hash (stand-ins)",
+      "origin": "part 3, E6, a keeper's identifier",
+      "reading": [
+        "a keeper's identifier: the identity hash of a test operator, a labelled stand-in (encoding 3, E6; the MOR lead's answer 9 of 30 November, to check)"
       ]
     }
   ],
   "spec": {
-    "draft_26": "04bae25cb3416e111e1f65ddca2c99c5769d3945c0751a6846621929c0d29904",
+    "draft_26": "ff4f47006e1dad126242f1e219e2176e5b4b4431b9b7bce3f9c0db5b62635d39",
+    "draft_26_at": "927ac990 (branch claude/draft-26-outline-vbtvu7, the scribe's session P17), plain sha256 f116472df7d9aa6d6e961ae95dccd3ccb74a06ff47785e785ef36fc1223fbe75",
     "draft_26_file": "docs/agreements-from-scratch/draft-26.md",
-    "draft_26_is_final": false,
+    "encoding_3_at": "927ac990 (the codemeister's bytes of pull request 516; P17 changed no byte, key or E-rule)",
     "not_this_encoding": {
       "draft_25": "dd90f8af2aa7694b6f5b9924505ad71077e0be7bf578caa007446442ce263b2c",
       "report_block_4": "7b65c60f7a41d380b017913f1ed5474bf516fdee0cde5035c383c71d8e3d7854"
     },
-    "set_label": "MOR/act-set",
-    "set_reading": [
-      "taken by the codemeister, to check: encoding 3, section 11, item 1",
-      "taken by the codemeister, to check: encoding 3, section 11, item 2",
-      "taken by the codemeister, to check: encoding 3, section 11, item 3"
-    ],
     "text": [
       {
         "draft": "Text draft 6",
@@ -303,7 +701,6 @@
         "spec": "7835d789f6e9cbb3a089620deea1ca73c591617a10a414bc47bb58ed9063b478"
       }
     ],
-    "text_reading": "taken by the codemeister, to check: encoding 3, section 11, item 10",
     "types": {
       "statement": 1,
       "terms": 0
