@@ -24,6 +24,8 @@ His, 29 November, 13:57: "Recenter it. It is more honest about money is, then th
 
 11. **Invoices and receipts** (30 November, 06:27): "all we have are invoices and receipts, invoices can then be marked as settled or not"; "the obligation sits in the agreement layer"; "the same as before, but with better labels". This supersedes the labels of decisions 1 to 4 and 10: the statements are the invoice, the receipt and the invoice end (his 06:28–06:31: every invoice closes with an invoice end, pointing at the receipt that settled it or ending it without a transaction); "debt" and "credit" are set aside. Every answer below is read in these labels; where one rests on the debtor's signature opening a debt in Money, the obligation is now the agreement's. **Before the scribe starts, the lead rewrites this ground in the new labels.**
 
+*What a receipt carries of the payer* (DubWeb, through the Dubsar Suite lead, 06:40; the lead's answer, to check). A receipt carries what proves the money arrived, as its rail Module's specification defines that proof, and nothing more of the payer. A link to the payer's MOR identity is the payer's to add, by an act of the payer's own; the receiver adds none. Where a rail's proof cannot be checked without what identifies the payer (an on-chain transaction shows its inputs), that is the rail's stated cost, said in its Module's specification, so a payer can choose the rail knowing it; the receiver may also seal the receipt (Envelopes). DubWeb's principle 10 holds where the rail's proof allows it.
+
 ## The audit's sixteen, with the lead's answers
 
 From `docs/lead/notes/2026-11-29-answers-money-audit.md`, brought up to date:
