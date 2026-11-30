@@ -1,10 +1,54 @@
-# Agreements, draft 26: the report, after the form pass (P15)
+# Agreements, draft 26: the report, after the form pass (P15) and P16
 
 *The scribe's session P15, the form pass on Agreements, 29 November 2026, to the MOR lead and Nobody, allegedly. A record of work, not a decision: nothing in it is chosen. Marks as before: TRACED, COUNTED (by the scribe's check script, outside the repository), INFERRED. Draft 26 is not merged and not LATEST; draft 25, encoding 2, `spec/README.md` and the header section (pull request 433) are untouched. The report as P14 left it is kept below, under "Before the form pass", its headings one level down.*
 
 **His warning** (28 November, 14:06): "This version of agreements is not to be used bare. Big warning needs to be placed on it." "If agreements it’s always a cMIP" **The wish** (26 November, 16:46): "We need to change the current wish to updating the core after the findings"
 
 **The measure** (his 15:41, "Obligations end, agreements dissolve"): "simple rulebook becomes complicated if cMIP ends up in it. it's all so simple... ingrdients for cMIPs that is it". And: "please, use my language, it was precise for a reason, to avoid falling in traps..."
+
+## What P16 changed
+
+*The scribe's session P16, 30 November 2026, short, to the MOR lead and Nobody, allegedly. A record of work, not a decision. The MOR lead's answers to P15's thirteen (`docs/lead/notes/2026-11-30-answers-p15.md` on main, pull request 505), every line the lead's, to check, for him to overrule, by the numbers of "What needs a choice" below. His words they rest on, quoted from `docs/decisions.md` on main: "A fork is a fork." ("A fork is a fork", 27 November); "an agreement either exists or not. dissolved, not dissolved. obligations are met or not met." and "obligations are either met or not met, if openobligations are not met, agreement cannot be disolved." ("Obligations end, agreements dissolve", 29 November, 15:32–15:40). Draft 26 is still not merged and not LATEST; nothing below is chosen by the scribe.*
+
+| # | The lead's answer, in short | Where, or kept |
+|---|---|---|
+| 1 | no fork for 5.4.5; 5.12.2's "reads … as a fork" and the power to resolve it go | written: 5.4.5 ("Where it cancels, the Terms are **not shown** as complete until a new assent"); 5.12.2's clause gone; 5.12.5's sentence for a counter signature gone; 5.12.3 ("where 5.5.5 and 5.7.2 say") and 5.12.4 (its two counter-signature clauses) brought along, mechanical |
+| 2 | as written | kept as written |
+| 3 | a dissolution stands at the later of the acts meeting the ending condition and K1's ground for the last obligation met; as anchored where the Terms name a clock | written: 5.5.3, **Where a dissolution stands** |
+| 4 | as written | kept as written |
+| 5 | "relied on, set aside" taken for now, the scribe's words, listed for him | kept (§3.6, 5.12.6); listed for him below |
+| 6 | `role`; the stand-in's label in the K1 cMIP's own published text, no byte | kept as written (§4.3, §3.1, §7); no byte |
+| 7 | cut 5.12.8; two resolves continuing the same tip are a fork of that signer's line | written: 5.12.8 cut; §1's **Numbering** names it; the line's fork is §3.3's and 5.7.2's as they stand |
+| 8 | one clause in §4.2 `powers`: a power may name whether its holder may end it | written: §4.2, `powers` |
+| 9 | "matter" the K3 cMIP's; define nothing | kept as written (K3's row) |
+| 10 | 5.12.5's list of a cMIP's options to the companion; the others stay | written: 5.12.5 ends "How the fork is resolved is the power's cMIP's."; the list in the companion's "What the form pass moved", entry 14 |
+| 11 | the numbering note until the freeze | kept (§1), 5.12.8 added to it |
+| 12 | where K1 answers "not met", **not dissolved**, reason "an open obligation is not met"; two attempts anchored at the same point, the clock's to order, else that clock cMIP's | written: 5.5.3; §3.6's answers gain "not dissolved (§3.3), where 5.5.3 gives it"; 5.5.5 ("Two anchored at the same point are the clock's to order; where it cannot, that clock cMIP's to answer.") |
+| 13 | the clean-room reading, once the codemeister has answered encoding 3's items 25 to 28 | listed: for the codemeister (items 25 to 28) and for the Dubsar Suite |
+
+*Counts* (COUNTED): written 6 (1, 3, 7, 8, 10, 12); kept as written 5 (2, 4, 6, 9, 11, its note naming 5.12.8 as answer 7 asks); kept and listed for him 1 (5); listed 1 (13). Encoding 3: head line, E2 and a P16 record; no byte, no key. The companion: its head, entry 14 of "What the form pass moved", section 5's entries for 5.4.5 and 5.12.2, scenarios 8.1 and 8.5 (no fork) and 8.2, 8.10, 8.11, 8.17, 8.19, 8.20, 8.28 and 8.39 (the reason "an open obligation is not met").
+
+**For Nobody, allegedly, to see when the text goes to him** (the lead's answer 5): "relied on, set aside" (§3.6, 5.12.6) is the scribe's wording, not his; new words in the core are his language to give.
+
+**For the codemeister and the Dubsar Suite** (answer 13): encoding 3's open items 25 to 28; then a clean-room reading, two fresh verifiers from draft 26, encoding 3 and the suite.
+
+**For the MOR lead, one batch** (P16's, each with the scribe's lean; nothing written for them):
+
+1. **5.6.4, 5.12.3 and 5.13.4** still order acts against the acts that meet the ending condition only, while 5.5.3 now says where a dissolution stands. 5.6.4 asks whether an act was "made before the agreement was dissolved". *Lean*: 5.6.4 reads it at 5.5.3's **Where a dissolution stands**, by a pointer; 5.12.3 and 5.13.4, which speak of the ending condition's acts, stay.
+2. **"that clock cMIP's"** (5.5.5, answer 12, written as answered): a clock is named by its layer's identifier, not by a cMIP in a socket (§3.4, §4.2 `clock`), and "What a clock is, and how it is identified, is for the layer that gives it" (5.8.5). *Lean*: "that clock's layer's", as 5.8.5 has it.
+3. **Two resolves continuing different tips, by different signers**, with no order shown (under a power to resolve two attempts to dissolve): 5.12.8 called them a fork; with it cut, neither kind of §3.3 reaches them. *Lean*: nothing written; 5.12.5's power's cMIP says "which resolve it accepts".
+4. **"its holder"** (§4.2 `powers`, answer 8): no word of §3 names who holds a power. *Lean*: as written, the K3 cMIP's, as "matter" is (answer 9).
+5. **"dissolved" beside "not dissolved"** among §3.6's answers: the scenarios answer **dissolved** (8.6, 8.40 among them), and his words are the pair. *Lean*: both, "dissolved, not dissolved".
+
+**For Nobody, allegedly**: none. Each question above is answered, or can be, by his principles ("A fork is a fork"; "please, use my language, it was precise for a reason, to avoid falling in traps..."; "Are you creating rules for exceptions that are covered by logic?"): the lead's to settle, for him to overrule.
+
+**P16's check** (COUNTED by the scribe's script, outside the repository): 1, references: every rule, clause, section, case and task cited in draft 26 exists, but those §1's **Numbering** names; none to 5.12.8 is left in draft 26 but that note; in encoding 3, one, P16's own record naming what P16 touched; in the companion and this report, records of earlier drafts and P16's notes of the cut, each marked. 2, words defined once: §3's defined terms the same as P15 left them, none twice; "not dissolved" in §3.6 is not bold, defined in §3.3 only. 3, quotations: no quotation in encoding 3 or the companion of a rule P16 touched is left unmatched, but entry 14 of "What the form pass moved", marked as P15 left it; the remaining hits are this report's records of P15, quoting draft 26 as P15 left it. 4, his words against the ledger: each of his words P16 quotes is in `docs/decisions.md` on main, typos included ("openobligations", "disolved"). 5, nothing forbidden: no key, signing word, address, port, access detail, personal name or nickname; no line ends in a space. 6, untouched: only the four files changed since bc3a64bc; no code, vector, byte or key changed. No stranger this time.
+
+**The hashes**, of the final `draft-26.md` as P16 left it, computed last, after every other edit of it:
+- E2's tagged hash, `SPEC_DRAFT_26`: `ef76c34a58d64a03619487879ed1da6a264c71dc419bf1d832983a5aa478928e`, by the core library's `Spec::mir_file_hash`, run from a scratch crate on the file.
+- The plain sha256 of the file's bytes, `sha256sum draft-26.md`: `62bf3960a34a6faf3ef9678bce8108b679301cbc3444938469b972e21bc9311a`.
+
+P15's values (`4c76eac0…`, `23b920aa…`), below, name the text before P16.
 
 ## What the form pass changed
 
@@ -226,21 +270,21 @@ Encoding 3's open items 25 (the assent's `role` field, its key), 26 (A6's key fi
 
 ## What needs a choice
 
-**For the MOR lead, one batch** (each with the scribe's lean; none decided):
+**For the MOR lead, one batch** (each with the scribe's lean; none decided). *P16: all thirteen answered by the MOR lead, 30 November (`docs/lead/notes/2026-11-30-answers-p15.md` on main, pull request 505), the lead's, to check; written or kept as "What P16 changed" says.*
 
-1. **5.4.5's fork** (the completion against a counter signature) is neither kind of the one definition (§3.3). Kept as written, and 5.12.2 says "5.4.5 reads … as a fork". *Lean*: no fork: by 5.4.5's own first rule, a counter signature not shown after the completing assents cancels, so the Terms are **not shown** as complete until a new assent; the power to resolve for it (5.12.5, DubLaw's 5) then goes too.
-2. **DubLaw's first batch, 2**: "once ended, a spot takes no new identities" cannot be written, "ended" leaving and his 15:32–15:40 withdrawing the state between. Written: a dissolved agreement's spots take none; before, the spot's conditions. *Lean*: as written ("new obligations can be opened via uknown party spots, until the conditions for it applly").
-3. **Where a dissolution stands in order** when its last step is an obligation met, not an act meeting the ending condition: 5.6.4, 5.12.3 and 5.13.4 order acts against the acts that meet the ending condition only, while 5.5.3 counts acts until the agreement is dissolved. *Lean*: read against the later of those acts and the ground K1 gives for the last obligation met (an act, or a time per clock).
-4. **Whose obligations bar the dissolution**: 5.5.3 reads every open obligation, the known parties' among them, as his words say; draft 26 as P14 left it barred it only for fillings. *Lean*: as written (his "if openobligations are not met, agreement cannot be disolved").
-5. **"Relied on, set aside"**, the scribe's words for the qualifier that was "disputed" (§3.6, 5.12.6). *Lean*: take, or name another.
-6. **The field name `role`** (§4.3) and **"labelled as a stand-in"** (§3.1): how the label is written. *Lean*: `role`; the label in the K1 cMIP's own published text, no byte.
-7. **5.12.8's "no fork"** for two resolves continuing the same tip, which, signed by one signer naming the same previous act, the definition makes a fork of that line. *Lean*: keep 5.12.8 as the one exception, or cut it and let the line's fork stand; the scribe leans to keep.
-8. **DubLaw's second batch, 9, second half** ("an agent may close the mandate itself only where it is named"): not written; it needs words. *Lean*: one clause in §4.2 `powers`.
-9. **"Matter"** (K3's row, DubLaw's second batch, 7) is no word of §3. *Lean*: leave it the K3 cMIP's; define nothing.
-10. **Sentences left** where ingredient or cMIP's logic cannot be told without a choice (above). *Lean*: 5.12.5's list of a cMIP's options to the companion; the others stay.
-11. **Numbering**: one note (§1) or renumbering before the freeze. *Lean*: the note until the freeze.
-12. **The stranger's answer word**: where K1 answers "not met", 5.5.3 says the agreement "cannot be dissolved" but names no answer word; and two attempts anchored at the same point of the clock (5.5.5) are not answered. *Lean*: **not shown** for the dissolution, with the reason "an open obligation is not met"; the same point is the clock's layer's.
-13. **The Dubsar Suite lead's D** (a clean-room reading: two fresh verifiers from draft 26, encoding 3 and the suite). *Lean*: yes, once encoding 3's items 25 to 28 are answered.
+1. **5.4.5's fork** (the completion against a counter signature) is neither kind of the one definition (§3.3). Kept as written, and 5.12.2 says "5.4.5 reads … as a fork". *Lean*: no fork: by 5.4.5's own first rule, a counter signature not shown after the completing assents cancels, so the Terms are **not shown** as complete until a new assent; the power to resolve for it (5.12.5, DubLaw's 5) then goes too. *Answered* (P16, row 1).
+2. **DubLaw's first batch, 2**: "once ended, a spot takes no new identities" cannot be written, "ended" leaving and his 15:32–15:40 withdrawing the state between. Written: a dissolved agreement's spots take none; before, the spot's conditions. *Lean*: as written ("new obligations can be opened via uknown party spots, until the conditions for it applly"). *Answered* (P16, row 2).
+3. **Where a dissolution stands in order** when its last step is an obligation met, not an act meeting the ending condition: 5.6.4, 5.12.3 and 5.13.4 order acts against the acts that meet the ending condition only, while 5.5.3 counts acts until the agreement is dissolved. *Lean*: read against the later of those acts and the ground K1 gives for the last obligation met (an act, or a time per clock). *Answered* (P16, row 3).
+4. **Whose obligations bar the dissolution**: 5.5.3 reads every open obligation, the known parties' among them, as his words say; draft 26 as P14 left it barred it only for fillings. *Lean*: as written (his "if openobligations are not met, agreement cannot be disolved"). *Answered* (P16, row 4).
+5. **"Relied on, set aside"**, the scribe's words for the qualifier that was "disputed" (§3.6, 5.12.6). *Lean*: take, or name another. *Answered* (P16, row 5).
+6. **The field name `role`** (§4.3) and **"labelled as a stand-in"** (§3.1): how the label is written. *Lean*: `role`; the label in the K1 cMIP's own published text, no byte. *Answered* (P16, row 6).
+7. **5.12.8's "no fork"** for two resolves continuing the same tip, which, signed by one signer naming the same previous act, the definition makes a fork of that line. *Lean*: keep 5.12.8 as the one exception, or cut it and let the line's fork stand; the scribe leans to keep. *Answered* (P16, row 7).
+8. **DubLaw's second batch, 9, second half** ("an agent may close the mandate itself only where it is named"): not written; it needs words. *Lean*: one clause in §4.2 `powers`. *Answered* (P16, row 8).
+9. **"Matter"** (K3's row, DubLaw's second batch, 7) is no word of §3. *Lean*: leave it the K3 cMIP's; define nothing. *Answered* (P16, row 9).
+10. **Sentences left** where ingredient or cMIP's logic cannot be told without a choice (above). *Lean*: 5.12.5's list of a cMIP's options to the companion; the others stay. *Answered* (P16, row 10).
+11. **Numbering**: one note (§1) or renumbering before the freeze. *Lean*: the note until the freeze. *Answered* (P16, row 11).
+12. **The stranger's answer word**: where K1 answers "not met", 5.5.3 says the agreement "cannot be dissolved" but names no answer word; and two attempts anchored at the same point of the clock (5.5.5) are not answered. *Lean*: **not shown** for the dissolution, with the reason "an open obligation is not met"; the same point is the clock's layer's. *Answered* (P16, row 12).
+13. **The Dubsar Suite lead's D** (a clean-room reading: two fresh verifiers from draft 26, encoding 3 and the suite). *Lean*: yes, once encoding 3's items 25 to 28 are answered. *Answered* (P16, row 13).
 
 **For Nobody, allegedly**: none. Each question above is answered, or can be, by his principles and decisions: the lead's to settle, for him to overrule.
 
