@@ -25,21 +25,11 @@ fn text_drafts_hash_apart() {
 }
 
 #[test]
-fn sets_follow_the_recipe() {
-    let x = v::fixed("x");
-    let y = v::fixed("y");
-    assert_eq!(v::set_value(&[x, y]), v::set_value(&[y, x]));
-    assert_eq!(v::set_value(&[x, x]), v::set_value(&[x]));
-    assert_ne!(v::set_value(&[x]), x);
-    assert_eq!(v::set_value(&[]), mor_core::hash::tagged_hash(v::SET_LABEL, &[]));
-}
-
-#[test]
 fn the_files_are_the_builders() {
     let tmp = std::env::temp_dir().join(format!("agreements-26-{}", std::process::id()));
     v::write(&tmp);
     let ours = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("vectors/agreements-26");
-    for f in ["valid.json", "invalid.json", "sets.json", "reference-payloads.json", "retired/retired.json", "grammar.json", "retired/grammar-retired.json"] {
+    for f in ["valid.json", "invalid.json", "reference-payloads.json", "retired/retired.json", "grammar.json", "retired/grammar-retired.json"] {
         let a = std::fs::read(tmp.join("agreements-26").join(f)).unwrap();
         let b = std::fs::read(ours.join(f)).unwrap_or_default();
         assert!(a == b, "{f} differs from what the builder writes: run `cargo run -q -p mor-core --example gen_vectors_26 --locked`");

@@ -1,5 +1,5 @@
 {
-  "about": "Verifier 2's checker vectors that the codemeister's sheet retires under draft 26 and encoding 3, each copied whole from core/vectors/agreements-new/ (which stays as it is), with the rule that retires it and the lines of the texts that say so. These answers are encoding 2's; they are kept here as a record, and no checker of encoding 3 is tested against them.",
+  "about": "Verifier 2's checker vectors retired under draft 26 and encoding 3, each copied whole from core/vectors/agreements-new/ (which stays as it is), with the rule that retires it and the sentences of draft 26 and encoding 3 at df056f6d that say so. These answers are encoding 2's; they are kept as a record, and no checker of encoding 3 is tested against them.",
   "cases": [
     {
       "case": {
@@ -21,14 +21,15 @@
       },
       "from": "core/vectors/agreements-new/valid.json",
       "index": 34,
+      "mark": "rewritten",
       "retired_by": {
         "rule": "E2",
         "says": [
-          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §4.3: \"one act type, defined once, in the MICS's report block\"): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
+          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §2: the report block is the MICS's; P11: §4.3's paragraph on the report left draft 26): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
           "encoding 3, section 6: \"This text gives a report no bytes, and its checker answers an act under the block's hash **not this encoding** (E2).\"",
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ],
-        "sheet": "docs/code/impact-draft-26.md, section 4.3: \"V 34, 35, 36 (E2 and section 6, part 3): three reports that pass: a report is the MICS's act, **not this encoding**.\" and \"I 103 to 111 (E2, part 3): nine reports rejected under E4, E21, E18, E22: the same.\""
+        "sheet": "docs/code/impact-form-pass.md (branch claude/agreements-impact-sheet-4czo79), part B, 6.5: rewritten, \"the retirement stands; two of its three quotations of encoding 3 are no longer found in it\": quoted again from encoding 3 and draft 26 at df056f6d"
       }
     },
     {
@@ -51,14 +52,15 @@
       },
       "from": "core/vectors/agreements-new/valid.json",
       "index": 35,
+      "mark": "rewritten",
       "retired_by": {
         "rule": "E2",
         "says": [
-          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §4.3: \"one act type, defined once, in the MICS's report block\"): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
+          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §2: the report block is the MICS's; P11: §4.3's paragraph on the report left draft 26): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
           "encoding 3, section 6: \"This text gives a report no bytes, and its checker answers an act under the block's hash **not this encoding** (E2).\"",
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ],
-        "sheet": "docs/code/impact-draft-26.md, section 4.3: \"V 34, 35, 36 (E2 and section 6, part 3): three reports that pass: a report is the MICS's act, **not this encoding**.\" and \"I 103 to 111 (E2, part 3): nine reports rejected under E4, E21, E18, E22: the same.\""
+        "sheet": "docs/code/impact-form-pass.md (branch claude/agreements-impact-sheet-4czo79), part B, 6.5: rewritten, \"the retirement stands; two of its three quotations of encoding 3 are no longer found in it\": quoted again from encoding 3 and draft 26 at df056f6d"
       }
     },
     {
@@ -81,14 +83,15 @@
       },
       "from": "core/vectors/agreements-new/valid.json",
       "index": 36,
+      "mark": "rewritten",
       "retired_by": {
         "rule": "E2",
         "says": [
-          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §4.3: \"one act type, defined once, in the MICS's report block\"): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
+          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §2: the report block is the MICS's; P11: §4.3's paragraph on the report left draft 26): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
           "encoding 3, section 6: \"This text gives a report no bytes, and its checker answers an act under the block's hash **not this encoding** (E2).\"",
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ],
-        "sheet": "docs/code/impact-draft-26.md, section 4.3: \"V 34, 35, 36 (E2 and section 6, part 3): three reports that pass: a report is the MICS's act, **not this encoding**.\" and \"I 103 to 111 (E2, part 3): nine reports rejected under E4, E21, E18, E22: the same.\""
+        "sheet": "docs/code/impact-form-pass.md (branch claude/agreements-impact-sheet-4czo79), part B, 6.5: rewritten, \"the retirement stands; two of its three quotations of encoding 3 are no longer found in it\": quoted again from encoding 3 and draft 26 at df056f6d"
       }
     },
     {
@@ -111,14 +114,15 @@
       },
       "from": "core/vectors/agreements-new/invalid.json",
       "index": 103,
+      "mark": "rewritten",
       "retired_by": {
         "rule": "E2",
         "says": [
-          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §4.3: \"one act type, defined once, in the MICS's report block\"): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
+          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §2: the report block is the MICS's; P11: §4.3's paragraph on the report left draft 26): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
           "encoding 3, section 6: \"This text gives a report no bytes, and its checker answers an act under the block's hash **not this encoding** (E2).\"",
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ],
-        "sheet": "docs/code/impact-draft-26.md, section 4.3: \"V 34, 35, 36 (E2 and section 6, part 3): three reports that pass: a report is the MICS's act, **not this encoding**.\" and \"I 103 to 111 (E2, part 3): nine reports rejected under E4, E21, E18, E22: the same.\""
+        "sheet": "docs/code/impact-form-pass.md (branch claude/agreements-impact-sheet-4czo79), part B, 6.5: rewritten, \"the retirement stands; two of its three quotations of encoding 3 are no longer found in it\": quoted again from encoding 3 and draft 26 at df056f6d"
       }
     },
     {
@@ -141,14 +145,15 @@
       },
       "from": "core/vectors/agreements-new/invalid.json",
       "index": 104,
+      "mark": "rewritten",
       "retired_by": {
         "rule": "E2",
         "says": [
-          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §4.3: \"one act type, defined once, in the MICS's report block\"): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
+          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §2: the report block is the MICS's; P11: §4.3's paragraph on the report left draft 26): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
           "encoding 3, section 6: \"This text gives a report no bytes, and its checker answers an act under the block's hash **not this encoding** (E2).\"",
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ],
-        "sheet": "docs/code/impact-draft-26.md, section 4.3: \"V 34, 35, 36 (E2 and section 6, part 3): three reports that pass: a report is the MICS's act, **not this encoding**.\" and \"I 103 to 111 (E2, part 3): nine reports rejected under E4, E21, E18, E22: the same.\""
+        "sheet": "docs/code/impact-form-pass.md (branch claude/agreements-impact-sheet-4czo79), part B, 6.5: rewritten, \"the retirement stands; two of its three quotations of encoding 3 are no longer found in it\": quoted again from encoding 3 and draft 26 at df056f6d"
       }
     },
     {
@@ -171,14 +176,15 @@
       },
       "from": "core/vectors/agreements-new/invalid.json",
       "index": 105,
+      "mark": "rewritten",
       "retired_by": {
         "rule": "E2",
         "says": [
-          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §4.3: \"one act type, defined once, in the MICS's report block\"): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
+          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §2: the report block is the MICS's; P11: §4.3's paragraph on the report left draft 26): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
           "encoding 3, section 6: \"This text gives a report no bytes, and its checker answers an act under the block's hash **not this encoding** (E2).\"",
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ],
-        "sheet": "docs/code/impact-draft-26.md, section 4.3: \"V 34, 35, 36 (E2 and section 6, part 3): three reports that pass: a report is the MICS's act, **not this encoding**.\" and \"I 103 to 111 (E2, part 3): nine reports rejected under E4, E21, E18, E22: the same.\""
+        "sheet": "docs/code/impact-form-pass.md (branch claude/agreements-impact-sheet-4czo79), part B, 6.5: rewritten, \"the retirement stands; two of its three quotations of encoding 3 are no longer found in it\": quoted again from encoding 3 and draft 26 at df056f6d"
       }
     },
     {
@@ -201,14 +207,15 @@
       },
       "from": "core/vectors/agreements-new/invalid.json",
       "index": 106,
+      "mark": "rewritten",
       "retired_by": {
         "rule": "E2",
         "says": [
-          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §4.3: \"one act type, defined once, in the MICS's report block\"): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
+          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §2: the report block is the MICS's; P11: §4.3's paragraph on the report left draft 26): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
           "encoding 3, section 6: \"This text gives a report no bytes, and its checker answers an act under the block's hash **not this encoding** (E2).\"",
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ],
-        "sheet": "docs/code/impact-draft-26.md, section 4.3: \"V 34, 35, 36 (E2 and section 6, part 3): three reports that pass: a report is the MICS's act, **not this encoding**.\" and \"I 103 to 111 (E2, part 3): nine reports rejected under E4, E21, E18, E22: the same.\""
+        "sheet": "docs/code/impact-form-pass.md (branch claude/agreements-impact-sheet-4czo79), part B, 6.5: rewritten, \"the retirement stands; two of its three quotations of encoding 3 are no longer found in it\": quoted again from encoding 3 and draft 26 at df056f6d"
       }
     },
     {
@@ -231,14 +238,15 @@
       },
       "from": "core/vectors/agreements-new/invalid.json",
       "index": 107,
+      "mark": "rewritten",
       "retired_by": {
         "rule": "E2",
         "says": [
-          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §4.3: \"one act type, defined once, in the MICS's report block\"): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
+          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §2: the report block is the MICS's; P11: §4.3's paragraph on the report left draft 26): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
           "encoding 3, section 6: \"This text gives a report no bytes, and its checker answers an act under the block's hash **not this encoding** (E2).\"",
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ],
-        "sheet": "docs/code/impact-draft-26.md, section 4.3: \"V 34, 35, 36 (E2 and section 6, part 3): three reports that pass: a report is the MICS's act, **not this encoding**.\" and \"I 103 to 111 (E2, part 3): nine reports rejected under E4, E21, E18, E22: the same.\""
+        "sheet": "docs/code/impact-form-pass.md (branch claude/agreements-impact-sheet-4czo79), part B, 6.5: rewritten, \"the retirement stands; two of its three quotations of encoding 3 are no longer found in it\": quoted again from encoding 3 and draft 26 at df056f6d"
       }
     },
     {
@@ -261,14 +269,15 @@
       },
       "from": "core/vectors/agreements-new/invalid.json",
       "index": 108,
+      "mark": "rewritten",
       "retired_by": {
         "rule": "E2",
         "says": [
-          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §4.3: \"one act type, defined once, in the MICS's report block\"): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
+          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §2: the report block is the MICS's; P11: §4.3's paragraph on the report left draft 26): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
           "encoding 3, section 6: \"This text gives a report no bytes, and its checker answers an act under the block's hash **not this encoding** (E2).\"",
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ],
-        "sheet": "docs/code/impact-draft-26.md, section 4.3: \"V 34, 35, 36 (E2 and section 6, part 3): three reports that pass: a report is the MICS's act, **not this encoding**.\" and \"I 103 to 111 (E2, part 3): nine reports rejected under E4, E21, E18, E22: the same.\""
+        "sheet": "docs/code/impact-form-pass.md (branch claude/agreements-impact-sheet-4czo79), part B, 6.5: rewritten, \"the retirement stands; two of its three quotations of encoding 3 are no longer found in it\": quoted again from encoding 3 and draft 26 at df056f6d"
       }
     },
     {
@@ -291,14 +300,15 @@
       },
       "from": "core/vectors/agreements-new/invalid.json",
       "index": 109,
+      "mark": "rewritten",
       "retired_by": {
         "rule": "E2",
         "says": [
-          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §4.3: \"one act type, defined once, in the MICS's report block\"): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
+          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §2: the report block is the MICS's; P11: §4.3's paragraph on the report left draft 26): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
           "encoding 3, section 6: \"This text gives a report no bytes, and its checker answers an act under the block's hash **not this encoding** (E2).\"",
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ],
-        "sheet": "docs/code/impact-draft-26.md, section 4.3: \"V 34, 35, 36 (E2 and section 6, part 3): three reports that pass: a report is the MICS's act, **not this encoding**.\" and \"I 103 to 111 (E2, part 3): nine reports rejected under E4, E21, E18, E22: the same.\""
+        "sheet": "docs/code/impact-form-pass.md (branch claude/agreements-impact-sheet-4czo79), part B, 6.5: rewritten, \"the retirement stands; two of its three quotations of encoding 3 are no longer found in it\": quoted again from encoding 3 and draft 26 at df056f6d"
       }
     },
     {
@@ -321,14 +331,15 @@
       },
       "from": "core/vectors/agreements-new/invalid.json",
       "index": 110,
+      "mark": "rewritten",
       "retired_by": {
         "rule": "E2",
         "says": [
-          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §4.3: \"one act type, defined once, in the MICS's report block\"): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
+          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §2: the report block is the MICS's; P11: §4.3's paragraph on the report left draft 26): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
           "encoding 3, section 6: \"This text gives a report no bytes, and its checker answers an act under the block's hash **not this encoding** (E2).\"",
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ],
-        "sheet": "docs/code/impact-draft-26.md, section 4.3: \"V 34, 35, 36 (E2 and section 6, part 3): three reports that pass: a report is the MICS's act, **not this encoding**.\" and \"I 103 to 111 (E2, part 3): nine reports rejected under E4, E21, E18, E22: the same.\""
+        "sheet": "docs/code/impact-form-pass.md (branch claude/agreements-impact-sheet-4czo79), part B, 6.5: rewritten, \"the retirement stands; two of its three quotations of encoding 3 are no longer found in it\": quoted again from encoding 3 and draft 26 at df056f6d"
       }
     },
     {
@@ -351,14 +362,15 @@
       },
       "from": "core/vectors/agreements-new/invalid.json",
       "index": 111,
+      "mark": "rewritten",
       "retired_by": {
         "rule": "E2",
         "says": [
-          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §4.3: \"one act type, defined once, in the MICS's report block\"): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
+          "encoding 3, E2: \"*A report is not one of draft 26's act types (draft 26, §2: the report block is the MICS's; P11: §4.3's paragraph on the report left draft 26): it is written under the MICS's hash and type, by the MICS's bytes, and this checker answers a report **not this encoding**.*\"",
           "encoding 3, section 6: \"This text gives a report no bytes, and its checker answers an act under the block's hash **not this encoding** (E2).\"",
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ],
-        "sheet": "docs/code/impact-draft-26.md, section 4.3: \"V 34, 35, 36 (E2 and section 6, part 3): three reports that pass: a report is the MICS's act, **not this encoding**.\" and \"I 103 to 111 (E2, part 3): nine reports rejected under E4, E21, E18, E22: the same.\""
+        "sheet": "docs/code/impact-form-pass.md (branch claude/agreements-impact-sheet-4czo79), part B, 6.5: rewritten, \"the retirement stands; two of its three quotations of encoding 3 are no longer found in it\": quoted again from encoding 3 and draft 26 at df056f6d"
       }
     },
     {
@@ -381,13 +393,14 @@
       },
       "from": "core/vectors/agreements-new/valid.json",
       "index": 7,
+      "mark": "kept",
       "retired_by": {
-        "confirmed": "draft 26 at b58e417 (the scribe's P7): 5.3.1 reads as quoted; the case is rewritten in encoding 3's bytes as invalid, 5.3.1 (invalid.json, line \"V 7 (section 4.1)\").",
         "rule": "5.3.1",
         "says": [
-          "draft 26, 5.3.1: \"`authors` MUST name one or more of the parties these Terms name, each named as a signer: an author is never a party named by role, and never one named as an agreement (§3.2).\""
+          "draft 26, 5.3.1: \"`authors` MUST name one or more of the parties these Terms name, each named as a signer: an author is never a party named by role, and never one named as an agreement (§3.2).\"",
+          "draft 26, 5.3.1: \"Terms whose `authors` name a party named by role or as an agreement, or one who is not one of their parties, are **invalid**; so are Terms whose signer is not one of the parties they name as signers.\""
         ],
-        "sheet": "docs/code/impact-draft-26.md, section 4.1: \"V 7: Terms with no party named as a signer, an author named by role: **pass** → **invalid**, 5.3.1 (then retired as a passing case).\""
+        "sheet": "docs/code/impact-form-pass.md, part B, 6.5, r 12: kept, \"the retirement stands (its quotation of 5.3.1 is found as it is); the case is written again as invalid on the encoding-3 branch\""
       }
     }
   ]
