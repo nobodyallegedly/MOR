@@ -1,6 +1,30 @@
 # Money, draft 15: the companion
 
-*The scribe's session MO1, 30 November 2026. Beside `MIR-money-draft-15.md`, which holds the rules; this file holds the reasoning that left the MIR, where each rule and field of draft 14 went, and seven scenarios walked on draft 15. A record of work and a proposal, the scribe's: nothing in it is decided. Words quoted from Nobody, allegedly, are quoted from `docs/decisions.md`; every reading not quoted from him is the MOR lead's (from `docs/lead/notes/2026-11-29-ground-for-the-money-redraft.md`, "the ground"), to check, or the scribe's, marked so. No verifier reads this file.*
+*The scribe's sessions MO1 and MO2, 30 November 2026. Beside `MIR-money-draft-15.md`, which holds the rules; this file holds the reasoning that left the MIR, where each rule and field of draft 14 went, what the second pass (MO2) changed and why, and seven scenarios walked on draft 15. A record of work and a proposal, the scribe's: nothing in it is decided. Words quoted from Nobody, allegedly, are quoted from `docs/decisions.md`; every reading not quoted from him is the MOR lead's (from `docs/lead/notes/2026-11-29-ground-for-the-money-redraft.md`, "the ground"; `docs/lead/notes/2026-11-30-answers-mo1.md`, "the answers"; `docs/lead/notes/2026-11-30-answers-h3.md`, "H3's answers"), to check, or the scribe's, marked so. No verifier reads this file.*
+
+## 0. What the second pass changed
+
+Each entry: the answer, by its number in the answers (MO1's "What needs a choice", 1 to 14; the task table's two, T1 custody and T2 split) or in H3's answers (H14); what changed, and where; the answer's note. Every answer is the MOR lead's, to check.
+
+| Answer | What changed | The note |
+| --- | --- | --- |
+| 1 | no change: rule 11's last bullet stands, the amount received the one the rail Module's answer states | "As leaned: the amount received is the one the rail Module's answer states." |
+| 2 | rule 14: an invoice end naming a receipt that does not settle its invoice closes it, not settled; scenario 3.5 walked again | "closes the invoice, not settled. The invoice's signer has chosen to close it; the receipt is a record of what came, and settles nothing" |
+| 3 | rule 14: two invoice ends closing one invoice are a fork, shown | "As leaned: a fork, shown." |
+| 4 | rule 13: a receipt answers one invoice at most; one payment answering several is the split cMIP's | "one receipt answers one invoice; one payment answering several is the split cMIP's." |
+| 5 | claim field 5 deleted (table 2.3) | "As leaned: deleted." |
+| 6 | release field 1 deleted (table 2.3) | "As leaned: deleted." |
+| 7 | rule 16: rule 5's third condition does not apply to the refund route; any bound on it the routing cMIP's (task 16) | "the third condition does not apply to the refund route; any bound on it is the routing cMIP's." |
+| 8 | rule 22 deleted (table 2.1); Development holds it (Development rule 14) | "As leaned: deleted; Development holds it." |
+| 9 | no change in the MIR: fresh numbers kept; table 2.4 maps every new rule to the old ones, table 2.1 every old one to the new | "fresh numbers, the companion mapping every old one." |
+| 10 | no change: rule 4's last line as written | "As leaned: as written." |
+| 11 | no change: "shown" kept (rule 4; Dependencies) | "As leaned: "shown"." |
+| 12 | a `text` field, the Text act by act id, on the payee pointer (required) and on the invoice (required where `serves` is absent); the italic after the tables; Dependencies' Text line; listed with `for` and `under` in the open technical parameters, nothing written in the MICS | "a field naming its text, by act id, on the payee pointer and on an invoice with no `serves`, written with the MICS's common fields." |
+| H14 | the same `text` field on the receipt, required where `answers` is absent; scenario 3.2 walked again | "Money adds the same text field to a receipt with no `answers` (with MO1's question 12), by "Every act links to a text"." |
+| 13 | no change in the MIR: the unit by its Text act's id stays; the clash with Development draft 12's unit (a specification of kind 2, by spec hash) is listed for Development's rewrite (the report, "For Development") | "As leaned: Development's rewrite." |
+| 14 | his two lines quoted in section 1, each as the ledger has it | "The next Money pass may quote both." |
+| T1 | task 17, custody, in the task table (the next free number after 16); the custody declaration in the chain key's slot (definitions, its table, rule 2, the open technical parameters); rule 5: the payer's good faith, the core's sentence as the note words it, and which receipt counts after a change of the chain key, the custody cMIP's. What task 17 accepts is not stated (the report, "What needs a choice") | "a task of its own, the next free number in Development's table ... It produces something task 16 does not (which receipt counts after a change of the chain key) ... The payer's good faith stays the core's sentence: a receipt to the entry the receiver's chain showed at payment counts." |
+| T2 | the tasks section: the split is no task of Money's; the split cMIP plugs into K1, the words' task (Agreements draft 26, 5.9.2); Money keeps only the knot (rule 13); K8 is not reused | "no new task ... the split cMIP plugs into K1, the words' task; Money keeps only the knot (rule 13). K8 is not reused." |
 
 ## 1. The reasoning that left the MIR
 
@@ -11,10 +35,13 @@ Each entry: the reasoning, then its source.
 - **An invoice binds nobody.** Owing comes from what the payer agreed to; a client can show what the payer agreed to and what not, by whether the invoice serves an act the payer signed (rule 8). *Source:* the same entry: "Exactly, the obligation sits in the agreement layer."; "I mean someone could adresss me an invoice for 1M USD, I have no reason to pay it if it sits alone"; "True, it can track what I agreed to and what I did not agree to. Nice".
 - **The Terms' price is not the invoice.** An open offer is an agreement offered to unknown parties; Money sees invoices only; how an agreement gives each taker an invoice is Dubsar's investigation, and draft 15 leaves room for it (an invoice made for an agreement, rule 4). *Source:* the same entry, 06:38–07:02: "From a money layer point of view, no it is not the invoice. It is a condition that points to or creates one I believe".
 - **Money does no sums.** An invoice is settled or not settled whole; parts are several invoices; a payment below its invoice settles nothing; a good rail refuses it before money moves. *Source:* "Parts of a debt are several debts" (29 November, 20:29–20:47): "It really means multiple debts masquerading as one"; "Yes, a good rail would simply refuse the transaction."; "I think it is best, the module contributes to it, but so does what happens outside of Mor". Read in his labels of 30 November (the ground's decision 4).
-- **What is paid to someone stays theirs.** Nothing passes inside Money; anything that moves, moves through agreements. *Source:* "The duo, not the trio" (19 November): "Yea, the duo. MOR can still find ways for debt to move around, but via agreements. In money debt to me is mine and only mine". (The ground's decision 9 gives it as "In money, what is mine is mine", the lead's wording; the ledger's is above.)
+- **What is paid to someone stays theirs.** Nothing passes inside Money; anything that moves, moves through agreements. *Source:* "The duo, not the trio" (19 November): "Yea, the duo. MOR can still find ways for debt to move around, but via agreements. In money debt to me is mine and only mine". (The ground now quotes it as the ledger has it, answer 14.)
 - **The two pots, and the user's grammar.** The flow changes with the signing key, the vault with the chain key; what goes where is the user's, by a cMIP: the routing task (rule 3, task 16). *Source:* "The header's lines, one by one" (29 November): "Yes, let’s keep the pots, with their two keys. What goes where is decided by the user. So, that part needs to become grammar for the cMIP that will rule it."
 - **Where a payment lands is the receiver's.** The payer's client works the entry out before paying, from the receiver's declared routing, on push and pull rails alike. *Source:* "Credit and debt: Money forgot credit" (29 November, 21:13–21:14), the MOR lead agreeing with DubWeb; he: "Agreed. Those Dubs are handy, their bias is that they were born on MOR living it".
 - **Giving without being named skips MOR.** The payer reads the receiver's pointer on MOR and pays on the rail, signing nothing; a receipt answering no invoice is shown (rule 13). *Source:* "A credit shows; an unnamed giving skips MOR" (29 November, 21:16–21:21): "The best way to give it without signing: skip MOR, straight to wathever payment rail. Only use MOr to fetch the info for the payment". The ledger's "I think that the credit should show, with nothing attached to it." is read, in his labels of 30 November, as a receipt answering no invoice (the lead's reading, "Invoices and receipts", to check).
+- **Sockets, not solutions.** Money gives the ingredients and the links between them, and a socket where a cMIP plugs in (routing, custody); what is built on them is the cMIPs'. *Source:* "We provide the sockets" (29 November, 21:49): "Remember, we provide the sockets used to build solutions atop." (answer 14).
+- **Every Money act links to a text.** The payee pointer, an invoice that serves nothing and a receipt that answers nothing reach no text through a knot, so each names one, by act id (answer 12, H3's answer 14). *Source:* "Every act links to a text" (27 November, 23:18–23:19): "The link is compulsory, how it is delivered, directly or indirectly may vary"; "Identity and Text need no text link" (29 November, 09:53), read by the lead as applying it to Money's acts.
+- **Custody, a task of its own.** Which receipt counts after a change of the chain key is something the routing task does not produce; the payer who paid the entry the receiver's chain showed at payment has done right, by the core's sentence. *Source:* the answers, "Two for the task table", 1, the lead's, to check; the ground, "What goes".
 - **One receipt, every rail.** *Rails come and go; the core must outlive them. Only the rail's proof differs, checked by its Module's rule.* *Source:* draft 14, "Reasoning", "One receipt, every rail".
 - **Rails are Modules under one payment cMIP, named by the Module.** *If each rail were a cMIP, every agreement would be confined to one rail. The rail Module in the receiver's pointer or vault names its payment cMIP (its field 5), so no Terms and no invoice name one.* *Source:* draft 14, "Rails are Modules under one payment cMIP"; the ground, "The form": "The payment cMIP is named by the rail Module in the receiver's pointer or vault, the Module's specification naming it; no new field."
 - **Honest about fiat.** *Card and bank rails cannot give proofs anyone can check; the answer names the trusted party.* *Source:* draft 14, "Honest about fiat".
@@ -37,28 +64,28 @@ Each entry: draft 14's rule or line; where it went (draft 15's rule, a cMIP for 
 | Rule 1, the pointer that counts | kept: rule 1; "contested" read as **fork** | the ground, "Words" |
 | Rule 2, two keys | kept: rule 2 | the ground, decision 8 |
 | Rule 3, vault limits per unit, fail closed | a cMIP for Dubsar: the routing cMIP (task 16), its parameters; `limit` leaves the vault entry | the ground, "The form" |
-| Rule 4, the payee decides its rails | kept: rules 5 and 6; its collective exception deleted (every collective line); "An agreement names its payment cMIP" replaced by rule 6; its refund paragraph: rule 16; its italic: this companion | the ground, "The form", "What goes" |
+| Rule 4, the payee decides its rails | kept: rules 5 and 6; its collective exception deleted (every collective line); "An agreement names its payment cMIP" replaced by rule 6; its refund paragraph: rule 16, rule 5's third condition not applying to it (answer 7); its italic: this companion | the ground, "The form", "What goes" |
 | Rule 5, undeliverable payments | kept as rule 17's third bullet; how long, and any redirection: Agreements | the ground's test |
-| Rule 6, the owner informed | "No clock": the custody cMIP; "Before signing" and "Spontaneous payers": rule 17; "Debts": deleted | the ground, "What goes" |
+| Rule 6, the owner informed | "No clock": the custody cMIP (task 17); "Before signing" and "Spontaneous payers": rule 17; "Debts": deleted | the ground, "What goes" |
 | Rule 7, signed by the parties | kept: rule 11 (own key; a specification never signs); grant keys: rule 4 (`for` and `under`), Agreements; the collective paragraph: deleted; a revoked grant's receipt: Agreements | the ground, "What goes"; Agreements draft 26, §5.6 |
 | Rule 8, the rail Module's rule | kept: rule 9; "counts toward no purchase and no sale" deleted; "judged both ways": deleted | the ground, "What goes" |
 | Rule 9, a trusted party | kept: rule 10 | |
 | Rule 10, valid only when valid | kept: rule 9, its last sentence | |
-| Rule 11, double entry | kept: rule 11, a claim now a receipt the payer brings in; "the greater amount counts" replaced by the amount the Module's answer states (**listed**); the gift sentence: deleted, read as rule 13; the fresh identity: this companion | the ground, "Receipt"; decision 5 |
-| Rule 12, one payment, one count | kept: rule 11's "One payment, one count"; "Where the rail's answer is not held." (judged both ways): deleted; batches and shares of one payment: the split cMIP (**listed**); one push payment to several holders: Agreements | the ground, "What goes" |
+| Rule 11, double entry | kept: rule 11, a claim now a receipt the payer brings in; "the greater amount counts" replaced by the amount the Module's answer states (answer 1); the gift sentence: deleted, read as rule 13; the fresh identity: this companion | the ground, "Receipt"; decision 5 |
+| Rule 12, one payment, one count | kept: rule 11's "One payment, one count"; "Where the rail's answer is not held." (judged both ways): deleted; batches and shares of one payment: the split cMIP, which plugs into Agreements' K1 (answer 4, T2); one push payment to several holders: Agreements | the ground, "What goes" |
 | Rule 13, a receiver is public | kept: rule 17's italic | |
 | Rule 14, a sender is never required | kept: rule 12 | the ground, "What a receipt carries of the payer" |
 | Rule 15, discharge and the states | deleted; settled or not settled: rule 15; whatever an agreement makes of an invoice: Agreements | the ground, "What goes"; decision 4 |
 | Rule 16, the creditor's release | widened into the invoice end: rule 14; "To forgive part": this companion, as several invoices; a collective creditor: deleted | the ground, "Invoice end" |
-| Rule 17, which pointer a debt is paid to | the walk: the custody cMIP; the refund rail's limit: the routing cMIP; its client conformance on citing the latest pointer: the custody cMIP | the ground, "What goes" |
+| Rule 17, which pointer a debt is paid to | the walk: the custody cMIP (task 17); the refund rail's limit: the routing cMIP (task 16, answer 7); its client conformance on citing the latest pointer: the custody cMIP (task 17) | the ground, "What goes" |
 | Rule 18, the price tag and a purchase | the tag and the purchase version: deleted, the price being Terms' `amount` (Agreements); the rail's kind and what its proof binds: the definitions; a stake transfer: Agreements; the re-uploader's stated cost: Envelopes rule 23, unchanged | decisions 3, 6, 8 |
-| Rule 19, retired | stays retired; draft 15 numbers its rules afresh (**listed**) | |
+| Rule 19, retired | stays retired; draft 15 numbers its rules afresh (answer 9; table 2.4) | |
 | Rule 20, referrals; a Module's use | referrals: deleted; a Module's use: the tasks section (Development rule 15) | decision 8 |
-| Rule 21, payouts net of fees | the split cMIP | DubPay's 4; the ground |
-| Rule 22, no fees for specifications | deleted: Development rule 14 states fees (**listed**) | the ground's test |
+| Rule 21, payouts net of fees | the split cMIP, plugged into Agreements' K1 (T2) | DubPay's 4; the ground |
+| Rule 22, no fees for specifications | deleted: Development holds it (Development rule 14) (answer 8) | the ground's test; the answers, 8 |
 | Rule 23, attention | this companion, section 1 | the ground's test |
 | Rules 24 to 28, routes | an agreement a conversion service offers, under the conversion cMIP (task 7, kept); Money keeps the knot: each hop an invoice and a receipt answering it | the ground, "What goes" |
-| Rule 29, good faith, and the clock declaration | the custody cMIP, named in the chain key's slot; a payer who paid the entry the receiver's chain showed has done right | the ground, "What goes" |
+| Rule 29, good faith, and the clock declaration | the custody cMIP (task 17), named in the chain key's slot by the custody declaration; the payer's good faith: rule 5, the core's sentence | the ground, "What goes"; the answers, T1 |
 
 ### 2.2 Words and other lines
 
@@ -72,7 +99,7 @@ Each entry: draft 14's rule or line; where it went (draft 15's rule, a cMIP for 
 | Definitions: hop; route; conversion service; first payer | the conversion cMIP |
 | Definitions: settlement receipt; payment claim | the receipt |
 | Definitions: verification answer | the rail's four words |
-| Definitions: batch | the split cMIP (**listed**) |
+| Definitions: batch | the split cMIP (answer 4, T2) |
 | Definitions: obligation | the invoice, turned round: signed by the one asking to be paid |
 | Definitions: discharge | deleted |
 | Definitions: creditor's release | the invoice end |
@@ -94,7 +121,7 @@ Each entry: draft 14's rule or line; where it went (draft 15's rule, a cMIP for 
 | Payee pointer 0, 1, 2, 3 | kept: `payee`, `version`, `previous`, `rails` |
 | Vault entry: unit, rail-module, source | kept |
 | Vault entry: limit | the routing cMIP's parameters |
-| The clock (declaration kind 1) | the custody cMIP |
+| The clock (declaration kind 1) | the custody cMIP (task 17); its declaration the custody declaration |
 | Obligation 0, debtor | deleted: the invoice is signed by the payee; the payer, optional, in `to` |
 | Obligation 1, creditor | `payee` |
 | Obligation 2, amount | `amount` |
@@ -105,20 +132,46 @@ Each entry: draft 14's rule or line; where it went (draft 15's rule, a cMIP for 
 | Receipt 3, payee | `paid`, the entry paid, whose pointer names the payee |
 | Receipt 5, fulfils | `answers`, an invoice only; every other act it could name: deleted, or Agreements |
 | Receipt 6, previous hop; 7, forward | the conversion cMIP |
-| Receipt 8, batch | the split cMIP (**listed**) |
+| Receipt 8, batch | the split cMIP (answer 4, T2) |
 | Receipt 9, purchase | deleted |
 | Claim 0, 1, 3 | the receipt's `rail`, `proof`, `amount` |
 | Claim 2, payee | `paid` |
 | Claim 4, fulfils | `answers` |
-| Claim 5, the receipt it disagrees with | not carried (**listed**) |
+| Claim 5, the receipt it disagrees with | deleted (answer 5): one payment, one count (rule 11) finds the disagreement |
 | Claim 6, referral | deleted |
 | Claim 7, refund rail | `refund route` |
-| Claim key 8, reserved | not carried; keys are the encoding's (**listed**) |
+| Claim key 8, reserved | not carried; keys are the encoding's (for the codemeister; not among the fourteen) |
 | Claim 9, purchase | deleted |
 | Claim 10, previous hop | the conversion cMIP |
 | Release 0, the obligation | `closes` |
-| Release 1, what the creditor took instead | not carried; a deal for it is an agreement (**listed**) |
+| Release 1, what the creditor took instead | deleted (answer 6): an agreement for it names the invoice end |
 | Price tag 0 to 5 | deleted |
+
+Fields draft 15 adds (none of draft 14's): the payee pointer's `text`, the invoice's `to`, `serves` (from obligation 4) and `text`, the receipt's `paid` and `text`, the invoice end's `settled by`, the routing declaration's `routing`, the custody declaration's `custody`, and `for` and `under` on the four acts.
+
+### 2.4 The rules of draft 15, by the rules of draft 14
+
+Draft 15 numbers its rules afresh (answer 9). Each of its rules, with the draft 14 rules it takes from; table 2.1 gives every draft 14 rule its place.
+
+| Draft 15 | From draft 14 |
+| --- | --- |
+| Rule 1, the pointer that counts | rule 1 |
+| Rule 2, the two pots change with different keys | rule 2 |
+| Rule 3, which pot: the receiver's to say | rule 3 (what stays: where a payment lands); its limits, the routing cMIP |
+| Rule 4, for an agreement | rule 7 (grant keys) |
+| Rule 5, the payee accepts its rails | rule 4; rule 29 (the payer's good faith, T1) |
+| Rule 6, the payment cMIP is the rail Module's | rule 4 |
+| Rule 7, who signs an invoice | none: the obligation's definition, turned round |
+| Rule 8, an invoice binds nobody | none: "Invoices and receipts" (the ground's decision 2) |
+| Rule 9, checked by the rail Module's rule | rules 8 and 10 |
+| Rule 10, a trusted party, named | rule 9 |
+| Rule 11, who brings a receipt in | rules 7, 11 and 12 |
+| Rule 12, what a receipt carries of the payer | rule 14 |
+| Rule 13, a payment names what it answers | rule 11 (its gift sentence); receipt field 5 |
+| Rule 14, who closes an invoice | rule 16 |
+| Rule 15, settled or not settled | rule 15, replaced |
+| Rule 16, the refund route | rule 4 (its refund paragraph); claim key 7 |
+| Rule 17, client conformance | rules 5, 6 and 13 |
 
 ## 3. Scenarios walked on draft 15
 
@@ -128,7 +181,7 @@ Ids are letters in brackets; no hash, key or address. The header lines are the h
 
 Ana sells Ben a file under Terms [T] with `amount` 5000 sat; Ben assents [S].
 
-- **Statements.** Ana signs the invoice [I]: `payee` Ana, `amount` 5000 sat, `to` Ben, `serves` [S]. Ben pays on Lightning, the request carrying [I]. Ana brings in receipt [R]: `rail` the Lightning Module, `proof`, `amount` 5000 sat, `paid` Ana's flow pointer [P] and its rail, `answers` [I]. Ana signs the invoice end [E]: `closes` [I], `settled by` [R].
+- **Statements.** Ana signs the invoice [I]: `payee` Ana, `amount` 5000 sat, `to` Ben, `serves` [S]. Ben pays on Lightning, the request carrying [I]. Ana brings in receipt [R]: `rail` the Lightning Module, `proof`, `amount` 5000 sat, `paid` Ana's flow pointer [P] (whose `text` names a Text act [X]) and its rail, `answers` [I]. Ana signs the invoice end [E]: `closes` [I], `settled by` [R].
 - **Rules.** Rule 7 (Ana signs [I]); rule 3 (no routing declared: the flow); rules 5 and 6 (the Module is the one [P] names; its field 5 names the payment cMIP); rule 9 (valid, 5000 sat moved); rule 13 ([R] names [I], [I] names [S], so the payment names the Terms it read); rule 15: settled, as shown.
 - **What a client shows.** On [I]: M1 `receiver` Ana's `mid`; A6 `amount` 5000 and the unit's `mspec`; C4 `text` through [S] (header to add: `serves` as [I]'s route); Ben's client, by rule 8, shows [I] serves [S], an act Ben signed. On [R]: A6 5000; M1 from `paid` (header to add); C5 `chain` [I] (header to add: `answers`). On [E]: C5 [I] and [R] (header to add: `closes`, `settled by`).
 
@@ -136,9 +189,9 @@ Ana sells Ben a file under Terms [T] with `amount` 5000 sat; Ben assents [S].
 
 Cy sends 2000 sat on-chain to the address Dee's vault entry gives.
 
-- **Statements.** Cy brings in receipt [R]: `rail` the on-chain Module, `proof`, `amount` 2000 sat, `paid` Dee's vault declaration and entry. No `answers`.
-- **Rules.** Rule 3 (Dee's routing cMIP gave the vault entry; Cy's client worked it out before paying); rule 5; rule 9; rule 11 (Cy's receipt alone shows the money arrived, Dee having brought in none); rule 12 (the on-chain proof shows its inputs: the rail's stated cost, said in its Module's specification); rule 13: shown, answering nothing.
-- **What a client shows.** A6 2000; M1 Dee, from `paid` (header to add); no C5 line. No line says what it was for: nothing in the bytes says. Had Cy wished not to be named, Cy would have read Dee's pointer and paid, bringing nothing in.
+- **Statements.** Cy brings in receipt [R]: `rail` the on-chain Module, `proof`, `amount` 2000 sat, `paid` Dee's vault declaration and entry, `text` a Text act [X] of Cy's choosing. No `answers`.
+- **Rules.** Rule 3 (Dee's routing cMIP gave the vault entry; Cy's client worked it out before paying); rule 5 (the entry Dee's chain showed at payment); rule 9; rule 11 (Cy's receipt alone shows the money arrived, Dee having brought in none); rule 12 (the on-chain proof shows its inputs: the rail's stated cost, said in its Module's specification); rule 13: shown, answering nothing. With no `answers`, `text` is required (the receipt's table; H3's answer 14): without it [R] is not a Money act. Its text is found there, directly, the one route a receipt answering nothing has.
+- **What a client shows.** A6 2000; M1 Dee, from `paid` (header to add); C4 `text` [X], from the receipt's own `text` (header to add: `text` as [R]'s route); no C5 line. No line says what it was for beyond what [X] says: Money reads nothing in it. Had Cy wished not to be named, Cy would have read Dee's pointer and paid, bringing nothing in.
 
 ### 3.3 An invoice closed without a transaction
 
@@ -161,8 +214,8 @@ Ben owes Ana 9000 sat in three months under Terms [T] whose words say so.
 Invoice [I] for 5000 sat; Ben pays 3000 on a push rail, which does not refuse it.
 
 - **Statements.** Ben brings in receipt [R]: `amount` 3000, `answers` [I]. Ana signs [E], `closes` [I], `settled by` [R].
-- **Rules.** Rule 9 (the Module's answer states 3000 moved); rule 15: [R] does not meet 5000, so [I] is not settled, though [E] names [R]. Whether [E] still closes [I] is **listed** (the report, "What needs a choice"). What the parties do next is the agreement's.
-- **What a client shows.** A6 5000 on [I] and 3000 on [R], side by side: the mismatch is the client's call.
+- **Rules.** Rule 9 (the Module's answer states 3000 moved); rule 11 (the amount received is the one the Module's answer states, answer 1); rule 14 (Ana is [I]'s signer: [E] closes [I] whatever receipt it names, answer 2); rule 15: [R] does not meet 5000, so [I] is closed, not settled, though [E] names [R]. [R] stays a record of what came and settles nothing. What the parties do next is the agreement's: a new invoice for the 2000, or anything its words say.
+- **What a client shows.** A6 5000 on [I] and 3000 on [R], side by side: the mismatch is the client's call. On [E]: C5 [I] and [R] (header to add: `closes`, `settled by`); [I] shown closed, not settled. Nothing says "short" or "partly paid": Money does no sums.
 
 ### 3.6 A payout, an invoice of its own, for an agreement
 
@@ -174,12 +227,12 @@ A film's agreement [F] receives at its own pointer [PF], made for it (rule 4); i
 
 ### 3.7 An invoice for 1M addressed to someone who agreed to nothing
 
-Zed signs invoice [I] for 1,000,000 USD, `to` Ben, no `serves`.
+Zed signs invoice [I] for 1,000,000 USD, `to` Ben, no `serves`, `text` a Text act [X] (required with no `serves`, answer 12).
 
 - **Statements.** [I] alone.
 - **Rules.** Rule 7 (valid: Zed is its payee and signer); rule 8: it binds nobody; nothing in Money makes Ben owe it.
-- **What a client shows.** Ben's client, by rule 8, shows [I] serves nothing Ben signed. A6 1000000 and the unit's `mspec`; M1 Zed. No line says "owed". In his words: "I have no reason to pay it if it sits alone".
+- **What a client shows.** Ben's client, by rule 8, shows [I] serves nothing Ben signed. A6 1000000 and the unit's `mspec`; M1 Zed; C4 `text` [X] (header to add: `text` as [I]'s route). No line says "owed". In his words: "I have no reason to pay it if it sits alone".
 
 ## 4. Not in this pass
 
-The MICS's common fields; Development's task table and its unit as a Text act; the custody, routing, split and conversion cMIPs (Dubsar); the freeze test suite's Money steps; Dubsar's investigation of how an agreement gives each taker an invoice. As the ground says.
+The MICS's common fields (`for`, `under` and now `text`); Development's task table (routing 16, custody 17) and its unit as a Text act; the custody, routing, split and conversion cMIPs (Dubsar); the freeze test suite's Money steps; Dubsar's investigation of how an agreement gives each taker an invoice. As the ground says.
