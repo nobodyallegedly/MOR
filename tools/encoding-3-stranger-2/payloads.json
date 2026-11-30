@@ -1,0 +1,150 @@
+{
+  "source": "docs/agreements-from-scratch/encoding-3.md at commit df056f6d (branch claude/draft-26-outline-vbtvu7); Identity draft 16, Part three, 'Encoding and conventions' for deterministic CBOR",
+  "fingerprints": "each H(x) is the SHA-256 of the ASCII label x; test data",
+  "labels": {
+    "H(test:ana)": "3d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e132",
+    "H(test:ben)": "fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a3",
+    "H(test:words-1)": "a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355",
+    "H(test:cmip-k1)": "b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47d",
+    "H(test:cmip-k9)": "2fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664a",
+    "H(test:keeper-1)": "dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea",
+    "H(test:keeper-2)": "92ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a",
+    "H(test:root-a)": "ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+    "H(test:root-b)": "875fe935d4c2ff44531166abf9d1eea848a54f6f21f1cfbba7aad634f66012d5",
+    "H(test:unit-1)": "01d6460e7ccbd92d683ea2b6aa8b5581785ea6ec317a10afa67f1382ea218787",
+    "H(test:terms-1)": "c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d5",
+    "H(test:operator-1)": "a0698a309e9a1e308f14ddceebe37e9348c4606dd072ed5287778345a2943ac6"
+  },
+  "examples": [
+    {
+      "id": "Y1",
+      "what": "A first Terms act: parties ana and ben (signers), author ana, body words-1 read by cmip-k1, keepers keeper-2 then keeper-1 (sorted), keepers' socket cmip-k9, no previous.",
+      "act": "Terms (type 0)",
+      "diagnostic": "{2: [[0, H(test:ana)], [0, H(test:ben)]], 3: [0], 4: [H(test:words-1), [H(test:cmip-k1), null]], 8: [H(test:keeper-2), H(test:keeper-1)], 19: [], 20: [H(test:cmip-k9), null]}",
+      "hex": "a60282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "answer": "passing",
+      "rule": null,
+      "note": "The keeper list is a set: E18 sorts it by the bytes of the encodings, whatever order the writer gave. Both sockets carry null as parameters (E7)."
+    },
+    {
+      "id": "Y2-a",
+      "what": "Y1 without the keepers (key 8 removed), the keepers' socket (key 20) kept.",
+      "act": "Terms (type 0)",
+      "diagnostic": "{2: [[0, H(test:ana)], [0, H(test:ben)]], 3: [0], 4: [H(test:words-1), [H(test:cmip-k1), null]], 19: [], 20: [H(test:cmip-k9), null]}",
+      "hex": "a50282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df61380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "answer": "rejected",
+      "rule": "E19",
+      "note": "Key 20 without key 8 is rejected under E19 (section 4, key 20; E19's fourth bullet)."
+    },
+    {
+      "id": "Y2-b",
+      "what": "Y1 without the keepers and without the keepers' socket (keys 8 and 20 removed).",
+      "act": "Terms (type 0)",
+      "diagnostic": "{2: [[0, H(test:ana)], [0, H(test:ben)]], 3: [0], 4: [H(test:words-1), [H(test:cmip-k1), null]], 19: []}",
+      "hex": "a40282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df61380",
+      "answer": "passing",
+      "rule": null,
+      "note": "No keeper is written as the field left out (E18: absent means none)."
+    },
+    {
+      "id": "Y3",
+      "what": "Y1 without the keepers' socket, with a closing pointer naming root-b then root-a (sorted).",
+      "act": "Terms (type 0)",
+      "diagnostic": "{2: [[0, H(test:ana)], [0, H(test:ben)]], 3: [0], 4: [H(test:words-1), [H(test:cmip-k1), null]], 8: [H(test:keeper-2), H(test:keeper-1)], 19: [], 21: [H(test:root-b), H(test:root-a)]}",
+      "hex": "a60282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea138015825820875fe935d4c2ff44531166abf9d1eea848a54f6f21f1cfbba7aad634f66012d55820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+      "answer": "passing",
+      "rule": null,
+      "note": "closing_pointer (key 21) is a set, sorted by the bytes of the encodings (E18)."
+    },
+    {
+      "id": "Y4",
+      "what": "Y1 without the keepers' socket, with a price: unit unit-1, value 1500.",
+      "act": "Terms (type 0)",
+      "diagnostic": "{2: [[0, H(test:ana)], [0, H(test:ben)]], 3: [0], 4: [H(test:words-1), [H(test:cmip-k1), null]], 8: [H(test:keeper-2), H(test:keeper-1)], 19: [], 22: [H(test:unit-1), 1500]}",
+      "hex": "a60282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea13801682582001d6460e7ccbd92d683ea2b6aa8b5581785ea6ec317a10afa67f1382ea2187871905dc",
+      "answer": "passing",
+      "rule": null,
+      "note": "amount (key 22) = [unit, value], Money draft 15's form as section 4 gives it."
+    },
+    {
+      "id": "Y5",
+      "what": "An assent by ben within Terms terms-1, filling the role at position 1, no previous.",
+      "act": "Statement (type 1)",
+      "diagnostic": "{1: H(test:terms-1), 2: 0, 6: [], 12: 1}",
+      "hex": "a4015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d5020006800c01",
+      "answer": "passing",
+      "rule": null,
+      "note": "Alone, it passes. Whether position 1 is a role is the K5 cMIP's (section 5, key 12). Checked beside held acts, E27 gives a note (5.2.4, unchecked) where terms-1 is not held."
+    },
+    {
+      "id": "Y6-a",
+      "what": "Y5 as a counter signature (kind 1), the role field (key 12) kept.",
+      "act": "Statement (type 1)",
+      "diagnostic": "{1: H(test:terms-1), 2: 1, 6: [], 12: 1}",
+      "hex": "a4015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d5020106800c01",
+      "answer": "rejected",
+      "rule": "E20",
+      "note": "Key 12 is written only in an assent; in any other kind the act is rejected under E20."
+    },
+    {
+      "id": "Y6-b",
+      "what": "Y5 as a counter signature (kind 1), the role field dropped.",
+      "act": "Statement (type 1)",
+      "diagnostic": "{1: H(test:terms-1), 2: 1, 6: []}",
+      "hex": "a3015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d502010680",
+      "answer": "passing",
+      "rule": null,
+      "note": "The one way a counter signature can be written under encoding 3."
+    },
+    {
+      "id": "Y7",
+      "what": "Y3 with relies_on naming root-a, which closing_pointer also names.",
+      "act": "Terms (type 0)",
+      "diagnostic": "{2: [[0, H(test:ana)], [0, H(test:ben)]], 3: [0], 4: [H(test:words-1), [H(test:cmip-k1), null]], 5: [H(test:root-a)], 8: [H(test:keeper-2), H(test:keeper-1)], 19: [], 21: [H(test:root-b), H(test:root-a)]}",
+      "hex": "a70282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df605815820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e10882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea138015825820875fe935d4c2ff44531166abf9d1eea848a54f6f21f1cfbba7aad634f66012d55820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+      "answer": "rejected",
+      "rule": "E18",
+      "note": "One root in both closing_pointer (key 21) and relies_on (key 5) is rejected under E18, 'Closed and relied on'."
+    },
+    {
+      "id": "Y8-a",
+      "what": "Y1 whose two keepers are two relays run by one operator, operator-1: the stand-in identifier (the operator's identity hash) written twice.",
+      "act": "Terms (type 0)",
+      "diagnostic": "{2: [[0, H(test:ana)], [0, H(test:ben)]], 3: [0], 4: [H(test:words-1), [H(test:cmip-k1), null]], 8: [H(test:operator-1), H(test:operator-1)], 19: [], 20: [H(test:cmip-k9), null]}",
+      "hex": "a60282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df608825820a0698a309e9a1e308f14ddceebe37e9348c4606dd072ed5287778345a2943ac65820a0698a309e9a1e308f14ddceebe37e9348c4606dd072ed5287778345a2943ac61380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "answer": "rejected",
+      "rule": "E18",
+      "note": "E6's stand-in gives both relays the same 32 bytes; the same identifier twice is rejected under E18."
+    },
+    {
+      "id": "Y8-b",
+      "what": "Y1 whose two keepers are two relays run by one operator, written the one way the bytes allow: the stand-in identifier once.",
+      "act": "Terms (type 0)",
+      "diagnostic": "{2: [[0, H(test:ana)], [0, H(test:ben)]], 3: [0], 4: [H(test:words-1), [H(test:cmip-k1), null]], 8: [H(test:operator-1)], 19: [], 20: [H(test:cmip-k9), null]}",
+      "hex": "a60282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df608815820a0698a309e9a1e308f14ddceebe37e9348c4606dd072ed5287778345a2943ac61380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "answer": "passing",
+      "rule": null,
+      "note": "Passes, but names one keeper, not two: the bytes cannot say what Y8 asks."
+    },
+    {
+      "id": "Y9-a",
+      "what": "Y1 with a receiver, ben, written as a bare identity hash in the retired key 10.",
+      "act": "Terms (type 0)",
+      "diagnostic": "{2: [[0, H(test:ana)], [0, H(test:ben)]], 3: [0], 4: [H(test:words-1), [H(test:cmip-k1), null]], 8: [H(test:keeper-2), H(test:keeper-1)], 10: H(test:ben), 19: [], 20: [H(test:cmip-k9), null]}",
+      "hex": "a70282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea0a5820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a31380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "answer": "rejected",
+      "rule": "E4",
+      "note": "Terms key 10 (receiver) is retired, never given again under SPEC_DRAFT_26: any act carrying it is rejected (E4)."
+    },
+    {
+      "id": "Y9-b",
+      "what": "Y1 with a receiver, ben, written in the retired E12's form [0, position] (ben at position 1) in key 10.",
+      "act": "Terms (type 0)",
+      "diagnostic": "{2: [[0, H(test:ana)], [0, H(test:ben)]], 3: [0], 4: [H(test:words-1), [H(test:cmip-k1), null]], 8: [H(test:keeper-2), H(test:keeper-1)], 10: [0, 1], 19: [], 20: [H(test:cmip-k9), null]}",
+      "hex": "a70282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea0a8200011380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "answer": "rejected",
+      "rule": "E4",
+      "note": "Same answer as Y9-a: the key is retired, whatever its value."
+    }
+  ]
+}
