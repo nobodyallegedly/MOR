@@ -139,7 +139,7 @@ Declared in the declarations slot (Identity rule 31), so only the chain key chan
 
 An act of Money that has a field these tables do not give, lacks a required field, or holds in a field another kind of value than its own, is not a Money act.
 
-*Every Money act links to a text, directly or through its knots: the payee pointer by `text`; an invoice through the act it `serves`, or by `text` where it serves none; a receipt through the invoice it `answers`, or by `text` where it answers none; an invoice end through the invoice it `closes`.*
+*Every Money act links to a text, directly or through the acts it names: the payee pointer by `text`; an invoice through the act it `serves`, or by `text` where it serves none; a receipt through the invoice it `answers`, or by `text` where it answers none; an invoice end through the invoice it `closes`.*
 
 ## Validity rules
 
@@ -230,7 +230,7 @@ A receipt carries what proves the money arrived, as its rail Module's specificat
 
 A receipt that answers an invoice names it in `answers`; through that invoice it names the act the invoice serves. That is how a payment names the Terms it read: the receipt names the invoice, the invoice names the Terms or assent. A receipt that answers no invoice is shown, answering nothing.
 
-A receipt answers one invoice at most. One payment answering several invoices is the split cMIP's, by its own rules: that cMIP plugs into Agreements' task K1, the words' task, and Money keeps only this knot.
+A receipt answers one invoice at most. One payment answering several invoices is the split cMIP's, by its own rules: that cMIP plugs into Agreements' task K1, the words' task, and Money keeps only the receipt naming its invoice.
 
 ### The invoice end, and settled or not
 
@@ -240,7 +240,7 @@ An invoice end is signed by the invoice's signer; or, for the agreement the invo
 
 Whether its signer may close the invoice without a transaction is the agreement's condition, read above Money; Money checks only who signed.
 
-An invoice end closes its invoice whatever receipt it names: where that receipt does not settle it (rule 15), the invoice is closed, not settled. Two invoice ends that close one invoice are a **fork**, shown.
+An invoice end closes its invoice whatever receipt it names: where that receipt does not settle it (rule 15), the invoice is closed, not settled. Two invoice ends that close one invoice are a **fork**, two acts naming the same predecessor in `closes`, shown.
 
 #### Rule 15. Settled or not settled
 
@@ -264,7 +264,7 @@ A receipt the payer brings in MAY name a `refund route`: where money owed back o
 
 - **Before signing.** The payee's client SHOULD warn before its user signs an invoice in a unit that no rail of its pointer and no entry of its vault carries: nobody could pay it.
 - **Nowhere to pay.** A payer's wallet that finds nowhere to pay under rules 3 and 5 SHOULD send the payee an ordinary message to its inbox route (Identity; Envelopes), saying what it tried to pay, in which unit, and why it could not. The message is a text act like any other: it is no Money act.
-- **An invoice that cannot be paid** stays not settled until its signer gives a rail that carries its unit, or closes it.
+- **An invoice that cannot be paid** stays not settled; its signer may give a rail that carries its unit, or close it, not settled (rule 14).
 
 *A receiver's identity is always public: a payee pointer is public. Who may see its receipts is its choice, from counterparties only, the default, to public; public views SHOULD aggregate. A payer's own receipt, made public, is the payer's own choice of disclosure.*
 
@@ -281,7 +281,7 @@ Each rail Module defines its rail's address and vault-source formats, how a fres
 
 The evidence that a rail Module carried a payment is a receipt naming it in `rail`, signed by a party (Development rule 15).
 
-**The split is no task of Money's.** The split cMIP plugs into Agreements' task K1, the words' task (Agreements, 5.9.2: "Anything more (a split, a price per unit, payouts) is in the words and the cMIPs"); Money keeps only the knot (rule 13). K8 is not reused.
+**The split is no task of Money's.** The split cMIP plugs into Agreements' task K1, the words' task (Agreements, 5.9.2: "Anything more (a split, a price per unit, payouts) is in the words and the cMIPs"); Money keeps only the receipt naming its invoice (rule 13). K8 is not reused.
 
 ## Open technical parameters
 
