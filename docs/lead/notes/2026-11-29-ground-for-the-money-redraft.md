@@ -4,7 +4,7 @@
 
 ## The measure
 
-His, 29 November, 13:57: "Recenter it. It is more honest about money is, then the mechanism of debt is leveraged to build all the things money used to do." His, 30 November: "all we have are invoices and receipts, invoices can then be marked as settled or not" and "the same as before, but with better labels". And, the night before: "Remember, we provide the sockets used to build solutions atop." Every sentence of draft 14 is tested on one question: does an invoice, a receipt or an invoice end need this? If not, it is a cMIP's, Agreements', the companion's, or gone. "ingrdients for cMIPs that is it".
+His, 29 November, 13:57: "Recenter it. It is more honest about money is, then the mechanism of debt is leveraged to build all the things money used to do." His, 30 November: "all we have are invoices and receipts, invoices can then be marked as settled or not" and "the same as before, but with better labels". And, the night before (ledger, "We provide the sockets", recorded 30 November, pull request 508): "Remember, we provide the sockets used to build solutions atop." Every sentence of draft 14 is tested on one question: does an invoice, a receipt or an invoice end need this? If not, it is a cMIP's, Agreements', the companion's, or gone. "ingrdients for cMIPs that is it".
 
 ## His decisions to write (the ledger)
 
@@ -16,7 +16,7 @@ His, 29 November, 13:57: "Recenter it. It is more honest about money is, then th
 6. **Terms carry the price, in Money's terms** (29 November): "Of course the agreement act that needs money, will point to money sockets and use money terms".
 7. **`receiver` and Control move to Money; what connects them stays** (29 November): the payment names the Terms it read, kept as a rule.
 8. **The header's lines, one by one** (29 November): no referral field; no purchase version; the two pots stay, each changed by its own key, "What goes where is decided by the user. So, that part needs to become grammar for the cMIP that will rule it."
-9. **In money, what is mine is mine** (19 November, "The duo, not the trio"): nothing passes to someone new inside Money; anything that moves, moves through agreements.
+9. **"In money debt to me is mine and only mine"** (19 November, "The duo, not the trio"): nothing passes to someone new inside Money; "MOR can still find ways for debt to move around, but via agreements."
 10. **The ideas that left the core live on as cMIPs** (19 November): what leaves Money is drafted by Dubsar.
 
 The ledger's earlier Money entries ("What defines Money", "One Ended, pointing at what ended it", "Credit and debt", "A credit shows") stand as the steps that led here; their debt, Owed, Credit and Ended are read as the invoice, the receipt and the invoice end. Where one rested on the debtor's signature opening a debt in Money, that signature is now the payer's assent in the agreement layer.
