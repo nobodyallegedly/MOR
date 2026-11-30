@@ -74,13 +74,13 @@ const fn h32(s: &str) -> Hash {
 }
 
 /// Draft 26's spec hash (encoding 3, E2): `Spec::mir_file_hash` of
-/// `docs/agreements-from-scratch/draft-26.md`, as the scribe's session P7
-/// left it on branch `claude/draft-26-outline-vbtvu7` (commit b58e417; 436
-/// lines, 158,140 bytes; plain sha256 `afadb7d5…4307`). The value encoding
-/// 3, E2, gives. Taken by the codemeister, to check: encoding 3, section 11,
-/// item 12 (`SPEC_DRAFT_26` computed from the file, with a test). If the file
-/// changes again: change it here, and write the vectors again.
-pub const SPEC_DRAFT_26: Hash = h32("eb8bfb8735a73517f44679d532098bb9779d0e1cc2092a0d3472f5ff223b6fcc");
+/// `docs/agreements-from-scratch/draft-26.md`, as the scribe's session P16
+/// left it on branch `claude/draft-26-outline-vbtvu7` (copied from commit
+/// df056f6d, after the form pass and the MOR lead's answers to P15; 310
+/// lines, 75,326 bytes; plain sha256 `62bf3960…311a`). The value encoding
+/// 3's E2 gives at df056f6d. If the file changes again: change it here, and
+/// write the vectors again.
+pub const SPEC_DRAFT_26: Hash = h32("ef76c34a58d64a03619487879ed1da6a264c71dc419bf1d832983a5aa478928e");
 
 /// The file [`SPEC_DRAFT_26`] is the hash of, from the repository root.
 pub const DRAFT_26_FILE: &str = "docs/agreements-from-scratch/draft-26.md";
