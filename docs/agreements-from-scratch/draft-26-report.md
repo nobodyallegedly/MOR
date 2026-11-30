@@ -1,10 +1,57 @@
-# Agreements, draft 26: the report, after the form pass (P15) and P16
+# Agreements, draft 26: the report, after the form pass (P15), P16 and P17
 
 *The scribe's session P15, the form pass on Agreements, 29 November 2026, to the MOR lead and Nobody, allegedly. A record of work, not a decision: nothing in it is chosen. Marks as before: TRACED, COUNTED (by the scribe's check script, outside the repository), INFERRED. Draft 26 is not merged and not LATEST; draft 25, encoding 2, `spec/README.md` and the header section (pull request 433) are untouched. The report as P14 left it is kept below, under "Before the form pass", its headings one level down.*
 
 **His warning** (28 November, 14:06): "This version of agreements is not to be used bare. Big warning needs to be placed on it." "If agreements it’s always a cMIP" **The wish** (26 November, 16:46): "We need to change the current wish to updating the core after the findings"
 
 **The measure** (his 15:41, "Obligations end, agreements dissolve"): "simple rulebook becomes complicated if cMIP ends up in it. it's all so simple... ingrdients for cMIPs that is it". And: "please, use my language, it was precise for a reason, to avoid falling in traps..."
+
+## What P17 changed
+
+*The scribe's session P17, 30 November 2026, short, to the MOR lead and Nobody, allegedly. A record of work, not a decision. The MOR lead's answers to P16's five (`docs/lead/notes/2026-11-30-answers-p15.md`, its section "P16's five", pull request 507) and to the impact sheet's 2, 5, 19 and 22 (`docs/lead/notes/2026-11-30-answers-impact-sheet.md`, pull request 514), both on main, by the numbers of section 4 of `docs/code/impact-form-pass.md` (branch `claude/agreements-impact-sheet-4czo79`, pull request 512) and the rows of its part C's table 27; every line the lead's, to check, for him to overrule. His words answer 5 rests on, quoted from `docs/decisions.md` on main: "an agreement either exists or not. dissolved, not dissolved." ("Obligations end, agreements dissolve", 29 November). On the branch at df056f6d, the merge of the codemeister's bytes (pull request 516). Draft 26 is still not merged and not LATEST; nothing below is chosen by the scribe.*
+
+| # | The lead's answer, in short | Where, or kept |
+|---|---|---|
+| P16's 1 | 5.6.4 points to 5.5.3's **Where a dissolution stands**; 5.12.3 and 5.13.4 stay | written: 5.6.4 ("…and not if it was made after, the dissolution standing where 5.5.3 says (**Where a dissolution stands**)"); 5.12.3 and 5.13.4 kept |
+| P16's 2 | "that clock's layer's": a clock is named by its layer's identifier (5.8.5) | written: 5.5.5 ("where it cannot, that clock's layer's to answer") |
+| P16's 3 | nothing written: two resolves by different signers continuing different tips are neither kind of fork; the resolving power's cMIP says which it accepts | kept as written |
+| P16's 4 | as written | kept as written (§4.2 `powers`, "its holder") |
+| P16's 5 | both, his pair | written: §3.6, **Answers** ("of an agreement, dissolved or not dissolved (§3.3), where 5.5.3 gives it") |
+| Sheet's 2 | `role` on a Statement of another kind than `assent` rejected (E20); the keepers' socket without `keeper` rejected (E19); both in §4.1's table's parenthesis | written: §4.1's table, first row, in its two parentheses |
+| Sheet's 5 | one root in both `closing_pointer` and `relies_on` of the same Terms rejected under E18; in the table | written: §4.1's table, first row ("(encoding 3, E18)", beside the empty keeper list) |
+| Sheet's 19 | E24 quoting 5.1.2 as it now reads | written: encoding 3, E24's note (row j) |
+| Row a | encoding 3's sentence on the header's A1 | written: encoding 3, section 11, item 23 ("shows no sort and no `what` since P13 (pull request 433)") |
+| Row h | 5.5.6 in draft 26's numbering note | written: §1, **Numbering** |
+| Row i | the keepers' socket in case 2's list | written: §4.4, case 2 ("…in the order of `powers`, and of the keepers' socket, not named by fingerprint") |
+| Row j | E24 quoting 5.1.2 as it now reads; the keys that must match as the codemeister wrote them; the note on keys 0 and 7 brought to where they stand | written: E24's note quotes 5.1.2 and reads keys 0 and 7 "retired (section 2)"; its list of keys untouched |
+| Row k | encoding 3's case numbers | written: section 4, item 5 ("Case 7, 5.8.4"); the line on case 7 ("Envelopes' rules for Terms that name an envelope are Envelopes'…"); section 9's step 7.6 gone, its number kept as step 7.3's is; brought along, mechanical: section 10, item 23 ("are Envelopes'", where it said "are case 7") |
+| Row a, the letter [w] | the header companion's "[w] a spot's `what`" goes | listed: the header's, touched nowhere here |
+| Row b | encoding 3's key 10 and Statement key 0 (retired by the codemeister's bytes); header M1 | listed: M1 the header's; the bytes the codemeister's, already retired |
+| Row c | Envelopes rule 20's "role share (Agreements)" | listed: Envelopes', at its rewrite |
+| Rows d to g | the suite's 5.5.6, 3.9am, 1.9i and its missing steps | listed: the suite's (v39) |
+
+*Counts* (COUNTED): written 11 rows (P16's 1, 2 and 5; the sheet's 2, 5 and 19; rows a, h, i, j and k), the sheet's 19 and row j being one edit, E24's note; kept as written 2 (P16's 3 and 4); listed for another owner 4 (the letter [w], row b, row c, rows d to g). Brought along, mechanical, beside them: E20's quotation of §4.1's table, matched; section 10, item 23. Encoding 3: head line, E2, the two mechanical lines, the four of the scribe's rows and a P17 record; no byte, key or E-rule. The companion: its head (P17's entry and both hashes); no other quotation of a rule P17 touched was in P17's words before, but records of earlier drafts, each labelled with its draft.
+
+**Listed, nothing changed** (each for its owner):
+- *For the codemeister:* encoding 3's section 4 opens "cases 2 to 5 and 8; cases 6 and 7, and the second part of case 2, need other acts", against its item 5 now case 7; and section 9's step 7 gives no line for case 8 (5.8.6). Each needs a choice: which case the checker gives.
+- *For the codemeister:* the code's `SPEC_DRAFT_26` constant (`core/examples/support/agreements_26.rs`) is `04bae25c…` on `claude/verifier-3` and `eb8bfb87…` on `claude/draft-26-vectors-encoding-3-mlnijn`, neither P17's; this branch holds no such constant. Code untouched.
+- *For the MOR lead, to check:* "the keepers' socket" is new to draft 26's text (§4.1, §4.4 case 2); §4.2 `keeper` calls it "a socket (task K9)" beside the keepers, and defines no name for it.
+
+**For the MOR lead, one batch** (each with the scribe's lean; nothing written for them):
+
+1. **5.6.4's knots sentence** still reads the order against "acts enough for the ending condition to answer valid", while its first sentence now points to **Where a dissolution stands**, which may be K1's ground for the last obligation met. *Lean*: as answered: the pointer governs, the knots sentence stays (answer 1 kept 5.12.3 and 5.13.4 for the same reason).
+2. **Two mechanical lines brought along in encoding 3** beside the codemeister's wording (E20's quotation of §4.1's table; section 10, item 23's "case 7"). *Lean*: kept, as the quotations' rule asks; the codemeister to overrule.
+3. **Encoding 3's section 4 opening line and section 9's case 8** (above). *Lean*: to the codemeister, at encoding 3's next pass.
+
+**For Nobody, allegedly**: none. Each item above is the lead's or the codemeister's to settle by his principles ("please, use my language, it was precise for a reason, to avoid falling in traps..."; "Are you creating rules for exceptions that are covered by logic?"), for him to overrule.
+
+**P17's check** (COUNTED by the scribe's script, outside the repository): 1, references: every rule, clause, section, case and task cited in draft 26 exists, but those §1's **Numbering** names, 5.5.6 now among them and cited nowhere else in draft 26. 2, words defined once: §3's defined terms as P16 left them, none twice; **Dissolved** defined in §3.3 only, "dissolved or not dissolved" in §3.6 not bold. 3, quotations: in encoding 3 and the companion, every quotation of a rule P17 touched matches it, or is a record of an earlier draft labelled with its draft. 4, his words against the ledger: each of his words P17 quotes is in `docs/decisions.md` on main, as written. 5, nothing forbidden: no key, signing word, address, port, access detail, personal name or nickname; no line ends in a space. 6, untouched: only the four files changed since df056f6d; no code, vector, byte, key or E-rule changed. No stranger this time.
+
+**The hashes**, of the final `draft-26.md` as P17 left it, computed last, after every other edit of it:
+- E2's tagged hash, `SPEC_DRAFT_26`: `ff4f47006e1dad126242f1e219e2176e5b4b4431b9b7bce3f9c0db5b62635d39`, by the core library's `Spec::mir_file_hash`, run from a scratch crate on the file (the same binary gives P16's `ef76c34a…` on the file as P16 left it).
+- The plain sha256 of the file's bytes, `sha256sum draft-26.md`: `f116472df7d9aa6d6e961ae95dccd3ccb74a06ff47785e785ef36fc1223fbe75`.
+
+P16's values (`ef76c34a…`, `62bf3960…`) name the text before P17.
 
 ## What P16 changed
 
@@ -34,11 +81,11 @@
 
 **For the MOR lead, one batch** (P16's, each with the scribe's lean; nothing written for them):
 
-1. **5.6.4, 5.12.3 and 5.13.4** still order acts against the acts that meet the ending condition only, while 5.5.3 now says where a dissolution stands. 5.6.4 asks whether an act was "made before the agreement was dissolved". *Lean*: 5.6.4 reads it at 5.5.3's **Where a dissolution stands**, by a pointer; 5.12.3 and 5.13.4, which speak of the ending condition's acts, stay.
-2. **"that clock cMIP's"** (5.5.5, answer 12, written as answered): a clock is named by its layer's identifier, not by a cMIP in a socket (§3.4, §4.2 `clock`), and "What a clock is, and how it is identified, is for the layer that gives it" (5.8.5). *Lean*: "that clock's layer's", as 5.8.5 has it.
-3. **Two resolves continuing different tips, by different signers**, with no order shown (under a power to resolve two attempts to dissolve): 5.12.8 called them a fork; with it cut, neither kind of §3.3 reaches them. *Lean*: nothing written; 5.12.5's power's cMIP says "which resolve it accepts".
-4. **"its holder"** (§4.2 `powers`, answer 8): no word of §3 names who holds a power. *Lean*: as written, the K3 cMIP's, as "matter" is (answer 9).
-5. **"dissolved" beside "not dissolved"** among §3.6's answers: the scenarios answer **dissolved** (8.6, 8.40 among them), and his words are the pair. *Lean*: both, "dissolved, not dissolved".
+1. **5.6.4, 5.12.3 and 5.13.4** still order acts against the acts that meet the ending condition only, while 5.5.3 now says where a dissolution stands. 5.6.4 asks whether an act was "made before the agreement was dissolved". *Lean*: 5.6.4 reads it at 5.5.3's **Where a dissolution stands**, by a pointer; 5.12.3 and 5.13.4, which speak of the ending condition's acts, stay. *Answered* (P17, row P16's 1).
+2. **"that clock cMIP's"** (5.5.5, answer 12, written as answered): a clock is named by its layer's identifier, not by a cMIP in a socket (§3.4, §4.2 `clock`), and "What a clock is, and how it is identified, is for the layer that gives it" (5.8.5). *Lean*: "that clock's layer's", as 5.8.5 has it. *Answered* (P17, row P16's 2).
+3. **Two resolves continuing different tips, by different signers**, with no order shown (under a power to resolve two attempts to dissolve): 5.12.8 called them a fork; with it cut, neither kind of §3.3 reaches them. *Lean*: nothing written; 5.12.5's power's cMIP says "which resolve it accepts". *Answered* (P17, row P16's 3).
+4. **"its holder"** (§4.2 `powers`, answer 8): no word of §3 names who holds a power. *Lean*: as written, the K3 cMIP's, as "matter" is (answer 9). *Answered* (P17, row P16's 4).
+5. **"dissolved" beside "not dissolved"** among §3.6's answers: the scenarios answer **dissolved** (8.6, 8.40 among them), and his words are the pair. *Lean*: both, "dissolved, not dissolved". *Answered* (P17, row P16's 5).
 
 **For Nobody, allegedly**: none. Each question above is answered, or can be, by his principles ("A fork is a fork"; "please, use my language, it was precise for a reason, to avoid falling in traps..."; "Are you creating rules for exceptions that are covered by logic?"): the lead's to settle, for him to overrule.
 
