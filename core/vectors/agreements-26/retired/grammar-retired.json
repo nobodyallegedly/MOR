@@ -1,5 +1,5 @@
 {
-  "about": "Verifier 2's grammar cases that draft 26 retires, each copied whole from core/vectors/agreements-new/grammar.json (which stays as it is), with the rule that retires it, quoted, and what the retirement rests on. These answers are draft 25's; they are kept as a record, and no verifier of draft 26 is tested against them.",
+  "about": "Verifier 2's grammar cases retired under draft 26, each copied whole from core/vectors/agreements-new/grammar.json (which stays as it is), with the rule that retires it, quoted from draft 26 at df056f6d (the impact sheet on the form pass, part B, 7.3: the retirement stands, quoted again), and what the retirement rested on when written. These answers are draft 25's; they are kept as a record, and no verifier of draft 26 is tested against them.",
   "cases": [
     {
       "case": {
@@ -103,14 +103,22 @@
       },
       "from": "core/vectors/agreements-new/grammar.json",
       "index": 78,
+      "mark": "rewritten",
       "retired_by": {
+        "quoted_before": {
+          "about": "as written on draft 26 at b58e417, no longer found in draft 26 at df056f6d",
+          "quotes": [
+            "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
+            "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          ],
+          "rule": "§4.3"
+        },
         "reading": [
           "the lead's note of 27 November, row F21, C40: \"§5.11 names the report block; until the MICS carries it, every answer about reports is unchecked, and the eleven leg cases wait with it.\" The lead's reading; the sheet, section 4.3: retired, the reading of leg reports going to the MICS's report block"
         ],
-        "rule": "§4.3",
+        "rule": "§2",
         "says": [
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
-          "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ]
       }
     },
@@ -214,14 +222,22 @@
       },
       "from": "core/vectors/agreements-new/grammar.json",
       "index": 80,
+      "mark": "rewritten",
       "retired_by": {
+        "quoted_before": {
+          "about": "as written on draft 26 at b58e417, no longer found in draft 26 at df056f6d",
+          "quotes": [
+            "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
+            "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          ],
+          "rule": "§4.3"
+        },
         "reading": [
           "the lead's note of 27 November, row F21, C40: \"§5.11 names the report block; until the MICS carries it, every answer about reports is unchecked, and the eleven leg cases wait with it.\" The lead's reading; the sheet, section 4.3: retired, the reading of leg reports going to the MICS's report block"
         ],
-        "rule": "§4.3",
+        "rule": "§2",
         "says": [
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
-          "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ]
       }
     },
@@ -313,14 +329,22 @@
       },
       "from": "core/vectors/agreements-new/grammar.json",
       "index": 81,
+      "mark": "rewritten",
       "retired_by": {
+        "quoted_before": {
+          "about": "as written on draft 26 at b58e417, no longer found in draft 26 at df056f6d",
+          "quotes": [
+            "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
+            "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          ],
+          "rule": "§4.3"
+        },
         "reading": [
           "the lead's note of 27 November, row F21, C40: \"§5.11 names the report block; until the MICS carries it, every answer about reports is unchecked, and the eleven leg cases wait with it.\" The lead's reading; the sheet, section 4.3: retired, the reading of leg reports going to the MICS's report block"
         ],
-        "rule": "§4.3",
+        "rule": "§2",
         "says": [
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
-          "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ]
       }
     },
@@ -409,14 +433,22 @@
       },
       "from": "core/vectors/agreements-new/grammar.json",
       "index": 82,
+      "mark": "rewritten",
       "retired_by": {
+        "quoted_before": {
+          "about": "as written on draft 26 at b58e417, no longer found in draft 26 at df056f6d",
+          "quotes": [
+            "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
+            "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          ],
+          "rule": "§4.3"
+        },
         "reading": [
           "the lead's note of 27 November, row F21, C40: \"§5.11 names the report block; until the MICS carries it, every answer about reports is unchecked, and the eleven leg cases wait with it.\" The lead's reading; the sheet, section 4.3: retired, the reading of leg reports going to the MICS's report block"
         ],
-        "rule": "§4.3",
+        "rule": "§2",
         "says": [
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
-          "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ]
       }
     },
@@ -506,14 +538,22 @@
       },
       "from": "core/vectors/agreements-new/grammar.json",
       "index": 83,
+      "mark": "rewritten",
       "retired_by": {
+        "quoted_before": {
+          "about": "as written on draft 26 at b58e417, no longer found in draft 26 at df056f6d",
+          "quotes": [
+            "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
+            "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          ],
+          "rule": "§4.3"
+        },
         "reading": [
           "the lead's note of 27 November, row F21, C40: \"§5.11 names the report block; until the MICS carries it, every answer about reports is unchecked, and the eleven leg cases wait with it.\" The lead's reading; the sheet, section 4.3: retired, the reading of leg reports going to the MICS's report block"
         ],
-        "rule": "§4.3",
+        "rule": "§2",
         "says": [
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
-          "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ]
       }
     },
@@ -592,14 +632,22 @@
       },
       "from": "core/vectors/agreements-new/grammar.json",
       "index": 84,
+      "mark": "rewritten",
       "retired_by": {
+        "quoted_before": {
+          "about": "as written on draft 26 at b58e417, no longer found in draft 26 at df056f6d",
+          "quotes": [
+            "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
+            "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          ],
+          "rule": "§4.3"
+        },
         "reading": [
           "the lead's note of 27 November, row F21, C40: \"§5.11 names the report block; until the MICS carries it, every answer about reports is unchecked, and the eleven leg cases wait with it.\" The lead's reading; the sheet, section 4.3: retired, the reading of leg reports going to the MICS's report block"
         ],
-        "rule": "§4.3",
+        "rule": "§2",
         "says": [
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
-          "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ]
       }
     },
@@ -674,14 +722,22 @@
       },
       "from": "core/vectors/agreements-new/grammar.json",
       "index": 85,
+      "mark": "rewritten",
       "retired_by": {
+        "quoted_before": {
+          "about": "as written on draft 26 at b58e417, no longer found in draft 26 at df056f6d",
+          "quotes": [
+            "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
+            "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          ],
+          "rule": "§4.3"
+        },
         "reading": [
           "the lead's note of 27 November, row F21, C40: \"§5.11 names the report block; until the MICS carries it, every answer about reports is unchecked, and the eleven leg cases wait with it.\" The lead's reading; the sheet, section 4.3: retired, the reading of leg reports going to the MICS's report block"
         ],
-        "rule": "§4.3",
+        "rule": "§2",
         "says": [
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
-          "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ]
       }
     },
@@ -747,14 +803,22 @@
       },
       "from": "core/vectors/agreements-new/grammar.json",
       "index": 86,
+      "mark": "rewritten",
       "retired_by": {
+        "quoted_before": {
+          "about": "as written on draft 26 at b58e417, no longer found in draft 26 at df056f6d",
+          "quotes": [
+            "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
+            "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          ],
+          "rule": "§4.3"
+        },
         "reading": [
           "the lead's note of 27 November, row F21, C40: \"§5.11 names the report block; until the MICS carries it, every answer about reports is unchecked, and the eleven leg cases wait with it.\" The lead's reading; the sheet, section 4.3: retired, the reading of leg reports going to the MICS's report block"
         ],
-        "rule": "§4.3",
+        "rule": "§2",
         "says": [
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
-          "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ]
       }
     },
@@ -875,14 +939,22 @@
       },
       "from": "core/vectors/agreements-new/grammar.json",
       "index": 92,
+      "mark": "rewritten",
       "retired_by": {
+        "quoted_before": {
+          "about": "as written on draft 26 at b58e417, no longer found in draft 26 at df056f6d",
+          "quotes": [
+            "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
+            "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          ],
+          "rule": "§4.3"
+        },
         "reading": [
           "the lead's note of 27 November, row F21, C40: \"§5.11 names the report block; until the MICS carries it, every answer about reports is unchecked, and the eleven leg cases wait with it.\" The lead's reading; the sheet, section 4.3: retired, the reading of leg reports going to the MICS's report block"
         ],
-        "rule": "§4.3",
+        "rule": "§2",
         "says": [
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
-          "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ]
       }
     },
@@ -1003,14 +1075,22 @@
       },
       "from": "core/vectors/agreements-new/grammar.json",
       "index": 93,
+      "mark": "rewritten",
       "retired_by": {
+        "quoted_before": {
+          "about": "as written on draft 26 at b58e417, no longer found in draft 26 at df056f6d",
+          "quotes": [
+            "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
+            "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          ],
+          "rule": "§4.3"
+        },
         "reading": [
           "the lead's note of 27 November, row F21, C40: \"§5.11 names the report block; until the MICS carries it, every answer about reports is unchecked, and the eleven leg cases wait with it.\" The lead's reading; the sheet, section 4.3: retired, the reading of leg reports going to the MICS's report block"
         ],
-        "rule": "§4.3",
+        "rule": "§2",
         "says": [
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
-          "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ]
       }
     },
@@ -1119,14 +1199,22 @@
       },
       "from": "core/vectors/agreements-new/grammar.json",
       "index": 94,
+      "mark": "rewritten",
       "retired_by": {
+        "quoted_before": {
+          "about": "as written on draft 26 at b58e417, no longer found in draft 26 at df056f6d",
+          "quotes": [
+            "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
+            "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          ],
+          "rule": "§4.3"
+        },
         "reading": [
           "the lead's note of 27 November, row F21, C40: \"§5.11 names the report block; until the MICS carries it, every answer about reports is unchecked, and the eleven leg cases wait with it.\" The lead's reading; the sheet, section 4.3: retired, the reading of leg reports going to the MICS's report block"
         ],
-        "rule": "§4.3",
+        "rule": "§2",
         "says": [
-          "draft 26, §4.3: \"A report (§3.1) is one act type, defined once, in the MICS's report block; every layer's tasks use that one type, and this text uses it and gives it no fields of its own.\"",
-          "draft 26, 5.11.3: \"How a leg report is read is the MICS's report block's (§2).\""
+          "draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""
         ]
       }
     },
@@ -1233,16 +1321,24 @@
       },
       "from": "core/vectors/agreements-new/grammar.json",
       "index": 58,
+      "mark": "rewritten",
       "retired_by": {
+        "quoted_before": {
+          "about": "as written on draft 26 at b58e417, no longer found in draft 26 at df056f6d",
+          "quotes": [
+            "draft 26, 5.6.6(a): \"By a version of the Terms that give the power, which ends or narrows it, made as any update of those Terms is: their update condition decides, as its cMIP dictates (5.5.7), or, where they name none, the default (5.5.5(a))\"",
+            "draft 26, 5.5.7(e): \"There is no power for replacement (§5.6): Terms that name no update condition are updated only by their known parties, whatever their `powers` say.\""
+          ],
+          "rule": "5.6.6(a)"
+        },
         "reading": [
           "the sheet, section 4.3: \"G 58 (`update`; 5.5.5, part 1): a delegation ended by the delegator alone, valid by default: G5.5 is gone (its bytes would answer **not shown**)\"",
           "draft 26 has no rule letting the delegator alone end a delegation by default: by 5.6.6(a) and 5.5.7(e) such a version needs every known party, the agent among them; the case's sentence (draft 25's G5.5) is gone, and its bytes, read under draft 26, would answer not shown (the sheet's new line 51 tells that story)",
           "the ledger, \"Who signs an update by default: the known parties\" (26 November, 17:51–17:56)"
         ],
-        "rule": "5.6.6(a)",
+        "rule": "5.5.1",
         "says": [
-          "draft 26, 5.6.6(a): \"By a version of the Terms that give the power, which ends or narrows it, made as any update of those Terms is: their update condition decides, as its cMIP dictates (5.5.7), or, where they name none, the default (5.5.5(a))\"",
-          "draft 26, 5.5.7(e): \"There is no power for replacement (§5.6): Terms that name no update condition are updated only by their known parties, whatever their `powers` say.\""
+          "draft 26, 5.5.1: \"Terms are never replaced. An agreement has one Terms act, and is dissolved or not dissolved (5.5.3).\""
         ]
       }
     },
@@ -1332,13 +1428,21 @@
       },
       "from": "core/vectors/agreements-new/grammar.json",
       "index": 64,
+      "mark": "rewritten",
       "retired_by": {
+        "quoted_before": {
+          "about": "as written on draft 26 at b58e417, no longer found in draft 26 at df056f6d",
+          "quotes": [
+            "draft 26, 5.5.3: \"A keeper or an anchoring of the reader's own choosing gives an answer only as that reader's, named so: it never gives the Terms' own answer, never puts Terms in force, and never makes an update late (§5.13).\""
+          ],
+          "rule": "5.5.3"
+        },
         "reading": [
           "the lead's note of 27 November, row C9: \"Retired; its sentence is gone.\" The lead's reading, resting on the ledger's \"A condition in time with no anchor is refused\" (26 November, 18:00–18:30)"
         ],
-        "rule": "5.5.3",
+        "rule": "5.8.5",
         "says": [
-          "draft 26, 5.5.3: \"A keeper or an anchoring of the reader's own choosing gives an answer only as that reader's, named so: it never gives the Terms' own answer, never puts Terms in force, and never makes an update late (§5.13).\""
+          "draft 26, 5.8.5: \"A keeper or an anchoring of the reader's own choosing, or one named only by a rule the parties never signed, gives an answer only as that reader's, named so, and never the Terms' own.\""
         ]
       }
     }

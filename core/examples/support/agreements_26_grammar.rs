@@ -49,6 +49,8 @@ mod sheet_a;
 mod sheet_b;
 #[path = "agreements_26_grammar_evening.rs"]
 mod evening;
+#[path = "agreements_26_grammar_form_pass.rs"]
+pub mod form_pass;
 
 // ================================================================ identities, stubs
 
@@ -70,25 +72,28 @@ pub fn keeper_id(label: &str) -> Hash {
 /// The stubs, K1 to K9: each answers its socket's question from its own
 /// parameters, as a table. **For tests only.**
 pub mod stub {
-    pub const K1: &str = "K1 body: parts, and whether what a filling gave still applies, from its parameters";
-    pub const K2: &str = "K2 in force: the names its parameters list must each have an assent counted";
+    pub const K1: &str = "K1 body: parts, and whether every open obligation is met, from its parameters";
+    pub const K2: &str = "K2 completion: the names its parameters list must each have an assent counted";
     pub const K3: &str = "K3 power: yes for an act signed by one of the signers its parameters list";
-    pub const K4: &str = "K4 update condition: valid when k of the original's known parties sign (k its parameter), never, or always";
-    pub const K5: &str = "K5 spot: a filling for each assent, to a version naming the role, by a signer its parameters list";
+    pub const K4: &str = "K4 ending condition: valid where acts that would dissolve the agreement are signed in the names of k of its known parties, never, always, or from a point on the clock the Terms name";
+    pub const K5: &str = "K5 spot: a filling for each assent naming the role's position, to the Terms naming the role, by a signer its parameters list";
+    /// Retired with K6 (draft 26, §1, Numbering): kept only so that the old
+    /// builders still compile; no case written carries it.
     pub const K6: &str = "K6 control: always yes";
     pub const K7: &str = "K7 kind: a note, stating nothing these grammar rules read";
+    pub const K7D: &str = "K7 dissolve: a Statement of this kind would dissolve the agreement it is made within";
+    /// Retired with K8 (draft 26, §1, Numbering), as K6.
     pub const K8: &str = "K8 data: yes for the readers its parameters list";
-    pub const K9: &str = "K9 keepers: enough where k of the keepers named show the act (k its parameter)";
+    pub const K9: &str = "K9 keepers: enough where k of the keepers named hold the act, by their fetch answers (k its parameter)";
     pub const ALL: &[(&str, &str, &str)] = &[
-        ("K1", K1, "params: a map; key 0: the positions of the parties given a part; key 1: true or false, whether what a filling gave still applies"),
+        ("K1", K1, "params: null: it gives no part about obligations; or a map: key 0, the positions of the parties given a part; key 1, true or false: every open obligation met, or one not met (on the clock the Terms name); key 2, a payment-side cMIP, labelled as a stand-in (draft 26, §3.1, Task)"),
         ("K2", K2, "params: a list of who (`[0, signer]` or `[2, root]`): yes where an assent is counted in each of those names; it names those assents as the ones it requires"),
         ("K3", K3, "params: a list of identity hashes: yes for an act whose signer is one of them"),
-        ("K4", K4, "params: `[0, k]`: valid where assents of k of the original's known parties to the update are among those that count; `[1]`: never valid; `[2]`: always valid"),
-        ("K5", K5, "params: `[signers, takes_new]`: a list of identity hashes, and true or false. Each assent held, by one of those signers, to a version naming this role, is a filling: its proof is that assent, and the version it was earned under the one it names. One filling or many: many. Takes new identities where takes_new is true (a version's own parameters say it). Its parameters never name an act, so a version can name its own fillings' signers before they assent"),
-        ("K6", K6, "params: null"),
+        ("K4", K4, "params: `[0, k]`: valid where acts that would dissolve the agreement are counted in the names of k of its known parties; `[1]`: never valid; `[2]`: always valid; `[3, t]`: valid from point t on the clock the Terms name, and it declares that it needs a clock (layers.stand_ins, `declared needs`)"),
+        ("K5", K5, "params: `[signers, takes_new]`: a list of identity hashes, and true or false. Each assent held, by one of those signers, to the Terms naming this role and naming its position in `role`, is a filling: its proof is that assent. One filling or many: many. Takes new identities where takes_new is true, and the agreement is not dissolved. An assent whose `role` names no role is answered not valid"),
         ("K7", K7, "params: null; its content is not read"),
-        ("K8", K8, "params: a list of who: yes for those readers, no for any other"),
-        ("K9", K9, "params: `[k]`: yes where k of the keepers named show the act in a record the verifier holds"),
+        ("K7", K7D, "params: null; a Statement of this kind would dissolve the agreement it is made within (draft 26, 5.5.2(e): such a kind is a K7 cMIP's)"),
+        ("K9", K9, "params: `[k]`: yes where k of the keepers named hold the act, by their fetch answers"),
     ];
 }
 
@@ -152,6 +157,9 @@ pub struct Sc {
     pub on_behalf_of: Option<Hash>,
     pub limits: Option<J>,
     pub not_held: Vec<Hash>,
+    /// Other stand-in tables of the layers beside (a cMIP's declared needs,
+    /// an identity's key change), by name: test data, labelled so.
+    pub stand_ins: Vec<(String, J)>,
     words_n: usize,
 }
 
@@ -166,7 +174,10 @@ impl Sc {
     }
 
     /// Seal and sign the next act of `who`'s sequence in this case.
+    /// Under draft 26's spec hash, every retired key and value is taken out
+    /// before signing ([`v::strip_retired`]): encoding 3, section 2.
     pub fn make(&mut self, label: &str, who: &Tid, spec: Hash, type_: u64, payload: P, public: bool) -> Hash {
+        let payload = if spec == SPEC_DRAFT_26 { v::strip_retired(type_, payload) } else { payload };
         let q = self.seqs.entry(who.id).or_default();
         let inside = Inside {
             spec,
@@ -261,10 +272,7 @@ impl Sc {
 
     /// A Statement: `previous` the signer's last act within the agreement.
     pub fn st(&mut self, label: &str, who: &Tid, s: P) -> Hash {
-        let root = match s.0.iter().find(|(k, _)| *k == sk::AGREEMENT) {
-            Some((_, Value::Bytes(x))) => <Hash>::try_from(x.as_slice()).unwrap(),
-            _ => panic!("a Statement names its agreement"),
-        };
+        let root = agreement_of(&s);
         let prev = self.last.get(&(who.id, root)).copied();
         let s = s.set(sk::PREVIOUS, previous(prev.as_ref()));
         self.st_raw(label, who, s)
@@ -272,10 +280,7 @@ impl Sc {
 
     /// A Statement whose `previous` is given.
     pub fn st_raw(&mut self, label: &str, who: &Tid, s: P) -> Hash {
-        let root = match s.0.iter().find(|(k, _)| *k == sk::AGREEMENT) {
-            Some((_, Value::Bytes(x))) => <Hash>::try_from(x.as_slice()).unwrap(),
-            _ => panic!("a Statement names its agreement"),
-        };
+        let root = agreement_of(&s);
         let id = self.make(label, who, SPEC_DRAFT_26, STATEMENT, s, true);
         self.last.insert((who.id, root), id);
         id
@@ -324,6 +329,19 @@ impl Sc {
     pub fn label(&self, h: &Hash) -> String {
         self.names.get(h).cloned().unwrap_or_else(|| v::hx(h))
     }
+}
+
+/// The agreement a Statement is made within, for its `previous`: the
+/// retired key 0 where the builder wrote it (it is stripped before signing),
+/// otherwise key 1, `terms` (encoding 3, E23: "For a Statement, \"the same
+/// agreement\" is the Terms its key 1, `terms`, names").
+pub fn agreement_of(s: &P) -> Hash {
+    for k in [sk::AGREEMENT, sk::TERMS] {
+        if let Some((_, Value::Bytes(x))) = s.0.iter().find(|(kk, _)| *kk == k) {
+            return <Hash>::try_from(x.as_slice()).unwrap();
+        }
+    }
+    panic!("a Statement names its Terms")
 }
 
 /// Terms' common fields: `parties`, `authors` (`[0]` unless given). The body
@@ -476,6 +494,7 @@ pub fn case_json(c: &G) -> J {
             "clocks": sc.clocks,
             "money": sc.money,
             "envelope_chain": sc.chain,
+            "stand_ins": sc.stand_ins.iter().map(|(n, t)| json!({ "table": n, "rows": t })).collect::<Vec<_>>(),
         },
         "reader": {
             "anchoring": sc.anchoring.as_ref().map(|a| json!({ "id": v::hx(&a.id), "label": a.label, "order": a.order.iter().map(|h| json!({ "act": v::hx(h), "label": sc.label(h) })).collect::<Vec<_>>() })),
@@ -511,29 +530,28 @@ pub struct Out {
 }
 
 pub const ASKS: &[(&str, &str)] = &[
-    ("in_force", "args: [Terms act]. Whether those Terms are in force: `in force`, or `not shown` with the reason; `fork`; `unchecked`; `invalid` where the act is"),
-    ("last_version", "args: [root]. Which Terms of the agreement are in force: `in force`, naming the version in `who`; `fork`; `unchecked`"),
-    ("update", "args: [Terms act with `replaces`]. Its gate: `valid` (with the condition, or \"by default\"), `not valid`, `not shown` (an assent lacking), `late`, `fork`, `unchecked`; `also`: whether it is in force"),
-    ("assent", "args: [assent]. `shown` (counted, its Terms in force, or a filling earned), `not shown` with the reason, `unchecked`"),
-    ("counter_signature", "args: [counter signature]. `shown` (it cancels), `not shown` (late, or follows no assent), `fork`"),
-    ("bound", "args: [person, act]. Whether that person is bound by that act (5.6.1): `shown`, `not shown`, `unchecked`"),
-    ("signature_of", "args: [act]. Whether it is an agreement's signature (5.1.2): `shown`, naming the agreement, or `not shown`"),
+    ("completion", "args: [Terms act]. Whether those Terms are complete (5.4.1): `valid` (naming the K2 cMIP, or the default, \"by default\"), `not shown` with the reason, `unchecked`; `invalid` where the act is"),
+    ("assent", "args: [assent]. Whether it counts in its signer's name (5.4.3): `shown`, `not shown` with the reason, `unchecked`"),
+    ("counter_signature", "args: [counter signature]. `shown` (it cancels), `not shown` (shown after the completion, it cancels nothing)"),
+    ("counts_in_name", "args: [signer, act]. Whether that act counts in that signer's name (5.6.1): `shown`, `not shown`, `unchecked`"),
+    ("signature_of", "args: [act]. Whether it is an agreement's signature (5.1.2): `shown`, or `not shown`"),
     ("line", "args: [signer, root]. That signer's line within the agreement: `shown`, `fork`, `unchecked` before an act"),
-    ("resolution", "args: [resolving update]. `valid` and `in force` (of Terms), `shown` (a line, or under a power to resolve), `not shown` with the reason"),
+    ("resolution", "args: [resolve]. `shown` (what it does, 5.12.4), with `valid` for a power's check (5.12.5); `not shown` with the reason (5.12.7)"),
     ("order", "args: [B, A]. Whether B is shown after A (5.13.3, 5.13.4)"),
-    ("receiver", "args: [root, version or none]. The receiver for an act (5.1.4): `shown`, naming a party, `not shown`, `unchecked`"),
-    ("receiver_for_payment", "args: [payment]. The receiver for that payment (5.1.4)"),
-    ("fillings", "args: [root, position]. Each filling of the spot at that position (5.10.2)"),
-    ("takes_new", "args: [root, position]. Whether the spot still takes new identities: the task's output (5.10.5)"),
-    ("rights", "args: [version, signer]. The version a filling was earned under, and each later version that changes what it earned (5.10.7)"),
-    ("still_applies", "args: [version, signer]. Whether what a filling gave still applies: the task's output (K1, 5.10.8)"),
-    ("holds_control", "args: [Terms]. Whether the Terms hold the Control task (5.11.2)"),
-    ("data", "args: [report or settlement, reader]. The data task's output (K8, 5.11.5)"),
-    ("before_paying", "args: [root]. Which agreements of a sequence carry a call (5.11.4)"),
-    ("contest", "args: [contest]. Whom it reaches, and whether it is a buyer's or a baker's (5.11.8, 5.11.9)"),
+    ("fillings", "args: [root, position] or [root, signer]. Each filling of the spot (5.10.2): `valid`, naming the K5 cMIP, `not valid`, `unchecked`"),
+    ("takes_new", "args: [root, position]. Whether the spot still takes new identities: its cMIP's, `valid` or `not valid` (5.10.2)"),
+    ("obligation_met", "args: [Terms, signer]. Whether the obligations toward that signer are met: the K1 cMIP's, `valid` or `not valid`, per clock (5.5.3)"),
     ("whole", "args: [Terms act]. What the verifier left unread (5.2.3)"),
     ("act", "args: [act]. Whether the act is invalid (§3.6, §4.4)"),
-    ("placed", "args: [act, root]. Whether the act is placed per the keepers the Terms name (§3.4, 5.8.3)"),
+    ("ending", "args: [root]. Whether the agreement's ending condition is met (5.5.2): `valid`, `not valid`, `not shown`, `unchecked`, `fork`"),
+    ("dissolved", "args: [root]. Dissolved or not dissolved (5.5.3): `shown` (dissolved), `not dissolved`, `not shown`, `unchecked`"),
+    ("attempt", "args: [Terms carrying a closing pointer]. Whether that attempt to dissolve is the official one (5.5.5): `shown`, `not shown`, `fork`, `unchecked`"),
+    ("at_the_where", "args: [act, root]. Whether the act is at the where the Terms state (5.8.2, 5.8.3): `valid`, `not valid` (naming the keepers that do not hold it), `unchecked`"),
+    ("anchored", "args: [Terms act]. Whether Terms that state a clock are anchored to it (5.8.5): `shown`, `not shown` (\"not yet anchored\")"),
+    ("price", "args: [Terms act]. The price the Terms carry (5.9.2)"),
+    ("contest", "args: [contest]. Whether it counts as an act of the agreement (5.14.1): `shown`, `not shown`, `unchecked`"),
+    ("act_stands", "args: [act]. Whether an act resting on a tip set aside stands (5.12.6): `shown`, qualified \"relied on, set aside\""),
+    ("words", "args: [Terms act]. Whether the Terms' words are checked (5.2.5)"),
 ];
 
 /// Every grammar case, in draft 26's order within each part.
@@ -546,32 +564,62 @@ pub fn all() -> Out {
     out
 }
 
+/// The verifier 2 grammar cases retired earlier, quoted again from draft
+/// 26 at df056f6d (the impact sheet on the form pass, part B, 7.3: each
+/// rewritten, "the retirement stands").
+fn requote(v2: usize) -> (&'static str, Vec<&'static str>) {
+    match v2 {
+        58 => ("5.5.1", vec!["draft 26, 5.5.1: \"Terms are never replaced. An agreement has one Terms act, and is dissolved or not dissolved (5.5.3).\""]),
+        64 => ("5.8.5", vec!["draft 26, 5.8.5: \"A keeper or an anchoring of the reader's own choosing, or one named only by a rule the parties never signed, gives an answer only as that reader's, named so, and never the Terms' own.\""]),
+        _ => ("§2", vec!["draft 26, §2: \"MOR's shared language: the report block; the three verbs of a relay's actors (lodge, relay, fetch); client conformance;\""]),
+    }
+}
+
 /// Write `grammar.json` and `retired/grammar-retired.json` under `dir`
 /// (the `agreements-26` directory).
 pub fn write(dir: &Path) {
     let out = all();
-    let mut names: Vec<&str> = out.cases.iter().map(|c| c.name.as_str()).collect();
+    assert_eq!(out.cases.len(), 193, "the old builders write the 193 cases of commit 2cff1a12");
+    let draft = std::fs::read_to_string(v::repo_root().join(v::DRAFT_26_FILE)).unwrap();
+    let old: Vec<J> = out.cases.iter().map(case_json).collect();
+    let stories: HashMap<usize, J> = form_pass::newcases::stories().into_iter().map(|(i, g)| (i, case_json(&g))).collect();
+    let mut cases = form_pass::apply(old, stories, &draft);
+    for g in form_pass::newcases::cases() {
+        cases.push(form_pass::new_case(case_json(&g), &draft));
+    }
+    let mut names: Vec<&str> = cases.iter().map(|c| c["name"].as_str().unwrap()).collect();
     names.sort();
     let n = names.len();
     names.dedup();
     assert_eq!(n, names.len(), "two grammar cases share a name");
+    // No case written carries a retired key, but for case 58's D2, kept
+    // as written (its bytes rejected, E4: the case says so).
+    for c in &cases {
+        let text = c.to_string();
+        for retired in [stub::K6, stub::K8] {
+            assert!(!text.contains(retired), "{}: a retired stub", c["name"]);
+        }
+    }
     v::write_file(dir, "grammar.json", &json!({
-        "about": "The grammar verifier's answers under Agreements draft 26 (docs/agreements-from-scratch/draft-26.md, at b58e417), each case built from complete acts in the bytes of encoding 3, signed by test identities. Each case lists the acts held (label, id, complete bytes in hex, payload), acts named and not held, the stand-in tables of the other layers (each keeper's signed records the verifier holds a copy of, its state; clocks; Money; the envelope's chain), the reader, the question, what each stub cMIP was asked and what it answered, and the expected answer: its word, the grammar rule named, its qualifier, the keepers that counted and those not showing it, who it names, whether disputed. `also` gives further answers to the same question. Every answer is read from draft 26 with the ledger and the lead's notes, quoted in `decides` and named in `reading`, never from code: no grammar verifier of draft 26 exists yet. TEST DATA: every identity, keeper, clock, key, cMIP and record signature is a stand-in derived from a fixed label.",
+        "about": "The grammar verifier's answers under Agreements draft 26, in the bytes of encoding 3 (both at commit df056f6d), each case built from complete acts signed by test identities. Each case lists the acts held (label, id, complete bytes in hex, payload), acts named and not held, the stand-in tables of the layers beside (each keeper's fetch answer: holds, does not hold, cannot be reached; a clock's anchorings; Money; an envelope's chain; other stand-ins, each labelled), the reader, the question, what each stub cMIP was asked and answered, and the expected answer: its word, the grammar rule named, its qualifier, the keepers it rests on and those that do not hold the act, who it names, the cMIP named, and the reason. `also` gives further answers. `form_pass` gives the case's marks on the impact sheet on the form pass (story and answer: kept, rewritten; or new) and where the answer differs from the sheet's prediction. Every answer is read from draft 26, quoted in `decides` (each sentence found word for word in draft 26 at df056f6d) and named in `reading`, never from code: no grammar verifier of draft 26 exists yet. TEST DATA: every identity, keeper, clock, key, cMIP and stand-in is derived from a fixed label.",
         "spec": v::spec_json(),
         "asks": ASKS.iter().map(|(a, d)| json!({ "ask": a, "about": d })).collect::<Vec<_>>(),
         "stubs": stub::ALL.iter().map(|(t, n, p)| json!({ "task": t, "stub": n, "cmip": v::hx(&stub(n)), "parameters": p, "for": "tests only: answers from its own parameters, as a table" })).collect::<Vec<_>>(),
-        "words": "Answer words are draft 26's (§3.6): shown, not shown, unchecked, invalid; valid, not valid (of a proposed update); in force (of Terms); fork; late. A task's output is passed on as the task's: \"yes (the task's output)\", \"no (the task's output)\". Qualifiers: as shown, per keeper, per clock, per anchoring, none.",
-        "cases": out.cases.iter().map(case_json).collect::<Vec<_>>(),
-        "waiting": out.waiting.iter().map(|w| json!({ "what": w.what, "why": w.why })).collect::<Vec<_>>(),
+        "words": "Answer words are draft 26's (§3.6): shown, not shown, unchecked, invalid; valid, not valid (every check under a socket, naming its cMIP or the default, \"by default\"); fork; not dissolved (5.5.3). Qualifiers: as shown (naming the keepers it rests on), per clock, per anchoring, relied on, set aside, none.",
+        "cases": cases,
     }));
     let v2: J = serde_json::from_str(&std::fs::read_to_string(v::repo_root().join("core/vectors/agreements-new/grammar.json")).unwrap()).unwrap();
     v::write_file(dir, "retired/grammar-retired.json", &json!({
-        "about": "Verifier 2's grammar cases that draft 26 retires, each copied whole from core/vectors/agreements-new/grammar.json (which stays as it is), with the rule that retires it, quoted, and what the retirement rests on. These answers are draft 25's; they are kept as a record, and no verifier of draft 26 is tested against them.",
-        "cases": out.retired.iter().map(|r| json!({
-            "from": "core/vectors/agreements-new/grammar.json",
-            "index": r.v2,
-            "retired_by": { "rule": r.rule, "says": r.says, "reading": r.reading },
-            "case": v2["cases"][r.v2],
-        })).collect::<Vec<_>>(),
+        "about": "Verifier 2's grammar cases retired under draft 26, each copied whole from core/vectors/agreements-new/grammar.json (which stays as it is), with the rule that retires it, quoted from draft 26 at df056f6d (the impact sheet on the form pass, part B, 7.3: the retirement stands, quoted again), and what the retirement rested on when written. These answers are draft 25's; they are kept as a record, and no verifier of draft 26 is tested against them.",
+        "cases": out.retired.iter().map(|r| {
+            let (rule, says) = requote(r.v2);
+            json!({
+                "from": "core/vectors/agreements-new/grammar.json",
+                "index": r.v2,
+                "mark": "rewritten",
+                "retired_by": { "rule": rule, "says": says, "reading": r.reading, "quoted_before": { "rule": r.rule, "quotes": r.says, "about": "as written on draft 26 at b58e417, no longer found in draft 26 at df056f6d" } },
+                "case": v2["cases"][r.v2],
+            })
+        }).collect::<Vec<_>>(),
     }));
 }
