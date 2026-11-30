@@ -20,6 +20,7 @@ const Q552E_DEF: &str = "draft 26, 5.5.2(e): \"Where Terms name no ending condit
 const Q552E_ANS: &str = "draft 26, 5.5.2(e): \"A verifier answers **valid**, naming the default as what it was checked under, with the words \"by default\", where an act in the name of each of them is held; where one is lacking it answers **not shown**, naming the default in the same way, and never **not valid**: the missing act may exist.\"";
 const Q552E_K7: &str = "draft 26, 5.5.2(e): \"These grammar rules name no Statement kind that would dissolve an agreement: a kind that does is a K7 cMIP's, and an agreement dissolved without a new agreement is dissolved by a Statement of such a kind.\"";
 const Q552G: &str = "draft 26, 5.5.2(g): \"Where the verifier lacks the cMIP, whether the ending condition is met is **unchecked** (§3.6), and so is every answer that rests on it.\"";
+const Q36_ANSWERS: &str = "draft 26, §3.6, **Answers**: \"a verifier's answer is one of: **shown**, **not shown**, **unchecked**, **invalid**, **valid** or **not valid** (below); **fork** (of competing acts) (§3.3); and, of an agreement, dissolved or not dissolved (§3.3), where 5.5.3 gives it.\"";
 const Q553_DISS: &str = "draft 26, 5.5.3: \"It is dissolved once its ending condition answers valid (5.5.2) and no open obligation under it is not met.\"";
 const Q553_NOTMET: &str = "draft 26, 5.5.3: \"where K1 answers not met, a verifier answers **not dissolved**, with the reason \"an open obligation is not met\".\"";
 const Q553_NOPART: &str = "draft 26, 5.5.3: \"where it gives no part about obligations, a verifier answers **not shown** for the dissolution, with the reason that the body gives no such part;\"";
@@ -37,7 +38,7 @@ const Q555_CLOCK: &str = "draft 26, 5.5.5: \"Where the Terms name a clock, an ac
 const Q555_UNCH: &str = "draft 26, 5.5.5: \"Where the acts that could show the order need an act named in a field of an act held, and the verifier does not hold it, the order is **unchecked** (5.13.3).\"";
 const Q561C: &str = "draft 26, 5.6.1: \"the act would dissolve an agreement of which they are a known party (§3.2), meeting its ending condition (5.5.2): it counts in their name as that, as that agreement's ending condition says, and as nothing else in the act: Terms that carry a closing pointer count only in their own signers' names (5.5.4).\"";
 const Q561C_UNKNOWN: &str = "draft 26, 5.6.1: \"No such act counts in an unknown party's name (5.10.6).\"";
-const Q564: &str = "draft 26, 5.6.4: \"Where an act counts in a name through `for` only through Terms whose agreement is dissolved (5.5.3), it counts if it was made before the agreement was dissolved, and not if it was made after.\"";
+const Q564: &str = "draft 26, 5.6.4: \"Where an act counts in a name through `for` only through Terms whose agreement is dissolved (5.5.3), it counts if it was made before the agreement was dissolved, and not if it was made after, the dissolution standing where 5.5.3 says (**Where a dissolution stands**).\"";
 const Q564_KNOTS: &str = "draft 26, 5.6.4: \"the act counts where acts enough for the ending condition to answer valid are shown after it; it does not count where it is shown after such acts;\"";
 const Q564_NONE: &str = "draft 26, 5.6.4: \"Where nothing shows their order, the act is **not shown** as counting through those Terms, and nothing more.\"";
 const Q572_KEEP: &str = "draft 26, 5.7.2: \"Where the Terms name keepers, an act that is not at the stated where is no act of the agreement and no tip: it makes no fork (5.8.2)\"";
@@ -200,9 +201,9 @@ pub fn cases() -> Vec<G> {
     let (mut s, x) = base("5.5.3/met", None, k1(true));
     dissolve(&mut s, "5.5.3/met/A's act", &a, &x);
     dissolve(&mut s, "5.5.3/met/B's act", &bb, &x);
-    out.push(nc("5.5.3: the ending condition valid by default, and the K1 stub answers every obligation met: X dissolved", "5.5.3", vec![Q553_DISS, Q552E_DEF], &[R_K7D], &s, "dissolved", vec![x],
+    out.push(nc("5.5.3: the ending condition valid by default, and the K1 stub answers every obligation met: X dissolved", "5.5.3", vec![Q553_DISS, Q552E_DEF, Q36_ANSWERS], &[R_K7D], &s, "dissolved", vec![x],
         vec![asked("K1", stub::K1, "X's words: is every open obligation met? (parameters {1: true})", "met")],
-        ans("shown", "5.5.3", "as shown", "dissolved: its ending condition answers valid, by default, and the K1 stub answers that no open obligation is not met"), vec![]));
+        ans("dissolved", "5.5.3", "as shown", "dissolved: its ending condition answers valid, by default, and the K1 stub answers that no open obligation is not met"), vec![]));
     let (mut s, x) = base("5.5.3/not met", None, k1(false));
     dissolve(&mut s, "5.5.3/not met/A's act", &a, &x);
     dissolve(&mut s, "5.5.3/not met/B's act", &bb, &x);
@@ -241,9 +242,9 @@ pub fn cases() -> Vec<G> {
         (s, x, n)
     };
     let (s, x, _n) = pointer("five 2b (form pass)", true, k1(true));
-    out.push(nc("five 2b (form pass): the old agreement, closed by a pointer: A and B make N, whose closing pointer names X; N complete; X dissolved", "5.5.4", vec![Q554_DISS, Q554_SIG, Q554_COMPLETE, Q552E_DEF, Q553_DISS], &[R_PRINCIPLE], &s, "dissolved", vec![x],
+    out.push(nc("five 2b (form pass): the old agreement, closed by a pointer: A and B make N, whose closing pointer names X; N complete; X dissolved", "5.5.4", vec![Q554_DISS, Q554_SIG, Q554_COMPLETE, Q552E_DEF, Q553_DISS, Q36_ANSWERS], &[R_PRINCIPLE], &s, "dissolved", vec![x],
         vec![asked("K1", stub::K1, "X's words: is every open obligation met? (parameters {1: true})", "met")],
-        ans("shown", "5.5.3", "as shown", "dissolved: N's closing pointer meets X's ending condition, by default (N's signatures: A's Terms act and B's assent, both X's known parties, N complete), and the K1 stub answers no open obligation not met"),
+        ans("dissolved", "5.5.3", "as shown", "dissolved: N's closing pointer meets X's ending condition, by default (N's signatures: A's Terms act and B's assent, both X's known parties, N complete), and the K1 stub answers no open obligation not met"),
         vec![ans("valid", "5.5.4", "as shown", "X's ending condition, by default, met by N's closing pointer")]));
     let (s, x, _n) = pointer("5.5.4/not complete", false, k1(true));
     out.push(nc("5.5.4: N carries a closing pointer naming X; B has not assented to N: the pointer does not count yet; X's ending condition not shown", "5.5.4", vec![Q554_COMPLETE, Q552E_ANS], &[], &s, "ending", vec![x], vec![],
