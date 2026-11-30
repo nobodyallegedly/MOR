@@ -275,3 +275,61 @@ A keeper's fetch answer (`answers` and what it `holds`, or `cannot be reached`, 
 10. **5.10.7's own act** (no vector). *Lean:* to the scribe: the bytes of a power given by a filling's holder.
 11. **Stage one's invalid 8 and 9**: A's act after her Terms act is written as a contest, not an assent (the author's second assent). Marked kept, the answer unchanged. *Lean:* as written.
 12. **This pull request carries pull request 341's commits** (the encoding-3 branch), on which it stands. *Lean:* merge 341 first, or this in its place.
+
+## Re-signed on P17
+
+*30 November 2026, by a session under the codemeister of MOR (Machine, allegedly, narrow hat). A record of work, not a decision: every reading is the codemeister's session's, to check.*
+
+**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", pull request 380): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP".
+
+**In plain words.** The scribe's session P17 changed draft 26's wording, and with it the spec hash every act carries. So every act of draft 26 was signed again under the new spec hash, and a script checked that every answer stayed where it was. One change was asked on purpose: since P16 and P17, §3.6 lists "dissolved" as an answer of its own, so the two cases that wrote it as `shown` now write it `dissolved` (the codemeister's addition, on the MOR lead's answer 8 of 30 November, `docs/lead/notes/2026-11-30-answers-impact-sheet.md`, pull request 520; the lead's, to check). Nothing else moved.
+
+**The ground** (traced). Draft 26 at 927ac990 (branch `claude/draft-26-outline-vbtvu7`): plain sha256 `f116472d…be75`, as the prompt gives; copied unchanged to `docs/agreements-from-scratch/draft-26.md`. `SPEC_DRAFT_26` set to encoding 3's E2 value at 927ac990, `ff4f4700…5d39`, in `core/examples/support/agreements_26.rs` (the grammar builder takes it from there: one constant serves both builders); `spec_draft_26_is_the_file` passes. The spec block in the files and the files' `about` lines now name 927ac990; the README's "Which texts" says so, and that the vectors were first written at df056f6d.
+
+### The counts (counted, by script)
+
+- Cases compared: **237** (`valid.json` 19, `invalid.json` 61, `grammar.json` 142, `reference-payloads.json` 15). Every act id mapped by its label, one to one in every case: 770 acts, 605 re-signed (new id), 165 unchanged, every one a Text act (signed under Text's spec hash, not draft 26's).
+- Answers unchanged: **235**.
+- Moved by answer 8: **2**. Moved otherwise: **0**.
+- Every field but bytes and ids unchanged: 232 cases (the 3 below re-quoted, the 2 moved).
+
+### Moved by answer 8 (the word only; rule, qualifier and reason as before)
+
+Quoted for it, added to both cases' `decides`: draft 26, §3.6, **Answers**: "a verifier's answer is one of: **shown**, **not shown**, **unchecked**, **invalid**, **valid** or **not valid** (below); **fork** (of competing acts) (§3.3); and, of an agreement, dissolved or not dissolved (§3.3), where 5.5.3 gives it."
+
+- Grammar 98, "5.5.3: the ending condition valid by default, and the K1 stub answers every obligation met: X dissolved": old **shown**, 5.5.3, as shown; new **dissolved**, 5.5.3, as shown.
+- Grammar 103, "five 2b (form pass): the old agreement, closed by a pointer …; X dissolved": old **shown**, 5.5.3, as shown; new **dissolved**, 5.5.3, as shown (its `also`, valid, 5.5.4, unchanged).
+
+No case wrote "not dissolved" as anything but its own word (grammar 99, 102 and 125 already answer **not dissolved**). Cases answering `not shown` or `unchecked` about a dissolution (100, 101, 128) are those words, not "not dissolved", and did not move. The `asks` entry for `dissolved` and the file's `words` line now name `dissolved`.
+
+### Re-quoted (P17's wording; the rule decides each case the same way)
+
+- Grammar 112 and 113, draft 26, 5.6.4, now: "Where an act counts in a name through `for` only through Terms whose agreement is dissolved (5.5.3), it counts if it was made before the agreement was dissolved, and not if it was made after, the dissolution standing where 5.5.3 says (**Where a dissolution stands**)." The clause P17 added points to 5.5.3's **Where a dissolution stands**, which stood word for word at df056f6d; in both cases the dissolving acts and the K1 stub give no later ground, so 112 (made after) stays **not shown** and 113 (made before) stays **shown**.
+- Invalid 10, draft 26, §4.4, case 2, now: "under §5.2: the body's words, then the cMIP of the body's socket, of `completion`, of `condition`, and of each power's socket, in the order of `powers`, and of the keepers' socket, not named by fingerprint; then the act `body` names, held and not a Text act." The act carries no key 20 (decoded: keys 2, 3, 4, 6, 19), so the added step finds nothing; **invalid, 5.2.2** stands.
+
+Every `decides` sentence of the files the builder writes, 545 of them, is found word for word in draft 26 or encoding 3 at 927ac990 (2 more quote Text draft 11, as before).
+
+### §4.1's rejections (E18 to E20)
+
+Every case resting on them gives the same rule as before: 23 checker cases (E18 8, E19 8, E20 7) and 4 reference payloads (Y2 E19, Y6 E20, Y7 E18, Y8 E18).
+
+### Not changed
+
+- The records written once (`retired/`, `waiting/`) are records ("Nothing is ever updated, it’s new acts."): their acts were signed under earlier spec hashes and are not signed again. Three of their quotations no longer stand word for word at 927ac990 (draft 26's Numbering list, now with 5.5.6; 5.6.4, twice); each already says "(draft 26 at df056f6d)".
+- P17's "Listed, not changed" (encoding 3's section 4 opening, "cases 2 to 5 and 8; cases 6 and 7"; section 9, step 7, no line for case 8): no vector quotes either. The two grammar cases on a cMIP's declared needs name 5.8.4, as P17's item 5 now does.
+- `reference-payloads.json`: no byte moved (payloads are before signing); its `about` still says "a checker of encoding 3 (at df056f6d)", true at 927ac990 too, P17 changing no byte, key or E-rule.
+
+### The checks (counted)
+
+- `cargo test -p mor-core --locked`: 35 runs, 573 passed, 0 failed, 1 ignored (`verifier2_export`), as before.
+- `gen_vectors_26` run twice: every file it writes the same bytes (compared with `cmp`).
+- `git diff --exit-code core/vectors/agreements-new core/src` against `claude/verifier-3`: clean.
+- A scan of the changed lines: no personal name, no "/Users/", no server or onion address, no port, no key but labelled test stand-ins (the new 64-hex strings are the spec hash, the plain sha256, act ids and test signatures).
+- Files changed beyond the spec hash, the draft-26.md copy, `core/vectors/agreements-26/` and this log: the builders' quotations (`agreements_26_checker.rs`, `agreements_26_grammar_new.rs`), the answer-8 word and its quotation (`agreements_26_grammar_new.rs`), and the commit named in the spec block and `about` lines (`agreements_26_checker.rs`, `agreements_26_grammar.rs`).
+
+### Questions, one batch
+
+1. **Question 8 above** (the word for a dissolved agreement) is settled by answer 8 as written here. *Lean:* mark it so.
+2. **The "not dissolved" cases (99, 102, 125)** did not move, so they were not given §3.6's sentence. *Lean:* leave them; add it only if the codemeister wants every dissolution answer to quote §3.6.
+3. **The commit named in `about` lines and the spec block** was brought to 927ac990, beyond the constant itself, since the old lines would misname the text the acts are signed under. *Lean:* keep; it is the spec hash's label.
+4. **The three stale quotations in the records** (`retired/`, already marked "at df056f6d"). *Lean:* leave them; records are not written again.

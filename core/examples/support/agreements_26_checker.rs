@@ -92,8 +92,8 @@ pub fn spec_json() -> J {
     json!({
         "draft_26": hx(&SPEC_DRAFT_26),
         "draft_26_file": DRAFT_26_FILE,
-        "draft_26_at": "df056f6d (branch claude/draft-26-outline-vbtvu7), plain sha256 62bf3960a34a6faf3ef9678bce8108b679301cbc3444938469b972e21bc9311a",
-        "encoding_3_at": "df056f6d (pull request 516, the codemeister's bytes)",
+        "draft_26_at": "927ac990 (branch claude/draft-26-outline-vbtvu7, the scribe's session P17), plain sha256 f116472df7d9aa6d6e961ae95dccd3ccb74a06ff47785e785ef36fc1223fbe75",
+        "encoding_3_at": "927ac990 (the codemeister's bytes of pull request 516; P17 changed no byte, key or E-rule)",
         "types": { "terms": TERMS, "statement": STATEMENT },
         "text": TEXT_FILES.iter().map(|(n, f)| json!({ "draft": n, "file": f, "spec": hx(&file_hash(f)) })).collect::<Vec<_>>(),
         "not_this_encoding": { "draft_25": hx(&an::SPEC_DRAFT_25), "report_block_4": hx(&an::SPEC_REPORT_BLOCK_4) },
@@ -149,7 +149,7 @@ const Q_CASE2_NOTE: &str = "draft 26, §4.4, case 2: \"Where that act is not hel
 const Q_E25_LIST: &str = "encoding 3, E25: \"**`TEXT`**: the spec hash of any draft of Text, each listed here.\"";
 const Q_TEXT_11: &str = "Text draft 11, Part three: \"a text act with no field 0, a byte string in field 0, a field 2, or type 7 under `TEXT` is not a text act anywhere.\"";
 const Q_TEXT_11_ACKS: &str = "Text draft 11, rule 14: \"A text act carrying `acks` is invalid.\"";
-const Q_CASE2: &str = "draft 26, §4.4, case 2: \"under §5.2: the body's words, then the cMIP of the body's socket, of `completion`, of `condition`, and of each power's socket, in the order of `powers`, not named by fingerprint; then the act `body` names, held and not a Text act.\"";
+const Q_CASE2: &str = "draft 26, §4.4, case 2: \"under §5.2: the body's words, then the cMIP of the body's socket, of `completion`, of `condition`, and of each power's socket, in the order of `powers`, and of the keepers' socket, not named by fingerprint; then the act `body` names, held and not a Text act.\"";
 const Q_CASE3: &str = "draft 26, §4.4, case 3: \"for each role in `parties`, in their order: its spot's cMIP lacking (§5.10), or not named by fingerprint (§5.2).\"";
 const Q_E10: &str = "encoding 3, E10: \"A role that is not a map is rejected; so is a key other than 2 (E4), keys 0 and 1 among them, and a spot that is not a socket (E7).\"";
 const Q_531_MUST: &str = "draft 26, 5.3.1: \"`authors` MUST name one or more of the parties these Terms name, each named as a signer: an author is never a party named by role, and never one named as an agreement (§3.2).\"";
@@ -516,7 +516,7 @@ pub fn write_checker(dir: &Path) {
 
     let _ = (Q_ONE_ACT, Q_E19_AT, Q_S6, Q_D26_REPORT);
     write_file(dir, "valid.json", &json!({
-        "about": "Acts of Agreements draft 26, in the bytes of encoding 3 (both at commit df056f6d), that the checker must pass, some with notes. Each case lists the acts handed to the checker, in order (label, id, complete bytes in hex, content key where it is private and given, payload); the answer is about the last act. Every answer is the texts', quoted in `decides`, never code's: no checker of encoding 3 exists yet. `origin` and `mark` say where the case comes from and its mark on the impact sheet on the form pass (kept, rewritten, new). TEST DATA: every identity, key, cMIP, keeper, operator and root is a stand-in derived from a label.",
+        "about": "Acts of Agreements draft 26, in the bytes of encoding 3 (both at commit 927ac990, as the scribe's session P17 left them), that the checker must pass, some with notes. Each case lists the acts handed to the checker, in order (label, id, complete bytes in hex, content key where it is private and given, payload); the answer is about the last act. Every answer is the texts', quoted in `decides`, never code's: no checker of encoding 3 exists yet. `origin` and `mark` say where the case comes from and its mark on the impact sheet on the form pass (kept, rewritten, new). TEST DATA: every identity, key, cMIP, keeper, operator and root is a stand-in derived from a label.",
         "spec": spec_json(),
         "cases": valid,
     }));
