@@ -37,7 +37,7 @@ Each entry: draft 14's rule or line; where it went (draft 15's rule, a cMIP for 
 | Rule 1, the pointer that counts | kept: rule 1; "contested" read as **fork** | the ground, "Words" |
 | Rule 2, two keys | kept: rule 2 | the ground, decision 8 |
 | Rule 3, vault limits per unit, fail closed | a cMIP for Dubsar: the routing cMIP (task 16), its parameters; `limit` leaves the vault entry | the ground, "The form" |
-| Rule 4, the payee decides its rails | kept: rules 5 and 6; its collective exception deleted (every collective line); "the agreement names its payment cMIP" replaced by rule 6; its refund paragraph: rule 16; its italic: this companion | the ground, "The form", "What goes" |
+| Rule 4, the payee decides its rails | kept: rules 5 and 6; its collective exception deleted (every collective line); "An agreement names its payment cMIP" replaced by rule 6; its refund paragraph: rule 16; its italic: this companion | the ground, "The form", "What goes" |
 | Rule 5, undeliverable payments | kept as rule 17's third bullet; how long, and any redirection: Agreements | the ground's test |
 | Rule 6, the owner informed | "No clock": the custody cMIP; "Before signing" and "Spontaneous payers": rule 17; "Debts": deleted | the ground, "What goes" |
 | Rule 7, signed by the parties | kept: rule 11 (own key; a specification never signs); grant keys: rule 4 (`for` and `under`), Agreements; the collective paragraph: deleted; a revoked grant's receipt: Agreements | the ground, "What goes"; Agreements draft 26, §5.6 |
@@ -45,11 +45,11 @@ Each entry: draft 14's rule or line; where it went (draft 15's rule, a cMIP for 
 | Rule 9, a trusted party | kept: rule 10 | |
 | Rule 10, valid only when valid | kept: rule 9, its last sentence | |
 | Rule 11, double entry | kept: rule 11, a claim now a receipt the payer brings in; "the greater amount counts" replaced by the amount the Module's answer states (**listed**); the gift sentence: deleted, read as rule 13; the fresh identity: this companion | the ground, "Receipt"; decision 5 |
-| Rule 12, one payment, one count | kept: rule 11's "One payment, one count"; "where the rail's answer is not held" (judged both ways): deleted; batches and shares of one payment: the split cMIP (**listed**); one push payment to several holders: Agreements | the ground, "What goes" |
+| Rule 12, one payment, one count | kept: rule 11's "One payment, one count"; "Where the rail's answer is not held." (judged both ways): deleted; batches and shares of one payment: the split cMIP (**listed**); one push payment to several holders: Agreements | the ground, "What goes" |
 | Rule 13, a receiver is public | kept: rule 17's italic | |
 | Rule 14, a sender is never required | kept: rule 12 | the ground, "What a receipt carries of the payer" |
 | Rule 15, discharge and the states | deleted; settled or not settled: rule 15; whatever an agreement makes of an invoice: Agreements | the ground, "What goes"; decision 4 |
-| Rule 16, the creditor's release | widened into the invoice end: rule 14; "to forgive part": this companion, as several invoices; a collective creditor: deleted | the ground, "Invoice end" |
+| Rule 16, the creditor's release | widened into the invoice end: rule 14; "To forgive part": this companion, as several invoices; a collective creditor: deleted | the ground, "Invoice end" |
 | Rule 17, which pointer a debt is paid to | the walk: the custody cMIP; the refund rail's limit: the routing cMIP; its client conformance on citing the latest pointer: the custody cMIP | the ground, "What goes" |
 | Rule 18, the price tag and a purchase | the tag and the purchase version: deleted, the price being Terms' `amount` (Agreements); the rail's kind and what its proof binds: the definitions; a stake transfer: Agreements; the re-uploader's stated cost: Envelopes rule 23, unchanged | decisions 3, 6, 8 |
 | Rule 19, retired | stays retired; draft 15 numbers its rules afresh (**listed**) | |
@@ -153,7 +153,7 @@ Ana's invoice [I] to Ben, serving [S]; the agreement's words let Ana let it go.
 Ben owes Ana 9000 sat in three months under Terms [T] whose words say so.
 
 - **Statements.** Three invoices [I1], [I2], [I3], each 3000 sat, each `serves` [S]. Three receipts, each answering one; three invoice ends, each `settled by` its receipt.
-- **Rules.** Rule 15 for each: settled or not settled whole. Money adds nothing: "three months paid" is a reading of the three answers, the K1 cMIP's or a client's.
+- **Rules.** Rule 15 for each: settled or not settled whole. Money adds nothing: that three months are paid is a reading of the three answers, the K1 cMIP's or a client's.
 - **What a client shows.** Each invoice, receipt and end as in 3.1. A client may show the three beside one another under [S]; no line of the header sums them.
 
 ### 3.5 A payment below its invoice, settling nothing

@@ -35,7 +35,7 @@ Money never defines a rail. A rail is used through a rail Module, whose rule che
 ### Rails and units
 
 - **Rail.** A payment system outside MOR (Lightning, on-chain Bitcoin, ecash, stablecoins, cards, bank transfers).
-- **Rail Module.** A Module for one rail: its address and vault-source formats, its proof format and its verification rule. Its specification states the rail's kind, a request rail (0) or a push rail (1) (Development, field 11), and which of payee (0), purpose (1) and previous hop (2) its proof binds (Development, field 13); a verifier reads both there, never from the Module's code. A request rail's proof binds payee and purpose: a request rail Module whose field 13 lacks either is no specification. Its field 5 names the payment cMIP it implements (Development rule 9).
+- **Rail Module.** A Module for one rail: its address and vault-source formats, its proof format and its verification rule. Its specification states the rail's kind, a request rail (0), on which the payee asks before it is paid (a pull rail), or a push rail (1), on which the payer pays with no request (Development, field 11), and which of payee (0), purpose (1) and previous hop (2) its proof binds (Development, field 13), the purpose being what the payment answers, its invoice; a verifier reads both there, never from the Module's code. A request rail's proof binds payee and purpose: a request rail Module whose field 13 lacks either is no specification. Its field 5 names the payment cMIP it implements (Development rule 9).
 - **Payment cMIP.** The cMIP that fills the payment task (task 6): how rail Modules plug in, how a receipt carries a rail's proof, and how a verifier checks it. It is the one the rail Module of the rail paid names in its field 5 (rule 6).
 - **Unit.** What an amount is counted in, in its smallest indivisible part, named by the act id of the Text act that defines it. Two amounts are in one unit only where they name the same act id.
 - **Amount.** A value in a unit: the unit's act id, and the value in its smallest part.
@@ -133,7 +133,7 @@ An act of Money that has a field these tables do not give, lacks a required fiel
 
 #### Rule 1. The pointer that counts
 
-The payee pointer that counts is the latest of an unbroken chain from version 1, each naming the one before in `previous`, all signed for the same `payee`. Two pointers naming the same predecessor are a **fork**: a client uses the last pointer before the fork, and shows the fork to the owner. A fork behind an act the owner's later rotation kept is settled by that rotation (Identity rule 33).
+The payee pointer that counts is the latest of an unbroken chain from version 1, each naming the one before in `previous`, all signed for the same `payee`. Two pointers naming the same predecessor are a **fork**: a client uses the last pointer before the fork, and shows the fork to the owner. Where the owner's later rotation keeps one side of a fork, that rotation decides it (Identity rule 33).
 
 #### Rule 2. The two pots change with different keys
 
@@ -198,7 +198,8 @@ A receipt is signed by whoever brings it in: the payee that received, or the pay
 **Where two receipts of one payment disagree** in payee, in the invoice they answer, or in amount:
 
 - for each of payee and purpose that the rail Module's field 13 holds, the proof decides: the receipt naming what the proof commits to counts, the other counts for nothing;
-- for each that field 13 does not hold, the payer's receipt decides, and the payee's contrary receipt stays shown beside it; where the payee is unbound, the entry paid (rule 5) decides whose payment it is;
+- for the purpose, where field 13 does not hold it, the payer's receipt decides, and the payee's contrary receipt stays shown beside it;
+- for the payee, where field 13 does not hold it, neither receipt decides: the entry paid (rule 5) decides whose payment it is;
 - the amount received is the one the rail Module's answer states (rule 9).
 
 Where a payer holds a valid proof and the payee has brought in no receipt, the payer's receipt alone shows the money arrived.
