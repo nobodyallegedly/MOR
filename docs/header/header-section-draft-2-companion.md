@@ -85,7 +85,7 @@ The template is 25 lines (COUNTED): 5 common to every act, 5 for Envelopes, 3 fo
 | 14 | D3 `tasks` | changed | the routing task written `Money 16` | the ground; Money draft 15, "Tasks handed to cMIPs" |
 | 15 | D5 `parameters` | added | a socket's parameters, in the cMIP's own translation | the ground's lean on DubWeb's "who but not how many"; DubLaw's first batch 23 |
 
-No line is dropped. **Rows and paragraphs**: the chain's table loses Money's five draft 14 rows (obligation, settlement receipt, payment claim, creditor's release, price tag) and gains three (invoice, receipt, invoice end); the routes table loses the same five and gains four (payee pointer, invoice, receipt, invoice end), the Agreements rows citing 5.2.4; the "Positions" paragraph is added; the "No line" paragraph names an invoice's `to`, a vault and a routing declaration, and every verifier's answer in draft 26's and Money draft 15's words ("ended" gone for "dissolved or not dissolved"), and drops "A vault's limits take no line in this draft" (the vault is now an Identity declaration); the blocks and the matching paragraphs say the nearest act on the route that has a block, A2 and M3 not compared, a D group matched by its cMIP, and the verifier's answers shown beside in their MIR's words. The "(proposal)" marks of draft 1 are kept in draft 1's companion, section 5, and not repeated: draft 2 marks only what it writes as the least of a choice, "(listed)". **Mechanical**: the scenarios' blocks write `signer` before `kind`, as the least form's rule 4 orders them (draft 1's scenarios wrote `kind` first).
+No line is dropped. **Rows and paragraphs**: the chain's table loses Money's five draft 14 rows (obligation, settlement receipt, payment claim, creditor's release, price tag) and gains three (invoice, receipt, invoice end); the routes table loses the same five and gains four (payee pointer, invoice, receipt, invoice end), the Agreements rows citing 5.2.4; the "Positions" paragraph is added; the "No line" paragraph names an invoice's `to`, a vault and a routing declaration, and every verifier's answer in draft 26's and Money draft 15's words ("ended" gone for "dissolved or not dissolved"), and drops "A vault's limits take no line in this draft" (the vault is now an Identity declaration); the blocks and the matching paragraphs say the nearest act on the route that has a block, A2 and M3 not compared, a D group matched by its cMIP, and the verifier's answers shown beside in their MIR's words. The "(proposal)" marks of draft 1 are kept in draft 1's companion, section 5, and not repeated: draft 2 marks only what it writes as the least of a choice, "(listed)". **Mechanical**: the scenarios' blocks write `signer` before `kind`, as the least form's rule 4 orders them (draft 1's scenarios wrote `kind` first). After the stranger's read (section 8), five forms said where draft 1 left them to the reader: C3's Agreements names, C4's order and its several steps, the closing pointer's place in C5, A1's separators, and how `this text` and `act` and a number match.
 
 ## 3. The seven scenarios
 
@@ -441,13 +441,40 @@ His words ("Invoices and receipts", 06:03–06:27): "I mean someone could adress
 - **L15.** "Anchored" as a line (DubLaw's first batch 23) is not written: no byte of the act holds it.
 - **L16.** `resolves` apart from the chain (DubLaw's first batch 23) is not written as a line of its own.
 - **L17.** A later assent's A8 is compared with a block that holds A1, not A8: always "not in the header" (3.1).
+- **L18.** A later act's D group for a cMIP no block names (a K7 kind of a Statement that would dissolve the agreement) is always "not in the header" (the stranger, 3c).
+- **L19.** Met or not met is the body's cMIP's answer (K1), shown beside A3, which translates `condition`; where `condition` is empty, it stands beside a line that does not name the cMIP that gives it (the stranger, 3f).
+- **L20.** As in draft 1: C4 and C5 both name a Statement's `terms`; A7's value holds `: ` and `; ` inside a `name: value` line (draft 1's proposal P7) (the stranger, 3d and 3e).
 
 ## 7. The check (stage 3)
 
-*To be written by stage 3.*
+*By the check script, run outside the repository from the scribe's scratchpad, on the section and this companion as committed after the stranger's fixes, and again on the report; results COUNTED.*
+
+| Check | Result |
+| --- | --- |
+| Every line of the template traces to a field of draft 26 at 6e9f0723, Money draft 15 at d0f77ae1 or a text named at its version, or to a "must add" row | pass: 25 lines (C 5, V 5, M 3, A 8, D 4). C1 to Envelopes draft 12's act id; C2, C3 to the act's outside and inside and draft 26's `kind`; C4's route fields (`body`, `terms`, `serves`, `answers`, `closes`) and C5's chain fields all found; V1 to V5 to Envelopes draft 12's bake and key delivery fields 0, 1, 3, 5 and 0, 2; M1 to M3 to Money draft 15's `payee`, `paid`, `refund route`, `serves`; A1 to A8 to draft 26's `parties`, `for`, `under`, `condition`, `clock`, `envelope`, `amount`, `keeper`, `role`, A6 also to Money's `amount`; D1 to draft 26's sockets and `spec`; D3, D4 to Development draft 12's fields 2 and 7; D5 to draft 26's "One cMIP per socket, with its parameters", its form a "must add" row (Development) |
+| No line the "no line" list names | pass: no line named for a title, author, recipient, payer, gift, referral, purchase, grantee, `to`, vault, routing, version, or any verifier's answer |
+| No line with no byte behind it | pass, as the first check; the parts with no byte today (the bake's text field, A6's and the K9 socket's keys, `role`'s key, the specification's act type, D5's form) are each in a "must add" row |
+| Every quotation word for word, typos included | pass: every quoted span of 20 characters or more (cut at " … " into its pieces) found in `docs/decisions.md` on main or in the text it is cited from (the lead's notes, draft 26, Money draft 15 and its report, the inbound files, DubLaw's study J, draft 1); none found nowhere |
+| Nothing forbidden | pass: no web or onion address, no number address, no port, no email, no signing word, no bech32 string; no personal name of the repository's commit authors (checked, not printed); no line ending in a space, no tab. Two hexadecimal hashes in this companion's opening, the sha256 of draft 26 and of Money draft 15, as the prompt cites them |
+| Nothing else touched | pass: only the files of `docs/header/` named `header-section-draft-2*` differ from 96bd525e |
+| The standing check: no human word used as a core term in the section's lines | listed, not failed: in the template and the least form, *payee* and *paid* (Money draft 15's own field names), *receiver* and *refund route* (draft 1's line names, from his words), *price* (draft 26's word for `amount`), *payer* (Money rule 16, beside M2), *you*, *your*, *agreed*, *signed* (M3, the lead's values "you agreed to this", "nothing you signed", and its name, the scribe's), *closes* (Money's field), *contested* (his word), *claims* (the closing pointer's claim, draft 26's word), *none* and *empty* (absence and an empty socket). None names what acts amount to; each is for the lead to see |
 
 ## 8. The stranger's read (stage 3)
 
-*To be written by stage 3.*
+*A fresh agent, given the section alone (no ledger, no companion, no prompt) and two scenarios as bare acts and fields: the pull-rail invoice serving an assent the reader signed, settled by a receipt and an invoice end; an agreement dissolved by its parties while one obligation is not met. Summarised here, the scribe's wording (INFERRED from its report).*
+
+**It wrote both sides of both scenarios** from the section's words: the same blocks as 3.1 and 3.6, and a [W3] header whose chain line carries the closing pointer's claim. In the pull-rail scenario, as 3.6 found, only the two amounts are compared, and who is paid is never compared with the text. In the dissolution, it found the header shows nothing about [T2] being dissolved or not dissolved: those are the verifier's, shown beside; it could not say which answer applies without draft 26 (5.5.3), which is as the section means.
+
+**Fixed in the section, needing no choice:**
+
+| Where it stopped | Fix |
+| --- | --- |
+| C3's form for Agreements' Terms not given | `Agreements, Terms` or `Agreements, Statement` |
+| C4: the order of `this text` and `directly, by`; a route of several steps; which field `by` names | `, directly, by` and the field; `through` the act the act's own route field names, `, by` that field, the rest of the route being that act's own line |
+| C5: where the closing pointer's claim goes | `closing_pointer`, the root's `mact`, then the claim |
+| A1: separators inside an entry | `party` and its position, a comma, a space, then the rest |
+| Matching "by the fingerprint it shows" against `this text` and `act` and a number, which show none | `this text` read as the text's own act id, `act` and a number as the act that block was matched with |
+
+**Needing a choice, listed** (section 6): who is paid never compared on a later act (L5); a later assent's `role` never meeting the spot in `parties` (L17); a later K7 act's D group never in the header (L18); met or not met beside a line that does not name its cMIP (L19); C4 and C5 naming `terms` twice, and A7's inner `: ` (L20). **Not a fault:** `envelope` and `envelope_at` are two fields of draft 26 (§4.2), the first A5, the second a C5 entry; a client showing [T2]'s verifier answer beside [T3]'s `closing_pointer` entry is what the matching paragraph's last sentences allow. **Unavoidable blanks**: the clock's and the keeper's identifier forms (the MICS's, section 4), and D5's translations (Development's form, L12).
 
 *End of the companion. The scribe's session H3; a proposal; nothing here is decided.*
