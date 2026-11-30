@@ -1,6 +1,6 @@
 # The header, draft 2: the companion
 
-*The scribe's session H3, 30 November 2026, for Nobody, allegedly, and the MOR lead. Beside `docs/header/header-section-draft-2.md`, which holds the rules; this file holds why each line is there, what changed from draft 1, the seven scenarios, what each layer's rewrite must add, the parked items, and what the section writes as the least of a choice (marked "(listed)" there). A record of work and a proposal: nothing in it is decided, and no MIR, draft, suite, code, vector, byte or key is changed by it. Marks, as draft 1's: **TRACED** (to a ledger entry, a reading of the MOR lead, or a field of a text), **COUNTED** (by the check script of stage 3, kept outside the repository), **INFERRED** (the scribe's reading).*
+*The scribe's session H3, 30 November 2026, for Nobody, allegedly, and the MOR lead; its second pass, the scribe's session H4, the same day. Beside `docs/header/header-section-draft-2.md`, which holds the rules; this file holds why each line is there, what changed from draft 1, the seven scenarios, what each layer's rewrite must add, the parked items, and what the section writes as the least of a choice (marked "(listed)" there). A record of work and a proposal: nothing in it is decided, and no MIR, draft, suite, code, vector, byte or key is changed by it. Marks, as draft 1's: **TRACED** (to a ledger entry, a reading of the MOR lead, or a field of a text), **COUNTED** (by the check script of stage 3, kept outside the repository), **INFERRED** (the scribe's reading).*
 
 **The wish** (Nobody, allegedly, 26 November, 16:46, at the top of `docs/decisions.md`): "We need to change the current wish to updating the core after the findings"
 
@@ -10,6 +10,8 @@
 
 **How his words are quoted.** Every quotation of his is copied from `docs/decisions.md` on main, typos kept; every "Arrived at (to check)" line is the MOR lead's reading, not his words, and is cited as the lead's. The ground is the MOR lead's note `docs/lead/notes/2026-11-30-ground-for-the-header-draft-2.md` (pull request 511), every line not quoted from him the lead's, to check. The texts read: Agreements draft 26 at 6e9f0723 (`docs/agreements-from-scratch/draft-26.md`, sha256 `62bf3960a34a6faf3ef9678bce8108b679301cbc3444938469b972e21bc9311a`) and its report's "For the header's next session"; Money draft 15 at d0f77ae1 (`docs/money-redraft/MIR-money-draft-15.md`, sha256 `1994a93f66961900f325705f6364aa5c5e2b25b1207d7a6e85b6948e811c4452`) and its report's "For the header"; the lead's answers to MO1's fourteen (`docs/lead/notes/2026-11-30-answers-mo1.md`); the inbound reports of 29 November (`docs/lead/notes/inbound/2026-11-29/`) and DubLaw's study J (pull request 484); Envelopes draft 12 and Development draft 12, by `spec/README.md`, only for the fields a line names.
 
+**H4's ground.** The MOR lead's answers to H3's twenty-one (`docs/lead/notes/2026-11-30-answers-h3.md` on main, pull request 515), by the numbers of the report's "What needs a choice" at 565b793d, every answer the lead's, to check; the lead's principles (`docs/lead/principles.md`) and "What stands now" (`docs/lead/what-stands-now.md`); Money draft 15 at 50dc49b6 (`docs/money-redraft/MIR-money-draft-15.md`, sha256 `4f324c59efac43cc9d77650bce91d04b3233578c21df1af58e7ba6e5e80b88f8`) and its report's "For the header"; Agreements draft 26 at 927ac990 (`docs/agreements-from-scratch/draft-26.md`, sha256 `f116472df7d9aa6d6e961ae95dccd3ccb74a06ff47785e785ef36fc1223fbe75`), its report's "What P17 changed", and encoding 3 at the same commit, only where a key the scenarios named as missing is now written. MO2's eleven (`docs/lead/notes/2026-11-30-answers-mo1.md`, "MO2's eleven", pull request 517) and P17's three with "the keepers' socket" (`docs/lead/notes/2026-11-30-answers-p15.md`, pull request 519) are not yet in those texts: where a line would need one, the line is written on the text as it stands and listed (section 6, H4's list). H4's changes are in section 2.1; the rows below and the scenarios are brought to them. The letter [w] ("a spot's `what`", P17's row a) is in draft 1's companion only, which is left as it is; no file of draft 2 holds it.
+
 ## In plain words
 
 Every act of Envelopes, Money, Agreements and Development finds a text, its human form. The text comes first; the acts come after and point to it. At the top of the text, a tool writes a few lines from the acts' bytes, and a person, or a good client, puts each act's own lines beside them and sees whether they match. The verifier never reads them.
@@ -17,6 +19,8 @@ Every act of Envelopes, Money, Agreements and Development finds a text, its huma
 Draft 2 writes the same header on the two texts that changed since draft 1. Agreements now says an agreement is dissolved or not dissolved, and its obligations met or not met: the verifier answers those, so the header never writes them, and a client may show them beside the ending line in those words. A new line shows which spot an assent fills (`role`). Money now has three statements, the invoice, the receipt and the invoice end: the receiver, the amount and the chain are read from their fields, and an invoice shown to a person says whether it serves something that person signed ("you agreed to this") or not ("nothing you signed"). A cMIP's parameters get a line of their own, in the cMIP's own translation. The clock and the keepers are always written, `none` where the Terms name none.
 
 The template is 25 lines (COUNTED): 5 common to every act, 5 for Envelopes, 3 for Money, 8 for Agreements, and a group of 4 for every cMIP an act uses. Walking the seven scenarios (section 3) shows the lines working, and shows where they stop: chiefly, Terms no longer carry a receiver, so an invoice made after the text has its receiver compared with nothing (section 6, L5).
+
+H4, the second pass, writes in the MOR lead's answers to those stops and brings every line to Money and Agreements as they now stand. The main change: where an invoice serves Terms, the client adds to its receiver line whether the one paid is a signer the parties line names, the agreement's own pointer, or neither, so that a person deciding whether to pay sees "neither" before paying (section 3.8). It is shown, never compared, and no verifier reads it. Money's four acts now all find their text; the closing pointer's line is in his words; where a cMIP gives no translation of its parameters, the line says so. The template is still 25 lines.
 
 ## 1. Why each line is there
 
@@ -26,31 +30,31 @@ The template is 25 lines (COUNTED): 5 common to every act, 5 for Envelopes, 3 fo
 | --- | --- | --- | --- |
 | The header is the client's | "The header is the client's: "cannot lie on these. Verify yourself"" (29 November, 01:33–01:51) | "I never meant it for the verifier. I meant if for the client. It's the human check of the verifier. One end is byte, the other humans."; "What the header does is pick a few fields an say 'cannot lie on these. Verify yourself'" | "the header is the client's, never the verifier's"; "A line with no byte behind it has no place in the template." |
 | The test for a line | "The header's test: what is needed to decide" (09:48) | "Yes, it is the purpose I think."; "what is needed in order to decide must have the human translation of the bytes" | "what no byte holds (a title, "the latest", "ended", "valid", what the words mean) is never a line" |
-| Which acts | "Every act links to a text" (27 November, 23:18–23:19); "Identity and Text need no text link" (29 November, 09:53) | "The link is compulsory, how it is delivered, directly or indirectly may vary"; "Identity does not need it, as it is universal on the protocol. Text does not need a text companion either." | "Every act of Envelopes, Money, Agreements and Development has at least one way to find its text, directly or through what it names" |
+| Which acts | "Every act links to a text" (27 November, 23:18–23:19); "Identity and Text need no text link" (29 November, 09:53) | "The link is compulsory, how it is delivered, directly or indirectly may vary"; "Identity does not need it, as it is universal on the protocol. Text does not need a text companion either." | "Every act of Envelopes, Money, Agreements and Development has at least one way to find its text, directly or through what it names"; H4: Money's four acts each have a route at 50dc49b6 (`text` on the payee pointer, and on an invoice with no `serves` and a receipt with no `answers`), the receipt's by the lead's answer 14, "Money adds the same text field to a receipt with no `answers`" |
 | One template | "The header's form is the MICS's" (27 November, 23:40) | "Going back to the header… so the header is formatted for all MIRs in the MICS, the reason being some thanking an indirect route." | "the header has one form, written in the MICS for every MIR" |
 | Positions, from 0 in the bytes, from 1 for people | the ground's lean (pull request 511, section 2); DubWeb's 5 and DubLaw's first batch 23 | none of his on positions; his test | "as the bytes count, shown to people from 1; one sentence" (the lead's, to check) |
 | C1 `act`, C4 `text` | "The header: text first, the act says "find my human form here"" (09:31–09:47) | "So yes, text has to come first, and the other act(s) point to it. What matters is that code act states “find my human form here”" | "each says "find my human form here"" |
 | C2 `signer` | "The envelope follows its text, and what its header holds" (09:54–09:58) | "It can be used to check the claim of what is being offered, true." | "Its header lines are its signer, the media, …" |
 | C3 `kind`, Money's three statements | "The header's lines, one by one", what kind of act it is; "Invoices and receipts" (30 November, 06:28–06:31) | "Yes, it shows, but limited to what the core can know"; "It still has three statements, invoice, invoice end, receipt." | "the act's layer, type and, for a Statement, kind, in the core's own names only"; Money draft 15's act names |
 | C5 `chain` | "The header's lines, one by one": the closing pointer; a Statement's settlement; what a payment fulfils | "The hash chain already provides this though"; "It needs to apply I suspect, because it’s how that act finds a text" | "that line tells "no longer valid" (a closing pointer) apart from "relied on" (`relies_on`)" |
-| C5, the closing pointer as its claim | "The closing pointer: no longer valid, and it once existed" (28 November, 09:05–09:09) | "this act is not valid anymore,"; "we want the users of this next act to know that it once existed" | the ground's lean: "the line states what the new agreement claims ("closes agreement X"), not that it is closed; the check is the verifier's"; written in draft 26's words (section 6, L1) |
+| C5, the closing pointer as its claim | "The closing pointer: no longer valid, and it once existed" (28 November, 09:05–09:09) | "this act is not valid anymore,"; "we want the users of this next act to know that it once existed" | the ground's lean: "the line states what the new agreement claims ("closes agreement X"), not that it is closed; the check is the verifier's"; written in draft 26's words (section 6, L1); H4: the lead's answer 1, "As leaned: draft 26's words, his ("no longer valid, and it once existed"); the lead's "closes agreement X" withdrawn": the value now `, claims no longer valid, and it once existed`, as the note quotes his words; whether it dissolves, and where that stands, beside (draft 26, 5.5.4; 5.5.3) |
 | C5, `contested` | "The contest" (13 November); "Who may contest" (29 November, 12:24–12:26) | "the signers of the agreement are contested at first, not the services they pick"; "Initially, it was agreed that only a buyer could make one. So, that means that an unknown party that has signed and fulfilled its end can, a partner can, but a nobody cannot." | the ground's lean: ""contested", his word, where a contest stands"; DubLaw's second batch, 10, and DubWeb's 2 |
-| C5, Money's fields | "Invoices and receipts" (30 November, 06:28–06:31) | "Receipt is not always matching an invoice, so the case where it does we need the Ended act to close the invoice." | the ground: "the receipt's `answers`, the invoice's `serves`, the invoice end's `closes` and `settled by`; the price tag's row goes" |
+| C5, Money's fields | "Invoices and receipts" (30 November, 06:28–06:31) | "Receipt is not always matching an invoice, so the case where it does we need the Ended act to close the invoice." | the ground: "the receipt's `answers`, the invoice's `serves`, the invoice end's `closes` and `settled by`; the price tag's row goes"; H4: two invoice ends closing one invoice are a fork, shown (Money draft 15 at 50dc49b6, rule 14), the verifier's answer beside, never a line |
 | V1 to V5 | "The envelope follows its text, and what its header holds" (09:54–09:58) | "App prepares both acts, text goes first, envelope follows."; "It can be used to check the claim of what is being offered, true." | "the media, the work hash, the size once unlocked, and whether it is locked or public"; "a key delivery's line says what it opens" |
-| M1 `receiver` | "The header's lines, one by one", the receiver line | "Absolutely. So, impersonators have a tougher game to play" | "a receiver line, translated from the field that names the payee, in whichever layer it ends up"; the ground: the payee pointer's `payee`, the invoice's `payee`, the receipt's `paid` |
-| M2 `refund route` | "The header's lines, one by one", the refund route | "Yes, even if it is only to check it actually exists." | "that it exists, and through which rail; never that a refund will be made"; the ground: the receipt's only, the "pipeline's side" request dropped |
+| M1 `receiver` | "The header's lines, one by one", the receiver line | "Absolutely. So, impersonators have a tougher game to play" | "a receiver line, translated from the field that names the payee, in whichever layer it ends up"; the ground: the payee pointer's `payee`, the invoice's `payee`, the receipt's `paid`; H4: the receipt's form as written (the lead's answer 4); **the comparison**, the lead's answer 5: "Against the scribe's lean: compare, as a line, not a rule." "where an invoice serves Terms, its M1 line says whether the payee is a signer A1 names, the agreement's own pointer, or neither. The verifier is untouched; a person deciding whether to pay sees "neither" before paying." |
+| M2 `refund route` | "The header's lines, one by one", the refund route | "Yes, even if it is only to check it actually exists." | "that it exists, and through which rail; never that a refund will be made"; the ground: the receipt's only, the "pipeline's side" request dropped; H4: rule 16 at 50dc49b6, "the third does not apply to it, and any bound on it is the routing cMIP's (task 16)", so no entry rule 3 gives bounds it, and no line says so |
 | M3 `your signature` | "Invoices and receipts" (30 November, 06:03–06:27) | "I mean someone could adresss me an invoice for 1M USD, I have no reason to pay it if it sits alone"; "True, it can track what I agreed to and what I did not agree to. Nice" | "a client can show what the payer agreed to and what not, by whether the invoice names an agreement the payer signed"; the ground's added line, "you agreed to this" or "nothing you signed" (the lead's, to check) |
 | A1 `parties` | "The header's lines, one by one", whom an act is addressed to | "An agreement can be addressed to someone without addressing the Mor act to the person, si only listing the parties." | "Where a person is chosen, the parties line shows it" |
-| A2 `for` | "The header's lines, one by one", on whose behalf | "Well spotted, we were looking at the grant in the wrong direction. It”s more… does the person signing this really acts for the entity it claims… as the useful question."; "Agreed. Whatever the verifier can do alone is always best." | "one line states the claim"; shown, not compared, on an act with no block (DubLaw's first batch 23, as it leans) |
-| A3 `ending`, and the words beside it | "The header's lines, one by one", the ending condition; "Obligations end, agreements dissolve" (29 November, 14:47–15:41) | "Absolutely. Very important one, but the core cannot say “these are the conditions” but only “condition exist under cMIPx”"; "where di i say it could? obligations are either met or not met, if openobligations are not met, agreement cannot be disolved."; "please, use my language, it was precise for a reason, to avoid falling in traps..." | "or that the socket is empty, the client labelling the default"; "the words are his: dissolved, not dissolved; met, not met" |
+| A2 `for` | "The header's lines, one by one", on whose behalf | "Well spotted, we were looking at the grant in the wrong direction. It”s more… does the person signing this really acts for the entity it claims… as the useful question."; "Agreed. Whatever the verifier can do alone is always best." | "one line states the claim"; shown, not compared, on an act with no block (DubLaw's first batch 23, as it leans); H4: the lead's answer 7, "As leaned": A2 also from Money's `for` and `under` (Money rule 4), once the MICS gives them as fields common to every layer |
+| A3 `ending`, and the words beside it | "The header's lines, one by one", the ending condition; "Obligations end, agreements dissolve" (29 November, 14:47–15:41) | "Absolutely. Very important one, but the core cannot say “these are the conditions” but only “condition exist under cMIPx”"; "where di i say it could? obligations are either met or not met, if openobligations are not met, agreement cannot be disolved."; "please, use my language, it was precise for a reason, to avoid falling in traps..." | "or that the socket is empty, the client labelling the default"; "the words are his: dissolved, not dissolved; met, not met"; H4: where a dissolution stands, in draft 26's words (5.5.3, "Where a dissolution stands", at 927ac990); met or not met also beside the body's D1 line (the lead's answer 19, "As leaned") |
 | A4 `clock`, always | "The header's lines, one by one", the clock; "DubLaw's six, wave four" (14:22–15:31) | "And clock is a must when clock is used in a condition."; "Everybody could see the clock in the header if they looked"; "i think yes it should. agreement runs on an anchored basis, its dissolution should be anchored too" | "a clock line wherever a clock is used in a condition"; the ground's lean on DubLaw's J: "an absent line is not the same as an empty one" |
 | A5 `envelope` | "The header's lines, one by one", the envelope | "Absolutely. It’s the what of the offer." | "an envelope line wherever Terms name one" |
 | A6 `amount` | "Terms carry the price, in Money's terms" (09:59–10:01) | "Two people sitting down and writing an agreement about a sale will wrote down the price. It’s one of those basic elements, no?"; "Of course the agreement act that needs money, will point to money sockets and use money terms" | "The header's price line translates the Terms' own byte"; the ground: "A6 `amount` from the invoice's and the receipt's"; one amount per Terms (DubLaw's J, 1) |
-| A7 `keepers`, always | "Keepers: cross verification by default, a socket to lift it" (27 November, 23:52, to 28 November, 00:00); "The header is the client's" | "Agreed, and there is a socket to lift it. (Which needs to be in the header)"; "Not all headers will point to a specific relay, but one used for keepers in agreements will." | "That socket is among what the header carries"; `none` where absent, as A4 |
+| A7 `keepers`, always | "Keepers: cross verification by default, a socket to lift it" (27 November, 23:52, to 28 November, 00:00); "The header is the client's" | "Agreed, and there is a socket to lift it. (Which needs to be in the header)"; "Not all headers will point to a specific relay, but one used for keepers in agreements will." | "That socket is among what the header carries"; `none` where absent, as A4; H4: the socket named "the keepers' socket", as draft 26 at 927ac990 names it in §4.1 and §4.4, case 2 |
 | A8 `role` | "DubLaw's six, wave four", DubLaw (E) | "Whatever the unknown party spot sets up as conditions are accepted when signing for it" | the ground: "The assent's new field `role`, naming the role's position"; DubLaw's first batch 23, "which spot an assent fills" |
 | D1, D3 | "The header's lines, one by one", a cMIP in the header; "No authors line", then (11:51–11:52) | "Fingerprint was the first one, its MOR name, then the tasks it uses. The author and its text are not relevant here, and can be found if curious."; "A cMIP that claims to be only about envelopes cannot slide in money code without it showing in the header."; "My fault in my unstructured dumping of thoughts. Should have been, it’s fingerprint aka its MOR name" | "a cMIP's lines are its fingerprint, which is its MOR name, and every task it uses"; the power's sort on D1 (the ground's lean; section 6, L13); the routing task, `Money 16` |
 | D4 `fee` | "The header's lines, one by one", a specification's fee | "22 yes to the fee, so there is no lies about it." | "a fee line wherever a cMIP an act uses takes a fee" |
-| D5 `parameters` | "The header's test: what is needed to decide" (09:48) | "what is needed in order to decide must have the human translation of the bytes" | the ground's lean on DubWeb's "who but not how many": "one line form for a socket's parameters, translated by the socket's cMIP; the header shows the cMIP's translation, never its own" |
+| D5 `parameters` | "The header's test: what is needed to decide" (09:48) | "what is needed in order to decide must have the human translation of the bytes" | the ground's lean on DubWeb's "who but not how many": "one line form for a socket's parameters, translated by the socket's cMIP; the header shows the cMIP's translation, never its own"; H4: the lead's answer 12, "As leaned": `no translation given` where a cMIP gives none, until Development gives the form; no fingerprint of the parameters |
 | No title | "No title in the header" (09:49–09:52) | "I lean no title. It’s not something the human needs to rely on. It’s just a replacement for the hash" | "the header carries no title" |
 | No authors line | "No authors line" (11:50) | "Parties is what matters I’d say. Do I need to know the name of the lawyer that drafted the contract? Sometimes, but I can find it easily." | "no authors line in the header; the parties line is what matters" |
 | No Identity lines; no vault or routing line | "The header's lines, one by one", Identity's lines; a vault's limits | "I could have yes, identity needs no text that I can think of. It”s all for the verifier to manage."; "Yes, let’s keep the pots, with their two keys. What goes where is decided by the user. So, that part needs to become grammar for the cMIP that will rule it." | "no Identity lines"; Money draft 15 puts the vault and the routing declaration in Identity's declarations slot |
@@ -58,12 +62,60 @@ The template is 25 lines (COUNTED): 5 common to every act, 5 for Envelopes, 3 fo
 | No grantee | the same, on whose behalf | "So, I lean that the grant does not need to show. I just fail to see why it is needed." | "The grantee and its own agreement … are no decision line" |
 | No verifier's answer as a line | "The header is the client's"; "Obligations end, agreements dissolve"; "Invoices and receipts" | "The verifier talks MOR."; "all we have are invoices and receipts, invoices can then be marked as settled or not" | "what no byte holds … is never a line"; settled or not settled is Money's answer (Money draft 15, rule 15) |
 | The words' header is lines inside the text; text first | "The header: text first …" (09:31–09:47) | "A third act defeats the “both files have the same header”" | "no companion act for the header" |
-| Matching is the client's | "A mismatch is the client's call" (10:02–10:03) | "A good client will refuse them, label it as “not matching” and make it non actionable. But, it”s a client job and decision." | "what a client does on a mismatch is the client's job and decision, not a rule of the core" |
+| Matching is the client's | "A mismatch is the client's call" (10:02–10:03) | "A good client will refuse them, label it as “not matching” and make it non actionable. But, it”s a client job and decision." | "what a client does on a mismatch is the client's job and decision, not a rule of the core"; H4: the lead's answers 10, 11, 17 and 18, "As leaned": the nearest act on the route with a block; a D group by its cMIP; a later assent's A8 against A1's entry at that position, which must be a spot; a later K7 act's D group shown, not compared, as A2 |
 | The header first | "The header first" (01:12) | "I think this header needs to be defined first. So all work on layers can benefit from it when running scenarios" | "the header is defined before the layers' rewrites go on" |
 
 **The fields each line translates** are TRACED to the texts read only for them: Envelopes draft 12, Part three (Bake, type 0; Key delivery, type 1); Money draft 15, "The data each act carries" (Payee pointer, Invoice, Receipt, Invoice end; the vault and the routing declaration); Development draft 12, Part three (the specification's fields 2, 7 and 8; its task table, 1 to 15); Agreements draft 26 at 6e9f0723, §4.2 and §4.3, whose marks "(header: …)" name C3, C4, C5, A1 to A7 and D1. Draft 26 marks `role` with no header line; A8 is draft 2's (section 2).
 
-## 2. What changed from draft 1
+## 2. What changed
+
+### 2.1 What changed from draft 2 as H3 left it (H4)
+
+*By answer first: the MOR lead's twenty-one, by the numbers of H3's report's "What needs a choice" at 565b793d, each the lead's, to check. Then one row per line, and the paragraphs. Each with its ground (TRACED).*
+
+| # | H3's question | The lead's answer | In draft 2 now |
+| --- | --- | --- | --- |
+| 1 | L1, the closing pointer's words | as leaned, "draft 26's words, his"; "closes agreement X" withdrawn | written: C5, `, claims no longer valid, and it once existed`, "(listed)" gone |
+| 2 | L2, a contest's `relies_on` | as leaned | written as H3 left it: `relied on` |
+| 3 | L3, a payee pointer's `previous` | as leaned | written: the chain's paragraph, "listed" gone |
+| 4 | L4, a receipt's M1 | as leaned | written: M1, "(listed)" gone |
+| 5 | L5, who is paid on a later invoice | **against the lean**: compare, as a line, not a rule | written: M1, **the comparison**; the matching paragraph shows it, not compared; its reach marked "(listed)" (section 6, H4's list, N1 to N4) |
+| 6 | L6, M3 reads the signer of what `serves` names | as leaned | written as H3 left it |
+| 7 | L7, A2 from Money's `for` and `under` | as leaned | written: A2's "Translates", once the MICS gives them as common fields |
+| 8 | L8, an amount received above the invoice's | as leaned | written as H3 left it: compared by value; settled, Money's answer, beside |
+| 9 | L9, a unit by its Text act's `mact` | as leaned | written as H3 left it (a receipt's unit listed, N5) |
+| 10 | L10, the nearest act on the route with a block | as leaned | written: the blocks paragraph, "(listed)" gone |
+| 11 | L11, a later act's D group by its cMIP | as leaned | written: the blocks paragraph, as the matching paragraph had it |
+| 12 | L12, D5 where a cMIP gives no translation | as leaned | written: D5, `no translation given`; no fingerprint of the parameters; "(listed)" gone |
+| 13 | L13, the power's sort on D1 | as leaned | written as H3 left it |
+| 14 | L14, a receipt with no `answers` | as leaned, Money's | written: the routes table, by `text` (Money draft 15 at 50dc49b6, MO2's) |
+| 15 | L15, "anchored" as a line | as leaned: no line | written as H3 left it (the "No line" list names "anchored") |
+| 16 | L16, `resolves` as a line of its own | as leaned: no | written as H3 left it: an entry of C5 |
+| 17 | L17, a later assent's `role` | as leaned | written: the blocks and matching paragraphs, A8 against A1's entry at that position, matching only where it is a `spot` |
+| 18 | L18, a later K7 act's D group | as leaned | written: the blocks and matching paragraphs, shown, not compared |
+| 19 | L19, met or not met beside A3 | as leaned | written: A3, also beside the body's D1 line |
+| 20 | L20, `terms` in C4 and C5; A7's inner `: ` | as leaned | written as H3 left it |
+| 21 | H2's 3, D2's number unused | as leaned | written: the D paragraph, renumbered when the MICS takes the section in |
+
+*Counted* (COUNTED): 21 answers, all written: 13 by a change in the section (1, 3, 4, 5, 7, 10, 11, 12, 14, 17, 18, 19, 21), 8 standing as H3 wrote them (2, 6, 8, 9, 13, 15, 16, 20); none left out.
+
+**By line.**
+
+| # | Line | Added, changed or dropped | What | Ground |
+| --- | --- | --- | --- | --- |
+| 1 | C5 `chain` | changed | the closing pointer's value in his words, "(listed)" gone; whether it dissolves, and where that stands, beside; two invoice ends closing one invoice a fork, Money's answer, beside the `closes` entries | the lead's answer 1; draft 26 at 927ac990, 5.5.4 and 5.5.3; Money draft 15 at 50dc49b6, rule 14 |
+| 2 | M1 `receiver` | changed | the receipt's form, "(listed)" gone; **the comparison**, on an invoice whose `serves` names Terms: `a signer A1 names`, `the agreement's own pointer` or `neither`, shown by the client, never in a text's header, never compared | the lead's answers 4 and 5; Money draft 15 at 50dc49b6, the invoice's `payee`, rule 4 |
+| 3 | M2 `refund route` | changed | no entry of rule 3 bounds it; any bound the routing cMIP's, never a line | Money draft 15 at 50dc49b6, rule 16 |
+| 4 | A2 `for` | changed | also Money's `for` and `under`, once the MICS makes them common; Money's acts answered by Agreements | the lead's answer 7; Money rule 4 |
+| 5 | A3 `ending` | changed | where a dissolution stands, in draft 26's words, beside; met or not met also beside the body's D1 line | draft 26 at 927ac990, 5.5.3; the lead's answer 19 |
+| 6 | A6 `amount` | changed | a receipt's unit marked "(listed)": Money draft 15 gives it "in the rail's unit" | Money draft 15 at 50dc49b6, the receipt's `amount`; MO2's answer 8, not yet in Money's text (N5) |
+| 7 | A7 `keepers` | changed | "the keepers' socket", draft 26's name; the identifier's form marked "(listed)" | draft 26 at 927ac990, §4.1, §4.4 case 2; encoding 3 at 927ac990, E6 (N6) |
+| 8 | D3 `tasks` | changed | `Money 17`, the custody task, beside `Money 16` | Money draft 15 at 50dc49b6, task 17 |
+| 9 | D5 `parameters` | changed | `no translation given` where the cMIP gives none; no fingerprint of the parameters; "(listed)" gone | the lead's answer 12 |
+
+No line is added or dropped. Unchanged: C1 to C4, V1 to V5, M3, A1, A4, A5, A8, D1 (25 lines, 9 changed, 16 unchanged; COUNTED). **Paragraphs and tables**: the head names H4, the lead's note and the two texts' commits; the chain's paragraph loses "listed"; the D paragraph names the keepers' socket and the renumbering (answer 21); the blocks paragraph drops "(listed)" and gains A8 against A1 and a D group no group there names (answers 10, 11, 17, 18); the routes table's Money rows give every Money act a route at 50dc49b6, no row reading "none today" or "once Money writes it" (answer 14; Money's `text`); the routes paragraph names Money's own routes and that a Money act lacking a required `text` is not a Money act; the declarations sentence names the custody declaration; the matching paragraph gains A8 against A1, the D group shown, the comparison shown and not compared, and where a dissolution stands among the answers beside. The "No line" list is unchanged: the custody declaration, an Identity declaration, is already under "any act of Identity, or any of its fields". **Mechanical**: none beyond the above.
+
+### 2.2 What changed from draft 1 (H3)
 
 *One row per line added, changed or dropped, then the tables' rows and paragraphs. Each with its ground (TRACED).*
 
@@ -89,11 +141,11 @@ No line is dropped. **Rows and paragraphs**: the chain's table loses Money's fiv
 
 ## 3. The seven scenarios
 
-*Each walked as a client walks it, both sides written out: the text's header as its lines, then each act's lines as the template gives them from its fields, compared line by line. Ids are letters in brackets; no hash, key or address. A line marked "no byte today" rests on a field a layer must add (section 4). All INFERRED, from the section and the fields TRACED in section 1.*
+*Each walked as a client walks it, both sides written out: the text's header as its lines, then each act's lines as the template gives them from its fields, compared line by line. Ids are letters in brackets; no hash, key or address. A line marked "no byte today" rests on a field a layer must add (section 4). H4 walked again the scenarios whose lines changed (3.1, 3.5, 3.6, 3.7; 3.2 to 3.4 read the same) and added 3.8. All INFERRED, from the section and the fields TRACED in section 1.*
 
 **The letters.** Identities: [S] a seller who uploads a file; [P] a payment specialist; [Y] the reader, a buyer; [X] a stranger; [V] a cMIP's creator; [a1], [a2], [a3] a band's members; [N] a venue. Keepers [q1], [q2], [q3]; a clock [c]. Specifications: [M] a media module; [L] a request rail Module (field 11 holds 0), [L2] a push rail Module (field 11 holds 1); [k1] a body's cMIP, [k2] a completion cMIP, [k3] a power's cMIP, [k4] an ending condition's cMIP, [k5] a spot's cMIP, [k9] a keepers' cMIP. Text acts: [U] and [U2] units; [W…] words. Other: [PP] [P]'s payee pointer; [W] a work hash.
 
-### 3.1 His locked-file purchase
+### 3.1 His locked-file purchase (walked again by H4)
 
 His order (the ledger, 09:41–09:47): the envelope's text, then the envelope; the agreement's text, then the Terms and the partner's assent; later, the buyer's acts and the services carrying out what was defined. Draft 2 adds Money draft 15's statements: an invoice by [P], serving the Terms, prepared with the text, so that it has a block (INFERRED; whether an open invoice is how a deal offered to unknown parties asks for money is under investigation by Dubsar, "Invoices and receipts", 06:38–07:02).
 
@@ -151,14 +203,15 @@ MOR header end
 | A3 `ending` | conditions exist under [k4] | `condition` [k4] | match. **Beside it**, the verifier's answer: not dissolved, or dissolved; while [Y]'s filling is owed something, "not dissolved", with the reason "an open obligation is not met" (draft 26, 5.5.3, 5.10.6); never a line |
 | A4 `clock` | [c] | `clock` [c] | match |
 | A5 `envelope` | [B] | `envelope` [B] | match |
-| A6 `amount` | 1000 [U] | `amount` 1000 [U] | match; **no byte today**: the field's key is encoding 3's open item 26 |
-| A7 `keepers` | [q1]; [q2]; at how many: empty | `keeper`; the K9 socket: no key | match; "at how many" has **no byte today** (encoding 3, open item 15) |
+| A6 `amount` | 1000 [U] | `amount` 1000 [U] | match; the field's key is now written (encoding 3 at 927ac990, Terms key 22, its item 26 taken) |
+| A7 `keepers` | [q1]; [q2]; at how many: empty | `keeper`; the keepers' socket absent (Terms key 20, encoding 3 at 927ac990) | match; the identifiers' form is a stand-in (encoding 3, E6; section 6, N6) |
 | D groups | four, as written | the sockets of `body`, `completion`, `condition` and party 3; each cMIP's field 2 | match; D5 for [k5] only, its parameters in its translation (**no form today**: Development must add one, section 4) |
 
 | Line | [WT], block 3 | [I], from its fields | Compared |
 | --- | --- | --- | --- |
 | C1 to C5 | act 3; [P]; Money, Invoice; through act 1, by serves; serves act 1 | [I]; [P]; Money, Invoice; through [T], by `serves`; `serves` [T] | the block is [I]'s; match |
 | M1 `receiver` | [P] | `payee` [P] | match |
+| M1, the comparison | never in a text | [I] serves [T]; `payee` [P] is party 2 of [T], a signer: `[P]; a signer A1 names` | shown, not compared |
 | A6 `amount` | 1000 [U] | `amount` 1000 [U] | match |
 | M3 `your signature` | never in a text | for [Y]: `serves` names [T], signed by [S]: `nothing you signed` | shown, not compared; it stays `nothing you signed` after [Y]'s assent, since [I] serves [T], not [AY] (section 6, L6) |
 
@@ -168,12 +221,12 @@ Block 2 against [AP] matches as in draft 1.
 
 | Act | Its lines but C1 to C5, A2 and M3 | Against | Said |
 | --- | --- | --- | --- |
-| [AY], [Y]'s assent | A8 `role`: party 3 | block 1, through [T] | **not in the header**: block 1 holds A1's `party 3, spot`, and no `role` line (section 6, L17) |
+| [AY], [Y]'s assent | A8 `role`: party 3 (Statement key 12, encoding 3 at 927ac990) | block 1, through [T]: A1's entry at party 3 | match: that entry is `spot` (the lead's answer 17) |
 | [R], [Y]'s receipt | M1 `receiver` [P], through [PP], rail 1; M2 `refund route` exists, through [L2]; A6 1000 [U] | block 3, through [I] | M1: match, by the fingerprint [P]. A6: match. M2: **not in the header**; it counts, [Y] being the payer who brings it in, which is Money's answer beside (rule 16) |
 | [E], [P]'s invoice end | none: C5 `closes` [I]; `settled by` [R] | block 3, through [I] | nothing compared. **Beside it**, Money's answer: settled, [R] being valid, answering [I] and meeting its amount (rule 15); never a line |
 | [D], [S]'s key delivery | V5 `opens`: the media of [B] | not [WT]: [D] reaches [WB] through [B] | as draft 1: **silent** on whether [D] follows [R] |
 
-**Where a lie would show**: words saying *pay [S] directly* over block 3's `receiver: [P]` (M1); words naming another file over `envelope` [B] (A5); words saying *one filling for anyone* over [k5]'s translation (D5); words saying *two keepers suffice* over `at how many: empty` (A7). **Where the template is silent**: authors; the spot's proof; what the words mean; whether [Y] owes anything (the obligation is the agreement layer's, read by [k1], answered beside A3).
+**Where a lie would show**: words saying *pay [S] directly* over block 3's `receiver: [P]` (M1); words naming another file over `envelope` [B] (A5); words saying *one filling for anyone* over [k5]'s translation (D5); words saying *two keepers suffice* over `at how many: empty` (A7); an invoice by [X] serving [T], paid to [X], over its comparison, `neither` (M1; 3.8). **Where the template is silent**: authors; the spot's proof; what the words mean; whether [Y] owes anything (the obligation is the agreement layer's, read by [k1], answered beside A3).
 
 ### 3.2 A cMIP and its specification
 
@@ -276,7 +329,7 @@ MOR header end
 
 **A lie would show** more than in draft 1: where [T4'] names no clock and its words still say *one month*, the header now reads `clock: none` beside them, a line the eye catches (DubLaw's J: "Four Terms end by a date or by one party in words alone."); and where the words say *one month* over a translation saying *one year* (D5). The refusal of a condition in time with no stated clock stays the verifier's (5.8.6). **Silent**: the anchoring itself, never a line (section 6, L15).
 
-### 3.5 An agreement with three keepers and a K9 socket
+### 3.5 An agreement with three keepers and a K9 socket (walked again by H4)
 
 [T5], Terms by [S]: `keeper` [q1], [q2], [q3]; beside them, the K9 socket [k9] with parameters (*two of three*); words [W5] saying *kept at three relays; two suffice*.
 
@@ -301,12 +354,12 @@ MOR header end
 | Line | [W5], block 1 | [T5], from its fields | Compared |
 | --- | --- | --- | --- |
 | A3 `ending` | empty | `condition` absent | match; a client may write *every known party, by default* beside it |
-| A7 `keepers` | [q1]; [q2]; [q3]; at how many: under [k9] | `keeper`; the K9 socket: **no key today** | the keepers match; "at how many" has **no byte today** |
-| D1, D3, D5 for [k9] | [k9], in keeper; Agreements K9; two of the keepers named | the socket to add; [k9]'s field 2; its parameters in [k9]'s translation | match, once the key and the form exist |
+| A7 `keepers` | [q1]; [q2]; [q3]; at how many: under [k9] | `keeper`; the keepers' socket, Terms key 20 (encoding 3 at 927ac990) | match |
+| D1, D3, D5 for [k9] | [k9], in keeper; Agreements K9; two of the keepers named | the keepers' socket, key 20; [k9]'s field 2; its parameters in [k9]'s translation | match, once the form exists (**no form today**: Development's) |
 
-**A lie would show** where the words say *two suffice* over a translation saying *three of the keepers named* (D5): draft 1's "who but not how many" closed, where [k9] gives a translation. **Silent**: what a keeper's identifier is; whether the keepers hold the acts, which is the verifier's.
+**A lie would show** where the words say *two suffice* over a translation saying *three of the keepers named* (D5): draft 1's "who but not how many" closed, where [k9] gives a translation. **Silent**: what a keeper's identifier is beyond encoding 3's stand-in, the identity hash of the relay's operator (E6; N6); whether the keepers hold the acts, which is the verifier's.
 
-### 3.6 A pull-rail invoice serving an assent the reader signed, settled by a receipt and an invoice end
+### 3.6 A pull-rail invoice serving an assent the reader signed, settled by a receipt and an invoice end (walked again by H4)
 
 [WT] and [T] as in 3.1, but [T]'s text prepared with the Terms and [P]'s assent only (blocks 1 and 2, no invoice block). [Y] signed [AY], an assent to [T], `role` party 3. Then [P] signs [I2]: `payee` [P], `amount` 1000 [U], `to` [Y], `serves` [AY]. [Y] pays on [L], a request rail; [P] brings in [R2]: `rail` [L], `amount` 1000 [U], `paid` [PP], rail 1, `answers` [I2]. [P] signs [E2]: `closes` [I2], `settled by` [R2].
 
@@ -314,44 +367,73 @@ MOR header end
 
 | Act | Its lines | Against block 1 | Said |
 | --- | --- | --- | --- |
-| [I2] | C2 [P]; C3 Money, Invoice; C4 through [AY], by serves, then through [T], by terms; C5 serves [AY]; M1 `receiver` [P]; A6 1000 [U] | M1: **not in the header** (block 1 holds no receiver: [T] has no such field). A6: match | C1 to C5 shown. M3, for [Y]: `you agreed to this`: [AY], which `serves` names, is signed by [Y]. The invoice's `to` [Y]: no line |
+| [I2] | C2 [P]; C3 Money, Invoice; C4 through [AY], by serves, then through [T], by terms; C5 serves [AY]; M1 `receiver` [P]; A6 1000 [U] | M1: **not in the header** (block 1 holds no receiver: [T] has no such field). A6: match | C1 to C5 shown. M3, for [Y]: `you agreed to this`: [AY], which `serves` names, is signed by [Y]. M1's comparison: **none**: `serves` names an assent, not Terms (section 6, N1). The invoice's `to` [Y]: no line |
 | [R2] | C2 [P]; C3 Money, Receipt; C5 answers [I2]; M1 `receiver` [P], through [PP], rail 1; A6 1000 [U] | M1: **not in the header**. A6: match | no M2: the payee brought it in and named none |
 | [E2] | C2 [P]; C3 Money, Invoice end; C5 closes [I2]; settled by [R2] | nothing compared | **Beside it**, Money's answer: settled (rule 15); never a line |
 
-**Where a lie would show**: an [I2] asking 2000 [U] (A6 not matching block 1's 1000 [U]); an invoice serving an act [Y] never signed (M3, `nothing you signed`). **Where it stops**: an [X] signing an invoice `payee` [X], `serves` [AY], 1000 [U] reads exactly as [P]'s does: M3 `you agreed to this`, A6 match, M1 not in the header for both, so the person cannot tell [X]'s invoice from [P]'s by the header; only by C2 and M1 against block 1's A1 (party 2, [P]), which the matching rule does not compare (section 6, L5). **Silent**: whether [Y] owes the invoice, which sits in the agreement layer ("Exactly, the obligation sits in the agreement layer.").
+**Where a lie would show**: an [I2] asking 2000 [U] (A6 not matching block 1's 1000 [U]); an invoice serving an act [Y] never signed (M3, `nothing you signed`). **Where it stops**: an [X] signing an invoice `payee` [X], `serves` [AY], 1000 [U] reads exactly as [P]'s does: M3 `you agreed to this`, A6 match, M1 not in the header for both, so the person cannot tell [X]'s invoice from [P]'s by the header; only by C2 and M1 against block 1's A1 (party 2, [P]), which the matching rule does not compare (section 6, L5). After H4 it still stops here: the comparison the lead's answer 5 adds reaches an invoice whose `serves` names Terms, and [I2] and [X]'s invoice name [AY] (section 6, N1). **Silent**: whether [Y] owes the invoice, which sits in the agreement layer ("Exactly, the obligation sits in the agreement layer.").
 
-### 3.7 An invoice for 1M, addressed to someone who signed nothing
+### 3.7 An invoice for 1M, addressed to someone who signed nothing (walked again by H4)
 
-[X] signs [IX]: `payee` [X], `amount` 1000000 [U2], `to` [Y], no `serves`. [Y] signed nothing [X] made, and nothing [IX] names.
+[X] signs [IX]: `payee` [X], `amount` 1000000 [U2], `to` [Y], no `serves`, and so, by Money draft 15 at 50dc49b6, `text` [WX], a text [X] wrote first, whose header holds a block for [IX]: `signer: [X]`, `kind: Money, Invoice`, `text: this text, directly, by text`, `receiver: [X]`, `amount: 1000000 [U2]`. [Y] signed nothing [X] made, and nothing [IX] names.
 
 His words ("Invoices and receipts", 06:03–06:27): "I mean someone could adresss me an invoice for 1M USD, I have no reason to pay it if it sits alone"
 
 | Line | [IX], from its fields | Against | Said |
 | --- | --- | --- | --- |
-| C2 `signer` | [X] | none | shown |
-| C3 `kind` | Money, Invoice | none | shown |
-| C4 `text` | **none today**: no `serves`; the text field, once Money writes it | no text | the routes rule is unmet for [IX] until Money writes the field |
-| M1 `receiver` | [X] | none | shown |
-| A6 `amount` | 1000000 [U2] | none | shown |
+| C2 `signer` | [X] | block 1: [X] | match |
+| C3 `kind` | Money, Invoice | block 1: Money, Invoice | match |
+| C4 `text` | [WX], directly, by `text` | [WX]'s block 1: this text, directly, by text | match |
+| M1 `receiver` | [X]; no comparison: no `serves` | block 1: [X] | match |
+| A6 `amount` | 1000000 [U2] | block 1: 1000000 [U2] | match |
 | M3 `your signature` | for [Y]: no `serves`: `nothing you signed` | not compared | the line that answers him: the invoice sits alone |
 | the invoice's `to` | [Y] | | no line: whom an act is addressed to |
 
-**Once Money writes the text field**: [IX] names a text [WX] that [X] wrote first, whose block 1 holds `receiver: [X]` and `amount: 1000000 [U2]`, matching by construction; M3 still reads `nothing you signed`. What protects [Y] is M3 and Money rule 8 ("An invoice alone binds nobody"), never a match. **Silent**: why [X] asks, which, in his words, "sits elsewhere in a human mind or in an agreement" ("Invoices and receipts", 06:03–06:27).
+**Now that Money writes the text field** (H3 walked this scenario with none): every line matches [WX], by construction, since [X] wrote both; M3 still reads `nothing you signed`, and M1 carries no comparison, [IX] serving nothing. What protects [Y] is M3 and Money rule 8 ("An invoice alone binds nobody"), never a match. **Silent**: why [X] asks, which, in his words, "sits elsewhere in a human mind or in an agreement" ("Invoices and receipts", 06:03–06:27).
 
-### 3.8 What the seven show (COUNTED by the check script over sections 3.1 to 3.7)
+### 3.8 An invoice serving Terms, paid to neither (H4)
+
+The lead's answer 5 rests on his words on the receiver line ("The header's lines, one by one"): "Absolutely. So, impersonators have a tougher game to play". [WT] and [T] as in 3.1, the text prepared with the Terms and [P]'s assent only (blocks 1 and 2 of 3.1, nothing else). [Y] signed [AY], an assent to [T]. Then [X], whom [T] names nowhere, signs [IX2]: `payee` [X], `amount` 1000 [U], `to` [Y], `serves` [T]. It is signed by its `payee`, as Money rule 7 asks, and binds nobody (rule 8). Beside it, for the comparison's other two values: [I3], [P]'s invoice as [I] in 3.1 but made after the text, with no block; and [IA], an invoice made for the agreement (Money rule 4): `payee` [T]'s root, `for` [T], `under` [T], 1000 [U], `serves` [T].
+
+[IX2]'s side, against block 1 (the nearest act on its route with a block is [T]):
+
+| Line | [WT], block 1 | [IX2], from its fields | Compared |
+| --- | --- | --- | --- |
+| C1 to C5 | act 1, [T]'s block | [IX2]; [X]; Money, Invoice; through [T], by `serves`; `serves` [T] | shown, not compared |
+| M1 `receiver` | no such line: [T] carries no receiver | `payee` [X] | **not in the header** |
+| M1, the comparison | never in a text | [X] is not among [T]'s signers ([S], party 1; [P], party 2) and is not [T]'s root: `[X]; neither` | shown, not compared: the person sees `neither` before paying |
+| A6 `amount` | 1000 [U] | `amount` 1000 [U] | match |
+| M3 `your signature` | never in a text | for [Y]: `serves` names [T], signed by [S]: `nothing you signed` | shown, not compared |
+| the invoice's `to` | | [Y] | no line |
+
+The three invoices side by side, as a client shows them to [Y]:
+
+| Invoice | `payee` | M1, with the comparison | A6 against block 1 | M3, for [Y] |
+| --- | --- | --- | --- | --- |
+| [IX2], by [X] | [X] | `[X]; neither` | match | `nothing you signed` |
+| [I3], by [P] | [P] | `[P]; a signer A1 names` | match | `nothing you signed` |
+| [IA], for the agreement | [T]'s root | `agreement [T]; the agreement's own pointer` | match | `nothing you signed` |
+
+[IA] also carries A2, `for: [T], under [T]`, shown, not compared, once the MICS gives Money's `for` and `under` as common fields (the lead's answer 7); whether it counts in [T]'s name is Agreements' answer beside (Money rule 4), and [T] in 3.1 gives no power, so beside it a client shows that answer, never a line.
+
+**Where a lie would show**: [X]'s invoice, which in 3.6 read exactly as the true one, now reads `neither` where [P]'s reads `a signer A1 names`: impersonators have a tougher game to play. **Where it stops**: the comparison says whether the one paid is among the signers, not which signer the words say to pay: an invoice by [S], `payee` [S], reads `a signer A1 names` as [P]'s does, and only the words tell them apart, Terms carrying no receiver (section 6, N4). `neither` refuses nothing: what a client does with it is its own call. A holder of a filling of party 3 who invoices reads `neither`, a filling being no signer the Terms name (N3). **Silent**: whether [Y] owes any of the three, which sits in the agreement layer.
+
+### 3.9 What the eight show (COUNTED by the check script over sections 3.1 to 3.8)
 
 *Counted in the scenarios' tables: the word "match" (not "not matching"); "not in the header"; "not compared", with cells reading "shown" alone. Counted in the whole scenario: "no byte today", "no form today", "no key today" and "none today".*
 
-| | 3.1 | 3.2 | 3.3 | 3.4 | 3.5 | 3.6 | 3.7 | All |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| "match" | 14 | 4 | 2 | 3 | 3 | 2 | 0 | 28 |
-| A line with no byte, form or key today | 4 | 3 | 0 | 1 | 2 | 0 | 1 | 11 |
-| "not in the header" | 2 | 0 | 1 | 0 | 0 | 2 | 0 | 5 |
-| Shown, not compared | 1 | 0 | 0 | 0 | 0 | 0 | 5 | 6 |
+| | 3.1 | 3.2 | 3.3 | 3.4 | 3.5 | 3.6 | 3.7 | 3.8 | All |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| "match" | 15 | 4 | 2 | 3 | 3 | 2 | 5 | 4 | 38 |
+| A line with no byte, form or key today | 2 | 3 | 0 | 1 | 1 | 0 | 0 | 0 | 7 |
+| "not in the header" | 1 | 0 | 1 | 0 | 0 | 2 | 0 | 1 | 5 |
+| Shown, not compared | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 3 | 6 |
+
+H3's seven counted 28, 11, 5 and 6. The keys encoding 3 now writes (Terms keys 20 and 22, Statement key 12) and Money's `text` turn four "no byte today" into matches; the lead's answer 17 turns [AY]'s A8 from "not in the header" to a match; 3.7 is now matched against [WX], by construction; 3.8 adds the comparison, shown.
 
 ## 4. What each layer's rewrite must add
 
-*One row per field or rule; nothing written in any MIR. Draft 1's rows brought to draft 26 at 6e9f0723 and Money draft 15 at d0f77ae1; a row marked **written** is in the text named. Each with the entry or reading it rests on (TRACED).*
+*One row per field or rule; nothing written in any MIR. Draft 1's rows brought by H3 to draft 26 at 6e9f0723 and Money draft 15 at d0f77ae1, and by H4 to draft 26 at 927ac990 (with encoding 3 at the same commit, for keys) and Money draft 15 at 50dc49b6; a row marked **written** is in the text named. Each with the entry or reading it rests on (TRACED).*
 
 | Layer | What | For | Rests on |
 | --- | --- | --- | --- |
@@ -359,35 +441,35 @@ His words ("Invoices and receipts", 06:03–06:27): "I mean someone could adress
 | Envelopes | The encryption key read as Identity's: no text, no route | the route | the lead's answer 5 (29 November, 11:55) |
 | Envelopes | The vow leaves the layer: no route to add | the route | "The header's lines, one by one", 10:36–10:38 |
 | Envelopes | Its acts' routes, and how a verifier answers an act whose fields reach no text, or whose route runs through an act not held | every route | the lead's answer 10 (11:55) |
-| Money | The text field, naming its text by act id, with the MICS's common fields, on the payee pointer | the route | MO1's question 12, the lead's answer (30 November, 13:40) |
-| Money | The same field on an invoice with no `serves` (draft 1's row for an obligation whose field 4 is absent) | the route | the same |
-| Money | A route for a receipt with no `answers` (listed, L14) | the route | "Every act links to a text" |
+| Money | The text field, naming its text by act id, with the MICS's common fields, on the payee pointer. **Written**: `text`, required (Money draft 15 at 50dc49b6) | the route | MO1's question 12, the lead's answer (30 November, 13:40) |
+| Money | The same field on an invoice with no `serves` (draft 1's row for an obligation whose field 4 is absent). **Written**: `text`, where `serves` is absent (50dc49b6) | the route | the same |
+| Money | A route for a receipt with no `answers`. **Written**: `text`, where `answers` is absent (50dc49b6) | the route | "Every act links to a text"; the lead's answer 14 |
 | Money | A payment names the Terms it read. **Written**: rule 13, the receipt naming the invoice, the invoice naming the Terms or the assent | C4, C5 | Money draft 15, rule 13 |
 | Money | Who receives for an agreement. **Written**: rule 4, a payee pointer made for an agreement, its `payee` the agreement's root; Terms carry no receiver | M1 | Money draft 15, rule 4; draft 26, §4.2 |
 | Money | ~~A refund route on the pipeline's side~~: **dropped**, the receipt's `refund route` alone | M2 | the ground, section 1; the lead's earlier answer giving it to the payment cMIP |
 | Money | ~~The price tag's route~~: **gone** with the tag | the route | Money draft 15 |
-| Money | The vault's grammar. **Written**: the routing task (16) and its declaration, in Identity's slot | none: no line | Money draft 15, rule 3, task 16 |
-| Money | Its acts' routes, and how a verifier answers an act that reaches none (MO1's "For the MICS", 2) | every route | the lead's answer 10 |
-| Agreements | An optional amount field in Terms. **Written**: draft 26, `amount` (§4.2, 5.9.2); its key, encoding 3's open item 26 (A6's key first) | A6 | "Terms carry the price, in Money's terms" (09:59–10:01) |
-| Agreements | A key for the K9 socket beside `keeper` (encoding 3, open item 15) | A7, D5 | the lead's answer 9 (11:55) |
-| Agreements | A key for `closing_pointer` (encoding 3, open item 14) | C5 | draft 26, §7 |
-| Agreements | The receiver leaves Terms. **Written**: draft 26's §4.2 has no receiver; key 10 retired from Agreements (DubLaw's second batch, H 4) | M1 | "`receiver` and Control move to Money" (01:03–01:04) |
+| Money | The vault's grammar. **Written**: the routing task (16) and its declaration, in Identity's slot; the custody task (17) and its declaration beside it (50dc49b6) | none: no line; D3 where a cMIP declares either task | Money draft 15, rules 3 and 5, tasks 16 and 17 |
+| Money | Its acts' routes, and how a verifier answers an act that reaches none (MO1's "For the MICS", 2). **Written**: every Money act has a route (the line closing "The data each act carries"); an act lacking a required `text` is not a Money act, so none is left to answer (Money's report, "no longer reached") | every route | the lead's answer 10 |
+| Agreements | An optional amount field in Terms. **Written**: draft 26, `amount` (§4.2, 5.9.2); its key, Terms key 22, in Money draft 15's form (encoding 3 at 927ac990, item 26 taken) | A6 | "Terms carry the price, in Money's terms" (09:59–10:01) |
+| Agreements | A key for the keepers' socket beside `keeper`. **Written**: Terms key 20 (encoding 3 at 927ac990, item 15 taken); the name "the keepers' socket" in §4.1 and §4.4, its naming in §4.2 the lead's P17 answer, not yet in the text | A7, D5 | the lead's answer 9 (11:55) |
+| Agreements | A key for `closing_pointer`. **Written**: Terms key 21 (encoding 3 at 927ac990, item 14 taken) | C5 | draft 26, §7 |
+| Agreements | The receiver leaves Terms. **Written**: draft 26's §4.2 has no receiver; Terms key 10 retired, never given again (encoding 3 at 927ac990, section 2; P17's row b) | M1 | "`receiver` and Control move to Money" (01:03–01:04) |
 | Agreements | Its acts' routes. **Written**: draft 26, 5.2.4 (a Terms act directly by `body`, a Statement through `terms`; no text reached, invalid; a route through an act not held, unchecked) | every route | the lead's answer 10 |
-| Agreements | A key for the assent's `role` (encoding 3, open item 25) | A8 | draft 26, §7 |
+| Agreements | A key for the assent's `role`. **Written**: Statement key 12, counted from 0 (encoding 3 at 927ac990, item 25 taken) | A8 | draft 26, §7 |
 | Development | A Development act type naming its specification's Text act, by act id; a socket names that act, whose route reaches the text | the route; C3; C4; D1 | "A specification is a Text act, named by its id"; the lead's answer 2 (11:55) |
 | Development | Task references for draft 26's tasks K1 to K5, K7 and K9 in field 2's numbering | D3 | Development draft 12's table lists tasks 1 to 15 of the older texts |
-| Development | Task 16, the routing task, in the table (the next free number) | D3 | Money draft 15, "Tasks handed to cMIPs"; MO1's "What waits on the codemeister" |
-| Development | The form in which a cMIP's specification gives the translation of its parameters, which D5 writes (listed, L12) | D5 | the ground's lean on "who but not how many" |
+| Development | Tasks 16, the routing task, and 17, the custody task, in the table (the next free numbers; the MOR lead's note on MO2's eleven, "Tasks 16 and 17") | D3 | Money draft 15, "Tasks handed to cMIPs"; MO1's "What waits on the codemeister" |
+| Development | The form in which a cMIP's specification gives the translation of its parameters, which D5 writes; until then, `no translation given` (the lead's answer 12) | D5 | the ground's lean on "who but not how many" |
 | Development | A verifier counts a cMIP only for the tasks it declares | D3's limit held by the verifier | the lead's reading in "The header's lines, one by one", a cMIP in the header, to check |
 | Development | Its acts' routes, and how a verifier answers an act that reaches no text | every route | the lead's answer 10 |
 | The MICS | This section, as one section for every MIR | the whole | "The header's form is the MICS's" (23:40) |
 | The MICS | The matching paragraph under "Client conformance", and one component in the freeze test suite | the matching | "A mismatch is the client's call" (10:02–10:03) |
 | The MICS | The template whole in the MICS; each layer's rewrite states its acts' routes | the routes | the lead's answer 10 |
-| The MICS | The forms of a keeper's identifier and a clock's identifier | A4, A7 | draft 26, §7 |
+| The MICS | The forms of a keeper's identifier and a clock's identifier: for a keeper, the relay's own identifier, which Identity and Envelopes are to give, encoding 3 writing 32 bytes, the identity hash of the relay's operator, as a labelled stand-in (E6); for a clock, still open (draft 26, §7) | A4, A7 | draft 26, §7; encoding 3 at 927ac990, E6 |
 | The MICS | A route for the report block's act, once the block is written | the route | draft 26's report, "For the other texts" |
-| The MICS | `for` and `under` as fields common to every layer, and the text field with them (Money draft 15, "Open technical parameters"; MO1's question 12) | A2 on Money's acts (listed, L7); the routes | MO1's report, "For the MICS", 1 |
+| The MICS | `for` and `under` as fields common to every layer, and the text field with them (Money draft 15, "Open technical parameters"; MO1's question 12) | A2 on Money's acts (the lead's answer 7: once the MICS makes them common); the routes. Money draft 15 at 50dc49b6 writes `for`, `under` and `text` as its own until then | MO1's report, "For the MICS", 1; MO2's report, "For the MICS", 1 |
 
-**Counted** (COUNTED): 31 rows: Envelopes 4, Money 9, Agreements 6, Development 6, the MICS 6; of them 6 marked written, 2 dropped or gone. The act types of the routes table: 11 (Envelopes 4, Money 4, Agreements 2, Development 1); 5 with no route today (the bake, the encryption key, the vow, the payee pointer, the specification), of which the encryption key's and the vow's are not added; and 2 with none in one case (an invoice with no `serves`, a receipt with no `answers`).
+**Counted** (COUNTED): 31 rows: Envelopes 4, Money 9, Agreements 6, Development 6, the MICS 6; of them 13 marked written (H3: 6), 2 dropped or gone. Written since H3: Money's three `text` rows, its routes and the custody task (Money draft 15 at 50dc49b6); Agreements' four keys and the retired key 10 (encoding 3 at 927ac990). Money's report's eight rows for Money are all here: added 2 (the payee pointer's `text`; the invoice's), written 2 (rule 13; rule 4), not added 1 (the pipeline's refund route), gone 1 (the price tag's route), given to the routing cMIP 1 (the vault's grammar), no longer reached 1 (a verifier's answer for an act with no route); this table adds the receipt's `text` (the lead's answer 14). The act types of the routes table: 11 (Envelopes 4, Money 4, Agreements 2, Development 1); 4 with no route today (the bake, the encryption key, the vow, the specification), of which the encryption key's and the vow's are not added; none with no route in one case (H3: 2, now each by `text`).
 
 ## 5. The parked items
 
@@ -444,6 +526,18 @@ His words ("Invoices and receipts", 06:03–06:27): "I mean someone could adress
 - **L18.** A later act's D group for a cMIP no block names (a K7 kind of a Statement that would dissolve the agreement) is always "not in the header" (the stranger, 3c).
 - **L19.** Met or not met is the body's cMIP's answer (K1), shown beside A3, which translates `condition`; where `condition` is empty, it stands beside a line that does not name the cMIP that gives it (the stranger, 3f).
 - **L20.** As in draft 1: C4 and C5 both name a Statement's `terms`; A7's value holds `: ` and `; ` inside a `name: value` line (draft 1's proposal P7) (the stranger, 3d and 3e).
+
+**Answered.** L1 to L20 and H2's question 3 are answered by the MOR lead's note on H3's twenty-one (pull request 515), the lead's, to check: L5 against H3's lean, the others as leaned; written as section 2.1 says. They stay above as H3 listed them.
+
+**H4's list.** *What H4 writes as the least of a choice, marked "(listed)" in the section, or a stop the scenarios found; for the MOR lead in the report's "What needs a choice", with the scribe's lean there. Nothing chosen here.*
+
+- **N1.** The comparison reaches an invoice whose `serves` names Terms, as the lead's answer 5 words it. An invoice serving an assent (3.6) gets none, so [X]'s invoice serving [Y]'s assent still reads as [P]'s does, and an invoice serving nothing (3.7) has no Terms to compare with.
+- **N2.** The comparison's values are the note's words: `a signer A1 names`, `the agreement's own pointer`, `neither`. "A1" is a line's number, which people read as `parties`, and the MICS may renumber the lines (H2's question 3).
+- **N3.** A `payee` that names an agreement the Terms name as a party (not the Terms' own root), or the holder of a filling of a spot, reads `neither`: the note names signers and the agreement's own pointer only. Whether the agreement's own pointer counts (Money rule 1) is Money's answer, not the comparison's.
+- **N4.** The comparison says whether the one paid is a signer, not which signer the words say to pay (3.8: [S]'s invoice and [P]'s read the same). It is never written in a text's header, which is written from the invoice's bytes and holds M1 without it, and never compared, as M3.
+- **N5.** A6 shows a unit by its Text act's `mact`; Money draft 15 at 50dc49b6 gives a receipt's `amount` "in the rail's unit". MO2's answer 8 (the rail Module's answer states the amount in a unit named by act id, worded so in the receipt's row) is not yet in Money's text.
+- **N6.** A7 shows each keeper "in the form the encoding fixes": encoding 3 at 927ac990 now fixes 32 bytes, the identity hash of the relay's operator, labelled a stand-in until Identity and Envelopes give a relay its own identifier (E6). Whether A7 shows it as that operator's `mid`, and how the label shows, is not written.
+- **N7.** An invoice that carries both `serves` and `text`, or a receipt both `answers` and `text` (allowed, MO2's answer 6, not yet in Money's text): the routes table reads `text` only where the other is absent, so C4 shows the route by `serves` or `answers`, and `text` takes no line.
 
 ## 7. The check (stage 3)
 
