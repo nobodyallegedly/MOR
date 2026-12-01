@@ -61,7 +61,8 @@ Not yet under review.
 Not yet under review.
 
 - **Envelopes:** the envelope follows its text and points to it (a new field); the vow leaves. ("The envelope follows its text"; "The header's lines, one by one".)
-- **The MICS:** the header's form; the three verbs, lodge, relay, fetch. ("The header's form is the MICS's".)
+- **The MICS:** the header's form; the three verbs, lodge, relay, fetch; the direction of the relationship: `for` and `under` on any act, and a layer judging only by its own rules and those below it, answering "shown" of what rests above. (To write.) ("The direction of the relationship".)
+- **Identity:** don't mess with identity. Delegation has two homes: Identity, over the identity itself (succession, recovery), judged there alone; Agreements, for acting in another's name everywhere else. ("Delegation's two homes; don't mess with identity".) ("The header's form is the MICS's".)
 
 ## How the work runs
 
