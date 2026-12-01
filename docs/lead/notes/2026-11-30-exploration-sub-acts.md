@@ -32,6 +32,10 @@
 
 **Its text.** He: "Yes, the sub act needs its full text somewhere so naturally it’s on the same header as the act above"
 
+**Never bare; one hop.** He: "So, sub-acts is not be used bare. It plugs into a cMIP on the target layer. Its purpose is to sign multiple acts with a single signature. Question? Can it be chained? Why and why not?" The lead: chaining would carry whole workflows, but a person could no longer read what a signature covers past one step, the recipe would drift from what was signed, chains could loop or fan out, "unchecked" would spread, and a chain could run a lower layer into a higher one; the lead leaned one level, as draft 26's "One level" for an agreement's signature. He: "That is what I also thought. One hop, never more. How can that be ensured? Have the sub act socket only on the agreement layer?" The lead: by a rule in the MICS rather than a layer limit: only an act with its own signature may open a sub-act; a sub-act has none of its own, so it cannot open another; any verifier checks it from bytes. He: "True, the verifier sees the unsigned act, the socket and the signature. It knows it’s a hop." Then: "Yes pls. I think we can start to test the idea"
+
+**The outline, as it stands (the lead's gathering of his lines, to check):** a sub-act socket means "also sign this": one signature covers the signed act and a second that a cMIP named in it computes; never used bare, it plugs into a cMIP on the target layer; its full text sits on the parent's header, shown before signing; one hop, never more, by the rule that only an act with its own signature may open one. A choice still needs its own signature.
+
 ## Open, for the morning
 
 Whether an invoice is always a signed act, or may also be a sub-act; whether "sub-act" is a word of the MICS; how this sits beside the cross-layer research's N1 to N3 and Dubsar's report on the open offer.
