@@ -61,7 +61,7 @@ Not yet under review.
 Not yet under review.
 
 - **Envelopes:** the envelope follows its text and points to it (a new field); the vow leaves. ("The envelope follows its text"; "The header's lines, one by one".)
-- **The MICS:** the header's form; the three verbs, lodge, relay, fetch; the direction of the relationship: `for` on any act, naming an agreement (only agreements are acted for; a mandate is an agreement), and a layer judging only by its own rules and those below it, answering "shown" of what rests above. (To write.) ("The direction of the relationship"; "Only agreements are acted for; one field, `for`".)
+- **The MICS:** the header's form; the three verbs, lodge, relay, fetch; the direction of the relationship: `for` on any act, naming an agreement (only agreements are acted for; a mandate is an agreement), and a layer judging only by its own rules and those below it, answering "shown" of what rests above. (To write.) No one acts in a person's name: a person's acts are signed by their own keys. ("The direction of the relationship"; "Only agreements are acted for; one field, `for`"; "No one acts in a person's name".)
 - **Identity:** don't mess with identity. Delegation has two homes: Identity, over the identity itself (succession, recovery), judged there alone; Agreements, for acting in another's name everywhere else. ("Delegation's two homes; don't mess with identity".) ("The header's form is the MICS's".)
 
 ## How the work runs
