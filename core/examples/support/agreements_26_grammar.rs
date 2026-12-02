@@ -579,7 +579,7 @@ fn requote(v2: usize) -> (&'static str, Vec<&'static str>) {
 /// (the `agreements-26` directory).
 pub fn write(dir: &Path) {
     let out = all();
-    assert_eq!(out.cases.len(), 193, "the old builders write the 193 cases of commit 2cff1a12");
+    assert_eq!(out.cases.len(), 193, "the old builders write the 193 cases of commit 2cff1a12 (those retired since are built and not written)");
     let draft = std::fs::read_to_string(v::repo_root().join(v::DRAFT_26_FILE)).unwrap();
     let old: Vec<J> = out.cases.iter().map(case_json).collect();
     let stories: HashMap<usize, J> = form_pass::newcases::stories().into_iter().map(|(i, g)| (i, case_json(&g))).collect();
@@ -592,6 +592,22 @@ pub fn write(dir: &Path) {
     let n = names.len();
     names.dedup();
     assert_eq!(n, names.len(), "two grammar cases share a name");
+    // After P18 (encoding 3, section 2): no Statement written carries key 5,
+    // `under`, or a `for` naming a signer (`[0, signer]`).
+    for c in &cases {
+        for a in c["acts"].as_array().unwrap() {
+            let p = hex::decode(a["payload"].as_str().unwrap()).unwrap();
+            if let Ok(x @ Value::Map(_)) = mor_core::cbor::decode(&p) {
+                let statement = x.map_get(1).is_some() && x.map_get(2).is_some() && x.map_get(6).is_some() && x.map_get(19).is_none();
+                if statement {
+                    assert!(x.map_get(5).is_none(), "{}: a Statement carrying key 5, `under`", c["name"]);
+                    if let Some(Value::Array(w)) = x.map_get(4) {
+                        assert!(w.first() == Some(&u(2)), "{}: a `for` not naming an agreement", c["name"]);
+                    }
+                }
+            }
+        }
+    }
     // No case written carries a retired key, but for case 58's D2, kept
     // as written (its bytes rejected, E4: the case says so).
     for c in &cases {
@@ -601,7 +617,7 @@ pub fn write(dir: &Path) {
         }
     }
     v::write_file(dir, "grammar.json", &json!({
-        "about": "The grammar verifier's answers under Agreements draft 26, in the bytes of encoding 3 (both at commit 927ac990, as the scribe's session P17 left them), each case built from complete acts signed by test identities. Each case lists the acts held (label, id, complete bytes in hex, payload), acts named and not held, the stand-in tables of the layers beside (each keeper's fetch answer: holds, does not hold, cannot be reached; a clock's anchorings; Money; an envelope's chain; other stand-ins, each labelled), the reader, the question, what each stub cMIP was asked and answered, and the expected answer: its word, the grammar rule named, its qualifier, the keepers it rests on and those that do not hold the act, who it names, the cMIP named, and the reason. `also` gives further answers. `form_pass` gives the case's marks on the impact sheet on the form pass (story and answer: kept, rewritten; or new) and where the answer differs from the sheet's prediction. Every answer is read from draft 26, quoted in `decides` (each sentence found word for word in draft 26 at 927ac990) and named in `reading`, never from code: no grammar verifier of draft 26 exists yet. TEST DATA: every identity, keeper, clock, key, cMIP and stand-in is derived from a fixed label.",
+        "about": "The grammar verifier's answers under Agreements draft 26, in the bytes of encoding 3 (both at commit d6bc1337, as the scribe's session P19 left them), each case built from complete acts signed by test identities. Each case lists the acts held (label, id, complete bytes in hex, payload), acts named and not held, the stand-in tables of the layers beside (each keeper's fetch answer: holds, does not hold, cannot be reached; a clock's anchorings; Money; an envelope's chain; other stand-ins, each labelled), the reader, the question, what each stub cMIP was asked and answered, and the expected answer: its word, the grammar rule named, its qualifier, the keepers it rests on and those that do not hold the act, who it names, the cMIP named, and the reason. `also` gives further answers. `form_pass` gives the case's marks on the impact sheet on the form pass (story and answer: kept, rewritten; or new) and where the answer differs from the sheet's prediction. Every answer is read from draft 26, quoted in `decides` (each sentence found word for word in draft 26 at d6bc1337) and named in `reading`, never from code: no grammar verifier of draft 26 exists yet. TEST DATA: every identity, keeper, clock, key, cMIP and stand-in is derived from a fixed label.",
         "spec": v::spec_json(),
         "asks": ASKS.iter().map(|(a, d)| json!({ "ask": a, "about": d })).collect::<Vec<_>>(),
         "stubs": stub::ALL.iter().map(|(t, n, p)| json!({ "task": t, "stub": n, "cmip": v::hx(&stub(n)), "parameters": p, "for": "tests only: answers from its own parameters, as a table" })).collect::<Vec<_>>(),

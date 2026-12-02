@@ -79,7 +79,7 @@ const Q_572: &str = "draft 26, 5.7.2: \"Two acts by one signer within one agreem
 const Q_5123: &str = "draft 26, 5.12.3: \"While a fork stands, neither tip counts as the next act of its line, and nothing built on either tip counts\"";
 const Q_561B_INFORCE: &str = "draft 26, 5.6.1(b): \"its `under` names Terms by which they are bound and which were in force when the act was made, as 5.6.4 places it (§5.5)\"";
 const Q_561A: &str = "draft 26, 5.6.1(a): \"they signed it in their own name\"";
-const Q_563: &str = "draft 26, 5.6.3: \"An act with no `for` and no `under` is made in its signer's own name only.\"";
+const Q_563: &str = "draft 26, 5.6.3: \"An act with no `for` is made in its signer's own name only.\"";
 const Q_564: &str = "draft 26, 5.6.4: \"they are bound by the act if it was made before the Terms that replace those were in force, and not bound if it was made after.\"";
 const Q_571_UNCH: &str = "draft 26, 5.7.1: \"Where `previous` names nothing the verifier holds, the act counts, and the verifier shows that signer's line as **unchecked** before it.\"";
 const Q_571_INVALID: &str = "draft 26, 5.7.1: \"An act whose `previous` names, among the acts held, anything that is not an act of the same signer within the same agreement (an act of another signer, or of another agreement; a report; a payment; any record that is no Terms act and no Statement) is **invalid** (§3.6).\"";
@@ -625,7 +625,7 @@ fn agreement_party_cases(out: &mut Out) {
     s.who(&j, "J");
     let x = s.root("v2/party/X, with a power to assent", &j, terms(signers(&[&j])).set(tk::POWERS, arr(vec![power(u(0), &[&j.id])])));
     let y = s.root("v2/party/Y, naming X as a party", &a, terms(vec![v::party_signer(&a.id), arr(vec![u(2), b(&x)])]).set(tk::IN_FORCE, k2(vec![who_signer(&a.id), who_agreement(&x)])));
-    let sig = s.st("v2/party/J's assent to Y for X, under X", &j, v::statement(&y, &y, assent, None).set(sk::FOR, who_agreement(&x)).set(sk::UNDER, b(&x)));
+    let sig = s.st("v2/party/J's assent to Y for X", &j, v::statement(&y, &y, assent, None).set(sk::FOR, who_agreement(&x)));
     let mut c = gc(49, "4.1", "changed", "an agreement as a party signs through a power its own Terms give, those Terms not pinned: not its signature", "5.1.2",
         &[Q_512_SIG, Q_541_KNOTS], &[R_HER], &s, "signature_of", vec![sig],
         ans("not shown", "5.1.2", "as shown", "its `under` names X, which is not in force: J, X's one signer, has made no act within X after its Terms act"));
@@ -644,7 +644,7 @@ fn agreement_party_cases(out: &mut Out) {
     let x2 = s.root("v2/party/X2, two signers, no power", &j, terms(signers(&[&j, &k])));
     s.assent("v2/party/K's assent to X2", &k, &x2, &x2);
     let y2 = s.root("v2/party/Y2, naming X2", &a, terms(vec![v::party_signer(&a.id), arr(vec![u(2), b(&x2)])]).set(tk::IN_FORCE, k2(vec![who_signer(&a.id), who_agreement(&x2)])));
-    let st = v::statement(&y2, &y2, assent, None).set(sk::FOR, who_agreement(&x2)).set(sk::UNDER, b(&x2));
+    let st = v::statement(&y2, &y2, assent, None).set(sk::FOR, who_agreement(&x2));
     let sj = s.st("v2/party/J's assent to Y2 for X2", &j, st.clone());
     out.cases.push(gc(51, "4.1", "rewritten", "an agreement with no power signs by every one of its signers: one of two signed: not shown", "5.1.2",
         &[Q_512_ALL, Q_512_ONCE], &[R_HER], &s, "signature_of", vec![sj],

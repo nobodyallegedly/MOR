@@ -333,3 +333,148 @@ Every case resting on them gives the same rule as before: 23 checker cases (E18 
 2. **The "not dissolved" cases (99, 102, 125)** did not move, so they were not given §3.6's sentence. *Lean:* leave them; add it only if the codemeister wants every dissolution answer to quote §3.6.
 3. **The commit named in `about` lines and the spec block** was brought to 927ac990, beyond the constant itself, since the old lines would misname the text the acts are signed under. *Lean:* keep; it is the spec hash's label.
 4. **The three stale quotations in the records** (`retired/`, already marked "at df056f6d"). *Lean:* leave them; records are not written again.
+
+## Vectors on P19
+
+*2 December 2026, by a session under the codemeister of MOR (Machine, allegedly, narrow hat: bytes, code and vectors). A record of work, not a decision: every reading is the codemeister's session's, to check. Marks: **traced** (read in the text or the files and quoted), **counted** (by script, from the files), **inferred** (a reading).*
+
+**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", pull request 380): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP". **The ledger's "No one acts in a person's name"** (1 and 2 December), its arrived-at line, the lead's reading, to check: "Only agreements are acted for, through `for` alone; `under` goes".
+
+**In plain words.** The scribe's sessions P18 and P19 changed draft 26: `under` is gone, an act is made only for an agreement, never for a person, and a power may name an act type of another layer. The codemeister's bytes after P18 changed encoding 3 to match. So the vectors were brought along in two stages kept apart. Stage 1 signed every act again under the new spec hash and checked, by script, that no answer moved. Stage 2 then made the changes P18 and P19 ask for, each listed with its reason. No verifier code was written.
+
+**The ground** (traced). Draft 26 at d6bc1337 (branch `claude/draft-26-outline-vbtvu7`): plain sha256 `976f7ffd8a153711ffc785ddb26ea64727c00d927434f9b55b88eb4cacf97778`, as the prompt gives; copied unchanged to `docs/agreements-from-scratch/draft-26.md` (312 lines, 79,113 bytes). `SPEC_DRAFT_26` set to encoding 3's E2 value at d6bc1337, `07d1fb0455d1fbe307d153f9c8d612cbd7caf584fcd959a72183faa1348f1456`; `spec_draft_26_is_the_file` passes, so E2's value is the file's. Read whole: `git diff 927ac990 d6bc1337` of draft 26 and encoding 3; the report's two lists "For the codemeister" (P19's items 1 to 5, P18's items 5 and 6); on main, `docs/lead/principles.md`, `docs/lead/what-stands-now.md` and "P18's nine" in `docs/lead/notes/2026-11-30-answers-p15.md`.
+
+### Stage 1: the re-signing (counted, by script)
+
+The script (outside the repository) reads the files before and after, maps every old act id to the new one by its label within its case, replaces ids by labels in every field, and compares each case's answer: for the checker, verdict, rule, cases of invalid and notes; for the grammar, the answer, `also` and the question; for the reference payloads, the answer handed alone. Its output:
+
+```
+cases compared: 237  only before: 0  only after: 0
+acts mapped by label: 770  re-signed (new id): 605  unchanged id: 165
+answers unchanged: 237  moved: 0
+cases with another field changed (beyond bytes and ids): 65
+  55 of them: a payload naming an act id held in no case (a Text act or a Terms act written for the case and not handed over), the payload's shape the same
+  13 of them: `decides` only (below); 3 of these also name an act id held in no case
+```
+
+The 165 acts whose id did not move are Text acts signed under Text draft 11's spec hash before any act of draft 26 in their signer's sequence (inferred from the labels; none is signed under `SPEC_DRAFT_26`). No answer moved, so none is listed as not accepted.
+
+**Brought to the wording at d6bc1337, the rule deciding each case the same way** (13 cases, 9 sentences; traced):
+
+- Grammar "5.10.6, 5.10.2: the same acts: U's filling stands …" and "5.6.1(c): the same: N does not count in the name of U …": 5.10.6 now "No new agreement, no closing pointer, no act that would dissolve the agreement, and no fork of a known party's line reaches a filling in any way (5.12.3)". No fork is in either story; the filling stands, N counts in no name of U's.
+- Grammar "5.14.1: a contest by B within X after A and B dissolve it", "5.14.1: a contest by U, X's spot cMIP not held", "5.14.1: a contest by U, whose filling … valid" and "v2 95 (form pass): a contest by a known party": 5.14.1 now "its signer or the agreement its `for` names (5.6.1(b))". Each contest is made in its signer's own name, with no `for`.
+- Grammar "5.9.2: Terms carrying a price …": 5.9.2 now "It is held once, in the Terms". The answer is the price the Terms carry, held once; the new clause on other acts carrying it does not bear on it.
+- Grammar "v2 57: an act with no `for` is made in its signer's own name only": 5.6.3 now "An act with no `for` is made in its signer's own name only." The sheet's quotation of the old sentence stays in `form_pass.sheet`, as the sheet's record, and no longer in `decides` (the builder now puts the sheet's quotation in `decides` only where draft 26 still holds it). The answer's reason still read "with no `for` and no `under`" at this stage; stage 2 rewrites it.
+- Invalid "held: Terms whose body names a Statement held, with a role …": §4.4, case 2 now reads "then the act `body` names (5.2.2), and the act each power's pair names as a specification (5.2.6), in the order of `powers`, held and not a Text act." The Terms carry no power; 5.2.2 stands alone.
+- Invalid "terms: a power of sort 4, `replaces` (retired)": E14 now quotes §4.1 as "a power's sort that is neither one of its words, nor a fingerprint among them, nor the pair that names another layer's act type". Sort 4 is still rejected, E14.
+- Valid "held: Terms, with another Text act held …" and "held: Terms whose body names a private Text act …": §4.4, case 2 now "Where such an act is not held, or cannot be opened, there is no case: for `body`, the note of what is lacking names 5.2.5."; E25 now "The checker passes the act with a note naming 5.2.5 (draft 26, §4.4, case 2: "the note of what is lacking names 5.2.5") and the act lacking, …". The note names 5.2.5, as before.
+- Valid "terms: two keepers (key 8) and, beside them, the keepers' socket …": §4.2, `keeper`, now "Beside them, a socket, the keepers' socket (task K9): …".
+
+**Left for stage 2** (traced): the 25 grammar cases whose acts carry Statement key 5, `under`. Every act of theirs carrying key 5 is now **rejected** under E4 (encoding 3, section 2: "a Statement's key 5, `under` …, rejected under E4"), so no rule decides them as before. Their 16 sentences of draft 26 as P17 left it that P18 and P19 removed (`STALE_P17` in `agreements_26_grammar_form_pass.rs`, allowed only in a case whose acts carry key 5), and E24's key list naming key 5, stand unchanged in their `decides` at this stage; the builder's check of quotations makes that exception and no other.
+
+**Other lines** (traced): the `spec` block and the files' `about` lines name d6bc1337 and P19; the README's "Which texts" says so. `quoted_before` of every case: unchanged.
+
+**Stage 1's checks** (counted): `cargo test -p mor-core --locked`, 35 runs, 573 passed, 0 failed, 1 ignored (`verifier2_export`), as before. `gen_vectors_26` run twice: the six files it writes, the same bytes (`cmp`). `git diff --exit-code core/vectors/agreements-new core/src` against `claude/verifier-3`: clean. Quotations: 547 `decides` sentences, 519 found word for word at d6bc1337 (2 of them Text draft 11's, in its file); the 28 not found are the 25 cases' (17 distinct: the 16 of `STALE_P17` and E24's list).
+
+### Stage 2: what P18 and P19 change (traced; counts counted)
+
+Each move: the case, the old answer, the new answer, the rule, the sentence quoted. The word, the rule and the qualifier of an answer are named; "reason rewritten" means only the words of its reason changed.
+
+**Written again without `under`** (P18's item 6: `for` named the agreement and `under` its Terms; each act's key 5 taken out, nothing else; ground: draft 26, 5.1.2, "An act is signed by an agreement x when its `for` names x, by its root; x's Terms, which that root names, are complete (5.4.1) and not dissolved (5.5.3), and give a power for acts of that kind, or of that type (§4.2); and the cMIP in that power's socket (K3), applied to the acts held, answers valid" and "The power is read from x's own Terms, and from no other Terms."):
+
+- v2 49 (J's assent to Y for X, `signature_of`): shown, 5.1.2, as shown → shown, 5.1.2, as shown; reason rewritten ("its `for` names X by its root; X's Terms, which that root names, are complete … the power is read from X's own Terms"); the sheet's quotation of 5.1.2 as P17 left it stays in `form_pass.sheet` only.
+- v2 50 (Y's completion, K2 asking A's and X's names): valid, 5.4.1, as shown, K2 named → the same; reason rewritten ("J's assent for X", no "under X").
+- v2 51 (X2 with no power, J's act alone): not shown, 5.1.2, as shown → the same; 5.1.2 now "one act by each of them, its `for` naming x, x's Terms complete (5.4.1) and not dissolved (5.5.3)."
+- v2 52 (J's and K's acts for X2): shown, 5.1.2, as shown → the same; the same sentence.
+- "5.12.4, 5.12.5: two attempts to dissolve X resolved by a resolve made under X's power to resolve …": shown, 5.12.4 (also valid, 5.12.5, K3) → the same; reason rewritten; 5.12.4 now "its `for` naming the agreement by its root (5.1.2); with no such power, the fork stands."
+- "5.12.6: C, who signed no act of N2's branch …": shown, 5.12.6, relied on, set aside → the same (the resolve in its story loses key 5); 5.12.6 now "(it names it, in `terms`, `for` or `relies_on`, or was made within or for an agreement of that branch), stands".
+- "5.1.2: J's act for X, shown after the act that dissolves X …" (its name loses "under X"): not shown, 5.1.2, as shown → the same; reason rewritten ("its `for` names X by its root, and X's Terms, which that root names, are dissolved").
+- "5.1.2 (E24): … the same `role`: one signing": shown, 5.1.2 → the same; E24 now "the keys 1 (`terms`), 2 (`kind`), 3 (`content`), 4 (`for`), 9 (`settlement`), 10 (`resolves`), 11 (`continues`) and 12 (`role`)".
+- "5.1.2 (E24): … different roles (2 and 3)": not shown, 5.1.2 → the same; the same sentence.
+
+Labels of the acts changed lose "under X". By script against stage 1's files (old ids mapped by label, ", under X" read as nothing): 221 cases compared, 217 answers unchanged, 4 moved, each the reason only (v2 49, v2 50, the 5.12.4 resolve, the dissolved 5.1.2 case).
+
+**One reason more** (P18): v2 57, not shown, 5.6.3, none → the same; reason "Y is B's act, with no `for`: it counts in B's own name only, never in A's" (it read "with no `for` and no `under`"); 5.6.3: "An act with no `for` is made in its signer's own name only."
+
+**Retired** to `retired/grammar-26-retired-p19.json` (16 cases, each copied whole from `grammar.json` at bf5b7c65, its answer as it stood; `write_records_p19.py` writes it once and checks each sentence word for word at d6bc1337):
+
+- Where `for` named a person (15): v2 43 and v2 44 (a resolve made for A's line under D), v2 55, v2 56, v2 59 (G's assent to Y for A, under D), v2 118 and v2 119 (G's assent for B under Terms not held), line 22 and line 23 (G's assent and counter signature for A, under D), line 48 twice (G's assent for A, under D), evening 1 (M's assent to N for U, under the offer), and the three 5.6.4 cases (G's assent to Y for A, under D, made after, before, and with no order against D's dissolution). Ground: draft 26, §4.3, `for`: "the root of the agreement the act is made for: the agreement in whose name it counts, where §5.6 says so; never a signer."; 5.6.3: "An act with `for` is made for the agreement its `for` names, acting through the powers its Terms give (5.1.2), and counts only as 5.6.1(b) says: in that agreement's name, as its Terms say, and so in the names of the parties whose assents those Terms carry; never in its signer's own name, and never in the name of a person."; 5.6.1(b): "`for` names an agreement, never a person: no Terms give a power to act in a known party's own name."
+- Resting on 5.10.7's holder-given power (P19's item 4): evening 1, of the fifteen above. 5.10.7 now reads: "Nothing changes what a filling has except an assent its holder signs in their own name (5.6.1(a)), to Terms of a new agreement." and "A verifier MUST name, with each filling, the Terms its proof names, and each later act that changes what it has, with the holder's own assent it rests on." No other live vector rested on it (counted: the one case naming 5.10.7 in `tests`).
+- v2 54 (J's assent for X3 `under` Y3, Terms of another agreement): `for` named the agreement, but `under` named other Terms, so neither branch of the prompt fits; retired, its point having no bytes now. Ground: draft 26, §1: "One field is no longer given: `under`, which a Statement carried beside `for`; an act made for an agreement carries `for` alone, and the power is read from that agreement's own Terms (§4.3, 5.1.2)."; 5.1.2: "The power is read from x's own Terms, and from no other Terms." (question 5).
+
+The old builders still build these stories (the 193 cases of 2cff1a12); the form pass no longer writes them, and the grammar writer now refuses any case whose Statement carries key 5 or a `for` not naming an agreement. The stage-1 exception for their quotations (`STALE_P17`) is gone.
+
+**New checker cases** (14; each answer quoted in `decides`; encoding 3 at d6bc1337 unless draft 26 is named):
+
+| Case | Answer |
+|---|---|
+| B's assent carrying key 5, `under`, alone | rejected, E4 |
+| B's assent for X, `[2, root]`, with key 5 naming X's Terms (as before P18) | rejected, E4 (one fault: key 5) |
+| B's assent for X, `for` `[2, root]` | pass |
+| B's assent whose `for` is `[0, A]` | rejected, E11 |
+| Terms, one power, its sort the pair `[spec, 7]`, handed alone | pass |
+| … a pair of three items | rejected, E14 |
+| … a pair whose first item is 31 bytes | rejected, E14 |
+| … a pair whose second item is text | rejected, E14 |
+| … a pair whose `spec` is `SPEC_DRAFT_26` | rejected, E28 |
+| held: the pair's `spec` not held, the words held | pass, a note naming §4.2 (E28) |
+| held: the pair's `spec` a private Text act held without its key | pass, a note naming §4.2 (E28) |
+| held: the pair's `spec` a Text act held | pass |
+| held: the pair's `spec` a Statement held, opened, not a Text act | invalid, 5.2.6 (draft 26, 5.2.6 and §4.4, case 2) |
+| held: `body` and the pair's `spec` both a Statement held | invalid, 5.2.2 then 5.2.6, named 5.2.2 (§4.4, case 2's order) |
+
+5.2.6 is quoted from draft 26, not encoding 3 (E28 still reads "This text writes nothing for it"; another session writes encoding 3's lines on it). The pair-held "not opened" case is beyond the prompt's list; E28 gives it in the same sentence as "not held".
+
+**New grammar cases** (4; the other layer's act is a stand-in table entry, `layers.stand_ins`, "an act of another layer": its `spec`, `type` 7, `for` `[2, X]`, signer G, never bytes of that layer; X: Terms by A naming A and B, B's assent held, no keeper):
+
+- X's power, its sort the pair naming that `spec` and type 7, K3 stub listing G; `counts_in_name` [B, the act]: **shown**, 5.6.1(b), as shown, naming B; also **valid**, 5.6.1(b), the K3 stub named (draft 26, §4's opening; §4.2, `powers`; 5.6.1(b); 5.6.3; §3.6, *A task's output*).
+- The same; `signature_of` [the act]: **shown**, 5.1.2, as shown, naming X; also valid (5.1.2: "an act of another layer is x's only under a power").
+- X with no power; `counts_in_name`: **not valid**, 5.6.1(b), naming X's Terms, reason "these Terms give no power for an act of this type" (5.6.1(b); §3.6).
+- X whose one power's pair names type 8; the act of type 7: the same answer.
+
+Qualifier "none" on the two **not valid** answers is this session's reading (question 1). Not written, the text not settling it: the answer where such a power exists and its K3 cMIP answers no (question 4); `signature_of` where X gives no power of the type (question 4).
+
+**The reference examples Z1 to Z7** (payloads before signing; the answer of a checker handed the act alone, signed as `signed_by` says):
+
+| | Payload | Answer | Payload sha256 (first 16) |
+|---|---|---|---|
+| Z1 | Y1 and one power: `[[H(test:spec-other), 7], [H(test:cmip-k3), null]]` | pass | `1760e58ae39cf803` |
+| Z2 | Z1, the pair's `spec` `SPEC_DRAFT_26` | rejected, E28 | `2380aa23abce4a92` |
+| Z3 | Z1, the pair `[spec, 7, 0]` | rejected, E14 | `b943eafdbfaafa71` |
+| Z4 | Y1 and one power: `[H(test:cmip-k7), [H(test:cmip-k3), null]]` | pass | `c04a87fe51268384` |
+| Z5 | Y5 and `for` `[2, H(test:root-a)]` | pass | `25963a37390c6352` |
+| Z6 | Z5, `for` `[0, H(test:ben)]` | rejected, E11 | `96e795af3209456a` |
+| Z7 | Z5 and key 5, `H(test:terms-1)` | rejected, E4 | `0c45b15f342bdcd1` |
+
+Z5 to Z7 are written on Y5, an assent, as the codemeister corrected them (his first examples, on Y6, a counter signature carrying `role`, are not written: E20 rejects Y6 before `for` or `under` is reached). The text lets an assent carry `for`: §4.3 gives `for` with no kind named, and §4.1's table lists the fields a Statement of one kind does not carry ("`resolves` or `continues` on a Statement of another kind than `resolve`; `role` on a Statement of another kind than `assent`"), not `for`; 5.1.2 has an agreement with no power sign by "one act by each of them, its `for` naming x". So the kind is the assent (inferred from those sentences). Z6 and Z7 each carry one fault (decoded by script: Z6's only change from Z5 is key 4's first item, 0; Z7's only change is key 5).
+
+### The counts (counted, from the files)
+
+| | before stage 2 | rewritten | retired | new | after |
+|---|---|---|---|---|---|
+| `valid.json` | 19 | 0 | 0 | 5 | 24 |
+| `invalid.json` | 61 | 0 | 0 | 9 | 70 |
+| `grammar.json` | 142 | 10 (9 stories, 1 reason) | 16 | 4 | 130 |
+| `reference-payloads.json` | 15 | 0 | 0 | 7 | 22 |
+
+In all: 10 rewritten, 16 retired, 25 new.
+
+### The checks (counted unless marked)
+
+- `cargo test -p mor-core --locked`: 35 runs, 573 passed, 0 failed, 1 ignored (`verifier2_export`), after each stage; verifier 2's own tests unchanged.
+- `gen_vectors_26` run twice after stage 2: the six files it writes, the same bytes (`cmp`).
+- `git diff --exit-code core/vectors/agreements-new core/src` against `claude/verifier-3`: clean.
+- Every `decides` sentence in the live files, 567 of them, found word for word by script in draft 26 or encoding 3 at d6bc1337 (2 quote Text draft 11, in its file). The builder also refuses a draft-26 quotation it does not find; the record script checks its own.
+- A scan of the changed lines and files: no personal name, no "/Users/", no server or onion address, no port, no key but labelled test stand-ins (the 64-hex strings are the spec hash, the plain sha256, act ids, test signatures and SHA-256 of test labels).
+- Files changed: the builders (`agreements_26.rs`, `agreements_26_checker.rs`, `agreements_26_grammar.rs`, `_form_pass.rs`, `_new.rs`, `_v2.rs`), `core/vectors/agreements-26/` (the four written files, the README, the new record and its script), the draft-26.md copy, this log. Nothing else.
+
+### Questions, one batch, those that change an answer first
+
+1. **The qualifier of "not valid" for an act of another layer when the Terms give no power of its type** (two new grammar cases). Written **none**: the answer rests on the Terms' own `powers`, not on other acts held. §3.6 says a check resting on acts held is "as shown". *Lean:* none; "as shown" if the codemeister reads the Terms act as an act held.
+2. **The note when a pair's `spec` is not held or not opened** names §4.2 now (E28 at d6bc1337). The MOR lead's answer 3 to P19's nine puts a clause in 5.2.6 ("unchecked as to it, with a note of what is lacking, as 5.2.5 says of the words"), not yet in draft 26. *Lean:* §4.2 until draft 26 carries the clause; then 5.2.6, re-signed with it.
+3. **5.2.6 in the checker**: two cases give **invalid, 5.2.6** from draft 26 while encoding 3 has no step for it. *Lean:* as written; encoding 3's step 7.1 to put it after E25, in the order of `powers`.
+4. **Not written, the text not settling it**: (a) an act of another layer under a power of its type whose K3 cMIP answers no: "not valid", naming the cMIP (§3.6), or "not shown" as a Statement's would be? (b) `signature_of` for such an act where the Terms give no power of its type: 5.1.2 says "it is not x's", with no word. *Lean:* (a) not valid, naming the K3 cMIP; (b) not valid, naming the Terms, as 5.6.1(b) says for its name. For the scribe.
+5. **v2 54 retired, not written again**: its `under` named Terms of another agreement than `for`'s; without `under` the act cannot name other Terms. *Lean:* as done.
+6. **Rules now with no live vector**: 5.6.4 (its three cases retired), 5.12.5's resolve for a forked line, 5.6.1(b)'s fallback acts counting "in its signer's name as their signature of the agreement's act". Each can be written with `for` naming a delegation agreement D by its root (5.12.5 now says so). *Lean:* write them in the next vectors pass, not as rewrites of the retired stories.
+7. **Z5 to Z7 on an assent**: the reading that an assent may carry `for` (§4.3, §4.1's table, 5.1.2) is this session's. *Lean:* as written; if the codemeister wants a kind that is never itself an agreement's signing, a K7 note would do.
+8. **Stub parameters in the form `[0, signer]`**: the K2 stub's parameters (v2 50, the offers) still list names as `[0, signer]` and `[2, root]`. They are a cMIP's parameters (E7), not `for`, and the new guard ignores them. *Lean:* leave them; a stub's own form.
