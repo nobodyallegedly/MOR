@@ -92,8 +92,8 @@ pub fn spec_json() -> J {
     json!({
         "draft_26": hx(&SPEC_DRAFT_26),
         "draft_26_file": DRAFT_26_FILE,
-        "draft_26_at": "927ac990 (branch claude/draft-26-outline-vbtvu7, the scribe's session P17), plain sha256 f116472df7d9aa6d6e961ae95dccd3ccb74a06ff47785e785ef36fc1223fbe75",
-        "encoding_3_at": "927ac990 (the codemeister's bytes of pull request 516; P17 changed no byte, key or E-rule)",
+        "draft_26_at": "d6bc1337 (branch claude/draft-26-outline-vbtvu7, the scribe's session P19), plain sha256 976f7ffd8a153711ffc785ddb26ea64727c00d927434f9b55b88eb4cacf97778",
+        "encoding_3_at": "d6bc1337 (the codemeister's bytes of pull request 516 and after P18, pull request 544; P19 changed no byte, key or E-rule)",
         "types": { "terms": TERMS, "statement": STATEMENT },
         "text": TEXT_FILES.iter().map(|(n, f)| json!({ "draft": n, "file": f, "spec": hx(&file_hash(f)) })).collect::<Vec<_>>(),
         "not_this_encoding": { "draft_25": hx(&an::SPEC_DRAFT_25), "report_block_4": hx(&an::SPEC_REPORT_BLOCK_4) },
@@ -143,13 +143,13 @@ const Q_E25_TEXT: &str = "encoding 3, E25: \"A Text act is an act under a Text s
 const Q_E25_FOUND: &str = "encoding 3, E25: \"Where the act it names is held, opens, and is a **Text act**, nothing is found.\"";
 const Q_E25_NOT: &str = "encoding 3, E25: \"Where the act it names is held, opens, and is not a Text act (an act under another spec hash, of another type, or with a payload Text does not give), the Terms are **invalid**\"";
 const Q_E25_RULES: &str = "encoding 3, E25: \"**The checker applies Text's own grammar rules** to the act `body` names, as Text's checker would for that draft: an act Text's rules make invalid is not a Text act, so the Terms are **invalid** (5.2.2).\"";
-const Q_E25_NOTE: &str = "encoding 3, E25: \"The checker passes the act with a note naming 5.2.5 and the act lacking, by its act id, and whether it is not held or held and not opened\"";
+const Q_E25_NOTE: &str = "encoding 3, E25: \"The checker passes the act with a note naming 5.2.5 (draft 26, §4.4, case 2: \"the note of what is lacking names 5.2.5\") and the act lacking, by its act id, and whether it is not held or held and not opened\"";
 const Q_525: &str = "draft 26, 5.2.5: \"Where the act `body` names is not held, or is held and cannot be opened, whether the Terms are invalid under 5.2.2 is **unchecked**, with a note of what is lacking; where several acts are checked together, the note names each.\"";
-const Q_CASE2_NOTE: &str = "draft 26, §4.4, case 2: \"Where that act is not held, or cannot be opened, there is no case: the note of what is lacking names 5.2.5.\"";
+const Q_CASE2_NOTE: &str = "draft 26, §4.4, case 2: \"Where such an act is not held, or cannot be opened, there is no case: for `body`, the note of what is lacking names 5.2.5.\"";
 const Q_E25_LIST: &str = "encoding 3, E25: \"**`TEXT`**: the spec hash of any draft of Text, each listed here.\"";
 const Q_TEXT_11: &str = "Text draft 11, Part three: \"a text act with no field 0, a byte string in field 0, a field 2, or type 7 under `TEXT` is not a text act anywhere.\"";
 const Q_TEXT_11_ACKS: &str = "Text draft 11, rule 14: \"A text act carrying `acks` is invalid.\"";
-const Q_CASE2: &str = "draft 26, §4.4, case 2: \"under §5.2: the body's words, then the cMIP of the body's socket, of `completion`, of `condition`, and of each power's socket, in the order of `powers`, and of the keepers' socket, not named by fingerprint; then the act `body` names, held and not a Text act.\"";
+const Q_CASE2: &str = "draft 26, §4.4, case 2: \"under §5.2: the body's words, then the cMIP of the body's socket, of `completion`, of `condition`, and of each power's socket, in the order of `powers`, and of the keepers' socket, not named by fingerprint; then the act `body` names (5.2.2), and the act each power's pair names as a specification (5.2.6), in the order of `powers`, held and not a Text act.\"";
 const Q_CASE3: &str = "draft 26, §4.4, case 3: \"for each role in `parties`, in their order: its spot's cMIP lacking (§5.10), or not named by fingerprint (§5.2).\"";
 const Q_E10: &str = "encoding 3, E10: \"A role that is not a map is rejected; so is a key other than 2 (E4), keys 0 and 1 among them, and a spot that is not a socket (E7).\"";
 const Q_531_MUST: &str = "draft 26, 5.3.1: \"`authors` MUST name one or more of the parties these Terms name, each named as a signer: an author is never a party named by role, and never one named as an agreement (§3.2).\"";
@@ -163,7 +163,7 @@ const Q_K20: &str = "encoding 3, section 4, \"Key 20, the keepers' socket\": \"I
 const Q_K20_ONLY: &str = "encoding 3, section 4, \"Key 20, the keepers' socket\": \"Key 20 without key 8 is **rejected** under E19\"";
 const Q_K20_FP: &str = "encoding 3, section 4, \"Key 20, the keepers' socket\": \"Its `cmip` not a fingerprint makes the Terms **invalid** under 5.2.1, at §4.4's case 2, after each power's socket\"";
 const Q_S4_ITEM1: &str = "encoding 3, section 4, \"What Terms show by themselves\", item 1: \"then the `cmip` of the body's socket, of `completion` (key 6), of `condition`, and of each power's socket (in the order of `powers`), then of the keepers' socket (key 20), is not a fingerprint\"";
-const Q_D26_K9: &str = "draft 26, §4.2, `keeper`: \"Beside them, a socket (task K9): the cMIP that says at how many of them an act must be; empty means every keeper named (5.8.3)\"";
+const Q_D26_K9: &str = "draft 26, §4.2, `keeper`: \"Beside them, a socket, the keepers' socket (task K9): the cMIP that says at how many of them an act must be; empty means every keeper named (5.8.3)\"";
 const Q_E7: &str = "encoding 3, E7: \"A socket that is not an array of exactly two items is rejected\"";
 const Q_K21: &str = "encoding 3, section 4, \"Key 21, `closing_pointer`\": \"`[+ hash]`: the roots of the agreements these Terms attempt to dissolve, each the act id of that agreement's Terms act (E5), sorted, each once (E18).\"";
 const Q_K21_FAULT: &str = "encoding 3, section 4, \"Key 21, `closing_pointer`\": \"An empty list, one out of order, or a root twice is rejected under E18; an entry that is not 32 bytes, under E5.\"";
@@ -181,7 +181,7 @@ const Q_D26_ROLE: &str = "draft 26, 5.10.2: \"an assent that fills a spot names 
 const Q_RETIRED: &str = "encoding 3, section 2, \"Retired keys and values\": \"An act carrying a retired key is **rejected** (E4), where encoding 3 before 30 November passed it; a power of sort 4, a value and not a key, is rejected under E14, the rule that gives a power's form\"";
 const Q_RETIRED_NEVER: &str = "encoding 3, section 2, \"Retired keys and values\": \"Its rule: **never given again under `SPEC_DRAFT_26`**; no later choice writes it again, with any meaning, under this spec hash.\"";
 const Q_E4: &str = "encoding 3, E4: \"A key it does not list, or one that is not an unsigned integer, makes the act rejected.\"";
-const Q_E14: &str = "encoding 3, E14: \"Anything else is rejected, a sort written as text included, and sort 4 (§4.1: \"a power's sort that is neither one of its words nor a fingerprint among them\").\"";
+const Q_E14: &str = "encoding 3, E14: \"Anything else is rejected, a sort written as text included, and sort 4 (§4.1: \"a power's sort that is neither one of its words, nor a fingerprint among them, nor the pair that names another layer's act type\"; the pair, below).\"";
 const Q_E27_FOUND: &str = "encoding 3, E27: \"Where the act it names opens and is a Terms act of this encoding (under `SPEC_DRAFT_26`, type 0), nothing is found here.\"";
 const Q_E27_NOT: &str = "encoding 3, E27: \"Where the act it names opens and is not a Terms act of this encoding (a Statement, a Text act, a report, a payment, an act under another spec hash or of another type), the Statement is **invalid** under 5.2.4: its route reaches no text.\"";
 const Q_E27_NOTE: &str = "encoding 3, E27: \"Where the act it names is not held, or is held and cannot be opened, the Statement is not invalid: a note, **unchecked**, naming 5.2.4 and the act lacking, by its act id, and whether it is not held or held and not opened.\"";
@@ -516,7 +516,7 @@ pub fn write_checker(dir: &Path) {
 
     let _ = (Q_ONE_ACT, Q_E19_AT, Q_S6, Q_D26_REPORT);
     write_file(dir, "valid.json", &json!({
-        "about": "Acts of Agreements draft 26, in the bytes of encoding 3 (both at commit 927ac990, as the scribe's session P17 left them), that the checker must pass, some with notes. Each case lists the acts handed to the checker, in order (label, id, complete bytes in hex, content key where it is private and given, payload); the answer is about the last act. Every answer is the texts', quoted in `decides`, never code's: no checker of encoding 3 exists yet. `origin` and `mark` say where the case comes from and its mark on the impact sheet on the form pass (kept, rewritten, new). TEST DATA: every identity, key, cMIP, keeper, operator and root is a stand-in derived from a label.",
+        "about": "Acts of Agreements draft 26, in the bytes of encoding 3 (both at commit d6bc1337, as the scribe's session P19 left them), that the checker must pass, some with notes. Each case lists the acts handed to the checker, in order (label, id, complete bytes in hex, content key where it is private and given, payload); the answer is about the last act. Every answer is the texts', quoted in `decides`, never code's: no checker of encoding 3 exists yet. `origin` and `mark` say where the case comes from and its mark on the impact sheet on the form pass (kept, rewritten, new). TEST DATA: every identity, key, cMIP, keeper, operator and root is a stand-in derived from a label.",
         "spec": spec_json(),
         "cases": valid,
     }));

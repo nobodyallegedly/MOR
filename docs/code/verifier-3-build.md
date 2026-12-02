@@ -333,3 +333,45 @@ Every case resting on them gives the same rule as before: 23 checker cases (E18 
 2. **The "not dissolved" cases (99, 102, 125)** did not move, so they were not given §3.6's sentence. *Lean:* leave them; add it only if the codemeister wants every dissolution answer to quote §3.6.
 3. **The commit named in `about` lines and the spec block** was brought to 927ac990, beyond the constant itself, since the old lines would misname the text the acts are signed under. *Lean:* keep; it is the spec hash's label.
 4. **The three stale quotations in the records** (`retired/`, already marked "at df056f6d"). *Lean:* leave them; records are not written again.
+
+## Vectors on P19
+
+*2 December 2026, by a session under the codemeister of MOR (Machine, allegedly, narrow hat: bytes, code and vectors). A record of work, not a decision: every reading is the codemeister's session's, to check. Marks: **traced** (read in the text or the files and quoted), **counted** (by script, from the files), **inferred** (a reading).*
+
+**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", pull request 380): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP". **The ledger's "No one acts in a person's name"** (1 and 2 December), its arrived-at line, the lead's reading, to check: "Only agreements are acted for, through `for` alone; `under` goes".
+
+**In plain words.** The scribe's sessions P18 and P19 changed draft 26: `under` is gone, an act is made only for an agreement, never for a person, and a power may name an act type of another layer. The codemeister's bytes after P18 changed encoding 3 to match. So the vectors were brought along in two stages kept apart. Stage 1 signed every act again under the new spec hash and checked, by script, that no answer moved. Stage 2 then made the changes P18 and P19 ask for, each listed with its reason. No verifier code was written.
+
+**The ground** (traced). Draft 26 at d6bc1337 (branch `claude/draft-26-outline-vbtvu7`): plain sha256 `976f7ffd8a153711ffc785ddb26ea64727c00d927434f9b55b88eb4cacf97778`, as the prompt gives; copied unchanged to `docs/agreements-from-scratch/draft-26.md` (312 lines, 79,113 bytes). `SPEC_DRAFT_26` set to encoding 3's E2 value at d6bc1337, `07d1fb0455d1fbe307d153f9c8d612cbd7caf584fcd959a72183faa1348f1456`; `spec_draft_26_is_the_file` passes, so E2's value is the file's. Read whole: `git diff 927ac990 d6bc1337` of draft 26 and encoding 3; the report's two lists "For the codemeister" (P19's items 1 to 5, P18's items 5 and 6); on main, `docs/lead/principles.md`, `docs/lead/what-stands-now.md` and "P18's nine" in `docs/lead/notes/2026-11-30-answers-p15.md`.
+
+### Stage 1: the re-signing (counted, by script)
+
+The script (outside the repository) reads the files before and after, maps every old act id to the new one by its label within its case, replaces ids by labels in every field, and compares each case's answer: for the checker, verdict, rule, cases of invalid and notes; for the grammar, the answer, `also` and the question; for the reference payloads, the answer handed alone. Its output:
+
+```
+cases compared: 237  only before: 0  only after: 0
+acts mapped by label: 770  re-signed (new id): 605  unchanged id: 165
+answers unchanged: 237  moved: 0
+cases with another field changed (beyond bytes and ids): 65
+  55 of them: a payload naming an act id held in no case (a Text act or a Terms act written for the case and not handed over), the payload's shape the same
+  13 of them: `decides` only (below); 3 of these also name an act id held in no case
+```
+
+The 165 acts whose id did not move are Text acts signed under Text draft 11's spec hash before any act of draft 26 in their signer's sequence (inferred from the labels; none is signed under `SPEC_DRAFT_26`). No answer moved, so none is listed as not accepted.
+
+**Brought to the wording at d6bc1337, the rule deciding each case the same way** (13 cases, 9 sentences; traced):
+
+- Grammar "5.10.6, 5.10.2: the same acts: U's filling stands …" and "5.6.1(c): the same: N does not count in the name of U …": 5.10.6 now "No new agreement, no closing pointer, no act that would dissolve the agreement, and no fork of a known party's line reaches a filling in any way (5.12.3)". No fork is in either story; the filling stands, N counts in no name of U's.
+- Grammar "5.14.1: a contest by B within X after A and B dissolve it", "5.14.1: a contest by U, X's spot cMIP not held", "5.14.1: a contest by U, whose filling … valid" and "v2 95 (form pass): a contest by a known party": 5.14.1 now "its signer or the agreement its `for` names (5.6.1(b))". Each contest is made in its signer's own name, with no `for`.
+- Grammar "5.9.2: Terms carrying a price …": 5.9.2 now "It is held once, in the Terms". The answer is the price the Terms carry, held once; the new clause on other acts carrying it does not bear on it.
+- Grammar "v2 57: an act with no `for` is made in its signer's own name only": 5.6.3 now "An act with no `for` is made in its signer's own name only." The sheet's quotation of the old sentence stays in `form_pass.sheet`, as the sheet's record, and no longer in `decides` (the builder now puts the sheet's quotation in `decides` only where draft 26 still holds it). The answer's reason still reads "with no `for` and no `under`", unchanged in this stage (question 7).
+- Invalid "held: Terms whose body names a Statement held, with a role …": §4.4, case 2 now reads "then the act `body` names (5.2.2), and the act each power's pair names as a specification (5.2.6), in the order of `powers`, held and not a Text act." The Terms carry no power; 5.2.2 stands alone.
+- Invalid "terms: a power of sort 4, `replaces` (retired)": E14 now quotes §4.1 as "a power's sort that is neither one of its words, nor a fingerprint among them, nor the pair that names another layer's act type". Sort 4 is still rejected, E14.
+- Valid "held: Terms, with another Text act held …" and "held: Terms whose body names a private Text act …": §4.4, case 2 now "Where such an act is not held, or cannot be opened, there is no case: for `body`, the note of what is lacking names 5.2.5."; E25 now "The checker passes the act with a note naming 5.2.5 (draft 26, §4.4, case 2: "the note of what is lacking names 5.2.5") and the act lacking, …". The note names 5.2.5, as before.
+- Valid "terms: two keepers (key 8) and, beside them, the keepers' socket …": §4.2, `keeper`, now "Beside them, a socket, the keepers' socket (task K9): …".
+
+**Left for stage 2** (traced): the 25 grammar cases whose acts carry Statement key 5, `under`. Every act of theirs carrying key 5 is now **rejected** under E4 (encoding 3, section 2: "a Statement's key 5, `under` …, rejected under E4"), so no rule decides them as before. Their 16 sentences of draft 26 as P17 left it that P18 and P19 removed (`STALE_P17` in `agreements_26_grammar_form_pass.rs`, allowed only in a case whose acts carry key 5), and E24's key list naming key 5, stand unchanged in their `decides` at this stage; the builder's check of quotations makes that exception and no other.
+
+**Other lines** (traced): the `spec` block and the files' `about` lines name d6bc1337 and P19; the README's "Which texts" says so. `quoted_before` of every case: unchanged.
+
+**Stage 1's checks** (counted): `cargo test -p mor-core --locked`, 35 runs, 573 passed, 0 failed, 1 ignored (`verifier2_export`), as before. `gen_vectors_26` run twice: the six files it writes, the same bytes (`cmp`). `git diff --exit-code core/vectors/agreements-new core/src` against `claude/verifier-3`: clean. Quotations: 547 `decides` sentences, 519 found word for word at d6bc1337 (2 of them Text draft 11's, in its file); the 28 not found are the 25 cases' (17 distinct: the 16 of `STALE_P17` and E24's list).

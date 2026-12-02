@@ -54,7 +54,7 @@ const D512_EVERY: &str = "draft 26, 5.1.2: \"Where x's Terms give no such power,
 const D512_ONE: &str = "draft 26, 5.1.2: \"Those acts are one signing of x where they are the same act but for their signer and their place in that signer's own line; their `previous` and `relies_on` may differ. x has signed once an act so matched is held from every one of its signers.\"";
 const D561A: &str = "draft 26, 5.6.1: \"they signed it in their own name (an act made for another under a power is not made in its signer's own name: 5.6.3)\"";
 const D561B: &str = "draft 26, 5.6.1: \"the act's `for` names them, or names an agreement whose Terms carry their assent (5.1.2); its `under` names Terms that carry their own assent, counted in their name, as a known party of them, and that were complete (5.4.1) and not dissolved when the act was made\"";
-const D563: &str = "draft 26, 5.6.3: \"An act with no `for` and no `under` is made in its signer's own name only.\"";
+const D563: &str = "draft 26, 5.6.3: \"An act with no `for` is made in its signer's own name only.\"";
 const D563_FOR: &str = "draft 26, 5.6.3: \"An act with `for` and `under` is made in the name its `for` names, and counts only as 5.6.1(b) says: in the name of the one its `for` names, who gave the power, and never in its signer's own name.\"";
 const D551: &str = "draft 26, 5.5.1: \"Terms are never replaced. An agreement has one Terms act, and is dissolved or not dissolved (5.5.3).\"";
 const D571_UNCH: &str = "draft 26, 5.7.1: \"Where `previous` names nothing the verifier holds, the act counts, and the verifier shows that signer's line as **unchecked** before it.\"";
@@ -530,14 +530,20 @@ pub fn apply(old: Vec<J>, stories: HashMap<usize, J>, draft: &str) -> Vec<J> {
         let mut decides: Vec<String> = vec![];
         let mut before: Vec<String> = vec![];
         let sheet = format!("{}: \"{}\"", f.sheet_rule, f.sheet_quoted);
-        if !f.sheet_rule.is_empty() && f.sheet_rule.starts_with("draft 26") {
+        // Stage 1 of the re-signing on P19: a case whose acts carry Statement
+        // key 5 (`under`, retired after P18) keeps the sentences of
+        // [`STALE_P17`] it quoted; stage 2 retires it or writes it again.
+        let under = carries_under(&J::Object(m.clone()));
+        // The sheet's quotation is the sheet's record (`form_pass.sheet`); it
+        // decides the case only where draft 26 still holds it word for word.
+        if !f.sheet_rule.is_empty() && f.sheet_rule.starts_with("draft 26") && stands(&sheet, draft, under) {
             decides.push(sheet.clone());
         }
         for d in f.decides {
             decides.push(d.to_string());
         }
         for d in old_decides {
-            if quoted_in(&d, draft) {
+            if stands(&d, draft, under) {
                 decides.push(d);
             } else {
                 before.push(d);
@@ -547,7 +553,7 @@ pub fn apply(old: Vec<J>, stories: HashMap<usize, J>, draft: &str) -> Vec<J> {
         decides.retain(|d| if seen.contains(d) { false } else { seen.push(d.clone()); true });
         for d in &decides {
             if d.starts_with("draft 26") {
-                assert!(quoted_in(d, draft), "case {i}: not found in draft 26: {d}");
+                assert!(stands(d, draft, under), "case {i}: not found in draft 26: {d}");
             }
         }
         m.insert("decides".into(), json!(decides));
@@ -567,6 +573,48 @@ pub fn apply(old: Vec<J>, stories: HashMap<usize, J>, draft: &str) -> Vec<J> {
         out.push(J::Object(m.clone()));
     }
     out
+}
+
+/// Stage 1 of the re-signing on P19 only: the sentences of draft 26 as
+/// P17 left it (927ac990) that P18 and P19 removed, each quoted by a case
+/// whose acts carry Statement key 5 (`under`, retired after P18). Such a
+/// case keeps them as they were until stage 2 retires it or writes it again.
+pub const STALE_P17: &[&str] = &[
+    "draft 26, 5.12.5: \"For a fork in one signer's line, it is in Terms that carry that signer's assent: a power to make that act for the signer (5.6.1(b))\"",
+    "draft 26, 5.12.5: \"For a fork in one signer's line, it is in Terms that carry that signer's assent: a power to make that act for the signer (5.6.1(b)): the resolve then stands in the line of whoever signed it, its `previous` is that signer's own, its `for` names the signer whose line forked, and it resolves by naming the tips.\"",
+    "draft 26, 5.6.1: \"the act's `for` names them, or names an agreement whose Terms carry their assent (5.1.2); its `under` names Terms that carry their own assent, counted in their name, as a known party of them, and that were complete (5.4.1) and not dissolved when the act was made\"",
+    "draft 26, 5.1.2: \"An act is signed by an agreement x when its `for` names x, by its root; its `under` names x's Terms, complete (5.4.1) and not dissolved (5.5.3)\"",
+    "draft 26, 5.1.2: \"An act is signed by an agreement x when its `for` names x, by its root; its `under` names x's Terms, complete (5.4.1) and not dissolved (5.5.3), which give a power for acts of that kind; and the cMIP in that power's socket (K3), applied to the acts held, answers valid\"",
+    "draft 26, 5.1.2: \"Where x's Terms give no such power, x signs by every one of its signers: one act by each of them, its `for` naming x and its `under` naming x's Terms, complete (5.4.1) and not dissolved (5.5.3).\"",
+    "draft 26, 5.1.2: \"Where an act's `for` names an agreement, its `under` MUST name Terms of that agreement: an act made for an agreement under any other Terms is not that agreement's signature.\"",
+    "draft 26, 5.6.1(b): \"its `under` names Terms that carry their own assent, counted in their name, as a known party of them, and that were complete (5.4.1) and not dissolved when the act was made\"",
+    "draft 26, 5.6.1: \"they signed it in their own name (an act made for another under a power is not made in its signer's own name: 5.6.3)\"",
+    "draft 26, 5.6.1(b): \"and that were complete (5.4.1) and not dissolved when the act was made\"",
+    "draft 26, 5.6.1(b): \"its `under` names Terms that carry their own assent, counted in their name, as a known party of them\"",
+    "draft 26, 5.6.3: \"never in its signer's own name.\"",
+    "draft 26, 5.6.3: \"An act with `for` and `under` is made in the name its `for` names, and counts only as 5.6.1(b) says: in the name of the one its `for` names, who gave the power, and never in its signer's own name.\"",
+    "draft 26, 5.6.4: \"the act counts where acts enough for the ending condition to answer valid are shown after it; it does not count where it is shown after such acts;\"",
+    "draft 26, 5.12.4: \"For two attempts to dissolve, it is made within the agreement under a power to resolve its Terms give (5.12.5), its `for` naming the agreement by its root and its `under` the agreement's own Terms (5.1.2); with no such power, the fork stands.\"",
+    "draft 26, 5.12.6: \"An act signed by someone who signed none of the acts of a branch whose tip is set aside, and that rests on an act of that branch (it names it, in `terms`, `under` or `relies_on`, or was made within or under Terms of that branch), stands\"",
+];
+
+/// Whether a quotation stands for a case: found in draft 26, or, in stage 1
+/// only, one of [`STALE_P17`] in a case whose acts carry `under`.
+fn stands(d: &str, draft: &str, under: bool) -> bool {
+    quoted_in(d, draft) || (under && STALE_P17.contains(&d))
+}
+
+/// Whether any act of a case is a Statement carrying key 5, `under`
+/// (retired after P18: encoding 3, section 2). Stage 1 of the re-signing on
+/// P19 only.
+pub fn carries_under(case: &J) -> bool {
+    case["acts"].as_array().unwrap().iter().any(|a| {
+        let p = hex::decode(a["payload"].as_str().unwrap()).unwrap();
+        match mor_core::cbor::decode(&p) {
+            Ok(x @ Value::Map(_)) => x.map_get(5).is_some() && x.map_get(1).is_some() && x.map_get(2).is_some() && x.map_get(6).is_some() && x.map_get(19).is_none(),
+            _ => false,
+        }
+    })
 }
 
 /// Whether a quotation (`draft 26, ...: "..."`) is found word for word in
@@ -592,10 +640,11 @@ pub fn new_case(c: J, draft: &str) -> J {
     m.insert("answer".into(), a);
     let also: Vec<J> = m["also"].as_array().unwrap().iter().map(old_answer).collect();
     m.insert("also".into(), J::Array(also));
+    let under = carries_under(&J::Object(m.clone()));
     for d in m["decides"].as_array().unwrap() {
         let d = d.as_str().unwrap();
         if d.starts_with("draft 26") {
-            assert!(quoted_in(d, draft), "{}: not found in draft 26: {d}", m["name"]);
+            assert!(stands(d, draft, under), "{}: not found in draft 26: {d}", m["name"]);
         }
     }
     m.insert("form_pass".into(), json!({ "case_on_2cff1a12": J::Null, "story": "new", "answer": "new", "sheet": { "where": "part B, section 10.3 (rules with no vector)" }, "differs": J::Null }));
