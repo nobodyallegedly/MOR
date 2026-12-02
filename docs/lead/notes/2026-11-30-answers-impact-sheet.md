@@ -44,3 +44,9 @@ Next, as the codemeister proposes: one session writes encoding 3's keys again on
 10. As leaned: to the scribe.
 11. As leaned: as written.
 12. As leaned: 341 closed unmerged with a pointer to 518; 518 merged into `claude/verifier-3` once the re-signing on P17 is in and its script shows only the moves answer 8 expects.
+
+## PR 544's one question (encoding 3 after P18)
+
+*The MOR lead, 2 December 2026, 16:12.*
+
+1. **A pair whose `spec` names an act that is held, opened, and not a Text act:** as the codemeister leans, the Terms are invalid, as 5.2.2 says of `body`; by "A specification is a Text act, named by its id". One sentence from the scribe in draft 26's next pass (a rule in §5.2, a place in §4.4's case 2); no vector until then.
