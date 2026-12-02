@@ -4,7 +4,7 @@
 
 ## Agreements
 
-Text: draft 26 at commit 6e9f0723 (pull request 292), after the form pass (P15, P16); 6b058a9a was the base of the Dubsar Suite's wave four.
+Text: draft 26 at commit bbcdb0a0 (pull request 292; sha256 8f542923…), after P18: `for` alone, no act made for a person, the power whose sort may name another layer's act type.
 
 - **A language, not a rule book;** every answer about what an agreement does is a cMIP's; never used bare. ("Who am I to decide?"; "Remove what humanizing added"; his 15:41, "ingrdients for cMIPs that is it", in "Obligations end, agreements dissolve"; "DubLaw's six, wave four".)
 - **No versions, no updates.** Any change is a new agreement whose first act may carry a closing pointer: the old one is no longer valid, and it once existed. ("Nothing is updated: new acts"; "No versions: the chain guards the end and forces knots"; "The closing pointer: no longer valid, and it once existed".)
