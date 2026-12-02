@@ -167,7 +167,7 @@ Where a payment lands is the receiver's to say. Where the payee's chain declares
 
 An invoice, a receipt, an invoice end or a payee pointer MAY be made for an agreement: it then carries `for`, the agreement's root, and nothing more of the agreement, and is signed by whoever acts for it. Money reads nothing of the agreement: whether such an act counts in the agreement's name is Agreements' to answer (Agreements, §5.6; task K3). Money judges by its own rules and those below it; of what rests on the agreement it answers **shown**, naming the agreement the act is made for. Where a rule of this text asks whether an act is an agreement's own, or counts in its name, Money answers from its own facts (who signed, the amount, the pointer entry, a receipt meeting an amount) and answers shown for the rest: settled, closed or invalid in an agreement's name is never Money's alone. A client that reads Money and not Agreements shows such an act as shown, naming that agreement.
 
-An agreement holds a payee pointer only through acts made for it; it has no vault, no routing declaration and no rotation. Who writes its first pointer, and what decides a fork of its pointers (rule 1), are Agreements': Money shows such pointers and decides nothing between them.
+An agreement holds a payee pointer only through acts made for it; it has no vault, no routing declaration and no rotation. Who writes its first pointer, and what decides a fork of its pointers, where rule 1's rotation is none, are Agreements': Money shows such pointers and decides nothing between them.
 
 #### Rule 5. The payee accepts its rails
 
@@ -211,11 +211,11 @@ Where a rail cannot give a proof anyone can check, as with card and bank rails, 
 
 #### Rule 11. Who brings a receipt in
 
-A receipt is signed by whoever brings it in: the payee that received, or the payer that paid; where the payee is an agreement, whoever brings it in made for it (rule 4). Either is evidence on equal footing. A specification never signs one (Development rule 9).
+A receipt is signed by whoever brings it in: the payee that received, or the payer that paid; where the payee is an agreement, a receipt brought in on its side is made for it (rule 4), and the payer's carries no `for`. Either is evidence on equal footing. A specification never signs one (Development rule 9).
 
 **One payment, one count.** Which payment a proof shows is its rail Module's answer (on Lightning the payment hash; on-chain the output the transaction created); two proofs of one payment are one payment, counted once. Receipts of one payment are records of one payment, never shares of it.
 
-**Where two receipts of one payment disagree** in payee, in the invoice they answer, or in amount:
+**Where two receipts of one payment disagree** in payee (read from `paid`, whose pointer or vault names it), in the invoice they answer, or in amount:
 
 - for each of payee and purpose that the rail Module's field 13 holds, the proof decides: the receipt naming what the proof commits to counts, the other counts for nothing;
 - for the purpose, where field 13 does not hold it, the payer's receipt decides, and the payee's contrary receipt stays shown beside it;
@@ -256,7 +256,7 @@ An invoice is **settled** where an invoice end that closes it names, in `settled
 
 Otherwise the invoice is **not settled**: where no invoice end closes it; where its invoice end names no receipt; and where the receipt it names fails any of the three. A receipt never settles an invoice by itself; where it answers one, the invoice end says so. Money does no sums: two receipts never add up to one invoice's amount. An invoice paid in parts is several invoices, each settled or not settled whole. What a receipt moved beyond its invoice's amount answers nothing.
 
-The answer is **as shown**: it rests on the invoice ends and receipts the verifier holds. Where two invoice ends close one invoice (rule 14, a fork), the answer is given for each end, beside the fork, as shown; no end wins. Where the invoice, its end or the pointer paid is made for an agreement (rule 4), Money answers what its own facts give, who signed each act, that the receipt answers the invoice and that its amount meets the invoice's, and answers shown for the rest, naming the agreement: settled in an agreement's name is never Money's alone.
+The answer is **as shown**: it rests on the invoice ends and receipts the verifier holds. Where two invoice ends close one invoice (rule 14, a fork), the answer is given for each end, beside the fork, as shown; no end wins. Where the invoice, its end or the pointer paid is made for an agreement (rule 4), Money answers settled or not settled from its own facts alone, who signed each act, that the receipt answers the invoice and that its amount meets the invoice's, and answers shown, naming the agreement, for whether those acts count in its name: settled in an agreement's name is never Money's alone.
 
 #### Rule 16. The refund route
 
