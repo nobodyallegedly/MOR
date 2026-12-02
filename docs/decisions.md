@@ -436,6 +436,20 @@ Asked whether everything from the stint of 20 November carries over (the pow wow
 **Only agreements are acted for; one field, `for`** (1 December, 09:56–09:58). He: "I’d make it agreement only, with the under still needed?" The MOR lead: it depends on who can be acted for; where only an agreement can, `for` and `under` always hold the same fingerprint (one Terms per agreement, since nothing is updated), and `under` repeats it; where an identity can be acted for under a mandate's Terms, `under` is needed. He: "That’s the old grant. Can’t that simply be cooked via agrément cMIP?" The MOR lead: yes; the mandate is an agreement of its own, the agent acts for it and never for the person, its cMIP passing on what is owed; a reader sees the agreement and the agent's signature, nobody's signature standing in for another's. Asked whether to record: "Yes pls"
 - *Arrived at (to check):* only agreements are acted for. One field, `for`, naming an agreement; `under` goes, since it would only repeat it. Acting for a person is a mandate, an agreement of its own, built by its cMIP: the old grant is not brought back. The direction rule ("The direction of the relationship") and the lead's eleven changes are read with one field in place of two.
 
+**The model selection guide** (2 December, 13:00–13:04). He, whole:
+
+> Model selection guide — MOR / Dubsar
+>
+> Default: Opus 5.5 executes. Everything below is an exception you request explicitly.
+>
+> - Fable 5.2 — leads and problem-solvers (MOR Lead, Codemeister, Dubsar Lead, DubLaw, DubPay, DubWeb). Use for architecture, hard reasoning, multi-step technical problems, and anything where the spec doesn't exist yet. Output of a 5.2 role is a spec precise enough that Opus can execute it without improvising.
+> - Fable 5.1 — MOR Research, and the adversarial reviewer. Use when the task is to argue back, find the hole, or read a structure someone else built and say where it fails. The reviewer must not have produced the work it reviews; request it fresh.
+> - Scribe — Fable 5.1 for any text that extends an existing constitution or MIP (voice continuity). Fable 5.2 may be tried on a fresh document; compare before adopting.
+> - "A stranger should read this" — that is the reviewer role, not a different Scribe. Request Fable 5.1 with no prior context, and give it the document, the constitution it must conform to, and the question to answer.
+
+The MOR lead read it against the work in hand: the queued passes on Money, Agreements and the header extend existing texts, so Fable 5.1; every stranger a fresh Fable 5.1; the leads on Fable 5.2, handing Opus specifications it can execute without improvising. He set this window to Fable 5.2 ("Done here, updating all windows to model now"). Asked whether to record it: "Yes please. The length of the week will be defined by the tokens"
+- *Arrived at (to check):* the guide stands as written, for MOR and Dubsar; every prompt names its model by it. Opus 5.5 executes by default; anything else is asked for explicitly. The week's length is set by the tokens.
+
 ## The previous stint, 20 to 26 November: what the simulation taught
 
 **Stint from 20 November 2026: what the simulation taught.**
