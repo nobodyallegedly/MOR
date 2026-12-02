@@ -38,7 +38,7 @@ Text: draft 2 at 565b793d (pull request 433), under review; draft 1 at 96bd525e.
 
 ## Money
 
-Text: draft 14 (LATEST); draft 15, "invoices and receipts", at d0f77ae1 (pull request 509), under review.
+Text: draft 14 (LATEST); draft 15, "invoices and receipts", at 31cdcbf0 after its third pass (pull request 509; sha256 36779977…), under review.
 
 - **What defines Money:** a debt is created with the debtor's signature; ended by a rail's proof, the creditor's cancellation, or a meeting of debts. ("What defines Money".)
 - **Recentred on the debt;** everything money used to do is built on that mechanism, above the core. ("Money, recentred on the debt".)
