@@ -126,6 +126,28 @@ def z7():
     p[5] = H("test:terms-1")   # `under`: a bare hash (the form it had); retired
     return p
 
+def z5b():
+    # An assent (kind 0) by ben, filling the role at position 1.
+    return {
+        1: H("test:terms-1"),          # terms
+        2: 0,                          # kind: assent
+        4: [2, H("test:root-a")],      # for: the agreement, by its root
+        6: [],                         # previous: none
+        12: 1,                         # role: position 1
+    }
+
+def z6b():
+    p = z5b()
+    p[4] = [0, H("test:ben")]          # for: the retired signer form
+    return p
+
+def z7b():
+    p = z5b()
+    p[5] = H("test:terms-1")           # `under`, bare hash, key 5 (retired)
+    return p
+
+E27_NOTE = ("E27 note if the checker gives notes for a lone act: unchecked, "
+            "naming 5.2.4 and H(test:terms-1), not held")
 E28_NOTE = ("E28 note if the checker gives notes for a lone act: unchecked, "
             "naming §4.2 (powers) and H(test:spec-other), not held")
 E25_NOTE = ("E25 note if the checker gives notes for a lone act: unchecked, "
@@ -133,7 +155,7 @@ E25_NOTE = ("E25 note if the checker gives notes for a lone act: unchecked, "
 
 EXAMPLES = [
     ("Y1", "Terms", y1(), "pass", None,
-     "Signer taken to be ana (the first author, 5.3.1/E13). Keepers sorted "
+     "Signer: ana (the codemeister's answer 8). Keepers sorted "
      "by E18; the writer's order H(test:keeper-2), H(test:keeper-1) is "
      "already the sorted order. " + E25_NOTE + "."),
     ("Y6", "Statement", y6(), "rejected", "E20",
@@ -159,6 +181,16 @@ EXAMPLES = [
      "signature (E20). Which one a checker names is not fixed (section 9, "
      "'Several faults'). Key 5's value written as a bare hash; encoding 3 no "
      "longer gives its form, and any value is rejected under E4 alike."),
+    ("Z5b", "Statement", z5b(), "pass", None,
+     "An assent may carry `for`: section 5 gives '? 4 => who' to every "
+     "Statement, E20 says '`for` (4) is written alone, or not at all', and "
+     "no sentence keeps it from an assent. Whether position 1 names a role "
+     "of those Terms is the K5 cMIP's (section 5, key 12). " + E27_NOTE + "."),
+    ("Z6b", "Statement", z6b(), "rejected", "E11",
+     "for = [0, signer], the retired form: 'rejected under E11'."),
+    ("Z7b", "Statement", z7b(), "rejected", "E4",
+     "Key 5 (under), retired: 'a Statement that carries key 5 is rejected "
+     "(E4)'. Its value written as a bare hash, as the codemeister asked."),
 ]
 
 def main():

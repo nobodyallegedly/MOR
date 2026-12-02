@@ -11,7 +11,7 @@
       "hex": "a60282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
       "answer": "pass",
       "rule": null,
-      "note": "Signer taken to be ana (the first author, 5.3.1/E13). Keepers sorted by E18; the writer's order H(test:keeper-2), H(test:keeper-1) is already the sorted order. E25 note if the checker gives notes for a lone act: unchecked, naming 5.2.5 and H(test:words-1), not held."
+      "note": "Signer: ana (the codemeister's answer 8). Keepers sorted by E18; the writer's order H(test:keeper-2), H(test:keeper-1) is already the sorted order. E25 note if the checker gives notes for a lone act: unchecked, naming 5.2.5 and H(test:words-1), not held."
     },
     {
       "example": "Y6",
@@ -92,6 +92,36 @@
       "answer": "rejected",
       "rule": "E4 and E20",
       "note": "Two faults: key 5 (under), retired (E4), and key 12 in a counter signature (E20). Which one a checker names is not fixed (section 9, 'Several faults'). Key 5's value written as a bare hash; encoding 3 no longer gives its form, and any value is rejected under E4 alike."
+    },
+    {
+      "example": "Z5b",
+      "act": "Statement",
+      "type": 1,
+      "diagnostic": "{1: H(test:terms-1), 2: 0, 4: [2, H(test:root-a)], 6: [], 12: 1}",
+      "hex": "a5015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d502000482025820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e106800c01",
+      "answer": "pass",
+      "rule": null,
+      "note": "An assent may carry `for`: section 5 gives '? 4 => who' to every Statement, E20 says '`for` (4) is written alone, or not at all', and no sentence keeps it from an assent. Whether position 1 names a role of those Terms is the K5 cMIP's (section 5, key 12). E27 note if the checker gives notes for a lone act: unchecked, naming 5.2.4 and H(test:terms-1), not held."
+    },
+    {
+      "example": "Z6b",
+      "act": "Statement",
+      "type": 1,
+      "diagnostic": "{1: H(test:terms-1), 2: 0, 4: [0, H(test:ben)], 6: [], 12: 1}",
+      "hex": "a5015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d502000482005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a306800c01",
+      "answer": "rejected",
+      "rule": "E11",
+      "note": "for = [0, signer], the retired form: 'rejected under E11'."
+    },
+    {
+      "example": "Z7b",
+      "act": "Statement",
+      "type": 1,
+      "diagnostic": "{1: H(test:terms-1), 2: 0, 4: [2, H(test:root-a)], 5: H(test:terms-1), 6: [], 12: 1}",
+      "hex": "a6015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d502000482025820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1055820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d506800c01",
+      "answer": "rejected",
+      "rule": "E4",
+      "note": "Key 5 (under), retired: 'a Statement that carries key 5 is rejected (E4)'. Its value written as a bare hash, as the codemeister asked."
     }
   ]
 }

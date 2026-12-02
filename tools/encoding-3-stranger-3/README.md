@@ -8,11 +8,12 @@ What came out, in short:
 
 - Y1, Z1 and Z4 pass. Z2 is rejected under E28, and Z3 under E14.
 - **Y6 and everything built on it (Z5, Z6, Z7) are rejected.** The examples give a counter signature a role position, and encoding 3 allows `role` (key 12) only in an assent. So Z5 does not test `for` on its own. Z6 and Z7 each carry two faults, and encoding 3 does not fix which fault a checker names first.
+- **Second round** (the codemeister's answers): Y6 was meant as an assent. Y6, Z5, Z6 and Z7 stay as the record. Three examples are added, each with one fault at most: Z5b passes; Z6b is rejected under E11; Z7b is rejected under E4. Encoding 3 lets an assent be made for an agreement, so all three are assents (kind 0).
 - Nothing came out invalid. Each act is checked alone, and nothing here is wrong in a way a single act can show as invalid.
 
 `H(x)` is the SHA-256 of the ASCII label `x`. **It is test data**: these are not real identities, acts or specifications.
 
-Run `python3 encode.py` (standard library only). It writes `payloads.json`. Two runs wrote the same bytes (`sha256sum payloads.json` gave `e83868d7…a26413` both times).
+Run `python3 encode.py` (standard library only). It writes `payloads.json`. Two runs wrote the same bytes (second round: `sha256sum payloads.json` gave `246e17e3…475952` both times).
 
 ## How each payload is written
 
@@ -34,7 +35,7 @@ Hex for every example is in `payloads.json`. Below, the CBOR diagnostic form, wi
  19: [],
  20: [H(test:cmip-k9), null]}
 ```
-The signer is taken to be ana, the only author. Encoding 3 says "The act's signer … is its first author" (E13), and ana is a party `[0, signer]`, so 5.3.1 is met. The keepers are sorted as E18 asks. The writer's order (keeper-2, then keeper-1) happens to be the sorted order already: `92eb…` comes before `ddda…`. So "as the writer lists them" gives only one reading. Had the order differed, the listed order would be rejected under E18 ("An entry out of order, or twice, is rejected").
+The signer is ana (the codemeister's answer 8). Encoding 3 says "The act's signer … is its first author" (E13), and ana is a party `[0, signer]`, so 5.3.1 is met. The keepers are sorted as E18 asks. The writer's order (keeper-2, then keeper-1) happens to be the sorted order already: `92eb…` comes before `ddda…`. So "as the writer lists them" gives only one reading. Had the order differed, the listed order would be rejected under E18 ("An entry out of order, or twice, is rejected").
 
 **Y6, Statement (type 1): rejected, E20.**
 ```
@@ -84,13 +85,37 @@ E14: in a power, a K7 kind is a bare `hash`, a byte string (major type 2). It is
 ```
 Key 5 (`under`) is retired and rejected under E4. Key 12 is rejected under E20. Key 5's value is written as a bare 32-byte hash. Encoding 3 no longer gives its form (see question 5). Any value is rejected under E4 alike.
 
+## Second round: Z5b, Z6b, Z7b (the codemeister's examples, one fault at most)
+
+**May an assent be made for an agreement?** Yes, as far as encoding 3 says. Section 5's CDDL gives `? 4 => who` to every Statement, with no kind named. E20 says only "`for` (4) is written alone, or not at all". E20 names the kinds that may not carry `content`, `role`, `resolves` and `continues`, and names no kind that may not carry `for`. Its sentence "A resolve MAY carry `for`" names the resolve and excludes no other kind. So the three are written as assents (kind 0).
+
+**Z5b, Statement: pass.**
+```
+{1: H(test:terms-1), 2: 0, 4: [2, H(test:root-a)], 6: [], 12: 1}
+```
+Whether position 1 names a role of those Terms is "the K5 cMIP's, answered **not valid**; it is no case of invalid here, and the checker gives none" (section 5, key 12). The Terms that `terms` names are not held, so if notes are given for a lone act (question 3), E27 gives one: unchecked, naming 5.2.4.
+
+**Z6b, Statement: rejected, E11.**
+```
+{1: H(test:terms-1), 2: 0, 4: [0, H(test:ben)], 6: [], 12: 1}
+```
+E11: "`[0, signer: hash]` among it … rejected, under E11".
+
+**Z7b, Statement: rejected, E4.**
+```
+{1: H(test:terms-1), 2: 0, 4: [2, H(test:root-a)], 5: H(test:terms-1), 6: [], 12: 1}
+```
+Section 5: "a Statement that carries key 5 is rejected (E4)". `under` is a bare hash under key 5, as the codemeister asked.
+
 ## Gaps, and places where encoding 3 seems to say two things
 
-1. **Y6's `role` in a counter signature.** The examples give a counter signature "the role position 1", and E20 rejects it. As a result Z5, Z6 and Z7 do not test what they seem to test: Z5 is rejected without reaching `for`, and Z6 and Z7 carry two faults each.
-2. **Two faults, one answer.** Section 9 says which fault is named "is not fixed by this text, so each rejected vector has one fault only". Z6 and Z7 are such two-fault acts, so their single `rule` cannot be compared across two writers.
+1. *(Answered by the codemeister: an assent was meant; see the second round.)* **Y6's `role` in a counter signature.** The examples give a counter signature "the role position 1", and E20 rejects it. As a result Z5, Z6 and Z7 do not test what they seem to test: Z5 is rejected without reaching `for`, and Z6 and Z7 carry two faults each.
+2. *(Answered: Z5b, Z6b and Z7b each carry one fault at most.)* **Two faults, one answer.** Section 9 says which fault is named "is not fixed by this text, so each rejected vector has one fault only". Z6 and Z7 are such two-fault acts, so their single `rule` cannot be compared across two writers.
 3. **Notes for a lone act.** Section 9, step 7.1 gives E25's and E28's cases only "with several acts". Step 8 lists E25's note ("the act `body` names not held…") and E28's note with no such qualifier. E7 opens with "A checker handed several acts reads them as the acts a verifier holds." So it is unclear whether Y1, Z1 and Z4, each checked alone, pass with a note (5.2.5 for the words; §4.2 for Z1's pair) or with none. The answer in `payloads.json` is "pass" either way, and the note is described as conditional.
 4. **The E28 note's rule.** E28: the note names "§4.2 (`powers`) … whether it names 5.2.6 instead is a question". Encoding 3 itself leaves this open.
-5. **`under`'s form.** Z7 asks for `under` "naming H(test:terms-1)". Encoding 3 retires key 5 and gives no form for it any more ("A Statement's key 5 | `under`, the Terms giving the power"). It was written here as a bare `hash`. The verdict (E4) does not depend on the form, but the hex does.
+5. *(Answered: a bare hash under key 5.)* **`under`'s form.** Z7 asks for `under` "naming H(test:terms-1)". Encoding 3 retires key 5 and gives no form for it any more ("A Statement's key 5 | `under`, the Terms giving the power"). It was written here as a bare `hash`. The verdict (E4) does not depend on the form, but the hex does.
 6. **The pair's `spec`: spec hash or Text act id (seems to say two things).** E28's third bullet: "while the stand-in stands, a writer puts that layer's spec hash in the pair's `spec`". E28's second bullet, though, has the checker "look for an act held whose act id is `spec`", and find the Terms invalid under 5.2.6 when that act is not a Text act. E5's table says the same field is "its Text act id; while E28's stand-in stands, its spec hash". Under the stand-in, a spec hash is not an act id, so the second bullet's lookup would almost never find anything. Z1's bytes do not change, but its note's wording does.
 7. **Section 11, item 33.** Item 33 reads **Taken**, yet keeps P19's line "the case stays open here until it is written". Presumably this is just the record, but read alone it says both.
-8. **Y1's signer.** The examples name the authors but not the act's signer. The signer was taken to be ana (E13's "first author"). If ben signed with `authors: [0]`, the bytes would be the same, and 5.3.1 would still be met (ben is a party).
+8. *(Answered: the signer is ana.)* **Y1's signer.** The examples name the authors but not the act's signer.
+
+Questions 3, 4, 6 and 7 are about the text. The codemeister takes them to the MOR lead and gives no reading.
