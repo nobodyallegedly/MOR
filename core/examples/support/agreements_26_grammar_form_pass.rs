@@ -49,19 +49,16 @@ const D543: &str = "draft 26, 5.4.3: \"An assent counts in its signer's name onl
 const D545_DEF: &str = "draft 26, 5.4.5: \"A counter signature is a Statement of kind `counter_signature` whose `terms` names the Terms an assent names, and which cancels that assent, and no one else's: an assent so cancelled is not counted by 5.4.1.\"";
 const D545_ONLY: &str = "draft 26, 5.4.5: \"It cancels only where it is not shown after the assents that complete the Terms (5.4.1): one shown after them comes after the completion, and cancels nothing.\"";
 const D545_NOT: &str = "draft 26, 5.4.5: \"Where it cancels, the Terms are **not shown** as complete until a new assent.\"";
-const D512_SIG: &str = "draft 26, 5.1.2: \"An act is signed by an agreement x when its `for` names x, by its root; its `under` names x's Terms, complete (5.4.1) and not dissolved (5.5.3), which give a power for acts of that kind; and the cMIP in that power's socket (K3), applied to the acts held, answers valid\"";
-const D512_EVERY: &str = "draft 26, 5.1.2: \"Where x's Terms give no such power, x signs by every one of its signers: one act by each of them, its `for` naming x and its `under` naming x's Terms, complete (5.4.1) and not dissolved (5.5.3).\"";
+const D512_SIG: &str = "draft 26, 5.1.2: \"An act is signed by an agreement x when its `for` names x, by its root; x's Terms, which that root names, are complete (5.4.1) and not dissolved (5.5.3), and give a power for acts of that kind, or of that type (§4.2); and the cMIP in that power's socket (K3), applied to the acts held, answers valid\"";
+const D512_OWN: &str = "draft 26, 5.1.2: \"The power is read from x's own Terms, and from no other Terms.\"";
+const D512_EVERY: &str = "draft 26, 5.1.2: \"Where x's Terms give no such power, x signs by every one of its signers: one act by each of them, its `for` naming x, x's Terms complete (5.4.1) and not dissolved (5.5.3).\"";
 const D512_ONE: &str = "draft 26, 5.1.2: \"Those acts are one signing of x where they are the same act but for their signer and their place in that signer's own line; their `previous` and `relies_on` may differ. x has signed once an act so matched is held from every one of its signers.\"";
-const D561A: &str = "draft 26, 5.6.1: \"they signed it in their own name (an act made for another under a power is not made in its signer's own name: 5.6.3)\"";
-const D561B: &str = "draft 26, 5.6.1: \"the act's `for` names them, or names an agreement whose Terms carry their assent (5.1.2); its `under` names Terms that carry their own assent, counted in their name, as a known party of them, and that were complete (5.4.1) and not dissolved when the act was made\"";
 const D563: &str = "draft 26, 5.6.3: \"An act with no `for` is made in its signer's own name only.\"";
-const D563_FOR: &str = "draft 26, 5.6.3: \"An act with `for` and `under` is made in the name its `for` names, and counts only as 5.6.1(b) says: in the name of the one its `for` names, who gave the power, and never in its signer's own name.\"";
 const D551: &str = "draft 26, 5.5.1: \"Terms are never replaced. An agreement has one Terms act, and is dissolved or not dissolved (5.5.3).\"";
 const D571_UNCH: &str = "draft 26, 5.7.1: \"Where `previous` names nothing the verifier holds, the act counts, and the verifier shows that signer's line as **unchecked** before it.\"";
 const D571_INV: &str = "draft 26, 5.7.1: \"An act whose `previous` names, among the acts held, anything that is not an act of the same signer within the same agreement (an act of another signer, or of another agreement; a report; a payment; any record that is no Terms act and no Statement) is **invalid** (§3.6).\"";
 const D572: &str = "draft 26, 5.7.2: \"Where the two acts are assents, neither counts toward the ending condition (5.5.2), nor for the completion of Terms (5.4.1), until that signer's line is resolved, by a resolve in it (§5.12).\"";
 const D5124_CONT: &str = "draft 26, 5.12.4: \"The tip it names in `continues` then counts: for a line, as the next act of the line, which goes on from that branch; for two attempts to dissolve, as the attempt that counts.\"";
-const D5125_FOR: &str = "draft 26, 5.12.5: \"For a fork in one signer's line, it is in Terms that carry that signer's assent: a power to make that act for the signer (5.6.1(b)): the resolve then stands in the line of whoever signed it, its `previous` is that signer's own, its `for` names the signer whose line forked, and it resolves by naming the tips.\"";
 const D5125_ANS: &str = "draft 26, 5.12.5: \"Its answer about the power's check is **valid**, naming the cMIP of the power's socket (K3) it was checked under, and the signer; what the resolve then does is answered **shown**, under 5.12.4; the ending condition is not asked of it.\"";
 const D5127: &str = "draft 26, 5.12.7: \"Where what it names in `resolves` are not the tips of a fork, a verifier answers **not shown** for it as a resolve, with the reason: nothing to resolve;\"";
 const D5133_MISS: &str = "draft 26, 5.13.3: \"Where the acts that could show B after A need an act that is named in a field of an act held, and the verifier does not hold it, the answer is **unchecked** (§3.6): never a yes, and never a no.\"";
@@ -197,6 +194,10 @@ pub fn mark(i: usize) -> Option<Fp> {
     let rr = |r, q, c| fp("rewritten", "rewritten", r, q, c);
     let completion_valid = |reason: &'static str| na("valid", "5.4.1", "as shown", reason);
     Some(match i {
+        // Retired on P19 (2 December): their acts made `for` a person, or
+        // `under` Terms of another agreement, or (172) a filling's holder
+        // given a power: retired/grammar-26-retired-p19.json.
+        43 | 44 | 54 | 55 | 56 | 58 | 87 | 88 | 113 | 114 | 140 | 141 | 172 => return None,
         0 => d("draft 26, 5.4.1", "where one is lacking, the Terms are **not shown** as complete, naming the default in the same way, and never **not valid**: the missing assent may exist.", "\"not shown as in force\" becomes \"not shown as complete, by default\"")
             .ask("completion").new(na("not shown", "5.4.1", "as shown", "not shown as complete, by default: no assent is held in B's name; the default asks one in the name of every party named as a signer, and the missing assent may exist")).decides(&[D541_DEF, D541_LACK]),
         1 => d("draft 26, 5.4.1", "Where they carry no `completion`, they are complete when there is an assent to them in the name of every party they name as a signer, the Terms act itself being its signer's (§4.3), and a party named as an agreement is not counted; the answer names the default, with the words \"by default\"", "no pin: every assent is held, so the answer becomes \"valid, by default\" for the completion (question 4)")
@@ -238,13 +239,6 @@ pub fn mark(i: usize) -> Option<Fp> {
         41 => kk("draft 26, 5.12.4", "A fork is resolved by a Statement of kind `resolve` that names every tip in `resolves`, by the list of the tips' ids (§4.3), and one of them in `continues`."),
         42 => d("draft 26, 5.4.1", "Where they carry no `completion`, they are complete when there is an assent to them in the name of every party they name as a signer", "the continued assent counts: \"valid, by default\" (no pin)")
             .ask("completion").new(completion_valid("complete, by default: A's assent, the Terms act; her continued later assent is not needed")).decides(&[D541_DEF, D5124_CONT]).reading(&[R_LEAD_7]),
-        43 => d("draft 26, 5.12.5", "For a fork in one signer's line, it is in Terms that carry that signer's assent: a power to make that act for the signer (5.6.1(b))", "no pin: D is complete with J's assent, so the resolve under D may resolve A's fork")
-            .new(na("shown", "5.12.4", "as shown", "J's resolve, made for A under the power to resolve D gives (D complete, by default: A's Terms act and J's assent; A a known party of D), names both tips and continues one: A's line goes on from the tip continued"))
-            .also(vec![na("valid", "5.12.5", "as shown", "the power's check: the K3 stub of D's power of sort `resolves` answers yes, J being listed").cmip("K3")])
-            .decides(&[D5125_FOR, D5125_ANS, D561B, D541_DEF]).stub("K3", stub::K3, "D's power of sort resolves: J's resolve for A", "yes: J is listed"),
-        44 => d("draft 26, 5.7.2", "Where the two acts are assents, neither counts toward the ending condition (5.5.2), nor for the completion of Terms (5.4.1)", "follows case 43's answer: the completion turns on the resolve, not on a pin")
-            .ask("completion").new(completion_valid("complete, by default: A, Y's one party named as a signer, has her assent, the Terms act; the tips of her fork are not needed")).decides(&[D541_DEF, D43_FIRST]).reading(&[R_LEAD_7])
-            .differs("the sheet ties the completion to the resolve; Y names one party, A, whose assent is the Terms act itself, so the completion needs no act of her line after it"),
         45 => kk("draft 26, 5.7.1", "Where `previous` names nothing the verifier holds, the act counts, and the verifier shows that signer's line as **unchecked** before it."),
         46 => d("draft 26, 5.4.1", "the answer names the default, with the words \"by default\"", "no pin: \"valid, by default\" where every assent is held")
             .ask("completion").new(completion_valid("complete, by default: A's assent (the Terms act) and B's assent, which counts though his line is unchecked before it")).decides(&[D541_DEF, D571_UNCH]).reading(&[R_LEAD_7]),
@@ -252,10 +246,10 @@ pub fn mark(i: usize) -> Option<Fp> {
         48 => d("draft 26, 5.4.1", "where one is lacking, the Terms are **not shown** as complete", "\"in force\" becomes complete: \"not shown as complete\"")
             .ask("completion").new(na("not shown", "5.4.1", "as shown", "not shown as complete, by default: no assent counts in B's name, his being invalid (5.7.1)")).decides(&[D541_LACK, D36_INVALID, D571_INV]),
         49 => d("draft 26, 5.1.2", "An act is signed by an agreement x when its `for` names x, by its root; its `under` names x's Terms, complete (5.4.1) and not dissolved (5.5.3)", "X is complete (J, its one signer): the act is X's signature, \"shown\"")
-            .new(na("shown", "5.1.2", "as shown", "X's signature: its `for` names X and its `under` X's Terms, complete by default (J's Terms act) and not dissolved, which give a power of sort assent whose K3 stub answers yes (J listed)"))
-            .decides(&[D512_SIG, D541_DEF]).stub("K3", stub::K3, "X's power of sort assent: J's assent to Y for X", "yes: J is listed"),
+            .new(na("shown", "5.1.2", "as shown", "X's signature: its `for` names X by its root; X's Terms, which that root names, are complete by default (J's Terms act) and not dissolved, and give a power of sort assent whose K3 stub answers yes (J listed); the power is read from X's own Terms"))
+            .decides(&[D512_SIG, D512_OWN, D541_DEF]).stub("K3", stub::K3, "X's power of sort assent: J's assent to Y for X", "yes: J is listed"),
         50 => d("draft 26, 5.4.1", "Terms are **complete** when the assents their `completion` socket requires are present", "\"in force\" becomes complete: the K2 stub's answer, named")
-            .ask("completion").new(na("valid", "5.4.1", "as shown", "complete: the K2 stub asks for assents counted in A's and X's names; A's is the Terms act, X's is J's assent for X under X, X's signature (5.1.2)").cmip("K2"))
+            .ask("completion").new(na("valid", "5.4.1", "as shown", "complete: the K2 stub asks for assents counted in A's and X's names; A's is the Terms act, X's is J's assent for X, X's signature (5.1.2)").cmip("K2"))
             .decides(&[D541_K2, D512_SIG]).stub("K2", stub::K2, "Y's completion, asking [A, X]", "yes: an assent is counted in A's name (the Terms act) and in X's (J's assent for X, X's signature)"),
         51 => d("draft 26, 5.1.2", "Where x's Terms give no such power, x signs by every one of its signers", "word stands (no matching act of K's); the reason \"X2 is not in force\" leaves")
             .new(na("not shown", "5.1.2", "as shown", "X2 gives no power, so it signs by every one of its signers, one act of each; no matching act of K's is held")).decides(&[D512_EVERY, D512_ONE]),
@@ -263,20 +257,8 @@ pub fn mark(i: usize) -> Option<Fp> {
             .new(na("shown", "5.1.2", "as shown", "X2 has signed: J's and K's acts are the same act but for their signer and place in line, and X2 is complete, by default (J's Terms act and K's assent), and not dissolved")).decides(&[D512_EVERY, D512_ONE, D541_DEF]),
         53 => d("draft 26, 5.4.1", "a party named as an agreement is not counted", "no pin: the default does not count the agreement; \"valid, by default\" where the signers' assents are held")
             .ask("completion").new(completion_valid("complete, by default: A, the one party named as a signer, has her assent, the Terms act; X3, named as an agreement, is not counted")).decides(&[D541_DEF]).reading(&[R_LEAD_7]),
-        54 => kk("draft 26, 5.1.2", "Where an act's `for` names an agreement, its `under` MUST name Terms of that agreement: an act made for an agreement under any other Terms is not that agreement's signature."),
-        55 => d("draft 26, 5.6.1(b)", "its `under` names Terms that carry their own assent, counted in their name, as a known party of them, and that were complete (5.4.1) and not dissolved when the act was made", "\"bound\" becomes \"counts in the name of\"; complete, not pinned")
-            .ask("counts_in_name").new(na("shown", "5.6.1(b)", "as shown", "G's assent to Y for A, under D, counts in A's name: D carries A's own assent (its Terms act), is complete by default (G's assent) and not dissolved, and gives a power of sort assent whose K3 stub answers yes (G listed)"))
-            .decides(&[D561B, D541_DEF]).stub("K3", stub::K3, "D's power of sort assent: G's assent to Y for A", "yes: G is listed"),
-        56 => d("draft 26, 5.6.1(a)", "they signed it in their own name", "\"bound\" becomes \"counts in the name of\"; Y is not complete (no assent counted in A's name) — no pin")
-            .ask("counts_in_name").new(na("shown", "5.6.1(a)", "as shown", "Y counts in B's name: he signed it in his own name (the Terms act, his assent), and Y is complete, by default: A's assent through G, under D (5.6.1(b)), and B's"))
-            .decides(&[D561A, D543, D561B, D541_DEF]).stub("K3", stub::K3, "D's power of sort assent: G's assent to Y for A", "yes: G is listed")
-            .differs("the sheet reads Y not complete (no assent counted in A's name); D is complete with G's assent (A signed D), so G's assent for A counts in A's name and Y is complete"),
         57 => d("draft 26, 5.6.3", "An act with no `for` and no `under` is made in its signer's own name only.", "\"bound\" becomes \"counts in the name of\"; stands otherwise")
-            .ask("counts_in_name").new(na("not shown", "5.6.3", "none", "Y is B's act, with no `for` and no `under`: it counts in B's own name only, never in A's")).decides(&[D563]),
-        58 => d("draft 26, 5.6.1(b)", "and that were complete (5.4.1) and not dissolved when the act was made", "\"bound\" becomes \"counts in the name of\"; complete when made, not pinned")
-            .ask("counts_in_name").new(na("shown", "5.6.1(b)", "as shown", "G's assent for A, under D, counts in A's name: D was complete (A's Terms act, G's assent) and not dissolved when it was made; D2 carries `replaces` and `agreement`, retired keys, so it is not an Agreements act (encoding 3, E4), and no act changes D's Terms"))
-            .decides(&[D561B, D551]).stub("K3", stub::K3, "D's power of sort assent: G's assent to Y for A", "yes: G is listed")
-            .reading(&["the story keeps D2, an update of D, as it was written: its bytes carry Terms keys 0 and 1, retired, so a checker rejects it (E4) and it never reaches the grammar rules; the case is about the act made after it (a question in the build log)"]),
+            .ask("counts_in_name").new(na("not shown", "5.6.3", "none", "Y is B's act, with no `for`: it counts in B's own name only, never in A's")).decides(&[D563]),
         59 | 108 => rr("draft 26, 5.8.2", "Where the Terms name keepers, an act counts for the agreement where it is at the where they state, at as many of them as 5.8.3 asks.", "no keeper's record: an act is at the where or not (the fetch answer); K9 answers valid or not valid; \"per keeper\" leaves; complete, as shown, naming the keepers")
             .ask("completion").new(completion_valid("complete, by default, as shown at the one keeper named: it holds A's Terms act and B's assent (its fetch answer), so both are at the where (every keeper named, by default)").keepers(if i == 59 { &["keeper K (test)"] } else { &["keeper K1 (test)"] }, &[]))
             .decides(&[D582, D583_EMPTY, D541_DEF, D36_KEEPERS]).reading(&[R_FETCH, R_LEAD_7]),
@@ -290,9 +272,6 @@ pub fn mark(i: usize) -> Option<Fp> {
         83 => kk("draft 26, 5.2.3", "An entry of `relies_on` that is not a fingerprint is not read, and does not make the Terms invalid; a verifier says of each that it left it unread."),
         85 => kk("draft 26, 5.3.1", "Terms whose `authors` name a party named by role or as an agreement, or one who is not one of their parties, are **invalid**"),
         86 => kk("draft 26, 5.2.1", "The `body`, every piece in `relies_on`, and every cMIP named anywhere in a Terms act MUST be named by fingerprint.").ask("completion"),
-        87 => kk("draft 26, §3.6", "Where it lacks the cMIP, the answer is **unchecked**."),
-        88 => d("draft 26, §3.6", "a cMIP the Terms name, an act named in a field that it does not hold", "asked as the completion: unchecked stands, the reason's \"in force\" leaves")
-            .ask("completion").new(na("unchecked", "§3.6", "none", "whether an assent is counted in B's name rests on Terms not held: G's assent for B names them in `under`")).decides(&[D36_UNCH]),
         96 => kk("encoding 3, E25", "Where the act it names is held, opens, and is a **Text act**, nothing is found."),
         97 => kk("draft 26, 5.2.2", "Where the act `body` names is held and is not a Text act, the Terms are **invalid**: they lack what they need."),
         100 | 102 => kk("draft 26, 5.3.1", "Terms whose `authors` name a party named by role or as an agreement, or one who is not one of their parties, are **invalid**; so are Terms whose signer is not one of the parties they name as signers."),
@@ -316,19 +295,12 @@ pub fn mark(i: usize) -> Option<Fp> {
                 _ => na("not valid", "5.8.3", "as shown", "B's assent at the where: not valid, by default (every keeper named); K2 does not hold it").keepers(&[], &["keeper K2 (test)"]),
             }])
             .decides(&[D583_EMPTY, D583_VALID, D582, D541_LACK]).reading(&[R_FETCH]),
-        113 => kk("draft 26, §3.1, Counter signature", "a Statement by which an earlier assent to one Terms act is cancelled: its signer's own, or one made in the same party's name (5.4.5)"),
-        114 => d("draft 26, 5.4.5", "A counter signature is a Statement of kind `counter_signature` whose `terms` names the Terms an assent names, and which cancels that assent", "the old \"stand as one\" sentence is gone: each counter signature is read as 5.4.5 says")
-            .new(na("shown", "5.4.5", "as shown", "each counter signature in A's name is read as 5.4.5 says: neither is shown after the assents that complete the Terms (C's completing assent names both), so each cancels A's assent, which is shown as cancelled")).decides(&[D545_DEF, D545_ONLY]).reading(&[R_LEAD_8]),
         116 => d("draft 26, 5.4.5", "one shown after them comes after the completion, and cancels nothing.", "\"late\" leaves; `in_force` becomes `completion`")
             .new(na("not shown", "5.4.5", "as shown", "it is shown after A's Terms act and B's assent, the assents the K2 stub in `completion` requires: it comes after the completion, and cancels nothing")).decides(&[D545_ONLY, D541_K2]),
         122 => d("draft 26, 5.8.5", "A keeper or an anchoring of the reader's own choosing, or one named only by a rule the parties never signed, gives an answer only as that reader's, named so, and never the Terms' own.", "\"in force\" becomes complete; the reader's anchoring gives the reader's answer only, named so")
             .ask("completion").new(completion_valid("complete, by default: A's Terms act and B's assent are held; no keeper is named"))
             .also(vec![na("valid", "5.8.5", "per anchoring", "the reader's own answer, from an anchoring of the reader's own choosing, named as the reader's, beside the Terms' answer and never in its place")])
             .decides(&[D541_DEF, D585_READER, D36_PERANCH]).reading(&[R_LEAD_7]),
-        140 => d("draft 26, 5.6.1(b)", "its `under` names Terms that carry their own assent, counted in their name, as a known party of them", "\"bound\" becomes \"counts in the name of\"; \"in force\" becomes complete; the pinning acts carry no weight")
-            .ask("counts_in_name").new(na("shown", "5.6.1(b)", "as shown", "the act counts in A's name: its `for` names A; its `under` names D, which carries her assent (the Terms act), is complete by default (G's assent) and was not dissolved when the act was made; D gives a power of sort assent, and its K3 stub answers yes (G listed)")).decides(&[D561B, D541_DEF]),
-        141 => d("draft 26, 5.6.3", "never in its signer's own name.", "\"binds the grantor\" becomes \"counts in the name of the one its `for` names\"")
-            .ask("counts_in_name").new(na("not shown", "5.6.3", "none", "made for A under a power, the act counts in the name of the one its `for` names, A, and never in its signer's own name, G's")).decides(&[D563_FOR]),
         147 | 148 | 174 => rr("draft 26, 5.8.2", "Where the Terms name keepers, an act counts for the agreement where it is at the where they state", "no keeper's record: an act is at the where or not (the fetch answer); K9 answers valid or not valid; \"per keeper\" leaves; complete, as shown, naming the keepers")
             .ask("completion").new(match i {
                 147 => completion_valid("complete, by default, as shown at the one keeper named: K holds A's Terms act and B's assent; R, a relay the Terms do not name, gives no order for the agreement: its order is evidence the reader may show, labelled as the reader's").keepers(&["keeper K (test)"], &[]),
@@ -391,8 +363,6 @@ pub fn mark(i: usize) -> Option<Fp> {
             .decides(&[D5102_FILL, D5102_ROLE]).reading(&["the story written again: O has no second version; U's assent names the role's position in `role` (Statement key 12), as 5.10.2 asks; the K5 stub's answer \"one filling\" is the check answered valid"]),
         70 => rr("draft 26, §3.6, A task's output", "A verifier answers it **valid** or **not valid**, naming that cMIP, or, where the socket is empty, the default these grammar rules give it, with the words \"by default\"", "\"yes (the task's output)\" becomes \"valid\", naming K5; \"from the version in force\" leaves")
             .decides(&[D36_DEFAULT, D5102_NEW]).reading(&["the story written again: O has no second version"]),
-        172 => fp("rewritten", "kept", "draft 26, 5.10.7", "a power the Terms carry is given by their known parties and counts only in their names.", "O v2 leaves (no versions): M's act for U is made to Terms of a new agreement; the answer stands")
-            .ask("counts_in_name").decides(&[D561B, D5107_POWER]).reading(&["the story written again: M's act for U is an assent, under O, to N, Terms of a new agreement naming M and U, in place of O's second version"]),
         _ => return None,
     })
 }
@@ -530,20 +500,16 @@ pub fn apply(old: Vec<J>, stories: HashMap<usize, J>, draft: &str) -> Vec<J> {
         let mut decides: Vec<String> = vec![];
         let mut before: Vec<String> = vec![];
         let sheet = format!("{}: \"{}\"", f.sheet_rule, f.sheet_quoted);
-        // Stage 1 of the re-signing on P19: a case whose acts carry Statement
-        // key 5 (`under`, retired after P18) keeps the sentences of
-        // [`STALE_P17`] it quoted; stage 2 retires it or writes it again.
-        let under = carries_under(&J::Object(m.clone()));
         // The sheet's quotation is the sheet's record (`form_pass.sheet`); it
         // decides the case only where draft 26 still holds it word for word.
-        if !f.sheet_rule.is_empty() && f.sheet_rule.starts_with("draft 26") && stands(&sheet, draft, under) {
+        if !f.sheet_rule.is_empty() && f.sheet_rule.starts_with("draft 26") && stands(&sheet, draft) {
             decides.push(sheet.clone());
         }
         for d in f.decides {
             decides.push(d.to_string());
         }
         for d in old_decides {
-            if stands(&d, draft, under) {
+            if stands(&d, draft) {
                 decides.push(d);
             } else {
                 before.push(d);
@@ -553,7 +519,7 @@ pub fn apply(old: Vec<J>, stories: HashMap<usize, J>, draft: &str) -> Vec<J> {
         decides.retain(|d| if seen.contains(d) { false } else { seen.push(d.clone()); true });
         for d in &decides {
             if d.starts_with("draft 26") {
-                assert!(stands(d, draft, under), "case {i}: not found in draft 26: {d}");
+                assert!(stands(d, draft), "case {i}: not found in draft 26: {d}");
             }
         }
         m.insert("decides".into(), json!(decides));
@@ -575,46 +541,9 @@ pub fn apply(old: Vec<J>, stories: HashMap<usize, J>, draft: &str) -> Vec<J> {
     out
 }
 
-/// Stage 1 of the re-signing on P19 only: the sentences of draft 26 as
-/// P17 left it (927ac990) that P18 and P19 removed, each quoted by a case
-/// whose acts carry Statement key 5 (`under`, retired after P18). Such a
-/// case keeps them as they were until stage 2 retires it or writes it again.
-pub const STALE_P17: &[&str] = &[
-    "draft 26, 5.12.5: \"For a fork in one signer's line, it is in Terms that carry that signer's assent: a power to make that act for the signer (5.6.1(b))\"",
-    "draft 26, 5.12.5: \"For a fork in one signer's line, it is in Terms that carry that signer's assent: a power to make that act for the signer (5.6.1(b)): the resolve then stands in the line of whoever signed it, its `previous` is that signer's own, its `for` names the signer whose line forked, and it resolves by naming the tips.\"",
-    "draft 26, 5.6.1: \"the act's `for` names them, or names an agreement whose Terms carry their assent (5.1.2); its `under` names Terms that carry their own assent, counted in their name, as a known party of them, and that were complete (5.4.1) and not dissolved when the act was made\"",
-    "draft 26, 5.1.2: \"An act is signed by an agreement x when its `for` names x, by its root; its `under` names x's Terms, complete (5.4.1) and not dissolved (5.5.3)\"",
-    "draft 26, 5.1.2: \"An act is signed by an agreement x when its `for` names x, by its root; its `under` names x's Terms, complete (5.4.1) and not dissolved (5.5.3), which give a power for acts of that kind; and the cMIP in that power's socket (K3), applied to the acts held, answers valid\"",
-    "draft 26, 5.1.2: \"Where x's Terms give no such power, x signs by every one of its signers: one act by each of them, its `for` naming x and its `under` naming x's Terms, complete (5.4.1) and not dissolved (5.5.3).\"",
-    "draft 26, 5.1.2: \"Where an act's `for` names an agreement, its `under` MUST name Terms of that agreement: an act made for an agreement under any other Terms is not that agreement's signature.\"",
-    "draft 26, 5.6.1(b): \"its `under` names Terms that carry their own assent, counted in their name, as a known party of them, and that were complete (5.4.1) and not dissolved when the act was made\"",
-    "draft 26, 5.6.1: \"they signed it in their own name (an act made for another under a power is not made in its signer's own name: 5.6.3)\"",
-    "draft 26, 5.6.1(b): \"and that were complete (5.4.1) and not dissolved when the act was made\"",
-    "draft 26, 5.6.1(b): \"its `under` names Terms that carry their own assent, counted in their name, as a known party of them\"",
-    "draft 26, 5.6.3: \"never in its signer's own name.\"",
-    "draft 26, 5.6.3: \"An act with `for` and `under` is made in the name its `for` names, and counts only as 5.6.1(b) says: in the name of the one its `for` names, who gave the power, and never in its signer's own name.\"",
-    "draft 26, 5.6.4: \"the act counts where acts enough for the ending condition to answer valid are shown after it; it does not count where it is shown after such acts;\"",
-    "draft 26, 5.12.4: \"For two attempts to dissolve, it is made within the agreement under a power to resolve its Terms give (5.12.5), its `for` naming the agreement by its root and its `under` the agreement's own Terms (5.1.2); with no such power, the fork stands.\"",
-    "draft 26, 5.12.6: \"An act signed by someone who signed none of the acts of a branch whose tip is set aside, and that rests on an act of that branch (it names it, in `terms`, `under` or `relies_on`, or was made within or under Terms of that branch), stands\"",
-];
-
-/// Whether a quotation stands for a case: found in draft 26, or, in stage 1
-/// only, one of [`STALE_P17`] in a case whose acts carry `under`.
-fn stands(d: &str, draft: &str, under: bool) -> bool {
-    quoted_in(d, draft) || (under && STALE_P17.contains(&d))
-}
-
-/// Whether any act of a case is a Statement carrying key 5, `under`
-/// (retired after P18: encoding 3, section 2). Stage 1 of the re-signing on
-/// P19 only.
-pub fn carries_under(case: &J) -> bool {
-    case["acts"].as_array().unwrap().iter().any(|a| {
-        let p = hex::decode(a["payload"].as_str().unwrap()).unwrap();
-        match mor_core::cbor::decode(&p) {
-            Ok(x @ Value::Map(_)) => x.map_get(5).is_some() && x.map_get(1).is_some() && x.map_get(2).is_some() && x.map_get(6).is_some() && x.map_get(19).is_none(),
-            _ => false,
-        }
-    })
+/// Whether a quotation stands for a case: found in draft 26.
+fn stands(d: &str, draft: &str) -> bool {
+    quoted_in(d, draft)
 }
 
 /// Whether a quotation (`draft 26, ...: "..."`) is found word for word in
@@ -640,11 +569,10 @@ pub fn new_case(c: J, draft: &str) -> J {
     m.insert("answer".into(), a);
     let also: Vec<J> = m["also"].as_array().unwrap().iter().map(old_answer).collect();
     m.insert("also".into(), J::Array(also));
-    let under = carries_under(&J::Object(m.clone()));
     for d in m["decides"].as_array().unwrap() {
         let d = d.as_str().unwrap();
         if d.starts_with("draft 26") {
-            assert!(stands(d, draft, under), "{}: not found in draft 26: {d}", m["name"]);
+            assert!(stands(d, draft), "{}: not found in draft 26: {d}", m["name"]);
         }
     }
     m.insert("form_pass".into(), json!({ "case_on_2cff1a12": J::Null, "story": "new", "answer": "new", "sheet": { "where": "part B, section 10.3 (rules with no vector)" }, "differs": J::Null }));

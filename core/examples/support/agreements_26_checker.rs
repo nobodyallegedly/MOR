@@ -190,6 +190,29 @@ const Q_CASE9: &str = "draft 26, §4.4, case 9: \"under 5.2.4: a Statement whose
 const Q_E19_AT: &str = "encoding 3, E19: \"`envelope_at` (12) is written exactly when `envelope` (11) is; one without the other is rejected\"";
 const Q_ONE_ACT: &str = "encoding 3, section 7: \"A checker handed several acts reads them as the acts a verifier holds.\"";
 
+
+// ---------------------------------------------------------------- after P18 and P19 (d6bc1337)
+const Q_S5_UNDER: &str = "encoding 3, section 5: \"so is key 5 (`under`), after P18: an act made for an agreement carries `for` alone, \"and the power is read from that agreement's own Terms\" (draft 26, §1), and a Statement that carries key 5 is rejected (E4).\"";
+const Q_D26_NO_UNDER: &str = "draft 26, §1, **Numbering**: \"One field is no longer given: `under`, which a Statement carried beside `for`; an act made for an agreement carries `for` alone, and the power is read from that agreement's own Terms (§4.3, 5.1.2).\"";
+const Q_E11_CDDL: &str = "encoding 3, E11: \"who = [2, root: hash]   ; the agreement the act is made for, by its root; tag 0 (a signer) retired (section 2)\"";
+const Q_E11_ONE: &str = "encoding 3, E11: \"One form: the agreement, by its root, with E9's first item for an agreement. Anything else is rejected, under E11: `[0, signer: hash]` among it, and a role, which is never written here.\"";
+const Q_D26_FOR: &str = "draft 26, §4.3, `for`: \"the root of the agreement the act is made for: the agreement in whose name it counts, where §5.6 says so; never a signer.\"";
+const Q_D26_561B_PERSON: &str = "draft 26, 5.6.1(b): \"`for` names an agreement, never a person: no Terms give a power to act in a known party's own name.\"";
+const Q_E14_PAIR: &str = "encoding 3, E14: \"layer-type = [ spec: hash, type: uint ]   ; exactly two items: that layer's specification; the act type, numbered within it\"";
+const Q_E14_MAJOR: &str = "encoding 3, E14: \"The checker tells a sort's forms apart by its CBOR major type alone: an unsigned integer (major type 0) is one of the words, a byte string (major type 2) a K7 kind's cMIP, an array (major type 4) the pair.\"";
+const Q_E14_PAIR_FAULT: &str = "encoding 3, E14: \"**Rejected under E14**: a pair of any length but two; a pair whose first item is not a byte string of 32 bytes; a pair whose second item is not an unsigned integer.\"";
+const Q_D26_POWERS_PAIR: &str = "draft 26, §4.2, `powers`: \"or an act type of another layer, named as a pair: that layer's specification, by its Text act id, and the act type (§4.1).\"";
+const Q_E28_SELF: &str = "encoding 3, E28: \"A pair whose `spec` is `SPEC_DRAFT_26` itself, the 32 bytes E2 gives, is **rejected**, under E28\"";
+const Q_E28_NOTE: &str = "encoding 3, E28: \"**Not held**, or held and **cannot be opened**: the act passes, with a note, **unchecked**, naming §4.2 (`powers`) and the 32 bytes of `spec`, and whether that act is not held or held and not opened, as E25 and E27 give theirs.\"";
+const Q_E28_TEXT: &str = "encoding 3, E28: \"**Held, opened, and a Text act** (as E25 tells one): nothing is found.\"";
+const Q_E28_STANDIN: &str = "encoding 3, E28: \"while the stand-in stands, a writer puts that layer's spec hash in the pair's `spec`.\"";
+const Q_526: &str = "draft 26, 5.2.6: \"The specification a power's sort names in its pair (§4.1, §4.2) is a Text act, named by its id. Where the act it names is held, opens and is not a Text act, the Terms are **invalid**, as 5.2.2 says of `body` (§4.4, case 2).\"";
+const Q_44_ORDER: &str = "draft 26, §4.4: \"Where one fault fits two grammar rules, it is answered under one, and a verifier that finds several faults in one act names the first, in this order.\"";
+const Q_D41_KIND: &str = "draft 26, §4.1: \"a field the act does not carry, being what it is (`resolves` or `continues` on a Statement of another kind than `resolve`; `role` on a Statement of another kind than `assent`)\"";
+const R_526: &str = "encoding 3 at d6bc1337 gives no checker step for 5.2.6 (E28: \"This text writes nothing for it: no answer, and no note. **Open**\"; the report's \"For the codemeister\", P19's item 2): the answer is draft 26's, 5.2.6 and §4.4, case 2; encoding 3's lines on it are being written by another session";
+const R_CM_P18: &str = "the codemeister's bytes after P18 (encoding 3 at d6bc1337, section 11, items 29 to 32), the codemeister's, to check; the MOR lead's answer 9 of 2 December (docs/lead/notes/2026-11-30-answers-p15.md, \"P18's nine\"): \"As leaned: E11 keeps `[2, root: hash]` only; the codemeister's.\"";
+const R_STANDIN_SPEC: &str = "the pair's `spec` is a stand-in fingerprint of another layer's specification (E28: while Development names no specification by its Text act id, a spec hash), test data";
+
 const R_TEXT: &str = "the text alone";
 const R_STANDIN_OP: &str = "a keeper's identifier: the identity hash of a test operator, a labelled stand-in (encoding 3, E6; the MOR lead's answer 9 of 30 November, to check)";
 const R_LEAD_1: &str = "the MOR lead's answer 1 of 30 November, to check (docs/lead/notes/2026-11-30-answers-impact-sheet.md): \"Yes, all at once, before any vector of encoding 3 is written again; a retired key never given again.\"";
@@ -514,7 +537,58 @@ pub fn write_checker(dir: &Path) {
     let m = terms_act("terms/two relays of one operator, the stand-in twice", &a, first_terms(&a.id, &wk.id, &reader).set(tk::KEEPER, arr(vec![b(&op.id), b(&op.id)])));
     push(&mut inv, Case { name: "terms: two keepers that are two relays of one operator, each written by the stand-in, the operator's identity hash: the same 32 bytes twice", origin: "part 3, E6, two relays of one operator", mark: "new", differs: None, acts: vec![&m], want: rejected("E18"), decides: &[Q_E6_TWO, Q_E6_TWO_KEEPERS, Q_E18_SET], reading: &[R_STANDIN_OP, "what the stand-in cannot say: two relays of one operator are two keepers, and these bytes cannot name both. A note for the Identity and Envelopes rewrites (encoding 3, E6)"] });
 
+
+    // ================================================================ after P18 and P19: `under` gone, `for` an agreement's root, the pair
+    // ---------------------------------------------------------------- Statement key 5 (`under`), retired
+    let m = statement_act("statement/B's assent carrying key 5, under", &bb, stmt(&root.id, kind::ASSENT, None).set(sk::UNDER, b(&root.id)));
+    push(&mut inv, Case { name: "statement: B's assent carrying a Statement's key 5, `under` (retired after P18), alone", origin: "P19, item 6 of P18 for the codemeister: key 5 on a Statement", mark: "new", differs: None, acts: vec![&m], want: rejected("E4"), decides: &[Q_S5_UNDER, Q_D26_NO_UNDER, Q_E4], reading: &[R_CM_P18] });
+    let wx = w("an agreement X acted for");
+    let xr = terms_act("terms/an agreement X, its root", &a, first_terms(&a.id, &wx.id, &reader));
+    let m = statement_act("statement/B's assent for X, under X", &bb, stmt(&root.id, kind::ASSENT, None).set(sk::FOR, arr(vec![u(2), b(&xr.id)])).set(sk::UNDER, b(&xr.id)));
+    push(&mut inv, Case { name: "statement: B's assent made for X, `for` `[2, X's root]`, with key 5, `under`, naming X's Terms, as encoding 3 wrote it before P18", origin: "P19, item 6 of P18 for the codemeister: key 5 on a Statement", mark: "new", differs: None, acts: vec![&m], want: rejected("E4"), decides: &[Q_S5_UNDER, Q_D26_NO_UNDER, Q_E4], reading: &[R_CM_P18, "one fault only: `for` is in its one form, so key 5 alone is at fault"] });
+    // ---------------------------------------------------------------- `for` (E11)
+    let m = statement_act("statement/B's assent for X", &bb, stmt(&root.id, kind::ASSENT, None).set(sk::FOR, arr(vec![u(2), b(&xr.id)])));
+    push(&mut valid, Case { name: "statement: B's assent made for the agreement X, `for` `[2, X's root]`, no key 5", origin: "P19: `for` in its one form", mark: "new", differs: None, acts: vec![&m], want: PASS, decides: &[Q_E11_CDDL, Q_E11_ONE, Q_D26_FOR], reading: &[R_CM_P18, "whether it counts in X's name is the grammar's (5.1.2, 5.6.1(b)); the checker reads only the form"] });
+    let m = statement_act("statement/B's assent for A, a signer", &bb, stmt(&root.id, kind::ASSENT, None).set(sk::FOR, arr(vec![u(0), b(&a.id)])));
+    push(&mut inv, Case { name: "statement: B's assent whose `for` is `[0, A]`, naming a signer (the form retired after P18)", origin: "P19: `for` naming a signer", mark: "new", differs: None, acts: vec![&m], want: rejected("E11"), decides: &[Q_E11_ONE, Q_D26_FOR, Q_D26_561B_PERSON], reading: &[R_CM_P18] });
+    // ---------------------------------------------------------------- a power's sort as the pair (E14, E28)
+    let spec_other = fixed("another layer's specification (stand-in)");
+    let k3 = |l: &str| socket(&fixed(&format!("cMIP: power, {l} (stand-in)")), Value::Null);
+    let pair_terms = |label: &str, sort: Value| {
+        let wp = w(label);
+        let m = terms_act(&format!("terms/{label}"), &a, first_terms(&a.id, &wp.id, &reader).set(tk::POWERS, arr(vec![arr(vec![sort, k3("an act of another layer")])])));
+        (wp, m)
+    };
+    let (_, m) = pair_terms("a power, its sort the pair", arr(vec![b(&spec_other), u(7)]));
+    push(&mut valid, Case { name: "terms: one power, its sort the pair `[spec, 7]` naming another layer's act type, handed alone", origin: "P19: the pair (E14)", mark: "new", differs: None, acts: vec![&m], want: PASS, decides: &[Q_E14_PAIR, Q_E14_MAJOR, Q_D26_POWERS_PAIR], reading: &[R_CM_P18, R_STANDIN_SPEC, "handed alone: the checker reads nothing among acts held and gives no note (encoding 3, section 7)"] });
+    for (label, sort) in [
+        ("a pair of three items", arr(vec![b(&spec_other), u(7), u(0)])),
+        ("a pair whose first item is 31 bytes", arr(vec![Value::Bytes(spec_other[..31].to_vec()), u(7)])),
+        ("a pair whose second item is text", arr(vec![b(&spec_other), txt("7")])),
+    ] {
+        let (_, m) = pair_terms(&format!("a power, its sort {label}"), sort);
+        let name = format!("terms: one power, its sort {label}");
+        push(&mut inv, Case { name: Box::leak(name.into_boxed_str()), origin: "P19: the pair at fault (E14)", mark: "new", differs: None, acts: vec![&m], want: rejected("E14"), decides: &[Q_E14_PAIR_FAULT, Q_E14_PAIR], reading: &[R_CM_P18] });
+    }
+    let (_, m) = pair_terms("a power, its pair naming this text", arr(vec![b(&SPEC_DRAFT_26), u(7)]));
+    push(&mut inv, Case { name: "terms: one power, its sort a pair whose `spec` is `SPEC_DRAFT_26` itself", origin: "P19: the pair naming this text (E28)", mark: "new", differs: None, acts: vec![&m], want: rejected("E28"), decides: &[Q_E28_SELF], reading: &[R_CM_P18] });
+    // among the acts held
+    let (wp, m) = pair_terms("a power, its pair's spec not held", arr(vec![b(&spec_other), u(7)]));
+    push(&mut valid, Case { name: "held: Terms whose power's pair names in `spec` an act not held, its words held beside them: a note naming §4.2, unchecked", origin: "P19: the pair's spec not held (E28)", mark: "new", differs: None, acts: vec![&wp, &m], want: noted(&["§4.2"]), decides: &[Q_E28_NOTE], reading: &[R_CM_P18, R_STANDIN_SPEC, "the note names the 32 bytes of `spec` (another layer's specification, stand-in), not held"] });
+    let spec_priv = text_act("spec/a private Text act", &a, t11, "Another layer's specification, private (test).", false);
+    let (wp, m) = pair_terms("a power, its pair's spec held and not opened", arr(vec![b(&spec_priv.id), u(7)]));
+    let held = spec_priv.without_key();
+    push(&mut valid, Case { name: "held: Terms whose power's pair names in `spec` a private Text act held without its key: a note naming §4.2, unchecked", origin: "P19: the pair's spec held and not opened (E28)", mark: "new", differs: None, acts: vec![&wp, &held, &m], want: noted(&["§4.2"]), decides: &[Q_E28_NOTE], reading: &[R_CM_P18, "the note names `spec/a private Text act`, held and not opened"] });
+    let spec_text = text_act("spec/a Text act", &a, t11, "Another layer's specification (test).", true);
+    let (wp, m) = pair_terms("a power, its pair's spec a Text act held", arr(vec![b(&spec_text.id), u(7)]));
+    push(&mut valid, Case { name: "held: Terms whose power's pair names in `spec` a Text act held: nothing found", origin: "P19: the pair's spec a Text act (E28, 5.2.6)", mark: "new", differs: None, acts: vec![&wp, &spec_text, &m], want: PASS, decides: &[Q_E28_TEXT, Q_526], reading: &[R_CM_P18] });
+    let (wp, m) = pair_terms("a power, its pair's spec a Statement held", arr(vec![b(&b_assent.id), u(7)]));
+    push(&mut inv, Case { name: "held: Terms whose power's pair names in `spec` a Statement held (B's assent), opened, not a Text act: invalid, 5.2.6", origin: "P19: the pair's spec held, opened, not a Text act (5.2.6)", mark: "new", differs: None, acts: vec![&wp, &b_assent, &m], want: invalid(&["5.2.6"]), decides: &[Q_526, Q_CASE2], reading: &[R_526] });
+    let m = terms_act("terms/body and a pair's spec both a Statement", &a, first_terms(&a.id, &b_assent.id, &reader).set(tk::POWERS, arr(vec![arr(vec![arr(vec![b(&b_assent.id), u(7)]), k3("an act of another layer")])])));
+    push(&mut inv, Case { name: "held: Terms whose body and whose power's pair both name a Statement held (B's assent): two faults of case 2, 5.2.2 first, then 5.2.6", origin: "P19: two faults of case 2 in one act", mark: "new", differs: None, acts: vec![&b_assent, &m], want: invalid(&["5.2.2", "5.2.6"]), decides: &[Q_CASE2, Q_522, Q_526, Q_44_ORDER, Q_SEVERAL], reading: &[R_526, "case 2's order: \"then the act `body` names (5.2.2), and the act each power's pair names as a specification (5.2.6)\""] });
+
     let _ = (Q_ONE_ACT, Q_E19_AT, Q_S6, Q_D26_REPORT);
+    let _ = Q_E28_STANDIN;
     write_file(dir, "valid.json", &json!({
         "about": "Acts of Agreements draft 26, in the bytes of encoding 3 (both at commit d6bc1337, as the scribe's session P19 left them), that the checker must pass, some with notes. Each case lists the acts handed to the checker, in order (label, id, complete bytes in hex, content key where it is private and given, payload); the answer is about the last act. Every answer is the texts', quoted in `decides`, never code's: no checker of encoding 3 exists yet. `origin` and `mark` say where the case comes from and its mark on the impact sheet on the form pass (kept, rewritten, new). TEST DATA: every identity, key, cMIP, keeper, operator and root is a stand-in derived from a label.",
         "spec": spec_json(),
@@ -601,14 +675,32 @@ pub fn write_reference(dir: &Path) {
         reference("Y8", "Y1 whose two keepers are two relays run by one operator, test:operator-1: each keeper written by the stand-in, the operator's identity hash, so the same 32 bytes twice", TERMS, &y8, "test:ana", ans("rejected", Some("E18"), &[Q_E6_STANDIN, Q_E6_TWO]), &["the writer cannot name both relays with the stand-in: written as the two keepers are, the list repeats an entry. Written as a set (each once), it names one keeper, which is not what the example says"]),
         reference("Y9", "Y1 with a receiver, ben, written as encoding 3 wrote it before pull request 516: key 10, `[0, position]`, ben at position 1", TERMS, &y9, "test:ana", ans("rejected", Some("E4"), &[Q_RETIRED, Q_E4]), &["E12's form before pull request 516 was `[0, position]` or `[2, root]`: a signer is named by position in `parties`, not by identity hash; key 10 is retired"]),
     ]);
+    // Z1 to Z7: the codemeister's examples after P18 and P19 (2 December), Z5 to Z7 as corrected (on Y5).
+    let k3 = socket(&t("test:cmip-k3"), Value::Null);
+    let z1 = y1.clone().set(tk::POWERS, arr(vec![arr(vec![arr(vec![b(&t("test:spec-other")), u(7)]), k3.clone()])]));
+    let z2 = y1.clone().set(tk::POWERS, arr(vec![arr(vec![arr(vec![b(&SPEC_DRAFT_26), u(7)]), k3.clone()])]));
+    let z3 = y1.clone().set(tk::POWERS, arr(vec![arr(vec![arr(vec![b(&t("test:spec-other")), u(7), u(0)]), k3.clone()])]));
+    let z4 = y1.clone().set(tk::POWERS, arr(vec![arr(vec![b(&t("test:cmip-k7")), k3.clone()])]));
+    let z5 = y5.clone().set(sk::FOR, arr(vec![u(2), b(&ra)]));
+    let z6 = y5.clone().set(sk::FOR, arr(vec![u(0), b(&ben)]));
+    let z7 = z5.clone().set(sk::UNDER, b(&t("test:terms-1")));
+    out.extend([
+        reference("Z1", "Y1, with one power (key 7): its sort the pair naming the specification test:spec-other and the act type 7; its rule the cMIP test:cmip-k3, no parameters (null)", TERMS, &z1, "test:ana", ans("pass", None, &[Q_E14_PAIR, Q_E14_MAJOR, Q_D26_POWERS_PAIR]), &["the pair `[spec, type]`, an array of two items (E14); handed alone, the checker looks for no act its `spec` names (E28 reads acts held only when handed several)", "test:spec-other stands for another layer's spec hash, as E28's stand-in has a writer put it"]),
+        reference("Z2", "Z1, the pair naming this text's own specification (SPEC_DRAFT_26, the 32 bytes encoding 3's E2 gives) in place of test:spec-other", TERMS, &z2, "test:ana", ans("rejected", Some("E28"), &[Q_E28_SELF]), &["SPEC_DRAFT_26 is not a test label: it is E2's value at d6bc1337, given in `spec` of valid.json"]),
+        reference("Z3", "Z1, the pair written with a third item, 0: `[spec, 7, 0]`", TERMS, &z3, "test:ana", ans("rejected", Some("E14"), &[Q_E14_PAIR_FAULT]), &[]),
+        reference("Z4", "Y1, with one power: its sort the K7 kind test:cmip-k7 (a bare 32-byte fingerprint); its rule the cMIP test:cmip-k3, no parameters (null)", TERMS, &z4, "test:ana", ans("pass", None, &[Q_E14_MAJOR]), &["a byte string is a K7 kind's cMIP, an array the pair (E14)"]),
+        reference("Z5", "Y5 (an assent by ben, within the Terms test:terms-1, filling the role at position 1; previous []), made for the agreement whose root is test:root-a: `for` (key 4) `[2, test:root-a]`", STATEMENT, &z5, "test:ben", ans("pass", None, &[Q_E11_CDDL, Q_E11_ONE, Q_D41_KIND]), &["an assent may carry `for`: draft 26's §4.3 gives `for` to a Statement with no kind named, and §4.1's table names the fields a Statement of one kind does not carry (`resolves`, `continues`, `role`), not `for`; 5.1.2 has an agreement sign \"one act by each of them, its `for` naming x\"", "handed alone, test:terms-1 not held: no note (as Y5)"]),
+        reference("Z6", "Z5, `for` written in the form encoding 3 gave before P18, naming the signer test:ben: `[0, test:ben]`", STATEMENT, &z6, "test:ben", ans("rejected", Some("E11"), &[Q_E11_ONE, Q_D26_FOR]), &["one fault only: `for`'s retired form"]),
+        reference("Z7", "Z5, with key 5 (`under`) holding the bare hash test:terms-1, as encoding 3 wrote it before P18", STATEMENT, &z7, "test:ben", ans("rejected", Some("E4"), &[Q_S5_UNDER, Q_E4]), &["one fault only: key 5, retired; `for` is in its one form"]),
+    ]);
     let labels: Vec<J> = [
-        "test:ana", "test:ben", "test:words-1", "test:cmip-in-force", "test:keeper-1", "test:keeper-2", "test:clock-1", "test:terms-v1", "test:payment-1", "test:cmip-k1", "test:cmip-k9", "test:root-a", "test:root-b", "test:unit-1", "test:terms-1", "test:operator-1",
+        "test:ana", "test:ben", "test:words-1", "test:cmip-in-force", "test:keeper-1", "test:keeper-2", "test:clock-1", "test:terms-v1", "test:payment-1", "test:cmip-k1", "test:cmip-k9", "test:root-a", "test:root-b", "test:unit-1", "test:terms-1", "test:operator-1", "test:spec-other", "test:cmip-k3", "test:cmip-k7",
     ]
     .iter()
     .map(|l| json!({ "label": l, "sha256": hx(&test_fp(l)) }))
     .collect();
     write_file(dir, "reference-payloads.json", &json!({
-        "about": "Reference payloads, for comparing a stranger's encoder with this one: each payload's deterministic CBOR bytes, before signing, without the act around it, and their plain SHA-256; with the answer of a checker of encoding 3 (at df056f6d) handed the act that carries it alone, signed by `signed_by`, under draft 26's spec hash. X1, X2 (twice), X3, X6 and X8 are stage one's, kept; X4, X5, X6 (an author's assent) and X7 are retired (retired/reference-26-retired.json). Y1 to Y9 are new: the codemeister's examples of 30 November. Every fingerprint is the SHA-256 of the ASCII label given. TEST DATA.",
+        "about": "Reference payloads, for comparing a stranger's encoder with this one: each payload's deterministic CBOR bytes, before signing, without the act around it, and their plain SHA-256; with the answer of a checker of encoding 3 (at d6bc1337) handed the act that carries it alone, signed by `signed_by`, under draft 26's spec hash. X1, X2 (twice), X3, X6 and X8 are stage one's, kept; X4, X5, X6 (an author's assent) and X7 are retired (retired/reference-26-retired.json). Y1 to Y9: the codemeister's examples of 30 November. Z1 to Z7: the codemeister's examples after P18 and P19 (2 December), Z5 to Z7 written on Y5 as he corrected them. Every fingerprint is the SHA-256 of the ASCII label given. TEST DATA.",
         "labels": labels,
         "payloads": out,
     }));

@@ -38,9 +38,6 @@ const Q555_CLOCK: &str = "draft 26, 5.5.5: \"Where the Terms name a clock, an ac
 const Q555_UNCH: &str = "draft 26, 5.5.5: \"Where the acts that could show the order need an act named in a field of an act held, and the verifier does not hold it, the order is **unchecked** (5.13.3).\"";
 const Q561C: &str = "draft 26, 5.6.1: \"the act would dissolve an agreement of which they are a known party (§3.2), meeting its ending condition (5.5.2): it counts in their name as that, as that agreement's ending condition says, and as nothing else in the act: Terms that carry a closing pointer count only in their own signers' names (5.5.4).\"";
 const Q561C_UNKNOWN: &str = "draft 26, 5.6.1: \"No such act counts in an unknown party's name (5.10.6).\"";
-const Q564: &str = "draft 26, 5.6.4: \"Where an act counts in a name through `for` only through Terms whose agreement is dissolved (5.5.3), it counts if it was made before the agreement was dissolved, and not if it was made after, the dissolution standing where 5.5.3 says (**Where a dissolution stands**).\"";
-const Q564_KNOTS: &str = "draft 26, 5.6.4: \"the act counts where acts enough for the ending condition to answer valid are shown after it; it does not count where it is shown after such acts;\"";
-const Q564_NONE: &str = "draft 26, 5.6.4: \"Where nothing shows their order, the act is **not shown** as counting through those Terms, and nothing more.\"";
 const Q572_KEEP: &str = "draft 26, 5.7.2: \"Where the Terms name keepers, an act that is not at the stated where is no act of the agreement and no tip: it makes no fork (5.8.2)\"";
 const Q585_NOT: &str = "draft 26, 5.8.5: \"until then, a verifier answers **not shown** for them as anchored, with the reason \"not yet anchored\", and nothing counts under them\"";
 const Q585_NAMES: &str = "draft 26, 5.8.5: \"**An act that names a clock is anchored to it.**\"";
@@ -53,8 +50,8 @@ const Q5106_NOREACH: &str = "draft 26, 5.10.6: \"No new agreement, no closing po
 const Q5106_OBL: &str = "draft 26, 5.10.6: \"What they owe toward the holder are obligations under the agreement: while they are not met, it cannot be dissolved (5.5.3).\"";
 const Q5123_BACK: &str = "draft 26, 5.12.3: \"A fork of a signer's line made after the acts that meet an agreement's ending condition does not reach back: those acts stand, and the fork is that signer's, resolved in that signer's line (5.7.2).\"";
 const Q5123_NOORDER: &str = "draft 26, 5.12.3: \"where nothing shows that, the agreement is **not shown** as dissolved, with the reason that a line whose act it counts forked, no order being shown.\"";
-const Q5124_TWO: &str = "draft 26, 5.12.4: \"For two attempts to dissolve, it is made within the agreement under a power to resolve its Terms give (5.12.5), its `for` naming the agreement by its root and its `under` the agreement's own Terms (5.1.2); with no such power, the fork stands.\"";
-const Q5126: &str = "draft 26, 5.12.6: \"An act signed by someone who signed none of the acts of a branch whose tip is set aside, and that rests on an act of that branch (it names it, in `terms`, `under` or `relies_on`, or was made within or under Terms of that branch), stands\"";
+const Q5124_TWO: &str = "draft 26, 5.12.4: \"For two attempts to dissolve, it is made within the agreement under a power to resolve its Terms give (5.12.5), its `for` naming the agreement by its root (5.1.2); with no such power, the fork stands.\"";
+const Q5126: &str = "draft 26, 5.12.6: \"An act signed by someone who signed none of the acts of a branch whose tip is set aside, and that rests on an act of that branch (it names it, in `terms`, `for` or `relies_on`, or was made within or for an agreement of that branch), stands\"";
 const Q5126_SHOW: &str = "draft 26, 5.12.6: \"A verifier MUST show that act, and every answer resting on it, as **relied on, set aside**.\"";
 const Q5141_COUNTS: &str = "draft 26, 5.14.1: \"A contest counts, as an act of the agreement that cMIPs read, only where the one in whose name it is made, its signer or the agreement its `for` names (5.6.1(b)), is a known party of the agreement (§3.2), or holds a filling of one of its spots that the spot's cMIP answers **valid** (K5, its proof named, §5.10); without that cMIP, whether it counts is **unchecked**.\"";
 const Q5141_ELSE: &str = "draft 26, 5.14.1: \"A contest by anyone else is shown as its signer's act, and a verifier answers **not shown** for it as an act of the agreement, naming 5.14.1.\"";
@@ -65,13 +62,25 @@ const Q584: &str = "draft 26, 5.8.4: \"Terms that do not supply what a cMIP they
 const Q584_READ: &str = "draft 26, 5.8.4: \"A cMIP declares what it needs in its own published text, in the form Development gives (§2, §7), and a verifier reads it from that act; where the verifier lacks the cMIP, this rule is **unchecked** for it.\"";
 const Q583_LACK: &str = "draft 26, 5.8.3: \"Where the verifier lacks the cMIP, the answer is **unchecked** (§3.6).\"";
 const Q5124_RES: &str = "draft 26, 5.12.4: \"A resolve that resolves is answered **shown**, naming this rule, for what it does; one made under a power to resolve is also answered **valid** for that power's check (5.12.5).\"";
-const E24: &str = "encoding 3, E24: \"Statements whose payloads have the same bytes under the keys 1 (`terms`), 2 (`kind`), 3 (`content`), 4 (`for`), 5 (`under`), 9 (`settlement`), 10 (`resolves`), 11 (`continues`) and 12 (`role`), a key absent in one being absent in the other; their `previous` and `relies_on` may differ.\"";
+const E24: &str = "encoding 3, E24: \"Statements whose payloads have the same bytes under the keys 1 (`terms`), 2 (`kind`), 3 (`content`), 4 (`for`), 9 (`settlement`), 10 (`resolves`), 11 (`continues`) and 12 (`role`), a key absent in one being absent in the other; their `previous` and `relies_on` may differ.\"";
 
 const D_FORK_TWO: &str = "draft 26, §3.3, **Fork**: \"two competing attempts to dissolve one agreement, each respecting all signatures and conditions, neither proven first (5.5.5)\"";
 const D_CASE9: &str = "draft 26, §4.4, case 9: \"under 5.2.4: a Statement whose route reaches no text.\"";
 const R_CLOCK: &str = "the anchoring to clock T is a stand-in (layers.clocks, `anchorings`: the point each act is anchored at), labelled so, until the clock's layer gives its form (draft 26, §7, \"How an act is anchored to a clock\")";
 const R_K7D: &str = "a kind that would dissolve the agreement is the K7 stub's (`K7 dissolve`), test data: draft 26 names no such kind";
 const R_NEEDS: &str = "what a cMIP declares it needs is a stand-in table (layers.stand_ins, `declared needs`), labelled so, until Development gives its form (draft 26, §7)";
+
+const D4_OPENING: &str = "draft 26, §4: \"An act of another layer, of a type a power's sort names (§4.2), is read by these grammar rules for its `for` only (§4.3): its other fields and its form are its own layer's; made for an agreement, it counts in the agreement's name where 5.6.1(b) says so, and is that layer's act, not one of the agreement's acts (§3.1, **Agreement**).\"";
+const D42_PAIR_FOR: &str = "draft 26, §4.2, `powers`: \"A power whose sort is another layer's act type is for every act of that type made for this agreement (§4, its opening; 5.1.2, 5.6.1(b)).\"";
+const D561B_TYPE: &str = "draft 26, 5.6.1: \"the act's `for` names an agreement whose Terms carry their own assent, counted in their name, as a known party of them (5.1.2); those Terms were complete (5.4.1) and not dissolved when the act was made, as 5.6.4 places it (§5.5); they give a power for acts of this kind, or of this type (§4.2); and the cMIP in that power's socket (K3), applied to the acts held, answers valid\"";
+const D561B_NOPOWER: &str = "draft 26, 5.6.1: \"An act of another layer made for an agreement whose Terms give no power for an act of its type counts in no name: the answer is **not valid**, naming the Terms as what it was checked under, with the reason \"these Terms give no power for an act of this type\" (§3.6)\"";
+const D36_NOPOWER: &str = "draft 26, §3.6, *A task's output*: \"Where Terms give no power for an act of another layer's type made for the agreement, the answer is **not valid**, naming the Terms as what it was checked under, with the reason \"these Terms give no power for an act of this type\" (5.6.1(b)).\"";
+const D36_TASK: &str = "draft 26, §3.6, *A task's output*: \"A verifier answers it **valid** or **not valid**, naming that cMIP, or, where the socket is empty, the default these grammar rules give it, with the words \"by default\", and the ground the check gives\"";
+const D512_LAYER: &str = "draft 26, 5.1.2: \"That is for Statements: an act of another layer is x's only under a power, and where x's Terms give none for its type it is not x's (5.6.1(b)).\"";
+const D563_AGR: &str = "draft 26, 5.6.3: \"An act with `for` is made for the agreement its `for` names, acting through the powers its Terms give (5.1.2), and counts only as 5.6.1(b) says: in that agreement's name, as its Terms say, and so in the names of the parties whose assents those Terms carry; never in its signer's own name, and never in the name of a person.\"";
+const R_K7D_NONE: &str = "no keeper is named: the act counts wherever the verifier holds it (draft 26, 5.8.2); the qualifier of a check from the Terms' own bytes is the codemeister's session's reading (a question in the build log)";
+const R_LAYER: &str = "the act of another layer is a stand-in table entry (layers.stand_ins, `an act of another layer`): its `spec`, `type`, `for` and signer, held by the verifier, never bytes of that layer (encoding 3, E2: an act of another layer is not this encoding; E28: \"An act of another layer never reaches this checker\"), test data";
+const R_MATCH: &str = "\"of that type\" matched as encoding 3's E28 says: the act's own `spec` and `type` against the pair, the pair's `spec` compared byte for byte with the act's `spec` field, a spec hash, a stand-in labelled so until Development names a specification by its Text act id";
 
 // ---------------------------------------------------------------- helpers
 
@@ -129,19 +138,7 @@ pub fn stories() -> Vec<(usize, G)> {
         vec![asked("K2", stub::K2, "is O complete? (parameters: M's name)", "yes: the assent counted in M's name, the Terms act"), asked("K5", stub::K5, "does the spot at position 1 still take new identities? (parameters [[U], true])", "yes")],
         ans("valid", "5.10.2", "as shown", "the K5 stub answers that the spot still takes new identities, as its parameters say; O is not shown dissolved (no act that would dissolve it is held)"), vec![]);
 
-    let mut s = Sc::new();
-    s.who(&m, "M (the offer's maker)");
-    s.who(&uu, "U (a buyer, an unknown party)");
-    let offer = s.root("form pass/power over a filler/the offer O, by M", &m,
-        terms(vec![v::party_signer(&m.id), spot(&[&uu.id], true)]).set(tk::IN_FORCE, stub_socket(stub::K2, arr(vec![who_signer(&m.id)]))).set(tk::POWERS, arr(vec![power(u(0), &[&m.id])])));
-    let ua = s.st("form pass/power over a filler/U's assent to O (her filling's proof)", &uu, v::stmt(&offer, v::kind::ASSENT, None).set(sk::ROLE, u(1)));
-    let n = s.root("form pass/power over a filler/N, a new agreement by M, naming M and U", &m, terms(signers(&[&m, &uu])));
-    let forher = s.st("form pass/power over a filler/M's assent to N for U, under O", &m, v::stmt(&n, v::kind::ASSENT, None).set(sk::FOR, who_signer(&uu.id)).set(sk::UNDER, b(&offer)).set(sk::RELIES_ON, arr(vec![b(&ua)])));
-    let c172 = nc("evening 1 (form pass): a power of sort `assent` in the offer, for its maker; U fills the spot by her assent; the maker assents for U, under the offer, to Terms of a new agreement: not in her name", "5.6.1(b), 5.10.7",
-        vec![], &[], &s, "counts_in_name", vec![uu.id, forher],
-        vec![asked("K5", stub::K5, "who fills the role at position 1 of O", "U, by her assent to O, which names position 1 in `role`")],
-        ans("not shown", "5.6.1(b)", "as shown", "U holds a filling of an unknown party's spot; the power the act is made under is one O carries, given by its known parties, and her assent that filled the spot gives no power; no act of her own giving that power is held").who(&uu.id), vec![]);
-    vec![(69, c69), (70, c70), (172, c172)]
+    vec![(69, c69), (70, c70)]
 }
 
 /// The new grammar vectors, rule by rule (the sheet's part B, 10.3).
@@ -331,44 +328,8 @@ pub fn cases() -> Vec<G> {
             ans("not shown", "5.6.1(c)", "as shown", "no act that would dissolve X counts in an unknown party's name; U holds a filling, and no closing pointer reaches it").who(&uu.id), vec![]));
     }
 
-    // ================================================================ 5.6.4
-    let g_ = tid("G");
-    let delegation = |label: &str, order: i8| {
-        // order: 1 the act made after the dissolution, -1 before, 0 no order
-        let mut s = Sc::new();
-        named(&mut s);
-        s.who(&g_, "G");
-        let d = s.root_body(&format!("{label}/D, by A (A and G), a power of sort assent for G"), &a, terms(signers(&[&a, &g_])).set(tk::POWERS, arr(vec![power(u(0), &[&g_.id])])), k1(true));
-        s.assent(&format!("{label}/G's assent to D"), &g_, &d, &d);
-        let y = s.root(&format!("{label}/Y, by B (A and B)"), &bb, terms(signers(&[&a, &bb])));
-        let mut acts = vec![];
-        if order == -1 {
-            let ga = s.st(&format!("{label}/G's assent to Y for A, under D"), &g_, v::stmt(&y, v::kind::ASSENT, None).set(sk::FOR, who_signer(&a.id)).set(sk::UNDER, b(&d)));
-            let da = s.st(&format!("{label}/A's act that would dissolve D, naming G's assent"), &a, st_k(&d, stub_socket(stub::K7D, Value::Null)).set(sk::RELIES_ON, arr(vec![b(&ga)])));
-            s.st(&format!("{label}/G's act that would dissolve D, naming G's assent"), &g_, st_k(&d, stub_socket(stub::K7D, Value::Null)).set(sk::RELIES_ON, arr(vec![b(&ga)])));
-            acts.push(ga);
-            let _ = da;
-        } else {
-            let da = dissolve(&mut s, &format!("{label}/A's act that would dissolve D"), &a, &d);
-            let dg = dissolve(&mut s, &format!("{label}/G's act that would dissolve D"), &g_, &d);
-            let mut p = v::stmt(&y, v::kind::ASSENT, None).set(sk::FOR, who_signer(&a.id)).set(sk::UNDER, b(&d));
-            if order == 1 {
-                p = p.set(sk::RELIES_ON, v::sorted_set(vec![b(&da), b(&dg)]));
-            }
-            acts.push(s.st(&format!("{label}/G's assent to Y for A, under D"), &g_, p));
-        }
-        (s, acts[0])
-    };
-    let st3 = || vec![asked("K3", stub::K3, "D's power of sort assent: G's assent to Y for A", "yes: G is listed")];
-    let (s, ga) = delegation("5.6.4/after", 1);
-    out.push(nc("5.6.4: D dissolved (A and G sign acts that would dissolve it; obligations met); G's assent for A, under D, names those acts: made after, it does not count in A's name", "5.6.4", vec![Q564, Q564_KNOTS], &[R_K7D], &s, "counts_in_name", vec![a.id, ga], st3(),
-        ans("not shown", "5.6.4", "as shown", "it is shown after acts enough for D's ending condition to answer valid: made after D was dissolved, it does not count through D").who(&a.id), vec![]));
-    let (s, ga) = delegation("5.6.4/before", -1);
-    out.push(nc("5.6.4: D dissolved by acts of A and G that both name G's assent for A, under D: made before, it counts in A's name", "5.6.4", vec![Q564, Q564_KNOTS, D561B], &[R_K7D], &s, "counts_in_name", vec![a.id, ga], st3(),
-        ans("shown", "5.6.4", "as shown", "acts enough for D's ending condition to answer valid are shown after it: made before D was dissolved, it counts in A's name").who(&a.id), vec![]));
-    let (s, ga) = delegation("5.6.4/no order", 0);
-    out.push(nc("5.6.4: D dissolved; G's assent for A, under D, names neither act that dissolves it, and neither names it (G's own sequence puts it after G's act alone): not shown, and nothing more", "5.6.4", vec![Q564_NONE], &[R_K7D], &s, "counts_in_name", vec![a.id, ga], st3(),
-        ans("not shown", "5.6.4", "as shown", "it is shown after G's act that would dissolve D (its `prev`, a knot), which alone is not enough for D's ending condition, and nothing orders it against A's: it is not shown as counting through D, and nothing more").who(&a.id), vec![]));
+    // 5.6.4: its three cases (G's assent for A, under D) retired on P19:
+    // retired/grammar-26-retired-p19.json.
 
     // ================================================================ 5.8.2, 5.8.3
     {
@@ -518,10 +479,10 @@ pub fn cases() -> Vec<G> {
         let n1 = s.root("5.12.4/N1, by A alone, closing X", &a, terms(signers(&[&a])).set(tk::CLOSING_POINTER, arr(vec![b(&x)])));
         let n2 = s.root("5.12.4/N2, by B alone, closing X", &bb, terms(signers(&[&bb])).set(tk::CLOSING_POINTER, arr(vec![b(&x)])));
         let cm = s.root("5.12.6/M, by C (C alone), relying on N2", &c, terms(signers(&[&c])).set(tk::RELIES_ON, arr(vec![b(&n2)])));
-        let r = s.st("5.12.4/A's resolve for X, under X: N1 continues", &a, v::stmt(&x, v::kind::RESOLVE, None).set(sk::RESOLVES, v::sorted_set(vec![b(&n1), b(&n2)])).set(sk::CONTINUES, b(&n1)).set(sk::FOR, who_agreement(&x)).set(sk::UNDER, b(&x)));
+        let r = s.st("5.12.4/A's resolve for X: N1 continues", &a, v::stmt(&x, v::kind::RESOLVE, None).set(sk::RESOLVES, v::sorted_set(vec![b(&n1), b(&n2)])).set(sk::CONTINUES, b(&n1)).set(sk::FOR, who_agreement(&x)));
         let k3 = || vec![asked("K3", stub::K3, "X's power of sort resolves: A's resolve", "yes: A is listed"), asked("K4", stub::K4, "do these acts meet X's ending condition? (parameters [0, 1])", "valid with either attempt alone: one known party")];
         out.push(nc("5.12.4, 5.12.5: two attempts to dissolve X resolved by a resolve made under X's power to resolve, its `for` naming X by its root: N1 continues", "5.12.4", vec![Q5124_TWO, Q5124_RES, D5125_ANS], &[], &s, "resolution", vec![r], k3(),
-            ans("shown", "5.12.4", "as shown", "the resolve names both tips and continues N1, made under X's power to resolve, `for` X and `under` X's Terms: N1 counts as the attempt, N2 is set aside").who(&n1),
+            ans("shown", "5.12.4", "as shown", "the resolve names both tips and continues N1, made under X's power to resolve, its `for` naming X by its root, the power read from X's own Terms: N1 counts as the attempt, N2 is set aside").who(&n1),
             vec![ans("valid", "5.12.5", "as shown", "the power's check: the K3 stub of X's power of sort resolves answers yes, A being listed")]));
         out.push(nc("5.12.6: C, who signed no act of N2's branch, made M relying on N2; N2 is set aside: M stands, relied on, set aside", "5.12.6", vec![Q5126, Q5126_SHOW], &[], &s, "act_stands", vec![cm], k3(),
             ans("shown", "5.12.6", "relied on, set aside", "M rests on N2, a tip set aside; C signed none of N2's branch: M stands, with the effect these rules gave it had N2 stood alone"), vec![]));
@@ -595,10 +556,10 @@ pub fn cases() -> Vec<G> {
         let x = s.root_body("5.1.2/dissolved/X, by J (J alone), a power of sort assent for J", &j, terms(signers(&[&j])).set(tk::POWERS, arr(vec![power(u(0), &[&j.id])])), k1(true));
         let dj = dissolve(&mut s, "5.1.2/dissolved/J's act that would dissolve X", &j, &x);
         let y = s.root("5.1.2/dissolved/Y, by A (A, and X as a party)", &a, terms(vec![v::party_signer(&a.id), arr(vec![u(2), b(&x)])]));
-        let ja = s.st("5.1.2/dissolved/J's assent to Y for X, under X, after X is dissolved", &j, v::stmt(&y, v::kind::ASSENT, None).set(sk::FOR, who_agreement(&x)).set(sk::UNDER, b(&x)).set(sk::RELIES_ON, arr(vec![b(&dj)])));
-        out.push(nc("5.1.2: J's act for X under X, shown after the act that dissolves X: X's Terms are dissolved: not X's signature", "5.1.2", vec![D512_SIG, Q553_DISS], &[R_K7D], &s, "signature_of", vec![ja],
+        let ja = s.st("5.1.2/dissolved/J's assent to Y for X, after X is dissolved", &j, v::stmt(&y, v::kind::ASSENT, None).set(sk::FOR, who_agreement(&x)).set(sk::RELIES_ON, arr(vec![b(&dj)])));
+        out.push(nc("5.1.2: J's act for X, shown after the act that dissolves X: X's Terms are dissolved: not X's signature", "5.1.2", vec![D512_SIG, D512_OWN, Q553_DISS], &[R_K7D], &s, "signature_of", vec![ja],
             vec![asked("K1", stub::K1, "X's words: is every open obligation met? (parameters {1: true})", "met")],
-            ans("not shown", "5.1.2", "as shown", "its `under` names X's Terms, dissolved: J's act that would dissolve X meets its default (J, its one known party), and the K1 stub answers no open obligation not met; J's act is shown after it"), vec![]));
+            ans("not shown", "5.1.2", "as shown", "its `for` names X by its root, and X's Terms, which that root names, are dissolved: J's act that would dissolve X meets its default (J, its one known party), and the K1 stub answers no open obligation not met; J's act is shown after it"), vec![]));
         for (same, label) in [(true, "the same role"), (false, "two roles")] {
             let mut s = Sc::new();
             s.who(&a, "A");
@@ -607,8 +568,8 @@ pub fn cases() -> Vec<G> {
             let x2 = s.root(&format!("5.1.2/one signing, {label}/X2, by J (J and K), no power"), &j, terms(signers(&[&j, &k])));
             s.assent(&format!("5.1.2/one signing, {label}/K's assent to X2"), &k, &x2, &x2);
             let y = s.root(&format!("5.1.2/one signing, {label}/Y, by A (A, X2 as a party, and two roles)"), &a, terms(vec![v::party_signer(&a.id), arr(vec![u(2), b(&x2)]), v::role(stub_socket(stub::K5, arr(vec![arr(vec![]), Value::Bool(true)]))), v::role(stub_socket(stub::K5, arr(vec![arr(vec![b(&j.id)]), Value::Bool(true)])))]));
-            let ja = s.st(&format!("5.1.2/one signing, {label}/J's assent to Y for X2, role 2"), &j, v::stmt(&y, v::kind::ASSENT, None).set(sk::FOR, who_agreement(&x2)).set(sk::UNDER, b(&x2)).set(sk::ROLE, u(2)));
-            s.st(&format!("5.1.2/one signing, {label}/K's assent to Y for X2, role {}", if same { 2 } else { 3 }), &k, v::stmt(&y, v::kind::ASSENT, None).set(sk::FOR, who_agreement(&x2)).set(sk::UNDER, b(&x2)).set(sk::ROLE, u(if same { 2 } else { 3 })));
+            let ja = s.st(&format!("5.1.2/one signing, {label}/J's assent to Y for X2, role 2"), &j, v::stmt(&y, v::kind::ASSENT, None).set(sk::FOR, who_agreement(&x2)).set(sk::ROLE, u(2)));
+            s.st(&format!("5.1.2/one signing, {label}/K's assent to Y for X2, role {}", if same { 2 } else { 3 }), &k, v::stmt(&y, v::kind::ASSENT, None).set(sk::FOR, who_agreement(&x2)).set(sk::ROLE, u(if same { 2 } else { 3 })));
             if same {
                 out.push(nc("5.1.2 (E24): J's and K's assents to Y for X2 carry the same `role`: one signing; X2 has signed", "5.1.2", vec![D512_ONE, E24], &[], &s, "signature_of", vec![ja], vec![],
                     ans("shown", "5.1.2", "as shown", "the two acts are the same act but for their signer and place in line, `role` included; X2 is complete, by default (J's Terms act, K's assent)"), vec![]));
@@ -617,6 +578,53 @@ pub fn cases() -> Vec<G> {
                     ans("not shown", "5.1.2", "as shown", "the two acts differ in `role` (key 12): no act of K's matches J's"), vec![]));
             }
         }
+    }
+    // ================================================================ after P18: an act of another layer made for an agreement (stand-ins)
+    {
+        let gg = tid("G (no party)");
+        let spec_other = g("another layer's specification (stand-in)");
+        let other_layer = |s: &mut Sc, label: &str, x: &Hash, signer: &Tid, type_: u64| -> Hash {
+            let id = g(&format!("another layer/{label}"));
+            s.names.insert(id, format!("{label} (an act of another layer, stand-in)"));
+            s.stand_ins.push(("an act of another layer".into(), json!([{
+                "act": v::hx(&id), "label": s.label(&id), "held": true,
+                "spec": v::hx(&spec_other), "type": type_, "for": [2, v::hx(x)], "signer": v::hx(&signer.id),
+                "stand_in": "an act of another layer, made for the agreement whose root `for` names: only its `spec`, `type`, `for` and signer are given; its bytes are its own layer's, never written here",
+            }])));
+            id
+        };
+        let story = |label: &str, powers: Option<Value>| {
+            let mut s = Sc::new();
+            named(&mut s);
+            s.who(&gg, "G");
+            let mut t = terms(signers(&[&a, &bb]));
+            if let Some(p) = powers {
+                t = t.set(tk::POWERS, p);
+            }
+            let x = s.root(&format!("{label}/X, by A (A and B)"), &a, t);
+            s.assent(&format!("{label}/B's assent to X"), &bb, &x, &x);
+            let act = other_layer(&mut s, &format!("{label}/G's act of type 7, for X"), &x, &gg, 7);
+            (s, x, act)
+        };
+        let pair = |t: u64| arr(vec![arr(vec![b(&spec_other), u(t)]), stub_socket(stub::K3, arr(vec![b(&gg.id)]))]);
+        let k3 = || vec![asked("K3", stub::K3, "X's power whose sort is the pair (another layer's specification, type 7): G's act of type 7, for X", "yes: G is listed")];
+        let (s, x, act) = story("another layer/a power of its type", Some(pair(7)));
+        out.push(nc("5.6.1(b): an act of another layer, of type 7, made for X by G; X's power, its sort the pair naming that type, its K3 stub listing G: it counts in B's name, a known party whose assent X carries", "5.6.1(b)",
+            vec![D4_OPENING, D42_PAIR_FOR, D561B_TYPE, D563_AGR, D36_TASK], &[R_LAYER, R_MATCH, R_K7D_NONE], &s, "counts_in_name", vec![bb.id, act], k3(),
+            ans("shown", "5.6.1(b)", "as shown", "its `for` names X; X's Terms carry B's own assent, are complete, by default (A's Terms act, B's assent), and not dissolved; they give a power for acts of this type (the pair names its `spec` and type 7); and the K3 stub answers yes, G being listed").who(&bb.id),
+            vec![ans("valid", "5.6.1(b)", "as shown", "the power's check: the K3 stub of X's power whose sort is the pair answers yes, G being listed").who(&x)]));
+        out.push(nc("5.1.2: the same act of another layer, made for X under X's power of its type: X's", "5.1.2",
+            vec![D512_SIG, D512_OWN, D512_LAYER, D4_OPENING], &[R_LAYER, R_MATCH, R_K7D_NONE], &s, "signature_of", vec![act], k3(),
+            ans("shown", "5.1.2", "as shown", "its `for` names X by its root; X's Terms are complete, by default, not dissolved, and give a power for acts of this type, whose K3 stub answers yes (G listed): the act is X's, under that power").who(&x),
+            vec![ans("valid", "5.1.2", "as shown", "the power's check: the K3 stub answers yes, G being listed")]));
+        let (s, x, act) = story("another layer/no power", None);
+        out.push(nc("5.6.1(b), §3.6: an act of another layer, of type 7, made for X, whose Terms give no power: not valid, naming X's Terms", "5.6.1(b)",
+            vec![D561B_NOPOWER, D36_NOPOWER, D512_LAYER], &[R_LAYER, R_K7D_NONE], &s, "counts_in_name", vec![bb.id, act], vec![],
+            ans("not valid", "5.6.1(b)", "none", "these Terms give no power for an act of this type: X's Terms, which its `for` names, carry no power; it counts in no name").who(&x), vec![]));
+        let (s, x, act) = story("another layer/a power of another type", Some(pair(8)));
+        out.push(nc("5.6.1(b), §3.6: an act of another layer, of type 7, made for X, whose one power's pair names type 8: not valid, naming X's Terms", "5.6.1(b)",
+            vec![D561B_NOPOWER, D36_NOPOWER, D42_PAIR_FOR], &[R_LAYER, R_MATCH, R_K7D_NONE], &s, "counts_in_name", vec![bb.id, act], vec![],
+            ans("not valid", "5.6.1(b)", "none", "these Terms give no power for an act of this type: X's one power's pair names type 8, not 7; it counts in no name").who(&x), vec![]));
     }
     out
 }

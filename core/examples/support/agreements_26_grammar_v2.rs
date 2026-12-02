@@ -625,7 +625,7 @@ fn agreement_party_cases(out: &mut Out) {
     s.who(&j, "J");
     let x = s.root("v2/party/X, with a power to assent", &j, terms(signers(&[&j])).set(tk::POWERS, arr(vec![power(u(0), &[&j.id])])));
     let y = s.root("v2/party/Y, naming X as a party", &a, terms(vec![v::party_signer(&a.id), arr(vec![u(2), b(&x)])]).set(tk::IN_FORCE, k2(vec![who_signer(&a.id), who_agreement(&x)])));
-    let sig = s.st("v2/party/J's assent to Y for X, under X", &j, v::statement(&y, &y, assent, None).set(sk::FOR, who_agreement(&x)).set(sk::UNDER, b(&x)));
+    let sig = s.st("v2/party/J's assent to Y for X", &j, v::statement(&y, &y, assent, None).set(sk::FOR, who_agreement(&x)));
     let mut c = gc(49, "4.1", "changed", "an agreement as a party signs through a power its own Terms give, those Terms not pinned: not its signature", "5.1.2",
         &[Q_512_SIG, Q_541_KNOTS], &[R_HER], &s, "signature_of", vec![sig],
         ans("not shown", "5.1.2", "as shown", "its `under` names X, which is not in force: J, X's one signer, has made no act within X after its Terms act"));
@@ -644,7 +644,7 @@ fn agreement_party_cases(out: &mut Out) {
     let x2 = s.root("v2/party/X2, two signers, no power", &j, terms(signers(&[&j, &k])));
     s.assent("v2/party/K's assent to X2", &k, &x2, &x2);
     let y2 = s.root("v2/party/Y2, naming X2", &a, terms(vec![v::party_signer(&a.id), arr(vec![u(2), b(&x2)])]).set(tk::IN_FORCE, k2(vec![who_signer(&a.id), who_agreement(&x2)])));
-    let st = v::statement(&y2, &y2, assent, None).set(sk::FOR, who_agreement(&x2)).set(sk::UNDER, b(&x2));
+    let st = v::statement(&y2, &y2, assent, None).set(sk::FOR, who_agreement(&x2));
     let sj = s.st("v2/party/J's assent to Y2 for X2", &j, st.clone());
     out.cases.push(gc(51, "4.1", "rewritten", "an agreement with no power signs by every one of its signers: one of two signed: not shown", "5.1.2",
         &[Q_512_ALL, Q_512_ONCE], &[R_HER], &s, "signature_of", vec![sj],

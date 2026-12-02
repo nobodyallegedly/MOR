@@ -1868,6 +1868,291 @@
         "a keeper's identifier: the identity hash of a test operator, a labelled stand-in (encoding 3, E6; the MOR lead's answer 9 of 30 November, to check)",
         "what the stand-in cannot say: two relays of one operator are two keepers, and these bytes cannot name both. A note for the Identity and Envelopes rewrites (encoding 3, E6)"
       ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820b1cb19f8ca257a9b929f72c96032297459e1fc369a9f2cdaca335802d477e7c2035820ed713346c7aa725dcf9984ee1523f1e3482f6cb3585694bcf340f7d7a8b2542404581876d863fb8595757110f3be53ab902122778b058cce89ad620558208a8afaa1eee42507d5909f65a57645ae64379d161e215e238debc7cb1ec7505158ddc58437892511a4e924cd620b94af83c7e8aec190ac31465b2862d259cf938a3b0cb0dc3eddc1c5e5b59503edcb009e2b1fbbb327d1bd17ac961c6fbd63e905cc10a0de5581551840739fa7b1cab59a3f69915457f1eca7d121e89b0de713d15fb48c0779b6dca9fc5a204700f54b0917fd05249653be0958dfa6d616a953fc12943a9c57ba620b9f2410502edd5f09c19d12784e37c096866cb6a5aaff9cd50d61f09c45afe20e7a43632a922e907e988aee14b438aa59d4ea8622023a5d24c302c889be5e7d4f57b6924124f4a2339c53a3ac4d110a9ef5ee8bcd16a683015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840188e88fe8121e00ad0cb97a86232c6c163060cf3c92cf91474abb8a6205f8b4a1817a42bf1c7d5a8fe368bae3bc14b0edb7eff5344c22c09d46a7cda62303b9d",
+          "id": "ebc9d50381f939a217fff38ffeaf4d49f88619f7de31867c2d343f985428d422",
+          "key": null,
+          "label": "statement/B's assent carrying key 5, under",
+          "payload": "a4015820a2e4321c9ef4c8a6e3ccd97e9dd9566a516e8184da33d27bc3f7a9e39097883a0200055820a2e4321c9ef4c8a6e3ccd97e9dd9566a516e8184da33d27bc3f7a9e39097883a0680"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": "E4",
+        "verdict": "rejected"
+      },
+      "decides": [
+        "encoding 3, section 5: \"so is key 5 (`under`), after P18: an act made for an agreement carries `for` alone, \"and the power is read from that agreement's own Terms\" (draft 26, §1), and a Statement that carries key 5 is rejected (E4).\"",
+        "draft 26, §1, **Numbering**: \"One field is no longer given: `under`, which a Statement carried beside `for`; an act made for an agreement carries `for` alone, and the power is read from that agreement's own Terms (§4.3, 5.1.2).\"",
+        "encoding 3, E4: \"A key it does not list, or one that is not an unsigned integer, makes the act rejected.\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "statement: B's assent carrying a Statement's key 5, `under` (retired after P18), alone",
+      "origin": "P19, item 6 of P18 for the codemeister: key 5 on a Statement",
+      "reading": [
+        "the codemeister's bytes after P18 (encoding 3 at d6bc1337, section 11, items 29 to 32), the codemeister's, to check; the MOR lead's answer 9 of 2 December (docs/lead/notes/2026-11-30-answers-p15.md, \"P18's nine\"): \"As leaned: E11 keeps `[2, root: hash]` only; the codemeister's.\""
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258201e2a0f6f593e483236e97f4bd9ab83f0eac4cfd5048f54c465c8b1cf0fbeebee035820457603ae48e16b08b25e9ceb3bf436a0b6d111e985ce0fa1cbad2fd02524fcaa045818ad94f646de0f6e5a9ad98d446dd1749a44752d1bda621df6055820a338a464c6377972dee806f772ca6a549f567a1a7a64d80c0ab910e9c1ddc4535901025b733ba4239bc149ba8a2e43a0d399c01d030d029b4379c8c1b38c91484de83dc7781845a5d95e77f63bea2c0a6b3b6fc559d287b3a262365c7f5b6545e5a4ea06827c3876d29fa2201d2b9494e0de9d88e212eef06205a29e4560c0c6dfe74fef7fd77b2baf72f2721bc8eafae145c847d8065858732def1efd0840a22a4e9ecb7662d0c9c7b51a0a952f1f88d9fd2e3ed69c7064be3a8d48a071c685fafb88912fcc14b69ce88c9eb6ad5a4d0f930422bae8ebbd37f933d0d25986d30b483e5db2d4e98e1f0458a50ce859aa22d3146a35ecf4c871389e56742e425a73b6d636c5c4c8c5648118f291a377050aad84e912e7eccacb3a2eb40de9bb0b4f91b6894183015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840e6cc7c27a568a6992c2b2a5a837c6ed76f10c79c13517098457bf5c47f176e7093fd9191ba970f67b7393e7ed0369d86ca997f52d41f626825158b1879ece9d2",
+          "id": "56aac0aec6e07d8e70f73394b0966d17ac4ce3ed82a9771f7c8614c0bd5210a6",
+          "key": null,
+          "label": "statement/B's assent for X, under X",
+          "payload": "a5015820a2e4321c9ef4c8a6e3ccd97e9dd9566a516e8184da33d27bc3f7a9e39097883a02000482025820b7efc105079e509e76839241bbc9fb1261054df3490be9f4269a2837d45b2a25055820b7efc105079e509e76839241bbc9fb1261054df3490be9f4269a2837d45b2a250680"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": "E4",
+        "verdict": "rejected"
+      },
+      "decides": [
+        "encoding 3, section 5: \"so is key 5 (`under`), after P18: an act made for an agreement carries `for` alone, \"and the power is read from that agreement's own Terms\" (draft 26, §1), and a Statement that carries key 5 is rejected (E4).\"",
+        "draft 26, §1, **Numbering**: \"One field is no longer given: `under`, which a Statement carried beside `for`; an act made for an agreement carries `for` alone, and the power is read from that agreement's own Terms (§4.3, 5.1.2).\"",
+        "encoding 3, E4: \"A key it does not list, or one that is not an unsigned integer, makes the act rejected.\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "statement: B's assent made for X, `for` `[2, X's root]`, with key 5, `under`, naming X's Terms, as encoding 3 wrote it before P18",
+      "origin": "P19, item 6 of P18 for the codemeister: key 5 on a Statement",
+      "reading": [
+        "the codemeister's bytes after P18 (encoding 3 at d6bc1337, section 11, items 29 to 32), the codemeister's, to check; the MOR lead's answer 9 of 2 December (docs/lead/notes/2026-11-30-answers-p15.md, \"P18's nine\"): \"As leaned: E11 keeps `[2, root: hash]` only; the codemeister's.\"",
+        "one fault only: `for` is in its one form, so key 5 alone is at fault"
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258201bb172df2d52fa1765051c22a34a96de5cd488cf6d035308be68c4f09cb1d7c50358203fd2ebe3c40f204ef1eae2082d6c4f3d371cafef25e0a90c5ff7bfc02813366804581837bc30570230b1018747f6cd7446f64b7262115fa9c8c98e055820513aacddc7d1b2e24297ec9c090a99a5c03cf6982fbada810bb1dbaf34087e1858e046bdd19f31674bbdcc548c70335602a337159223d2b061c70ca92b2615095ab788542c8c62fdeb2a870dc51d57a8f1c5b6de9fd9bbd1b4867f0cf8555f52f3738e333b5474996eacde7116dd92dbe3eec94a39fa3eee77d74509a37f063aea73318db3d1b4cbde69d914ca7e16794850aac3e99e06812803dce1ed9f628e5d2d375176b1d0f88f351ecf0d24eaf7914f102428af81bd2871dfe22be440c82cc2433eb357d87662afa513bb26af93d7e7103827ec21abfa9fe5404715d0c6074a5608693b44adac04aca5330afe96a915b658d1ce717cee7e9602b13e8c837c9e83015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea584087deafcfb667e32ad9aedf6175bfb31426d2746f7347367cabaccc41fc5a9c981e897b0b2a4e91ec05b6b992e9a825dabd882dfb0ef946d40a6941f5400221d6",
+          "id": "cee4ed632f5962e8f8577bcdf840d450d3b69e47a5c1a2d4f565fd61365c47ff",
+          "key": null,
+          "label": "statement/B's assent for A, a signer",
+          "payload": "a4015820a2e4321c9ef4c8a6e3ccd97e9dd9566a516e8184da33d27bc3f7a9e39097883a02000482005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd60680"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": "E11",
+        "verdict": "rejected"
+      },
+      "decides": [
+        "encoding 3, E11: \"One form: the agreement, by its root, with E9's first item for an agreement. Anything else is rejected, under E11: `[0, signer: hash]` among it, and a role, which is never written here.\"",
+        "draft 26, §4.3, `for`: \"the root of the agreement the act is made for: the agreement in whose name it counts, where §5.6 says so; never a signer.\"",
+        "draft 26, 5.6.1(b): \"`for` names an agreement, never a person: no Terms give a power to act in a known party's own name.\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "statement: B's assent whose `for` is `[0, A]`, naming a signer (the form retired after P18)",
+      "origin": "P19: `for` naming a signer",
+      "reading": [
+        "the codemeister's bytes after P18 (encoding 3 at d6bc1337, section 11, items 29 to 32), the codemeister's, to check; the MOR lead's answer 9 of 2 December (docs/lead/notes/2026-11-30-answers-p15.md, \"P18's nine\"): \"As leaned: E11 keeps `[2, root: hash]` only; the codemeister's.\""
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820f02d0f8014b235988c5890f6bdd76b2e50c3ae01b943ad600b4068f0886a1e490358206e9863446c96f3fd9af9133bdb31263ffbcfef8a4d972cc727126da9fd4e65de045818f380eb266815cf252479bc9c7952283eda8eadb3f8cfc1b90558209af72f7464ba96a6dd77ea57b72ca169308f05189c010e22616f5162ced0811b590153d73fa276d18a9dcf427f3e1270438c00fad3b480ab1169dcac32ffb1a5d624fff54b9e4be2b5fe656b70367c6c96db5ff6eb9750d86ac423329fa848bd395fceb9c36e20c1e769a3a13d9f7bcf54a52e6012b60669bfaa9d3cfc76b4c843b0768db78ab9a2de9db561bea64211ff67bb1ca6161b5ecb6d02306e686a704e52441ea0808c73e0bf4d816aa59703fc15016c422f22a39774fc29538213d4050bd01d8563ae701863e6627092d22a6d535c992bdeaf1938243dcbc41870e0211546faef50f44bfae0bbbec321314c46495a11289379cdda6cbc83e8d63fe67c861206682773fc069435a571c57955e1050774c1c4d55fc66870573260cce5a23db00ea08515c9d2db648f88b6b1207326c80d54af603d615cbd07d5d5837fa3c5d64ae76e07b803a3b9feeed437eafd26a94b7f28b1320e06e0eae82a57c1f1e1f77b44de637038973388e2454bbea56a125e5ee683015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840fb257ab5428b44ec399f00c49566012456074f1b956f90b56c6b6105b0d55a084b0524a69ced64cd8a04a2d3a29141bba153440cb89fefd86e923b113e249481",
+          "id": "0c3234133ce4ef7bb340f3dff12e952417351406a22ea16585d4b480733628bc",
+          "key": null,
+          "label": "terms/a power, its sort a pair of three items",
+          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6038100048258200cdcbd01cc2fe56d3059c05d2df87e293807c009ebfe7d2356aef28fc3c1a47b8258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f607818283582087949ea90a64e5f47fe19a3e0e9a7773e547752ba2504d7f2300f8a9c31207020700825820cdd48fde317fa5c3db058d797e80a0215b71834e88d52e5258bcda0c87b87985f61380"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": "E14",
+        "verdict": "rejected"
+      },
+      "decides": [
+        "encoding 3, E14: \"**Rejected under E14**: a pair of any length but two; a pair whose first item is not a byte string of 32 bytes; a pair whose second item is not an unsigned integer.\"",
+        "encoding 3, E14: \"layer-type = [ spec: hash, type: uint ]   ; exactly two items: that layer's specification; the act type, numbered within it\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "terms: one power, its sort a pair of three items",
+      "origin": "P19: the pair at fault (E14)",
+      "reading": [
+        "the codemeister's bytes after P18 (encoding 3 at d6bc1337, section 11, items 29 to 32), the codemeister's, to check; the MOR lead's answer 9 of 2 December (docs/lead/notes/2026-11-30-answers-p15.md, \"P18's nine\"): \"As leaned: E11 keeps `[2, root: hash]` only; the codemeister's.\""
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258207ce0202e13d304ba19a5eaf0cdf64552120ac95a5d1b7bc9f6ab6e3688db7973035820682c13f98af049ca37b8ed4652bfef97624be9425463484feb6aebf21f35fd8a045818342c45b711e5acdf27c946a2f987c0fc2b5a20d0d78bd9870558209810d0ba2c8379ef590886f1d15a8df8991537b0451e68f277a5320cbd6697f0590151bf44761e3453f3d20c7eb7553cddb6afb7491dcfda10364e750e1cf49c49a13ff0be43b47ac99612870e8e506e552eb7449e8e1f76e154e44b70ad53287bfec83ae04d5cd4cdc39254269ad2a57ac635502167b943f97c7c5c47cc16c020ca8507dbf2ab421d09dcc955f1cb2b21ae44a33671a05e8bcb932844cd569f11e4732f45052ea24c59f13688d27847f207a1c3a170ab192388c6a15c7996a71a8adea08784d845e99626908be6621b0f3326b6a8a990a4783b94dc1b2e2965b38ca83b1ea50189a725593cc4ebdf2c331e4e74958994720d53f9accbb1cc2cd1f69f3fa910c5d8d6db81edb005668f234966805bebcc856dc9e869765da1178042b7980b2ee65159bf6c54699f503ba296017bbaa35c4336e36e6494ad5e1f4240a326788206f98e08af8369148965809a083f70aca5fec2cc1f1158b726460b916c4609e0120bec70878598917e4f0624158e83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958404d2e94e10381ea84f5a4478a359277da0f80d85af9957a05647d3ae2b8be503d89e02f4d193c434af7bdeaff8fe1b6805380a0c65e1f10fdb982d51c5b328d3b",
+          "id": "42ca5d5b834a4edf044feb3f7dec7d35050488f3462131cc17b42e07f1d392b6",
+          "key": null,
+          "label": "terms/a power, its sort a pair whose first item is 31 bytes",
+          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd60381000482582079afa5546d13c31a4f32133f311ff2db1249a31ba1ea42d1b297d9e59ed38a588258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f607818282581f87949ea90a64e5f47fe19a3e0e9a7773e547752ba2504d7f2300f8a9c3120707825820cdd48fde317fa5c3db058d797e80a0215b71834e88d52e5258bcda0c87b87985f61380"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": "E14",
+        "verdict": "rejected"
+      },
+      "decides": [
+        "encoding 3, E14: \"**Rejected under E14**: a pair of any length but two; a pair whose first item is not a byte string of 32 bytes; a pair whose second item is not an unsigned integer.\"",
+        "encoding 3, E14: \"layer-type = [ spec: hash, type: uint ]   ; exactly two items: that layer's specification; the act type, numbered within it\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "terms: one power, its sort a pair whose first item is 31 bytes",
+      "origin": "P19: the pair at fault (E14)",
+      "reading": [
+        "the codemeister's bytes after P18 (encoding 3 at d6bc1337, section 11, items 29 to 32), the codemeister's, to check; the MOR lead's answer 9 of 2 December (docs/lead/notes/2026-11-30-answers-p15.md, \"P18's nine\"): \"As leaned: E11 keeps `[2, root: hash]` only; the codemeister's.\""
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820d4cc23f75b71339f7295899ff4ff9149e9534c52d46c531e82863f2c5aad3f620358203c94c3ea7852e7c73c8d43fc548551d073fa1033d60ebffc3bc6c530fec20999045818f99cd4a22aeb24ba9d311a76eac0cd7c08a45e91f5c7be0405582023fccc4f023e47ca72c26780224100ef366b286a8789d56e349f053bed7efdfb590153599fc1dea21708b0d4b2e7e04ec1cae3fb8fac7ae068066f22ef84eb775c07b2a3c42790873f934679db6b23856992c28bf71f16a974b96dfca9f07f6de0a4bd0e021401a3909454af51e2318ae9e6227503cf9a9d093a72f2db2fdb4e848079456fded9001521e32396984eaafcac8c78012eca064736791341f8a5fd347a657bece136cd8fb829562acbfc96a12aac9ce79f2bcd54fe99598069d0b7f9d6bf375230f5fe88840bf925ed8afabca1c7ae88e89c38d75d3947e91944689cb43fc5f17cc666344baa6c3aacee728b98f3994c1c23edc5c8e0cc88c53f49ff4cee0ef9821f6ae0c6a93bd2319d6b0f4f04d7c19ead8374b9156e7dc7c212fc4bcab852689720cae100b972ca0dd7bfacf4b484ef8cb03d2de151d5a6211dc3bf050cb3d65aa28d786f1f5ecd6fee978f79e834371f9c61f08940b7cb67e1dfd745901354ef3c9b92f3bc34de1884f8ddef864fab83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584014b8a54a0348ffc32d3c276f76bcdd62157247aec5aeb92f7d7dfbdb247f864c32c14168901a681da036c0301c5573ad466d47eaf73388ef2038a82da22784fe",
+          "id": "37ffe7204d3eeacab26a7eb85711368e50c263e46e5559a31aecb712917921c1",
+          "key": null,
+          "label": "terms/a power, its sort a pair whose second item is text",
+          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd60381000482582005a94dba0baa2fbdd7015f6ff07339e652455c0bbb16af807d9cd9e0959873688258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f607818282582087949ea90a64e5f47fe19a3e0e9a7773e547752ba2504d7f2300f8a9c31207026137825820cdd48fde317fa5c3db058d797e80a0215b71834e88d52e5258bcda0c87b87985f61380"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": "E14",
+        "verdict": "rejected"
+      },
+      "decides": [
+        "encoding 3, E14: \"**Rejected under E14**: a pair of any length but two; a pair whose first item is not a byte string of 32 bytes; a pair whose second item is not an unsigned integer.\"",
+        "encoding 3, E14: \"layer-type = [ spec: hash, type: uint ]   ; exactly two items: that layer's specification; the act type, numbered within it\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "terms: one power, its sort a pair whose second item is text",
+      "origin": "P19: the pair at fault (E14)",
+      "reading": [
+        "the codemeister's bytes after P18 (encoding 3 at d6bc1337, section 11, items 29 to 32), the codemeister's, to check; the MOR lead's answer 9 of 2 December (docs/lead/notes/2026-11-30-answers-p15.md, \"P18's nine\"): \"As leaned: E11 keeps `[2, root: hash]` only; the codemeister's.\""
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820e32e9b8b59929d9b91222adaa7ff979192403138231058248053867c81e627b9035820a794f13581ccb308774edc3b8cd7e2b9048a31b3a6f6b3b1116ba00e79acb5f8045818a1b18a5c0413b2c744a2773e77e2536a8a282feb7c8775b8055820a7941a0ad78f18f7dad81ec3f2cde81f721159000a5f9a6d082bd769cb4b0566590152d930e8ba2a98d6e2126ce159f1a7828817fb0daad4951a35eb384ef819cec7bae3857f661be5420bde158f099e7a9eddd3638c045b001faaec1a4e2fd7f69f166460a0da7ff1cbca97e8d61ede23c7e02060c2cbe7325d5234dddf28085bff029aa10e44e007686f756d49a8126064a0b68bedd200b8846e718a4ebc31d103e31220a30996a123d060436c16c0690268cbea6c90ee15c9782c8803ac25586e0c6f63ea1d56f4804753d5a9307235fca82f6af0e7d2a6fbdd2f129e3aeb2c95d918354dfcaf2b0a4a53758b5a30807f4dcc7bc8a93d1c00c5fba48f33f56c7c76b5ee95b5c9eb7e881caefff49cbd0eb93577eca0aef33316f99f1d9ea23ae5a817ed843289b49c04b1ce72eebeb23335e1d4b40185233f977f01ddf466ea9df27dbf3bf443e65b7a4efc785e681765fe4215f67b4a2daf71702ff105717b9764f02e8ea894e30be0db60bcd5ce8d8006c75083015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958401252749d08c51f0689c098fa1ee5948296255ae45cd46b88a5e4fd13570e0ba7b548ebf1ce15d3bb089a8ee20b5447c596dfb85b63a3ffbd57b135e6af675ddd",
+          "id": "682baa9a1c51428fd47afbfb89be1fb4b211562e2aa14f2d5c0598a56f9c18e1",
+          "key": null,
+          "label": "terms/a power, its pair naming this text",
+          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6038100048258205aecb8a14369e614f80bec3070c66545cf7ff6399dbdf2c7d9274879434a41f88258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f607818282582007d1fb0455d1fbe307d153f9c8d612cbd7caf584fcd959a72183faa1348f145607825820cdd48fde317fa5c3db058d797e80a0215b71834e88d52e5258bcda0c87b87985f61380"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": "E28",
+        "verdict": "rejected"
+      },
+      "decides": [
+        "encoding 3, E28: \"A pair whose `spec` is `SPEC_DRAFT_26` itself, the 32 bytes E2 gives, is **rejected**, under E28\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "terms: one power, its sort a pair whose `spec` is `SPEC_DRAFT_26` itself",
+      "origin": "P19: the pair naming this text (E28)",
+      "reading": [
+        "the codemeister's bytes after P18 (encoding 3 at d6bc1337, section 11, items 29 to 32), the codemeister's, to check; the MOR lead's answer 9 of 2 December (docs/lead/notes/2026-11-30-answers-p15.md, \"P18's nine\"): \"As leaned: E11 keeps `[2, root: hash]` only; the codemeister's.\""
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820f47049b3d30cdd931965f66a66fff39ed22d2a1e609235646feefa8073cd2860035820289ba3592432779f1f6b48c4f0686350d5b325da43a25ae0642f151a8f3a4148045818aeb3b89db6749df34d4747a3389cee0073ffb07854b6160b055820867215d5f1945b0b4454123c2317c7776b1b0b1b4ab4f0d662623063dcfc583f58d58337a0fbcd56bba04ab34cbba82586bbe0fe297f204cdb9a9c766faf4e41e9b14fa34fd35d241448a475480eaa238d0d9f85a846fd75dfd69e73df36d7f659d327acc8c2daf643d4ca186dbbcb4098bbfe2ca7174e3c706a222354885b6d37a3f255186703fee1e621e54c9c97dc1e2bf8f1537e4eae06bf6820387d9808e1eca5533e94e841aa321da8279ffa99590ba8bcd0c5aa841149bbeba041fea92d887b0c5ee05f5a0c341c611ea31e56645b3ef27959076a9ff359644348a7dd70f4b070d997903e155ee1e0d9b7b3c404ac00d512b15383015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840dc5361b7fe28ed2d6b61d218d1a58d3dd5af6d86f94a1878818e05fae7c82c57956049ee6e21cd890b3b9d333a5f8aee643ad9b03ec679e51c3801b6c8a0d50a",
+          "id": "f296bf9ec2f70986d190edf074e830da4fa34a89637b72d6711a1c8f43669781",
+          "key": null,
+          "label": "words/a power, its pair's spec a Statement held",
+          "payload": "a100783e54686520776f726473206f66206120706f7765722c2069747320706169722773207370656320612053746174656d656e742068656c64202874657374292e"
+        },
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820f0a29d16600c15530b8aefcd6965c0d9c06feabae2067baa2e5392baf63fa9bb03582026ef46549ba26644e9d522d3f819bc966102a355ac0b80c2ac386f5847675ad70458184cffbcd334ac2fe8e3168b754f3127534e650f8bff2e9a0c055820f1d3d32b3f03ab26b2f174df486009996a121292ba2beb398251aff92b7b074258980bb8bec5ca0795ce9345989c0838d64b6d208b159ccc149d67d58df48af3115528b8efbcf73006209fe52cb6b845ce35332ea08458727b654c0ca49c7b8f0d71b6e49d081acfe5c0cd359970ae9ac80ab14d20e85b9bbe1dbdc3240af8dbc594a13e2d1e5db27413fdfac4d69ae93bcd320525c2e0393215e11c22d353d8921fde9bfabbf66c0b31ae0aa177ac98b06b1a7dd9579a4b914d83015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea58400e5a56591bcd9cba361ea340c6d0533b3cd2de14dc15905c55958a1d25c07a94d48bd8bc5eae51d0553509f20bcb1b774f6206eb549ddbea4c2825e7d320a248",
+          "id": "8611a7083d16df0ded945e747ec49c040a2dae9eaed28ad1b07f6a3c1785918e",
+          "key": null,
+          "label": "statement/B's assent",
+          "payload": "a3015820a2e4321c9ef4c8a6e3ccd97e9dd9566a516e8184da33d27bc3f7a9e39097883a02000680"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820cbfa444de127014b0c0f29fffb82e4dcf7f55ff3f0e30756f53436ea9a2df3530358209a5676f38f4ac153610a5f5d1e6d058f59b4579c2b1a7a8019e1cf85370bcd8b045818ce4b5b797ba3741d1065d6f41d39357dde7dc97bf20c6c97055820189d54e06c463a7325627b95a3f42d98ace1a841871f2e2cc2fd68fe0142ca31590152ef9ac4383da615cee567963a3f572aead52e5488682b868f2b2566da11c37b07069941d39d1fdd343e45fe21f8efe84d8dda538f0db1763858e103aaf95a88922716bd799b61e76b1dd59d4930adca61d35fad60c07bc23fd1508b9e757130ad4a2cd6bc81236cdfe13505f8e354cfb77064b8055230ae51cfb7296a1509bce3c75b557cc4c315d1a546155e8ece481911b8670d64b96b9cc6441ca5199085ece061dfa5024fff8d54e94ff8e2cf8cbf17c41a7531c030edb86909cf70c81fd6f568c9653f1e08407eff56a7df895f9b20788b8052da9fa0540d60bd905701b31b4529d64f42ce33292ccf5b185ded5608b3baf2d216b164cd28c154198ae6b8b7f80ce130e31eb479b1102df0970e2421a93e5577fc6bf09e235c03e8cd3dc0d1e64c2234df935baedc2714ad41b7c21c12ec5a52e985ffa9ff6f8697dbe199d880eef66816ac24fa028863be0fd49ebd7c83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584050a1ad5da90cf82f0a581ca3d9ed8279b0692435d6df90ed0e6ad3aa3f3dcb3c38a30fcf14b7b60f544755e16f6547de6f8648395d6eaf2bd810b35ebe9bf5d6",
+          "id": "a930c7b400541996a15b0c5e26b67bcabf8f94d8fd12a08f8aaaf661e193b0c6",
+          "key": null,
+          "label": "terms/a power, its pair's spec a Statement held",
+          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd603810004825820f296bf9ec2f70986d190edf074e830da4fa34a89637b72d6711a1c8f436697818258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f60781828258208611a7083d16df0ded945e747ec49c040a2dae9eaed28ad1b07f6a3c1785918e07825820cdd48fde317fa5c3db058d797e80a0215b71834e88d52e5258bcda0c87b87985f61380"
+        }
+      ],
+      "answer": {
+        "invalid": [
+          "5.2.6"
+        ],
+        "notes": [],
+        "rule": "5.2.6",
+        "verdict": "invalid"
+      },
+      "decides": [
+        "draft 26, 5.2.6: \"The specification a power's sort names in its pair (§4.1, §4.2) is a Text act, named by its id. Where the act it names is held, opens and is not a Text act, the Terms are **invalid**, as 5.2.2 says of `body` (§4.4, case 2).\"",
+        "draft 26, §4.4, case 2: \"under §5.2: the body's words, then the cMIP of the body's socket, of `completion`, of `condition`, and of each power's socket, in the order of `powers`, and of the keepers' socket, not named by fingerprint; then the act `body` names (5.2.2), and the act each power's pair names as a specification (5.2.6), in the order of `powers`, held and not a Text act.\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "held: Terms whose power's pair names in `spec` a Statement held (B's assent), opened, not a Text act: invalid, 5.2.6",
+      "origin": "P19: the pair's spec held, opened, not a Text act (5.2.6)",
+      "reading": [
+        "encoding 3 at d6bc1337 gives no checker step for 5.2.6 (E28: \"This text writes nothing for it: no answer, and no note. **Open**\"; the report's \"For the codemeister\", P19's item 2): the answer is draft 26's, 5.2.6 and §4.4, case 2; encoding 3's lines on it are being written by another session"
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820f0a29d16600c15530b8aefcd6965c0d9c06feabae2067baa2e5392baf63fa9bb03582026ef46549ba26644e9d522d3f819bc966102a355ac0b80c2ac386f5847675ad70458184cffbcd334ac2fe8e3168b754f3127534e650f8bff2e9a0c055820f1d3d32b3f03ab26b2f174df486009996a121292ba2beb398251aff92b7b074258980bb8bec5ca0795ce9345989c0838d64b6d208b159ccc149d67d58df48af3115528b8efbcf73006209fe52cb6b845ce35332ea08458727b654c0ca49c7b8f0d71b6e49d081acfe5c0cd359970ae9ac80ab14d20e85b9bbe1dbdc3240af8dbc594a13e2d1e5db27413fdfac4d69ae93bcd320525c2e0393215e11c22d353d8921fde9bfabbf66c0b31ae0aa177ac98b06b1a7dd9579a4b914d83015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea58400e5a56591bcd9cba361ea340c6d0533b3cd2de14dc15905c55958a1d25c07a94d48bd8bc5eae51d0553509f20bcb1b774f6206eb549ddbea4c2825e7d320a248",
+          "id": "8611a7083d16df0ded945e747ec49c040a2dae9eaed28ad1b07f6a3c1785918e",
+          "key": null,
+          "label": "statement/B's assent",
+          "payload": "a3015820a2e4321c9ef4c8a6e3ccd97e9dd9566a516e8184da33d27bc3f7a9e39097883a02000680"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258203c534432462de7c335c6e3fde12c7974edad850e08a9f28d72074bbbd4a223720358203fc3909fa5aa432c4c77840e9160e67d940bfe29a5ffb73c523c1755b24d804e045818de2b6fb15a47d403dafe30b2ae1918a09a5b457d03542f18055820e43543e61c5e31ee712cc67a76ada41574dc0d274f1f55c5372c331792c824e35901525a0a27ab9755e01886d9c17443713b87a1f31fdecf4847134308b095c61a76c7d61e4cc7fea3d01bde6fed644b085438b33939c62ab0321867156408c9ce20575fd5efb4ba45465de15ecd083274375135eea2a195115bcf083ec785b5fc5cb78035b76299239c0e57cba7f79591063025d3fe0ed0b23db6eb034a631065d2db59792dd4d8a2a7bee5dc7e7c5251c4acf38f7718ad3bd00b776864ecf94152a9fd39be66a53980d143d3994ea69f8780bf76853b98a4f2d961acf76d5a4c248beee5bc012b0b03f953af8c2782fa602c99dbc094aa2b94c2876d8eb889abd37d20f6d8fa76d9e0255eaae9a05318d7bd91150b46f47dcaa68e5453f0b4a8782e00b8e7137a139a9ff6fdff643d18cd5e604023273f7cbe952d5a1af00a12ffb9d3ec5a6e42a8e9249d1a92fc94f6803b942bb0d5ac69af7db0f052ef1b7c9d99ae22b464f6ffe519775cd0ad3519335090ce83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958402a20a1ec4fa38d3feee5192a6cda13810242a801d6b1846b1ea50a9ef0ad41c1db92f53a26dca38c8dbfe1e5efd96996758ee64f4c8f81ee4ae90e7ad3ae70eb",
+          "id": "4968b61bb87e60da0ca2ba944767f2d704a0ff4a8eadf7bdcf39631e588557cf",
+          "key": null,
+          "label": "terms/body and a pair's spec both a Statement",
+          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6038100048258208611a7083d16df0ded945e747ec49c040a2dae9eaed28ad1b07f6a3c1785918e8258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f60781828258208611a7083d16df0ded945e747ec49c040a2dae9eaed28ad1b07f6a3c1785918e07825820cdd48fde317fa5c3db058d797e80a0215b71834e88d52e5258bcda0c87b87985f61380"
+        }
+      ],
+      "answer": {
+        "invalid": [
+          "5.2.2",
+          "5.2.6"
+        ],
+        "notes": [],
+        "rule": "5.2.2",
+        "verdict": "invalid"
+      },
+      "decides": [
+        "draft 26, §4.4, case 2: \"under §5.2: the body's words, then the cMIP of the body's socket, of `completion`, of `condition`, and of each power's socket, in the order of `powers`, and of the keepers' socket, not named by fingerprint; then the act `body` names (5.2.2), and the act each power's pair names as a specification (5.2.6), in the order of `powers`, held and not a Text act.\"",
+        "draft 26, 5.2.2: \"Where the act `body` names is held and is not a Text act, the Terms are **invalid**: they lack what they need.\"",
+        "draft 26, 5.2.6: \"The specification a power's sort names in its pair (§4.1, §4.2) is a Text act, named by its id. Where the act it names is held, opens and is not a Text act, the Terms are **invalid**, as 5.2.2 says of `body` (§4.4, case 2).\"",
+        "draft 26, §4.4: \"Where one fault fits two grammar rules, it is answered under one, and a verifier that finds several faults in one act names the first, in this order.\"",
+        "encoding 3, section 9, \"Several faults\": \"Where an act shows several cases of invalid, all are listed, in step 7's order, and the first is named, as §4.4 asks of a verifier that names one.\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "held: Terms whose body and whose power's pair both name a Statement held (B's assent): two faults of case 2, 5.2.2 first, then 5.2.6",
+      "origin": "P19: two faults of case 2 in one act",
+      "reading": [
+        "encoding 3 at d6bc1337 gives no checker step for 5.2.6 (E28: \"This text writes nothing for it: no answer, and no note. **Open**\"; the report's \"For the codemeister\", P19's item 2): the answer is draft 26's, 5.2.6 and §4.4, case 2; encoding 3's lines on it are being written by another session",
+        "case 2's order: \"then the act `body` names (5.2.2), and the act each power's pair names as a specification (5.2.6)\""
+      ]
     }
   ],
   "spec": {

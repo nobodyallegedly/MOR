@@ -1,5 +1,5 @@
 {
-  "about": "Reference payloads, for comparing a stranger's encoder with this one: each payload's deterministic CBOR bytes, before signing, without the act around it, and their plain SHA-256; with the answer of a checker of encoding 3 (at df056f6d) handed the act that carries it alone, signed by `signed_by`, under draft 26's spec hash. X1, X2 (twice), X3, X6 and X8 are stage one's, kept; X4, X5, X6 (an author's assent) and X7 are retired (retired/reference-26-retired.json). Y1 to Y9 are new: the codemeister's examples of 30 November. Every fingerprint is the SHA-256 of the ASCII label given. TEST DATA.",
+  "about": "Reference payloads, for comparing a stranger's encoder with this one: each payload's deterministic CBOR bytes, before signing, without the act around it, and their plain SHA-256; with the answer of a checker of encoding 3 (at d6bc1337) handed the act that carries it alone, signed by `signed_by`, under draft 26's spec hash. X1, X2 (twice), X3, X6 and X8 are stage one's, kept; X4, X5, X6 (an author's assent) and X7 are retired (retired/reference-26-retired.json). Y1 to Y9: the codemeister's examples of 30 November. Z1 to Z7: the codemeister's examples after P18 and P19 (2 December), Z5 to Z7 written on Y5 as he corrected them. Every fingerprint is the SHA-256 of the ASCII label given. TEST DATA.",
   "labels": [
     {
       "label": "test:ana",
@@ -64,6 +64,18 @@
     {
       "label": "test:operator-1",
       "sha256": "a0698a309e9a1e308f14ddceebe37e9348c4606dd072ed5287778345a2943ac6"
+    },
+    {
+      "label": "test:spec-other",
+      "sha256": "784245c017e50bcee5052fb004bb207d05c120c3ed4e67d9709e295e35a81ae6"
+    },
+    {
+      "label": "test:cmip-k3",
+      "sha256": "701da6721abb4f94db30d94d83b298cab1d62d1ff15b91053b70cdbf951a8da0"
+    },
+    {
+      "label": "test:cmip-k7",
+      "sha256": "2245a0d073c70fd3c0b3cfea520673ffde78ee123cb5a1eaf88be3ea69ab0f15"
     }
   ],
   "payloads": [
@@ -331,6 +343,138 @@
       "payload_sha256": "1f8b6f5e8b0d4152c5c1dae45926bd5c62b19e5ced37d32157a149f03797e6b6",
       "signed_by": "test:ana",
       "type": 0
+    },
+    {
+      "about": "Y1, with one power (key 7): its sort the pair naming the specification test:spec-other and the act type 7; its rule the cMIP test:cmip-k3, no parameters (null)",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, E14: \"layer-type = [ spec: hash, type: uint ]   ; exactly two items: that layer's specification; the act type, numbered within it\"",
+          "encoding 3, E14: \"The checker tells a sort's forms apart by its CBOR major type alone: an unsigned integer (major type 0) is one of the words, a byte string (major type 2) a K7 kind's cMIP, an array (major type 4) the pair.\"",
+          "draft 26, §4.2, `powers`: \"or an act type of another layer, named as a pair: that layer's specification, by its Text act id, and the act type (§4.1).\""
+        ],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "name": "Z1",
+      "notes": [
+        "the pair `[spec, type]`, an array of two items (E14); handed alone, the checker looks for no act its `spec` names (E28 reads acts held only when handed several)",
+        "test:spec-other stands for another layer's spec hash, as E28's stand-in has a writer put it"
+      ],
+      "payload": "a70282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df6078182825820784245c017e50bcee5052fb004bb207d05c120c3ed4e67d9709e295e35a81ae607825820701da6721abb4f94db30d94d83b298cab1d62d1ff15b91053b70cdbf951a8da0f60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "payload_sha256": "1760e58ae39cf803a35cecc105b852ac4ae8a700ea004f6411761e5ab81f8d94",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "Z1, the pair naming this text's own specification (SPEC_DRAFT_26, the 32 bytes encoding 3's E2 gives) in place of test:spec-other",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, E28: \"A pair whose `spec` is `SPEC_DRAFT_26` itself, the 32 bytes E2 gives, is **rejected**, under E28\""
+        ],
+        "rule": "E28",
+        "verdict": "rejected"
+      },
+      "name": "Z2",
+      "notes": [
+        "SPEC_DRAFT_26 is not a test label: it is E2's value at d6bc1337, given in `spec` of valid.json"
+      ],
+      "payload": "a70282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df607818282582007d1fb0455d1fbe307d153f9c8d612cbd7caf584fcd959a72183faa1348f145607825820701da6721abb4f94db30d94d83b298cab1d62d1ff15b91053b70cdbf951a8da0f60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "payload_sha256": "2380aa23abce4a92379802268a5828fd224818c7b05a434fb2b7c0c8f4a16c7f",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "Z1, the pair written with a third item, 0: `[spec, 7, 0]`",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, E14: \"**Rejected under E14**: a pair of any length but two; a pair whose first item is not a byte string of 32 bytes; a pair whose second item is not an unsigned integer.\""
+        ],
+        "rule": "E14",
+        "verdict": "rejected"
+      },
+      "name": "Z3",
+      "notes": [],
+      "payload": "a70282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df6078182835820784245c017e50bcee5052fb004bb207d05c120c3ed4e67d9709e295e35a81ae60700825820701da6721abb4f94db30d94d83b298cab1d62d1ff15b91053b70cdbf951a8da0f60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "payload_sha256": "b943eafdbfaafa715f1b66ac10e7104c6ff64f34804eff3b10529297dd213483",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "Y1, with one power: its sort the K7 kind test:cmip-k7 (a bare 32-byte fingerprint); its rule the cMIP test:cmip-k3, no parameters (null)",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, E14: \"The checker tells a sort's forms apart by its CBOR major type alone: an unsigned integer (major type 0) is one of the words, a byte string (major type 2) a K7 kind's cMIP, an array (major type 4) the pair.\""
+        ],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "name": "Z4",
+      "notes": [
+        "a byte string is a K7 kind's cMIP, an array the pair (E14)"
+      ],
+      "payload": "a70282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df607818258202245a0d073c70fd3c0b3cfea520673ffde78ee123cb5a1eaf88be3ea69ab0f15825820701da6721abb4f94db30d94d83b298cab1d62d1ff15b91053b70cdbf951a8da0f60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "payload_sha256": "c04a87fe51268384f6afbc1a68e08ca320e44a15a31dc8a37c9edcc9ad1464f8",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "Y5 (an assent by ben, within the Terms test:terms-1, filling the role at position 1; previous []), made for the agreement whose root is test:root-a: `for` (key 4) `[2, test:root-a]`",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, E11: \"who = [2, root: hash]   ; the agreement the act is made for, by its root; tag 0 (a signer) retired (section 2)\"",
+          "encoding 3, E11: \"One form: the agreement, by its root, with E9's first item for an agreement. Anything else is rejected, under E11: `[0, signer: hash]` among it, and a role, which is never written here.\"",
+          "draft 26, §4.1: \"a field the act does not carry, being what it is (`resolves` or `continues` on a Statement of another kind than `resolve`; `role` on a Statement of another kind than `assent`)\""
+        ],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "name": "Z5",
+      "notes": [
+        "an assent may carry `for`: draft 26's §4.3 gives `for` to a Statement with no kind named, and §4.1's table names the fields a Statement of one kind does not carry (`resolves`, `continues`, `role`), not `for`; 5.1.2 has an agreement sign \"one act by each of them, its `for` naming x\"",
+        "handed alone, test:terms-1 not held: no note (as Y5)"
+      ],
+      "payload": "a5015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d502000482025820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e106800c01",
+      "payload_sha256": "25963a37390c6352c2454e3581ff77cc4b45a946788ba69642406828466d9c05",
+      "signed_by": "test:ben",
+      "type": 1
+    },
+    {
+      "about": "Z5, `for` written in the form encoding 3 gave before P18, naming the signer test:ben: `[0, test:ben]`",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, E11: \"One form: the agreement, by its root, with E9's first item for an agreement. Anything else is rejected, under E11: `[0, signer: hash]` among it, and a role, which is never written here.\"",
+          "draft 26, §4.3, `for`: \"the root of the agreement the act is made for: the agreement in whose name it counts, where §5.6 says so; never a signer.\""
+        ],
+        "rule": "E11",
+        "verdict": "rejected"
+      },
+      "name": "Z6",
+      "notes": [
+        "one fault only: `for`'s retired form"
+      ],
+      "payload": "a5015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d502000482005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a306800c01",
+      "payload_sha256": "96e795af3209456aaa304d7c326bcedc5d6fb6e279024532260febaca00169ea",
+      "signed_by": "test:ben",
+      "type": 1
+    },
+    {
+      "about": "Z5, with key 5 (`under`) holding the bare hash test:terms-1, as encoding 3 wrote it before P18",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, section 5: \"so is key 5 (`under`), after P18: an act made for an agreement carries `for` alone, \"and the power is read from that agreement's own Terms\" (draft 26, §1), and a Statement that carries key 5 is rejected (E4).\"",
+          "encoding 3, E4: \"A key it does not list, or one that is not an unsigned integer, makes the act rejected.\""
+        ],
+        "rule": "E4",
+        "verdict": "rejected"
+      },
+      "name": "Z7",
+      "notes": [
+        "one fault only: key 5, retired; `for` is in its one form"
+      ],
+      "payload": "a6015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d502000482025820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1055820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d506800c01",
+      "payload_sha256": "0c45b15f342bdcd15e4883730d15b7ae2bb869f0983217017dfa8a6054d5797d",
+      "signed_by": "test:ben",
+      "type": 1
     }
   ]
 }

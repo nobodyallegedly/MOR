@@ -579,7 +579,7 @@ fn requote(v2: usize) -> (&'static str, Vec<&'static str>) {
 /// (the `agreements-26` directory).
 pub fn write(dir: &Path) {
     let out = all();
-    assert_eq!(out.cases.len(), 193, "the old builders write the 193 cases of commit 2cff1a12");
+    assert_eq!(out.cases.len(), 193, "the old builders write the 193 cases of commit 2cff1a12 (those retired since are built and not written)");
     let draft = std::fs::read_to_string(v::repo_root().join(v::DRAFT_26_FILE)).unwrap();
     let old: Vec<J> = out.cases.iter().map(case_json).collect();
     let stories: HashMap<usize, J> = form_pass::newcases::stories().into_iter().map(|(i, g)| (i, case_json(&g))).collect();
@@ -592,6 +592,22 @@ pub fn write(dir: &Path) {
     let n = names.len();
     names.dedup();
     assert_eq!(n, names.len(), "two grammar cases share a name");
+    // After P18 (encoding 3, section 2): no Statement written carries key 5,
+    // `under`, or a `for` naming a signer (`[0, signer]`).
+    for c in &cases {
+        for a in c["acts"].as_array().unwrap() {
+            let p = hex::decode(a["payload"].as_str().unwrap()).unwrap();
+            if let Ok(x @ Value::Map(_)) = mor_core::cbor::decode(&p) {
+                let statement = x.map_get(1).is_some() && x.map_get(2).is_some() && x.map_get(6).is_some() && x.map_get(19).is_none();
+                if statement {
+                    assert!(x.map_get(5).is_none(), "{}: a Statement carrying key 5, `under`", c["name"]);
+                    if let Some(Value::Array(w)) = x.map_get(4) {
+                        assert!(w.first() == Some(&u(2)), "{}: a `for` not naming an agreement", c["name"]);
+                    }
+                }
+            }
+        }
+    }
     // No case written carries a retired key, but for case 58's D2, kept
     // as written (its bytes rejected, E4: the case says so).
     for c in &cases {
