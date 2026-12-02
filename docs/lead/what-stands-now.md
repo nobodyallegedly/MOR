@@ -69,5 +69,6 @@ Not yet under review.
 - **Questions:** windows to the lead in batches; to him one at a time, only what his principles cannot answer. ("Questions in batches; one at a time is for him".)
 - **Research, audits included,** go through the research window. ("An audit is research".)
 - **His warning** opens every prompt that touches Agreements. ("“Not to be used bare”, bigger in the prompts".)
-- **Models:** Opus 5.5 executes by default; Fable 5.2 for leads and problem-solvers, whose output is a specification Opus can execute without improvising; Fable 5.1 for research, the adversarial reviewer and every stranger, fresh, never the producer of what it reviews; the scribe on Fable 5.1 where a text extends an existing one. Every prompt names its model. ("The model selection guide".)
+- **Models:** Fable dreams and verifies; Opus does the work. Opus 5.5 runs windows and sessions by default and writes every pass that places answers already given; Fable 5.2 is summoned for a named design question, its output a specification Opus can execute without improvising; Fable 5.1 attacks, researches, drafts a first draft or a real rewrite, and gives the last stranger's read before a pin or the freeze; other strangers are a fresh Opus. Every prompt names its model. ("The model selection guide"; "Fable dreams and verifies; Opus does the work".)
+- **Pace (the lead's proposal, to check):** one pass per text per day, answers gathered in between; reports and questions reach the lead, not acknowledgements.
 - **Dubsar** explores cMIP frameworks. ("Dubsar for cMIP frameworks".)
