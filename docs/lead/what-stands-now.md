@@ -45,7 +45,7 @@ Text: draft 14 (LATEST); draft 15, "invoices and receipts", at dd767d96 after it
 - **Invoices and receipts:** three statements on any rail: the invoice ("pay this"), the receipt (the rail's confirmation brought into MOR, matching an invoice or not) and the invoice end (closing an invoice, pointing at the receipt that settled it, or a cancellation without a transaction); an invoice is settled or not; the obligation sits in the agreement layer, whose conditions say how an invoice ends; an invoice alone binds nobody. (To write.) ("Invoices and receipts", which reads last night's "Credit and debt" in these labels.)
 - **Parts of a debt are several debts;** Money does no sums: a debt is met or not met whole, and a debt paid in parts is several debts through an agreement. ("Parts of a debt are several debts".)
 - **The two pots stay,** each changed by its own key; what goes where is the user's, by a cMIP. ("The header's lines, one by one", a vault's limits.)
-- **The receiver and the Control socket** move to Money; a payment names the Terms it read. ("`receiver` and Control move to Money".)
+- **The receiver** moved to Money, as the payee pointer; a payment names the Terms it read. **Control is gone:** no socket, act or field is added for it; the core has the ingredients that rebuild it, powers in the Terms; how a collective is assembled is left to those who build one. To make plain in Agreements: a power's cMIP reads the acts held. ("`receiver` and Control move to Money"; "Control is gone; the core has what rebuilds it".)
 - **No referral field, no purchase version.** ("The header's lines, one by one".)
 
 ## Development
