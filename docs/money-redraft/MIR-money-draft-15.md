@@ -28,7 +28,7 @@ Money never defines a rail. A rail is used through a rail Module, whose rule che
 - **Envelopes, draft 12.** The act, its signature, `objects` and `refs`; chains and forks (Envelopes rules 14 and 15); private acts and the sealed container (Envelopes rules 9 and 11); money sent to a bare bake (Envelopes rule 23).
 - **Text, draft 11.** The Text act (Text rule 14), by whose act id a unit is named, and to which a Money act links (`text`).
 - **Development, draft 12.** A specification's fields 5 (what a Module implements), 11 (a rail's kind) and 13 (what a rail's proof binds); one cMIP per task (Development rule 8); Modules under a cMIP, signing nothing (Development rule 9); usage evidenced by a party (Development rule 15); the task table (Development rule 6).
-- **Agreements, read by nothing in this MIR.** Where a Money act carries `for` and `under` (rule 4), whether it counts in that name is Agreements' to answer (Agreements, §5.6; task K3). A client that reads Money and not Agreements is a complete Money client, and shows such an act as shown, naming what it is for and under, never valid in that name.
+- **Agreements, read by nothing in this MIR.** Money judges by Money's rules and those below; of an act made for an agreement (rule 4, `for`) it answers shown, naming the agreement. Whether such an act counts in the agreement's name is Agreements' to answer (Agreements, §5.6; task K3). A client that reads Money and not Agreements is a complete Money client, and shows such an act as shown, naming the agreement it is made for, never valid in that name.
 
 ## Definitions
 
@@ -54,6 +54,7 @@ Money never defines a rail. A rail is used through a rail Module, whose rule che
 - **Receipt.** The confirmation of a transaction, translated from the rail back into MOR: a rail Module's proof that money reached a pointer entry, with its amount. It may answer an invoice, or stand alone.
 - **Invoice end.** The act that closes one invoice: naming the receipt that settled it, or naming none, a close without a transaction.
 - **Settled**, **not settled.** The one answer Money gives about an invoice (rule 15).
+- **Closed.** A fact about the acts held: an invoice end closes its invoice (rule 14). It is no third answer: an invoice is settled or not settled.
 
 ### Answers
 
@@ -78,6 +79,7 @@ rail   = [ module: hash, address: bstr ]  ; a rail Module, and the rail-specific
 | `previous` | from version 2 | the previous payee pointer for this payee | rule 1 |
 | `rails` | yes | one or more `rail`, in order of preference | rules 3, 5 |
 | `text` | yes | the Text act this pointer links to, by act id (Text rule 14) | a client; no rule |
+| `for` | no | the agreement this pointer is made for, by its root (rule 4), the same root `payee` names | rule 4 |
 
 ### Vault
 
@@ -113,8 +115,8 @@ Declared in the declarations slot (Identity rule 31), so only the chain key chan
 | `amount` | yes | an `amount` | rules 15, 17 |
 | `to` | no | the payer it is addressed to, an identity | rule 8 |
 | `serves` | no | the act it serves: Terms, or an assent (Agreements), by act id | rules 8, 13 |
-| `text` | where `serves` is absent | the Text act this invoice links to, by act id (Text rule 14) | a client; no rule |
-| `for`, `under` | together, or neither | rule 4 | rule 4 |
+| `text` | where `serves` is absent; allowed beside it | the Text act this invoice links to, by act id (Text rule 14) | a client; no rule |
+| `for` | no | the agreement this act is made for, by its root (rule 4) | rule 4 |
 
 ### Receipt
 
@@ -122,12 +124,12 @@ Declared in the declarations slot (Identity rule 31), so only the chain key chan
 | --- | --- | --- | --- |
 | `rail` | yes | the rail Module that carried the payment | rules 5, 6, 9 |
 | `proof` | yes | the rail's proof, as the payment cMIP and that rail Module define it | rules 9, 10, 11 |
-| `amount` | yes | how much was received, in the rail's unit | rules 11, 15 |
+| `amount` | yes | how much was received, an `amount`: its unit named by act id, the value the rail Module's answer states (rule 9) | rules 11, 15 |
 | `paid` | yes | the pointer entry paid: the payee pointer act and the rail in it, or the vault declaration and the entry in it | rules 3, 5 |
 | `answers` | no | the invoice this payment answers, by act id | rules 11, 13, 15 |
-| `text` | where `answers` is absent | the Text act this receipt links to, by act id (Text rule 14) | a client; no rule |
+| `text` | where `answers` is absent; allowed beside it | the Text act this receipt links to, by act id (Text rule 14) | a client; no rule |
 | `refund route` | no | a `rail`: where money owed back on this payment is to be paid; counted only in a receipt the payer brings in (rule 16) | rule 16 |
-| `for`, `under` | together, or neither | rule 4 | rule 4 |
+| `for` | no | the agreement this act is made for, by its root (rule 4) | rule 4 |
 
 ### Invoice end
 
@@ -135,11 +137,13 @@ Declared in the declarations slot (Identity rule 31), so only the chain key chan
 | --- | --- | --- | --- |
 | `closes` | yes | the invoice it closes, by act id | rules 14, 15 |
 | `settled by` | no | the receipt that settled it, by act id; absent, a close without a transaction | rule 15 |
-| `for`, `under` | together, or neither | rule 4 | rule 4 |
+| `for` | no | the agreement this act is made for, by its root (rule 4) | rule 4 |
 
 An act of Money that has a field these tables do not give, lacks a required field, or holds in a field another kind of value than its own, is not a Money act.
 
 *Every Money act links to a text, directly or through the acts it names: the payee pointer by `text`; an invoice through the act it `serves`, or by `text` where it serves none; a receipt through the invoice it `answers`, or by `text` where it answers none; an invoice end through the invoice it `closes`.*
+
+The vault, the routing declaration and the custody declaration link to no text: they sit in Identity's declarations slot (Identity rule 31).
 
 ## Validity rules
 
@@ -161,21 +165,21 @@ Where a payment lands is the receiver's to say. Where the payee's chain declares
 
 #### Rule 4. For an agreement
 
-An invoice, a receipt, an invoice end or a payee pointer MAY be made for an agreement: it then carries `for`, the agreement's root, and `under`, Terms of that agreement that give the power to act for it, and is signed by whoever acts for it under those Terms. Money reads no power: whether such an act counts in the agreement's name is Agreements' to answer, under the cMIP in that power's socket (Agreements, §5.6; task K3). A Money-only client shows such an act as shown, naming what it is for and under. An act that carries one of `for` and `under` without the other is not a Money act.
+An invoice, a receipt, an invoice end or a payee pointer MAY be made for an agreement: it then carries `for`, the agreement's root, and nothing more of the agreement, and is signed by whoever acts for it. Money reads nothing of the agreement: whether such an act counts in the agreement's name is Agreements' to answer (Agreements, §5.6; task K3). Money judges by its own rules and those below it; of what rests on the agreement it answers **shown**, naming the agreement the act is made for. Where a rule of this text asks whether an act is an agreement's own, or counts in its name, Money answers from its own facts (who signed, the amount, the pointer entry, a receipt meeting an amount) and answers shown for the rest: settled, closed or invalid in an agreement's name is never Money's alone. A client that reads Money and not Agreements shows such an act as shown, naming that agreement.
 
-An agreement holds a payee pointer only through acts made for it; it has no vault and no routing declaration.
+An agreement holds a payee pointer only through acts made for it; it has no vault, no routing declaration and no rotation. Who writes its first pointer, and what decides a fork of its pointers (rule 1), are Agreements': Money shows such pointers and decides nothing between them.
 
 #### Rule 5. The payee accepts its rails
 
 A receipt counts only if all of these hold:
 
 - the rail Module its `rail` names is the one named by the rail or vault entry its `paid` names;
-- that pointer or vault is the payee's own, and counts by rules 1 and 2 as the chain stood for that payment;
+- that pointer or vault is the payee's own, the vault declared in the payee's chain or the pointer whose `payee` names the payee, and counts by rules 1 and 2 as the chain stood for that payment; where the payee is an agreement, Money reads that the pointer names it and is made for it (rule 4), and answers shown for whether it is the agreement's own, naming the agreement;
 - that entry is the one rule 3 gives for that payment.
 
 A receipt that fails any of them counts for nothing, whatever its rail's proof shows. A payer whose rail the payee does not accept cannot pay on it.
 
-A receipt to the entry the receiver's chain showed at payment counts. Which receipt counts after a change of the chain key is the answer of the custody cMIP the payee's chain declares (task 17).
+A receipt to the entry the receiver's chain showed at payment counts. Where the payee's chain declares a custody cMIP, that cMIP answers which receipt counts after a change of the chain key (task 17), and only what the sentence before does not reach, such as a payment made after the change; with none declared, that sentence alone.
 
 #### Rule 6. The payment cMIP is the rail Module's
 
@@ -185,7 +189,7 @@ The payment cMIP under which a receipt is checked is the one the rail Module of 
 
 #### Rule 7. Who signs an invoice
 
-An invoice is signed by its `payee`, the one asking to be paid; or, for an agreement, under its Terms (rule 4). An invoice signed by anyone else is invalid.
+An invoice is signed by its `payee`, the one asking to be paid. An invoice whose `payee` is an agreement's root and whose `for` names that agreement (rule 4) is not invalid for its signer: Money shows it, made for that agreement, and whether it counts in the agreement's name is Agreements'. An invoice whose signer is neither its `payee` nor so acting for a payee agreement is invalid.
 
 #### Rule 8. An invoice binds nobody
 
@@ -207,7 +211,7 @@ Where a rail cannot give a proof anyone can check, as with card and bank rails, 
 
 #### Rule 11. Who brings a receipt in
 
-A receipt is signed by whoever brings it in: the payee that received, or the payer that paid; or, for an agreement, under its Terms (rule 4). Either is evidence on equal footing. A specification never signs one (Development rule 9).
+A receipt is signed by whoever brings it in: the payee that received, or the payer that paid; where the payee is an agreement, whoever brings it in made for it (rule 4). Either is evidence on equal footing. A specification never signs one (Development rule 9).
 
 **One payment, one count.** Which payment a proof shows is its rail Module's answer (on Lightning the payment hash; on-chain the output the transaction created); two proofs of one payment are one payment, counted once. Receipts of one payment are records of one payment, never shares of it.
 
@@ -215,7 +219,7 @@ A receipt is signed by whoever brings it in: the payee that received, or the pay
 
 - for each of payee and purpose that the rail Module's field 13 holds, the proof decides: the receipt naming what the proof commits to counts, the other counts for nothing;
 - for the purpose, where field 13 does not hold it, the payer's receipt decides, and the payee's contrary receipt stays shown beside it;
-- for the payee, where field 13 does not hold it, neither receipt decides: the entry paid (rule 5) decides whose payment it is;
+- for the payee, where field 13 does not hold it, neither receipt decides: the entry the rail Module's answer shows paid (rule 5) decides whose payment it is;
 - the amount received is the one the rail Module's answer states (rule 9).
 
 Where a payer holds a valid proof and the payee has brought in no receipt, the payer's receipt alone shows the money arrived.
@@ -236,7 +240,7 @@ A receipt answers one invoice at most. One payment answering several invoices is
 
 #### Rule 14. Who closes an invoice
 
-An invoice end is signed by the invoice's signer; or, for the agreement the invoice was made for, under its Terms (rule 4). An invoice end signed by anyone else closes nothing. It closes one invoice, whole.
+An invoice end is signed by the invoice's signer. An invoice end made for the agreement its invoice was made for (rule 4), by a signer other than the invoice's, Money shows, made for that agreement; whether it closes the invoice in the agreement's name is Agreements'. An invoice end signed by anyone else closes nothing. It closes one invoice, whole.
 
 Whether its signer may close the invoice without a transaction is the agreement's condition, read above Money; Money checks only who signed.
 
@@ -252,11 +256,11 @@ An invoice is **settled** where an invoice end that closes it names, in `settled
 
 Otherwise the invoice is **not settled**: where no invoice end closes it; where its invoice end names no receipt; and where the receipt it names fails any of the three. A receipt never settles an invoice by itself; where it answers one, the invoice end says so. Money does no sums: two receipts never add up to one invoice's amount. An invoice paid in parts is several invoices, each settled or not settled whole. What a receipt moved beyond its invoice's amount answers nothing.
 
-The answer is **as shown**: it rests on the invoice ends and receipts the verifier holds.
+The answer is **as shown**: it rests on the invoice ends and receipts the verifier holds. Where two invoice ends close one invoice (rule 14, a fork), the answer is given for each end, beside the fork, as shown; no end wins. Where the invoice, its end or the pointer paid is made for an agreement (rule 4), Money answers what its own facts give, who signed each act, that the receipt answers the invoice and that its amount meets the invoice's, and answers shown for the rest, naming the agreement: settled in an agreement's name is never Money's alone.
 
 #### Rule 16. The refund route
 
-A receipt the payer brings in MAY name a `refund route`: where money owed back on that payment is to be paid. Whether anything is owed back is never Money's. A payment to the refund route a payer's receipt names meets rule 5's first two conditions as a payment to a rail of the payer's own naming; the third does not apply to it, and any bound on it is the routing cMIP's (task 16). A refund route in a receipt the payee brings in is shown, and counts for nothing.
+A receipt the payer brings in MAY name a `refund route`: where money owed back on that payment is to be paid. Whether anything is owed back is never Money's. A payment to the refund route a payer's receipt names meets rule 5's first two conditions as a payment to a rail of the payer's own naming; the third does not apply to it, and any bound on it is the payer's routing cMIP's (task 16). A refund route in a receipt the payee brings in is shown, and counts for nothing.
 
 ### The owner is told
 
@@ -275,7 +279,7 @@ A receipt the payer brings in MAY name a `refund route`: where money owed back o
 | 6 | Payment | How is a payment on a rail carried and proven? | the invoice answered, if any; an amount; the entry paid | how rail Modules plug in under it, one per rail; how a payment on a rail carries what its receipt will say (who is paid, how much, for which invoice); how a receipt carries a rail's proof; how a verifier checks it, by the named rail Module's rule: valid, invalid, pending, unknown, and the trusted party relied on |
 | 7 | Conversion | How is a conversion priced and evidenced? | a conversion service's stated rate, and a payment received on one rail or unit | how the service's onward payment on another rail or unit is evidenced, as invoices and receipts of its own |
 | 16 | Routing | Which entry does this payment land in? | the routing declaration's parameters, and the bytes the payer sees: the amount, its unit, the rail, the invoice and what it serves | one entry of the payee's pointer or vault; with no cMIP declared, the flow |
-| 17 | Custody | Which receipt counts after a change of the chain key? | *not stated in this draft* | which receipt counts after a change of the chain key; the custody declaration names the cMIP in the chain key's slot |
+| 17 | Custody | Which receipt counts after a change of the chain key? | the custody declaration's parameters; a receipt; the payee's chain as it stood at payment and after the change | which receipt counts after a change of the chain key; the custody declaration names the cMIP in the chain key's slot |
 
 Each rail Module defines its rail's address and vault-source formats, how a fresh receiving address is obtained under a source, its proof format and its verification rule; its specification states its kind (field 11) and what its proof binds (field 13), and the payment cMIP reads both there. The cMIPs and their Modules sign nothing. Tasks 16 and 17 take the next free numbers in Development's table; numbers are never reused.
 
@@ -291,4 +295,4 @@ The evidence that a rail Module carried a payment is a receipt naming it in `rai
 - **How a payment on a rail carries what its receipt will say:** the payment cMIP's and its rail Modules'. *A payment commitment, one hash over the payee, the amount, the invoice answered and the entry paid, carried on the rail (for Lightning, as the invoice's description hash, signed by the payee's node), is one such way.*
 - **Rail proof formats and vault-source formats:** each rail Module's.
 - **The unit's Text act:** what its text says, Development's.
-- **`for`, `under` and `text`:** written here as Money's fields until the MICS gives them as fields common to every layer; their form then the MICS's.
+- **`for` and `text`:** written here as Money's fields until the MICS gives them as fields common to every layer; their form then the MICS's.
