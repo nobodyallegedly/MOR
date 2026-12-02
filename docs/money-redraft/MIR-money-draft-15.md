@@ -189,7 +189,7 @@ The payment cMIP under which a receipt is checked is the one the rail Module of 
 
 #### Rule 7. Who signs an invoice
 
-An invoice is signed by its `payee`, the one asking to be paid. An invoice whose `payee` is an agreement's root and whose `for` names that agreement (rule 4) is not invalid for its signer: Money shows it, made for that agreement, and whether it counts in the agreement's name is Agreements'. An invoice whose signer is neither its `payee` nor so acting for a payee agreement is invalid.
+An invoice is signed by its `payee`, the one asking to be paid. An invoice whose `for` names the root its `payee` names (rule 4) is not invalid for its signer: Money shows it, made for that agreement, and whether it counts in the agreement's name is Agreements'. An invoice whose signer is neither its `payee` nor so acting for a payee agreement is invalid.
 
 #### Rule 8. An invoice binds nobody
 
@@ -199,7 +199,7 @@ An invoice alone binds nobody, addressed or not. It may roam in the open, naming
 
 #### Rule 9. Checked by the rail Module's rule
 
-A receipt's proof is checked by running the rule of the rail Module its `rail` names, as that Module's specification gives it. The answer is valid, invalid, pending or unknown, with that Module's fingerprint, and the trusted party it rests on where there is one (rule 10). Anyone can run the same rule. The answer states the amount the payment moved, read from the proof; a Module whose proof shows none is no rail Module.
+A receipt's proof is checked by running the rule of the rail Module its `rail` names, as that Module's specification gives it. The answer is valid, invalid, pending or unknown, with that Module's fingerprint, and the trusted party it rests on where there is one (rule 10). Anyone can run the same rule. The answer states the amount the payment moved, read from the proof, and the entry it reached; a Module whose proof shows no amount is no rail Module.
 
 A client MUST NOT treat a receipt as valid unless its proof's answer is valid.
 
