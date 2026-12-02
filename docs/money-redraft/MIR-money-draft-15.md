@@ -211,7 +211,7 @@ Where a rail cannot give a proof anyone can check, as with card and bank rails, 
 
 #### Rule 11. Who brings a receipt in
 
-A receipt is signed by whoever brings it in: the payee that received, or the payer that paid; where the payee is an agreement, a receipt brought in on its side is made for it (rule 4), and the payer's carries no `for`. Either is evidence on equal footing. A specification never signs one (Development rule 9).
+A receipt is signed by whoever brings it in: the payee that received, or the payer that paid; where either is an agreement, a receipt brought in on its side is made for it (rule 4). Either is evidence on equal footing. A specification never signs one (Development rule 9).
 
 **One payment, one count.** Which payment a proof shows is its rail Module's answer (on Lightning the payment hash; on-chain the output the transaction created); two proofs of one payment are one payment, counted once. Receipts of one payment are records of one payment, never shares of it.
 
