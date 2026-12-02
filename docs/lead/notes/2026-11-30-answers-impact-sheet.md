@@ -49,4 +49,4 @@ Next, as the codemeister proposes: one session writes encoding 3's keys again on
 
 *The MOR lead, 2 December 2026, 16:12.*
 
-1. **A pair whose `spec` names an act that is held, opened, and not a Text act:** as the codemeister leans, the Terms are invalid, as 5.2.2 says of `body`; by "A specification is a Text act, named by its id". One sentence from the scribe in draft 26's next pass (a rule in §5.2, a place in §4.4's case 2); no vector until then.
+1. **A pair whose `spec` names an act that is held, opened, and not a Text act:** as the codemeister leans, the Terms are invalid, as 5.2.2 says of `body`; by the ledger's entry headed "A specification is a Text act, named by its id" (the heading is the lead's wording). One sentence from the scribe in draft 26's next pass (a rule in §5.2, a place in §4.4's case 2); no vector until then.
