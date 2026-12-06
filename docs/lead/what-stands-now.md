@@ -64,6 +64,7 @@ Not yet under review.
 - **The MICS:** the header's form; the three verbs, lodge, relay, fetch; the direction of the relationship: `for` on any act, naming an agreement (only agreements are acted for; a mandate is an agreement), and a layer judging only by its own rules and those below it, answering "shown" of what rests above. (To write.) No one acts in a person's name: a person's acts are signed by their own keys. ("The direction of the relationship"; "Only agreements are acted for; one field, `for`"; "No one acts in a person's name".)
 - **Identity:** don't mess with identity. Delegation has two homes: Identity, over the identity itself (succession, recovery), judged there alone; Agreements, for acting in another's name everywhere else. ("Delegation's two homes; don't mess with identity".) ("The header's form is the MICS's".)
 - **Cryptography:** MOR stays as it is, an experimental framework; no post-quantum door is specified now. His mind is not made up: the MOR2 case study is where what is missing is researched and understood, and that research may change it. ("The post-quantum door: not specified yet; the MOR2 case study is where it is looked at", which sets aside "The post-quantum door: specified, not crossed yet".)
+- **The MOR2 case study:** draft 5 is written once the redraft of the MICS and the MIRs is done. The rehearsal of the door is Dubsar's, to inform MOR, when the work reaches it. ("The door's rehearsal is Dubsar's, to inform MOR; the case study's draft 5 waits for the redraft".)
 
 ## How the work runs
 
