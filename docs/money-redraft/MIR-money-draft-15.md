@@ -151,7 +151,7 @@ The vault, the routing declaration and the custody declaration link to no text: 
 
 #### Rule 1. The pointer that counts
 
-The payee pointer that counts is the latest of an unbroken chain from version 1, each naming the one before in `previous`, all signed for the same `payee`. Two pointers naming the same predecessor are a **fork**: a client uses the last pointer before the fork, and shows the fork to the owner. Where the owner's later rotation keeps one side of a fork, that rotation decides it (Identity rule 33).
+The payee pointer that counts is the latest of an unbroken chain from version 1, each naming the one before in `previous`, all signed for the same `payee`. Two pointers naming the same predecessor (or both naming none) are a **fork**: a client uses the last pointer before the fork, and shows the fork to the owner. Where the owner's later rotation keeps one side of a fork, that rotation decides it (Identity rule 33).
 
 #### Rule 2. The two pots change with different keys
 
@@ -173,7 +173,7 @@ An agreement holds a payee pointer only through acts made for it; it has no vaul
 
 A receipt counts only if all of these hold:
 
-- the rail Module its `rail` names is the one named by the rail or vault entry its `paid` names;
+- the rail Module its `rail` names is the one named by the rail or vault entry its `paid` names, and the entry the rail Module's answer states (rule 9) is the one `paid` names;
 - that pointer or vault is the payee's own, the vault declared in the payee's chain or the pointer whose `payee` names the payee, and counts by rules 1 and 2 as the chain stood for that payment; where the payee is an agreement, Money reads that the pointer names it and is made for it (rule 4), and answers shown for whether it is the agreement's own, naming the agreement;
 - that entry is the one rule 3 gives for that payment.
 
@@ -199,7 +199,7 @@ An invoice alone binds nobody, addressed or not. It may roam in the open, naming
 
 #### Rule 9. Checked by the rail Module's rule
 
-A receipt's proof is checked by running the rule of the rail Module its `rail` names, as that Module's specification gives it. The answer is valid, invalid, pending or unknown, with that Module's fingerprint, and the trusted party it rests on where there is one (rule 10). Anyone can run the same rule. The answer states the amount the payment moved, read from the proof, and the entry it reached; a Module whose proof shows no amount is no rail Module.
+A receipt's proof is checked by running the rule of the rail Module its `rail` names, as that Module's specification gives it. The answer is valid, invalid, pending or unknown, with that Module's fingerprint, and the trusted party it rests on where there is one (rule 10). Anyone can run the same rule. The answer states the amount the payment moved, read from the proof, and the entry it reached; a Module whose proof shows no amount, or no entry, is no rail Module.
 
 A client MUST NOT treat a receipt as valid unless its proof's answer is valid.
 
@@ -290,7 +290,7 @@ The evidence that a rail Module carried a payment is a receipt naming it in `rai
 ## Open technical parameters
 
 - **The keys of the three statements and of the payee pointer** (the data each act carries): the encoding's. Draft 14's act types 1 to 5 and their keys are not carried over by this text.
-- **The routing declaration's kind and the custody declaration's kind** in the declarations slot: the encoding's. Draft 14's kinds were 0, the vault, and 1, the clock.
+- **The routing declaration's kind and the custody declaration's kind** in the declarations slot: the encoding's. Draft 14's kinds were 0, the vault, and 1, the anchoring declaration.
 - **The vault entry's form** without its limit: the encoding's.
 - **How a payment on a rail carries what its receipt will say:** the payment cMIP's and its rail Modules'. *A payment commitment, one hash over the payee, the amount, the invoice answered and the entry paid, carried on the rail (for Lightning, as the invoice's description hash, signed by the payee's node), is one such way.*
 - **Rail proof formats and vault-source formats:** each rail Module's.
