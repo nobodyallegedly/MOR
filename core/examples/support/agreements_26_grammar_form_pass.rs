@@ -62,7 +62,6 @@ const D563: &str = "draft 26, 5.6.3: \"An act with no `for` is made in its signe
 const D551: &str = "draft 26, 5.5.1: \"Terms are never replaced. An agreement has one Terms act, and is dissolved or not dissolved (5.5.3).\"";
 const D571_UNCH: &str = "draft 26, 5.7.1: \"Where `previous` names nothing the verifier holds, the act counts, and the verifier shows that signer's line as **unchecked** before it.\"";
 const D571_INV: &str = "draft 26, 5.7.1: \"An act whose `previous` names, among the acts held, anything that is not an act of the same signer within the same agreement (an act of another signer, or of another agreement; a report; a payment; any record that is no Terms act and no Statement) is **invalid** (§3.6).\"";
-const D572: &str = "draft 26, 5.7.2: \"Where the two acts are assents, neither counts toward the ending condition (5.5.2), nor for the completion of Terms (5.4.1), until that signer's line is resolved, by a resolve in it (§5.12).\"";
 const D5124_CONT: &str = "draft 26, 5.12.4: \"The tip it names in `continues` then counts: for a line, as the next act of the line, which goes on from that branch; for two attempts to dissolve, as the attempt that counts.\"";
 const D5125_ANS: &str = "draft 26, 5.12.5: \"Its answer about the power's check is **valid**, naming the cMIP of the power's socket (K3) it was checked under, and the signer; what the resolve then does is answered **shown**, under 5.12.4; the ending condition is not asked of it.\"";
 const D5127: &str = "draft 26, 5.12.7: \"Where what it names in `resolves` are not the tips of a fork, a verifier answers **not shown** for it as a resolve, with the reason: nothing to resolve;\"";
@@ -87,6 +86,7 @@ const D553_MET: &str = "draft 26, 5.5.3: \"Obligations under it are met or not m
 const D553_UNCH: &str = "draft 26, 5.5.3: \"Without that cMIP, whether an obligation is met is **unchecked**;\"";
 const D6_K1: &str = "draft 26, §6, K1: \"among them, for each obligation, met or not met, with its ground, as anchored to the anchoring its Terms name (5.5.3, 5.10.6)\"";
 
+const R_518_3: &str = "the story written again without Terms keys 0 and 1 (no versions): the MOR lead's answer 3 to PR 518, 30 November, to check (docs/lead/notes/2026-11-30-answers-impact-sheet.md): \"As leaned: the stories written again without keys 0 and 1; the answers hold.\"";
 const R_LEAD_7: &str = "the MOR lead's answer 7 of 30 November, to check (docs/lead/notes/2026-11-30-answers-impact-sheet.md): \"As leaned: \"valid, by default\", naming the default.\"";
 const R_LEAD_8: &str = "the MOR lead's answer 8 of 30 November, to check: \"As leaned: \"shown\" (cancelled), its reason rewritten.\"";
 const R_FETCH: &str = "the keeper's fetch answer is a stand-in (layers.keepers: holds, does not hold, cannot be reached), labelled so, until the MICS gives its form (draft 26, 5.8.3)";
@@ -144,10 +144,13 @@ pub struct Fp {
     pub stubs_add: Vec<(&'static str, &'static str, &'static str, &'static str)>,
     /// A new name, for a story written again beside a retired answer.
     pub rename: Option<&'static str>,
+    /// Whether the sheet's quotation also decides the case, where draft 26
+    /// holds it (`false`: a story written again that it no longer fits).
+    pub sheet_decides: bool,
 }
 
 fn fp(story: &'static str, answer: &'static str, sheet_rule: &'static str, sheet_quoted: &'static str, sheet_changes: &'static str) -> Fp {
-    Fp { story, answer, sheet_rule, sheet_quoted, sheet_changes, ask: None, new: None, also: None, decides: &[], reading: &[], differs: None, drop_acts: &[], stubs_add: vec![], rename: None }
+    Fp { story, answer, sheet_rule, sheet_quoted, sheet_changes, ask: None, new: None, also: None, decides: &[], reading: &[], differs: None, drop_acts: &[], stubs_add: vec![], rename: None, sheet_decides: true }
 }
 
 impl Fp {
@@ -177,6 +180,16 @@ impl Fp {
     }
     fn drop(mut self, d: &'static [&'static str]) -> Fp {
         self.drop_acts = d;
+        self
+    }
+    /// The story written again (`newcases::stories`), as PR 518's answers 3
+    /// and 4 ask, on P20.
+    fn told(mut self) -> Fp {
+        self.story = "rewritten";
+        self
+    }
+    fn sheet_off(mut self) -> Fp {
+        self.sheet_decides = false;
         self
     }
     fn rename(mut self, n: &'static str) -> Fp {
@@ -235,15 +248,15 @@ pub fn mark(i: usize) -> Option<Fp> {
             .new(na("shown", "5.4.5", "as shown", "it cancels A's assent, the Terms act: it is not shown after the assents that complete the Terms (neither it nor B's assent names the other); a counter signature and an assent are no fork")).decides(&[D545_DEF, D545_ONLY]),
         37 => d("draft 26, 5.4.1", "where one is lacking, the Terms are **not shown** as complete", "no fork: A's assent cancelled, \"not shown as complete\"")
             .ask("completion").new(na("not shown", "5.4.1", "as shown", "not shown as complete, by default: A's assent, the Terms act, is cancelled by her counter signature, not shown after the completing assents; until a new assent")).also(vec![]).decides(&[D545_NOT, D545_ONLY, D541_LACK]),
-        38 => kk("draft 26, 5.7.2", "Two acts by one signer within one agreement that name the same `previous` (or that both name none) are a fork (§3.3)."),
+        38 => kk("draft 26, 5.7.2", "Two acts by one signer within one agreement that name the same `previous` (or that both name none) are a fork (§3.3).").told(),
         39 => d("draft 26, 5.7.2", "Where the two acts are assents, neither counts toward the ending condition (5.5.2), nor for the completion of Terms (5.4.1), until that signer's line is resolved", "neither tip counts for the completion; \"pins\" leaves the reason")
-            .ask("completion").new(completion_valid("complete, by default: A, the one party named as a signer, has her assent, the Terms act, which is no tip; her two later assents are the tips of a fork in her line and count for nothing while it stands, and the completion does not need them"))
-            .decides(&[D541_DEF, D43_FIRST, D572]).reading(&[R_LEAD_7])
+            .ask("completion").new(completion_valid("complete, by default: A, the one party named as a signer, has her assent, the Terms act, which is no tip; her two later notes are the tips of a fork in her line and count for nothing while it stands, and the completion does not need them"))
+            .decides(&[D541_DEF, D43_FIRST]).reading(&[R_LEAD_7]).told().sheet_off()
             .differs("the sheet keeps the tips out of the completion and names 5.7.2, leaving the word as it was (not shown); the completion needs only A's Terms act, which is no tip, so the text gives valid, by default"),
-        40 => kk("draft 26, 5.12.3", "While a fork stands, neither tip counts, and nothing built on either tip counts"),
-        41 => kk("draft 26, 5.12.4", "A fork is resolved by a Statement of kind `resolve` that names every tip in `resolves`, by the list of the tips' ids (§4.3), and one of them in `continues`."),
+        40 => kk("draft 26, 5.12.3", "While a fork stands, neither tip counts, and nothing built on either tip counts").told(),
+        41 => kk("draft 26, 5.12.4", "A fork is resolved by a Statement of kind `resolve` that names every tip in `resolves`, by the list of the tips' ids (§4.3), and one of them in `continues`.").told(),
         42 => d("draft 26, 5.4.1", "Where they carry no `completion`, they are complete when there is an assent to them in the name of every party they name as a signer", "the continued assent counts: \"valid, by default\" (no pin)")
-            .ask("completion").new(completion_valid("complete, by default: A's assent, the Terms act; her continued later assent is not needed")).decides(&[D541_DEF, D5124_CONT]).reading(&[R_LEAD_7]),
+            .ask("completion").new(completion_valid("complete, by default: A's assent, the Terms act; her continued note is not needed")).decides(&[D541_DEF, D5124_CONT]).reading(&[R_LEAD_7]).told(),
         45 => kk("draft 26, 5.7.1", "Where `previous` names nothing the verifier holds, the act counts, and the verifier shows that signer's line as **unchecked** before it."),
         46 => d("draft 26, 5.4.1", "the answer names the default, with the words \"by default\"", "no pin: \"valid, by default\" where every assent is held")
             .ask("completion").new(completion_valid("complete, by default: A's assent (the Terms act) and B's assent, which counts though his line is unchecked before it")).decides(&[D541_DEF, D571_UNCH]).reading(&[R_LEAD_7]),
@@ -327,12 +340,12 @@ pub fn mark(i: usize) -> Option<Fp> {
             .ask("completion").new(completion_valid("complete, by default, as shown at the one keeper named: K holds A's Terms act and B's assent; B's two later notes fork his line, and the completion needs neither").keepers(&["keeper K (test)"], &[]))
             .decides(&[D541_DEF, D582, D583_EMPTY]).reading(&[R_FETCH, R_LEAD_7]),
         161 => fp("rewritten", "kept", "draft 26, 5.7.2", "A verifier holding both MUST answer **fork** for that signer.", "no records; fork stands").reading(&[R_FETCH]),
-        162 | 163 => d("draft 26, 5.12.7", "Where what it names in `resolves` are not the tips of a fork, a verifier answers **not shown** for it as a resolve, with the reason: nothing to resolve;", "the rule named is 5.12.7, and \"resolving update\" becomes \"resolve\"")
-            .reading(if i == 163 { &["the story keeps v2a and v2b, updates, as written: their bytes carry Terms keys 0 and 1, retired, so a checker rejects them (E4); what the resolve names are no tips of a fork either way (a question in the build log)"] } else { &[] })
+        162 | 163 => fp(if i == 163 { "rewritten" } else { "kept" }, "rewritten", "draft 26, 5.12.7", "Where what it names in `resolves` are not the tips of a fork, a verifier answers **not shown** for it as a resolve, with the reason: nothing to resolve;", "the rule named is 5.12.7, and \"resolving update\" becomes \"resolve\"")
+            .reading(if i == 163 { &[R_518_3] } else { &[] })
             .new(na("not shown", "5.12.7", "as shown", if i == 162 { "not shown as a resolve: what it names in `resolves` is no tip of a fork in its signer's line: nothing to resolve" } else { "not shown as a resolve: A's line holds no fork, and what it names in `resolves` are not the tips of a fork: nothing to resolve" })).decides(&[D5127]),
         165 => d("draft 26, 5.13.3", "Where the acts that could show B after A need an act that is named in a field of an act held, and the verifier does not hold it, the answer is **unchecked** (§3.6): never a yes, and never a no.", "unchecked stands; the rule named is 5.13.3's missing act")
             .new(na("unchecked", "5.13.3", "none", "whether what it names in `resolves` are the tips of a fork in A's line needs the act not held: it might be an act of A's naming the same `previous`")).decides(&[D5133_MISS]),
-        168 => kk("draft 26, 5.13.4", "An act that names another, directly or through acts that name it, came after it.").reading(&["the story keeps v2, an update, as written: its bytes carry Terms keys 0 and 1, retired, so a checker rejects it (E4); it is still an act whose fields are knots (5.13.1), and the order stands (a question in the build log)"]),
+        168 => kk("draft 26, 5.13.4", "An act that names another, directly or through acts that name it, came after it.").reading(&[R_518_3]).told(),
         169 => kk("draft 26, 5.13.1", "the layer below's `prev` and `refs`"),
         170 => rr("draft 26, 5.8.5", "A keeper or an anchoring of the reader's own choosing", "no records: complete, as shown, naming K; the reader's anchoring X is the reader's answer, named so")
             .ask("completion").new(completion_valid("complete, by default, as shown at the one keeper named: K holds A's Terms act and B's assent").keepers(&["keeper K (test)"], &[]))
@@ -507,7 +520,7 @@ pub fn apply(old: Vec<J>, stories: HashMap<usize, J>, draft: &str) -> Vec<J> {
         let sheet = format!("{}: \"{}\"", f.sheet_rule, f.sheet_quoted);
         // The sheet's quotation is the sheet's record (`form_pass.sheet`); it
         // decides the case only where draft 26 still holds it word for word.
-        if !f.sheet_rule.is_empty() && f.sheet_rule.starts_with("draft 26") && stands(&sheet, draft) {
+        if f.sheet_decides && !f.sheet_rule.is_empty() && f.sheet_rule.starts_with("draft 26") && stands(&sheet, draft) {
             decides.push(sheet.clone());
         }
         for d in f.decides {

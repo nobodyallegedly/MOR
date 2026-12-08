@@ -219,6 +219,7 @@ const R_LEAD_1: &str = "the MOR lead's answer 1 of 30 November, to check (docs/l
 const R_LEAD_2: &str = "the MOR lead's answer 2 of 30 November, to check: \"As leaned: both rejected (E20, E19)\"";
 const R_LEAD_4: &str = "the MOR lead's answer 4 of 30 November, to check: \"As leaned: yes, E27.\"";
 const R_LEAD_5: &str = "the MOR lead's answer 5 of 30 November, to check: \"As leaned: rejected under E18\"";
+const R_518_9: &str = "the MOR lead's answer 9 to PR 518, 30 November, to check (docs/lead/notes/2026-11-30-answers-impact-sheet.md): \"As leaned: rejected.\" The lean, in the build log's \"Vectors on the form pass\": \"E19, the rule of `amount`'s form.\"";
 const R_LEAD_6: &str = "the MOR lead's answer 6 of 30 November, to check: \"As leaned: keys 12, 20, 21 and 22 written fresh; key 22's form is Money draft 15's `amount`.\"";
 const R_525: &str = "the note names 5.2.5: the codemeister's answer to part B's question 12, \"the note names 5.2.5, as draft 26's case 2 says.\" Encoding 3's E25 says 5.2.5; its section 9, step 8 and \"One fault, one rule\" still say 5.2.2 (a question in the build log)";
 
@@ -586,6 +587,12 @@ pub fn write_checker(dir: &Path) {
     push(&mut inv, Case { name: "held: Terms whose power's pair names in `spec` a Statement held (B's assent), opened, not a Text act: invalid, 5.2.6", origin: "P19: the pair's spec held, opened, not a Text act (5.2.6)", mark: "new", differs: None, acts: vec![&wp, &b_assent, &m], want: invalid(&["5.2.6"]), decides: &[Q_526, Q_CASE2], reading: &[R_526] });
     let m = terms_act("terms/body and a pair's spec both a Statement", &a, first_terms(&a.id, &b_assent.id, &reader).set(tk::POWERS, arr(vec![arr(vec![arr(vec![b(&b_assent.id), u(7)]), k3("an act of another layer")])])));
     push(&mut inv, Case { name: "held: Terms whose body and whose power's pair both name a Statement held (B's assent): two faults of case 2, 5.2.2 first, then 5.2.6", origin: "P19: two faults of case 2 in one act", mark: "new", differs: None, acts: vec![&b_assent, &m], want: invalid(&["5.2.2", "5.2.6"]), decides: &[Q_CASE2, Q_522, Q_526, Q_44_ORDER, Q_SEVERAL], reading: &[R_526, "case 2's order: \"then the act `body` names (5.2.2), and the act each power's pair names as a specification (5.2.6)\""] });
+
+    // PR 518's 9: `amount` written `[]`, an empty list: E19 (the rule of
+    // `amount`'s form), not E18. Made last, so that no other act's bytes move
+    // (each signer's acts are one sequence).
+    let m = am("amount, an empty list", arr(vec![]));
+    push(&mut inv, Case { name: "terms: `amount` written as an empty list, `[]`", origin: "PR 518's answer 9 (on P20)", mark: "new", differs: None, acts: vec![&m], want: rejected("E19"), decides: &[Q_K22_FAULT], reading: &[R_LEAD_6, R_518_9] });
 
     let _ = (Q_ONE_ACT, Q_E19_AT, Q_S6, Q_D26_REPORT);
     let _ = Q_E28_STANDIN;

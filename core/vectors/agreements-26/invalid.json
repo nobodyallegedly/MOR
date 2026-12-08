@@ -2153,6 +2153,34 @@
         "encoding 3 at 6c4d9125 gives the checker's step for 5.2.6 (E28, its second bullet: \"the Terms are **invalid**, under 5.2.6, at §4.4's case 2\"; section 9, step 7.1; the codemeister's, to check, the report, \"For the codemeister\", item 2): the answer is draft 26's, 5.2.6 and §4.4, case 2",
         "case 2's order: \"then the act `body` names (5.2.2), and the act each power's pair names as a specification (5.2.6)\""
       ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820944a891c8ba5e069bb826a218f3aad07cc45e571dcb0b875bae5cf9e6035cd6e0358203fdd67f4b5ed41ddebc6dbf7a63bd9850782bc0609261e314f28bb9ea68275bc045818b8ed95a2eda4cdfdbeb2e5276eff4e0a31a35fec0738e632055820b241eef2b5f899da8e47df02ab92c38b264f5ce12ba83ff3c3ae682337e7093b590109274c7ae21f1d63c9236701d6d1712c93c2d75ceca0df47b0e49bd35aeca14325cfb7d686208bd7e985a013712bce78142fb8fbcf3e096343ea6cf25da94c9a417b6c12c3cd7e71a1764aca0322861b2ba70766a275dfae0deb214a2b07f25b1c386b5f284bea28f391f85c8f90a7ddadde901722d7e33e12c7b22c9fb739242673a60e9ac7573fa31e888221b9bf35a7b63538ae79060ae83eee4fbb7453119579c58609eacc1ebf336f50a304b040772186e462ac252a1e7b95fe1a6e4518bb1c923f477edd7963aa9f40c37100730e86622bbb94becdf086afed692b02f70842806cfb29f98f19bff29ca37205a5df667281cb8cd36cecf42139764ab9b6077f70816488d5aca6f983015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584053903cd54bf251f2105e56e4ff26b758f85a07fc1e66f888be35d4eb4ea900d0520452293fbcfe27cf3a00afa29f5deb1ab5feb0485cee74718c0a72edb9baa1",
+          "id": "11c1dd7686c6a76ab7706b80d1bbffa31433765b042b7e5cfab1e4b306160596",
+          "key": null,
+          "label": "terms/amount, an empty list",
+          "payload": "a5028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd603810004825820620477d82acc786ce88069e0b7390da1667879e7afbfdf02523151ea68fd2a678258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f613801680"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": "E19",
+        "verdict": "rejected"
+      },
+      "decides": [
+        "encoding 3, section 4, \"Key 22, `amount`\": \"Anything other than an array of exactly two items, a 32-byte `unit` and an unsigned `value`, is **rejected** under E19, the rule of the Terms' fields.\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "terms: `amount` written as an empty list, `[]`",
+      "origin": "PR 518's answer 9 (on P20)",
+      "reading": [
+        "the MOR lead's answer 6 of 30 November, to check: \"As leaned: keys 12, 20, 21 and 22 written fresh; key 22's form is Money draft 15's `amount`.\"",
+        "the MOR lead's answer 9 to PR 518, 30 November, to check (docs/lead/notes/2026-11-30-answers-impact-sheet.md): \"As leaned: rejected.\" The lean, in the build log's \"Vectors on the form pass\": \"E19, the rule of `amount`'s form.\""
+      ]
     }
   ],
   "spec": {
