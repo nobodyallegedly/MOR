@@ -4,7 +4,7 @@
 
 ## Agreements
 
-Text: draft 26 at commit d6bc1337 (pull request 292; sha256 976f7ffd…), after P19: `for` alone, no act made for a person, the power whose sort may name another layer's act type.
+Text: draft 26 at commit 3d887056 (pull request 292; sha256 44af221f…), after P20: no clock, anchoring; `for` alone, no act made for a person, the power whose sort may name another layer's act type.
 
 - **A language, not a rule book;** every answer about what an agreement does is a cMIP's; never used bare. ("Who am I to decide?"; "Remove what humanizing added"; his 15:41, "ingrdients for cMIPs that is it", in "Obligations end, agreements dissolve"; "DubLaw's six, wave four".)
 - **No versions, no updates.** Any change is a new agreement whose first act may carry a closing pointer: the old one is no longer valid, and it once existed. ("Nothing is updated: new acts"; "No versions: the chain guards the end and forces knots"; "The closing pointer: no longer valid, and it once existed".)
@@ -38,7 +38,7 @@ Text: draft 2 at 833b5755 after its third pass (pull request 433), under review;
 
 ## Money
 
-Text: draft 14 (LATEST); draft 15, "invoices and receipts", at dd767d96 after its fourth pass (pull request 509; sha256 e17d360a…), under review.
+Text: draft 14 (LATEST); draft 15, "invoices and receipts", at 6fda2ee4 after its fifth pass (pull request 509; sha256 e144c8d8…), under review.
 
 - **What defines Money:** a debt is created with the debtor's signature; ended by a rail's proof, the creditor's cancellation, or a meeting of debts. ("What defines Money".)
 - **Recentred on the debt;** everything money used to do is built on that mechanism, above the core. ("Money, recentred on the debt".)
