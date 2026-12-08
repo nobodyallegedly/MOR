@@ -24,7 +24,7 @@ Text: draft 26 at commit d6bc1337 (pull request 292; sha256 976f7ffd…), after 
 - **No succession of a party;** a change of who they are is renew or exit. ("A change of who they are: renew or exit".)
 - **Gone to cMIPs:** §5.11, shares and how they move, collectives, referrals, vows. ("§5.11 goes"; "Shares and how they move are the cMIPs'"; "The header's lines, one by one".)
 
-Waiting: the form pass (the Dubsar lead's reading of 14:30, DubLaw's twenty-five, DubPay's eighteen), once the Dubs' reports are in.
+Waiting: the pass P20, with Money's MO5 and the header's H6 (`docs/lead/notes/2026-12-08-ground-for-the-three-passes.md`).
 
 ## The header
 
@@ -45,7 +45,7 @@ Text: draft 14 (LATEST); draft 15, "invoices and receipts", at dd767d96 after it
 - **Invoices and receipts:** three statements on any rail: the invoice ("pay this"), the receipt (the rail's confirmation brought into MOR, matching an invoice or not) and the invoice end (closing an invoice, pointing at the receipt that settled it, or a cancellation without a transaction); an invoice is settled or not; the obligation sits in the agreement layer, whose conditions say how an invoice ends; an invoice alone binds nobody. (To write.) ("Invoices and receipts", which reads last night's "Credit and debt" in these labels.)
 - **Parts of a debt are several debts;** Money does no sums: a debt is met or not met whole, and a debt paid in parts is several debts through an agreement. ("Parts of a debt are several debts".)
 - **The two pots stay,** each changed by its own key; what goes where is the user's, by a cMIP. ("The header's lines, one by one", a vault's limits.)
-- **The receiver** moved to Money, as the payee pointer; a payment names the Terms it read. **Control is gone:** no socket, act or field is added for it; the core has the ingredients that rebuild it, powers in the Terms; how a collective is assembled is left to those who build one. To make plain in Agreements: a power's cMIP reads the acts held. ("`receiver` and Control move to Money"; "Control is gone; the core has what rebuilds it".)
+- **The receiver** moved to Money, as the payee pointer; a payment names the Terms it read. **Control is gone:** no socket, act or field is added for it; the core has the ingredients that rebuild it, powers in the Terms; how a collective is assembled is left to those who build one. Draft 26's §6 already gives every cMIP the acts held, only the spot's being fenced (5.10.2): a line for the companion, no rule (the lead's note of 8 December, withdrawing its "to make plain"). ("`receiver` and Control move to Money"; "Control is gone; the core has what rebuilds it".)
 - **No referral field, no purchase version.** ("The header's lines, one by one".)
 
 ## Development
