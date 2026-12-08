@@ -1,6 +1,6 @@
-# Money, draft 15: the report of the fourth pass
+# Money, draft 15: the report of the fifth pass
 
-*The scribe's session MO4, 2 December 2026, on branch `claude/money-draft-15-udhm0j` (pull request 509) from 31cdcbf0. For Nobody, allegedly, and the MOR lead. A record of work: nothing in it is a decision. Draft 14 stays LATEST by `spec/README.md`. The ground is the MOR lead's, to check: `docs/lead/notes/2026-12-02-ground-for-p19-and-mo4.md`, its MO4 section (three items), and `docs/lead/notes/2026-11-30-answers-mo1.md`, its section "MO3's seven"; Agreements draft 26 read at bbcdb0a0 only (pull request 292), the header's draft 2 at 833b5755 only (pull request 433). His words are quoted from `docs/decisions.md` on main. The third pass's report is in this file's history, at 31cdcbf0; the second pass's at 50dc49b6; the first pass's at d0f77ae1.*
+*The scribe's session MO5, 8 December 2026, on branch `claude/money-draft-15-udhm0j` (pull request 509) from dd767d96. For Nobody, allegedly, and the MOR lead. A record of work: nothing in it is a decision. Draft 14 stays LATEST by `spec/README.md`. The ground is the MOR lead's, to check: `docs/lead/notes/2026-12-08-ground-for-the-three-passes.md`, its MO5 section (five items) and "Not in these passes"; `docs/lead/notes/2026-11-30-answers-mo1.md`, its section "MO4's seven"; `docs/lead/notes/2026-12-08-answers-evening-of-2-december.md`, DubPay's five, 3 and 5; the Control research (pull request 553, open), its 8.1, items 6 and 7, and the MOR2 research (pull request 558, open), its question 4, read only, findings. Agreements draft 26 was read at d6bc1337 only (pull request 292). His words are quoted from `docs/decisions.md` on main. The fourth pass's report is in this file's history, at dd767d96; the third pass's at 31cdcbf0; the second pass's at 50dc49b6; the first pass's at d0f77ae1.*
 
 **The wish** (Nobody, allegedly, 26 November, 16:46): "We need to change the current wish to updating the core after the findings"
 
@@ -8,79 +8,74 @@
 
 ## In plain words
 
-The third pass left seven questions for the MOR lead. He answered all seven as the scribe leaned: three change the text, four change nothing. This pass writes the three in. The payee pointer keeps its `for` row, so the four acts that can be made for an agreement all carry the same field. Rule 9 now says that a rail Module's answer states not only how much the payment moved but which entry it reached, so that rule 11, which already read "the entry the rail Module's answer shows paid", reads something rule 9 gives. Rule 7 now says its test the way Money reads it: an invoice is not invalid for its signer where its `for` names the root its `payee` names. Agreements' last pass (P18) and the header's last pass (H5) each handed Money a short list; every item of both is already in the text or belongs beside it, so none of them changed a rule: P18's third, the open invoice after its agreement has ended, is a stated cost, recorded in the companion with a scenario. No new decision of his is in this pass.
+The fourth pass left seven questions. The MOR lead answered them, and two of the answers change the words of a rule. Rule 5 now checks that the entry a receipt says it paid is the entry the rail's proof shows money reached. Rule 1 now says that two first pointers of one identity, neither naming a predecessor, are a fork. Rule 9 now says that a Module whose proof shows no entry is no rail Module, just as it already said of a proof that shows no amount. The word "clock" leaves the MIR's one line that carried it: draft 14's kind 1 is now named "the anchoring declaration". The companion walks a refund as an ordinary invoice and receipt. It adds one line each on four points: settled is Money's answer and met is Agreements'; the knot between a receipt and its invoice is all that Money keeps of the old accounting; an agreement's first pointer is the power's cMIP's to accept; and a stolen key is a stated cost. No item was stopped. For the two rule changes, the reading on which each was written, and the other reading, are given below for the lead to hold. No new decision of his is in this pass, and none was asked.
 
-## What MO4 changed
+## What MO5 changed
 
-One row per item. "MIR" and "companion" give where each change landed; the companion's section 0 has every item with its ground.
+One row per item, by the ground's numbers. The companion's section 0 has every item with its ground.
 
-| Item | What changed | Where |
-| --- | --- | --- |
-| MO3's 1 | no change: the payee pointer's `for` row kept as MO3 wrote it, one form for the four acts | the pointer's table |
-| MO3's 2 | the rail Module's answer states the amount the payment moved "and the entry it reached"; the old "shows none" written "shows no amount", its meaning unchanged (question 1) | rule 9 |
-| MO3's 3 | "An invoice whose `for` names the root its `payee` names (rule 4) is not invalid for its signer" | rule 7 |
-| MO3's 4 to 7 | no change, listed: `serves` read as a fingerprint; settled or not settled the one answer about the invoice, shown the answer about the name; rule 1 reads `payee`; rule 16's refund route as written | none |
-| P18's (i) | the invoice and the pointer made for a payee agreement, Agreements' to judge and Money's to show: rule 4 and the dependency line already say it; nothing written | none |
-| P18's (ii) | two pointers made for one agreement, Money shows and decides nothing between them: rule 4 already says it; nothing written | none |
-| P18's (iii) | the open invoice after an ending, a stated cost: recorded, with a scenario; not in the MIR | the companion, section 4 and 3.11 |
-| H5's 1 to 5 | each records what 31cdcbf0 already says; no line of Money's text needed anything (the five, below) | none |
-| (d) | no section or rule number Money cites moved between d631e713 and bbcdb0a0 (§5.6, 5.9.2, K1, K3; K8 given to no task); the one sentence naming d631e713 brought to what P18 wrote (the pair sort) | the companion, 3.8 and section 5 |
-| the check | nothing in the MIR after the stranger's read: each of its findings needs a choice or stands on the lead's wording (questions 1 to 3, 5 to 7); its second case walked in the companion | the companion, 3.10 |
+| Item | What changed | Where | State |
+| --- | --- | --- | --- |
+| 1, MO4's 1 | "a Module whose proof shows no amount, or no entry, is no rail Module" | rule 9 | written |
+| 1, MO4's 2 | "and the entry the rail Module's answer states (rule 9) is the one `paid` names" | rule 5, first condition | written (the readings, below) |
+| 1, MO4's 3 | no change to rule 7; "invalid on Money's own fact of who signed" in scenario 3.10, both variants | the companion | written; the second variant's wording already MO4's |
+| 1, MO4's 4 | "(or both naming none)"; rule 4 stands for an agreement's pointers | rule 1 | written (the readings, below) |
+| 1, MO4's 5 to 7 | no change, listed: rule 11's equal footing; "pointer entry" for either pot; "read by nothing in this MIR" | none | no change |
+| 1, MO4's own | rule 9's "and the entry it reached" | rule 9 | already written (MO4) |
+| 2 | the refund paid against an invoice, `serves` naming the act that makes it due, which names the receipt refunded; the bare receipt to a refund route answering nothing; settled Money's and needing the invoice end, met Agreements' | the companion, 3.12 and section 1 | written; no field, no rule |
+| 3 | "Draft 14's kinds were 0, the vault, and 1, the anchoring declaration." | open technical parameters | written |
+| 4 | an agreement's first pointer the power's cMIP's, rule 1 giving the line; the knot the whole of what Money keeps of the old accounting | the companion, section 1 | written; no rule |
+| 5 | the stolen key, a stated cost | the companion, section 4 | written; no field, no rule |
 
-**H5's five, and what each needed:** 1, `for` alone, the pointer's row and shown naming the agreement, A2 translating Money's `for` as Money's own field: all at 31cdcbf0, the open technical parameters already saying "until the MICS gives them"; nothing. 2, the receipt's amount by act id: written at 31cdcbf0; nothing. 3, a receipt's A6 shown, not compared, with rules 15 and 14 beside it: the header's lines, Money's rules already so; nothing. 4, M3's three values read from rule 8's words: the header's; nothing. 5, MO3's seven needed by no line, rule 7's rewording changing none: confirmed by this pass; nothing.
+**The sentences, before and after:**
 
-**The two sentences, before and after:**
+- **Rule 1, before:** "Two pointers naming the same predecessor are a **fork**:" **After:** "Two pointers naming the same predecessor (or both naming none) are a **fork**:"
+- **Rule 5, before:** "the rail Module its `rail` names is the one named by the rail or vault entry its `paid` names;" **After:** "the rail Module its `rail` names is the one named by the rail or vault entry its `paid` names, and the entry the rail Module's answer states (rule 9) is the one `paid` names;"
+- **Rule 9, before:** "a Module whose proof shows no amount is no rail Module." **After:** "a Module whose proof shows no amount, or no entry, is no rail Module."
+- **The kinds, before:** "Draft 14's kinds were 0, the vault, and 1, the clock." **After:** "Draft 14's kinds were 0, the vault, and 1, the anchoring declaration."
 
-- **Rule 7, before:** "An invoice whose `payee` is an agreement's root and whose `for` names that agreement (rule 4) is not invalid for its signer:" **After:** "An invoice whose `for` names the root its `payee` names (rule 4) is not invalid for its signer:"
-- **Rule 9, before:** "The answer states the amount the payment moved, read from the proof; a Module whose proof shows none is no rail Module." **After:** "The answer states the amount the payment moved, read from the proof, and the entry it reached; a Module whose proof shows no amount is no rail Module."
+**The stop rule, item by item (the scribe's).** For each of MO4's 2 and 4, the scribe weighed whether the item changes what the rule decides, and not only its words. Neither was stopped. Both readings are given here for the lead to hold.
 
-Counts: the MIR gained 2 lines and lost 2 against 31cdcbf0 (`git diff --numstat`); the companion gained 50 and lost 16. Sizes by `wc -l` and `wc -w`: the MIR goes from 298 lines and 5099 words to 298 and 5101; the companion from 287 and 7681 to 321 and 9378. Rules: 17, unchanged, no number moved. Act types: 4. Declarations: 2. Tasks: 4 (6, 7, 16, 17). Fields: unchanged; `for` on four acts.
+- **MO4's 2.** *Reading written:* a receipt is "a rail Module's proof that money reached a pointer entry", and `paid` is "the pointer entry paid". A receipt whose `paid` names an entry the proof does not show reached was never proof of that entry. Rule 11's "the entry the rail Module's answer shows paid (rule 5)" already presumed rule 5 read it. *The other reading:* taken literally, the old rule 5 let such a receipt count wherever `paid` passed its three conditions. MO4 called the clause one that "changes what rule 5 checks". The lead answered "As leaned", reading it as what the rule already meant.
+- **MO4's 4.** *Reading written:* rule 1's chain runs "from version 1". Two version-1 pointers for one `payee` stand at its one start, neither replacing the other, and that is what a fork is. *The other reading:* the old words gave two such pointers no answer, since "the latest" chooses between neither. The words now give them one: a fork, shown to the owner. The stranger found that rule 1's "a client uses the last pointer before the fork" then has no pointer to use (question 1).
+
+Sizes by `wc -l` and `wc -w`: the MIR goes from 298 lines and 5101 words to 298 and 5124; the companion from 321 and 9378 to 354 and 11029. Against dd767d96 (`git diff --numstat`), the MIR gained 4 lines and lost 4, and the companion gained 42 and lost 9. Rules: 17, unchanged, no number moved. Act types: 4. Declarations: 2. Tasks: 4 (6, 7, 16, 17). Fields: unchanged.
 
 ## For Agreements
 
-1. **Draft 26's §2 and 5.13.2** still name "Money, draft 14" and the payment as before MO3; P19 brings both to draft 15 at 31cdcbf0 (its ground, item 2). This pass moved no rule number, so a citation by rule number stays right after it; the commit it names will be one pass behind.
-2. **The power that reaches a Money act** is written at bbcdb0a0: a power's sort may name another layer's act type, as a pair (§4.2; 5.1.2 and 5.6.1(b) "of that kind, or of that type"; K3 accepts such an act). Money names no power; the companion's 3.8 now reads it. The answer word where the Terms give no power of that type is P19's (its ground, item 3).
-3. **Two pointers made for one agreement:** P18 listed it (question 5; scenario 8.44) and Money's rule 4 stands as it was: Money shows them and decides nothing between them. Scenario 8.44 names "Money draft 15 at 50dc49b6, before MO3, rule 1"; the rule is unchanged, the commit behind.
-4. **The open invoice after an ending** is recorded in Money's companion as a stated cost, in the words of draft 26's companion 7.4 (the lead's reading, to check); nothing in Money's MIR, since Money's answers do not change when an agreement dissolves.
-5. **5.9.2's equality** is the K3 cMIP's check, Money's match (rule 15) its own, as P18 wrote; 5.9.2's "(Money, §2)" still points to no Money rule (MO3's 4).
-6. **MO3's 4 and 5 stand:** how K1 reads settled beside Money's shown; closed in the agreement's name, with the condition for a close without a transaction. MO3's 3 (the "together with `under`" readings) is done by P18.
+1. **What Money cites at d6bc1337:** §5.6, 5.9.2 (its quoted sentence found word for word), K1, K3, and K8 among the numbers no longer given. Each stands as cited. Whether P20 moves any of them is for the next Money pass to check at the commit P20 leaves.
+2. **The refund** is walked as a payment against an invoice whose `serves` names the Statement that makes it due (the decision or the contest), which names the receipt refunded (scenario 3.12). Whether that obligation is met is K1's answer, and K1 may read the refund's receipt itself.
+3. **Settled and met:** Money's settled needs the invoice end; Agreements' met may be answered from a valid receipt (P20's ground, 3).
+4. **An agreement's first pointer:** the cMIP of the power that reaches Money's payee pointer says which pointer it accepts, and Money's rule 1 gives the line from it. Rule 4 is unchanged.
+5. **Order:** Money names no anchoring. A payment's place in order is the anchored Statement's, in Agreements (P20's ground, 2).
+6. **Money's companion, section 4,** still says "a clock, or an ending condition that waits, pays it", taking the lead's reading in draft 26's companion, 7.4. It is to be brought to P20's wording once P20 rewrites 7.4.
 
 ## For the header
 
-1. **H5's five:** none needed a line of Money's text; rule 7's rewording changed no line, as H5 foresaw.
-2. **Rule 9's answer now states the entry it reached.** Whether any line shows it is the header's; M1 reads `paid`, and nothing of Money's asks for a line.
-3. **The companion's scenarios** still name the header's draft 1 lines at 96bd525e; draft 2 at 833b5755 changed seven of them (C4, M1, M3, A2, A6, A7, D1). A bring-up for a later pass, no rule of Money resting on it.
-4. **`dissolved` beside an invoice** whose `serves` reaches Terms of a dissolved agreement (H5, "For the Dubsar Suite", 5) is what the stated cost points at: the one thing that tells a payer before paying.
-5. **As MO3's:** A2's one line for `for`; M1's form for an agreement's root; the routes; two answers beside an act made for an agreement, never one.
+1. No line of Money's text that the header translates changed. Rule 9's widened disqualifier and rule 5's clause ask for no line.
+2. **The refund:** no new line. M3 shows `serves` naming a Statement, the same as any served act.
+3. "The anchoring declaration" names draft 14's kind only as history. It is no field and needs no line.
+4. **As MO4 listed:** the companion's scenarios still name the header's draft 1 lines at 96bd525e.
 
 ## For the MICS
 
-1. **`for`, one common field,** on any act, naming an agreement by its root; `under` no field; Money writes `for` as its own until then (the open technical parameters; H5's 1 reads it so).
-2. **The direction sentence, once for every layer:** draft 26 now states its side (§2, **The direction**: "Agreements judges an act of a lower layer made for an agreement (its `for`, §4.3); that layer answers **shown** of it and leaves the verdict here.") and Money its own (Dependencies; rule 4); which layers are below which is the MICS's (P18's list).
-3. **`text`** as a common field, as MO2 listed.
-4. **"Shown"** as the answer word of a layer for what rests above it, beside valid, as shown and fork; and whether "invalid" on a layer's own fact of who signed (rule 7) is the MICS's word beside it (question 3).
-
-## For the Dubsar Suite
-
-1. **Every rail Module's rule states the entry the payment reached** (rule 9), beside the amount; a rail Module whose rule states no entry leaves rule 11's payee disagreement undecidable where field 13 lacks the payee (the stranger's first case; questions 1 and 2).
-2. **The open offer:** rule 7's test as Money reads it, `for` naming the root `payee` names; the taker's invoice is shown, made for the agreement; the power's sort is now written in draft 26 (§4.2), the cMIP in its socket DubPay's to build.
-3. **The open invoice after an ending:** a payer's client that reads Agreements shows `dissolved` before paying (H5); a Money-only client shows the invoice not settled, made for the agreement, and no more (the companion, 3.11).
-4. **The custody cMIP** (task 17) and **the routing cMIP** (task 16): as MO3 listed.
-5. **As MO3 listed:** the mandate cMIP; the split cMIP in K1; the conversion cMIP; DubPay's stand-ins and DubLaw's E, H and I against draft 15.
+1. `for` and `text` as common fields; the direction sentence for every layer; "shown" as the answer word for what rests above. All as MO4 listed.
+2. **"Counts" beside "valid":** rule 5's "counts for nothing" is not one of the core's words, though rule 15 folds rule 5 into valid (the stranger; question 5).
+3. **The MICS's own lines** on a clock and on good faith. The MOR2 research reads the MICS's good-faith line as already putting the loss on the owner where nothing is anchored; that is the MICS pass's to word without "clock".
 
 ## For Development
 
-1. **What a rail Module's rule states.** Rule 9 now asks the answer to state the amount moved and the entry reached. Development draft 12's profile gives a rule's output as "valid, invalid, pending or unknown", and its fields 11 and 13 say what a proof binds, not what the answer states (MO3's 4): where and how a rule's answer carries an amount and an entry is Development's rewrite's. Nothing in Development changed.
-2. **Tasks 16 and 17** as MO2 listed, with the two old candidate claims the next table meets.
-3. **The unit's kind,** a Text act by its id against draft 12's kind 2 (MO2's answer 13); draft 14's rule 22 held by Development rule 14.
+1. **Task 11** still reads "a proof it existed at a point on a named clock". This is listed in the ground's "Not in these passes" for Development's rewrite.
+2. **What a rail Module's rule states:** an amount and an entry, each now a condition of being a rail Module (rule 9). Development draft 12's profile and its fields 11 and 13 say neither (MO4's list, 1).
+3. **Tasks 16 and 17, and the unit's kind:** as MO4 listed.
 
 ## What waits on the codemeister
 
-1. The keys of the three statements and of the payee pointer, `for` and `text` included, the pointer's `for` among them (MO3's 8 is settled: the row stays); no key for `under`.
+1. The keys of the three statements and of the payee pointer, `for` and `text` included; no key for `under`.
 2. A6's key.
 3. Confirming tasks 16 and 17.
 4. The routing declaration's kind and the custody declaration's kind.
-5. Whether the clock's kind 1 is retired and never reused.
+5. Whether draft 14's kind 1, the anchoring declaration, is retired and never reused.
 6. The vault entry's form without its limit.
 7. Claim key 8.
 8. The form in which a rail Module's rule's answer carries the amount and the entry it reached (rule 9), where the profile's output is encoded (with Development).
@@ -89,53 +84,53 @@ Counts: the MIR gained 2 lines and lost 2 against 31cdcbf0 (`git diff --numstat`
 
 **For the MOR lead, one batch, each with the scribe's lean.**
 
-1. **Rule 9's disqualifier.** The clause "and the entry it reached" is written; the sentence after it, "a Module whose proof shows none is no rail Module", is written "shows no amount", its old meaning kept, so that the new clause did not widen it unasked. The lead's answer says "every rail Module's rule then states it". *Lean:* widen it in the lead's words: "a Module whose proof shows no amount, or no entry, is no rail Module". Not written: it makes a rail Module of fewer Modules.
-2. **Rule 5 and the answer's entry.** Rule 11's third bullet reads "the entry the rail Module's answer shows paid (rule 5) decides", but rule 5 reads `paid` against the payee's pointer, vault and routing answer and never against the Module's answer; the stranger found the cross-reference leads nowhere. *Lean:* one clause in rule 5's first condition, that the entry the rail Module's answer states (rule 9) is the one `paid` names. Not written: it changes what rule 5 checks.
-3. **Rule 7's invalid beside rule 4.** The stranger read rule 7's "is invalid" against rule 4's "invalid in an agreement's name is never Money's alone" and stopped between them, on an invoice whose `for` names a root other than its `payee`. *Lean:* no change: rule 7's invalid rests on who signed, which rule 4 lists among Money's own facts; the companion's 3.10 walks the case. If a word is wanted, "invalid on Money's own fact of who signed".
-4. **Rule 1 and two first pointers.** Rule 1's fork is "two pointers naming the same predecessor"; two version-1 pointers for one `payee` name none (draft 26's 5.7.2 says "or that both name none"). For an agreement, rule 4 already says Money decides nothing between its pointers. *Lean:* no change in rule 4's case; for an identity's two first pointers, the wording "(or both naming none)" is the lead's to give or refuse.
-5. **Rule 11's "equal footing"** beside its second bullet, where the payer's receipt decides the purpose if field 13 lacks it (the stranger's first contradiction). *Lean:* no change: the bullet is the ground's (the Money ground, "Receipt"), recorded by MO1 and MO2; equal footing is of the evidence, the bullet of the tie.
-6. **"Pointer entry" for both pots.** The receipt's definition says "money reached a pointer entry" while `paid` may name a vault entry (the stranger). *Lean:* no change: the text uses "pointer entry" for an entry of either pot (`paid`'s row; rule 4); a word for the lead if he wants one.
-7. **"Agreements, read by nothing in this MIR"** beside the citations of §5.6, 5.9.2, K1 and K3 (the stranger, as MO3's stranger). *Lean:* no change: the citations say where the answer lies, not what Money reads (MO3's 4 answered the like for `serves`).
+1. **Rule 1's fallback when both pointers name none.** Rule 1 says "a client uses the last pointer before the fork". When the fork is at version 1 there is no such pointer, so no pointer counts until the owner's rotation decides it (Identity rule 33), and rule 17's "nowhere to pay" applies (the stranger). *Lean:* no change; the case is covered by logic. Principle: "Are you creating rules for exceptions that are covered by logic?"
+2. **The definitions' fork.** The definitions still say "two acts naming the same predecessor", while rule 1 now adds "(or both naming none)". *Lean:* no change; rule 1 says it where it applies, and draft 26's 5.7.2 has the same parenthesis in its own place. Principle: "please, use my language, it was precise for a reason, to avoid falling in traps..."
+3. **Rule 11's third bullet beside rule 5's new clause.** Rule 5 now voids a receipt whose `paid` differs from the answer's entry, so the bullet "the entry the rail Module's answer shows paid (rule 5) decides" can no longer decide between two receipts that both count (the stranger). *Lean:* no change; the bullet says whose payment it is, and rule 5 now gives it its ground. Principle: "Are you creating rules for exceptions that are covered by logic?"
+4. **The invoice's `serves` row and the refund.** The row reads "Terms, or an assent (Agreements)", but the refund's `serves` names a Statement (a decision or a contest). *Lean:* no change; Money reads the act id as a fingerprint and the kind is said for the reader (MO3's 4), so nothing Money decides turns on it. If the row's words were widened, that would be a choice of words his principles do not make: **marked for the lead to hold.**
+5. **"Counts" and "valid."** Rule 5's "counts for nothing" is not one of the core's answer words, while rule 15 lists rule 5 among the rules that make a receipt valid (the stranger). *Lean:* no change in this pass; it is the MICS's, beside "shown" (For the MICS, 2). Principle: "please, use my language, it was precise for a reason, to avoid falling in traps..."
+6. **"Clock" in the companion.** Section 4's line follows draft 26's companion, 7.4; the history tables keep draft 14's names. *Lean:* the history tables stay as they are, and section 4's line follows P20's wording in the next pass. Principle: his "No such thing as a clock on MOR. There is anchoring."
 
-**For Nobody, allegedly: none.** His principles answer each question above. "Agreed. Whatever the verifier can do alone is always best." answers 1 and 2. "Are you creating rules for exceptions that are covered by logic?" answers 3, 4 and 7. "please, use my language, it was precise for a reason, to avoid falling in traps..." answers 5 and 6.
+**For Nobody, allegedly: none in this pass.** Only question 4's widening, if the lead leans to it, is one his principles do not answer.
 
 ## The check
 
-By script (kept in the scratchpad, outside the repository), on the final files; 60 of 61 lines pass, the one fail the script's own, explained.
+By script (kept in the scratchpad, outside the repository), run on the final files: 28 of 29 lines pass. The one failure is a false hit of the script's own (the companion's times of day, such as "06:03", matched its port pattern), checked by hand.
 
-1. **Every item written or listed:** **pass**: MO3's 2 and 3 found by their wording in the MIR; MO3's 1 found as written; MO3's 4 to 7 listed; rule 7's old wording gone; rule 11's "the entry the rail Module's answer shows paid" now read against rule 9's clause; P18's (i) and (ii) found in rule 4; P18's (iii) in the companion and not in the MIR; H5's five listed; the companion's section 0 has a row for each.
-2. **Every rule cited exists at the version named:** **pass**: draft 15's own 17 rules; Identity 16 (rules 4, 6, 7, 31, 33), Envelopes 12 (9, 11, 14, 15, 23), Text 11 (14), Development 12 (rules 6, 8, 9, 15; fields 5, 11, 13; tasks 6 and 7 in its table); Agreements draft 26 at bbcdb0a0 (§5.6, 5.9.2; K1, K3; K8 given to no task, "K6 and K8" among the numbers no longer given), and the companion's 5.1.2, 5.5.3, 5.6.1, 5.6.4, 5.7.1, 5.8.2, §4, §4.1, §4.2, §6. The MIR names no commit of draft 26; the companion names d631e713 only as history.
-3. **His words against the ledger, typos included:** **pass**: the MIR's 4 quotations, 3 his ("This version of agreements is not to be used bare. Big warning needs to be placed on it.", "If agreements it’s always a cMIP", "all we have are invoices and receipts, invoices can then be marked as settled or not", with "pay this"), 1 draft 26's (5.9.2's sentence, at bbcdb0a0); the script's one fail is its reading of the Purpose line's two quotations as one span, checked by hand. The companion's sections 0 to 1: 114 quoted strings; 43 his, in the ledger; 24 the lead's or the ground's; 6 the texts'; 41 not found, none his (file paths in quotation marks, section 0's quotations of the MIR and of this report, MO2's leans quoted from its own report, draft 14's section titles, the 29 November ground's two lines, H3's answer, two elisions with "...").
-4. **No "debt", "credit", "gift", "tip", "Owed", "Ended" or "Credit" in the MIR:** **pass**, 0 uses. The companion has 11 lines (76, 79, 80, 82, 83, 118, 124, 139, 153, 156, 214), each a quotation of him, a ledger entry's title, draft 14's wording, or the line saying they are no core terms. This report: this line and the next.
-5. **No `under` in the MIR:** **pass**, 0 lines. The companion has 8 lines (41, 43, 64, 86, 114, 194, 268, 282), each the record of what left.
-6. **Nothing forbidden:** **pass**. No key, signing word, address, port, access detail, URL, email, personal name or nickname (the capitalised words outside the texts' own set read by hand: section words, months, test identities, and "Mor" and "Yea" in his quoted lines); the long hex strings are this report's hashes; no line ends in a space.
-7. **Only `docs/money-redraft/` touched:** **pass**, two files changed against 31cdcbf0 before this report, three with it.
+1. **Every item written, already written or stopped:** **pass**. MO4's 1, 2 and 4 are found in the MIR by their wording. MO4's 3 is found twice in the companion, and rule 7 is unchanged. MO4's 5 to 7 are listed. Rule 9's "and the entry it reached" was already written. The kinds line is found. Scenario 3.12, the three lines of section 1, the stolen key in section 4, and the rule map's sentence (2.4) are all found. Stopped: 0.
+2. **"Clock" absent from the MIR:** **pass**, 0 matches, case ignored.
+3. **Every rule cited exists at the version named:** **pass**. Draft 15's own 17 rules. Identity 16, rules 4, 6, 7, 31 and 33. Envelopes 12, rules 9, 11, 14, 15 and 23. Text 11, rule 14. Development 12, rules 6, 8, 9 and 15, and task 11, Anchoring, which the companion now names. Agreements draft 26 at d6bc1337 (sha256 976f7ffd… verified): §5.6, 5.9.2 with its quoted sentence, K1, K3, and K8 among "K6 and K8"; the companion's 5.1.2, 5.5.3, 5.6.1, 5.6.4 and §4.2.
+4. **His words against the ledger, typos included:** **pass**. The MIR's three lines of his and "pay this"; the companion's new quotations of his ("No such thing as a clock on MOR. There is anchoring.", "I’d remove all mention of clock, where needed refer to anchored via the module or something similar", "Protect the unknown parties", "simple rulebook becomes complicated if cMIP ends up in it. it's all so simple... ingrdients for cMIPs that is it"); and this report's wish and warning. Each is found word for word in `docs/decisions.md` on main. The lead's answers ("Widen, as leaned", and the rest) are found in his notes.
+5. **No "debt", "credit", "gift", "tip", "Owed", "Ended" or "Credit" as a core term:** **pass**. The MIR has 0 uses. The companion's uses are at lines 95, 98, 99, 101, 102, 140, 146, 161, 175, 178 and 236; each is a quotation of him, a ledger entry's title, draft 14's wording, or the line saying they are no core terms. The new text adds none: the refund scenario says "answers nothing", not the ledger note's word for it.
+6. **No `under` in the MIR:** **pass**, 0 uses as a field. The word "under" appears as prose in lines 30, 92, 186, 270, 279 and 284 ("under a cMIP", "under the source").
+7. **Nothing forbidden:** **pass**. No key, signing word, address, port, access detail, URL, email, personal name or nickname. The only long hex strings are this report's hashes. No line ends in a space.
+8. **Only `docs/money-redraft/` touched:** **pass**. Two files changed against dd767d96 before this report, three with it.
 
 **The standing check**, against his "please, use my language, it was precise for a reason, to avoid falling in traps..." and "core speaks core". Read: every bold term, field name and answer word of the MIR.
 
-- **His words, now core terms:** invoice, receipt, invoice end, settled, not settled, "pay this", agreement only ("made for an agreement"). "Shown" for what rests above is the lead's word in his "direction of the relationship".
+- **His words, now core terms:** invoice, receipt, invoice end, settled, not settled, "pay this", agreement only ("made for an agreement").
 - **The core's:** valid, invalid, pending, unknown, shown, as shown, fork, pointer, flow, vault, rail, rail Module, unit, amount, task, cMIP, declaration.
-- **Human words left as core terms, listed (16, as MO3 left them; none added by this pass, "reached" in rule 9 being a verb of the sentence and no term):** *payee*, *payer*; *receiver*; *refund route* and "money owed back"; *closes* and *closed*; *custody*; the fields `serves`, `answers`, `paid`, `to`; *made for* and *acts for*; *the agreement's own*; *on its side*.
+- **Human words left as core terms, listed (16, as MO4 left them; none added by this pass):** *payee*, *payer*; *receiver*; *refund route* and "money owed back"; *closes* and *closed*; *custody*; the fields `serves`, `answers`, `paid`, `to`; *made for* and *acts for*; *the agreement's own*; *on its side*. "The anchoring declaration" is the lead's name for draft 14's kind, history only, and no term of draft 15. "Counts" is listed beside them as a word no definition gives (question 5).
 
-**The stranger** (a fresh Fable 5.1 subagent given the MIR alone, in a directory of its own, and the two cases):
+**The stranger** (a fresh Opus 5.5 subagent given the MIR alone, in a directory of its own, and the two cases):
 
-1. *A rail Module's answer that states an amount but no entry, under rules 9 and 11:* the Module is still a rail Module, rule 9's disqualifier covering the amount only; a receipt whose `paid` passes rule 5 is valid by rules 5, 9 and 11, no rule tying the Module's answer to `paid` but field 13 and rule 11's third bullet; where two receipts of the payment disagree in payee and field 13 lacks it, "the deciding fact the rule points at is absent", the "(rule 5)" cross-reference leads nowhere, and the text is silent, handing nothing to another layer. Questions 1 and 2.
-2. *An invoice whose `for` names a root other than its `payee`:* a Money act (both fields hold roots); strictly by rule 7, invalid, the signer being neither its `payee` nor so acting; but it stopped between rule 7's invalid and rule 4's shown, the text neither forbidding the mismatch in the invoice's `for` row (the pointer's row has "the same root `payee` names") nor saying which governs. Walked in the companion's 3.10 as the second variant: invalid, on Money's own fact of who signed. Question 3.
+1. *A receipt whose `paid` names an entry other than the one the rail Module's answer states:* it counts for nothing (rule 5's first condition, now; "whatever its rail's proof shows"). It cannot settle the invoice it answers (rule 15 needs rule 5). An invoice end that names it closes the invoice, not settled (rule 14). The text stops at two points. It does not say whether the receipt is invalid or only counts for nothing, since no core word names the second. It also does not say how a corrected receipt of the same payment sits beside it under "one payment, one count".
+2. *An identity's two first pointers, neither naming a predecessor:* a fork (rule 1, now). The client shows the fork to the owner but cannot use "the last pointer before the fork", because none exists. Neither pointer counts, so a receipt to either fails rule 5, and the owner's later rotation decides (Identity rule 33). The text stops there. It does not say that rule 17's "nowhere to pay" then applies, or how a rotation bears on a payment made before it. Questions 1 and 2.
 
-**Its five sentences understood least:** rule 5's "only what the sentence before does not reach" (MO2's 4, the lead's wording; left, as MO3); rule 11's "the entry the rail Module's answer shows paid (rule 5) decides" (question 2); rule 16's refund route standing in for a pointer (MO3's 7, answered "leave it"); rule 7's "is not invalid for its signer", the signer never named (question 3); rule 4's "answers shown for the rest".
+**Its five sentences understood least:** rule 5's "only what the sentence before does not reach" (MO2's 4, as before); rule 1's rotation that "keeps one side" (Identity's); rule 16's refund route standing in for a pointer (MO3's 7, answered "leave it"); rule 11's third bullet, now redundant beside rule 5 (question 3); rule 14's invoice as a "predecessor" in `closes`.
 
-**Its contradictions:** rule 11's equal footing against the payer's receipt deciding the purpose (question 5); rule 7's invalid against rule 4's (question 3); "a pointer entry" against `paid` naming a vault entry (question 6); "read by nothing in this MIR" against the citations of Agreements (question 7).
+**Its contradictions:** counts against valid (question 5); the refund route against `paid`'s two forms (MO3's 7); rule 5's good-faith sentence read as sufficient against its three conditions (MO2's 3 and 4); "read by nothing in this MIR" against `serves` (MO4's 7); rule 3's bytes the payer sees against a verifier that may not hold them; rule 1's fallback with no pointer before the fork (question 1). None needed no choice, so nothing in the MIR changed after the stranger's read.
 
 ## The counts
 
-- **Items:** 10 of the ground's: MO3's seven (2 written, 1 kept as written, 4 no change); P18's three (2 already written, 1 recorded as a stated cost in the companion); H5's five (none needed by a line); (d) one reference brought to bbcdb0a0, no rule number moved. 0 left unwritten; 0 wordings in the MIR after the stranger's read.
-- **Commits:** 3 before this report.
-- **Lists:** Agreements 6, the header 5, the MICS 4, the Dubsar Suite 5, Development 3, the codemeister 8.
-- **Questions:** 7 for the MOR lead; 0 for him.
+- **Items:** 12 rows of the ground's five. Written: 8 (MO4's 1, 2, 3 and 4; items 2, 3, 4 and 5). Already written: 1 (rule 9's "and the entry it reached"; MO4's 3's second variant also already MO4's). No change, listed: 3 (MO4's 5 to 7). Stopped: 0.
+- **Commits:** 2 before this report (c15866c0, the MIR; 596a04b1, the companion). Stage 3 changed no file; its results are in this report.
+- **Lists:** Agreements 6, the header 4, the MICS 3, Development 3, the codemeister 8.
+- **Questions:** 6 for the MOR lead, one of them (4) marked for him to hold; 0 for Nobody, allegedly.
 
 ## The hashes
 
 Of `docs/money-redraft/MIR-money-draft-15.md`, computed last, after every other edit of it:
 
-- **E2's tagged hash**, by the core library's `Spec::mir_file_hash`, run from a scratch crate on the file as MO1 to MO3 computed it (the same binary gives 31cdcbf0's draft 15 `966bb1feaee728433e265873ef77fd03e73e371f2a370ba96249cb572af6acb7` and draft 14 `ba4b3d32832f73a541bccd8a2fe387d95837ecbf2079155f70b715123faa6a2c`, as they found): `8cadef8b40808e39b9d118c6ca78e298c8b7ef7a0c5cb8fe50ef4cac771b3b79`.
-- **The plain sha256**, by `sha256sum MIR-money-draft-15.md`: `e17d360ac7058e8ac416286a9f4663b24df8da9ebbf323b9ba5285970abe8446`.
+- **E2's tagged hash**, by the core library's `Spec::mir_file_hash`, run from a scratch crate on the file as MO1 to MO4 computed it. The same binary gives dd767d96's draft 15 `8cadef8b40808e39b9d118c6ca78e298c8b7ef7a0c5cb8fe50ef4cac771b3b79` and draft 14 `ba4b3d32832f73a541bccd8a2fe387d95837ecbf2079155f70b715123faa6a2c`, as MO4 found. This file's: `f24ee892a8e15fcb87317358d0921981a930a7746cb428efb8717bb807d47a0c`.
+- **The plain sha256**, by `sha256sum MIR-money-draft-15.md`: `e144c8d89089738fb96fa5f83c6a2b0afc44c5ec1375d22feb561b8337cabd70`.
