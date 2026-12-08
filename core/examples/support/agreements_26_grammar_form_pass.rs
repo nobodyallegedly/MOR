@@ -36,12 +36,17 @@ pub mod newcases;
 const D541_DEF: &str = "draft 26, 5.4.1: \"Where they carry no `completion`, they are complete when there is an assent to them in the name of every party they name as a signer, the Terms act itself being its signer's (§4.3), and a party named as an agreement is not counted; the answer names the default, with the words \"by default\"\"";
 const D541_LACK: &str = "draft 26, 5.4.1: \"where one is lacking, the Terms are **not shown** as complete, naming the default in the same way, and never **not valid**: the missing assent may exist.\"";
 const D541_K2: &str = "draft 26, 5.4.1: \"Terms are **complete** when the assents their `completion` socket requires are present: the check made under its cMIP (task K2) answers valid, naming it (§3.6).\"";
-const D36_DEFAULT: &str = "draft 26, §3.6, *A task's output*: \"A verifier answers it **valid** or **not valid**, naming that cMIP, or, where the socket is empty, the default these grammar rules give it, with the words \"by default\", and the ground the check gives\"";
+/// §3.6's sentence as P19 left it, kept only in the two cases that ask whether
+/// an obligation is met (lines 66 and 67): P20 answers those **met** or
+/// **not met**, a move the re-signing on P20 does not make (marked for the
+/// codemeister in the case's `p20`).
+const D36_DEFAULT_P19: &str = "draft 26, §3.6, *A task's output*: \"A verifier answers it **valid** or **not valid**, naming that cMIP, or, where the socket is empty, the default these grammar rules give it, with the words \"by default\", and the ground the check gives\"";
+const D36_DEFAULT: &str = "draft 26, §3.6, *A task's output*: \"A verifier answers it ... **valid** or **not valid** for every other check under a socket, naming that cMIP, or, where the socket is empty, the default these grammar rules give it, with the words \"by default\", and the ground the check gives\"";
 const D36_ASSHOWN: &str = "draft 26, §3.6, *A task's output*: \"Where the check rests on the acts held, its answer is given **as shown**.\"";
 const D36_LACK: &str = "draft 26, §3.6, *A task's output*: \"Where it lacks the cMIP, the answer is **unchecked**.\"";
 const D36_UNCH: &str = "draft 26, §3.6: \"**Unchecked**: the verifier lacks something it needs to apply a grammar rule: a cMIP the Terms name, an act named in a field that it does not hold, or the answer of a keeper the Terms name, which cannot be reached.\"";
 const D36_KEEPERS: &str = "draft 26, §3.6: \"**as shown** (meaning: as far as the acts this verifier holds show), naming how many keepers the answer rests on, and which\"";
-const D36_PERANCH: &str = "draft 26, §3.6: \"or **per anchoring**, with the anchoring named (§5.8), written **per clock** where it is the clock the Terms name.\"";
+const D36_PERANCH: &str = "draft 26, §3.6: \"or **per anchoring**, with the anchoring named (§5.8), written **as anchored** where it is the anchoring the Terms name.\"";
 const D36_INVALID: &str = "draft 26, §3.6: \"An invalid act counts for nothing, for anything: no answer of these grammar rules rests on it, and no act counts through it.\"";
 const D43_FIRST: &str = "draft 26, §4.3, **An author's first act**: \"The act that publishes Terms is its signer's assent to them: it is the assent counted in that signer's name, and the signer does not assent to them again.\"";
 const D531_FIRST: &str = "draft 26, 5.3.1: \"The signer of a Terms act is its first author, whether or not `authors` names them\"";
@@ -71,8 +76,8 @@ const D583_UNREACH: &str = "draft 26, 5.8.3: \"Where a keeper whose answer an ac
 const D583_K9: &str = "draft 26, 5.8.3: \"Where the Terms name several keepers, at how many of them an act must be is said by the cMIP the same Terms name beside them (task K9): a count or a set of the keepers named, never an order.\"";
 const D581: &str = "draft 26, 5.8.1: \"A keeper gives no order and vouches for nothing: every verifier checks each act for itself, and knots order acts (§5.13).\"";
 const D585_READER: &str = "draft 26, 5.8.5: \"A keeper or an anchoring of the reader's own choosing, or one named only by a rule the parties never signed, gives an answer only as that reader's, named so, and never the Terms' own.\"";
-const D585_PROV: &str = "draft 26, 5.8.5: \"**Provisional until anchored.** Terms that state a clock are provisional until their anchoring to it is shown\"";
-const D585_CLOCK: &str = "draft 26, 5.8.5: \"The clock the Terms name is the one every reader uses for that agreement's answers in time, whether a party to it or not, except for a filling (below), qualified **per clock**\"";
+const D585_PROV: &str = "draft 26, 5.8.5: \"**Provisional until anchored.** Terms that state an anchoring are provisional until their anchoring to it is shown\"";
+const D585_ANCH: &str = "draft 26, 5.8.5: \"The anchoring the Terms name is the one every reader uses for that agreement's answers in time, whether a party to it or not, except for a filling (below), qualified **as anchored**\"";
 const D5102_FILL: &str = "draft 26, 5.10.2: \"A spot is filled, by a signer, when its K5 cMIP, applied to the acts held, names that signer on the strength of a **proof**: the acts that cMIP reads to name them; the check is answered **valid**, naming that cMIP (§3.6).\"";
 const D5102_ROLE: &str = "draft 26, 5.10.2: \"an assent that fills a spot names the role's position in `role` (§4.3)\"";
 const D5102_NEW: &str = "draft 26, 5.10.2: \"Whether a spot still takes new identities is its cMIP's, by the spot's conditions; a dissolved agreement's spots take none.\"";
@@ -80,7 +85,7 @@ const D5106_UNREACH: &str = "draft 26, 5.10.6: \"Where a keeper the agreement na
 const D5107_POWER: &str = "draft 26, 5.10.7: \"An assent that fills an unknown party's spot gives no power: a power the Terms carry is given by their known parties and counts only in their names.\"";
 const D553_MET: &str = "draft 26, 5.5.3: \"Obligations under it are met or not met, as the body's cMIP answers (task K1).\"";
 const D553_UNCH: &str = "draft 26, 5.5.3: \"Without that cMIP, whether an obligation is met is **unchecked**;\"";
-const D6_K1: &str = "draft 26, §6, K1: \"among them, for each obligation, met or not met, with its ground, on the clock its Terms name (5.5.3, 5.10.6)\"";
+const D6_K1: &str = "draft 26, §6, K1: \"among them, for each obligation, met or not met, with its ground, as anchored to the anchoring its Terms name (5.5.3, 5.10.6)\"";
 
 const R_LEAD_7: &str = "the MOR lead's answer 7 of 30 November, to check (docs/lead/notes/2026-11-30-answers-impact-sheet.md): \"As leaned: \"valid, by default\", naming the default.\"";
 const R_LEAD_8: &str = "the MOR lead's answer 8 of 30 November, to check: \"As leaned: \"shown\" (cancelled), its reason rewritten.\"";
@@ -310,12 +315,12 @@ pub fn mark(i: usize) -> Option<Fp> {
             .decides(if i == 147 { &[D582, D583_EMPTY, D541_DEF, D585_READER] } else { &[D582, D583_EMPTY, D541_DEF, D581] }).reading(&[R_FETCH, R_LEAD_7]),
         156 | 157 => rr("draft 26, §6, K1", "among them, for each obligation, met or not met, with its ground, on the clock its Terms name (5.5.3, 5.10.6)", "\"still applies\" becomes K1's \"met or not met\", answered valid or not valid, per clock; the keeper's records leave")
             .ask("obligation_met").new(if i == 156 {
-                na("valid", "5.5.3", "per clock", "the K1 stub of v1's body answers that the obligation toward C is met, on clock T, from the anchorings of v1 and of her assent (the stand-in clock's table)").cmip("K1")
+                na("valid", "5.5.3", "as anchored", "the K1 stub of v1's body answers that the obligation toward C is met, as anchored to anchoring T, from the anchorings of v1 and of her assent (the stand-in anchoring's table)").cmip("K1")
             } else {
-                na("not valid", "5.5.3", "per clock", "the K1 stub of v1's body answers that the obligation toward C is not met, on clock T: an open obligation not met, so the agreement cannot be dissolved (5.5.3)").cmip("K1")
+                na("not valid", "5.5.3", "as anchored", "the K1 stub of v1's body answers that the obligation toward C is not met, as anchored to anchoring T: an open obligation not met, so the agreement cannot be dissolved (5.5.3)").cmip("K1")
             })
-            .decides(&[D553_MET, D6_K1, D585_CLOCK, D585_PROV, D36_DEFAULT])
-            .reading(&[R_FETCH, "the clock's table is a stand-in (layers.clocks): an anchoring of v1 to clock T is added to it, so v1 is not provisional (5.8.5); a question in the build log"]),
+            .decides(&[D553_MET, D6_K1, D585_ANCH, D585_PROV, D36_DEFAULT_P19])
+            .reading(&[R_FETCH, "the anchoring's table is a stand-in (layers.anchorings): an anchoring of v1 to anchoring T is added to it, so v1 is not provisional (5.8.5); a question in the build log"]),
         158 => rr("draft 26, 5.5.3", "Without that cMIP, whether an obligation is met is **unchecked**;", "unchecked stands for an obligation (5.5.3); the rule named changes")
             .ask("obligation_met").new(na("unchecked", "5.5.3", "none", "the cMIP that reads v1's words (task K1) is not held: whether the obligation toward C is met is unchecked")).decides(&[D553_UNCH, D36_LACK]).reading(&[R_FETCH]),
         160 => rr("draft 26, 5.7.2", "Two acts by one signer within one agreement that name the same `previous` (or that both name none) are a fork (§3.3).", "no records; B's two notes fork his line, and the completion (A's and B's assents) stands: \"valid, by default\"")
@@ -517,12 +522,26 @@ pub fn apply(old: Vec<J>, stories: HashMap<usize, J>, draft: &str) -> Vec<J> {
         }
         let mut seen = vec![];
         decides.retain(|d| if seen.contains(d) { false } else { seen.push(d.clone()); true });
+        // Lines 66 and 67 ask whether an obligation is met: draft 26 as P20
+        // left it answers that **met** or **not met** (§3.6), a move beyond
+        // the three the re-signing on P20 expects. Their answer stays as it
+        // was, with §3.6's sentence as P19 left it, and they are marked.
+        let p20_marked = i == 156 || i == 157;
         for d in &decides {
-            if d.starts_with("draft 26") {
+            if d.starts_with("draft 26") && !(p20_marked && d == D36_DEFAULT_P19) {
                 assert!(stands(d, draft), "case {i}: not found in draft 26: {d}");
             }
         }
         m.insert("decides".into(), json!(decides));
+        if p20_marked {
+            m.insert("for_the_codemeister".into(), json!({
+                "on": "the re-signing on P20 (draft 26 at 6c4d9125)",
+                "found": "draft 26, §3.6, *A task's output*, now: \"A verifier answers it **met** or **not met** where it asks whether an obligation is met, as it answers **dissolved** or **not dissolved** of the agreement, and **valid** or **not valid** for every other check under a socket\"",
+                "kept": "the answer's word as P19 left it (valid or not valid), with §3.6's sentence as P19 left it in `decides`, not found word for word at 6c4d9125; only the qualifier moved, per clock to as anchored",
+                "would_be": if i == 156 { "met, 5.5.3, as anchored, the K1 stub named" } else { "not met, 5.5.3, as anchored, the K1 stub named" },
+                "why_not_made": "a move beyond the three the re-signing expects (the MOR lead, 8 December): listed under \"moved otherwise\", not accepted, for the codemeister"
+            }));
+        }
         m.insert("quoted_before".into(), json!({ "about": "quotations of draft 26 at b58e417 that this case carried when written, no longer found word for word in draft 26 at df056f6d: a record, not what decides it", "quotes": before }));
         let mut reading: Vec<J> = m["reading"].as_array().unwrap().clone();
         for r in f.reading {

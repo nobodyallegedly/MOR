@@ -1,5 +1,5 @@
 {
-  "about": "Reference payloads, for comparing a stranger's encoder with this one: each payload's deterministic CBOR bytes, before signing, without the act around it, and their plain SHA-256; with the answer of a checker of encoding 3 (at d6bc1337) handed the act that carries it alone, signed by `signed_by`, under draft 26's spec hash. X1, X2 (twice), X3, X6 and X8 are stage one's, kept; X4, X5, X6 (an author's assent) and X7 are retired (retired/reference-26-retired.json). Y1 to Y9: the codemeister's examples of 30 November. Z1 to Z7: the codemeister's examples after P18 and P19 (2 December), Z5 to Z7 written on Y5 as he corrected them. Every fingerprint is the SHA-256 of the ASCII label given. TEST DATA.",
+  "about": "Reference payloads, for comparing a stranger's encoder with this one: each payload's deterministic CBOR bytes, before signing, without the act around it, and their plain SHA-256; with the answer of a checker of encoding 3 (at 6c4d9125) handed the act that carries it alone, signed by `signed_by`, under draft 26's spec hash. X1, X2 (twice), X3, X6 and X8 are stage one's, kept; X4, X5, X6 (an author's assent) and X7 are retired (retired/reference-26-retired.json). Y1 to Y9: the codemeister's examples of 30 November. Z1 to Z7: the codemeister's examples after P18 and P19 (2 December), Z5 to Z7 written on Y5 as he corrected them. Every fingerprint is the SHA-256 of the ASCII label given. TEST DATA.",
   "labels": [
     {
       "label": "test:ana",
@@ -26,8 +26,8 @@
       "sha256": "92ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a"
     },
     {
-      "label": "test:clock-1",
-      "sha256": "29a0ee8ffc8db695aee7a634619729b862e9167a033b9b6d124f6b73307d5407"
+      "label": "test:anchoring-1",
+      "sha256": "3435fa8e41924638bf3ebf73b1e88aa19000860e99170239fd1dc6b90452a930"
     },
     {
       "label": "test:terms-v1",
@@ -131,7 +131,7 @@
       "type": 0
     },
     {
-      "about": "as X1, with a clock, test:clock-1 (key 9, 32 bytes)",
+      "about": "as X1, with an anchoring, test:anchoring-1 (key 9, 32 bytes)",
       "answer_alone": {
         "decides": [],
         "rule": null,
@@ -142,8 +142,8 @@
         "the one socket is the body's (key 4: [words, [cmip, null]]), as stage one read X1; written again unchanged",
         "kept (sheet 6.4)"
       ],
-      "payload": "a60281820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13203810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e50723558258208959f782a237b24f0c2318e271ee459c897491c383a898ac43b3283efff143dbf608815820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea09582029a0ee8ffc8db695aee7a634619729b862e9167a033b9b6d124f6b73307d54071380",
-      "payload_sha256": "e58568c2cf66499dbe8bc2389aa8f63dbef587dce5310401be5899811c15ad7f",
+      "payload": "a60281820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13203810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e50723558258208959f782a237b24f0c2318e271ee459c897491c383a898ac43b3283efff143dbf608815820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea0958203435fa8e41924638bf3ebf73b1e88aa19000860e99170239fd1dc6b90452a9301380",
+      "payload_sha256": "23ad7b764f3ffbd74da7d7ef0087a952857c800316ac9ad070d1f3442f8cf2ce",
       "signed_by": "test:ana",
       "type": 0
     },
@@ -378,8 +378,8 @@
       "notes": [
         "SPEC_DRAFT_26 is not a test label: it is E2's value at d6bc1337, given in `spec` of valid.json"
       ],
-      "payload": "a70282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df607818282582007d1fb0455d1fbe307d153f9c8d612cbd7caf584fcd959a72183faa1348f145607825820701da6721abb4f94db30d94d83b298cab1d62d1ff15b91053b70cdbf951a8da0f60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
-      "payload_sha256": "2380aa23abce4a92379802268a5828fd224818c7b05a434fb2b7c0c8f4a16c7f",
+      "payload": "a70282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df60781828258207ddb3b1111b6beb6fc3ecc0c54a0ac291d7b7aa836670f67eb318d4cb5eb879a07825820701da6721abb4f94db30d94d83b298cab1d62d1ff15b91053b70cdbf951a8da0f60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "payload_sha256": "900a9855aee3566c06672fd3027782b3166cacb5c8ad3bbb6318f228c223f68d",
       "signed_by": "test:ana",
       "type": 0
     },

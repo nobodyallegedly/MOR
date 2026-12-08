@@ -6,7 +6,7 @@
 //!
 //! Stand-ins, each labelled so in the case (part B, section 10.2): a
 //! keeper's fetch answer (holds, does not hold, cannot be reached), written
-//! as the keepers' table; an anchoring to a clock (`layers.clocks`, its
+//! as the keepers' table; an act's anchoring (`layers.anchorings`, its
 //! `anchorings`); the stubs K1, K4, K5, K7 and K9 (`grammar.json`, `stubs`);
 //! K1's payment-side stand-in in its parameters (§3.1); a table of what a
 //! cMIP declares it needs (5.8.4), and an identity's key change (5.2.5), in
@@ -20,7 +20,7 @@ const Q552E_DEF: &str = "draft 26, 5.5.2(e): \"Where Terms name no ending condit
 const Q552E_ANS: &str = "draft 26, 5.5.2(e): \"A verifier answers **valid**, naming the default as what it was checked under, with the words \"by default\", where an act in the name of each of them is held; where one is lacking it answers **not shown**, naming the default in the same way, and never **not valid**: the missing act may exist.\"";
 const Q552E_K7: &str = "draft 26, 5.5.2(e): \"These grammar rules name no Statement kind that would dissolve an agreement: a kind that does is a K7 cMIP's, and an agreement dissolved without a new agreement is dissolved by a Statement of such a kind.\"";
 const Q552G: &str = "draft 26, 5.5.2(g): \"Where the verifier lacks the cMIP, whether the ending condition is met is **unchecked** (§3.6), and so is every answer that rests on it.\"";
-const Q36_ANSWERS: &str = "draft 26, §3.6, **Answers**: \"a verifier's answer is one of: **shown**, **not shown**, **unchecked**, **invalid**, **valid** or **not valid** (below); **fork** (of competing acts) (§3.3); and, of an agreement, dissolved or not dissolved (§3.3), where 5.5.3 gives it.\"";
+const Q36_ANSWERS: &str = "draft 26, §3.6, **Answers**: \"a verifier's answer is one of: **shown**, **not shown**, **unchecked**, **invalid**, **valid** or **not valid** (below); **fork** (of competing acts) (§3.3); and, of an agreement, dissolved or not dissolved (§3.3), where 5.5.3 gives it, and of an obligation, met or not met (5.5.3).\"";
 const Q553_DISS: &str = "draft 26, 5.5.3: \"It is dissolved once its ending condition answers valid (5.5.2) and no open obligation under it is not met.\"";
 const Q553_NOTMET: &str = "draft 26, 5.5.3: \"where K1 answers not met, a verifier answers **not dissolved**, with the reason \"an open obligation is not met\".\"";
 const Q553_NOPART: &str = "draft 26, 5.5.3: \"where it gives no part about obligations, a verifier answers **not shown** for the dissolution, with the reason that the body gives no such part;\"";
@@ -34,14 +34,14 @@ const Q552A_ALONE: &str = "draft 26, 5.5.2(a): \"Each closing pointer is one att
 const Q555_FIRST: &str = "draft 26, 5.5.5: \"whichever can be proven to be first, respecting all signatures and conditions, is the official one; the later dissolves nothing\"";
 const Q555_KNOTS: &str = "draft 26, 5.5.5: \"Where they name none, knots alone order them (§5.13): the later is shown after the earlier where, counting only its signatures not shown after the earlier's acts, it does not meet the ending condition.\"";
 const Q555_FORK: &str = "draft 26, 5.5.5: \"Where neither is proven first, the two are a fork (§5.12): neither dissolves the agreement until the fork is resolved (5.12.4, 5.12.5).\"";
-const Q555_CLOCK: &str = "draft 26, 5.5.5: \"Where the Terms name a clock, an act that would dissolve the agreement counts only once anchored to that clock, and the clock orders two such acts: they are no fork (5.8.5).\"";
+const Q555_ANCH: &str = "draft 26, 5.5.5: \"Where the Terms name an anchoring, an act that would dissolve the agreement counts only once anchored to it, and the anchoring orders two such acts: they are no fork (5.8.5).\"";
 const Q555_UNCH: &str = "draft 26, 5.5.5: \"Where the acts that could show the order need an act named in a field of an act held, and the verifier does not hold it, the order is **unchecked** (5.13.3).\"";
 const Q561C: &str = "draft 26, 5.6.1: \"the act would dissolve an agreement of which they are a known party (§3.2), meeting its ending condition (5.5.2): it counts in their name as that, as that agreement's ending condition says, and as nothing else in the act: Terms that carry a closing pointer count only in their own signers' names (5.5.4).\"";
 const Q561C_UNKNOWN: &str = "draft 26, 5.6.1: \"No such act counts in an unknown party's name (5.10.6).\"";
 const Q572_KEEP: &str = "draft 26, 5.7.2: \"Where the Terms name keepers, an act that is not at the stated where is no act of the agreement and no tip: it makes no fork (5.8.2)\"";
 const Q585_NOT: &str = "draft 26, 5.8.5: \"until then, a verifier answers **not shown** for them as anchored, with the reason \"not yet anchored\", and nothing counts under them\"";
-const Q585_NAMES: &str = "draft 26, 5.8.5: \"**An act that names a clock is anchored to it.**\"";
-const Q585_PLACE: &str = "draft 26, 5.8.5: \"An act's place against a time is shown only by its own anchoring to the clock; an act not anchored is not shown as before or after a time.\"";
+const Q585_NAMES: &str = "draft 26, 5.8.5: \"**An act that names an anchoring is anchored to it.**\"";
+const Q585_PLACE: &str = "draft 26, 5.8.5: \"An act's place against a time is shown only by its own anchoring to it; an act not anchored is not shown as before or after a time.\"";
 const Q592: &str = "draft 26, 5.9.2: \"Terms MAY carry, in `amount`, the price, in Money's own terms: a value in Money's value form, in its unit, named by fingerprint (Money, §2).\"";
 const Q592_ONCE: &str = "draft 26, 5.9.2: \"It is held once, in the Terms\"";
 const Q31_STANDIN: &str = "draft 26, §3.1, **Task**: \"One exception, until Money's socket for payments is written: K1's parameters may name a payment-side cMIP, labelled as a stand-in.\"";
@@ -53,12 +53,12 @@ const Q5123_NOORDER: &str = "draft 26, 5.12.3: \"where nothing shows that, the a
 const Q5124_TWO: &str = "draft 26, 5.12.4: \"For two attempts to dissolve, it is made within the agreement under a power to resolve its Terms give (5.12.5), its `for` naming the agreement by its root (5.1.2); with no such power, the fork stands.\"";
 const Q5126: &str = "draft 26, 5.12.6: \"An act signed by someone who signed none of the acts of a branch whose tip is set aside, and that rests on an act of that branch (it names it, in `terms`, `for` or `relies_on`, or was made within or for an agreement of that branch), stands\"";
 const Q5126_SHOW: &str = "draft 26, 5.12.6: \"A verifier MUST show that act, and every answer resting on it, as **relied on, set aside**.\"";
-const Q5141_COUNTS: &str = "draft 26, 5.14.1: \"A contest counts, as an act of the agreement that cMIPs read, only where the one in whose name it is made, its signer or the agreement its `for` names (5.6.1(b)), is a known party of the agreement (§3.2), or holds a filling of one of its spots that the spot's cMIP answers **valid** (K5, its proof named, §5.10); without that cMIP, whether it counts is **unchecked**.\"";
+const Q5141_COUNTS: &str = "draft 26, 5.14.1: \"A contest counts, as an act of the agreement that cMIPs read, only where the one in whose name it is made, its signer or the agreement its `for` names (5.1.2, 5.6.1(b)), is a known party of the agreement (§3.2), or holds a filling of one of its spots that the spot's cMIP answers **valid** (K5, its proof named, §5.10); without that cMIP, whether it counts is **unchecked**.\"";
 const Q5141_ELSE: &str = "draft 26, 5.14.1: \"A contest by anyone else is shown as its signer's act, and a verifier answers **not shown** for it as an act of the agreement, naming 5.14.1.\"";
 const Q5141_EITHER: &str = "draft 26, 5.14.1: \"its `terms` names that agreement's Terms, whether the agreement is dissolved or not, and it is shown either way.\"";
 const Q524: &str = "draft 26, 5.2.4: \"An act whose fields reach no text is **invalid**; one whose route runs through an act the verifier does not hold is **unchecked** (§3.6).\"";
 const Q525_KEY: &str = "draft 26, 5.2.5: \"Where that act is disowned by its signer's key change (Identity, rule 34), the Terms stand, and they are **unchecked** as to their words.\"";
-const Q584: &str = "draft 26, 5.8.4: \"Terms that do not supply what a cMIP they name, in any socket, declares it needs (a clock, a keeper) are **invalid** (§4.4, case 7).\"";
+const Q584: &str = "draft 26, 5.8.4: \"Terms that do not supply what a cMIP they name, in any socket, declares it needs (an anchoring, a keeper) are **invalid** (§4.4, case 7).\"";
 const Q584_READ: &str = "draft 26, 5.8.4: \"A cMIP declares what it needs in its own published text, in the form Development gives (§2, §7), and a verifier reads it from that act; where the verifier lacks the cMIP, this rule is **unchecked** for it.\"";
 const Q583_LACK: &str = "draft 26, 5.8.3: \"Where the verifier lacks the cMIP, the answer is **unchecked** (§3.6).\"";
 const Q5124_RES: &str = "draft 26, 5.12.4: \"A resolve that resolves is answered **shown**, naming this rule, for what it does; one made under a power to resolve is also answered **valid** for that power's check (5.12.5).\"";
@@ -66,7 +66,7 @@ const E24: &str = "encoding 3, E24: \"Statements whose payloads have the same by
 
 const D_FORK_TWO: &str = "draft 26, §3.3, **Fork**: \"two competing attempts to dissolve one agreement, each respecting all signatures and conditions, neither proven first (5.5.5)\"";
 const D_CASE9: &str = "draft 26, §4.4, case 9: \"under 5.2.4: a Statement whose route reaches no text.\"";
-const R_CLOCK: &str = "the anchoring to clock T is a stand-in (layers.clocks, `anchorings`: the point each act is anchored at), labelled so, until the clock's layer gives its form (draft 26, §7, \"How an act is anchored to a clock\")";
+const R_ANCH: &str = "the anchoring T is a stand-in (layers.anchorings, its `anchorings`: the point each act is anchored at), labelled so, until the anchoring task gives its form (draft 26, §7, \"How an act is anchored\"; Development, task 11)";
 const R_K7D: &str = "a kind that would dissolve the agreement is the K7 stub's (`K7 dissolve`), test data: draft 26 names no such kind";
 const R_NEEDS: &str = "what a cMIP declares it needs is a stand-in table (layers.stand_ins, `declared needs`), labelled so, until Development gives its form (draft 26, §7)";
 
@@ -74,9 +74,9 @@ const D4_OPENING: &str = "draft 26, §4: \"An act of another layer, of a type a 
 const D42_PAIR_FOR: &str = "draft 26, §4.2, `powers`: \"A power whose sort is another layer's act type is for every act of that type made for this agreement (§4, its opening; 5.1.2, 5.6.1(b)).\"";
 const D561B_TYPE: &str = "draft 26, 5.6.1: \"the act's `for` names an agreement whose Terms carry their own assent, counted in their name, as a known party of them (5.1.2); those Terms were complete (5.4.1) and not dissolved when the act was made, as 5.6.4 places it (§5.5); they give a power for acts of this kind, or of this type (§4.2); and the cMIP in that power's socket (K3), applied to the acts held, answers valid\"";
 const D561B_NOPOWER: &str = "draft 26, 5.6.1: \"An act of another layer made for an agreement whose Terms give no power for an act of its type counts in no name: the answer is **not valid**, naming the Terms as what it was checked under, with the reason \"these Terms give no power for an act of this type\" (§3.6)\"";
-const D36_NOPOWER: &str = "draft 26, §3.6, *A task's output*: \"Where Terms give no power for an act of another layer's type made for the agreement, the answer is **not valid**, naming the Terms as what it was checked under, with the reason \"these Terms give no power for an act of this type\" (5.6.1(b)).\"";
-const D36_TASK: &str = "draft 26, §3.6, *A task's output*: \"A verifier answers it **valid** or **not valid**, naming that cMIP, or, where the socket is empty, the default these grammar rules give it, with the words \"by default\", and the ground the check gives\"";
-const D512_LAYER: &str = "draft 26, 5.1.2: \"That is for Statements: an act of another layer is x's only under a power, and where x's Terms give none for its type it is not x's (5.6.1(b)).\"";
+const D36_NOPOWER: &str = "draft 26, §3.6, *A task's output*: \"Where Terms give no power for an act of another layer's type made for the agreement, the answer is **not valid**, naming the Terms as what it was checked under, with the reason \"these Terms give no power for an act of this type\", and no qualifier: it rests on the Terms' own `powers` (5.6.1(b)).\"";
+const D36_TASK: &str = "draft 26, §3.6, *A task's output*: \"A verifier answers it ... **valid** or **not valid** for every other check under a socket, naming that cMIP, or, where the socket is empty, the default these grammar rules give it, with the words \"by default\", and the ground the check gives\"";
+const D512_LAYER: &str = "draft 26, 5.1.2: \"That is for Statements: an act of another layer is x's only under a power, and where x's Terms give none for its type it is not x's\"";
 const D563_AGR: &str = "draft 26, 5.6.3: \"An act with `for` is made for the agreement its `for` names, acting through the powers its Terms give (5.1.2), and counts only as 5.6.1(b) says: in that agreement's name, as its Terms say, and so in the names of the parties whose assents those Terms carry; never in its signer's own name, and never in the name of a person.\"";
 const R_K7D_NONE: &str = "no keeper is named: the act counts wherever the verifier holds it (draft 26, 5.8.2); the qualifier of a check from the Terms' own bytes is the codemeister's session's reading (a question in the build log)";
 const R_LAYER: &str = "the act of another layer is a stand-in table entry (layers.stand_ins, `an act of another layer`): its `spec`, `type`, `for` and signer, held by the verifier, never bytes of that layer (encoding 3, E2: an act of another layer is not this encoding; E28: \"An act of another layer never reaches this checker\"), test data";
@@ -106,9 +106,9 @@ fn ab() -> (Tid, Tid) {
     (tid("A"), tid("B"))
 }
 
-fn anchorings(s: &mut Sc, clock: &Hash, rows: &[(Hash, u64)]) {
+fn anchorings(s: &mut Sc, anchoring: &Hash, rows: &[(Hash, u64)]) {
     let rows: Vec<J> = rows.iter().map(|(h, t)| json!({ "act": v::hx(h), "label": s.label(h), "point": t })).collect();
-    s.clocks.push(json!({ "clock": v::hx(clock), "label": "clock T (test)", "stand_in": "an anchoring to a clock, labelled a stand-in: the point at which the clock's layer places each act", "anchorings": rows }));
+    s.anchorings.push(json!({ "anchoring": v::hx(anchoring), "label": "anchoring T (test)", "stand_in": "an act's anchoring, labelled a stand-in: the point by which the Module named under the anchoring task places each act", "anchorings": rows }));
 }
 
 /// A role whose spot is the K5 stub, listing who may fill it.
@@ -268,12 +268,12 @@ pub fn cases() -> Vec<G> {
     // knot, 5.13.1).
     let one = || stub_socket(stub::K4, arr(vec![u(0), u(1)]));
     let k4one = || vec![asked("K4", stub::K4, "do these acts meet X's ending condition? (parameters [0, 1])", "valid with either attempt alone: one known party")];
-    let two = |label: &str, ordered: bool, clock: Option<Hash>, gone: bool| {
+    let two = |label: &str, ordered: bool, anchoring: Option<Hash>, gone: bool| {
         let mut s = Sc::new();
         named(&mut s);
         let mut tx = terms(signers(&[&a, &bb])).set(tk::CONDITION, one());
-        if let Some(c) = clock {
-            tx = tx.set(tk::CLOCK, b(&c));
+        if let Some(c) = anchoring {
+            tx = tx.set(tk::ANCHORING, b(&c));
         }
         let x = s.root(&format!("{label}/X, by A (A and B), K4: one known party"), &a, tx);
         let bx = s.assent(&format!("{label}/B's assent to X"), &bb, &x, &x);
@@ -287,7 +287,7 @@ pub fn cases() -> Vec<G> {
             t2 = t2.set(tk::RELIES_ON, arr(vec![b(&m)]));
         }
         let n2 = s.root(&format!("{label}/N2, by B alone, closing X"), &bb, t2);
-        if let Some(c) = clock {
+        if let Some(c) = anchoring {
             anchorings(&mut s, &c, &[(x, 10), (bx, 20), (n1, 100), (n2, 200)]);
         }
         (s, x, n1, n2)
@@ -300,9 +300,9 @@ pub fn cases() -> Vec<G> {
     out.push(nc("5.5.5: N2, by B, names N1, by A, in `relies_on`: N2's one signature is shown after N1; N1 is the official one, N2 dissolves nothing", "5.5.5", vec![Q555_KNOTS, Q555_FIRST], &[], &s, "attempt", vec![n2], k4one(),
         ans("not shown", "5.5.5", "as shown", "N2 is shown after N1: counting only its signatures not shown after N1's acts (none), it does not meet X's ending condition; the later dissolves nothing"),
         vec![ans("shown", "5.5.5", "as shown", "N1, proven first, is the official attempt").who(&n1)]));
-    let (s, _x, _n1, n2) = two("5.5.5/clock", false, Some(g("clock T")), false);
-    out.push(nc("5.5.5: X names clock T; N1 anchored before N2: the clock orders them, no fork; N2 dissolves nothing", "5.5.5", vec![Q555_CLOCK, Q555_FIRST, Q585_PLACE], &[R_CLOCK], &s, "attempt", vec![n2], k4one(),
-        ans("not shown", "5.5.5", "per clock", "N1 is anchored to clock T before N2: N1 is the official attempt, and N2, the later, dissolves nothing; no fork"), vec![]));
+    let (s, _x, _n1, n2) = two("5.5.5/anchoring", false, Some(g("anchoring T")), false);
+    out.push(nc("5.5.5: X names anchoring T; N1 anchored before N2: the anchoring orders them, no fork; N2 dissolves nothing", "5.5.5", vec![Q555_ANCH, Q555_FIRST, Q585_PLACE], &[R_ANCH], &s, "attempt", vec![n2], k4one(),
+        ans("not shown", "5.5.5", "as anchored", "N1 is anchored to anchoring T before N2: N1 is the official attempt, and N2, the later, dissolves nothing; no fork"), vec![]));
     let (s, _x, _n1, n2) = two("5.5.5/missing", false, None, true);
     out.push(nc("5.5.5: two attempts to dissolve X; N2 names in `relies_on` an act not held, which could show N2 after N1: the order is unchecked", "5.5.5", vec![Q555_UNCH], &[], &s, "attempt", vec![n2], k4one(),
         ans("unchecked", "5.5.5", "none", "the acts that could show N2 after N1 need an act named in N2's `relies_on` and not held"), vec![]));
@@ -370,22 +370,22 @@ pub fn cases() -> Vec<G> {
     }
 
     // ================================================================ 5.8.4: what a cMIP declares it needs
-    for (with_clock, label) in [(false, "no clock"), (true, "a clock")] {
+    for (with_anchoring, label) in [(false, "no anchoring"), (true, "an anchoring")] {
         let mut s = Sc::new();
         named(&mut s);
         let cm = stub(stub::K4);
         let mut t = terms(signers(&[&a, &bb])).set(tk::CONDITION, stub_socket(stub::K4, arr(vec![u(3), u(1000)])));
-        if with_clock {
-            t = t.set(tk::CLOCK, b(&g("clock T")));
+        if with_anchoring {
+            t = t.set(tk::ANCHORING, b(&g("anchoring T")));
         }
-        let x = s.root(&format!("5.8.4/{label}/X, by A, its K4 stub declaring it needs a clock"), &a, t);
-        s.stand_ins.push(("declared needs".into(), json!([{ "cmip": v::hx(&cm), "stub": stub::K4, "needs": ["a clock"], "with_parameters": "[3, t]", "stand_in": "what a cMIP declares it needs in its own published text, labelled a stand-in: the form is Development's (draft 26, §7)" }])));
-        if with_clock {
-            out.push(nc("5.8.4: X's K4 stub declares, with parameters [3, t], that it needs a clock; X names one: no case", "5.8.4", vec![Q584, Q584_READ], &[R_NEEDS], &s, "act", vec![x], vec![],
-                ans("shown", "5.8.4", "none", "X supplies what its K4 cMIP declares it needs: a clock (key 9)"), vec![]));
+        let x = s.root(&format!("5.8.4/{label}/X, by A, its K4 stub declaring it needs an anchoring"), &a, t);
+        s.stand_ins.push(("declared needs".into(), json!([{ "cmip": v::hx(&cm), "stub": stub::K4, "needs": ["an anchoring"], "with_parameters": "[3, t]", "stand_in": "what a cMIP declares it needs in its own published text, labelled a stand-in: the form is Development's (draft 26, §7)" }])));
+        if with_anchoring {
+            out.push(nc("5.8.4: X's K4 stub declares, with parameters [3, t], that it needs an anchoring; X names one: no case", "5.8.4", vec![Q584, Q584_READ], &[R_NEEDS], &s, "act", vec![x], vec![],
+                ans("shown", "5.8.4", "none", "X supplies what its K4 cMIP declares it needs: an anchoring (key 9)"), vec![]));
         } else {
-            out.push(nc("5.8.4: X's K4 stub declares, with parameters [3, t], that it needs a clock; X names none: invalid, case 7", "5.8.4", vec![Q584, Q584_READ], &[R_NEEDS], &s, "act", vec![x], vec![],
-                ans("invalid", "5.8.4", "none", "X does not supply what the cMIP in `condition` declares it needs: a clock"), vec![]));
+            out.push(nc("5.8.4: X's K4 stub declares, with parameters [3, t], that it needs an anchoring; X names none: invalid, case 7", "5.8.4", vec![Q584, Q584_READ], &[R_NEEDS], &s, "act", vec![x], vec![],
+                ans("invalid", "5.8.4", "none", "X does not supply what the cMIP in `condition` declares it needs: an anchoring"), vec![]));
         }
     }
 
@@ -393,18 +393,18 @@ pub fn cases() -> Vec<G> {
     for anchored in [false, true] {
         let mut s = Sc::new();
         named(&mut s);
-        let clock = g("clock T");
+        let anchoring = g("anchoring T");
         let label = if anchored { "anchored" } else { "not anchored" };
-        let x = s.root(&format!("5.8.5/{label}/X, by A (A and B), clock T"), &a, terms(signers(&[&a, &bb])).set(tk::CLOCK, b(&clock)));
+        let x = s.root(&format!("5.8.5/{label}/X, by A (A and B), anchoring T"), &a, terms(signers(&[&a, &bb])).set(tk::ANCHORING, b(&anchoring)));
         let bx = s.assent(&format!("5.8.5/{label}/B's assent to X"), &bb, &x, &x);
         if anchored {
-            anchorings(&mut s, &clock, &[(x, 10), (bx, 20)]);
-            out.push(nc("5.8.5: Terms that state clock T, anchored to it: shown as anchored, per clock", "5.8.5", vec![Q585_NAMES, D585_PROV], &[R_CLOCK], &s, "anchored", vec![x], vec![],
-                ans("shown", "5.8.5", "per clock", "X's anchoring to clock T is held (point 10): X is read from its anchoring"), vec![]));
+            anchorings(&mut s, &anchoring, &[(x, 10), (bx, 20)]);
+            out.push(nc("5.8.5: Terms that state anchoring T, anchored to it: shown, as anchored", "5.8.5", vec![Q585_NAMES, D585_PROV], &[R_ANCH], &s, "anchored", vec![x], vec![],
+                ans("shown", "5.8.5", "as anchored", "X's anchoring to anchoring T is held (point 10): X is read from its anchoring"), vec![]));
         } else {
-            anchorings(&mut s, &clock, &[]);
-            out.push(nc("5.8.5: Terms that state clock T, no anchoring of them held: not shown, not yet anchored; nothing counts under them", "5.8.5", vec![Q585_NOT, D585_PROV], &[R_CLOCK], &s, "anchored", vec![x], vec![],
-                ans("not shown", "5.8.5", "per clock", "not yet anchored"), vec![]));
+            anchorings(&mut s, &anchoring, &[]);
+            out.push(nc("5.8.5: Terms that state anchoring T, no anchoring of them held: not shown, not yet anchored; nothing counts under them", "5.8.5", vec![Q585_NOT, D585_PROV], &[R_ANCH], &s, "anchored", vec![x], vec![],
+                ans("not shown", "5.8.5", "as anchored", "not yet anchored"), vec![]));
         }
     }
 
