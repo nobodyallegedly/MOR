@@ -24,11 +24,11 @@ Text: draft 26 at commit 3d887056 (pull request 292; sha256 44af221f…), after 
 - **No succession of a party;** a change of who they are is renew or exit. ("A change of who they are: renew or exit".)
 - **Gone to cMIPs:** §5.11, shares and how they move, collectives, referrals, vows. ("§5.11 goes"; "Shares and how they move are the cMIPs'"; "The header's lines, one by one".)
 
-Waiting: the pass P20, with Money's MO5 and the header's H6 (`docs/lead/notes/2026-12-08-ground-for-the-three-passes.md`).
+Waiting: the codemeister's re-signing on 3d887056 and its small session; one word in 5.8.3 at the next pass; held for him, whether "time" leaves with "clock".
 
 ## The header
 
-Text: draft 2 at 833b5755 after its third pass (pull request 433), under review; draft 1 at 96bd525e.
+Text: draft 2 at e60cc942 after its fourth pass (pull request 433; sha256 28ce0c21…), under review; draft 1 at 96bd525e.
 
 - **The client's, never the verifier's;** "cannot lie on these". ("The header is the client's".)
 - **Text first;** every act points to it, "find my human form here"; the text holds the elements of every act it is used for. ("The header: text first".)
