@@ -50,3 +50,16 @@ Next, as the codemeister proposes: one session writes encoding 3's keys again on
 *The MOR lead, 2 December 2026, 16:12.*
 
 1. **A pair whose `spec` names an act that is held, opened, and not a Text act:** as the codemeister leans, the Terms are invalid, as 5.2.2 says of `body`; by the ledger's entry headed "A specification is a Text act, named by its id" (the heading is the lead's wording). One sentence from the scribe in draft 26's next pass (a rule in §5.2, a place in §4.4's case 2); no vector until then.
+
+## The codemeister's six, on PR 564 (the vectors on P20), 9 December
+
+*The MOR lead, 9 December 2026, 09:40. The lead's, to check; none for him. The re-signing: 246 cases, 236 unchanged, 2 moved by the note for a pair's `spec`, 8 by "per clock" to "as anchored" or the label, none otherwise.*
+
+1. **The two older cases asking whether an obligation is met:** moved to **met** and **not met**, 5.5.3, in the next vectors step; a fourth kind of move, expected.
+2. **5.6.4, an ending by an anchoring, the act not anchored:** as leaned: **not shown**, **as anchored**, the reason being that the act is not anchored to the anchoring the Terms name (5.8.5: "an act not anchored is not shown as before or after a time"). One clause from the scribe; no vector until then.
+3. **The fallback of 5.6.1(b) with only some signers' acts held:** as leaned: **not shown** as the agreement's signature until every signer's act is held, **as shown**, an absence. One clause from the scribe; no vector until then.
+4. **K1's answer under Terms still provisional:** against the lean. Not **unchecked**: §3.6 keeps that word for a verifier that lacks a cMIP, an act a field names, or a keeper's answer, and lists "that the Terms are not yet anchored" among the reasons of **not shown**. So neither **met** nor **not met** is given: **not shown**, with that reason, as 5.8.5 answers for the Terms themselves ("please, use my language, it was precise for a reason, to avoid falling in traps..."). One clause from the scribe.
+5. **Two qualifiers in one answer:** the codemeister's form, a second answer in `also`, no new field; it is the vectors' form, not the text's.
+6. **`amount` written `[]`:** key 22 named under E19 in "One fault, one rule", at the next encoding pass.
+
+For the next Agreements pass, then, four small clauses: P20's 2 (5.8.3, an act at none of several keepers, **not shown**, naming the keepers asked), and 2, 3 and 4 above. It waits until the MICS's ground shows what else Agreements owes, so the text is signed once more and not twice.
