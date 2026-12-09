@@ -633,25 +633,25 @@ pub fn cases(out: &mut Out) {
         let mut s = Sc::new();
         ids(&mut s);
         let kk = keeper_id("K");
-        let clock = g("a clock (stand-in)");
-        s.names.insert(clock, "clock T (test)".into());
+        let anchoring = g("an anchoring (stand-in)");
+        s.names.insert(anchoring, "anchoring T (test)".into());
         let tag = format!("line {line}");
-        let t = terms(vec![v::party_signer(&a.id), role(&[&c], true)]).set(tk::IN_FORCE, k2(&[&a])).set(tk::KEEPER, keepers(&[kk])).set(tk::CLOCK, b(&clock));
+        let t = terms(vec![v::party_signer(&a.id), role(&[&c], true)]).set(tk::IN_FORCE, k2(&[&a])).set(tk::KEEPER, keepers(&[kk])).set(tk::ANCHORING, b(&anchoring));
         let v1 = if held {
-            s.root_body(&format!("{tag}/v1, a clock, a role C fills"), &a, t, Value::Map(vec![(u(1), Value::Bool(applies.unwrap()))]))
+            s.root_body(&format!("{tag}/v1, an anchoring, a role C fills"), &a, t, Value::Map(vec![(u(1), Value::Bool(applies.unwrap()))]))
         } else {
-            let w = s.words(&a, &format!("{tag}/v1, a clock, a role C fills, its body's cMIP not held"));
+            let w = s.words(&a, &format!("{tag}/v1, an anchoring, a role C fills, its body's cMIP not held"));
             let t = t.set(tk::BODY, v::body(&w, socket(&g("a body cMIP this verifier does not hold"), Value::Null))).set(tk::PREVIOUS, previous(None));
-            let id = s.terms_raw(&format!("{tag}/v1, a clock, a role C fills, its body's cMIP not held"), &a, None, t);
+            let id = s.terms_raw(&format!("{tag}/v1, an anchoring, a role C fills, its body's cMIP not held"), &a, None, t);
             id
         };
         let c1 = s.assent(&format!("{tag}/C's assent to v1 (her proof, the purchase)"), &c, &v1, &v1);
         s.keeper("K", "live", vec![vec![v1, c1]]);
-        s.clocks.push(json!({ "clock": v::hx(&clock), "label": "clock T (test)", "times": [{ "act": v::hx(&c1), "label": s.label(&c1), "time": 1000 }] }));
+        s.anchorings.push(json!({ "anchoring": v::hx(&anchoring), "label": "anchoring T (test)", "times": [{ "act": v::hx(&c1), "label": s.label(&c1), "time": 1000 }] }));
         let k5 = asked("K5", stub::K5, "v1's role at position 1, given v1 and its acts", "one filling: C, its proof her assent to v1, earned under v1");
         match applies {
             Some(yes) => out.cases.push(g4(
-                format!("line {line}: v1 names clock T; its K1 stub answers that what C's filling gave {}: the task's output, K1 named, per clock", if yes { "still applies" } else { "no longer applies" }),
+                format!("line {line}: v1 names anchoring T; its K1 stub answers that what C's filling gave {}: the task's output, K1 named, as anchored", if yes { "still applies" } else { "no longer applies" }),
                 if yes { "66" } else { "67" },
                 "5.10.8",
                 if yes { vec![Q_5108_CLOCK, Q_5108_K1, Q_TASK_OUT] } else { vec![Q_5108_CLOCK, Q_5108_K1, Q_TASK_OUT, Q_5108_NOTRIG] },
@@ -660,8 +660,8 @@ pub fn cases(out: &mut Out) {
                 s,
                 "still_applies",
                 vec![v1, c.id],
-                vec![k5, asked("K1", stub::K1, "v1's words, given v1 and its acts and the clock v1 names: whether what C's filling gave still applies", if yes { "yes, by its parameters" } else { "no, by its parameters" })],
-                ans(if yes { "yes (the task's output)" } else { "no (the task's output)" }, "5.10.8", "per clock", if yes { "K1's output, its cMIP named, counted on clock T from the anchoring of the purchase" } else { "K1's output, its cMIP named, counted on clock T from the anchoring of the purchase; never \"triggered\"" }).who(&c.id),
+                vec![k5, asked("K1", stub::K1, "v1's words, given v1 and its acts and the anchoring v1 names: whether what C's filling gave still applies", if yes { "yes, by its parameters" } else { "no, by its parameters" })],
+                ans(if yes { "yes (the task's output)" } else { "no (the task's output)" }, "5.10.8", "as anchored", if yes { "K1's output, its cMIP named, counted as anchored to anchoring T from the anchoring of the purchase" } else { "K1's output, its cMIP named, counted as anchored to anchoring T from the anchoring of the purchase; never \"triggered\"" }).who(&c.id),
                 vec![],
                 None,
             )),

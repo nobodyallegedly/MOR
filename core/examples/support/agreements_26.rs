@@ -20,7 +20,7 @@
 //!   payload, so a vector can hold a fault on purpose.
 //! - Every key, salt, nonce and content key is derived from a label: the
 //!   files come out the same, byte for byte, each time they are written.
-//!   **Test data**: every identity, binding, key, cMIP, keeper and clock here
+//!   **Test data**: every identity, binding, key, cMIP, keeper and anchoring here
 //!   is a stand-in, the SHA-256 of a label beginning `agreements-26/` (or,
 //!   for the reference payloads, `test:`). Nothing names a real identity,
 //!   server or key.
@@ -74,13 +74,12 @@ const fn h32(s: &str) -> Hash {
 }
 
 /// Draft 26's spec hash (encoding 3, E2): `Spec::mir_file_hash` of
-/// `docs/agreements-from-scratch/draft-26.md`, as the scribe's session P19
+/// `docs/agreements-from-scratch/draft-26.md`, as the scribe's session P20
 /// left it on branch `claude/draft-26-outline-vbtvu7` (copied from commit
-/// d6bc1337, after P18 and the MOR lead's answers to P18's nine; 312 lines,
-/// 79,113 bytes; plain sha256 `976f7ffd…7778`). The value encoding 3's E2
-/// gives at d6bc1337. If the file changes again: change it here, and write
-/// the vectors again.
-pub const SPEC_DRAFT_26: Hash = h32("07d1fb0455d1fbe307d153f9c8d612cbd7caf584fcd959a72183faa1348f1456");
+/// 6c4d9125, after P20: no clock, anchoring; 311 lines, 82,327 bytes; plain
+/// sha256 `44af221f…5b56`). The value encoding 3's E2 gives at 6c4d9125.
+/// If the file changes again: change it here, and write the vectors again.
+pub const SPEC_DRAFT_26: Hash = h32("7ddb3b1111b6beb6fc3ecc0c54a0ac291d7b7aa836670f67eb318d4cb5eb879a");
 
 /// The file [`SPEC_DRAFT_26`] is the hash of, from the repository root.
 pub const DRAFT_26_FILE: &str = "docs/agreements-from-scratch/draft-26.md";
@@ -300,7 +299,7 @@ pub mod tk {
     pub const IN_FORCE: u64 = 6;
     pub const POWERS: u64 = 7;
     pub const KEEPER: u64 = 8;
-    pub const CLOCK: u64 = 9;
+    pub const ANCHORING: u64 = 9;
     pub const RECEIVER: u64 = 10;
     pub const ENVELOPE: u64 = 11;
     pub const ENVELOPE_AT: u64 = 12;

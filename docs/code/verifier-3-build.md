@@ -478,3 +478,145 @@ In all: 10 rewritten, 16 retired, 25 new.
 6. **Rules now with no live vector**: 5.6.4 (its three cases retired), 5.12.5's resolve for a forked line, 5.6.1(b)'s fallback acts counting "in its signer's name as their signature of the agreement's act". Each can be written with `for` naming a delegation agreement D by its root (5.12.5 now says so). *Lean:* write them in the next vectors pass, not as rewrites of the retired stories.
 7. **Z5 to Z7 on an assent**: the reading that an assent may carry `for` (§4.3, §4.1's table, 5.1.2) is this session's. *Lean:* as written; if the codemeister wants a kind that is never itself an agreement's signing, a K7 note would do.
 8. **Stub parameters in the form `[0, signer]`**: the K2 stub's parameters (v2 50, the offers) still list names as `[0, signer]` and `[2, root]`. They are a cMIP's parameters (E7), not `for`, and the new guard ignores them. *Lean:* leave them; a stub's own form.
+
+## Vectors on P20
+
+*8 December 2026, by a session under the codemeister of MOR (Machine, allegedly, narrow hat: bytes, code and vectors). A record of work, not a decision: every reading is the codemeister's session's, to check. Marks: **traced** (read in the text or the files and quoted), **counted** (by script, from the files), **inferred** (a reading).*
+
+**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", pull request 380): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP". **The ledger's "No clock on MOR: there is anchoring"** (2 December), his line: "No such thing as a clock on MOR. There is anchoring."
+
+**In plain words.** The scribe's session P20 rewrote draft 26 without the word "clock" (an act is anchored, through the anchoring task and the Module the Terms name), moved the note for a power's pair whose specification is not held to rule 5.2.6, and wrote in answers the MOR lead had already given. Every act carries the draft's spec hash, so every act was signed again. Stage 1 did only that, and a script compared every answer before and after: three kinds of move were expected and nothing else moved. Stage 2 then wrote the vectors still owed. No verifier code was written.
+
+**The ground** (traced). Draft 26 at 6c4d9125 (branch `claude/draft-26-outline-vbtvu7`, the file as at P20's 3d887056): plain sha256 `44af221f50a943ed26e0f3a9c5ba4778bb21ae1521779d9ff58389cfb4745b56`, as the prompt gives; copied unchanged to `docs/agreements-from-scratch/draft-26.md` (311 lines, 82,327 bytes). `SPEC_DRAFT_26` set to encoding 3's E2 value at 6c4d9125, `7ddb3b1111b6beb6fc3ecc0c54a0ac291d7b7aa836670f67eb318d4cb5eb879a`; `spec_draft_26_is_the_file` passes, so E2's value is the file's. Read whole: `git diff d6bc1337 6c4d9125` of draft 26 and encoding 3; the report's "For the codemeister" after P20 (items 1 to 6); on main, `docs/lead/principles.md`, `docs/lead/what-stands-now.md`, and the lead's notes `2026-11-30-answers-impact-sheet.md`, `2026-11-30-answers-p15.md`, `2026-12-08-answers-evening-of-2-december.md` and `2026-12-08-ground-for-the-three-passes.md`. Every line of those notes cited below is the lead's reading, to check. The base: `claude/verifier-3` at 6f9e8565.
+
+### Stage 1: the re-signing (counted, by script)
+
+Before anything changed, every case's answer was saved (name, word, rule, qualifier, reason, notes, who it names, `also`, the question; for the checker verdict, rule, cases and notes; for the reference payloads the answer alone), with no bytes, ids, hashes or signatures: every 64-hex string replaced by its label within its case. Then draft 26 was copied, the constant set, the builders brought to the text's words, and `gen_vectors_26` run. The script (outside the repository) maps old ids to new by label and sorts every difference. Its output:
+
+```
+cases compared: 246  only before: 0  only after: 0
+  (valid.json 24, invalid.json 70, grammar.json 130, reference-payloads.json 22)
+case names changed (the word clock only, and "§4.2" to "5.2.6" in two): 9
+answers unchanged: 236
+moved by a (the note for a pair's spec: §4.2 -> 5.2.6): 2
+moved by b (per clock -> as anchored; clock -> anchoring): 8
+moved by c (5.6.4): 0
+moved otherwise: 0
+acts mapped by label: 690  re-signed (new id): 556  unchanged id: 134
+```
+
+The 134 acts whose id did not move are Text acts, signed under Text draft 11's spec hash (inferred from the labels, as on P19). Two reference payloads moved bytes, neither its answer: X3, whose stand-in identifier under key 9 is the SHA-256 of its label, now `test:anchoring-1` (was `test:clock-1`); and Z2, whose pair's `spec` is `SPEC_DRAFT_26` itself.
+
+**a. The note for a pair's `spec` not held, or not opened: §4.2 to 5.2.6** (2 cases; traced). Encoding 3's E28 now: "the act passes, with a note, **unchecked**, naming 5.2.6 and the 32 bytes of `spec`"; draft 26, 5.2.6: "Where it is not held, or cannot be opened, the Terms are **unchecked** as to it, with a note of what is lacking, as 5.2.5 says of the words."
+- Valid, "held: Terms whose power's pair names in `spec` an act not held, its words held beside them": pass, note §4.2 → pass, note 5.2.6.
+- Valid, "held: Terms whose power's pair names in `spec` a private Text act held without its key": pass, note §4.2 → pass, note 5.2.6.
+
+**b. "per clock" to "as anchored", the clock to the anchoring: the word only** (8 cases; traced). Draft 26, §3.6: "or **per anchoring**, with the anchoring named (§5.8), written **as anchored** where it is the anchoring the Terms name." The qualifier moved in five; in three only the reason's or a label's word.
+- "5.5.5: X names anchoring T; N1 anchored before N2: the anchoring orders them, no fork; N2 dissolves nothing": not shown, 5.5.5, per clock → not shown, 5.5.5, as anchored.
+- "5.8.5: Terms that state anchoring T, no anchoring of them held": not shown, 5.8.5, per clock, "not yet anchored" → not shown, 5.8.5, as anchored, the same reason.
+- "5.8.5: Terms that state anchoring T, anchored to it": shown, 5.8.5, per clock → shown, 5.8.5, as anchored.
+- Line 66 (the K1 stub answers the obligation toward C met): valid, 5.5.3, per clock → valid, 5.5.3, as anchored; and see "Found otherwise" below.
+- Line 67 (the same, not met): not valid, 5.5.3, per clock → not valid, 5.5.3, as anchored; and see below.
+- Line 68 (the body's cMIP not held): unchecked, 5.5.3, none, unchanged; only the label of the act asked about ("v1, an anchoring, …").
+- "5.8.4: … that it needs an anchoring; X names none": invalid, 5.8.4, its reason "… declares it needs: an anchoring".
+- "5.8.4: … X names one: no case": shown, 5.8.4, its reason "… an anchoring (key 9)".
+
+The stand-in table is `layers.anchorings` (was `layers.clocks`), each entry's identifier under `anchoring` (was `clock`), its stand-in "anchoring T (test)"; the stubs' and the questions' descriptions say "as anchored to the anchoring the Terms name"; the file's `words` line lists **as anchored**; the code's `tk::CLOCK` is `tk::ANCHORING` (key 9, unchanged).
+
+**c. 5.6.4** (0 cases; traced). Its three cases were retired on P19 (`retired/grammar-26-retired-p19.json`), so no live case rests on it: nothing could move. Its new answers are written in stage 2.
+
+**Found otherwise, and not made** (2 cases; traced; marked). Draft 26, §3.6, *A task's output*, now: "A verifier answers it **met** or **not met** where it asks whether an obligation is met, as it answers **dissolved** or **not dissolved** of the agreement, and **valid** or **not valid** for every other check under a socket". Lines 66 and 67 ask `obligation_met`, so the text now gives them **met** and **not met**. That move is none of a, b or c, so it is not made: their word stays **valid** and **not valid**, §3.6's sentence as P19 left it stays in their `decides` (the one sentence not found at 6c4d9125, below), and each carries `for_the_codemeister`, naming the word the text now gives (old valid, 5.5.3 → would be met, 5.5.3, as anchored; old not valid → would be not met). Question 1.
+
+**4. Brought to the wording at 6c4d9125, the rule deciding each case the same way** (19 sentences in 52 places; traced):
+- Draft 26, §4.4, case 2: "Where such an act is not held, or cannot be opened, there is no case: the note of what is lacking names 5.2.5 for `body`, 5.2.6 for a pair's specification." Two valid cases (the words not held; a private words act): the note still names 5.2.5.
+- Encoding 3, E6: "of a keeper or of an anchoring is `hash`. Anything else is rejected, under E6." Two cases (a keeper's stand-in identifier; one of 31 bytes): pass, and rejected, E6, as before.
+- Encoding 3, E28: "… naming 5.2.6 and the 32 bytes of `spec`, … as E25 and E27 give theirs (5.2.6: … ; §4.4, case 2: …)." The two cases of a.
+- Draft 26, 5.2.6, now ending "(§4.4, case 2)" before the new clause on an invalid Text act: three cases (a Text act held: nothing found; a Statement held: invalid, 5.2.6; both `body` and the pair a Statement: invalid, 5.2.2 then 5.2.6). The Text act held is valid under Text's own rules, so the new clause finds nothing in the first.
+- Encoding 3, "One fault, one rule": "E6 for a keeper and an anchoring (key 8's form: a list of identifiers, section 4)". Two invalid cases, E6 as before.
+- Draft 26, §3.6, *A task's output*: "A verifier answers it ... **valid** or **not valid** for every other check under a socket, naming that cMIP, or, where the socket is empty, the default these grammar rules give it, with the words "by default", and the ground the check gives". Ten grammar cases (completion by K2 or by default: v2 1, 9, 10, 14, 35, lines 13 to 15; a spot still taking identities, K5: v2 72; a power's K3 cMIP: the 5.6.1(b) case), none asking whether an obligation is met. In v2 72 the sheet's own quotation of the old sentence is no longer in `decides` (the builder puts it there only where draft 26 holds it); it stays in `form_pass.sheet`.
+- Draft 26, §3.6: "… written **as anchored** where it is the anchoring the Terms name." Lines 29 and 78 (a reader's own anchoring, **per anchoring**, named as the reader's): unchanged.
+- Draft 26, §6, K1: "… with its ground, as anchored to the anchoring its Terms name (5.5.3, 5.10.6)"; 5.8.5: "The anchoring the Terms name is the one every reader uses … qualified **as anchored**"; 5.8.5: "**Provisional until anchored.** Terms that state an anchoring are provisional until their anchoring to it is shown". Lines 66 and 67 (the third also in the two 5.8.5 cases).
+- Draft 26, §3.6, **Answers**, now ending "… where 5.5.3 gives it, and of an obligation, met or not met (5.5.3)." Two cases answering **dissolved**: unchanged.
+- Draft 26, 5.5.5: "Where the Terms name an anchoring, an act that would dissolve the agreement counts only once anchored to it, and the anchoring orders two such acts: they are no fork (5.8.5)."; 5.8.5: "An act's place against a time is shown only by its own anchoring to it; …". The 5.5.5 case of b.
+- Draft 26, 5.8.4: "… declares it needs (an anchoring, a keeper) are **invalid** (§4.4, case 7)." The two 5.8.4 cases.
+- Draft 26, 5.8.5: "**An act that names an anchoring is anchored to it.**" The anchored 5.8.5 case.
+- Draft 26, 5.14.1: "… its signer or the agreement its `for` names (5.1.2, 5.6.1(b)), is a known party …". Four contest cases: each made in its signer's own name; unchanged.
+- Draft 26, 5.1.2: "That is for Statements: an act of another layer is x's only under a power, and where x's Terms give none for its type it is not x's" (the sentence now goes on ": **not valid**, naming x's Terms, with no qualifier"). Two cases.
+- Draft 26, §3.6, *A task's output*: "… with the reason "these Terms give no power for an act of this type", and no qualifier: it rests on the Terms' own `powers` (5.6.1(b))." Two cases, already **not valid**, qualifier none: the text now says what P19's vectors read (P19's question 1).
+
+Other lines (traced): the `spec` block, the files' `about` lines and the README's "Which texts" name 6c4d9125 and P20; the reading on 5.2.6 in the checker now quotes E28's second bullet (encoding 3 gave no step at d6bc1337). Quotations in `quoted_before`, `form_pass.sheet` and the ledger's lines in `reading` are records and keep the word clock.
+
+**Stage 1's checks** (counted): `cargo test -p mor-core --locked`, 35 runs, 573 passed, 0 failed, 1 ignored (`verifier2_export`), as before; verifier 2's own tests unchanged. `gen_vectors_26` run twice: the six files it writes, the same bytes (`cmp`). `gen_vectors`, then `git diff --exit-code core/vectors/agreements-new core/src` against `claude/verifier-3`: clean. Quotations: 566 `decides` sentences (draft 26 384, encoding 3 180, Text draft 11 2), every one found word for word at 6c4d9125 but the one kept on purpose in lines 66 and 67 (§3.6's sentence as P19 left it). A scan of the added lines: no personal name, no "/Users/", no server or onion address, no port, no key but labelled test stand-ins.
+
+
+### Stage 2: the vectors owed (traced; counts counted)
+
+**In plain words.** Stage 2 wrote what was owed. Seven old stories that leaned on things the text no longer allows were told again with the same answers: an author assenting again to her own Terms (the five cases of a forked line), and Terms carrying the retired version keys (lines 72 and 76). Fifteen grammar cases and one checker case were written fresh, each from a sentence of draft 26 at 6c4d9125, quoted. They cover the answers the lead gave on 2 December: an act made for a dissolved agreement before or after its end, a resolve signed under a power for someone's forked line, the fallback where every signer signs, an act of another layer whose power says no. They also cover what P20 newly answers: **met** and **not met**, and Terms that wait to be anchored. Where the text does not settle an answer, nothing was written; those are listed below.
+
+**PR 518's answers 3 and 4: stories written again, the answers held** (7 cases; counted: compared by script with stage 1, case by case number; every word, rule and qualifier unchanged). Each carries `form_pass.story` "rewritten", and a `reading` quoting the lead's answer.
+- 4, cases 38 to 42 (v2 38 to 42; build-log cases 43 and 44 were retired on P19): A's later assents to her own Terms leave the story (draft 26, §4.3: "the signer does not assent to them again"). The tips are two notes of hers (the K7 stub's kind), each naming her Terms act in `previous`, and her resolve continues the first. v2 38: **fork**, 5.7.2. v2 39: **valid**, 5.4.1 (complete, by default). v2 40: **not shown**, 5.12.3. v2 41: **shown**, 5.12.4. v2 42: **valid**, 5.4.1. Reasons say "notes" for "assents". v2 40 asks `counts_in_name` [A, the note] (was `assent`: a note is no assent). v2 39 no longer quotes 5.7.2's "Where the two acts are assents …", which does not fit notes: it quotes 5.7.2's fork sentence and 5.12.3's "While a fork stands, neither tip counts …", and the sheet's quotation stays in `form_pass.sheet` only. Four names lose "pins", "in force" or "assent" (v2 39 to 42).
+- 3, lines 72 and 76 (cases 163 and 168): no act carries Terms keys 0 and 1. Line 72's v2a and v2b are Terms acts of their own, by A and by B, and A's resolve names them: **not shown**, 5.12.7, "nothing to resolve". Line 76's v2 is Y, a Terms act by A whose `body` names its words T, and B assents to Y: **shown**, 5.13.4, none; its name reads "Y" for "v2". Case 58, the third story the question named, was retired on P19 and is not written again.
+
+**PR 518's answer 9** (1 checker case; traced): "terms: `amount` written as an empty list, `[]`": **rejected**, E19. Encoding 3, section 4, "Key 22, `amount`": "Anything other than an array of exactly two items, a 32-byte `unit` and an unsigned `value`, is **rejected** under E19, the rule of the Terms' fields." It is made last in the checker's builder, so no other act's bytes move: each signer's acts are one sequence, and the other 70 invalid, 24 valid and 22 reference cases are byte for byte as in stage 1.
+
+**The lead's answers of 2 December (his six on PR 551): written fresh, `for` naming an agreement** (12 grammar cases; traced). Each `reading` quotes the answer it rests on, from `docs/lead/notes/2026-12-08-answers-evening-of-2-december.md`.
+- 1, an act of another layer under a power of its type whose K3 cMIP answers no. 5.6.1(b): "Where they give a power for its type and no cMIP of such a power answers valid for it, the answer is **not valid**, naming the cMIP (§3.6)".
+- "5.6.1(b): an act of another layer, of type 7, made for X by G; X's one power of that type, its K3 stub listing only A, answers no: not valid, naming the cMIP" (`counts_in_name`): **not valid**, 5.6.1(b), as shown.
+- 2, `signature_of` where the Terms give no power of the act's type. 5.1.2 holds the word: "… it is not x's: **not valid**, naming x's Terms, with no qualifier (5.6.1(b))".
+- "5.1.2: an act of another layer, of type 7, made for X, whose Terms give no power: not X's; not valid, naming X's Terms, with no qualifier" (`signature_of`): **not valid**, 5.1.2, none.
+- 6, 5.6.4's answers. D, by A (A and B), gives a power of sort assent whose K3 stub lists G; G assents to Y (C's Terms, naming D as a party), `for` naming D; A and B dissolve D (default; the K1 stub answers met). By knots (5.6.4: "A verifier MUST answer from knots (§5.13), **as shown**: …"; the lead's answer 2 of 17:36: "**not valid**, naming 5.6.4. **Not shown** only where nothing shows the order."):
+- "5.6.4: G's assent to Y, for D, under D's power of sort assent; D dissolved by A and B (default, K1 met); shown after the acts that dissolve D: not valid, naming 5.6.4" (`counts_in_name`): **not valid**, 5.6.4, as shown.
+- "5.6.4: G's assent to Y, for D, under D's power of sort assent; D dissolved by A and B (default, K1 met); the acts that dissolve D shown after it: it counts" (`counts_in_name`): **shown**, 5.6.4, as shown.
+- "5.6.4: G's assent to Y, for D, under D's power of sort assent; D dissolved by A and B (default, K1 met); nothing shows the order: not shown" (`counts_in_name`): **not shown**, 5.6.4, as shown.
+- 6, 5.6.4 for an ending by an anchoring. D names anchoring T, and its K4 stub is valid from point 100 as anchored ("for an ending by an anchoring, the act's place against the time is shown only by its own anchoring to the anchoring the Terms name (5.8.5), **as anchored**"):
+- "5.6.4: D ended by an anchoring (its K4 stub valid from point 100 of anchoring T); G's assent to Y, for D, anchored at 150: not valid, naming 5.6.4, as anchored" (`counts_in_name`): **not valid**, 5.6.4, as anchored.
+- "5.6.4: D ended by an anchoring (its K4 stub valid from point 100 of anchoring T); G's assent to Y, for D, anchored at 50: it counts, as anchored" (`counts_in_name`): **shown**, 5.6.4, as anchored.
+- 6, 5.12.5's resolve for a forked line. B's line in X forks; M is B's own Terms (B alone), giving a power of sort `resolves` whose K3 stub lists G. G's resolve is made within X, its `for` naming M, its `previous` G's own (none).
+- "5.12.5: B's line in X forks (two notes naming his assent); G resolves it under M's power to resolve, M being B's Terms, its `for` naming M: shown, and valid for the power's check, naming its K3 cMIP and G" (`resolution`): **shown**, 5.12.4, as shown; also **valid**, 5.12.5, as shown.
+- "5.12.5, 5.6.1(b): the same resolve counts in the name of B, whose line forked" (`counts_in_name`): **shown**, 5.6.1(b), as shown.
+- 6, the fallback acts of 5.6.1(b): "Where the agreement's Terms give no power and it signs by every one of its signers (5.1.2), each of those acts counts in its signer's name as their signature of the agreement's act." The story is the 5.1.2 case "one signing, the same role".
+- "5.6.1(b): the fallback: X2 gives no power and signs by every one of its signers; J's assent, one of that signing, counts in J's name as J's signature of X2's act" (`counts_in_name`): **shown**, 5.6.1(b), as shown.
+
+**What P20 newly answers, where the text settles it** (5 grammar cases; traced).
+- **Met** and **not met** (§3.6, *A task's output*: "A verifier answers it **met** or **not met** where it asks whether an obligation is met …"; 5.5.3: "Obligations under it are met or not met, as the body's cMIP answers (task K1)."). X names no anchoring, so the answer rests on the acts held, **as shown**:
+- "§3.6, 5.5.3: whether the obligations under X are met: the K1 stub answers met: met" (`obligation_met`): **met**, 5.5.3, as shown.
+- "§3.6, 5.5.3: whether the obligations under X are met: the K1 stub answers not met: not met" (`obligation_met`): **not met**, 5.5.3, as shown.
+- Terms provisional until anchored, nothing counting under them; an act made while they were provisional counted from the later anchoring (5.8.5: "… and nothing counts under them; once anchored, they are read from their anchoring, and an act made while they were provisional is counted from the later of its own anchoring and theirs."). An anchoring named from which no answer is held (5.8.5: "Where the reader accepts an anchoring from which the verifier holds no answer, … every answer that rests on it is **unchecked** (§3.6), and not **as shown**."):
+- "5.8.5: Terms that state anchoring T, no anchoring of them held: provisional, nothing counts under them: B's assent not shown as counting" (`assent`): **not shown**, 5.8.5, as anchored.
+- "5.8.5: X states anchoring T, anchored at 20; B's assent, made while X was provisional, anchored at 10: counted from point 20, the later" (`counted_from`): **shown**, 5.8.5, as anchored.
+- "5.8.5: X states anchoring T, from which the verifier holds no answer: whether X is anchored is unchecked, not as shown" (`anchored`): **unchecked**, 5.8.5, none.
+- An anchoring named and held, anchored: the 5.8.5 case "anchored to it: shown, as anchored", and **as anchored** beside **as shown**, are already live (stage 1, b), and the 5.6.4 cases above give one of each.
+
+New in the file's `asks`: `counted_from` (args: [act]; from which point an act made while its Terms were provisional is counted, 5.8.5). `obligation_met` now describes **met** or **not met**, with lines 66 and 67 kept and marked; `anchored` adds **unchecked**; the `words` line lists met and not met. A stand-in entry in `layers.anchorings` may carry `"answers_held": false` (no answer from that anchoring), labelled so.
+
+**Not written, and why** (traced).
+1. An act at none of several keepers: **not shown**, naming the keepers asked (the lead's answer 2 to P20's eight). It is not in the text at 6c4d9125: 5.8.3 reads "**not valid** is for an act at some of several keepers and not at as many as the socket asks", and the one word rides in the next Agreements pass.
+2. An anchoring from which the verifier holds two answers that contradict each other. 5.8.5 settles the word (**unchecked**), but what two contradicting answers of an anchoring are is the anchoring task's (Development, task 11); the stand-in has no form for it.
+3. One answer carrying both **as anchored** and **as shown** (the lead's answer 7 to P20's eight: "Both qualifiers, each for what it qualifies"). The vectors' answer has one `qualifier`, and writing two is a form for the codemeister (question 3). Each case written carries the one its rule names.
+4. 5.6.4 for an ending by an anchoring, the act not anchored. **Not shown** (5.8.5: "an act not anchored is not shown as before or after a time"), but the text does not say whether it is qualified **as shown** or **as anchored** (question 2).
+5. The fallback where only some of the signers have signed. Whether such an act counts in its signer's name before the agreement has signed is not said: 5.6.1(b) speaks of "each of those acts" of a signing that is whole (question 4).
+6. Whether the K1 cMIP's answer counts under Terms still provisional. 5.8.5's "nothing counts under them" is said of acts; the text does not say it of an obligation's answer.
+
+**The rules of §5 with no live vector** (counted, by script: a rule is live where a case names it as the rule it tests or answers under, in `tests`, `answer` or `also`, or among a checker answer's rules and notes):
+```
+rules of §5 (numbered 5.x.y): 48
+with a live vector naming it: 36
+quoted in decides only, named by none: 3 5.5.1 5.8.1 5.13.2
+neither named nor quoted: 9 5.1.1 5.8.6 5.9.1 5.10.1 5.10.3 5.10.7 5.12.1 5.12.2 5.12.9
+```
+Stage 1 gave 35 of 48, and 10 neither named nor quoted: 5.6.4 is the one gained. Of the nine left, 5.12.9 is client conformance (a duty of clients, not a grammar rule a verifier applies); 5.1.1 permits (a party named as an agreement), and 5.12.1 and 5.12.2 say what a fork is, which the fork cases use under 5.7.2, 5.5.5 and 5.12.3 to 5.12.7; 5.8.6 (case 8, a condition in time naming no stated anchoring), 5.9.1 (`settlement`), 5.10.1 (a role names its spot socket), 5.10.3 (a filler is a party from then on) and 5.10.7 (what a filling has) have no case that names them, though the spot cases rest on 5.10.1 (inferred).
+
+**The counts** (counted, from the files; stage 1 → stage 2): grammar 130 → 145 cases (557 → 632 acts); invalid 70 → 71 (88 → 89 acts); valid 24 and reference payloads 22, unchanged. In `grammar.json`, 123 cases are byte for byte as in stage 1, 7 are the stories written again (2 keeping their names), and 15 are new. Answers compared with stage 1 by script: 240 of 241 unchanged by name; the one other, v2 38, moves only "assents" to "notes" in its reason, and the five renamed keep word, rule and qualifier. No case is retired, so no record is written.
+
+**Stage 2's checks** (counted): `cargo test -p mor-core --locked`: 35 runs, 573 passed, 0 failed, 1 ignored, as before; verifier 2's own tests unchanged. `gen_vectors_26` run twice: the same bytes (`diff -r`). `git diff --exit-code core/vectors/agreements-new core/src` against `claude/verifier-3`: clean. Quotations: 607 `decides` sentences (draft 26 424, encoding 3 181, Text draft 11 2), every one found word for word at 6c4d9125 but the one kept on purpose in lines 66 and 67. The builder asserts every draft-26 quotation it writes. A scan of the added lines: no personal name, no "/Users/" but this log's own words about the scan, no server or onion address, no port, no key but labelled test stand-ins.
+
+### Questions, one batch, those that change an answer first
+
+1. **Lines 66 and 67** ask whether an obligation is met, and the text now answers **met** or **not met** (§3.6). Their word was kept (valid, not valid) under stage 1's rule and marked in `for_the_codemeister`. The two new `obligation_met` cases answer **met** and **not met**, so the file now holds both forms. *Lean:* move them, at the next pass, to **met** and **not met**, 5.5.3, as anchored, the K1 stub named.
+2. **5.6.4, an ending by an anchoring, the act not anchored** (not written): **not shown**, 5.6.4. *Lean:* qualified **as anchored**, since its place against the time is the anchoring's to show (5.6.4, 5.8.5).
+3. **Two qualifiers in one answer** (the lead's answer 7 to P20's eight). *Lean:* a second answer in `also` for the second qualifier, as 5.12.5's two answers are written, rather than a new field; for the codemeister.
+4. **The fallback, some signers only** (not written). *Lean:* **not shown** in the signer's name as the agreement's signature until every signer's act is held, the missing act possibly existing.
+5. **`amount` written `[]`**: written E19, as answered. Encoding 3's "One fault, one rule" reads "E18 for a list's emptiness, order and repeats", and a stranger may read `[]` as a list. *Lean:* E19 stands (`amount` is a pair, not a list); the scribe may name key 22 there at the next encoding pass.
+6. **The stand-ins added**: `counted_from` as an ask, and `"answers_held": false` in `layers.anchorings`. *Lean:* keep, labelled stand-ins, until Development's task 11 gives an anchoring's form.
+7. **Stage 1's rename** of `layers.clocks` to `layers.anchorings`, and the X3 reference payload's stand-in label `test:anchoring-1` (its bytes moved, its answer not). *Lean:* keep; a test label, not a rule.
+8. **v2 72's sheet quotation** of §3.6's old sentence is no longer in `decides` (draft 26 does not hold it), kept in `form_pass.sheet`. *Lean:* as written; the sheet is a record.

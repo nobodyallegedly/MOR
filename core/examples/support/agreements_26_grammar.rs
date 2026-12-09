@@ -21,12 +21,12 @@
 //! - Every Terms act names its words: a Text act (Text draft 11) written by
 //!   its signer just before it and held in the case.
 //! - The other layers are tables, test data: each keeper's signed records
-//!   (the copies the verifier holds of them; a dead keeper's stop), clocks,
+//!   (the copies the verifier holds of them; a dead keeper's stop), anchorings,
 //!   Money's payments and settlements, an envelope's chain.
 //! - The stub cMIPs (K1 to K9) answer from their own parameters; each case
 //!   lists what each was asked and what it answered. **Stubs, for tests
 //!   only**: no real Terms should name one.
-//! - **Test data**: every identity, keeper, clock, key, cMIP and record
+//! - **Test data**: every identity, keeper, anchoring, key, cMIP and record
 //!   signature is a stand-in derived from a fixed label
 //!   (`agreements-26/...`). Nothing names a real identity, server or key.
 
@@ -75,7 +75,7 @@ pub mod stub {
     pub const K1: &str = "K1 body: parts, and whether every open obligation is met, from its parameters";
     pub const K2: &str = "K2 completion: the names its parameters list must each have an assent counted";
     pub const K3: &str = "K3 power: yes for an act signed by one of the signers its parameters list";
-    pub const K4: &str = "K4 ending condition: valid where acts that would dissolve the agreement are signed in the names of k of its known parties, never, always, or from a point on the clock the Terms name";
+    pub const K4: &str = "K4 ending condition: valid where acts that would dissolve the agreement are signed in the names of k of its known parties, never, always, or from a point as anchored to the anchoring the Terms name";
     pub const K5: &str = "K5 spot: a filling for each assent naming the role's position, to the Terms naming the role, by a signer its parameters list";
     /// Retired with K6 (draft 26, §1, Numbering): kept only so that the old
     /// builders still compile; no case written carries it.
@@ -86,10 +86,10 @@ pub mod stub {
     pub const K8: &str = "K8 data: yes for the readers its parameters list";
     pub const K9: &str = "K9 keepers: enough where k of the keepers named hold the act, by their fetch answers (k its parameter)";
     pub const ALL: &[(&str, &str, &str)] = &[
-        ("K1", K1, "params: null: it gives no part about obligations; or a map: key 0, the positions of the parties given a part; key 1, true or false: every open obligation met, or one not met (on the clock the Terms name); key 2, a payment-side cMIP, labelled as a stand-in (draft 26, §3.1, Task)"),
+        ("K1", K1, "params: null: it gives no part about obligations; or a map: key 0, the positions of the parties given a part; key 1, true or false: every open obligation met, or one not met (as anchored to the anchoring the Terms name); key 2, a payment-side cMIP, labelled as a stand-in (draft 26, §3.1, Task)"),
         ("K2", K2, "params: a list of who (`[0, signer]` or `[2, root]`): yes where an assent is counted in each of those names; it names those assents as the ones it requires"),
         ("K3", K3, "params: a list of identity hashes: yes for an act whose signer is one of them"),
-        ("K4", K4, "params: `[0, k]`: valid where acts that would dissolve the agreement are counted in the names of k of its known parties; `[1]`: never valid; `[2]`: always valid; `[3, t]`: valid from point t on the clock the Terms name, and it declares that it needs a clock (layers.stand_ins, `declared needs`)"),
+        ("K4", K4, "params: `[0, k]`: valid where acts that would dissolve the agreement are counted in the names of k of its known parties; `[1]`: never valid; `[2]`: always valid; `[3, t]`: valid from point t as anchored to the anchoring the Terms name, and it declares that it needs an anchoring (layers.stand_ins, `declared needs`)"),
         ("K5", K5, "params: `[signers, takes_new]`: a list of identity hashes, and true or false. Each assent held, by one of those signers, to the Terms naming this role and naming its position in `role`, is a filling: its proof is that assent. One filling or many: many. Takes new identities where takes_new is true, and the agreement is not dissolved. An assent whose `role` names no role is answered not valid"),
         ("K7", K7, "params: null; its content is not read"),
         ("K7", K7D, "params: null; a Statement of this kind would dissolve the agreement it is made within (draft 26, 5.5.2(e): such a kind is a K7 cMIP's)"),
@@ -150,7 +150,7 @@ pub struct Sc {
     last: HashMap<(Hash, Hash), Hash>,
     pub names: HashMap<Hash, String>,
     pub keepers: Vec<KeeperT>,
-    pub clocks: Vec<J>,
+    pub anchorings: Vec<J>,
     pub money: Vec<J>,
     pub chain: Option<J>,
     pub anchoring: Option<AnchorT>,
@@ -491,7 +491,7 @@ pub fn case_json(c: &G) -> J {
                     "places": r.iter().enumerate().map(|(p, h)| json!({ "position": p + 1, "act": v::hx(h), "label": sc.label(h) })).collect::<Vec<_>>(),
                 })).collect::<Vec<_>>(),
             })).collect::<Vec<_>>(),
-            "clocks": sc.clocks,
+            "anchorings": sc.anchorings,
             "money": sc.money,
             "envelope_chain": sc.chain,
             "stand_ins": sc.stand_ins.iter().map(|(n, t)| json!({ "table": n, "rows": t })).collect::<Vec<_>>(),
@@ -540,14 +540,15 @@ pub const ASKS: &[(&str, &str)] = &[
     ("order", "args: [B, A]. Whether B is shown after A (5.13.3, 5.13.4)"),
     ("fillings", "args: [root, position] or [root, signer]. Each filling of the spot (5.10.2): `valid`, naming the K5 cMIP, `not valid`, `unchecked`"),
     ("takes_new", "args: [root, position]. Whether the spot still takes new identities: its cMIP's, `valid` or `not valid` (5.10.2)"),
-    ("obligation_met", "args: [Terms, signer]. Whether the obligations toward that signer are met: the K1 cMIP's, `valid` or `not valid`, per clock (5.5.3)"),
+    ("obligation_met", "args: [Terms, signer]. Whether the obligations toward that signer are met: the K1 cMIP's, `met` or `not met` (§3.6, 5.5.3), as anchored where the Terms name an anchoring; lines 66 and 67 keep `valid` or `not valid`, as P19 left them, marked for the codemeister (`for_the_codemeister`)"),
     ("whole", "args: [Terms act]. What the verifier left unread (5.2.3)"),
     ("act", "args: [act]. Whether the act is invalid (§3.6, §4.4)"),
     ("ending", "args: [root]. Whether the agreement's ending condition is met (5.5.2): `valid`, `not valid`, `not shown`, `unchecked`, `fork`"),
     ("dissolved", "args: [root]. Dissolved or not dissolved (§3.6, 5.5.3): `dissolved`, `not dissolved`, `not shown`, `unchecked`"),
     ("attempt", "args: [Terms carrying a closing pointer]. Whether that attempt to dissolve is the official one (5.5.5): `shown`, `not shown`, `fork`, `unchecked`"),
     ("at_the_where", "args: [act, root]. Whether the act is at the where the Terms state (5.8.2, 5.8.3): `valid`, `not valid` (naming the keepers that do not hold it), `unchecked`"),
-    ("anchored", "args: [Terms act]. Whether Terms that state a clock are anchored to it (5.8.5): `shown`, `not shown` (\"not yet anchored\")"),
+    ("counted_from", "args: [act]. From which point an act made while its Terms were provisional is counted (5.8.5): `shown`, as anchored, naming the point"),
+    ("anchored", "args: [Terms act]. Whether Terms that state an anchoring are anchored to it (5.8.5): `shown`, `not shown` (\"not yet anchored\"), `unchecked` where the verifier holds no answer from the anchoring"),
     ("price", "args: [Terms act]. The price the Terms carry (5.9.2)"),
     ("contest", "args: [contest]. Whether it counts as an act of the agreement (5.14.1): `shown`, `not shown`, `unchecked`"),
     ("act_stands", "args: [act]. Whether an act resting on a tip set aside stands (5.12.6): `shown`, qualified \"relied on, set aside\""),
@@ -617,11 +618,11 @@ pub fn write(dir: &Path) {
         }
     }
     v::write_file(dir, "grammar.json", &json!({
-        "about": "The grammar verifier's answers under Agreements draft 26, in the bytes of encoding 3 (both at commit d6bc1337, as the scribe's session P19 left them), each case built from complete acts signed by test identities. Each case lists the acts held (label, id, complete bytes in hex, payload), acts named and not held, the stand-in tables of the layers beside (each keeper's fetch answer: holds, does not hold, cannot be reached; a clock's anchorings; Money; an envelope's chain; other stand-ins, each labelled), the reader, the question, what each stub cMIP was asked and answered, and the expected answer: its word, the grammar rule named, its qualifier, the keepers it rests on and those that do not hold the act, who it names, the cMIP named, and the reason. `also` gives further answers. `form_pass` gives the case's marks on the impact sheet on the form pass (story and answer: kept, rewritten; or new) and where the answer differs from the sheet's prediction. Every answer is read from draft 26, quoted in `decides` (each sentence found word for word in draft 26 at d6bc1337) and named in `reading`, never from code: no grammar verifier of draft 26 exists yet. TEST DATA: every identity, keeper, clock, key, cMIP and stand-in is derived from a fixed label.",
+        "about": "The grammar verifier's answers under Agreements draft 26, in the bytes of encoding 3 (both at commit 6c4d9125, draft 26 as the scribe's session P20 left it), each case built from complete acts signed by test identities. Each case lists the acts held (label, id, complete bytes in hex, payload), acts named and not held, the stand-in tables of the layers beside (each keeper's fetch answer: holds, does not hold, cannot be reached; an anchoring's points; Money; an envelope's chain; other stand-ins, each labelled), the reader, the question, what each stub cMIP was asked and answered, and the expected answer: its word, the grammar rule named, its qualifier, the keepers it rests on and those that do not hold the act, who it names, the cMIP named, and the reason. `also` gives further answers. `form_pass` gives the case's marks on the impact sheet on the form pass (story and answer: kept, rewritten; or new) and where the answer differs from the sheet's prediction. Every answer is read from draft 26, quoted in `decides` (each sentence found word for word in draft 26 at 6c4d9125) and named in `reading`, never from code: no grammar verifier of draft 26 exists yet. TEST DATA: every identity, keeper, anchoring, key, cMIP and stand-in is derived from a fixed label.",
         "spec": v::spec_json(),
         "asks": ASKS.iter().map(|(a, d)| json!({ "ask": a, "about": d })).collect::<Vec<_>>(),
         "stubs": stub::ALL.iter().map(|(t, n, p)| json!({ "task": t, "stub": n, "cmip": v::hx(&stub(n)), "parameters": p, "for": "tests only: answers from its own parameters, as a table" })).collect::<Vec<_>>(),
-        "words": "Answer words are draft 26's (§3.6): shown, not shown, unchecked, invalid; valid, not valid (every check under a socket, naming its cMIP or the default, \"by default\"); fork; dissolved, not dissolved (of an agreement, 5.5.3). Qualifiers: as shown (naming the keepers it rests on), per clock, per anchoring, relied on, set aside, none.",
+        "words": "Answer words are draft 26's (§3.6): shown, not shown, unchecked, invalid; valid, not valid (every check under a socket, naming its cMIP or the default, \"by default\"); fork; dissolved, not dissolved (of an agreement, 5.5.3); met, not met (of an obligation, 5.5.3). Qualifiers: as shown (naming the keepers it rests on), as anchored, per anchoring, relied on, set aside, none.",
         "cases": cases,
     }));
     let v2: J = serde_json::from_str(&std::fs::read_to_string(v::repo_root().join("core/vectors/agreements-new/grammar.json")).unwrap()).unwrap();

@@ -36,12 +36,17 @@ pub mod newcases;
 const D541_DEF: &str = "draft 26, 5.4.1: \"Where they carry no `completion`, they are complete when there is an assent to them in the name of every party they name as a signer, the Terms act itself being its signer's (§4.3), and a party named as an agreement is not counted; the answer names the default, with the words \"by default\"\"";
 const D541_LACK: &str = "draft 26, 5.4.1: \"where one is lacking, the Terms are **not shown** as complete, naming the default in the same way, and never **not valid**: the missing assent may exist.\"";
 const D541_K2: &str = "draft 26, 5.4.1: \"Terms are **complete** when the assents their `completion` socket requires are present: the check made under its cMIP (task K2) answers valid, naming it (§3.6).\"";
-const D36_DEFAULT: &str = "draft 26, §3.6, *A task's output*: \"A verifier answers it **valid** or **not valid**, naming that cMIP, or, where the socket is empty, the default these grammar rules give it, with the words \"by default\", and the ground the check gives\"";
+/// §3.6's sentence as P19 left it, kept only in the two cases that ask whether
+/// an obligation is met (lines 66 and 67): P20 answers those **met** or
+/// **not met**, a move the re-signing on P20 does not make (marked for the
+/// codemeister in the case's `p20`).
+const D36_DEFAULT_P19: &str = "draft 26, §3.6, *A task's output*: \"A verifier answers it **valid** or **not valid**, naming that cMIP, or, where the socket is empty, the default these grammar rules give it, with the words \"by default\", and the ground the check gives\"";
+const D36_DEFAULT: &str = "draft 26, §3.6, *A task's output*: \"A verifier answers it ... **valid** or **not valid** for every other check under a socket, naming that cMIP, or, where the socket is empty, the default these grammar rules give it, with the words \"by default\", and the ground the check gives\"";
 const D36_ASSHOWN: &str = "draft 26, §3.6, *A task's output*: \"Where the check rests on the acts held, its answer is given **as shown**.\"";
 const D36_LACK: &str = "draft 26, §3.6, *A task's output*: \"Where it lacks the cMIP, the answer is **unchecked**.\"";
 const D36_UNCH: &str = "draft 26, §3.6: \"**Unchecked**: the verifier lacks something it needs to apply a grammar rule: a cMIP the Terms name, an act named in a field that it does not hold, or the answer of a keeper the Terms name, which cannot be reached.\"";
 const D36_KEEPERS: &str = "draft 26, §3.6: \"**as shown** (meaning: as far as the acts this verifier holds show), naming how many keepers the answer rests on, and which\"";
-const D36_PERANCH: &str = "draft 26, §3.6: \"or **per anchoring**, with the anchoring named (§5.8), written **per clock** where it is the clock the Terms name.\"";
+const D36_PERANCH: &str = "draft 26, §3.6: \"or **per anchoring**, with the anchoring named (§5.8), written **as anchored** where it is the anchoring the Terms name.\"";
 const D36_INVALID: &str = "draft 26, §3.6: \"An invalid act counts for nothing, for anything: no answer of these grammar rules rests on it, and no act counts through it.\"";
 const D43_FIRST: &str = "draft 26, §4.3, **An author's first act**: \"The act that publishes Terms is its signer's assent to them: it is the assent counted in that signer's name, and the signer does not assent to them again.\"";
 const D531_FIRST: &str = "draft 26, 5.3.1: \"The signer of a Terms act is its first author, whether or not `authors` names them\"";
@@ -57,7 +62,6 @@ const D563: &str = "draft 26, 5.6.3: \"An act with no `for` is made in its signe
 const D551: &str = "draft 26, 5.5.1: \"Terms are never replaced. An agreement has one Terms act, and is dissolved or not dissolved (5.5.3).\"";
 const D571_UNCH: &str = "draft 26, 5.7.1: \"Where `previous` names nothing the verifier holds, the act counts, and the verifier shows that signer's line as **unchecked** before it.\"";
 const D571_INV: &str = "draft 26, 5.7.1: \"An act whose `previous` names, among the acts held, anything that is not an act of the same signer within the same agreement (an act of another signer, or of another agreement; a report; a payment; any record that is no Terms act and no Statement) is **invalid** (§3.6).\"";
-const D572: &str = "draft 26, 5.7.2: \"Where the two acts are assents, neither counts toward the ending condition (5.5.2), nor for the completion of Terms (5.4.1), until that signer's line is resolved, by a resolve in it (§5.12).\"";
 const D5124_CONT: &str = "draft 26, 5.12.4: \"The tip it names in `continues` then counts: for a line, as the next act of the line, which goes on from that branch; for two attempts to dissolve, as the attempt that counts.\"";
 const D5125_ANS: &str = "draft 26, 5.12.5: \"Its answer about the power's check is **valid**, naming the cMIP of the power's socket (K3) it was checked under, and the signer; what the resolve then does is answered **shown**, under 5.12.4; the ending condition is not asked of it.\"";
 const D5127: &str = "draft 26, 5.12.7: \"Where what it names in `resolves` are not the tips of a fork, a verifier answers **not shown** for it as a resolve, with the reason: nothing to resolve;\"";
@@ -71,8 +75,8 @@ const D583_UNREACH: &str = "draft 26, 5.8.3: \"Where a keeper whose answer an ac
 const D583_K9: &str = "draft 26, 5.8.3: \"Where the Terms name several keepers, at how many of them an act must be is said by the cMIP the same Terms name beside them (task K9): a count or a set of the keepers named, never an order.\"";
 const D581: &str = "draft 26, 5.8.1: \"A keeper gives no order and vouches for nothing: every verifier checks each act for itself, and knots order acts (§5.13).\"";
 const D585_READER: &str = "draft 26, 5.8.5: \"A keeper or an anchoring of the reader's own choosing, or one named only by a rule the parties never signed, gives an answer only as that reader's, named so, and never the Terms' own.\"";
-const D585_PROV: &str = "draft 26, 5.8.5: \"**Provisional until anchored.** Terms that state a clock are provisional until their anchoring to it is shown\"";
-const D585_CLOCK: &str = "draft 26, 5.8.5: \"The clock the Terms name is the one every reader uses for that agreement's answers in time, whether a party to it or not, except for a filling (below), qualified **per clock**\"";
+const D585_PROV: &str = "draft 26, 5.8.5: \"**Provisional until anchored.** Terms that state an anchoring are provisional until their anchoring to it is shown\"";
+const D585_ANCH: &str = "draft 26, 5.8.5: \"The anchoring the Terms name is the one every reader uses for that agreement's answers in time, whether a party to it or not, except for a filling (below), qualified **as anchored**\"";
 const D5102_FILL: &str = "draft 26, 5.10.2: \"A spot is filled, by a signer, when its K5 cMIP, applied to the acts held, names that signer on the strength of a **proof**: the acts that cMIP reads to name them; the check is answered **valid**, naming that cMIP (§3.6).\"";
 const D5102_ROLE: &str = "draft 26, 5.10.2: \"an assent that fills a spot names the role's position in `role` (§4.3)\"";
 const D5102_NEW: &str = "draft 26, 5.10.2: \"Whether a spot still takes new identities is its cMIP's, by the spot's conditions; a dissolved agreement's spots take none.\"";
@@ -80,8 +84,9 @@ const D5106_UNREACH: &str = "draft 26, 5.10.6: \"Where a keeper the agreement na
 const D5107_POWER: &str = "draft 26, 5.10.7: \"An assent that fills an unknown party's spot gives no power: a power the Terms carry is given by their known parties and counts only in their names.\"";
 const D553_MET: &str = "draft 26, 5.5.3: \"Obligations under it are met or not met, as the body's cMIP answers (task K1).\"";
 const D553_UNCH: &str = "draft 26, 5.5.3: \"Without that cMIP, whether an obligation is met is **unchecked**;\"";
-const D6_K1: &str = "draft 26, §6, K1: \"among them, for each obligation, met or not met, with its ground, on the clock its Terms name (5.5.3, 5.10.6)\"";
+const D6_K1: &str = "draft 26, §6, K1: \"among them, for each obligation, met or not met, with its ground, as anchored to the anchoring its Terms name (5.5.3, 5.10.6)\"";
 
+const R_518_3: &str = "the story written again without Terms keys 0 and 1 (no versions): the MOR lead's answer 3 to PR 518, 30 November, to check (docs/lead/notes/2026-11-30-answers-impact-sheet.md): \"As leaned: the stories written again without keys 0 and 1; the answers hold.\"";
 const R_LEAD_7: &str = "the MOR lead's answer 7 of 30 November, to check (docs/lead/notes/2026-11-30-answers-impact-sheet.md): \"As leaned: \"valid, by default\", naming the default.\"";
 const R_LEAD_8: &str = "the MOR lead's answer 8 of 30 November, to check: \"As leaned: \"shown\" (cancelled), its reason rewritten.\"";
 const R_FETCH: &str = "the keeper's fetch answer is a stand-in (layers.keepers: holds, does not hold, cannot be reached), labelled so, until the MICS gives its form (draft 26, 5.8.3)";
@@ -139,10 +144,13 @@ pub struct Fp {
     pub stubs_add: Vec<(&'static str, &'static str, &'static str, &'static str)>,
     /// A new name, for a story written again beside a retired answer.
     pub rename: Option<&'static str>,
+    /// Whether the sheet's quotation also decides the case, where draft 26
+    /// holds it (`false`: a story written again that it no longer fits).
+    pub sheet_decides: bool,
 }
 
 fn fp(story: &'static str, answer: &'static str, sheet_rule: &'static str, sheet_quoted: &'static str, sheet_changes: &'static str) -> Fp {
-    Fp { story, answer, sheet_rule, sheet_quoted, sheet_changes, ask: None, new: None, also: None, decides: &[], reading: &[], differs: None, drop_acts: &[], stubs_add: vec![], rename: None }
+    Fp { story, answer, sheet_rule, sheet_quoted, sheet_changes, ask: None, new: None, also: None, decides: &[], reading: &[], differs: None, drop_acts: &[], stubs_add: vec![], rename: None, sheet_decides: true }
 }
 
 impl Fp {
@@ -172,6 +180,16 @@ impl Fp {
     }
     fn drop(mut self, d: &'static [&'static str]) -> Fp {
         self.drop_acts = d;
+        self
+    }
+    /// The story written again (`newcases::stories`), as PR 518's answers 3
+    /// and 4 ask, on P20.
+    fn told(mut self) -> Fp {
+        self.story = "rewritten";
+        self
+    }
+    fn sheet_off(mut self) -> Fp {
+        self.sheet_decides = false;
         self
     }
     fn rename(mut self, n: &'static str) -> Fp {
@@ -230,15 +248,15 @@ pub fn mark(i: usize) -> Option<Fp> {
             .new(na("shown", "5.4.5", "as shown", "it cancels A's assent, the Terms act: it is not shown after the assents that complete the Terms (neither it nor B's assent names the other); a counter signature and an assent are no fork")).decides(&[D545_DEF, D545_ONLY]),
         37 => d("draft 26, 5.4.1", "where one is lacking, the Terms are **not shown** as complete", "no fork: A's assent cancelled, \"not shown as complete\"")
             .ask("completion").new(na("not shown", "5.4.1", "as shown", "not shown as complete, by default: A's assent, the Terms act, is cancelled by her counter signature, not shown after the completing assents; until a new assent")).also(vec![]).decides(&[D545_NOT, D545_ONLY, D541_LACK]),
-        38 => kk("draft 26, 5.7.2", "Two acts by one signer within one agreement that name the same `previous` (or that both name none) are a fork (§3.3)."),
+        38 => kk("draft 26, 5.7.2", "Two acts by one signer within one agreement that name the same `previous` (or that both name none) are a fork (§3.3).").told(),
         39 => d("draft 26, 5.7.2", "Where the two acts are assents, neither counts toward the ending condition (5.5.2), nor for the completion of Terms (5.4.1), until that signer's line is resolved", "neither tip counts for the completion; \"pins\" leaves the reason")
-            .ask("completion").new(completion_valid("complete, by default: A, the one party named as a signer, has her assent, the Terms act, which is no tip; her two later assents are the tips of a fork in her line and count for nothing while it stands, and the completion does not need them"))
-            .decides(&[D541_DEF, D43_FIRST, D572]).reading(&[R_LEAD_7])
+            .ask("completion").new(completion_valid("complete, by default: A, the one party named as a signer, has her assent, the Terms act, which is no tip; her two later notes are the tips of a fork in her line and count for nothing while it stands, and the completion does not need them"))
+            .decides(&[D541_DEF, D43_FIRST]).reading(&[R_LEAD_7]).told().sheet_off()
             .differs("the sheet keeps the tips out of the completion and names 5.7.2, leaving the word as it was (not shown); the completion needs only A's Terms act, which is no tip, so the text gives valid, by default"),
-        40 => kk("draft 26, 5.12.3", "While a fork stands, neither tip counts, and nothing built on either tip counts"),
-        41 => kk("draft 26, 5.12.4", "A fork is resolved by a Statement of kind `resolve` that names every tip in `resolves`, by the list of the tips' ids (§4.3), and one of them in `continues`."),
+        40 => kk("draft 26, 5.12.3", "While a fork stands, neither tip counts, and nothing built on either tip counts").told(),
+        41 => kk("draft 26, 5.12.4", "A fork is resolved by a Statement of kind `resolve` that names every tip in `resolves`, by the list of the tips' ids (§4.3), and one of them in `continues`.").told(),
         42 => d("draft 26, 5.4.1", "Where they carry no `completion`, they are complete when there is an assent to them in the name of every party they name as a signer", "the continued assent counts: \"valid, by default\" (no pin)")
-            .ask("completion").new(completion_valid("complete, by default: A's assent, the Terms act; her continued later assent is not needed")).decides(&[D541_DEF, D5124_CONT]).reading(&[R_LEAD_7]),
+            .ask("completion").new(completion_valid("complete, by default: A's assent, the Terms act; her continued note is not needed")).decides(&[D541_DEF, D5124_CONT]).reading(&[R_LEAD_7]).told(),
         45 => kk("draft 26, 5.7.1", "Where `previous` names nothing the verifier holds, the act counts, and the verifier shows that signer's line as **unchecked** before it."),
         46 => d("draft 26, 5.4.1", "the answer names the default, with the words \"by default\"", "no pin: \"valid, by default\" where every assent is held")
             .ask("completion").new(completion_valid("complete, by default: A's assent (the Terms act) and B's assent, which counts though his line is unchecked before it")).decides(&[D541_DEF, D571_UNCH]).reading(&[R_LEAD_7]),
@@ -310,24 +328,24 @@ pub fn mark(i: usize) -> Option<Fp> {
             .decides(if i == 147 { &[D582, D583_EMPTY, D541_DEF, D585_READER] } else { &[D582, D583_EMPTY, D541_DEF, D581] }).reading(&[R_FETCH, R_LEAD_7]),
         156 | 157 => rr("draft 26, §6, K1", "among them, for each obligation, met or not met, with its ground, on the clock its Terms name (5.5.3, 5.10.6)", "\"still applies\" becomes K1's \"met or not met\", answered valid or not valid, per clock; the keeper's records leave")
             .ask("obligation_met").new(if i == 156 {
-                na("valid", "5.5.3", "per clock", "the K1 stub of v1's body answers that the obligation toward C is met, on clock T, from the anchorings of v1 and of her assent (the stand-in clock's table)").cmip("K1")
+                na("valid", "5.5.3", "as anchored", "the K1 stub of v1's body answers that the obligation toward C is met, as anchored to anchoring T, from the anchorings of v1 and of her assent (the stand-in anchoring's table)").cmip("K1")
             } else {
-                na("not valid", "5.5.3", "per clock", "the K1 stub of v1's body answers that the obligation toward C is not met, on clock T: an open obligation not met, so the agreement cannot be dissolved (5.5.3)").cmip("K1")
+                na("not valid", "5.5.3", "as anchored", "the K1 stub of v1's body answers that the obligation toward C is not met, as anchored to anchoring T: an open obligation not met, so the agreement cannot be dissolved (5.5.3)").cmip("K1")
             })
-            .decides(&[D553_MET, D6_K1, D585_CLOCK, D585_PROV, D36_DEFAULT])
-            .reading(&[R_FETCH, "the clock's table is a stand-in (layers.clocks): an anchoring of v1 to clock T is added to it, so v1 is not provisional (5.8.5); a question in the build log"]),
+            .decides(&[D553_MET, D6_K1, D585_ANCH, D585_PROV, D36_DEFAULT_P19])
+            .reading(&[R_FETCH, "the anchoring's table is a stand-in (layers.anchorings): an anchoring of v1 to anchoring T is added to it, so v1 is not provisional (5.8.5); a question in the build log"]),
         158 => rr("draft 26, 5.5.3", "Without that cMIP, whether an obligation is met is **unchecked**;", "unchecked stands for an obligation (5.5.3); the rule named changes")
             .ask("obligation_met").new(na("unchecked", "5.5.3", "none", "the cMIP that reads v1's words (task K1) is not held: whether the obligation toward C is met is unchecked")).decides(&[D553_UNCH, D36_LACK]).reading(&[R_FETCH]),
         160 => rr("draft 26, 5.7.2", "Two acts by one signer within one agreement that name the same `previous` (or that both name none) are a fork (§3.3).", "no records; B's two notes fork his line, and the completion (A's and B's assents) stands: \"valid, by default\"")
             .ask("completion").new(completion_valid("complete, by default, as shown at the one keeper named: K holds A's Terms act and B's assent; B's two later notes fork his line, and the completion needs neither").keepers(&["keeper K (test)"], &[]))
             .decides(&[D541_DEF, D582, D583_EMPTY]).reading(&[R_FETCH, R_LEAD_7]),
         161 => fp("rewritten", "kept", "draft 26, 5.7.2", "A verifier holding both MUST answer **fork** for that signer.", "no records; fork stands").reading(&[R_FETCH]),
-        162 | 163 => d("draft 26, 5.12.7", "Where what it names in `resolves` are not the tips of a fork, a verifier answers **not shown** for it as a resolve, with the reason: nothing to resolve;", "the rule named is 5.12.7, and \"resolving update\" becomes \"resolve\"")
-            .reading(if i == 163 { &["the story keeps v2a and v2b, updates, as written: their bytes carry Terms keys 0 and 1, retired, so a checker rejects them (E4); what the resolve names are no tips of a fork either way (a question in the build log)"] } else { &[] })
+        162 | 163 => fp(if i == 163 { "rewritten" } else { "kept" }, "rewritten", "draft 26, 5.12.7", "Where what it names in `resolves` are not the tips of a fork, a verifier answers **not shown** for it as a resolve, with the reason: nothing to resolve;", "the rule named is 5.12.7, and \"resolving update\" becomes \"resolve\"")
+            .reading(if i == 163 { &[R_518_3] } else { &[] })
             .new(na("not shown", "5.12.7", "as shown", if i == 162 { "not shown as a resolve: what it names in `resolves` is no tip of a fork in its signer's line: nothing to resolve" } else { "not shown as a resolve: A's line holds no fork, and what it names in `resolves` are not the tips of a fork: nothing to resolve" })).decides(&[D5127]),
         165 => d("draft 26, 5.13.3", "Where the acts that could show B after A need an act that is named in a field of an act held, and the verifier does not hold it, the answer is **unchecked** (§3.6): never a yes, and never a no.", "unchecked stands; the rule named is 5.13.3's missing act")
             .new(na("unchecked", "5.13.3", "none", "whether what it names in `resolves` are the tips of a fork in A's line needs the act not held: it might be an act of A's naming the same `previous`")).decides(&[D5133_MISS]),
-        168 => kk("draft 26, 5.13.4", "An act that names another, directly or through acts that name it, came after it.").reading(&["the story keeps v2, an update, as written: its bytes carry Terms keys 0 and 1, retired, so a checker rejects it (E4); it is still an act whose fields are knots (5.13.1), and the order stands (a question in the build log)"]),
+        168 => kk("draft 26, 5.13.4", "An act that names another, directly or through acts that name it, came after it.").reading(&[R_518_3]).told(),
         169 => kk("draft 26, 5.13.1", "the layer below's `prev` and `refs`"),
         170 => rr("draft 26, 5.8.5", "A keeper or an anchoring of the reader's own choosing", "no records: complete, as shown, naming K; the reader's anchoring X is the reader's answer, named so")
             .ask("completion").new(completion_valid("complete, by default, as shown at the one keeper named: K holds A's Terms act and B's assent").keepers(&["keeper K (test)"], &[]))
@@ -502,7 +520,7 @@ pub fn apply(old: Vec<J>, stories: HashMap<usize, J>, draft: &str) -> Vec<J> {
         let sheet = format!("{}: \"{}\"", f.sheet_rule, f.sheet_quoted);
         // The sheet's quotation is the sheet's record (`form_pass.sheet`); it
         // decides the case only where draft 26 still holds it word for word.
-        if !f.sheet_rule.is_empty() && f.sheet_rule.starts_with("draft 26") && stands(&sheet, draft) {
+        if f.sheet_decides && !f.sheet_rule.is_empty() && f.sheet_rule.starts_with("draft 26") && stands(&sheet, draft) {
             decides.push(sheet.clone());
         }
         for d in f.decides {
@@ -517,12 +535,26 @@ pub fn apply(old: Vec<J>, stories: HashMap<usize, J>, draft: &str) -> Vec<J> {
         }
         let mut seen = vec![];
         decides.retain(|d| if seen.contains(d) { false } else { seen.push(d.clone()); true });
+        // Lines 66 and 67 ask whether an obligation is met: draft 26 as P20
+        // left it answers that **met** or **not met** (§3.6), a move beyond
+        // the three the re-signing on P20 expects. Their answer stays as it
+        // was, with §3.6's sentence as P19 left it, and they are marked.
+        let p20_marked = i == 156 || i == 157;
         for d in &decides {
-            if d.starts_with("draft 26") {
+            if d.starts_with("draft 26") && !(p20_marked && d == D36_DEFAULT_P19) {
                 assert!(stands(d, draft), "case {i}: not found in draft 26: {d}");
             }
         }
         m.insert("decides".into(), json!(decides));
+        if p20_marked {
+            m.insert("for_the_codemeister".into(), json!({
+                "on": "the re-signing on P20 (draft 26 at 6c4d9125)",
+                "found": "draft 26, §3.6, *A task's output*, now: \"A verifier answers it **met** or **not met** where it asks whether an obligation is met, as it answers **dissolved** or **not dissolved** of the agreement, and **valid** or **not valid** for every other check under a socket\"",
+                "kept": "the answer's word as P19 left it (valid or not valid), with §3.6's sentence as P19 left it in `decides`, not found word for word at 6c4d9125; only the qualifier moved, per clock to as anchored",
+                "would_be": if i == 156 { "met, 5.5.3, as anchored, the K1 stub named" } else { "not met, 5.5.3, as anchored, the K1 stub named" },
+                "why_not_made": "a move beyond the three the re-signing expects (the MOR lead, 8 December): listed under \"moved otherwise\", not accepted, for the codemeister"
+            }));
+        }
         m.insert("quoted_before".into(), json!({ "about": "quotations of draft 26 at b58e417 that this case carried when written, no longer found word for word in draft 26 at df056f6d: a record, not what decides it", "quotes": before }));
         let mut reading: Vec<J> = m["reading"].as_array().unwrap().clone();
         for r in f.reading {
