@@ -58,6 +58,7 @@ Not yet under review.
 
 ## How the texts are written now
 
+- **One document, the MIR** (MOR Inscribed Rules): a common frame, what the MICS were, then layer by layer, Identity first; a layer's part is called by its layer; "MICS" retires. ("One document, the MIR: a common frame, then layer by layer".)
 - **A redraft, not an edit;** experimenting is over; the texts are written starting from Identity, layer by layer. The MICS is written anew on the audit's map (PR 567); version 37 is the record. ("Ready to truly write: a redraft, the bare minimum, layer by layer from Identity".)
 - **The bare minimum:** only the sockets matter, and all that goes with them in answers and format, with room for what he might have forgotten; how the blocks are used is for Dubsar's documents. (The same entry.)
 - **Six layers,** Identity layer 0, Development the last. **The collective is gone from Identity,** replaced by an agreement as a party. ("Six layers; the collective is gone from Identity".)
