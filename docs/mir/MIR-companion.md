@@ -9,9 +9,9 @@ The frame is `docs/mir/MIR.md`. Its sources, named below by short name:
 - **the answers**: `docs/lead/notes/2026-12-10-answers-mics-audit-and-outbox.md` (the MOR lead, 10 December 2026), its fifteen answers numbered as it numbers them;
 - **the audit**: `docs/reviews/fable-mics-audit.md` (branch claude/mics-audit-1yr154), rows by their labels (P, S, C, I, T, E, M, A, D, R, O, G);
 - **version 37**: `spec/02-MOR-MICS-v37.md`, the record, read and not edited;
-- **draft 26**: `spec/MIR-agreements-draft-26.md` at 3d887056, with its companion;
-- **Money 15**: `spec/MIR-money-draft-15.md` at 6fda2ee4;
-- **header 2**: `docs/lead/proposals/header-2.md` at e60cc942 (the header's second draft, as the header session left it);
+- **draft 26**: `docs/agreements-from-scratch/draft-26.md` at 3d887056, with its companion;
+- **Money 15**: `docs/money-redraft/MIR-money-draft-15.md` at 6fda2ee4;
+- **header 2**: `docs/header/header-section-draft-2.md` at e60cc942 (the header's second draft, as the header session left it);
 - **the standing texts**: Identity draft 16, Text draft 11, Envelopes draft 12, Development draft 12, on main;
 - **the principles**: `docs/lead/principles.md`.
 
