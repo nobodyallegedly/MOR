@@ -24,7 +24,7 @@ Text: draft 26 at commit 3d887056 (pull request 292; sha256 44af221f…), after 
 - **No succession of a party;** a change of who they are is renew or exit. ("A change of who they are: renew or exit".)
 - **Gone to cMIPs:** §5.11, shares and how they move, collectives, referrals, vows. ("§5.11 goes"; "Shares and how they move are the cMIPs'"; "The header's lines, one by one".)
 
-Waiting: the codemeister's re-signing on 3d887056 and its small session; one word in 5.8.3 at the next pass; held for him, whether "time" leaves with "clock".
+Waiting: the codemeister's re-signing on 3d887056 and its small session; one word in 5.8.3 at the next pass; "time" leaving with "clock" ("Time is the cMIPs' business").
 
 ## The header
 
@@ -55,6 +55,16 @@ Not yet under review.
 - **A specification is a Text act,** named by its id. ("A specification is a Text act, named by its id".)
 - **A cMIP's header lines:** its fingerprint, which is its MOR name, and every task it uses; its fee. ("The header's lines, one by one".)
 - **Transport:** a shared language for relays to define their own; a relay program and a relay are two things; the running relay's service is Agreements'; a relay program's statement is a specification with its Text act. ("A shared language for transport, defined by the relays".)
+
+## How the texts are written now
+
+- **A redraft, not an edit;** experimenting is over; the texts are written starting from Identity, layer by layer. The MICS is written anew on the audit's map (PR 567); version 37 is the record. ("Ready to truly write: a redraft, the bare minimum, layer by layer from Identity".)
+- **The bare minimum:** only the sockets matter, and all that goes with them in answers and format, with room for what he might have forgotten; how the blocks are used is for Dubsar's documents. (The same entry.)
+- **Six layers,** Identity layer 0, Development the last. **The collective is gone from Identity,** replaced by an agreement as a party. ("Six layers; the collective is gone from Identity".)
+- **Words:** "the delegate" and "delegating", not "agent" or "hand their voice"; a cMIP "checks", "judge" being kept for humans; "mandate", "verdict", "pair", "act type", "the keepers' socket", "relied on, set aside", `anchoring` and "as anchored" stay. ("The core's words: the delegate, delegating, checks".)
+- **No time:** "time" leaves the texts with "clock"; the core keeps three guarantees about the anchoring; what a moment is, is the cMIP's. ("Time is the cMIPs' business".)
+- **Not a town square:** the first hop is not the core's; transport is not specified, only how to specify it. ("Not a town square: the first hop is not the core's".)
+- **Money, small:** an invoice's `serves` names the act of Agreements that makes it due; a rail that splits is Module business. ("The invoice's `serves` is widened; a rail that splits is Module business".)
 
 ## Envelopes, Identity, Text, the MICS
 
