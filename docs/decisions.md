@@ -8,6 +8,19 @@
 
 ## Current wish
 
+**Stint from 10 December 2026: working towards a final draft.**
+
+> "We’re working towards a final draft." (10 December, 16:59)
+
+His message whole: "Let’s replace the wish… We’re working towards a final draft." Asked whether everything from the stint of 26 November carries over (all that was arrived at under "updating the core after the findings", as gathered in `docs/lead/what-stands-now.md`, and the two stints before it, already carried), he (17:01): "Yes, that’s the plan. We’re not really using the simulation findings to update."
+*Arrived at (to check):* everything from the stint of 26 November carries over, and the stints of 20 November and of 10 to 20 November with it. The work is the final draft of the core: one document, the MIR, a common frame and then layer by layer. The simulation's findings are not what the texts are being updated from.
+
+## His words in this stint
+
+*(Entries of the stint from 10 December, 16:59, go here.)*
+
+## The previous stint, 26 November to 10 December: updating the core after the findings
+
 **Stint from 26 November 2026: updating the core after the findings.**
 
 > "We need to change the current wish to updating the core after the findings" (26 November, 16:46)
@@ -15,7 +28,7 @@
 Asked whether everything from the stint of 20 November carries over (the pow wow of 26 November, wave two as planned, Money's findings waiting for the Money review), he (16:47): "Yes, we’ll go back to analysis, maybe add the focus on agreements"
 *Arrived at (to check):* everything from the stint of 20 November carries over, and the stint of 10 to 20 November with it. The analysis of the round is returned to later. The focus is Agreements ("maybe", in his word).
 
-## His words in this stint
+## His words in the stint of 26 November
 
 **The gate and the pin; a fork, not a race** (26 November, 17:39–17:46; wave two's first question, from the scribe's check, pull request 266, conflicts M2 to M4, and Fable 5.1's fourth attack, pull request 264, break 1). The MOR lead asked whether an update still needs to be pinned ("Terms are in force only once their order is pinned", 18 November) now that "one gate" asks no other assent; leaned that the pin stays, being order and not consent, so that two valid updates nothing orders are a fork with draft 25's way out, not a race with none; and owned that "race", in his reading back of "valid means in force", was the MOR lead's word. He: "I think I got it but want to be sure. Reword it pls" The MOR lead retold it with Ana, Ben and Carla. He: "So the pin and the gates are…" The MOR lead: two checks, the gate asking whether it is allowed (the old version's rule: valid or not), the pin asking when, against the others (a place or the signers' knots); the old second gate, every signer assenting again, is the one removed. He: "In MOR terms, in specs pls" The MOR lead set it out as the MOR lead's wording for draft 26: G4.8, an update replaces only if (a) the update condition answers valid and (b) its order after the last replacement is shown, per the place or by the knots; G4.7, of two updates of one version, the later is late where (b) orders them, and where nothing orders them they are a fork, the old version staying in force until resolved as G12.3 and G12.4 say. He: "How is this then enforced? Client compliance? When I think about agreements, I always think about malicious clients…" The MOR lead: by verification, every honest verifier computing the same answer from signed bytes; a malicious client can sign a rival (a visible fork), withhold its knot (the silent signer: not shown, cured by naming a place), withhold acts (unchecked, never a yes), lie to its own user (client conformance, cured by any other client); a lying place's lie is signed. He: "The agree,ent own way of resolving forks… how is that decided?" The MOR lead: by a resolving update the agreement's own update condition answers valid, or under a power to resolve given in advance (G12.3, G12.4); while it stands both tips stop and the shared version stays in force; strangers who relied on a set-aside tip keep it, disputed (G12.5). He: "Ok, that”s what I was trying to remember we forced the deadlock and push them to resolve it"
 - *Arrived at (to check):* an update passes two checks: the gate (the update condition of the version it replaces answers valid; no other assent asked) and the pin (its order is shown, by the place the Terms name or by the signers' knots). Two updates that both pass the gate and that nothing orders are a fork, as draft 25 has it: both stop, the shared version stays in force, and the agreement's own people resolve it by its own rule or the resolver named in advance. The deadlock is forced on purpose, to push them to resolve it. "Race", the MOR lead's word on 26 November, is withdrawn for updates of Terms.
