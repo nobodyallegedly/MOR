@@ -61,6 +61,9 @@ Not yet under review.
 - **One document, the MIR** (MOR Inscribed Rules): a common frame, what the MICS were, then layer by layer, Identity first; a layer's part is called by its layer; "MICS" retires. ("One document, the MIR: a common frame, then layer by layer".)
 - **A redraft, not an edit;** experimenting is over; the texts are written starting from Identity, layer by layer. The MICS is written anew on the audit's map (PR 567); version 37 is the record. ("Ready to truly write: a redraft, the bare minimum, layer by layer from Identity".)
 - **The bare minimum:** only the sockets matter, and all that goes with them in answers and format, with room for what he might have forgotten; how the blocks are used is for Dubsar's documents. (The same entry.)
+- **Six layers by count,** 0 to 5. Identity is the ground, judged alone; the direction holds among the four that stack (Text, Envelopes, Money, Agreements); Development is read by all and judges no other layer's act. ("The frame's first draft: the report block leaves; the ground, the four and the free electron".)
+- **The report block leaves the core;** a cMIP's, on Dubsar's list. "Knot", "pointer", "statement", "root" stay. (The same entry.)
+- **The frame:** first draft at 3b7f1802 (PR 571, docs/mir/), under review.
 - **Six layers,** Identity layer 0, Development the last. **The collective is gone from Identity,** replaced by an agreement as a party. ("Six layers; the collective is gone from Identity".)
 - **Words:** "the delegate" and "delegating", not "agent" or "hand their voice"; a cMIP "checks", "judge" being kept for humans; "mandate", "verdict", "pair", "act type", "the keepers' socket", "relied on, set aside", `anchoring` and "as anchored" stay. ("The core's words: the delegate, delegating, checks".)
 - **No time:** "time" leaves the texts with "clock"; the core keeps three guarantees about the anchoring; what a moment is, is the cMIP's. ("Time is the cMIPs' business".)
