@@ -44,3 +44,15 @@ Also, from the audit's section 2: the sub-act rule (W13) is not written, sub-act
 6. **A cMIP's declared tasks:** in the frame: a guarantee no cMIP may break.
 7. **G8.2 and G8.4:** to Agreements' part. G8.2, a time inside an act, is read there by "Time is the cMIPs' business" and may leave altogether.
 8. **"Mandate":** yes, the ledger's sense ("The core's words: the delegate, delegating, checks"): an agreement of its own, never acting in a person's name.
+
+## F2's seven (the frame's second pass, PR 571, at da52653e)
+
+*The MOR lead, 10 December 2026, 21:00. All seven as the scribe leans; none for him.*
+
+1. **"By Identity's, on which everything rests"** (§3): it is his "Identity is the ground", no more; it stays.
+2. **The list's last bullet** (§5): yes. A part that finds no word in the closed list asks; it does not add one.
+3. **Development's own acts:** Development's part says by which rules they are judged; the frame adds nothing now.
+4. **"One check, not two verdicts":** the companion says which two; the frame's line stands.
+5. **"Neither replacing the other":** left to each part, as the frame already says of what a fork means.
+6. **The guarantee's "something":** unchanged; Agreements' and Money's parts say what it is in their acts.
+7. **`for` in block matching** (§7): the header's rule kept; Agreements' part gives the `for` line.
