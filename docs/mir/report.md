@@ -1,149 +1,178 @@
-# The MIR, common frame: report of session F2
+# The MIR, Identity's part: report of session I1
 
-*The scribe's, 10 December 2026, for Nobody, allegedly, and the MOR lead. Nothing in it is a decision. Branch `claude/amazing-goldberg-6xxlz5`, pull request 571, from 3b7f1802 (session F1's last commit). Version 37 stays the record; nothing is merged until both have read it. F1's report is in this file's history at 3b7f1802.*
+*The scribe's, 10 December 2026, for Nobody, allegedly, and the MOR lead. Nothing in it is a decision. Branch `claude/amazing-goldberg-6xxlz5`, pull request 571, from da52653e (session F2's last commit). Draft 16 stays the record; nothing is merged until both have read it. F2's report is in this file's history at da52653e.*
 
 ## In plain words
 
-The frame's first draft named three flaws and asked eleven questions. All eleven were answered, by Nobody, allegedly, or by the MOR lead, and this pass writes the answers in and nothing else. The biggest change is how the layers relate. Identity is the ground: everything rests on it, and an act of Identity is judged in Identity alone. Text, Envelopes, Money and Agreements stack on it, and only among those four does a layer judge by the layers below it and answer "shown" of what rests above. Development is read by every layer and gives no verdict on another layer's act; no layer waits on it. The list of answers gains one wording, "not an act of that layer", for bytes outside a format, and is now closed. An act whose route reaches no text is not valid, or unchecked where the route passes through an act the verifier does not hold. The report block leaves the core: it is a cMIP's, listed for the Dubsar Suite. No answer was stopped at.
+Identity's part is written after the frame, from draft 16, by three moves and no fourth. What served only things that are gone is removed: the collective, the old grant with its scoped key, the keeper's record, and what draft 16 held only for Agreements as it was, the chain signature first. The reasoning, the advice, the history, the "how to read", the stated costs, the examples and the freeze scenarios leave for the companion or stay in the record. Everything else is said once, in the frame's words: draft 16's own answer words (valid, invalid, void, disputed, pending, unknown, scoped, contested, "not counting", "re-homed without audit") are each given in the frame's closed list. No rule of Identity decides anything other than it did in draft 16; where a word of the list carries a rule's decision only together with the rule it names, the report says so and asks the MOR lead to read it. Nothing was stopped at; thirteen questions are below, one set apart for Nobody, allegedly. The part is 659 lines and 13,768 words against draft 16's 1,114 and 21,933: about three fifths of the words, with every rule but one (rule 8, the scoped key's) and every format but one (type 16, the chain signature's).
 
-## What F2 changed
+## What was removed
 
-| F2 | Item | Where | What was written | Stopped |
-| --- | --- | --- | --- | --- |
-| (a) | Flaw 1: the direction | §3 | six layers by count; Identity the ground, judged alone; the direction among the four that stack; Development read by every layer, no verdict on another's act, no layer's verdict waiting on it; "ground" in plain words, not bold; "free electron" not written; the scribe's lean not written | no |
-| (b) | Flaw 2: bytes outside a format | §2, §5, §9 | "not an act of that layer", one wording, said with the layer's name, in the list; "the list is closed"; §9's item gone; the list's last bullet: "brings its answers to the list, or says what in it cannot be" became "gives its answers in this list's words" (the list being closed; for the MOR lead to read, question 2) | no |
-| (c) | Flaw 3: an act that reaches no text | §4, §7, §9 | **not valid**, by the rule its part gives the route; **unchecked** where the route runs through an act not held; no new word; §9's item gone | no |
-| (d) | 4: task numbers | §6, §9 | 18 to 24 stand; "(listed)" gone from the seven rows and from the rows of 8 to 10 and 12 to 15; §9's item gone; "a number is never reused" stands | no |
-| (e) | 5: `for` in every layer | §4 | "In every layer, an act with no `for` is made in its signer's own name only, and MUST NOT later be counted as made for anyone (to check: the MOR lead's reading). An act of Identity never carries `for` (to check at Identity's part)."; the opening "Any act MAY carry `for`" became "Any act but an act of Identity MAY carry `for`", to agree with it | no |
-| (f) | 6: declared tasks | §6 | "a guarantee no cMIP may break"; added to the list of what no cMIP may break; "to check" gone; how a cMIP declares them waits on Development | no |
-| (g) | 7: G8.2, G8.4 | report, companion | not written; listed for Agreements' part, G8.2 with the note that "Time is the cMIPs' business" may take it away altogether | no |
-| (h) | 8: mandate | §4 | kept as it stood, in the ledger's sense, an agreement of its own; no change to the frame's line | no |
-| (i) | His three: the report block | MIR.md, §9 | absent from both (it was never written in the frame); listed for the Dubsar Suite as a cMIP's; the companion's line moved to "What left, and where" | no |
-| (i) | His three: knot, pointer, statement, root | report, companion | kept; their "for him to read" marks gone | no |
-| (i) | His three: the italic head | head | kept; "this head stays until the freeze" added; "first draft, session F1" became "second draft, sessions F1 and F2" | no |
+Each with his line, counted in draft 16 as whole words (case ignored); the companion's 5.2 has the detail.
 
-Written 9 (a to f, h, and the head and the four words of (i)); listed 2 (g, and the report block of (i)); stopped 0. Counted as the eleven: written 9, listed 2, stopped 0.
-
-**§3 before** (F1, 3b7f1802):
-
-> The core is six layers, each depending on those beneath it. They are numbered in this order wherever a format names a layer: 0 Identity, 1 Text, 2 Envelopes, 3 Money, 4 Agreements, 5 Development. Nothing works without Identity, layer 0. Each layer has one part of this document, called by its layer's name; a layer's acts, its rules and its sockets are written there, and nowhere else.
->
-> **The direction.** A layer judges an act by its own rules and by those of the layers below it, and by nothing above. Of what rests on a layer above, it answers **shown** (§5), naming what it rests on: it establishes that the act names that thing, and no more, and leaves the verdict to the layer that holds the rule. So whether an act made for an agreement counts in that agreement's name is Agreements' to answer (§4); the layer the act is of answers shown, naming the agreement, never valid in that name. The direction holds from Text upward: an act of Identity is judged in Identity alone, by Identity's rules, whatever rests on it (to check; waits on Identity).
-
-**§3 after** (F2):
-
-> The core is six layers, counted from Identity and numbered so wherever a format names a layer: 0 Identity, 1 Text, 2 Envelopes, 3 Money, 4 Agreements, 5 Development. The numbers count the layers; the direction between them is below. Each layer has one part of this document, called by its layer's name; a layer's acts, its rules and its sockets are written there, and nowhere else.
->
-> Identity is the ground: everything rests on it, and nothing works without it. An act of Identity is judged in Identity alone, by Identity's rules, whatever rests on it.
->
-> **The direction.** Text, Envelopes, Money and Agreements stack, in that order, on Identity. Among these four, a layer judges an act by its own rules, by those of the stacked layers below it, and by Identity's, on which everything rests; by nothing above. Of what rests on a layer above, it answers **shown** (§5), naming what it rests on: it establishes that the act names that thing, and no more, and leaves the verdict to the layer that holds the rule. So whether an act made for an agreement counts in that agreement's name is Agreements' to answer (§4); the layer the act is of answers shown, naming the agreement, never valid in that name.
->
-> Development is read by every layer, and gives no verdict on another layer's act: a layer may read what Development's part defines, and no layer's verdict waits on Development.
-
-"By Identity's, on which everything rests" is the scribe's reading of "Identity the ground, everything rests on it": every act of the four is signed, and its signature is checked by Identity's rules (§2). Without it the narrowed sentence would have Text judge by nothing but its own rules. Listed for the MOR lead to read (question 1); not a stop, since it keeps what the first draft's "the layers below it" already said of Identity.
-
-**Sizes**, by `wc -l` and `wc -w`: `MIR.md` 160 lines and 5,422 words before, 162 lines and 5,456 words after; non-empty lines 112 before and after. `MIR-companion.md` 210 lines before, 220 after.
-
-## What waits on a layer
-
-Thirty markings "waits on", on 23 lines (F1's script counted 24 markings on 21 lines; this pass's script counts every occurrence, and gives F1's text 31 on 24 lines: one marking is gone, the direction's, which is his now). By layer:
-
-- **Identity** (12): identity as the hash of its genesis act; the scheme and the binding; the verifier's check of signature and binding; its word for an act under a scheme not implemented; the encoding written once in its part; the signer's line (`prev`, position, summary); "Written for people" (`mid`, `mact`, `mspec`, `mwork`); the relay, homes; its answers (unknown, pending, void, disputed, scoped); tasks 1 to 3. Gone since F1: whether an act of Identity may carry `for` (now "never", to check at Identity's part) and the direction's exception (now his).
-- **Envelopes** (13): outside, inside, signature; the act id over the outside; deterministic CBOR in one shape; the specification and type fields; public and private acts; hints; client conformance as a whole; the reference (`refs`); task 5; the relay, nothing trusted unsigned; its answers; the route of its acts to a text.
-- **Development** (5): a specification's fields and its publishing; how a cMIP declares its tasks; the Module; its answers; one document, one fingerprint (§9).
-- **Text** (4): canonical text; the Text act; task 4; its answers.
-- **Money, Agreements** (0): their texts are redrafted; the frame takes their words as they stand.
-
-## The seven reader rules
-
-| Rule | Holds everywhere | Now |
+| Removed | His line | Count in draft 16 |
 | --- | --- | --- |
-| G7.3 (what is latest: as shown) | yes | rule 1 |
-| G8.1 (who stated a thing about the world) | yes | rule 2 |
-| G8.2 (a time inside an act is its signer's claim) | fails in Identity and Envelopes, and names time | not written; listed for Agreements' part, where "Time is the cMIPs' business" may take it away altogether (F1's eight, 7) |
-| G8.3 (no value moved on any act but a receipt) | yes | rule 3 |
-| G8.4 (fillings and legs with whoever confirmed them) | fails outside Agreements | not written; listed for Agreements' part (F1's eight, 7) |
-| G9.1 (unchecked where something is lacking) | yes, the word waiting on Identity, Envelopes, Development | rule 4 |
-| G9.2 (where a verifier stops) | yes | rule 5 |
+| The collective: the identity with no signing key and a founding agreement; its genesis signed by a chain key; its rotation installing no key; its homeless rotation as its own escape endorsement; everyday check 4; the one-way door in the format (genesis field 0 and rotation field 2 are now required) | "That is gone. It was replaced by the concept of agreement as a party" (10 December) | "collective" 40 |
+| The old grant: the scoped key, the grant key, the answer word "scoped", rule 8 whole, the scoped branches of everyday check 2, rule 5, rule 34 and the private-link list; rule 16's second sentence; the bridges built "on grants" | "Agreed. Grants can be built with safer mechanics elsewhere" (2 December) | "scoped" 21, "grant" 11 |
+| The keeper's record: rule 34's second bullet and "save the exception stated there for keeper records"; the paragraph "Agreements' exception for a keeper's record"; the keeper in everyday check 2; "Keepers MUST (see Agreements)" of rule 23; "no keeper record" among what nothing binding may be | "It’s a service people can run to serve agreements, not a must, I’d say" (28 November) | "keeper" 21 |
+| Held only for Agreements as it was: the chain signature (type 16, section 7, its checks, its mentions); thirteen Agreements rules cited by old number; "stake transfers", "a seller's sale", "a relied-on version's completeness", `MOR/law/leftover` | the ground for Identity: "removed where nothing else rests on it"; "Nothing is ever updated, it’s new acts." | "chain signature" 32, "Agreements rule" 13, "stake" 3, "transfer" 4 |
+| Clock and time | "No such thing as a clock on MOR. There is anchoring." (2 December); "Yes, the core documents should only state the bare minimum." (10 December) | "clock" 3, "time" 6 |
+| MICS | "One document, the MIR" (9 December) | "MICS" 3 |
+
+## What was taken out, and where
+
+To the companion's 5.3, or to the record (draft 16 on main): "How to read this MIR"; the glossary "Words used in this MIR" (each word now defined in bold where first used, in §2 of the part); fifteen *In short* summaries; eighteen stated costs (sixteen distinct, listed by rule in the companion so that none is mistaken for an oversight); the thirty-three reasoning bullets, by title; the italic commentary beside each rule; the thirty-one freeze scenarios, walked on the part in the companion's 5.8; every example of use, the example address among them; the "Parameters" section, whose settled items are the part's §3 and whose open items are its §6.
+
+## What was kept because something rests on it
+
+1. **The chain signature, first.** Draft 16 says Agreements uses it; draft 26 names it nowhere (0), Money 15 nowhere (0), no Dubs' stand-in row names it. Within Identity it rests on one thing: the third of three means by which a successor confirms a succession, "by a chain signature of the successor naming the rotation, which a collective signs under its key grammar", whose stated cost and whose scenario (5.8b) tie it to the collective; a person has the two other means. The audit's I12 reads "the collective's confirmation: gone with the collective". So nothing else was found to rest on it, and by the ground's rule it is not written: type 16, section 7, its checks, and its mentions in receipt check 1, "Which rotation counts", everyday check 2 and the escape endorsement's binding. The part says where it fell, each "to check"; the companion's 5.4 keeps its format whole so that it can be put back. Reported, not decided: question 5, and the one set apart for Nobody, allegedly.
+2. **The declarations slot** (rule 31): Money 15 rests on it (the vault, the routing and custody declarations "sit in Identity's declarations slot (Identity rule 31)").
+3. **The witness act** (rules 10, 11; type 15): draft 26 §2 rests on it; the ledger made reliance a witness act (26 November).
+4. **Rule 34's acknowledgement bullet**: draft 26 §2 rests on it ("those kept because another relied on them (rule 34)").
+5. **Rules 6 and 7** (the two keys): Money 15 cites them for its two pots; rule 7 now says "a rotation" only.
+6. **The `successor` shape**, shared with the link claim; **the proofs** and the Merkle tree (RFC 9162), audit resting on them; **the three tasks**, the frame's table resting on them.
+7. **A relay's identifier**, for a home: its operator's identity ("A home's address"), which draft 26 and DubLaw's I2 read; the frame's §9 item stays open for Envelopes' half.
+
+## The frame's twelve
+
+Each line of the frame that waited on Identity, confirmed or corrected in the frame's text (ten lines, twelve markings; the frame otherwise untouched, 162 lines before and after):
+
+| # | Line | Confirmed or corrected |
+| --- | --- | --- |
+| 1 | §2, one signer: "its keys sign for it" | confirmed; the marking gone |
+| 2 | §2, how an act is signed: the scheme by number or fingerprint | confirmed |
+| 3 | §2, "the key that signs is bound to the signer's identity chain by the act's `binding`" | **corrected**: a genesis and a rotation carry no `binding`; now "by the act's `binding` for every act but an act of that chain, whose key the chain act before it commits" |
+| 4 | §2, the verifier's check of signature and binding | **corrected**: "for an act that carries `binding`, that it names an act of the signer's identity chain that bound that key and counts" (draft 16's everyday check 2 requires that the act counts) |
+| 5 | §2, "its word for such an act" (a scheme not implemented) | confirmed with the word: unchecked |
+| 6 | §2, the encoding written once in Identity's part | confirmed; it is the part's §3 |
+| 7 | §2, the signer's line: `prev` on every act but an identity-chain act | confirmed for Identity's half; the marking now "(Identity; waits on Envelopes)" |
+| 8 | §5, the last bullet: Identity's words given in the list's words | confirmed: "Identity's part gives its answers in this list's words"; the three other layers' bullet unchanged |
+| 9 to 11 | §6, tasks 1, 2, 3 | confirmed, with draft 16's names; the markings gone |
+| 12 | §7, "Written for people" (`mid`, `mact`, `mspec`, `mwork`) | confirmed; `mkey` exists too, which the header does not use |
+| 12 | §7, homes as relays in a role | confirmed for Identity: a relay is operated by an identity and has none of its own; the marking now "(Identity; waits on Envelopes)" |
+
+Not touched, though read at the part: §4's "An act of Identity never carries `for` (to check at Identity's part)" is confirmed by the formats (none lists `for`), and the part says so; its marker is the frame's next pass's to change. §4's "Acts of Identity … need none (to check)" is confirmed the same way. §9's "identifier of a relay" is half answered (a home is named by its operator's identity).
+
+## Draft 16's answer words
+
+Each with the frame's word that now says it (the companion's 5.6 has the rule each rests on and why it says the same). Given 11, stopped 0, to check 3.
+
+| Draft 16 | Given as | To check |
+| --- | --- | --- |
+| valid | valid | |
+| invalid, where the act's own bytes and the acts it names fix the failure | invalid | |
+| invalid, where the chain's state as held decides (an act bound to a rotation that lost at the home rule, or to a homeless rotation an objection undid) | not valid, naming the rule and the act | yes (question 2): the frame's invalid is never given where an act not held could change the answer |
+| a map outside its format ("invalid") | not an Identity act | (the frame's, F1's eight, 2) |
+| void | not valid, naming the rotation or the objection | |
+| not counting | not valid, naming the rotation that counts | |
+| disputed ("valid and shown as disputed") | valid, every answer naming rule 34 ("valid by reliance") | yes (question 1): "relied on, set aside" not used, the frame giving it to Agreements and draft 26 saying it is not Identity's disputed |
+| pending | unchecked, naming the home receipts lacking | yes (question 3) |
+| unknown, cannot tell | unchecked, naming what is lacking; the reason "evidence that cannot be judged" | (question 3) |
+| scoped | not written | gone with the grant |
+| contested (a position, a rotation, routes) | fork, which the home rule resolves, or nothing resolves but the escape; a fork of the routes chain | |
+| contesting (a receipt voided and acknowledged) | "shown against that chain position, and decides nothing" | |
+| re-homed without audit | as shown, naming the attempt; unchecked for every purpose but reading and following | (question 6) |
+| the seven reasons a chain stops | kept as reasons, three renamed: "the genesis unchecked", "none counts yet", "evidence that cannot be judged", "a fork" | |
+| the cMIPs' words in tasks 1 and 3 (valid, invalid, pending, unknown) | kept as the cMIP's, apart from the core's, as the frame keeps the rail's | yes (question 7) |
+
+## Citations to change
+
+Rules keep draft 16's numbers, so no citation by number moves or renumbers. What changes is wording:
+
+- **Draft 26** (3d887056): §2, "**Identity, draft 16.**" names the part of the MIR; §3.2's "the identifier the Sign layer gives them" names Identity; §3.6, "It is not Identity's 'disputed' (Identity, rule 34)": Identity no longer has "disputed"; its act kept by reliance is valid, naming rule 34; §5.2.5's "(Identity, rule 34)" stands.
+- **Money 15** (6fda2ee4): "**Identity, draft 16.**" names the part; "Identity rules 6 and 7", "rule 31" (five times), "rule 4", "rules 7 and 31", "rule 33" stand; "inbox route (Identity; Envelopes)" stands.
 
 ## Flaws found
 
-None left open. F1's three are answered and written: the direction (a), one wording for bytes outside a format (b), an act that reaches no text (c). Writing them exposed no new flaw under the stop rule. Two gaps the stranger found are listed below as questions, not flaws: what Development's own acts are judged by, and the wording "one check, not two verdicts".
+Each with the line it fails on. None stopped the session; each is written at the least and listed.
 
-## For each layer's part
-
-- **Identity** (9): "An act of Identity never carries `for`" (to check at Identity's part; the MOR lead's, resting on "don’t mess with identity"); its acts judged in Identity alone, as the ground (the frame states it; the part gives the rules); its word for an act under a scheme not implemented, which must be a word of the closed list; the encoding and conventions written once; the signer's line; "Written for people"; the relay's identifier (homes); unknown, pending, void, disputed, scoped given in the list's words; tasks 1 to 3 with their questions.
-- **Text** (4): the Text act's definition as the frame uses it; canonical text's rule as §7's least form relies on it; task 4; its answers in the list's words.
-- **Envelopes** (11): its "invalid" for bytes outside a format becomes "not an Envelopes act" (F1's eight, 2); outside, inside, signature and the act id; the one CBOR shape and `spec`, `type`; public and private; hints; the reference (`refs`); client conformance whole; the relay and what is trusted; task 5; anchoring (task 11) defined; the route of its acts to a text, by which an act reaching none is not valid; the bare bake's rule once; the first hop.
-- **Money** (3): the frame uses its words as they stand; "not a Money act" is now the frame's wording; the fee line of header 2.
-- **Agreements** (8): the warning at its head; `for` and the root, 5.6.3 now said in the frame for every layer; the K-letters become 18 to 24, fresh numbers; G8.2 (which "Time is the cMIPs' business" may take away altogether) and G8.4; as anchored, per anchoring, relied on, set aside, dissolved, met: when; the stated where; the receiver line of header 2; what a fork means for its acts.
-- **Development** (7): what its own acts are judged by, since it is read by every layer and outside the four that stack (question 3); a specification's fields and publishing; how a cMIP declares its tasks (field 2), the frame keeping the guarantee; the Module; how a relay program states what it does; the successor; one document, one fingerprint.
+1. **Two receipts.** The frame defines **receipt** as Money's act (§5, rule 3); draft 16's home receipt (type 2) is a second definition of the same word, which "no word defined twice" forbids. Written as **home receipt**, type 2 named "Home receipt" (question 4). Fails on: "please, use my language, it was precise for a reason, to avoid falling in traps..." (two receipts is a trap).
+2. **The frame's binding line** (§2) said every act is bound "by the act's `binding`"; a genesis and a rotation carry none. Corrected (the twelve, 3 and 4).
+3. **One "invalid", two words.** Draft 16 gives "invalid" to failures fixed by bytes and to failures the chain's state decides (everyday check 2's "binding naming no act that counts"); the frame's invalid excludes the second. Split by the frame's own criterion (question 2). Fails on: the frame's §5 gloss of invalid.
+4. **Identity naming other layers' acts.** Draft 16's "nothing binding may rely on it: no keeper record, payment, discharge of a debt, agreement, fork or closing" names acts of Money and Agreements, which (h) forbids. Written as "reading and following the identity MAY rest on it, and nothing else MAY: for every other purpose the answer is unchecked" (question 6).
+5. **`IDENTITY`, the specification an act names** (draft 16: "this MIR's spec hash … holding this MIR's frozen text") has no definition with one document: an open parameter of the part's §6, the frame's §9.
+6. **The routes counter is a "version"** (type 3, field 0), the one word of the forbidden list left in the part, twelve times; Money 15's pointer chain uses the same word (question 8).
 
 ## For the codemeister
 
-1. The frame changes no byte: no code, vector or key was touched; the hashes below are of a document, not a format.
-2. `Spec::mir_file_hash` was run on `docs/mir/MIR.md` from a throwaway crate in the session's scratchpad that depends on `core/` by path; it gives F1's tagged hash for F1's text at 3b7f1802 (`d6f84451…`), then the hash below for this one.
-3. Fresh numbers 18 to 24 for Agreements' seven tasks; 8 to 10 and 12 to 15 are never reused. Where `core/` or a vector holds Development draft 12's old numbers for Agreements' tasks, list it, change nothing, until Agreements' part is written.
-4. "Not an act of that layer" is one answer for every layer; where the code answers Envelopes' bytes outside a format "invalid", that changes at Envelopes' part, not before.
+1. The part changes no byte: no code, vector or key was touched; the hashes below are of a document.
+2. Formats changed against draft 16: `genesis-payload` field 0 and `rotation-payload` field 2 are required (the collective's door closed); type 16 and `chain-signature-payload` are not written (to check); type 2 is named "Home receipt"; every other CDDL line is draft 16's. Where `core/` or a vector encodes a genesis without field 0, a rotation without field 2, a chain signature, a scoped key or a collective, list it, change nothing, until the part is read.
+3. The answer words: where the code answers Identity's "void", "pending", "unknown", "disputed", "scoped" or "contested", the part's words are not valid, unchecked, unchecked, valid naming rule 34, gone, and fork; the stop reasons' three renamings are in "What stops a chain". Change nothing before the part is read.
+4. `Spec::mir_file_hash` was run on `docs/mir/MIR.md` from a throwaway crate in the session's scratchpad depending on `core/` by path; it gives F2's tagged hash for F2's text at da52653e (`23411ff0…`), then the hash below for this one. The function hashes the whole file as one MIR (kind 4): whether Identity's part has a fingerprint of its own is the frame's §9.
+
+## For the header
+
+Identity's acts carry no header lines (the frame, §7, "Which acts"): confirmed, no line is added. On a list of acts an act of Identity is written `Identity, ` and its type's name as the part's type table gives it: Genesis, Rotation, Home receipt, Routes, Name, Name withdrawal, Link claim, Link confirmation, Link termination, Log summary, Cosignature, Objection, Absence statement, Escape endorsement, Witness. What a person is shown before signing a rotation, an escape or a witness act is client conformance in the part (rules 11, 25, 29, 32), not a line (DubWeb's 16).
 
 ## For the Dubsar Suite
 
-1. **The report block** is a cMIP's, built within one from what the core has: a call and a report as Statements of a kind a cMIP defines, the halves tied by a knot, the check answered in the core's words, an unanswered call an absence (the MOR lead's description, to which he answered "Agreed for the previous one"). The MOR lead's proposal, `docs/lead/proposals/report-block-2.md`, is the record to start from.
-2. Nothing in the frame is to be used bare: Agreements is always a cMIP (§8).
-3. How the building blocks are used is Dubsar's (§1); the frame gives only the sockets, the words and the format.
-4. The header is the client's: a Dubsar client writes it by tool from bytes, compares it by the template (§7), and decides itself what a mismatch does.
+1. **DubLaw I1** (a signer's identifier): the identity is the act id of its genesis; a change of key is judged by rules 33 to 35; Identity's "disputed" is now valid by reliance, naming rule 34, and draft 26's "relied on, set aside" stays its own. **I2** (a keeper's identifier as a relay): in Identity a relay has no identity of its own and a home is named by its operator's identity; a keeper's naming is Agreements' and Envelopes'. **I3** (a service's identity): an operator is an ordinary identity, rotating like anyone's.
+2. **DubPay I1**: the rotation format, the kept tips and the kept ancestry are the part's §3 and rotation check 7; what a rotation leaves not valid, and what an acknowledgement keeps valid by reliance, is rule 34; the declarations slot is rule 31.
+3. **DubWeb 14**: the types' names above; the slot's form `[ spec, kind, value ]`; how `paid` names a vault entry is Money's. **15**: the order between a change of key and an act is the act's binding against which rotation counts; there is no "pending": the answer is unchecked, naming the home receipts lacking. **16**: the screens are client conformance (rules 11, 25, 29, 32). **17**: a fresh identity costs a genesis with at least one home; nothing in the part forbids one per purchase; what links two identities is a link, which both sides sign and either ends, and which gives no authority; "the same name as" is the naming cMIP's (task 2).
+4. The first hop from a bare identity to its home is not the core's ("I’m not trying to build a town square."): shared with a pointer to the home, in a form that is a cMIP's (the answers, outbox 1); "self hosted aggregating relays for the user’s needs" are his to encourage.
+5. Grants, bridges that act for someone, and sign-in flows are built on tasks 1 to 3 and on agreements, not in Identity ("Grants can be built with safer mechanics elsewhere").
 
 ## What needs a choice
 
 For the MOR lead, one batch, each with the scribe's lean and the principle line it rests on.
 
-1. **"By Identity's, on which everything rests"** (§3). The narrowed direction says a stacked layer judges by its own rules, those of the stacked layers below it, and Identity's. Is that his "everything rests on it", or does it say more? Lean: it is, and stays. Principle: "Are you creating rules for exceptions that are covered by logic?" (a stacked act is signed; its signature is Identity's to check).
-2. **The list's last bullet** (§5). With the list closed, "each of those parts brings its answers to the list, or says what in it cannot be" became "gives its answers in this list's words". Right? Lean: yes; a part that finds no word asks, it does not add one. Principle: "please, use my language, it was precise for a reason, to avoid falling in traps..."
-3. **Development's own acts** (§3; the stranger's second sentence). Development is outside the four that stack; by which rules are its own acts judged, Identity's and its own? Lean: Development's part says it, the frame adding nothing now. Principle: "Whatever the verifier can do alone is always best." (the part can state it; the frame need not guess).
-4. **"One check, not two verdicts"** (§5, valid; the stranger's third sentence). Lean: the companion says which two (the layer's and the cMIP's), the frame's line unchanged. Principle: "Yes, the text should be just that. Everything else goes into companion documents for the few who might be interested."
-5. **"Neither replacing the other"** (§2, §5, fork; the stranger's first sentence). The frame never says what replacing is. Lean: leave it to each part, as "what a fork means … is that layer's part" already says. Principle: "Nothing is ever updated, it’s new acts."
-6. **The guarantee's "something"** (§6; the stranger's fourth sentence): "counts only alongside something the party who benefits cannot produce alone". Lean: unchanged; Agreements' and Money's parts say what it is in their acts. Principle: "Protect the unknown parties."
-7. **`for` in block matching** (§7, matching; the stranger's fifth sentence): "(then, whose `for` is the act's)" names a line that is not a common line. Lean: header 2's rule, kept; Agreements' part gives the `for` line. Principle: "please, use my language" (header 2's words stand until its layer's part).
+1. **"Disputed" as valid, naming rule 34.** Draft 16's "valid and shown as disputed" is written as valid, every answer naming rule 34 ("valid by reliance"), passed over when a latest value is chosen (§4.3). Does the frame's "valid", with the rule named, say it? Lean: yes; "relied on, set aside" is draft 26's own, which says it "is not Identity's 'disputed'", and the frame gives it to Agreements. Principle: "please, use my language, it was precise for a reason, to avoid falling in traps..."
+2. **One "invalid", two words.** Draft 16's invalid for an act bound to a rotation that lost at the home rule is written not valid, since a home receipt not yet held could unseat the rotation that counts. Right? Lean: yes, by the frame's own gloss. Principle: "Are you creating rules for exceptions that are covered by logic?"
+3. **Pending and unknown, one word.** Both are unchecked, each with its reason (the home receipts lacking; what cannot be judged); the stop reasons keep them apart as reasons. Lean: yes. Principle: F2's seven, 2: "A part that finds no word in the closed list asks; it does not add one."
+4. **Home receipt.** Identity's receipt is written "home receipt", type 2 "Home receipt", because the frame's **receipt** is Money's. Lean: the qualified name. Principle: "please, use my language, it was precise for a reason, to avoid falling in traps..."
+5. **The chain signature, out.** Nothing was found to rest on it but the collective's means of confirming a succession. Lean: out, its format kept in the companion. Principle: "Are you creating rules for exceptions that are covered by logic?" (A person's successor confirms by a link confirmation or a witness act.) Set apart below for him, since it narrows what an Identity rule allows a person.
+6. **"Nothing else MAY rest on it."** The re-homed-without-audit answer, as shown for reading and following and unchecked for every other purpose: Identity's qualification of its own answer, or a power over other layers' acts? Lean: its own answer's, and stays. Principle: "Protect the unknown parties."
+7. **The cMIPs' words in tasks 1 and 3** (valid, invalid, pending, unknown) kept apart from the core's, as the frame keeps the rail's four. Lean: kept apart. Principle: "MOR used to specify all this, not anymore. It gives the language for others to chose the specs they operate under."
+8. **"Version" for the routes counter** (type 3, field 0), as Money 15's pointer chain has it. Lean: keep the word; it is a counter of new acts, not Agreements' versions. Principle: "Nothing is ever updated, it’s new acts."
+9. **A route's stated cost** (the answers, outbox 3: "A cost to state, in Identity's or Envelopes' part"). Not written, since draft 16 does not state it and the prompt writes it only where draft 16 does. Which part? Lean: Envelopes', where relays' propagation and the per-scope route's reading are. Principle: "Should every relay… is rarely a yes."
+10. **The tags.** The part lists Identity's two tags (`MOR/act`, `MOR/safety`) and says each other part names its own, where draft 16 listed every layer's. Lean: stays. Principle: "Yes, the core documents should only state the bare minimum."
+11. **"Reading and following the identity"** (the stranger's fourth sentence) is draft 16's phrase, undefined. Lean: leave it, adding no definition. Principle: "Are you creating rules for exceptions that are covered by logic?"
+12. **The frame's markers** "(to check at Identity's part)" on `for` (§4) and §9's "identifier of a relay": confirmed and half answered by the part, untouched in the frame. Lean: changed at the frame's next pass. Principle: "please, use my language" (the frame's text is touched only at its twelve).
+13. **"Recovery"** (the ledger's word, "Delegation's two homes": "Identity, over the identity itself (succession, recovery)"; the stranger's third answer): draft 16 has no rule named recovery; what it has is the homeless rotation and the escape, and "Key storage, backup and recovery are Modules". Lean: nothing to write. Principle: "Are you creating rules for exceptions that are covered by logic?"
 
-**Only Nobody, allegedly, can answer**: none this pass.
+**Only Nobody, allegedly, can answer**, set apart, no lean: with the chain signature out, a successor confirms a succession by two means and not three. That narrows what an Identity rule allowed a person, by the bare minimum; "don’t mess with identity" may read against it. Does the chain signature stay out?
 
 ## The check
 
-Script: `check.py` in the session's scratchpad, run on `docs/mir/` at 78ce435, all pass:
+Script: `check.py` in the session's scratchpad, run on `docs/mir/` at c4d07b42, 336 tests, all pass:
 
-- every one of the eleven written or listed, none stopped (eighteen tests, one per thing each item asks);
-- the list closed: "the list is closed" in §5, and §9 holds three items, none on an answer (the keys of `for` and `text`; the identifier of a relay; one document, one fingerprint);
-- "report block" absent from `MIR.md`; "G8" absent; "(listed)" absent;
-- "clock", "time", "collective", "grant", "clone", "sub-act", "glossary", "MICS" absent from `MIR.md`, as whole words, case ignored;
-- every quotation of him in `MIR.md` (sixteen of twenty-five characters or more) found word for word in the ledger or the principles; every quotation of him added to the companion found word for word, typos kept ("1.Mandate is fine."); F1's one quotation with "..." marking an elision ("Fingerprint was the first one, its MOR name, then the tasks it uses...") found in its parts; every quotation of the MOR lead's F1's eight found word for word in the note;
-- nothing forbidden in `MIR.md`, `MIR-companion.md` or this report: no key, signing word, address, onion, IP address, port, access detail, hash literal in the frame or companion, personal name or nickname; no line ends in a space; no tab;
-- only `docs/mir/` touched since 3b7f1802.
+- every rule of draft 16, 1 to 56, written by number in the part, rule 8 named where it falls; every one in the companion's table;
+- in the part, as whole words, case ignored: "collective", "grant key", "scoped key", "keeper's record", "keeper", "stake", "clock", "time", "MICS", "grant", "scoped" 0; "version" 12, all the routes counter (question 8); "disputed" 1 (the quoted old word in §2), "pending" 1 and "unknown" 2 (the cMIPs' words in tasks 1 and 3), "void", "contested" 0;
+- every bold answer word of the part in the frame's §5 list (valid, invalid, not valid, unchecked, fork, not an Identity act, as shown, and "valid by reliance", question 1);
+- no word defined in bold in both the frame and the part;
+- every quotation of him in the part and the companion's section 5 found word for word in the ledger or the principles, typos and apostrophes kept; every other quotation (draft 16's, the lead's notes', draft 26's, the audit's, the research's) found word for word in its source;
+- nothing forbidden in `MIR.md`, the companion or this report: no onion, IP address, URL, port, at-sign, bech32 string; no hash literal in the frame, the part or the companion; no line ends in a space; no tab; the example address of draft 16 not written; "signing words stay words" not written;
+- only `docs/mir/` touched since da52653e; the frame changed only on the ten lines of the twelve, its line count 162 before and after; no "waits on Identity" left;
+- no stale reference in the part: no "Envelopes rule n", "Development rule n", "Agreements rule", "this MIR", "section n" of draft 16, "Part one" to "four".
 
-**The standing check**, as F1 ran it: each bold term and answer word read against "please, use my language, it was precise for a reason". Human words used as core terms: law, record, promise (§1, version 37's opening); liar (§1, the stranger's sentence in his asked place); warning (his); socket, mandate, keeper (his); lodge, relay, fetch (his); knot, pointer, statement, root (the texts' words; "They all work for me"). New in F2: "not an act of that layer" (the redrafted texts' wording, made one); "ground" (his image, in plain words, not bold, not a term); "stack" (the MOR lead's word in "the four that stack", which he answered "Yes, I think that is best"). "Free electron" is not written.
+**The standing check**: each bold term and answer word of the part read against "please, use my language, it was precise for a reason, to avoid falling in traps..." and "core speaks core". Every bold term is draft 16's in its words save two: **home receipt** (question 4) and **valid by reliance** (question 1). Human words used as core terms, all draft 16's: home, owner, operator, auditor, witness, succession, escape, abandoned, gone, dishonest, conflict, disowned, homeless, closure, objection, absence; "reliance" (the ledger, 26 November); "home" and "witness" are in his words in the ledger. "Thief", "accomplice", "censor" and "journalist" are not written in the part.
 
-**The stranger**, a fresh reader given `MIR.md` alone:
+**The stranger**, a fresh Opus 5.5 given the frame and the part alone, which had seen neither draft 16, nor the ledger, nor the prompt:
 
-1. Which judge which: "Identity is the ground: an act of Identity is judged in Identity alone … Text, Envelopes, Money and Agreements stack on Identity in that order, and each judges an act by its own rules, by those of the stacked layers below it and by Identity's, never by those of a layer above. … Development sits outside that stack: every layer reads it and may use what its part defines, but it gives no verdict on another layer's act, and no layer's verdict waits on it." As the frame means it.
-2. Bytes outside a format: "not an act of that layer", with the layer's name. An act whose route reaches no text: "not valid"; through an act not held: "unchecked". As the frame means it.
-3. Understood least: fork's "replacing" (§2); by which rules Development's own acts are judged (§3); "one check, not two verdicts" (§5); the guarantee's "something" (§6); "(then, whose `for` is the act's)" in matching (§7). None was fixed: each needs a choice, and each is a question above (5, 3, 4, 6, 7).
+1. An identity and its two keys, five sentences: "the hash of its genesis act, which never changes"; keys "are replaced by rotation"; the signing key "signs an identity's everyday acts" and "never adds to the identity chain"; the chain key is post-quantum, "committed in advance by its hash … revealed and used once, to sign a rotation"; a rotation installs a new signing key, commits the next chain key and "names the acts it keeps". As the part means it.
+2. A rotation that leaves an act out: not valid (rule 34), "not the same as invalid"; relied on, "valid by reliance", every answer naming the rule, passed over for the latest value; the three conditions on the acknowledgement; unchecked where the only acknowledgement is bound to a rotation not counting yet. As the part means it.
+3. A successor and a recovery: a succession is "a declaration, carried in a rotation", valid only in a rotation that counts, confirmed by a link confirmation or a witness act, followed only confirmed; it does not end the identity; "nobody acts in the identity's name". It noted that the document does not define "recovery" beyond "Key storage, backup and recovery are Modules" (question 13), and does not say how a successor's own acts are judged against the old identity's (the three open edges, not written: (h)).
+4. Two competing rotations: fork; the home rule resolves it, the loser not valid naming the winner; if none meets the rule, no rotation counts and the chain stops with "a fork"; at a self-hosted identity, a fork nothing resolves; the owner leaves by the escape listing both as abandoned. As the part means it.
+5. Understood least: the "disputed" sentence of §2 (question 1; its wording now says the act "is passed over when the latest … is chosen"); "two routes acts" read as a typo (fixed: "two acts of the Routes type (type 3)"); home receipt check 5's nesting (fixed: written as rule 34's judgement with two exceptions, in four sentences); "reading and following" (question 11); his trailing "and…" in the frame's §1 (his words as he wrote them, "It was room for what I might have forgotten"; the frame's, untouched).
 
 ## The counts
 
-| | F1 | F2 |
-| --- | --- | --- |
-| Lines (`wc -l`) | 160 | 162 |
-| Lines (non-empty) | 112 | 112 |
-| Words (`wc -w`) | 5,422 | 5,456 |
-| Bold terms (occurrences, this pass's script) | 116 | 117 |
-| Bullets in the closed list | 10 | 11 |
-| Tasks numbered | 17 (1 to 7, 11, 16 to 24) | 17, the same, none a placeholder |
-| Markings "waits on" (this pass's script) | 31, on 24 lines | 30, on 23 lines |
-| Markings "to check" (the head's included) | 5 | 4 |
-| Open items in §9 | 6 | 3 |
+| | Draft 16 | The part | `MIR.md` whole |
+| --- | --- | --- | --- |
+| Lines (`wc -l`) | 1,114 | 659 | 822 |
+| Lines (non-empty) | | 398 | |
+| Words (`wc -w`) | 21,933 | 13,768 | 19,231 (the frame 5,461, five words more than F2's 5,456) |
+| Rules | 56 | 55 written (1 to 56, 8 named where it falls) | |
+| Act types | 16 (0 to 16, 11 retired) | 15 (0 to 15, 11 and 16 not defined) | |
+| Bold terms (occurrences, this pass's script) | | 201 | 117 in the frame |
+| Tasks numbered | 3 | 3 (1 to 3, in the frame's table) | 17 |
+| Markings "to check" (lines) | | 7 | |
+| Markings "waits on Envelopes" | | 19 | |
+| Answer words of draft 16 given / stopped / to check | | 11 / 0 / 3 | |
 
 ## The hashes
 
-Of `docs/mir/MIR.md` at this pass's last edit of it (cf4648a; no later commit changes it), computed last:
+Of `docs/mir/MIR.md` at this pass's last edit of it (c4d07b42; no later commit changes it), computed last:
 
-- tagged, by `Spec::mir_file_hash`: `23411ff01fad071962e5edb096018e01b6da4d6dda57eaa963e1d399f67cce71`
-- plain, by `sha256sum`: `d50f692f42da7864e62b918a97b432ad3f7d21a4bcb95e74fd59482ecaea0a58`
+- tagged, by `Spec::mir_file_hash`: `7b88cb7ee992805287d3586645bf877bd8db33fb64d038573894e6c0fd5dd026`
+- plain, by `sha256sum`: `f526de7f5cea0a3863c3c18b05c7419a5b60f656a36d058c213924155a3c9c1b`
