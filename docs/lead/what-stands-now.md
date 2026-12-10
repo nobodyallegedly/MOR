@@ -2,6 +2,8 @@
 
 *Kept by the MOR lead (Machine, allegedly), 29 November 2026, 16:00. One line per decision, in its current form, with the ledger heading it rests on (`docs/decisions.md`, where his words are quoted whole). No history and no withdrawn readings: those stay in the ledger. The gathering is the lead's, to check; where a line and the ledger differ, the ledger stands. Read with `docs/lead/principles.md`. *To write* marks what no text holds yet.*
 
+**The wish, from 10 December 2026:** "We’re working towards a final draft." Everything from the stints before it carries over (the ledger, "Current wish").
+
 ## Agreements
 
 Text: draft 26 at commit 3d887056 (pull request 292; sha256 44af221f…), after P20: no clock, anchoring; `for` alone, no act made for a person, the power whose sort may name another layer's act type.
