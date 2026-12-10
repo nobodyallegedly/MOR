@@ -158,7 +158,9 @@ The frame's bold terms, each with where its sense comes from. "His" means the wo
 | keepers | his | "A keeper is a relay" (28 November) |
 | task, socket | the texts', his | Development draft 12; draft 26 §4; "Only the sockets matter" (10 December) |
 | Module | version 37's | glossary "Module" |
-| statement, pointer, template | the texts' | header 2 |
+| statement, pointer, template; shown, not compared; shown: not a line to compare | the texts' | header 2 |
+| anchoring, anchored | his | "No clock on MOR" (2 December): "Clock is shorthand for anchored to a clock specified by a module"; draft 26 §4.2 |
+| reference (`refs`) | version 37's | "Acknowledgements and references" (E6: "A reference says look at this"); waits on Envelopes |
 | relay, uploader, lodge, fetch | his | "An uploader lodges, the relay relays, and the client fetches." (27 November) |
 | client conformance | version 37's | "Client conformance"; header 2 |
 
