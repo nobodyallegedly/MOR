@@ -31,3 +31,16 @@ Also, from the audit's section 2: the sub-act rule (W13) is not written, sub-act
 5. **Which system a later phase compares against.** None is run for the core. The research is Dubsar's as background.
 6. **Whether one benchmark is enough.** For a first phase, yes.
 7. **Whether the network is widened before a second phase.** Yes, if one is ever run: one search excerpt in three was not in its page. The three pages read in full were copies he took directly from the pages.
+
+## F1's eight (the frame's first draft, PR 571, at 3b7f1802), and its three for him
+
+*The MOR lead, 10 December 2026, 16:50. His three are answered and in the ledger ("The frame's first draft: the report block leaves; the ground, the four and the free electron"): the report block leaves the core; knot, pointer, statement and root stay; the italic head stays until the freeze.*
+
+1. **The direction against the numbering:** his, the same entry. Six layers by count; Identity the ground, judged alone; the direction among the four that stack; Development read by all, giving no verdict on another layer's act, no layer's verdict waiting on it. The scribe's "dependence as each part states it" is not taken: the rule stays as he gave it, narrowed to the four. In plain words; "free electron" is his image, not a term.
+2. **Bytes outside a format:** as leaned: "not an act of that layer", one wording, in the closed list, as the redrafted texts have it. Envelopes' "invalid" for this case changes at Envelopes' part.
+3. **An act that reaches no text:** as leaned: **not valid**, by the rule its part gives the route; **unchecked** where the route runs through an act not held. No new word.
+4. **Agreements' task numbers:** as leaned: fresh numbers, 18 to 24; a number is never reused.
+5. **5.6.3 for every layer:** yes: an act with no `for` is made in its signer's own name only and is never later counted as made for anyone ("Protect the unknown parties"; "No one acts in a person's name"). The frame says it; the mark stays "to check" as the lead's. An act of Identity never carries `for` (the lead's, to check at Identity's part: "don't mess with identity").
+6. **A cMIP's declared tasks:** in the frame: a guarantee no cMIP may break.
+7. **G8.2 and G8.4:** to Agreements' part. G8.2, a time inside an act, is read there by "Time is the cMIPs' business" and may leave altogether.
+8. **"Mandate":** yes, the ledger's sense ("The core's words: the delegate, delegating, checks"): an agreement of its own, never acting in a person's name.
