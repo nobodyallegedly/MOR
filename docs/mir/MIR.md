@@ -1321,7 +1321,7 @@ A word in bold is defined where it first appears, here, in the frame or in the p
 **The answers.** Money answers in the frame's words and no other (the frame, §5). Of what each is said here:
 
 - **Valid**: a receipt that passes rules 5, 9 and 11 (rule 15).
-- **Not valid**: a receipt that fails rule 5, or that rule 11 counts against another receipt of the same payment; it counts for nothing while the answer stands.
+- **Not valid**: a receipt that fails rule 5, or that rule 11 counts against another receipt of the same payment; any act of Money whose route reaches no text (§3, "The route to a text"); it counts for nothing while the answer stands.
 - **Invalid**: an invoice whose signer is neither its `payee` nor acting for a payee agreement (rule 7).
 - **Shown**: of what rests on an agreement, naming the agreement (rule 4); of a receipt that answers no invoice (rule 13); of a contrary receipt beside the one that decides (rule 11), and of a refund route that counts for nothing (rule 16).
 - **As shown**: of which payee pointer is the latest (rule 1; the frame, §5, rule 1), and of settled or not settled (rule 15).
