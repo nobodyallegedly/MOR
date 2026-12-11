@@ -445,3 +445,148 @@ Listed in the report ("The frame's twelve"); the companion's §2 entries for tho
 
 **What of the client audit waits, and where** (the answers to I1, "The audit's thirteen for the lead"): the client as its own kind of specification, Development's part; one sentence under the warning at the head of Agreements, that how a theft is settled is in the cMIP the parties chose, Agreements' part; the window in which a taken signing key redirects the flow, beside Money's rules 2 and 3, Money's part; Development rule 12's "cloning", Development's part; a place on an act where a community could hang a link to a published client, Envelopes' and Development's grounds. A route's stated cost (the answers to I1, 9) waits for Envelopes' part.
 
+
+## 6. Text's part
+
+*The scribe's session T1, 11 December 2026. A record of work, not a decision: what left draft 11 and where, why each rule of the part stands, the words given in the frame's list, the four findings of the client audit read against the part, and the scenarios draft 11 carried, walked on the part. No verifier reads this; nothing in it binds.*
+
+The part is `docs/mir/MIR.md`, "Text", after Identity's part. Its sources, by short name:
+
+- **draft 11**: `spec/MIR-text-draft-11.md` on main (175 lines, 3,591 words), the record, read whole and not edited; its rules by number, its sections by name;
+- **the ground for Text**: `docs/lead/notes/2026-12-11-ground-for-text.md` (the MOR lead, 11 December 2026): the rule and the three moves, what stays, what the redrafted texts and the frame need; every line the lead's, to check, but where it quotes him;
+- **the ground for Identity**: `docs/lead/notes/2026-12-10-ground-for-identity.md`, for how the rule was read for Identity's part; **the answers**: `docs/lead/notes/2026-12-10-answers-mics-audit-and-outbox.md` (F1's eight, F2's seven) and `docs/lead/notes/2026-12-11-answers-identity-and-client-audit.md`, the latter's last section read only for what this pass must not write;
+- **the ledger**: `docs/decisions.md` on main, entries named by heading and date;
+- **the audit**: `docs/reviews/fable-mics-audit.md` (pull request 567), rows T1 to T7; **the client audit**: `docs/reviews/fable-compromised-client-audit.md` (pull request 575, not merged), its point 1 and findings F1, F2, F3 and F5, each a finding, not a decision;
+- **draft 26** at 3d887056 (pull request 292), its §2, 5.2.2 and 5.2.6; **Money 15** at 6fda2ee4 (pull request 509), its dependencies and its `text` field;
+- **the Dubs' stand-in rows** naming Text: DubLaw T1, DubPay T1, DubWeb 18, on Dubsar's main (d6f003f);
+- **the core**: `core/src/text.rs` and `core/vectors/README.md`, read for the codemeister's list only.
+
+### 6.1 The rule, and the three moves
+
+His: "Yes, the core documents should only state the bare minimum. Dubsar can then cook documents that explore how the building blocks can be used. Only the sockets matter, and all that goes with it in terms of answers and format, and…" (the ledger, "Ready to truly write", 10 December). Read as for Identity's part (the ground for Text, the lead's, to check): what Text's rules decide is not changed and nothing is added; what served only things that are gone is removed; the rest is said once, in the frame's words. The part is written by those three moves and no fourth. Where a move would have changed what a rule decides, the part keeps the rule and the report names the place.
+
+### 6.2 What was removed, each with his line
+
+Counted in draft 11 as whole words, case ignored.
+
+| Removed | His line | In draft 11 | What went |
+| --- | --- | --- | --- |
+| **The grant and the grant key**: a text signed with a scoped key naming, as its one object, `[grantor, grant]`; "whether the grant backs it is Agreements' to judge"; the grant among what the protocol speaks in text; "grants" among the acts shown as plain text by default; "a grant" among the acts before which bidirectional controls are shown | "Agreed. Grants can be built with safer mechanics elsewhere" (the ledger, "No one acts in a person's name", 2 December); "That’s the old grant. Can’t that simply be cooked via agrément cMIP?" ("Only agreements are acted for", 1 December) | "grant" 17, "scoped" 1 | rule 14's first case and its Identity rule 8 and Agreements rules 73 and 80; the Purpose's "grants"; rule 6's "and grants" and "a grant"; the reasoning's first pointer; the scenario on a grant key |
+| **The collective and a collective's decision**: a text signed for a collective by a member or a grantee naming, as its one object, `[collective, decision]`; the collective as "an identity whose genesis declares no signing key" (Identity rule 1); "whether the signer acts for the collective … is Agreements' to judge"; the verifier that implements Text but not Agreements, answering unknown for one object of either shape | "That is gone. It was replaced by the concept of agreement as a party" (the ledger, "Six layers; the collective is gone from Identity", 10 December) | "collective" 18, "decision" 14 | rule 14's second case, its client-conformance sentence (the latest decision held) and its Agreements rule 58; the bold paragraph after rule 14 and its stated cost (a collective whose decisions are sealed leaves its texts unknown); the reasoning's second pointer and "a collective's log"; the scenario on a text for a collective |
+| **The clone and versions of an agreement**: "a clone" among the acts before which bidirectional controls are shown; "each version stays a plain text act" | "Nothing is ever updated, it’s new acts." (the principles; the ledger, "Nothing is updated: new acts", 28 November); "Guarding its end, and forcing the creation of knots used to order stuff" ("No versions: the chain guards the end and forces knots", 28 November); "I laughed… because to me it still always the same question." ("The clone is the new agreement", 27 November) | "clone" 2, "version" (of an agreement or a text) 1; the other 12 are the pinned Unicode version | rule 6's "or a clone"; the chained-texts paragraph's "version" (the paragraph itself is in 6.3) |
+| **The two pointers in `objects`**: "A text act belongs to no core chain, save two pointers", the grantee's to its grant and the collective's text to its decision | the two lines above | the paragraph after rule 14 and the reasoning's "A text act is closed" ("its only pointers being the two of rule 14") | what stands is draft 11's own rule without its two exceptions: a Text act carrying `objects` is invalid, "a text act belongs to no chain but its signer's sequence" (rule 14) |
+| **Rule 6's list** of what is shown before signing: "agreements, terms and grants"; "terms, a grant or a clone (Agreements)" | the lines above; the frame's §4, an agreement being "one Terms act … and the acts made within it" | the two lists | written "Terms and the acts made within an agreement" and "Terms" (to check: the report, question 1) |
+| **The stated cost** beside the collective's case | gone with it | 1 | the one stated cost of draft 11 |
+| **Time** | "Yes, the core documents should only state the bare minimum." ("Time is the cMIPs' business", 10 December) | "time" 4, "clock" 0 | all four are "most of the time": the mark's gloss in "How to read this MIR", the four-part plan, Part one's title and its plain summary: the record (6.3). None was a rule, and none is in the part |
+| **MICS** | "MICS" retires: "One document, the MIR" (the ledger, 9 December) | "MICS" 1 | "under the MICS's common convention for every specification (Envelopes rule 30)" → "not a Text act (the frame, §2 and §5)" |
+
+### 6.3 What was taken out, and where
+
+To this companion, or left to the record (draft 11 on main), by the bare minimum ("Yes, the text should be just that. Everything else goes into companion documents for the few who might be interested.", the ledger, "Only rules in the hashed text", 24 November; the answers' 15):
+
+- **"How to read this MIR"**, the four-part plan and the mark: the record. The part's head says how it is read.
+- **"Words used in this MIR"**: dropped as a glossary (the answers' 12); each word is defined in bold where first used in the part's §2, less the two the frame defines (canonical text, Text act) and "Format", written **text format** (6.7).
+- **Part one's plain summary** (*How it runs most of the time*): the record.
+- **The locking sentences** of "The text act" ("a public text carries its key, a private one is delivered to its recipients, possibly in a sealed container. A private text looks like any other act to a relay"): the frame's §2 says public and private once; the sealed container and what a relay sees are Envelopes' (waits on Envelopes).
+- **Chained texts**: "Chained texts (a co-written document, a collective's log, a thread in one agreed order) are a cMIP's: each version stays a plain text act, and the cMIP carries the chain in a companion act of its own that names it." A statement of what is outside the core, not a rule a verifier applies: here. What it rests on stays in the part: a Text act carries no `objects` (rule 14), so a chain of texts is carried by another act that names them. The audit's T5 reads it "still true"; the collective's log is gone from its examples.
+- **Every italic reason** beside a rule: rule 1's "(rules 7 to 12)" pointer; rule 6's "This is a rule for the signer's own client; no verifier can check it, which is why it is conformance and why Agreements' act types are named explicitly" (the frame's §3 says it once; the explicit act types are 6.2's row); "The empty string and bidirectional controls"' "isolates have legitimate uses in mixed-script text"; Part three's "Every client implements this MIR, so every client shows such an act invalid: a text act with no field 0, a byte string in field 0, a field 2, or type 7 under `TEXT` is not a text act anywhere" (walked in 6.9, 6); the Tasks' reasoning on the floor (below).
+- **The reasoning** (10 bullets): the record. By title: one form, one hash; one final form; noncharacters and U+FEFF are out; what you sign is what you saw; the rules are fixed, not borrowed (with its one rare edge: a combining mark added to Unicode after the pinned version is treated as unassigned, so two orders of such marks could both pass; every verifier still agrees); no TAB; warnings, not rules, for lookalikes; every client can open text; a text act is closed; formats never lock text away. And the Tasks' reasoning: why the bound is the format's own declared markup, why a floor lies under every declaration ("the format's author writes that declaration, and the bound must hold against the publisher who picks the format"), why banning all punctuation would forbid markup, why a format keeps the order and keeps what it shows readable.
+- **"Parameters"**: the pinned Unicode version is the part's §2 (settled, 17.0); "Maximum text length, if any: left to relays' storage policy" is the part's §6; "Language tags: not included; a format or a cMIP can carry them" is a statement of what is outside the core: here.
+- **The freeze scenarios**: the record; walked on the part in 6.9.
+- **"Dependencies"**: the part's §1 second paragraph; "Every client implements this MIR" is the frame's §3.
+
+### 6.4 What was kept because something rests on it, and what
+
+- **Rule 14's number, and the closed Text act.** Kept, and kept as rule 14 beside the act, because draft 26 cites it ("The words of Terms MUST be a Text act (Text, rule 14)", 5.2.2; "Text, draft 11. The Text act (rule 14)", §2) and Money 15 cites it four times ("the Text act this pointer links to, by act id (Text rule 14)"; the unit "named by the act id of the Text act"). What the rule now says is draft 11's rule without its two exceptions. DubLaw's T1 ("The act's form and id") and DubPay's T1 ("that a Text act is named by its fingerprint and read as signed") rest on the same.
+- **The fields a Text act carries** (`to`, `refs`, `hint`; `prev`, position, summary): kept in rule 14 as draft 11 lists them, their shapes Envelopes' (waits on Envelopes); DubWeb's 18 asks "whether a text act still carries `refs`": it does.
+- **`for` on a Text act**: the frame's §4 ("Any act but an act of Identity MAY carry `for`") and draft 26's `powers` (a power whose sort is "an act type of another layer, named as a pair", so a text made for an agreement under a power) rest on it. Nothing in draft 11 stands against it: its field list predates `for`, and rule 14's closed `objects` is not `for`. Written in §1 and rule 14; Text answers shown, naming the agreement (the frame, §3).
+- **The text format's bound** (what a format may and may not hide): kept whole, as draft 11's one task; Development draft 12's task table cites it ("never what Text's floor protects"), and the frame's table names task 4.
+- **Rule 6 as client conformance**: kept, the header resting on it (header 2: "written by a tool into the text an act finds, so that a person can compare an act's lines with that text by eye"; the audit's T6, "still true (the rule)").
+- **Rules 9 and 10**: the least form of the words' header rests on them (the frame, §7, item 6: "Every line is canonical text (Text): no tab, no space at the end of a line"); the part says so after rule 13.
+- **Rule 1's second paragraph** (invalid whatever else the verifier cannot read): kept, as the frame's §5 says of invalid; Envelopes draft 12's rule 30 ("Invalid beats unknown") is where it came from, and Envelopes' part says what it says of its own.
+- **"The only native media"**: kept as draft 11's purpose line, with "grants" gone from its list (the audit's T1).
+
+### 6.5 Draft 11's rules, by number
+
+Rules keep draft 11's numbers in the part, so that draft 26's and Money 15's citations stand. "Written" means written as draft 11 has it, in the frame's words; "changed" says what and why.
+
+| Draft 11 | In the part | Change |
+| --- | --- | --- |
+| How to read; Purpose; Dependencies; Words used | head; §1; §2 | the plan and the mark to the record; "grants" removed from the Purpose; the glossary folded into §2; "every MIR and cMIP" → "every part and every cMIP" |
+| Part one's plain summary | not written | the record |
+| Rule 1 | rule 1 | "invalid, not unknown (Envelopes rule 30, 'Invalid beats unknown')" → "invalid, not unchecked (the frame, §5: the act itself shows it)"; "text" → "text field" in the second paragraph |
+| Rule 2 | rule 2, §4.3 | written; moved beside the other client rules |
+| "The text act" (the paragraph before rule 14) | §3, the type table and "Text act (type 0)" | "an Envelopes MIR act of `type` 0 under the hash of this MIR, written `TEXT`" → the type table and the `TEXT` sentence (the frame's §9); the locking sentences → "public or private as any act is (the frame, §2)"; "an everyday act of its signer (Identity, §2)" added from draft 11's "the everyday fields" |
+| Rule 14 | rule 14 | the two cases removed (6.2); "the everyday fields (`prev`, position and running summary, Envelopes rule 13)" → "the fields of the signer's line (the frame, §2)"; `for` added as the frame's §4 gives it; "A verifier that does not yet hold the signer's identity chain … answers unknown" → §2's unchecked, Identity's (the chain named, the decision named and the grant are gone); "a text act belongs to no chain but its signer's sequence" written from the paragraph after it |
+| The bold paragraph after rule 14, and its stated cost | not written | gone with the collective (6.2) |
+| Chained texts | not written | 6.3 |
+| Rule 3 | rule 3 | "format" → "text format" |
+| Rule 4 | rule 4 | retitled ("An unknown format" → "A text format the client lacks"); "Format is the only case where an unknown cMIP does not make an act unknown: the text itself is always understood (Envelopes rule 32)" → "A text format the verifier does not implement is lacking for no rule of this part, so it makes nothing unchecked (the frame, §5, rule 4): the text itself is always understood"; "only" not written (the report, question 4) |
+| Rule 5 | rule 5 | written |
+| Rule 6 | rule 6 | "agreements, terms and grants" → "Terms and the acts made within an agreement (Agreements; to check: the report)"; "terms, a grant or a clone (Agreements)" → "Terms (Agreements)"; the italic reason → "No verifier can check it (the frame, §3)" |
+| Part two's head; "The six rules" | §4.1 | the head sentence kept as "The six rules" |
+| Rules 7 to 12 | rules 7 to 12 | written; "space characters" and "noncharacters" made bold terms where draft 11 defines them |
+| The empty string and bidirectional controls | §4.1, after rule 12 | written as the two rule sentences; the reason to the record |
+| Rule 13 | rule 13 | "the verdict, invalid" → "the answer, invalid" |
+| Part three: act format | §3, "Text act (type 0)" | "format: the cMIP that gives the text extra meaning" → "the text format: … (task 4)"; "is invalid, under the MICS's common convention for every specification (Envelopes rule 30)" → "are **not a Text act** (the frame, §2 and §5)"; the italic to the record (6.9, 6) |
+| Tasks: Text format | §5 | the frame's table form, its one question, what it accepts, what it produces and whom it makes you trust (the question and the trust column are the scribe's words, draft 11 giving neither: the report, question 5); the bound written whole as a paragraph; "the floor" made a bold term where draft 11 first uses it in the rule; "a format" → "a text format"; "conformance, as rule 6" → the client-conformance sentence at the end; the italic reasoning to the record |
+| Reasoning; Parameters; Freeze scenarios | 6.3; §2, §6; 6.9 | the record; the pinned version in §2, length bounds in §6, language tags here; walked below |
+
+### 6.6 The words given in the frame's list
+
+Each of draft 11's answer words, with the frame's word (§5 of the frame) that now says it, and the rule it rests on. None changes what a rule decides; none stopped.
+
+| Draft 11 | In the part | Where | Why it says the same |
+| --- | --- | --- | --- |
+| valid | **valid** | §2; rule 3 ("any valid Text act") | the frame's word |
+| invalid, where the act's own bytes show it (a text field that is not canonical; a text act carrying `acks`; one carrying `objects`) | **invalid** | §2; rules 1, 14 | the frame's invalid: "the act itself shows it: no act the verifier does not hold could make it count"; rule 1's "whatever else in the act the verifier cannot read" is the frame's own gloss, invalid never waiting on what is lacking |
+| invalid, for a payload outside the format or a type Text does not define ("A text act whose payload is not in this format, or whose type is not 0, is invalid, under the MICS's common convention") | **not a Text act** | §2; §3 | the frame's §2 and §5: bytes that claim a layer's type and fall outside its format, one wording for every layer (F1's eight, 2); Identity's part gave its own the same way ("not an Identity act") |
+| unknown (a verifier that does not hold the signer's identity chain, the chain named, the decision named or the grant; a Text-only verifier before one object of either shape) | **unchecked**, Identity's, with its reason: the act the binding names or the signer's chain not held; a scheme not implemented | §2 | the chain named, the decision and the grant are gone with their cases; what remains, the signer's chain, is what Identity's everyday check 2 already answers unchecked of every act; Text's own rules need no cMIP and no act the verifier might lack |
+| "not unknown" (rule 1: invalid, not unknown, for a non-canonical text under a specification the verifier does not implement) | "not unchecked" | rule 1 | the frame's invalid is given wherever a rule the verifier can apply shows it, whatever else is lacking (Identity, §2, "Unchecked", says the same of Identity's) |
+| "does not make an act unknown" (rule 4: a format not implemented) | "makes nothing unchecked" | rule 4 | the frame's reader rule 4 gives unchecked only "for every answer that depends on" the lacking cMIP; no answer of Text's depends on the text format's output |
+| backed, not backed, unknown (Agreements' judgement of a grant key's text); nobody's; "counting for nothing in Agreements" | not written | — | gone with the grant and the collective (6.2) |
+| a fork ("never a fork of another MIR's chain"; "a text act naming an agreement's head would read, by Envelopes rule 15 taken literally, as a fork") | **fork**: none of this part's | §2 | a Text act carries no `objects`, so it names no predecessor in any chain (the frame, §2: a fork is "two acts naming the same predecessor"); the frame leaves to each part what a fork means for its acts, and Text's answer is that it has none |
+
+### 6.7 The part's words
+
+Bold terms new in the part, each with whose it is: **text field**, **pinned Unicode version**, **bidirectional controls**, **space characters**, **noncharacters** (draft 11's, in its words, the last two made bold where draft 11 defines them in rules 10 and 11); **text format** (draft 11's "Format", qualified because the frame uses "format" for the byte form of an act, "Every map a format defines is closed", and names the task "Text format"; to check); **floor** (draft 11's word in the task's rule and reasoning, and Development draft 12's, "what Text's floor protects"; to check). No word the frame or Identity's part defines is defined again: the part uses the frame's canonical text, Text act, act, signer, identity, act id, fingerprint, scheme, specification, type, public act, private act, knot, fork, client, client conformance, cMIP, task, socket, `for`, agreement, Terms, root, and the answers; and Identity's everyday act, sequence, signing key, binding.
+
+**Human words used as core terms**, for the standing check ("please, use my language, it was precise for a reason, to avoid falling in traps..."): "plain text" (draft 11's, undefined there and here: 6.8, F5); "lookalike characters" (draft 11's, rule 5); "markup" (draft 11's, the task); "floor" (draft 11's); "warning" (draft 11's rule 5, and his word in the frame's §8); "media" ("the only native media", draft 11's purpose); "the floor forbids", "refusing the document" (draft 11's). "Relying", in rule 1 ("they MUST before relying on it"), is draft 11's plain word, not Identity's rule 34 nor Agreements' (the report, question 6). "Thief", "accomplice", "censor" are not written. Of his words, the part quotes none directly: "the words of Terms" (§1) and "Text act" are the frame's, written from his "Link to text. Text being the universal layer".
+
+**Words that are not his**, for him to read: **text format** (the frame's task name, for draft 11's "Format"); **floor** (draft 11's and Development's, not in the ledger); "Text act" written with a capital T throughout, as the frame bolds it, where draft 11 wrote "text act"; the task's one question ("How is this text displayed?") and its trust column (the scribe's words, the report, question 5).
+
+### 6.8 The client audit's four, read against the part
+
+The client audit (pull request 575) found, in its point 1, that the texts bound what a rendering shows and never what it does. Its four findings that touch Text are read here against the part as written; the lead's answer is no new core line, "plain text" being for a Dubsar document; nothing in the part changes for them. For each: whether anything in the part as written would mislead a careful reader into "render this".
+
+- **F1. A rendering is bounded in what it shows, never in what it does.** The part says, of the text format, "produces a rendering for display", "may change how text looks", what it may hide, that it adds no text, keeps the order and hides nothing by styling (§5). No sentence of the part says a rendering fetches, embeds, follows or runs anything, and none says it does not. A careful reader of "how text looks" and "displayed" reads display, not action; the silence the audit found stands as it found it. Nothing in the part invites "render this" beyond showing characters; nothing forbids more. No rule changed.
+- **F2. Address-shaped text is where a client looks, and the texts stop at looking.** The part's one address-shaped field is `refs`, "the acts or web resources it responds to or mentions" (rule 14), whose shape is Envelopes' (waits on Envelopes). "Mentions" says look, not follow; the part says nothing of what a client does with what it finds there. Nothing in the part misleads into following; the finding is Envelopes' and a Dubsar document's.
+- **F3. Strings authored by third parties are shown with no bound.** A Text act's whole text is such a string. The part's own answer to the class is rules 3 to 6 (plain text always; the warnings on lookalikes and invisible characters; what you sign is what you saw) and the task's bound on what a format may hide: a reader is told the text may lie by lookalikes and invisible characters (rule 5) and that the bytes' order is what is shown. Nothing in the part presents a Text act's words as anything but its signer's words. No rule changed.
+- **F5. "Plain text" is never defined.** The part uses "plain text" in rules 3, 4 and 6 and in the task, undefined, as draft 11 did; the ground asks that it not be defined here. A careful reader has rule 6's "character for character" and the task's "the characters it does not hide in the order of the bytes" beside it, and reads plain text as the characters themselves, shown; whether that rules out a rendering that does more is not said. The definition is for a Dubsar document for client builders, as the lead answered.
+
+### 6.9 The scenarios draft 11 carried, walked on the part
+
+Draft 11's 10 freeze-scenario bullets (suite v37's numbers), each walked on the part: still applies, with the rule it exercises; or gone, with his line.
+
+1. Text universal across sub-networks (scenario 5): rules 3 and 4; the frame's §3 (every client implements Text). Applies.
+2. Canonical text in every act (all scenarios): rule 1. Applies.
+3. A text act with a format the receiving client lacks, displayed as plain text (scenario 5): rule 4. Applies.
+4. Terms containing a bidirectional override, shown with the control visible before signing (scenario 1): rule 6. Applies to the signing of the Terms act; but the words of Terms are now a Text act named by `body`, signed before the Terms (draft 26, 5.2.2), and rule 6 speaks of the text of the act being signed: the report's flaw 1.
+5. A formatted text act whose rendering hides only markup, adds nothing, and shows the rest in the order of the bytes (scenario 5): the task's bound (§5). Applies.
+6. A text act with no field 0, with a field 0 that is not a text string, with a field 2, and one of a type Text does not define: invalid in every client: not a Text act in every client (§3). Applies, the word changed.
+7. A text act carrying `objects` outside rule 14's two cases, invalid at every verifier, and never a fork of another MIR's chain; one carrying `acks`, invalid: rule 14, now any `objects`. Applies, widened by the removal.
+8. A text for a collective, signed by a member with their own key, carrying as its one object `[collective, decision]`: gone ("That is gone. It was replaced by the concept of agreement as a party"). What remains of it is rule 14 itself: such a text carries `objects`, and is invalid.
+9. A text act signed with a grant key, carrying as its one object `[grantor, grant]`: gone ("Agreed. Grants can be built with safer mechanics elsewhere"). What remains of it is the same: invalid under rule 14.
+10. A cMIP act a client does not implement, carrying a text that is not canonical: invalid, not unknown: rule 1; invalid, not unchecked. Applies, the word changed.
+
+Counted: 10 bullets; 7 apply whole (3 with the word changed or the case widened: 6, 7, 10), 1 applies with a seam named (4), 2 are gone (8, 9), each with his line.
+
+### 6.10 The frame's four
+
+Listed in the report ("The frame's four"); the companion's §2 entries for those lines are read with the part now written: §2's "How an act is written" (canonical text: confirmed, "(Text)"); §4's `text` line (the Text act: corrected, "an act of Text, type 0, whose payload carries one canonical text, which any client can show (Text)", since the payload is a map carrying the text and, optionally, its format); §6's task table (task 4: confirmed); §5's last bullet (Text's words given: "Identity's and Text's parts give their answers in this list's words"). The frame's §4 "(to check)" on Identity's and Text's acts needing no text link is not one of the four and was not touched: the part confirms Text's half (§1, "a Text act itself finds no text").
+
+### 6.11 Citations to change
+
+- **Draft 26** (at 3d887056): §2, "Text, draft 11. The Text act (rule 14), which carries the words of Terms" → Text's part, rule 14 (the number stands). 5.2.2 and 5.2.6: "(Text, rule 14)" stands. 5.2.2's and 5.2.6's "A Text act invalid under Text's own grammar rules is no Text act here": Text now gives two words, **invalid** (rule 1, rule 14) and **not a Text act** (§3); at Agreements' part, the sentence says which it means, or both. "Grammar rules" is draft 26's word for its own rules; Text's part says "validity rules".
+- **Money 15** (at 6fda2ee4): "Text, draft 11" → Text's part; "(Text rule 14)", four times → stands; "The message is a text act like any other: it is no Money act" (the nowhere-to-pay note) → stands, "Text act".
+- **The Dubs**: DubWeb 18's `Text, text` → `Text, Text act` (the part's §3, C3); DubLaw T1 and DubPay T1 rest on §3 and the frame's §2, nothing to change.
