@@ -312,7 +312,7 @@ Every act is an act in Envelopes' shape: an outside (`signer`, `binding`, commit
 
 Every act of Identity is a public act, except a private link (rule 17).
 
-The genesis and a rotation carry neither `binding` nor `prev`: they belong to the identity chain, not to a sequence. Their position is the one in their payload (field 1; the genesis is position 0); an inside position or running summary (inside keys 5 and 6) on an identity-chain act is not read, and nor are its `refs`, hint and outside `to`. The genesis carries no `objects`; a rotation's `objects`, if any, are not read.
+The genesis and a rotation carry neither `binding` nor `prev`: they belong to the identity chain, not to a sequence. Their position is the one in their payload (field 1; the genesis is position 0); an inside position or running summary (inside keys 5 and 6) on an identity-chain act is not read, and nor are its `acks`, `refs`, hint and outside `to`. The genesis carries no `objects`; a rotation's `objects`, if any, are not read.
 
 **What an Identity act names in `objects`.** Where this part says an act names another in `objects`, the act carries the entry `[ chain, named ]`, `named` being the act named, and `chain` the identity whose chain or sequence it concerns:
 
@@ -957,6 +957,7 @@ A word in bold is defined where it first appears, here, in the frame or in the p
 - **Not an Envelopes act**: bytes that do not decode as deterministic CBOR in the shape of §3 (an unlisted key, outside or inside, among them) or that nest deeper than the encoding allows (rules 1 and 2; Identity, §3); and bytes claiming a type of this part that fall outside its formats: a type this part does not define (2, 3 and 5 among them), a payload not in the form §3 gives, a bake carrying field 7 or 8. Draft 12 called these "invalid". The same test, under its own specification, answers an act of every other layer and of every cMIP whose type that specification does not define, or whose payload is not in the format it gives: it is not an act of that layer, said with the layer's name (the frame, §2 and §5); of a cMIP's type, with the cMIP named (to check).
 - **Unchecked**: the verifier lacks what a rule needs: the specification an act names, which it does not implement (rule 30); a scheme it does not implement (rule 4; Identity, rule 9); a private act's key, for every answer that depends on the inside (rule 10); the act or media a key delivery names, so that whether its key opens it cannot be told; the line a position or a running summary is judged against (rule 13). Draft 12 called the first two "unknown". An act naming as its specification an act that is no specification (Development) is unchecked to every verifier, naming that act: no client has adopted it, and none can.
 - **Valid**: an act in this part's shape and formats that passes the rules this part applies to it, Text's and Identity's (the frame, §3).
+- **Not valid**: an act of this part whose route reaches no text (§3, "The route to a text"; the frame, §4).
 - **Fork**: two acts naming the same predecessor in the same chain (rule 15); and, of the encryption key's chain, two acts naming one predecessor, resolved as Identity resolves a fork of the routes chain (§4.3).
 - **Shown**: of an act of this part that carries `for`, naming the agreement (the frame, §3 and §4).
 - **As shown**: every answer about which act of a chain is latest, or whether anything came after, is given as shown (the frame, §5, rule 1).
@@ -1076,7 +1077,7 @@ An encryption key is an everyday act of the identity it is for, and a public act
 ```cddl
 sealed = [ to: [* hash], locked-act: bstr ]   ; no key of its own, no signature
 
-; locked-act holds, encoded:
+; locked-act is locked-act-content, encoded, and is not itself locked: only its `locked` is ciphertext
 locked-act-content = [ capsules: [+ capsule], nonce: bstr .size 24, locked: bstr ]
 capsule = [ ct: bstr .size 1120, wrapped: bstr .size 48 ]
 ; locked opens to, encoded:
@@ -1112,7 +1113,7 @@ Every act of Envelopes but an encryption key carries header lines (the frame, §
 | V4 | `locked or public` | Bake (type 0), field 5, the media's content key: its presence | statement | always on a bake | `locked` where field 5 is absent, `public` where it is present |
 | V5 | `opens` | Key delivery (type 1), field 0, with field 2 | pointer: the act whose key it carries, or the bake whose media key it carries | always on a key delivery | `mact`; where field 2 is present, `the media of` and the bake's `mact` |
 
-**The route to a text** (the frame, §4, C4). A bake finds its text directly, by field 9. A key delivery finds its text through the act it names in field 0: the bake, or the act whose key it carries, and that act's own route. An act of Envelopes whose route reaches no text is not valid; where the route runs through an act the verifier does not hold, unchecked (the frame, §4).
+**The route to a text** (the frame, §4, C4). A bake finds its text directly, by field 9. A key delivery finds its text through the act it names in field 0: the bake, or the act whose key it carries, and that act's own route. An act of Envelopes whose route reaches no text is not valid; where the route runs through an act the verifier does not hold, or holds and cannot open (rule 10), unchecked (the frame, §4).
 
 **Line C5.** An act of Envelopes stands on no act by a field of its own: an entry of `objects` is written as the part that defines the chain says (the frame, §7); a key delivery's field 0 is its route to a text (C4), and `refs` are never entries of C5.
 
