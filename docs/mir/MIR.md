@@ -821,7 +821,7 @@ The values these rules depend on and this part does not fix.
 
 ## Text
 
-*Layer 1. Text's part, first draft: the scribe's session T1, 11 December 2026, written from Text's draft 11 (`spec/MIR-text-draft-11.md`, which stays the record) by three moves and no fourth: what served only what is gone is removed; the reasoning, every example and the scenarios are in `MIR-companion.md`; the rest is said once, in the frame's words. What Text's rules decide is draft 11's. A line marked "to check" rests on this pass's reading, as the report says. In this part a bare § names one of its own sections; the frame's are written "the frame, §n", Identity's "Identity, §n". Rules keep draft 11's numbers, so that what the other parts cite stays; rule 14 stands beside the act it describes, as in draft 11. The other parts cite them as "Text, rule n".*
+*Layer 1. Text's part, first draft: the scribe's session T1, 11 December 2026, written from Text's draft 11 (`spec/MIR-text-draft-11.md`, which stays the record) by three moves and no fourth: what served only what is gone is removed; the reasoning, every example and the scenarios are in `MIR-companion.md`; the rest is said once, in the frame's words. What Text's rules decide is draft 11's. A line marked "to check" rests on this pass's reading, listed in `report.md`. In this part a bare § names one of its own sections; the frame's are written "the frame, §n", Identity's "Identity, §n". Rules keep draft 11's numbers, so that what the other parts cite stays; rule 14 stands beside the act it describes, as in draft 11. The other parts cite them as "Text, rule n".*
 
 ### 1. Purpose
 
@@ -846,7 +846,7 @@ A word in bold is defined where it first appears, here, in the frame or in Ident
 - **Valid**: a Text act in its format, carrying what rule 14 says and no more, whose every text field is canonical (rule 1), and which passes Identity's checks on every act and its everyday checks (Identity, §4.2).
 - **Unchecked**: nothing of this part's own: no rule here needs a cMIP or an act the verifier might lack, and a text format the verifier does not implement is lacking for no rule (rule 4). A Text act is unchecked where Identity makes it so: the act its binding names, or its signer's chain, not held, or a scheme the verifier does not implement (Identity, §4.2; the frame, §2). Draft 11 called this "unknown".
 - **Shown**: of a Text act that carries `for`, naming the agreement (the frame, §3 and §4).
-- **Fork**: none of this part's: a Text act belongs to no chain this part defines (rule 14). Two Text acts naming one `prev` are two acts of a sequence (Identity, §2; waits on Envelopes).
+- **Fork**: none of this part's: a Text act carries no `objects`, so it belongs to no chain this part defines (rule 14). Two Text acts naming one `prev` are a matter of the signer's sequence, which Identity judges (Identity, §2 and §4.6; waits on Envelopes); this part says nothing of them.
 
 ### 3. The data each act carries
 
@@ -879,7 +879,7 @@ The payload is decoded strictly: a closed map, field 0 a text string, field 1, i
 
 #### 4.1 Canonical text
 
-**Rule 1. Every text field is canonical.** Every text field of every act MUST be canonical text. An act with a text field that is not canonical is **invalid**. For a private act, only those who hold its key can check this, and they MUST before relying on it. This holds whatever else in the act the verifier cannot read: an act of a specification the verifier does not implement, carrying a text field that is not canonical, is invalid, not unchecked (the frame, §5: the act itself shows it).
+**Rule 1. Every text field is canonical.** Every text field of every act MUST be canonical text. An act with a text field that is not canonical is **invalid**. For a private act, only those who hold its key can check this, and they MUST before relying on it (a private act counts only once opened: the frame, §2). This holds whatever else in the act the verifier cannot read: an act of a specification the verifier does not implement, carrying a text field that is not canonical, is invalid, not unchecked (the frame, §5: the act itself shows it).
 
 **The six rules.** A canonical text is a sequence of Unicode characters, encoded as a CBOR text string, that meets all of rules 7 to 12.
 
@@ -913,7 +913,7 @@ The words' header is lines of a text's own canonical text (the frame, §7); the 
 
 **Rule 5. Warnings, not rules.** A client SHOULD warn about lookalike characters (letters from different scripts that look the same) and about invisible characters that can make text display differently from its bytes: the zero-width space (U+200B), the bidirectional marks (U+061C, U+200E, U+200F) and the format characters: every character of the pinned Unicode version whose general category is Cf (format) or whose property is Bidi_Control or Default_Ignorable_Code_Point. These are client warnings, not validity rules: text in every script, mixed as people need, stays valid. The zero-width joiner (U+200D) and non-joiner (U+200C) are needed by emoji sequences and several scripts, and are never warned about for their presence alone.
 
-**Rule 6. What you sign is what you saw.** *Client conformance.* Before any act is signed, a client MUST be able to show all of its text as plain text, character for character, and SHOULD show it that way by default for Terms and the acts made within an agreement (Agreements; to check: the report). Before signing Terms (Agreements), a client MUST show every bidirectional control visibly, as an escape, in that plain-text view, so that no clause can display in an order different from its bytes. What you sign is what you saw. No verifier can check it (the frame, §3).
+**Rule 6. What you sign is what you saw.** *Client conformance.* Before any act is signed, a client MUST be able to show all of its text as plain text, character for character, and SHOULD show it that way by default for Terms and the acts made within an agreement (Agreements; to check). Before signing Terms (Agreements), a client MUST show every bidirectional control visibly, as an escape, in that plain-text view, so that no clause can display in an order different from its bytes. What you sign is what you saw. No verifier can check it (the frame, §3).
 
 ### 5. The task handed to cMIPs
 
