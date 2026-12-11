@@ -50,3 +50,16 @@ I3, one pass on Opus 5.5, on the document as Text's session leaves it. It touche
 6. **The frame's §5:** **disputed** is added to the closed list, said of an act in an agreement that its maker disowned and another party relied on, "Agreements' part says when". The frame's line that names Identity's old "disputed" among words not in the list is corrected.
 7. **For Agreements' part, listed and not written here:** the rule beside 5.12.6: an act made within an agreement that Identity answers not valid under rule 34, and on which another party's act rests (as 5.12.6 says an act rests on another), is disputed; every answer names the disowned act, the rotation and the act that rests on it; the dispute is the agreement's and all that follows it; how it is settled is the cMIP's, said as included commentary under the warning. Money needs nothing. Draft 26's lines that cite the witness act and "relied on" in Identity (its §2; §3.6's "It is not Identity's 'disputed'") change then.
 8. **For Development's part, listed:** its rule 27's "Migration of identities, agreements and history to a successor is by succession and cloning" is rewritten on the transfer and on two acts.
+
+## I3's four (PR 571 at 0503aab2), and what Identity's fourth pass (I4) places
+
+*The MOR lead, 11 December 2026, 19:50. His decision is in the ledger: "The transfer is an end, one way; the pointer while alive is a link".*
+
+I3's four: 1 and 3 as leaned. 2, superseded by his decision: the pointer while alive is a link, which task 3 already confirms; the end needs no confirmation from the other side to end, and where it names where the holder continues, a reader checks that through a link claim to the same identifier, as leaned. 4: the frame's head line "Rules only" amended at the closing pass, the MIR now holding marked commentary.
+
+I4, one small pass on Opus 5.5, after E1, on the document E1 leaves, touching Identity's part only:
+
+1. **The end.** In place of I3's transfer ("ends nothing"): a declaration by the chain key, of Identity's own kind, that the identity ends on MOR 1. It is one way: no later rotation revives it, and nothing signed by the identity after it counts (**not valid**, naming the rule and the rotation that carries the end; the scribe says how "after" is shown, by the rotation's kept ancestry as rules 33 and 34 have it, and names any case it does not reach). It may name where the holder continues: a protocol other than MOR, and an identifier there. One that names MOR is **not valid**. It gives no authority and moves nothing.
+2. **Worded so as not to invite another use** (his line): the part says what the end is and nothing of what could be passed, followed or inherited.
+3. **Included commentary beside it:** the pointer while the identity is alive is a link, and passing anything between people on MOR is an agreement's business; an ended identity can sign nothing, so what it owes in agreements stays standing: a person ends their identity last.
+4. **Reported, not written:** what an end does to homes (their serving of the chain), to names and links, and to Money's pointer and vault, each as the part's rules already decide it or as a question.
