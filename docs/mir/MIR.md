@@ -166,11 +166,11 @@ The values these rules depend on and this frame does not fix.
 
 ## Identity
 
-*Layer 0, the ground. Identity's part, third draft: the scribe's sessions I1, I2 and I3, 10 and 11 December 2026, written from Identity's draft 16 (`spec/MIR-identity-draft-16.md`, which stays the record) by three moves and no fourth: what served only what is gone is removed; reasoning, advice, history and every example are in `MIR-companion.md`; the rest is said once, in the frame's words. What Identity's rules decide is draft 16's, save where his decisions of 11 December change it (the companion, 5.11). In this part a bare § names one of its own sections; the frame's are written "the frame, §n". Rules keep draft 16's numbers, so that what the other parts cite stays; a number whose rule is not written is named where it falls. The other parts cite them as "Identity, rule n".*
+*Layer 0, the ground. Identity's part, fourth draft: the scribe's sessions I1 to I4, 10 and 11 December 2026, written from Identity's draft 16 (`spec/MIR-identity-draft-16.md`, which stays the record) by three moves and no fourth: what served only what is gone is removed; reasoning, advice, history and every example are in `MIR-companion.md`; the rest is said once, in the frame's words. What Identity's rules decide is draft 16's, save where his decisions of 11 December change it (the companion, 5.11 and 5.12). In this part a bare § names one of its own sections; the frame's are written "the frame, §n". Rules keep draft 16's numbers, so that what the other parts cite stays; a number whose rule is not written is named where it falls. The other parts cite them as "Identity, rule n".*
 
 ### 1. Purpose
 
-Identity defines what an identity is, how it is born, how its keys are replaced, where others check it, how others reach it, and how it relates to other identities. Every act is signed by an identity (the frame, §2), so every client implements Identity (the frame, §3). An act of Identity is judged in Identity alone (the frame, §3). Every format of Identity is closed (the frame, §2) and none lists `for` or a route to a text: an act of Identity carries neither (the frame, §4).
+Identity defines what an identity is, how it is born, how its keys are replaced, where others check it, how others reach it, how it relates to other identities, and how it ends. Every act is signed by an identity (the frame, §2), so every client implements Identity (the frame, §3). An act of Identity is judged in Identity alone (the frame, §3). Every format of Identity is closed (the frame, §2) and none lists `for` or a route to a text: an act of Identity carries neither (the frame, §4).
 
 An identity is the act id of its genesis (the frame, §2), and never changes. Keys sign for it, and are replaced by rotation. Its homes are where anyone holding the identity learns which key signs for it now, and where its content and its inbox are found.
 
@@ -212,7 +212,7 @@ A word in bold is defined where it first appears, here or in the frame; no word 
 - **Name**: a text an identity gives itself under a naming cMIP (task 2), which defines its form and its resolution.
 - **Link**: a two-way statement, a **link claim** by one side and a **link confirmation** by the other, that two identities belong to the same entity; one side may be an account on another protocol. A **link termination** ends it.
 - **Declaration**: an entry of the **declarations slot** of a genesis or a rotation: a specification, a kind that specification defines, and a value. The layers' parts and cMIPs' specifications define the kinds and what they mean; Identity carries the slot, and only the chain key changes it.
-- **Transfer** (to check: the MOR lead's name): the declaration, of the kind this part defines for it, that this identity continues on another protocol, as an identifier there (§4.7).
+- **End** (to check: the MOR lead's name): the declaration, of the kind this part defines for it, by which this identity ends on MOR (§4.7).
 
 **Rare cases.**
 
@@ -228,7 +228,7 @@ A word in bold is defined where it first appears, here or in the frame; no word 
 **The answers.** Identity answers in the frame's words and no other (the frame, §5). Of what each is said here:
 
 - **Invalid**: an act that fails a check the bytes of the act, and of the acts it names, fix: no act the verifier does not hold could make it count. Where a check below says what a failure means, that is the answer; where it does not, the failure makes the act invalid.
-- **Not valid**: an act that does not pass a rule as the acts held stand, where acts not yet held could change the answer: an act its signer's rotation left out or disowned (rule 34); a rotation that passes its checks but does not count, because another counts at its position or an objection stands against it; a home receipt its operator's rotation did not keep. Not valid is not invalid: what is not valid is shown, with the rule it fails and what it rests on, and counts for nothing while the answer stands.
+- **Not valid**: an act that does not pass a rule as the acts held stand, where acts not yet held could change the answer: an act its signer's rotation left out or disowned (rule 34); an act its signer signed after an end (§4.7); a rotation that passes its checks but does not count, because another counts at its position or an objection stands against it; a home receipt its operator's rotation did not keep. Not valid is not invalid: what is not valid is shown, with the rule it fails and what it rests on, and counts for nothing while the answer stands.
 - **Unchecked**: the verifier lacks what a rule needs: an act named in a field that it does not hold; the home receipts a home rule needs, so that no rotation counts yet at a position; the line below a kept tip, which it cannot rebuild; evidence whose signer's chain it cannot resolve; a scheme it does not implement. An act the verifier does not hold is unchecked to it, and so is every act that rests on it. Where a rule the verifier can apply shows an act invalid, invalid is the answer, whatever else is lacking.
 - **Fork**: two acts of one identity chain at one position, or two acts of the Routes type (type 3) naming one predecessor. What resolves each is below (§4.5, §4.3).
 - **Not an Identity act**: bytes claiming an Identity type that fall outside its format (§3).
@@ -312,7 +312,7 @@ Every act is an act in Envelopes' shape: an outside (`signer`, `binding`, commit
 
 Every act of Identity is a public act, except a private link (rule 17).
 
-The genesis and a rotation carry neither `binding` nor `prev`: they belong to the identity chain, not to a sequence. Their position is the one in their payload (field 1; the genesis is position 0); an inside position or running summary (inside keys 5 and 6) on an identity-chain act is not read, and nor are its `acks`, `refs`, hint and outside `to`. The genesis carries no `objects`; a rotation's `objects`, if any, are not read.
+The genesis and a rotation carry neither `binding` nor `prev`: they belong to the identity chain, not to a sequence. Their position is the one in their payload (field 1; the genesis is position 0); an inside position or running summary (inside keys 5 and 6) on an identity-chain act is not read, and nor are its `refs`, hint and outside `to`. The genesis carries no `objects`; a rotation's `objects`, if any, are not read.
 
 **What an Identity act names in `objects`.** Where this part says an act names another in `objects`, the act carries the entry `[ chain, named ]`, `named` being the act named, and `chain` the identity whose chain or sequence it concerns:
 
@@ -559,7 +559,7 @@ Rule 8 is not written (the companion).
 **The everyday checks** (types 2 to 14).
 
 1. `signer`, `binding` and `prev` are present.
-2. `binding` names an act of the signer's identity chain, the genesis or a rotation, that counts, and the key in the signature equals the signing key that act set. Where the key in the signature is not the key that act set, the act is invalid. Where that act is a rotation that does not count yet (rule 28), the act is **unchecked**, naming the rotation and the home receipts lacking, until that rotation counts; where that rotation can no longer count, the binding names no act that counts and the act is **not valid**, save where an escape abandons that rotation (§4.10): an act bound to a rotation an escape abandons is judged as rule 34 judges an act outside a rotation's kept ancestry: not valid. Where the verifier does not hold the act the binding names, the act is unchecked.
+2. `binding` names an act of the signer's identity chain, the genesis or a rotation, that counts, and the key in the signature equals the signing key that act set. Where the key in the signature is not the key that act set, the act is invalid. Where that act is a rotation that does not count yet (rule 28), the act is **unchecked**, naming the rotation and the home receipts lacking, until that rotation counts; where that rotation can no longer count, the binding names no act that counts and the act is **not valid**, save where an escape abandons that rotation (§4.10): an act bound to a rotation an escape abandons is judged as rule 34 judges an act outside a rotation's kept ancestry: not valid. Where the verifier does not hold the act the binding names, the act is unchecked. Where the binding names the rotation that carries an end that counts, or a rotation after it, the act is **not valid**, naming §4.7 and the rotation that carries the end, unless this check shows it invalid.
 3. If a later rotation of the signer counts, the act's answer follows rules 33 to 35. A rotation judges only acts signed with the key it replaces.
 
 #### 4.3 Everyday acts: routes, names and links
@@ -664,6 +664,7 @@ A rotation that fails the rotation checks was never a rotation: it can count now
 3. Apply the rule: with one home, or an authoritative home, the rotation that home has a home receipt for counts; with a threshold k, a rotation counts if homes of at least k distinct operators have home receipts for it.
 4. If no rotation counts at position n under the rule, a homeless rotation at n may count under the homeless procedure (§4.9).
 5. If nothing counts at position n, later positions are not evaluated: the latest act that counts is the one at n minus one.
+6. If the rotation that counts at position n carries an end (§4.7), later positions are not evaluated: it is the latest act that counts, and a rotation at a later position is **not valid**, naming §4.7 and the rotation that carries the end.
 
 **A fork of the identity chain.** Two rotations at one position are a **fork** of the chain (the frame, §2). The home rule resolves it: where one counts, the fork is resolved, and the other, though it passes the rotation checks, is **not valid**, naming the rotation that counts; a client shows it so. The acts bound to it are judged by the chain the rotation that counts leaves: they fail everyday check 2, their binding naming no act that counts, and are not valid, save the acts bound to a rotation an escape abandons, which everyday check 2 judges as rule 34 does. Where none counts, the fork stands (rules 40 and 44; rule 4), and is resolved as §4.8 says, or by the escape (§4.10).
 
@@ -689,11 +690,17 @@ Each rotation judges only the acts signed with the key it replaces, except an es
 
 Rule 36 is not written (the companion, 5.11).
 
-#### 4.7 Transfer
+#### 4.7 The end
 
 Rules 37 to 39 are not written (the companion, 5.11).
 
-**The transfer.** A transfer is a declaration (rule 31) under this part, `IDENTITY`, of kind 0, whose value is a `protocol-id` (§3): this identity continues on that protocol, as that identifier there. It is made by the chain key, like every declaration; the latest that counts stands, and a null value ends it (rule 31). It is confirmed as that protocol's link cMIP says (task 3). It ends nothing: the identity, its keys, its homes and its acts stand as before. It gives no authority.
+**The end.** An end is a declaration (rule 31) under this part, `IDENTITY`, of kind 0, carried by a rotation, so made by the chain key: this identity ends on MOR. Its value is `true`, or a `protocol-id` (§3) naming where the holder continues: a protocol other than MOR, and an identifier there. An end whose `protocol-id` names MOR (its protocol `mor`) is **not valid**, naming this section: the identity does not end by it. A genesis carrying an end is invalid.
+
+**One way.** An end counts once the rotation that carries it counts (rules 28 and 31). From then on, nothing the identity signs after it counts: a rotation at a later position of its chain, and every act whose binding names the rotation that carries the end or a later rotation, is **not valid**, every answer naming this section and the rotation that carries the end ("Which rotation counts", 6; everyday check 2). No later rotation revives it. What that rotation keeps is judged as every rotation's is: an act signed with the key it replaces is valid within its kept ancestry (rule 33), and not valid outside it or disowned (rule 34).
+
+An end gives no authority, and moves nothing.
+
+*Included commentary.* An end is not the way to say where else the holder is while the identity lives: that is a link (rule 14). Nor is it a way to pass anything to another person, or out of an agreement: passing anything between people on MOR is an agreement's business, and what the identity owes in agreements stays standing after its end.
 
 #### 4.8 Competing rotations and several homes
 
