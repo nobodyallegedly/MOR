@@ -64,3 +64,5 @@ Text's next pass rides with the closing passes; nothing in it is urgent.
 10. **"No specification":** Development's part decides.
 11. **Identity's objects table:** as corrected.
 12. **"Adding a recipient stays impossible":** restored as included commentary, by his test.
+
+His three, answered and in the ledger ("Envelopes' three: a reply's delivery, the layer's name, what a locked bake shows; and when commentary is included"): 7, the part stays silent, a reply's delivery being transport; noted for Development's part. 13, one name: Envelopes is the layer, the envelope is the packet of bytes; the frame says it once at its next pass. 14, no commentary: the specs say it, and Dubsar states it.
