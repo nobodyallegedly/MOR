@@ -1,186 +1,194 @@
-# The MIR, Identity's part: report of session I4
+# The MIR, Money's part: report of session M1
 
-*The scribe's, 11 December 2026, for Nobody, allegedly, and the MOR lead. Nothing in it is a decision. Branch `claude/amazing-goldberg-6xxlz5`, pull request 571, from 4c10b7e3 (E1's last commit). E1's report is in this file's history at 4c10b7e3, I3's at 0503aab2, T1's at 2cf23c33, I2's at e92c7ab7, I1's at 1895b654. One small pass on Opus 5.5, Identity's fourth, writing his decision "The transfer is an end, one way; the pointer while alive is a link" (the ledger, 11 December, 19:37 to 19:42) and the MOR lead's reading of it (`docs/lead/notes/2026-12-11-answers-identity-and-client-audit.md`, "I3's four … and what Identity's fourth pass (I4) places", every line the lead's, to check, but where it quotes him). The frame, Text's and Envelopes' parts are not touched.*
+*The scribe's, 11 December 2026, for Nobody, allegedly, and the MOR lead. Nothing in it is a decision. Branch `claude/amazing-goldberg-6xxlz5`, pull request 571, from 0320d26e (I4's last commit). I4's report is in this file's history at 0320d26e, E1's at 4c10b7e3, I3's at 0503aab2, T1's at 2cf23c33, I2's at e92c7ab7, I1's at 1895b654. One pass writing Money's part after Envelopes' part, from draft 15 (`docs/money-redraft/MIR-money-draft-15.md` at 6fda2ee4, read, not edited) and the MOR lead's ground for Money (`docs/lead/notes/2026-12-11-ground-for-money.md`, every line the lead's, to check, but where it quotes him). The frame and the three earlier parts are touched only at lines that waited on Money, each listed below.*
 
 The wish, quoted: "We’re working towards a final draft." (the ledger, "Current wish", 10 December).
 
-His warning, quoted, as the frame carries it (this pass does not touch Agreements): "This version of agreements is not to be used bare. Big warning needs to be placed on it." "If agreements it’s always a cMIP"
+His warning, quoted, as the frame carries it (this pass does not write Agreements): "This version of agreements is not to be used bare. Big warning needs to be placed on it." "If agreements it’s always a cMIP"
 
 ## In plain words
 
-I3 wrote a **transfer**: a declaration that the identity continues on another protocol, which "ends nothing". He read it otherwise: "It”s really an end to the identity on MOR1. That’s all that MOR1 sees, plus a pointer to the other protocol." This pass writes that. An **end** (the lead's name, to check) is a declaration by the chain key, carried by a rotation, that the identity ends on MOR. It may name where the holder continues: a protocol other than MOR, and an identifier there; one naming MOR is **not valid**. It is one way: once its rotation counts, nothing the identity signs after it counts, and no later rotation revives it. "After" is read from what names what: a later rotation, and every act whose binding names the end's rotation or a later one. What the end's rotation keeps is judged as every rotation's is, by rules 33 and 34. An end gives no authority and moves nothing. The part says nothing of what could be passed, followed or inherited. Beside it, one *included commentary*: the pointer while the identity lives is a link, and passing anything between people is an agreement's business. The word "transfer" leaves the part, and so does "ends nothing". The last `acks` in the part goes. One place was stopped at: which of the seven reasons a chain stopped by an end states. The part is 642 lines and 13,212 words, against 635 and 12,941.
+Money is now a part of the MIR. It says what he said: "all we have are invoices and receipts, invoices can then be marked as settled or not" (the ledger, 30 November). Three statements: an **invoice** ("pay this"), a **receipt** (a payment on a rail, brought in through the rail's Module), an **invoice end** (which closes an invoice, settled or not). An invoice binds nobody. Parts are several invoices; two receipts never add up. Money also says where a payment lands: two pots, the **flow** (the payee pointer, changed with the signing key) and the **vault** (changed only with the chain key), and a routing declaration that says which one a payer pays. A rail's own words (valid, invalid, pending, unknown) stay the Module's, apart from the core's. Money holds no reliance and nothing about a dispute: "So, the dispute is the agreement and all that follows". `serves` is widened, as he said ("Ok, widen it"): an invoice names the act of Agreements that makes it due. A rail that splits a payment is not written: "It’s module business." The reasoning, history and scenarios went to the companion (section 8). One included commentary is written, after rule 2: the window in which a stolen signing key can move the flow, and the vault as the protocol's other way. The part is 265 lines and 6,062 words, against draft 15's 298 lines and 5,124 words: fewer lines, more words, because the header's three lines (M1 to M3), the route to a text, the answer list and the tasks' fourth column came in.
 
-## What I4 changed
+## What changed, and on which line of his
 
-Sizes by `wc -l` and `wc -w`: `MIR.md` 1,272 lines, 28,859 words → 1,279, 29,130; Identity's part (from `## Identity` to `## Text`) 635, 12,941 → 642, 13,212; §4.7 14, 362 → 20, 544; the frame, Text's and Envelopes' parts unchanged; the companion 861, 32,792 → 885, 34,083.
+Sizes by `wc -l` and `wc -w`: `MIR.md` 1,279 lines, 29,130 words → 1,545, 35,211; Money's part (from `## Money` to the end) 265 lines, 6,062 words; draft 15 298, 5,124; the companion 885 lines → 1,074 (section 8 added).
 
-| Item | Written, listed or stopped | Where |
+| What | His line | In the part |
 | --- | --- | --- |
-| I4 a, the end | written | §4.7, retitled "The end": "**The end.**", "**One way.**", "An end gives no authority, and moves nothing."; §2's **Transfer** → **End** (to check: the MOR lead's name); §2's "Not valid": "an act its signer signed after an end (§4.7)"; everyday check 2: one sentence; "Which rotation counts": step 6; §1: "and how it ends" |
-| I4 a, "after" | written, with one place stopped | how "after" is shown, below; "What stops a chain" **stopped** (below) |
-| I4 b, not inviting another use | written | the part says what an end is, its value, when it counts and what follows; nothing of what is passed, followed, confirmed or inherited; I3's confirmation by task 3 not carried |
-| I4 c, the commentary | written, two clauses of four | §4.7, after the rule; below, "The commentary against his test" |
-| I4 d, `acks` | written | §3, "The envelope": "nor are its `acks`, `refs`, …" → "nor are its `refs`, …". One `acks` was left in the part, not two: E1 had already dropped the other (E1's report, "What was kept", first bullet) |
-| I4 e, homes, names, links, the pointer and the vault | listed | below, "What an end does …" |
-| the head | written (mechanical) | "fourth draft", "I1 to I4", "(the companion, 5.11 and 5.12)" |
+| `serves` widened | "Ok, widen it" (the ledger, "The invoice's `serves` is widened; a rail that splits is Module business", 10 December) | "the act of Agreements that makes this invoice due, by act id"; rule 13; M1's comparison "names Terms, or an act made within them" |
+| No reliance in Money | "Invoices simply say: pay this. A receipt states via the module that it has been paid. I struggle to see where the rely would be needed." and "So, the dispute is the agreement and all that follows" (the ledger, "Disowning stays in Identity; relying moves to Agreements", 11 December) | nothing to remove; the head: "nothing of Money turns on a later disowning"; below, "No reliance in Money" |
+| A rail that splits | "I don’t see why the core should deal with this in the texts. It’s module business." (10 December) | nothing written |
+| `for` and the link to a text | "I’d make it agreement only, with the under still needed?" (1 December); "The link is compulsory, how it is delivered, directly or indirectly may vary" (27 November) | `for` is the frame's common field (§4), at Envelopes' inside key 11; draft 15's `for` rows leave the tables; "The route to a text" in §3 |
+| Identity as I4 left it | "Yes, it does match." (11 December) | §1 cites Identity's §2 and rules 6, 7, 31, 33, 34 |
+| The bare minimum | "Yes, the core documents should only state the bare minimum. …" (10 December) | the reasoning, history, scenarios and examples out (below) |
+| The header's three lines | the audit's answer 3, the lead's | M1, M2, M3 in §3 |
+| "MICS", "under", the K-letters | "MICS" retires (10 December); the K-letters are draft 26's (the lead's) | gone; tasks by the frame's numbers (18, 20) |
 
-Written 6, listed 1, stopped 1.
-
-**The end, as written** (§4.7):
-
-> **The end.** An end is a declaration (rule 31) under this part, `IDENTITY`, of kind 0, carried by a rotation, so made by the chain key: this identity ends on MOR. Its value is `true`, or a `protocol-id` (§3) naming where the holder continues: a protocol other than MOR, and an identifier there. An end whose `protocol-id` names MOR (its protocol `mor`) is **not valid**, naming this section: the identity does not end by it. A genesis carrying an end is invalid.
->
-> **One way.** An end counts once the rotation that carries it counts (rules 28 and 31). From then on, nothing the identity signs after it counts: a rotation at a later position of its chain, and every act whose binding names the rotation that carries the end or a later rotation, is **not valid**, every answer naming this section and the rotation that carries the end ("Which rotation counts", 6; everyday check 2). No later rotation revives it. What that rotation keeps is judged as every rotation's is: an act signed with the key it replaces is valid within its kept ancestry (rule 33), and not valid outside it or disowned (rule 34).
->
-> An end gives no authority, and moves nothing.
-
-**Stopped: "What stops a chain"** (§4.5). It lists seven reasons, a closed list, and two verifiers holding the same acts must state the same one. A chain stopped by an end fits none by name; as written it would state "**the end of what is held**" ("nothing that can count is held for the next position"), which is literally true and misleading, and shares the word "end". Adding an eighth reason changes what that rule decides beyond the note. Not written; question 1.
+Changed 8, each on a line of his or of the lead's answers, marked.
 
 ## What was removed
 
-| What | His line | Count in the part, at 4c10b7e3 / now |
-| --- | --- | --- |
-| The transfer: §4.7's "**The transfer.**" ("this identity continues on that protocol, as that identifier there … a null value ends it … confirmed as that protocol's link cMIP says (task 3). It ends nothing …"), §2's **Transfer** | "It”s really an end to the identity on MOR1. That’s all that MOR1 sees, plus a pointer to the other protocol. That makes it two things. Could the second one (the pointer) be useful even while the MOR1 identity is stil “alive”?" and "So, adding the end turns it one way only" (the ledger, "The transfer is an end, one way; the pointer while alive is a link", 11 December) | "transfer" 4 / 0; "ends nothing" 1 / 0 |
-| A transfer naming another MOR identity (allowed by its shape at I3) | "I don’t see a use for it and we should word the one we keep in a way that does not encourage trying to use it for something else." (the same entry) | now **not valid** |
-| `acks` in "The envelope" | "Agreed. It”s the only layer that needs it." (the ledger, "Disowning stays in Identity; relying moves to Agreements", 11 December) | 1 / 0 |
+| From draft 15 | Where it went |
+| --- | --- |
+| "Where Money touches Agreements" | the frame's §3 and §8; rule 8 |
+| "How to read this MIR" | the frame, §1 and §3; the part's head |
+| "Dependencies" | §1's last paragraph |
+| the tables' closing sentence | §3, "Every format of this part is closed" |
+| the italic "Every Money act links to a text" | §3, "The route to a text" |
+| rule 4's two sentences the frame says | the frame, §3 and §4 |
+| rule 11's example (Lightning, on-chain) | the record |
+| rule 17's third bullet and last paragraph | the companion, 8.3 and 8.6 |
+| the tasks' numbering sentences, "K8 is not reused" | the frame's §6 table |
+| the payment commitment's Lightning example | the record; the commitment listed open (§6) |
+| three one-field tables | one table of three rows |
+| `for` rows in four tables | the frame's §4 |
+| the reasoning, history, stated costs, scenarios | the record; the companion, 8.10 |
 
-For the lead's list of what left the core: the transfer's confirmation through task 3 leaves with it; the end asks no confirmation (the answers to I3, 2).
+## What was taken out, and where
+
+Every rule of draft 15 is written, by its number (the companion, 8.4). What left is in the table above, each sentence quoted in the companion, 8.3. Nothing that decides anything left: where a sentence left, the frame or another rule of the part says it.
+
+## The waiting lines
+
+No line carried the mark "waits on Money"; read as waiting: every line of the frame and the three parts that cites Money or rests on a Money rule, sixteen.
+
+- **Confirmed, 9**: frame §2 (unit), §4 (`for`), §4 (`text`), Module rail, the task rows, the No line's payer and gift; Identity §2 (home receipt), §2 (declaration kinds); Text §1.
+- **Corrected, 5 lines (6 edits)**: frame §5 settled: "(Money, rule 15)"; frame §5 rail's words: "(Money, §2 and rule 9)" and "(Money, rules 9 and 10)"; frame reader rule 3: "(Money, rules 5, 9 and 11)"; frame §7: "An amount is shown in Money's terms (Money, §2)."; Envelopes §5 Anchoring: "(Money, task 6)".
+- **Left and listed, 2**: Envelopes' bare bake (§2 and rule 23, "a payment naming the bake"), since no field of Money names a bake; Envelopes' task 11 commitment sentence "(to check)", which Money does not need (below). Rule 23's "payee pointer (Money)" is confirmed, with DubPay Mo5 listed.
+
+## Draft 15's answer words
+
+Given in the frame's list (the companion, 8.5): **valid**, **not valid** (rule 5's "counts for nothing" and rule 11's "the other counts for nothing" now read "not valid, naming this rule"; and an act whose route reaches no text, as §3 says), **invalid** (rule 7), **shown**, **as shown**, **fork**, **settled**, **not settled**, **not a Money act**; the rail's four words kept apart. "Closed" is a fact, not an answer. No word stopped.
+
+## At payment: what shows the order
+
+Five places (the companion, 8.9): (1) rule 3, client conformance, "as their chain stands": no verifier reads it; (2) rule 5, "as the chain stood for that payment"; (3) rule 5, "showed at payment"; (4) rule 5, "a payment made after the change"; (5) task 17, "as it stood at payment and after the change". What shows the order: the receipt's `paid` names the pointer (the pointer came first), and the rail's proof shows the entry reached. Against a later pointer or a later rotation, only an anchoring shows it, or the rail's proof where the rail itself anchors. Otherwise **nothing shows it**, in places 2 to 5, and draft 15 does not say what a verifier answers then. Listed (flaw 1).
 
 ## The commentary against his test
 
-His test: "no need to repeat what yeh specs say. It’s not a tutorial on how to use Mor. It’s really only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it" (the ledger, "Envelopes' three: …", 11 December, 21:25). The lead's four clauses (the answers to I3, 3), each read against it:
+His test: "It’s really only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it". Rule 2 alone could lead a builder to guard the flow itself; the protocol's other way is the vault and the routing declaration. It passes, and is written after rule 2:
 
-| Clause | Written? | Why |
-| --- | --- | --- |
-| The pointer while the identity is alive is a link | written: "An end is not the way to say where else the holder is while the identity lives: that is a link (rule 14)." | the end's value could mislead a builder into using an end, or a declaration like it, to say "I am also there"; the protocol already does it another way, the link |
-| Passing anything between people on MOR is an agreement's business | written: "Nor is it a way to pass anything to another person, or out of an agreement: passing anything between people on MOR is an agreement's business" | a pointer "where the holder continues" could mislead a builder into building inheritance or a handover on it; the protocol has agreements (the inheritance cMIP) |
-| An ended identity can sign nothing | not written | it repeats the rule ("nothing the identity signs after it counts") |
-| So what it owes in agreements stays standing | written: "and what the identity owes in agreements stays standing after its end" | read as the other half of the second clause: an end could mislead a builder into using it as a way out of an agreement; the protocol's way is the agreement's own end |
-| A person ends their identity last | not written | advice on how to use MOR: a tutorial line, by his test |
+> *Included commentary.* A thief holding the signing key can point the flow elsewhere until the owner rotates, as with the inbox route (Identity, rule 13); the rotation leaves the thief's pointer not valid (Identity, rule 34). What keeps a payment out of that window is not built beside the flow: it is the vault, and the routing declaration that sends payments there, which only the chain key changes.
 
-The stranger found the second clause close to "moves nothing" (its answer 3); it is kept because it names where passing belongs, which the rule does not.
+Two clauses go beyond the lead's ground (Identity rule 34; the routing declaration). Listed for the lead.
 
-## How "after" is shown, and what it does not reach
+## Rule 17's lines
 
-MOR has no clock: "after" is what names what (the frame, §2: an act that names another came after it). Two ways reach it:
+"Before signing" and "Nowhere to pay": rules, client conformance, written. The third bullet ("An invoice that cannot be paid …") repeats rules 14 and 15: to the companion ("no need to repeat what yeh specs say"). The last paragraph, italic in draft 15, repeats §3 but for "public views SHOULD aggregate": to the companion; listed (question 6).
 
-1. **The key the end's rotation replaces.** The rotation names its kept tips; by rules 33 and 34 an act signed with the old key is valid within the kept ancestry and not valid outside it or disowned. Nothing made after the rotation can lie within its kept ancestry, every tip being named by hash.
-2. **The chain after it.** A later rotation names the end's rotation, or one after it, as predecessor; an everyday act's `binding` names the end's rotation or a later one. Each is after the end, and is not valid, naming §4.7 ("Which rotation counts", 6; everyday check 2).
+## No reliance in Money
 
-What it does not reach:
+No rule of Money makes a receipt depend on a pointer its owner later disowned. Rule 5: "A receipt to the entry the receiver's chain showed at payment counts." A later rotation makes the thief's pointer not valid from then on; it does not reach back to the receipt. "Relied" and "disputed" are not in the part; draft 15's one "the trusted party relied on" (task 6) reads "the trusted party it rests on".
 
-- **An old-key act outside the kept ancestry** names nothing that orders it against the end: whether it was made before or after cannot be told. It is not valid by rule 34, naming rule 34, not §4.7 (the stranger's first point). This is also why a signing key broken later forges nothing.
-- **A line the verifier cannot rebuild** below a kept tip: unchecked, as §4.6 says.
-- **A verifier that does not hold the end's rotation**: acts bound to it are unchecked; old-key acts in the kept ancestry are valid as shown (the frame, §5, rule 1).
-- **An escape endorsement naming a homeless rotation that carries the end.** It names that rotation, so it is after the end by knot; it is bound to the act before, so the written rule does not catch it, and it must count for the end to count (§4.10). His "nothing signed by the identity after it counts" is written through the binding; question 3.
-- **An end whose rotation stops counting.** "One way" holds from when the end counts. An end on a homeless rotation is undone with it by an objection (rule 49; "Re-homed without audit"), and an old-homes rotation at the same position beats it (rule 54): then no end ever counted, and nothing is revived (the stranger's third point). Reported, nothing written.
-- **Acts of other identities** (home receipts, cosignatures, link confirmations, objections naming the ended identity): not signed by it; the end says nothing of them.
-- **An end in a genesis.** The genesis is signed by the first signing key, not a chain key: written invalid, the least reading of "by the chain key"; question 4.
+## What an end does to a pointer and a vault
 
-## What an end does to homes, names, links, the pointer and the vault
+Reported, nothing written (the companion, 8.11): the last pointer stands; the vault and the declarations stand as last declared; a payment to the last pointer counts by rule 5; the ended identity can sign no invoice end, so its open invoices stay not settled, unless one made for an agreement is closed for it; receipts of payments to it come only from payers.
 
-Reported, not written; each as the part's rules already decide it, or as a question.
+## The header's three lines
 
-- **Homes serving the ended chain.** Rule 19: a home MUST serve the full identity chain it holds; nothing ends that. A rotation after the end is not valid, not invalid, so rule 18 does not bar a home from storing it. Its home receipts for it are judged as any are; the rotation counts for nothing (step 6).
-- **An ended identity that operates a home.** Its home receipts, log summaries and objections bound after the end are not valid: its homes no longer support any rotation of the identities they serve, and can no longer object. Its earlier receipts stay as home receipt check 5 says. The end is not a closure (rule 50): the home is not "gone" (homeless procedure, step 4) by the end alone, unless the same rotation declares closure (rule 51), or the auditors or the verifier's attempt show it gone. Question 5.
-- **Names.** A name counts while its act is valid and no valid withdrawal names it ("Which value counts", 3); a withdrawal after the end is not valid. So an ended identity's last names keep counting, and resolve as the naming cMIP says (task 2). Question 6.
-- **Routes.** The last valid routes act counts; none after the end does. The routes keep pointing where they pointed.
-- **Links.** A link stands until a valid termination by either side (rule 15; "Which value counts", 4). The ended side's termination after the end is not valid; the other side may still end it. Question 6.
-- **Money's pointer and vault** (Money draft 14, LATEST, rules 1 to 3). The flow pointer changes with the signing key, so a new one after the end is not valid: the last one stands. The vault changes only by rotation, and no rotation after the end counts: it stands as last declared. What a payment to an ended identity's pointer is, is Money's question (below).
+M1 (receiver), M2 (refund route), M3 (your signature) are in §3, "The header lines", from header 2 at e60cc942. Changed: M1's comparison now reads "names Terms, or an act made within them" (the widened `serves`); M3's "(draft 26, §4.3)" → "(Agreements)"; M3's "as beside A2 (listed)" gone. A2 (`for`) and A6 (`amount`) are not in the MIR (question 3).
 
-## For him to read
+## Citations to change
 
-The end's wording, as §4.7 now holds it (above, "The end, as written"), and its name: **end**, the lead's name for the declaration, to check, from his "It”s really an end to the identity on MOR1." His "MOR1" is written "MOR", the MIR naming no version of itself; a `protocol-id` naming MOR is one whose protocol is `mor`, as §3 writes it, so that MOR 2, or any other protocol, can be named. "Where the holder continues" is the lead's.
+- **Draft 26** (at 3d887056): 6, its §2 "Money, draft 15" → Money's part; "the Terms, or the assent, the invoice serves (Money, rule 13)" → "the act of Agreements that makes the invoice due"; §4.2 and 5.9.2's "(Money, §2)" → "(Money, §2, **Amount**; §3)" and "(Money, §5)"; `for` as Money's own field → the frame's §4; K1's row stands.
+- **Header 2** (at e60cc942): 4 (M1 to M3 → the part; "(Money rule n)" form; A2's `for` wording; A6's Money rows).
+- **The Dubs**: 18 rows (DubLaw N1 to N5, DubPay Mo1 to Mo9, DubPay M1 to M5 as the companion lists them, DubWeb 1, 9, 14, 19), each in the companion, 8.13.
+
+## Open: the encoding, the commitment
+
+The part's §6: keys and type numbers; the routing and custody declarations' kinds (draft 14's were 0, the vault, and 1, anchoring); the vault entry's form; how `MONEY` is named as a specification; the payment commitment; the rail's proof and the vault's source formats; the unit's Text act; where the conversion cMIP is named. The payment commitment is carried by the rail and proved by the rail Module (task 6); it is no anchoring, so Money does not need Envelopes' anchoring commitment sentence. Whether that sentence stays is Envelopes' (question 7).
 
 ## Flaws found
 
-None stopped the session but the one above; each listed, nothing else written.
+Named, not written:
 
-1. **"What stops a chain"** has no reason for an end (stopped; question 1). The stranger found the same.
-2. **"Not valid" of a declaration.** The frame's answers are said of acts; an end is an entry of a rotation. And an end naming MOR fails on its bytes alone, which §2's definitions would call invalid. Written as the lead wrote it, "**not valid**", the rotation itself judged by its checks; question 2.
-3. **Values outside `true` and `protocol-id`** (`false`, any other) are not given an answer; the declaration's value is `any` in the format. A null removes the kind (rule 31). Question 7.
-4. **The end's rotation still installs a signing key and commits a next chain key** (rotation check 4), both of no use after the end (the stranger's). Nothing written; the format is unchanged.
-5. **The word "end"** is also in "the end of what is held" (§4.5); see flaw 1.
-6. **The prompt's "two `acks` words"**: one remained in Identity's part; removed.
+1. **The order "at payment".** In rule 5 and task 17, the acts alone do not show a payment's order against a later pointer or rotation; draft 15 does not say what a verifier answers then.
+2. **Rule 5 and Identity rule 34.** A receipt to a pointer a later rotation leaves out still counts (rule 5), while the pointer itself is not valid (Identity, rule 34). The stranger read this as a contradiction; it is draft 15's design, but nothing in the part says that both stand.
+3. **The bare bake.** Envelopes' "a payment naming the bake" (§2, rule 23): no field of Money names a bake.
+4. **Rule 23 against rule 3.** Envelopes' "paid to the uploader's payee pointer" against Money's routing (DubPay Mo5).
+5. **Task 7 is named by no field.** The frame's §6 says a task is a field; nothing names the conversion cMIP.
+6. **An invoice's `to`.** Possibly the same as Envelopes' outside `to` (key 6).
+7. **Rule 5's first condition** (the Module named against the entry's) is fixed by the acts alone, which elsewhere would read invalid; the least was written, not valid.
+8. **"Is no specification", "is no rail Module"** (rule 9): what a verifier answers of a receipt naming such a Module is not given. Nor what the core says of a receipt while its Module answers pending or unknown (rule 9 says only that a client must not treat it as valid). Nor whether rule 11's contrary receipt, which "stays shown beside it", is not valid, as §2 reads a receipt rule 11 counts against.
+9. **Version 0, or a skipped version**, of a pointer: unsaid.
+10. **The vault's declaration kind**: draft 15 neither keeps draft 14's 0 nor marks it open.
+11. **A refund receipt.** A payment to a refund route (rule 16) goes to a rail written in a receipt, but `paid` can only name a pointer or a vault entry: such a receipt cannot be written.
+12. **Forks named by `closes` and `previous`** (rules 1, 14), where Envelopes' rule 15 speaks of forks within a chain named in `objects`. And rule 1's "Where the owner's later rotation keeps one side of a fork": how keeping a sequence picks a side of a pointer fork, which runs through `previous`, is not said.
+13. **Development.** A receipt's answer rests on a rail Module's fields 5, 11 and 13, read from Development's draft 12; Development's part is not written.
+14. **Rule 3's "the bytes the payer sees"**, on which rule 5's third condition rests: not given as something a verifier can rebuild.
+15. **The tasks' "Whom it makes you trust" column** is the scribe's, marked to check.
 
 ## For the codemeister
 
-No byte changed: no code, vector or key was touched; the hashes below are of a document.
+The keys and type numbers of the four Money types; the three declaration kinds of `MONEY`; how `MONEY` is named; the vault entry's form; whether an invoice's `to` is Envelopes' outside key 6 (flaw 6); how `paid` names an entry in a vault declaration. No code, vector or byte was changed.
 
-1. **The end's kind**: a declaration `[ IDENTITY, 0, true / protocol-id ]`, kind 0 under Identity's own specification (I3's number for the transfer, kept), carried by a rotation only; a genesis carrying it is invalid. A `protocol-id` whose protocol is `mor` makes the end not valid. `protocol-id` is unchanged in bytes (the link claim's field 0 and the end).
-2. **One way**: a rotation at a later position is not valid ("Which rotation counts", 6); an everyday act whose binding names the end's rotation or a later one is not valid (everyday check 2), naming §4.7 and the end's rotation.
-3. **`acks`**: Identity's part no longer names it (inside key 7, not written, never reused, as Envelopes' part says).
+## For Agreements' part
 
-## For the header
-
-Nothing changes: acts of Identity carry no header line (the frame, §7). An end, and every answer about it, is never a line.
-
-## For Money's part
-
-The flow pointer and the vault of an ended identity stand as last validly declared, and cannot change. Whether a payment made to that pointer after the end counts, and how a payer's client is to see the end, is Money's, beside its rule 5 ("A receipt to the entry the receiver's chain showed at payment counts.", as the ledger quotes it).
+Draft 26's Money citations (above); whether an act of Agreements named by `serves` belongs to the agreement named in `for` (Money never checks it); who writes an agreement's first pointer and resolves its forks (rule 4); whether an invoice end signed by another closes an invoice made for an agreement (rule 14); "settled in an agreement's name" (rule 15); K1's row, task 18, for one payment answering several invoices.
 
 ## For the Dubsar Suite
 
-1. **The MOR2 case study**: leaving MOR 1 for MOR 2 is an end, one way, by the chain key, naming MOR 2 and an identifier there; the pointer while the identity lives is a link, task 3 being the other protocol's link cMIP. His: "It”s really an end to the identity on MOR1. That’s all that MOR1 sees, plus a pointer to the other protocol." What MOR 2 does with the pointer is the study's.
-2. **The inheritance cMIP**: unchanged by I4; inheritance among people is an agreement under it, and nothing of Identity passes. An ended identity signs nothing, so what it owes in agreements stays standing; the lead's "a person ends their identity last" is for the Suite's documents, not the MIR.
+DubLaw N1 to N5; DubPay Mo1 to Mo9 and M1 to M5; DubWeb 1, 9, 14 and 19: each row's status in the companion, 8.13. Mo5 (rule 2 against rule 3) and Mo6 (where the conversion cMIP is named) are open; Mo9 (a rail's fee) has nothing in draft 15 or the part.
 
 ## What needs a choice
 
-For the MOR lead, one batch, each with the scribe's lean and the principle line it rests on.
+For the MOR lead, one batch, each with a lean and its principle line from `docs/lead/principles.md`.
 
-1. **"What stops a chain" after an end** (stopped). Lean: an eighth reason, "an end", stated first at the position after the end. Principle: "Yes, it is the purpose I think. It’s “I need to know this to decide” so “what is needed in order to decide must have the human translation of the bytes”"
-2. **An end naming MOR: "not valid" of an entry.** Lean: keep "not valid", the rotation counting as its checks say and ending nothing; the frame's wording looked at in the closing pass. Principle: "please, use my language, it was precise for a reason, to avoid falling in traps..."
-3. **The escape endorsement after a homeless end** (after by knot, bound before). Lean: keep "after" read through the binding, so the endorsement counts. Principle: "Are you creating rules for exceptions that are covered by logic?"
-4. **An end in a genesis: invalid.** Lean: keep; the genesis is not signed by a chain key. Principle: "Whatever the verifier can do alone is always best."
-5. **An ended operator's homes.** Lean: no new rule; an operator that ends declares closure in the same rotation (rule 51), and a client says so. Principle: "Are you creating rules for exceptions that are covered by logic?"
-6. **An ended identity's names and links keep counting** as last left. Lean: leave them; a reader sees the end, and the naming cMIP decides resolution. Principle: "Are you creating rules for exceptions that are covered by logic?"
-7. **The end's value**: `true` or a `protocol-id`; other values unanswered. Lean: any other value puts the end outside its kind, invalid, at the closing pass. Principle: "simple rulebook becomes complicated if cMIP ends up in it. it's all so simple... ingrdients for cMIPs that is it"
-8. **A number for the end.** Lean: none; it stands unnumbered, as "Which value counts" does, rules 37 to 39 not reused. Principle: "Nothing is ever updated, it’s new acts."
-9. **The pointer's check** (the answers to I3, 2: a reader checks it through a link claim to the same identifier). Lean: not written; the commentary's link covers it. Principle: "Whatever the verifier can do alone is always best."
-10. **"MOR1" written "MOR"**, the protocol `mor`. Lean: keep. Principle: "please, use my language, it was precise for a reason, to avoid falling in traps..."
+1. **The order "at payment"** (flaw 1). Lean: where nothing orders the payment against a later pointer or rotation, the order is **not shown**, as draft 26's 5.6.4 does. "Agreed. Whatever the verifier can do alone is always best."
+2. **Rule 5's first condition** (flaw 7): invalid or not valid. Lean: invalid, as it is fixed by the acts. "Are you creating rules for exceptions that are covered by logic?"
+3. **A2 and A6** for Money acts. Lean: A2 a common line in the frame, A6's Money rows in Money's part, as the audit's answer 3 places lines. "simple rulebook becomes complicated if cMIP ends up in it. it's all so simple... ingrdients for cMIPs that is it"
+4. **The bare bake** (flaw 3). Lean: Envelopes' "a payment naming the bake" becomes a payment to the uploader, the bake named nowhere in Money. "Nothing is ever updated, it’s new acts."
+5. **The refund receipt** (flaw 11). Lean: `paid` may also name the receipt whose refund route was paid. "Are you creating rules for exceptions that are covered by logic?"
+6. **"Public views SHOULD aggregate"** (rule 17's last paragraph). Lean: stays in the companion. "MOR used to specify all this, not anymore. It gives the language for others to chose the specs they operate under."
+7. **Envelopes' commitment sentence**, which Money does not need. Lean: it goes, unless anchoring itself needs it. "Agreed. Whatever the verifier can do alone is always best."
+8. **The commentary's two clauses** beyond the ground. Lean: keep them. "please, use my language, it was precise for a reason, to avoid falling in traps..."
+9. **The tasks' fourth column.** Lean: keep it, to check. "Protect the unknown parties."
+10. **Pending or unknown, "is no rail Module", the contrary receipt** (flaw 8). Lean: the receipt is **unchecked** while its Module answers pending or unknown; **not valid** where it names no rail Module; the contrary receipt **not valid**, as §2 reads it. "Agreed. Whatever the verifier can do alone is always best."
+11. **Version 0 and skipped versions; forks by `closes` and `previous`** (flaws 9, 12). Lean: say nothing; logic covers them. "Are you creating rules for exceptions that are covered by logic?"
 
-**Only Nobody, allegedly, can answer**, set apart, no lean:
+Only he can answer, no lean:
 
-- Does the end, as written above, say what you meant, and is "end" the name you want for it?
-- "A person ends their identity last": the lead's commentary, not written by your test of 21:25. Should it be in the MIR?
+12. Rule 5 and Identity rule 34 (flaw 2): a payment to a pointer the owner later left out still counts. Is that what he means?
+13. Task 7: where is the conversion cMIP named, if no field names it (flaw 5)?
 
 ## The check
 
-Script: `check.py` in the session's scratchpad, run on `docs/mir/` as pushed, as I3 ran it: 91 tests, all pass.
+By script (`check.py`, the scribe's, in the session's scratchpad, not in the repository), 103 tests, 102 pass:
 
-- every item written found in Identity's part once (a ×12, c ×2, d, the head), the companion's 5.12 present; I4 e listed here; the stopped place named here;
-- in Identity's part, whole words, case ignored: "transfer" 0, "ends nothing" 0, `acks` 0; and still 0: "succession", "successor", "witness", "reliance", "relied", "disputed";
-- I1's forbidden words 0 in the part: "collective", "grant key", "scoped key", "keeper's record", "keeper", "stake", "clock", "time", "MICS", "grant", "scoped", "void", "contested"; as I1 left them: "version" 12, "pending" 1, "unknown" 2;
-- every answer word of the part's §2, and every bold answer word in the part, in the frame's §5 list, save "not an Identity act", the frame's one wording;
-- every quotation of him in the companion's 5.12 and this report, word for word in the ledger on main, typos kept ("It”s", "stil", "yeh", "Mor", "ingrdients");
-- nothing forbidden in `MIR.md`, the companion or this report: no onion, IP address, URL, at-sign, bech32 string or secret; no hash literal in `MIR.md` or the companion; no line ends in a space; no tab; no personal name or nickname;
-- only `docs/mir/` touched since 4c10b7e3; the frame, Text's and Envelopes' parts identical; Identity's part changed.
+- every rule of draft 15, 1 to 17, written by number: pass;
+- "debt", "credit", "gift", "tip", "Owed", "Ended", "Credit" in the part: 0;
+- "clock", "time", "MICS", "under", "relied", "reliance", "disputed" in the part: 0;
+- no term of the part defined, or bold, before it: pass ("No line" and "The route to a text" are paragraph labels each part repeats, as Envelopes' does);
+- every answer word of the part in the frame's §5 list: pass;
+- every quotation of his, word for word, typos kept, found in the ledger or the principles: 23 of 23;
+- every quotation in the part traced: one fail, explained: "Money, rule n" is the part's head saying how it cites itself;
+- no key, signing word, address, port, URL, at-sign, 64-hex string, personal name or scenario name; no line ends in a space; no tab: pass;
+- only `docs/mir/` touched; the frame and the three parts keep their 1,280 lines and differ from 0320d26e in 5 lines, each a waiting line: pass; the companion before section 8 unchanged: pass.
 
-**The standing check**, as I3 ran it: bold terms in the part 189 → 194. Removed: **Transfer**, **The transfer.** Added: **End**, **The end.**, **One way.**, and the bold answers of the new lines. Human words new: "end" (his, "an end to the identity on MOR1"; as the declaration's name the lead's), "the holder" (the lead's). `true` as a value, a format's.
+**The standing check**, "please, use my language" and "core speaks core": the bold terms of §2 are Rail Module, request rail, push rail, Payment cMIP, Unit, Amount, Payee pointer, flow, Vault, The two pots, Routing declaration, Custody declaration, Invoice, Invoice end, Closed, and the answer words. Human words used as core terms: invoice, receipt, settled, closed, amount, unit, vault, flow, pot, refund, pointer, push rail, request rail; each is in the ledger (invoice 55 times, pointer 56, settled 29, closed 27, receipt 20, amount 15, vault 9, refund 8, push rail 7, unit 6, flow 4, pots 3 and pot 2, request rail 1). None of "debt", "credit", "gift" or "tip" is used as a core term.
 
-**The stranger**, a fresh Opus 5.5 given `MIR.md` alone, that had seen neither the ledger nor the prompt:
+**The stranger**, a fresh reader who had seen neither draft 15, the ledger nor the prompt, read the MIR as it stood and answered six questions:
 
-1. The end, in five sentences: a declaration of kind 0 under `IDENTITY`, carried by a rotation, so by the chain key, its value `true` or a `protocol-id` naming another protocol; it counts once its rotation counts, a genesis carrying one invalid; after it, later rotations and acts bound to its rotation or later are not valid, nothing reviving it; old-key acts judged by rules 33 and 34; it gives no authority and moves nothing, and one naming MOR is not valid.
-2. An act after the end: not valid, naming §4.7 and the end's rotation; "after" read from knots, never a time. It found: old-key acts after the end caught by rule 34 instead; acts bound to an unheld end rotation unchecked; an end on a homeless rotation undone by an objection or beaten by rule 54; no stop reason in "What stops a chain"; the useless keys; an ended operator's homes not "gone"; other values and the rotation of an end naming MOR unsaid. Each is above.
-3. The commentary adds: the link, not an end, while alive; no passing to another person or out of an agreement; what is owed stands. It found the second close to "moves nothing", the third stated by no rule.
-4. Understood least: home receipt check 5's parenthesis; everyday check 2's "save" clause; §4.6's escape endorsement exception; home receipt check 4's audit requirement; "Re-homed without audit"'s "judged anew". None is in a line this pass wrote; nothing fixed.
+1. Money in five sentences: right (three statements; settled or not; rails as Modules, their words kept apart; two pots and four tasks; the rest is Agreements').
+2. Invoice for 100, receipt for 60, invoice end naming it: **closed, not settled**; no later receipt adds up; right. It found the invoice end given no answer word: one fix needing no choice made (an act of Money whose route reaches no text is **not valid**, as §3 already said, added to §2's list); the rest is flaw 8's kind.
+3. A taker's invoice for an agreement: right (not invalid for its signer, shown naming the agreement, the rest Agreements'). "Taker" was the question's word, not the part's.
+4. A receipt to a pointer later left out: counts, by rule 5; what shows the order: nothing in the rules, except a later `binding`, a kept ancestry or an anchoring. Read as a contradiction with Identity rule 34 (flaw 2).
+5. The two pots and why two: right.
+6. Least understood: "at payment" (flaw 1); the refund receipt (flaw 11); "the bytes the payer sees" (flaw 14); rule 11's contrary receipt (flaw 8); rule 1's fork kept by a rotation (flaw 12).
 
 ## Counts
 
-| | Lines | Words |
-| --- | --- | --- |
-| `MIR.md` at 4c10b7e3 | 1,272 | 28,859 |
-| `MIR.md` now | 1,279 | 29,130 |
-| Identity's part at 4c10b7e3 | 635 | 12,941 |
-| Identity's part now | 642 | 13,212 |
-| §4.7, then / now | 14 / 20 | 362 / 544 |
-| The companion, then / now | 861 / 885 | 32,792 / 34,083 |
-
-Items: written 6, listed 1, stopped 1. Commentary clauses: written 3 of 5 sub-clauses (two lines), not written 2. Removed: 3 rows. Flaws: 6. Codemeister 3, header 1, Money 1, Dubsar Suite 2. Questions: 10, and 2 set apart.
+- Draft 15: 298 lines, 5,124 words. The part: 265 lines, 6,062 words.
+- Bold terms defined in §2: 15, beside the answer words.
+- Tasks: 4 (6 payment, 7 conversion, 16 routing, 17 custody).
+- Commits: 82ea4271 (stage 1, the part and the waiting lines), 843dadbb (stage 2, the companion), 0458a003 (stage 3, the check), and this report's (stage 4).
 
 ## The hashes
 
-`docs/mir/MIR.md` as this session leaves it, computed last, after every edit of the text, by I3's method (a throwaway crate in the scratchpad depending on `core/` by path, which gives E1's `136b64c9…` for E1's text at 4c10b7e3):
+Of `docs/mir/MIR.md` as this pass leaves it (1,545 lines), taken after every other edit to it:
 
-- tagged, by `Spec::mir_file_hash` (`core/src/development.rs`): `f17677191aff9ab1487c4cd9b5f3dcca3e07500a6f88087c6463d6ff2d4b8bf3`
-- plain `sha256sum`: `29982a0ac3c5ba9d2eda764f49f488d72ba0bc6328a9b52c6ec4c1162a45a22d`
+- tagged, by `Spec::mir_file_hash`: `8fb3b91df6d53f9ccd1aa14b74d707153f0a88b54ef707fc3be28109bf166441`
+- plain SHA-256: `19493c7429b1ac13a9d773ac47b8863833bfeb3895ac112ec3dce5ff6eb97f98`
+
+The tool was checked first on I4's file at 0320d26e, which gave its known hashes.
