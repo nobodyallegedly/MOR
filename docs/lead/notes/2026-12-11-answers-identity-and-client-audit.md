@@ -63,3 +63,19 @@ I4, one small pass on Opus 5.5, after E1, on the document E1 leaves, touching Id
 2. **Worded so as not to invite another use** (his line): the part says what the end is and nothing of what could be passed, followed or inherited.
 3. **Included commentary beside it:** the pointer while the identity is alive is a link, and passing anything between people on MOR is an agreement's business; an ended identity can sign nothing, so what it owes in agreements stays standing: a person ends their identity last.
 4. **Reported, not written:** what an end does to homes (their serving of the chain), to names and links, and to Money's pointer and vault, each as the part's rules already decide it or as a question.
+
+## I4's nine (PR 571 at 0320d26e)
+
+*The MOR lead, 11 December 2026, 22:00. All nine as the scribe leans; none for him.*
+
+1. **"What stops a chain" after an end:** taken: an eighth reason, "an end", naming the rotation, stated first at the position after the end; written at Identity's next pass.
+2. **An end naming MOR:** "not valid" of the entry, the rotation counting by its own checks and ending nothing; the frame's wording looked at in the closing pass.
+3. **The escape endorsement after a homeless end:** "after" read through the binding, so the endorsement counts.
+4. **An end in a genesis:** invalid; kept.
+5. **An ended operator's homes:** no new rule; closure in the same rotation.
+6. **An ended identity's names and links:** left as last left; a reader sees the end.
+7. **The end's value:** any value outside `true` and a protocol's identifier is outside its kind, invalid; at the closing pass.
+8. **A number for the end:** none; rules 37 to 39 are not reused.
+9. **The pointer's check:** not written; the commentary's link covers it.
+
+The two clauses of commentary the scribe left out, "can sign nothing" and "ends their identity last", stay out, by his test: the first repeats the rule, the second is a tutorial's line.
