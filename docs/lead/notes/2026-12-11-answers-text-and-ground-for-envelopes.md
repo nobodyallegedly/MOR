@@ -48,3 +48,19 @@ Text's next pass rides with the closing passes; nothing in it is urgent.
 **What it reads:** the MIR as I3 leaves it; draft 12; the ledger and its gathering; the principles; the audit of the MICS (PR 567), its rows on Envelopes; the three Dubs' stand-in rows that name Envelopes; draft 26 and Money 15 for what they cite of Envelopes; the lead's answers of 10 and 11 December.
 
 **What it returns:** the part in `MIR.md`; the companion's section; a report as Identity's and Text's were, with what was removed and on which line, what was kept because something rests on it, the waiting lines confirmed or corrected, the answer words or the stop, the citations that change, the three checks, the counts, sections for the codemeister, the header and the Dubsar Suite, and questions in one batch, those only he can answer set apart and not leaned on.
+
+## E1's fourteen (Envelopes' part, PR 571 at 4c10b7e3)
+
+*The MOR lead, 11 December 2026, 21:25. Eleven are the lead's, to check; three are set apart for him (7, 13, 14) and are put to him one at a time.*
+
+1. **The two key numbers:** kept: `for` at inside key 11, the bake's `text` at field 9.
+2. **The encryption key and the text link:** as leaned: it finds no text, being of Identity's kind; written into the frame's §4 exception at the frame's next pass.
+3. **"Not an act of that layer" for a cMIP's type:** as leaned: the same word with the cMIP's name, said once in the frame's §5.
+4. **"Not an Envelopes act" for malformed bytes:** as written.
+5. **Anchoring.** The commitment sentence kept, marked to check, until Money's part says whether it needs it. "One anchoring cMIP": the frame's rule stands, many cMIPs may compete for one task; the part says "the anchoring cMIP an act names", the Modules under it; two anchorings are compared only where they are of one cMIP and its Module says they can be. Not held for him: draft 12's "one" described how clocks sat under a cMIP, and his lines since ("No such thing as a clock on MOR. There is anchoring."; "Clock is shorthand for anchored to a clock specified by a module") do not ask for one cMIP only.
+6. **The frame's §6:** as leaned: the anchoring field names the cMIP, the Module its parameter; one sentence at the frame's next pass.
+8. **A key delivery naming a Text act:** as leaned: the Text act is the text reached.
+9. **Field 9 naming an act that is not a Text act:** as leaned: not valid.
+10. **"No specification":** Development's part decides.
+11. **Identity's objects table:** as corrected.
+12. **"Adding a recipient stays impossible":** restored as included commentary, by his test.
