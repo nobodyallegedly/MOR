@@ -1,189 +1,186 @@
-# The MIR, Envelopes' part: report of session E1
+# The MIR, Identity's part: report of session I4
 
-*The scribe's, 11 December 2026, for Nobody, allegedly, and the MOR lead. Nothing in it is a decision. Branch `claude/amazing-goldberg-6xxlz5`, pull request 571, from 0503aab2 (I3's last commit). I3's report is in this file's history at 0503aab2, T1's at 2cf23c33, I2's at e92c7ab7, I1's at 1895b654. One session on Fable 5.1, alone; one stranger after it, a fresh Opus 5.5 that had seen neither draft 12, the ledger nor the prompt. Four commits: 8cb70d5a (the part and the waiting lines), 1bff41d3 (the companion's section 7), fbde671a (the check and the stranger), and this one (the report).*
+*The scribe's, 11 December 2026, for Nobody, allegedly, and the MOR lead. Nothing in it is a decision. Branch `claude/amazing-goldberg-6xxlz5`, pull request 571, from 4c10b7e3 (E1's last commit). E1's report is in this file's history at 4c10b7e3, I3's at 0503aab2, T1's at 2cf23c33, I2's at e92c7ab7, I1's at 1895b654. One small pass on Opus 5.5, Identity's fourth, writing his decision "The transfer is an end, one way; the pointer while alive is a link" (the ledger, 11 December, 19:37 to 19:42) and the MOR lead's reading of it (`docs/lead/notes/2026-12-11-answers-identity-and-client-audit.md`, "I3's four … and what Identity's fourth pass (I4) places", every line the lead's, to check, but where it quotes him). The frame, Text's and Envelopes' parts are not touched.*
 
 The wish, quoted: "We’re working towards a final draft." (the ledger, "Current wish", 10 December).
 
+His warning, quoted, as the frame carries it (this pass does not touch Agreements): "This version of agreements is not to be used bare. Big warning needs to be placed on it." "If agreements it’s always a cMIP"
+
 ## In plain words
 
-Envelopes is the shape every act is written in: a small outside a relay can read, a locked inside, and a signature. Its part of the MIR is now written, after Text's, from draft 12, by three moves and one addition. **Removed**, each on his line: the vow, the collective, the grant and the scoped key, the keeper's record, the seller's sentence in the theft section, and acknowledgement as reliance, with the field `acks` and its three rules, after checking that neither Agreements' draft 26 nor Money's draft 15 still uses it. **Taken out** to the companion: every reason, every example, the plain summaries and the freeze scenarios; the commentary that keeps a builder safe stays, marked *included commentary*, in four places. **Said once, in the frame's words**: no "clock", no "time", no "MICS", no "unknown"; draft 12's 35 uses of "invalid" are sorted into the frame's **invalid**, **not an Envelopes act** and **unchecked**. **The one addition**: how an act of this part finds its text. A bake names its Text act in a new field, number 9; a key delivery finds its text through the act it names; an encryption key finds none, read as an act of Identity's kind, which is to check. The field `for` is given a place in every act's inside, key 11, also to check. **Anchoring** is reworded with no clock: a proof that an act existed by a point, on a Module under the one anchoring cMIP; what a point is, the Module says. **Relays**: a keeper is a relay; the three verbs are the frame's; transport is not specified; the first hop is not the core's. The part is 7,857 words against draft 12's 10,075. The waiting lines of the frame, Identity's part and Text's part, 32 of them, are confirmed or corrected. Nothing is merged until both have read it.
+I3 wrote a **transfer**: a declaration that the identity continues on another protocol, which "ends nothing". He read it otherwise: "It”s really an end to the identity on MOR1. That’s all that MOR1 sees, plus a pointer to the other protocol." This pass writes that. An **end** (the lead's name, to check) is a declaration by the chain key, carried by a rotation, that the identity ends on MOR. It may name where the holder continues: a protocol other than MOR, and an identifier there; one naming MOR is **not valid**. It is one way: once its rotation counts, nothing the identity signs after it counts, and no later rotation revives it. "After" is read from what names what: a later rotation, and every act whose binding names the end's rotation or a later one. What the end's rotation keeps is judged as every rotation's is, by rules 33 and 34. An end gives no authority and moves nothing. The part says nothing of what could be passed, followed or inherited. Beside it, one *included commentary*: the pointer while the identity lives is a link, and passing anything between people is an agreement's business. The word "transfer" leaves the part, and so does "ends nothing". The last `acks` in the part goes. One place was stopped at: which of the seven reasons a chain stopped by an end states. The part is 642 lines and 13,212 words, against 635 and 12,941.
+
+## What I4 changed
+
+Sizes by `wc -l` and `wc -w`: `MIR.md` 1,272 lines, 28,859 words → 1,279, 29,130; Identity's part (from `## Identity` to `## Text`) 635, 12,941 → 642, 13,212; §4.7 14, 362 → 20, 544; the frame, Text's and Envelopes' parts unchanged; the companion 861, 32,792 → 885, 34,083.
+
+| Item | Written, listed or stopped | Where |
+| --- | --- | --- |
+| I4 a, the end | written | §4.7, retitled "The end": "**The end.**", "**One way.**", "An end gives no authority, and moves nothing."; §2's **Transfer** → **End** (to check: the MOR lead's name); §2's "Not valid": "an act its signer signed after an end (§4.7)"; everyday check 2: one sentence; "Which rotation counts": step 6; §1: "and how it ends" |
+| I4 a, "after" | written, with one place stopped | how "after" is shown, below; "What stops a chain" **stopped** (below) |
+| I4 b, not inviting another use | written | the part says what an end is, its value, when it counts and what follows; nothing of what is passed, followed, confirmed or inherited; I3's confirmation by task 3 not carried |
+| I4 c, the commentary | written, two clauses of four | §4.7, after the rule; below, "The commentary against his test" |
+| I4 d, `acks` | written | §3, "The envelope": "nor are its `acks`, `refs`, …" → "nor are its `refs`, …". One `acks` was left in the part, not two: E1 had already dropped the other (E1's report, "What was kept", first bullet) |
+| I4 e, homes, names, links, the pointer and the vault | listed | below, "What an end does …" |
+| the head | written (mechanical) | "fourth draft", "I1 to I4", "(the companion, 5.11 and 5.12)" |
+
+Written 6, listed 1, stopped 1.
+
+**The end, as written** (§4.7):
+
+> **The end.** An end is a declaration (rule 31) under this part, `IDENTITY`, of kind 0, carried by a rotation, so made by the chain key: this identity ends on MOR. Its value is `true`, or a `protocol-id` (§3) naming where the holder continues: a protocol other than MOR, and an identifier there. An end whose `protocol-id` names MOR (its protocol `mor`) is **not valid**, naming this section: the identity does not end by it. A genesis carrying an end is invalid.
+>
+> **One way.** An end counts once the rotation that carries it counts (rules 28 and 31). From then on, nothing the identity signs after it counts: a rotation at a later position of its chain, and every act whose binding names the rotation that carries the end or a later rotation, is **not valid**, every answer naming this section and the rotation that carries the end ("Which rotation counts", 6; everyday check 2). No later rotation revives it. What that rotation keeps is judged as every rotation's is: an act signed with the key it replaces is valid within its kept ancestry (rule 33), and not valid outside it or disowned (rule 34).
+>
+> An end gives no authority, and moves nothing.
+
+**Stopped: "What stops a chain"** (§4.5). It lists seven reasons, a closed list, and two verifiers holding the same acts must state the same one. A chain stopped by an end fits none by name; as written it would state "**the end of what is held**" ("nothing that can count is held for the next position"), which is literally true and misleading, and shares the word "end". Adding an eighth reason changes what that rule decides beyond the note. Not written; question 1.
 
 ## What was removed
 
-Each with his line; the companion's 7.2 gives every sentence that went and the counts.
-
-| Removed | His line (the ledger) | Count in draft 12 |
+| What | His line | Count in the part, at 4c10b7e3 / now |
 | --- | --- | --- |
-| The vow (type 5), its section, its format, its row | "Yes, it is not an envelope. It’s agreement for a specific case. It’s a cMIP. But, we keep the contest, and we apply it to all agreements" ("The header's lines, one by one", 29 November) | "vow" 8 |
-| The collective: sealing to members, `to` for a collective's act, its two chains, its bake, its line under `acks` | "That is gone. It was replaced by the concept of agreement as a party" ("Six layers; the collective is gone from Identity", 10 December) | "collective" 14 (the ground counted 7 mentions) |
-| The grant (delegated key release) and the scoped key (the binding's comment) | "Agreed. Grants can be built with safer mechanics elsewhere" ("No one acts in a person's name", 2 December) | "grant" 1, "scoped" 1 |
-| The keeper's record ("or a keeper recorded it") | gone with reliance; the research's finding that rule 34 "leans on a keeper's record that draft 26 no longer has" (6 December, to check) | "keeper" 1 |
-| Acknowledgement as reliance: rules 17, 18, 19; inside key 7 `acks`; the witness act; "disputed, not void" | "Let,s be honest, this is truly a problem with agreements because they are the only acts that create obligations." and "Agreed. It”s the only layer that needs it." ("Disowning stays in Identity; relying moves to Agreements", 11 December) | "acks" 10, "witness" 6, "disputed" 2 |
-| Section 13's seller sentence | the ground: "Agreements' and its cMIP's; out. The window itself stays, as a stated cost" (the lead's, to check) | 1 |
-| Clock | "No such thing as a clock on MOR. There is anchoring." and "Humanity is yet to agree on the issue of date and time. I’d remove all mention of clock, where needed refer to anchored via the module or something similar" (2 December) | "clock" 14 (the ground counted 4) |
-| Time | "Time is the cMIPs' business" (10 December): "But why in Mor documents? It explains cMIPs stuff" | "time" 9 (the ground counted 8): four "most of the time", four "one-time key", one "time references"; none a rule |
-| MICS | "One document, the MIR" (9 December) | "MICS" 4 |
-| The old nouns: publication, price tag, tip, buyer, claim, ownership, purchase; the relay transport cMIP and the relay market; the successor's prefix and the creator sentence | the frame's companion, §1, on his lines there; "transport is not specified, only how to specify transport is" (10 December) | "publication" 13, "price tag" 8, "tip" 8, "relay transport" 6, "relay market" 5 |
+| The transfer: §4.7's "**The transfer.**" ("this identity continues on that protocol, as that identifier there … a null value ends it … confirmed as that protocol's link cMIP says (task 3). It ends nothing …"), §2's **Transfer** | "It”s really an end to the identity on MOR1. That’s all that MOR1 sees, plus a pointer to the other protocol. That makes it two things. Could the second one (the pointer) be useful even while the MOR1 identity is stil “alive”?" and "So, adding the end turns it one way only" (the ledger, "The transfer is an end, one way; the pointer while alive is a link", 11 December) | "transfer" 4 / 0; "ends nothing" 1 / 0 |
+| A transfer naming another MOR identity (allowed by its shape at I3) | "I don’t see a use for it and we should word the one we keep in a way that does not encourage trying to use it for something else." (the same entry) | now **not valid** |
+| `acks` in "The envelope" | "Agreed. It”s the only layer that needs it." (the ledger, "Disowning stays in Identity; relying moves to Agreements", 11 December) | 1 / 0 |
 
-## What was taken out, and where
+For the lead's list of what left the core: the transfer's confirmation through task 3 leaves with it; the end asks no confirmation (the answers to I3, 2).
 
-To the companion (7.3) or the record (draft 12 on main): "How to read this MIR", the four-part plan and the italic mark; "Words used" as a glossary (every word now bold where first used in §2); Part one's plain summary and "What a relay sees"; every italic reason beside a rule (the companion lists each); the format commentary (no associated data, the salt's reason, the stake-transfer example, X-Wing's "either half holds", why a key delivery cannot carry its own key, the zero nonce, `S(3)`); the reasoning's 21 bullets, by title; "Parameters" (now the part's §6); the tasks' reasoning; the freeze scenarios, walked on the part in the companion's 7.9 (21 bullets: 19 apply, 7 of them with a word changed; 2 gone, the delegated key release and the `acks` bullet, each with his line).
+## The commentary against his test
 
-## What was kept because something rests on it
+His test: "no need to repeat what yeh specs say. It’s not a tutorial on how to use Mor. It’s really only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it" (the ledger, "Envelopes' three: …", 11 December, 21:25). The lead's four clauses (the answers to I3, 3), each read against it:
 
-- **`acks`: not kept.** The ground's test came first: draft 26 at 3d887056 and Money 15 at 6fda2ee4 neither carry nor read `acks` (the grep's only hits in draft 26 are the word "lacks"; Money 15 has none). So `acks`, rules 17, 18 and 19 leave: "Rules 17, 18 and 19 are not written" at §4.6; "Inside key 7 is not written, and never reused" at §3. Identity's part kept `acks` twice for this pass to decide (the companion, 5.11): the one at a waiting line is dropped; the other is in a line not marked waiting and is left, listed below for I4. Text's §2 "Invalid" bullet still names `acks` and is not marked waiting: listed for Text's next pass.
-- **The rules' numbers**, as draft 12 numbers them: Money 15 cites rules 9, 11, 14, 15, 23; Identity's part cites rules 1, 6, 12, 13, 17, 26 and three sections; the frame cites rules 1, 6, 7, 10, 13, 20, 25, 26, 30; draft 26 cites §2's list. A rule not written is named where it falls (17, 18, 19, 28, 32).
-- **Rule 23**, the bare bake's rule, once, with its stated cost as included commentary: Money 15 cites it; the frame's companion §1 places it here.
-- **Rule 13 and the running summary**, whole: Identity's §4.6 and its rotation check 7 rest on them.
-- **The encryption key's chain and its "version"**: Identity's routes act reads the same way; "version" kept as the field's name and read as "a counter of new acts: nothing is updated".
-- **The fork of the encryption key's chain**: "contested" given as **fork**, resolved as Identity resolves the routes chain's fork.
-- **The window** (section 13): included commentary at §4.12, by the ground's line.
-- **The reference's signer form** and its client-conformance paragraph: the first of the three checks turns on `refs`.
-- **Anchoring's commitment sentence**: kept, marked to check, because Money 15's open parameter ("A payment commitment … carried on the rail … is one such way") rests on something of its kind and dropping it would change what the task accepts (question 5).
-- **Rule 22 as "shown"**, a client's showing and no answer; rule 11's "ignored, and shown so" the same.
+| Clause | Written? | Why |
+| --- | --- | --- |
+| The pointer while the identity is alive is a link | written: "An end is not the way to say where else the holder is while the identity lives: that is a link (rule 14)." | the end's value could mislead a builder into using an end, or a declaration like it, to say "I am also there"; the protocol already does it another way, the link |
+| Passing anything between people on MOR is an agreement's business | written: "Nor is it a way to pass anything to another person, or out of an agreement: passing anything between people on MOR is an agreement's business" | a pointer "where the holder continues" could mislead a builder into building inheritance or a handover on it; the protocol has agreements (the inheritance cMIP) |
+| An ended identity can sign nothing | not written | it repeats the rule ("nothing the identity signs after it counts") |
+| So what it owes in agreements stays standing | written: "and what the identity owes in agreements stays standing after its end" | read as the other half of the second clause: an end could mislead a builder into using it as a way out of an agreement; the protocol's way is the agreement's own end |
+| A person ends their identity last | not written | advice on how to use MOR: a tutorial line, by his test |
 
-## Included commentary
+The stranger found the second clause close to "moves nothing" (its answer 3); it is kept because it names where passing belongs, which the rule does not.
 
-Four places, each marked *Included commentary* in the part, by his test ("Commentary aimed at ensuring the core is used properly."):
+## How "after" is shown, and what it does not reach
 
-1. §4.3, after rule 11: a recipient may show what it was given to anyone; a key once delivered can be delivered on or made public; nothing in the bytes can stop it (draft 12's rule 11 italic, its first half).
-2. §4.7: content is found per identity and per route; a reader following many identities across several scopes reaches as many places; whatever gathers them is a relay's service or a cMIP's, above the core, "which can leave acts out and never fake them" (I1's 9, the route's stated cost, from his lines of 10 December).
-3. §4.8, after rule 23: whoever uploads a bake, someone else's work included, receives the payments sent to it (draft 12's stated cost).
-4. §4.12: the theft window: a thief holding the signing key can publish a new encryption key, and every private delivery until the owner rotates goes to the thief; the same window applies to the inbox route (section 13's first bullet, without the seller sentence).
+MOR has no clock: "after" is what names what (the frame, §2: an act that names another came after it). Two ways reach it:
 
-## The waiting lines
+1. **The key the end's rotation replaces.** The rotation names its kept tips; by rules 33 and 34 an act signed with the old key is valid within the kept ancestry and not valid outside it or disowned. Nothing made after the rotation can lie within its kept ancestry, every tip being named by hash.
+2. **The chain after it.** A later rotation names the end's rotation, or one after it, as predecessor; an everyday act's `binding` names the end's rotation or a later one. Each is after the end, and is not valid, naming §4.7 ("Which rotation counts", 6; everyday check 2).
 
-32 lines marked "(waits on Envelopes)" at 0503aab2, each confirmed or corrected in place; nothing else of theirs touched (the check: 29 lines of the frame and the two parts differ from 0503aab2, every one of them a marked line). The companion's 7.10 gives each.
+What it does not reach:
 
-- **The frame, 14**: §2 seven (act, fingerprint, shape, type, public and private, the signer's line, hints) confirmed; §3 client conformance confirmed; §5's last bullet **corrected** (Envelopes' words out: "The words Development uses today for the same answers (unknown, pending, void, scoped) are not in this list; its part gives its answers in this list's words (waits on Development). Identity's, Text's and Envelopes' parts give their answers in this list's words."); §6 task 5 confirmed; §7 three (C5, relays' roles, trusted unless signed) confirmed; §9 the relay's identifier **corrected** ("Envelopes names every relay so: its operator's identity, and none of its own (Envelopes, rule 26)").
-- **Identity's part, 15**: nine confirmed (§1; the kept tip's summary; encoding item 6; the act id; everyday check 1; rules 12 and 13's citations; rotation check 7); six **corrected**: `mkey`'s form → "Envelopes' `enc-key`"; `mwork` → "the hash of its complete plaintext" (draft 16 had "a file's bytes"); "The envelope"'s inside list → `acks` out, `for` in; the objects table's "it is no fork" → "a fork of that chain as Envelopes reads it (Envelopes, rule 15), which this part reads as normal" (flaw 2); the private link → "stored as private acts, their keys delivered in sealed containers"; rule 17's "encrypted as Envelopes defines" → "as Envelopes defines a private act".
-- **Text's part, 3**: §1 and §2's "Fork" confirmed; rule 14 **corrected**: "(Envelopes, §3)" for the fields' shapes, and "A Text act carrying `acks` is **invalid**." removed.
+- **An old-key act outside the kept ancestry** names nothing that orders it against the end: whether it was made before or after cannot be told. It is not valid by rule 34, naming rule 34, not §4.7 (the stranger's first point). This is also why a signing key broken later forges nothing.
+- **A line the verifier cannot rebuild** below a kept tip: unchecked, as §4.6 says.
+- **A verifier that does not hold the end's rotation**: acts bound to it are unchecked; old-key acts in the kept ancestry are valid as shown (the frame, §5, rule 1).
+- **An escape endorsement naming a homeless rotation that carries the end.** It names that rotation, so it is after the end by knot; it is bound to the act before, so the written rule does not catch it, and it must count for the end to count (§4.10). His "nothing signed by the identity after it counts" is written through the binding; question 3.
+- **An end whose rotation stops counting.** "One way" holds from when the end counts. An end on a homeless rotation is undone with it by an objection (rule 49; "Re-homed without audit"), and an old-homes rotation at the same position beats it (rule 54): then no end ever counted, and nothing is revived (the stranger's third point). Reported, nothing written.
+- **Acts of other identities** (home receipts, cosignatures, link confirmations, objections naming the ended identity): not signed by it; the end says nothing of them.
+- **An end in a genesis.** The genesis is signed by the first signing key, not a chain key: written invalid, the least reading of "by the chain key"; question 4.
 
-## Draft 12's answer words
+## What an end does to homes, names, links, the pointer and the vault
 
-Draft 12's 26 uses of "invalid" in rules (35 in all), its "unknown" (21), "void", "contested", "pending", "disputed" and "inconsistent", each given in the frame's list; the companion's 7.6 is the table. In short:
+Reported, not written; each as the part's rules already decide it, or as a question.
 
-- **invalid**: where the act's own bytes show it (rules 3, 5, 7, 8, 13; the encryption key's version and length).
-- **not an Envelopes act**: bytes not in the shape or with a key the shape does not list (rule 1), nesting deeper than 128 levels (rule 2), a type this part does not define (2, 3, 5), a payload outside the formats, a bake with field 7 or 8. Draft 12 called all these "invalid". Rules 1 and 2 are the edge: the frame's §2 says such bytes are no act; nothing a verifier does changes (question 4).
-- **not an act of that layer**: rule 30's "outside its format" for every other layer, said with the layer's name; for a cMIP's type, **stopped**: the frame's list names layers, and the part says "with the cMIP named (to check)" (question 3).
-- **unchecked**: a scheme not implemented (rule 4); a specification not implemented (rule 30), naming it; content that is no specification, "to every verifier, naming that act"; a private act's inside (rule 10); position and summary where the line cannot be rebuilt (rule 13); the act a route runs through, not held or not opened (§3).
-- **not valid**: an act of this part whose route reaches no text (the frame's §4; added to §2 after the stranger).
-- **fork** for "contested"; **not valid** (Identity, rule 34) for "voids"; "disputed", "pending" not written (Agreements' alone; gone with the vow); "inconsistent" and "ignored and shown so" kept as a client's showing, no answer.
-- A sealed container's "invalid" (rule 12, step 4): "delivers nothing", "fails this step": a container is not an act, so no answer word fits.
+- **Homes serving the ended chain.** Rule 19: a home MUST serve the full identity chain it holds; nothing ends that. A rotation after the end is not valid, not invalid, so rule 18 does not bar a home from storing it. Its home receipts for it are judged as any are; the rotation counts for nothing (step 6).
+- **An ended identity that operates a home.** Its home receipts, log summaries and objections bound after the end are not valid: its homes no longer support any rotation of the identities they serve, and can no longer object. Its earlier receipts stay as home receipt check 5 says. The end is not a closure (rule 50): the home is not "gone" (homeless procedure, step 4) by the end alone, unless the same rotation declares closure (rule 51), or the auditors or the verifier's attempt show it gone. Question 5.
+- **Names.** A name counts while its act is valid and no valid withdrawal names it ("Which value counts", 3); a withdrawal after the end is not valid. So an ended identity's last names keep counting, and resolve as the naming cMIP says (task 2). Question 6.
+- **Routes.** The last valid routes act counts; none after the end does. The routes keep pointing where they pointed.
+- **Links.** A link stands until a valid termination by either side (rule 15; "Which value counts", 4). The ended side's termination after the end is not valid; the other side may still end it. Question 6.
+- **Money's pointer and vault** (Money draft 14, LATEST, rules 1 to 3). The flow pointer changes with the signing key, so a new one after the end is not valid: the last one stands. The vault changes only by rotation, and no rotation after the end counts: it stands as last declared. What a payment to an ended identity's pointer is, is Money's question (below).
 
-Stopped: 1 (the cMIP's name). Draft 12's rule 32 ("The one exception: a text's format") is dropped, the frame's reader rule 4 and Text's rules 3 and 4 covering it; the part says so where rule 32 falls.
+## For him to read
 
-## The link's form
-
-The frame's §4: every act of Envelopes, Money, Agreements and Development MUST have a way to find its text, directly or through an act it names; his line, "The link is compulsory, how it is delivered, directly or indirectly may vary"; and "App prepares both acts, text goes first, envelope follows." The least form the part gives (§3):
-
-- **Bake (type 0)**: a new payload field, `9 => hash ; text`, the act id of the bake's Text act. Fields 7 and 8 are never reused, so 9 is the next free number: the scribe's number, to check (question 1).
-- **Key delivery (type 1)**: no field of its own; it finds its text through the act it names in field 0 (the bake, or the act whose key it carries) and that act's own route.
-- **Encryption key (type 4)**: finds no text and carries no header lines, read as of Identity's kind (rule 8), as header 2 reads it ("none: read as Identity's, it finds no text"); against the frame's §4 MUST, to check (question 2).
-- **The answers**: a route that reaches no text, **not valid**; a route through an act the verifier does not hold, or holds and cannot open, **unchecked** (the frame, §4).
-- **`for`**: given a place in every act's inside, `? 11 => hash ; for` (key 7 is never reused; 8, 9 and 10 are taken): the scribe's number, to check (question 1). An act of Envelopes carrying `for` is answered **shown**, naming the agreement (the frame, §3).
-
-## Anchoring
-
-Task 11 at its number, reworded with no clock (§5): a cMIP accepts an act id, or a commitment an act determines under its specification (to check), and what its Module reads, handed to the Module's rule by the client as input (Development); it produces a proof that the act, or the act the commitment binds, existed by a point, with the fingerprint of the Module it is anchored on; it makes you trust the Module named and whatever that Module reads. "One anchoring cMIP fills task 11; what an act is anchored on is a Module under it, the anchoring Module (the lead's words, to check)." Two anchorings are compared only where their Module says they can be; what a point is, the Module's. "On a clock that counts blocks, the point is the block" is not kept: it says what a point is on one kind of Module. The task is a field of an act of a layer above (Agreements' Terms by `anchoring`); no act of Envelopes carries an anchoring field.
-
-## Relays: kept and whose
-
-Of draft 12's section 11, the part keeps what a verifier or a relay does by rule: rule 25 (untrusted; the three verbs, lodge, relay, fetch, the frame's), rule 26 (named by its operator's identity, none of its own; homes and keepers relays in particular roles, the relay at an inbox route in another), rule 27 (SHOULD check the signature and the locked hash; replace an unverifiable copy), rule 29 (storage and delivery policy the relay's own). Rule 28 is not written: a relay's statement of what it holds is no act of the core, and how a relay program states what it does is Development's part. Whose the rest is, said in §4.7: whether a relay accepts deliveries and passes acts on, the relays' own; spam control, metadata privacy and gossip, cMIPs'; the first hop from an identity to its home, not the core's, "an identity is shared with a pointer to its home, in a form that is a cMIP's"; how a client finds its key deliveries and containers, transport's, which is not specified (§6). A keeper is a relay in a role Agreements' part gives (§2).
-
-## The three checks
-
-Reported, not written (the companion's 7.8 in full).
-
-1. **A link to a published client.** `refs` is enough: an act, by id or by id and signer, or a web address with the hash of what was there, and rule 20 reads it as "look at this". A community can point at a published client from any act with no change to Envelopes; what kind of thing is pointed at is the tag cMIP's, read from the referenced act.
-2. **The outbox research's two.** (a) A reply to a public post does not "concern a counterparty" in §4.7 as written: the part says nothing either way, as draft 12 did ("as written, no"); question 7, for him. (b) A route per scope is written as a stated cost, included commentary in §4.7, from his lines of 10 December; the Dubsar note is below.
-3. **The compromised-client audit.** F1: the media task's "for display or play" stands; nothing says what a media type may do. F2: the address-shaped fields are the bake's field 6 and the web `ref`; rule 6 now names field 6 among the hints, the one sentence that touches the finding. F9: the window at §4.12 as included commentary; Money's own statement at Money's rules 2 and 3 as the lead answered. F16 and point 4: no mark of the client; `hint` never load-bearing; the web reference's hash is what a reader checks by. No rule changed.
-
-## Citations to change
-
-- **Draft 26** (at 3d887056): §2's Envelopes line → the part's §3, §4.4, §4.5, §4.10; "(Development, task 11)" for anchoring, four times → "(Envelopes, task 11)"; the keeper "by its identifier as a relay, which Identity and Envelopes give" → "by its operator's identity (Envelopes, rule 26)"; `prev` "the layer below's" → "(Envelopes, §3, rule 13)"; `for` as "Money's own field until the MICS gives it as a field common to every layer" → the frame's §4 and inside key 11 (to check).
-- **Money 15** (at 6fda2ee4): "Envelopes, draft 12" → Envelopes' part; rules 9, 11, 14, 15, 23 stand; "a tip" and "a price tag" in the bare bake's citation → "a payment naming the bake"; its payment-commitment open parameter → the part's §5 (to check).
-- **Development draft 12**: task 11's row, "a proof it existed at a point on a named clock" → the part's wording; rule 22 cited as what the Module reads.
-- **The Dubs**: DubLaw I2, V1, V2, V3 and DubPay E1, E2 (rule numbers stand; the text's name changes); DubPay Mo5, Mo7 ("price tag" → a payment naming the bake); DubPay I1, DubWeb 4, 5, 11, 12, 13 (rest on §3 and §4.3, the name only).
-
-## Citations before I4
-
-The part cites Identity's part as at 0503aab2, before I4: rule 34 ("leaves the thief's act not valid (Identity, rule 34)", §4.12); rule 17 (the private link, rule 8); rules 9, 12, 13, 23; §2, §3 (the encoding, "Routes (type 3)", "Rotation (type 1)"), §4.3, §4.4, §4.6, and "Which value counts", 2. Nothing of I4's decision (the end, the transfer, the pointer while alive) is written or cited. If I4 renumbers or retitles any of these, the citations are the part's to follow.
+The end's wording, as §4.7 now holds it (above, "The end, as written"), and its name: **end**, the lead's name for the declaration, to check, from his "It”s really an end to the identity on MOR1." His "MOR1" is written "MOR", the MIR naming no version of itself; a `protocol-id` naming MOR is one whose protocol is `mor`, as §3 writes it, so that MOR 2, or any other protocol, can be named. "Where the holder continues" is the lead's.
 
 ## Flaws found
 
-1. **The prompt's citation of the vow's line.** The prompt places "Yes, it is not an envelope…" under the ledger's "How many keepers are needed: the agreement and its cMIP decide"; it is under "The header's lines, one by one" (29 November, 10:36 to 10:38). The companion cites it where it is. The ground for Envelopes cites it rightly.
-2. **Identity's objects table against rule 15.** Draft 16's line "Such an entry names an act; it is no fork of that act's chain" contradicts rule 15 (two valid acts naming the same predecessor in the same chain are a fork). Corrected at its waiting line to "a fork of that chain as Envelopes reads it, which this part reads as normal", since rule 15 leaves to each part whether a fork is normal (question 11).
-3. **The frame's §6 against its anchoring paragraph** (the stranger): "a field that names a relay, a Module or an act is not a task", then "An **anchoring** names a Module". The part follows the frame ("the anchoring an act of a layer above names"). The frame's own, not touched (question 6).
-4. **"One anchoring cMIP" against "Many cMIPs may compete for one task"** (the stranger): draft 12's decision, kept in §5, against the frame's §6. Not resolved here (question 5).
-5. **`acks` left in two lines not marked waiting**: Identity's "The envelope", third paragraph ("and nor are its `acks`, `refs`, hint and outside `to`"), for I4; Text's §2 "Invalid" bullet ("a Text act carrying `acks` or `objects` (rule 14)"), for Text's next pass. Both name a field no act can carry.
-6. **"Version" where it could be misread** as something updated: §3's encryption-key CDDL ("the encryption-key act it replaces"; "version 1 carrying field 1") and §4.3 ("carrying its version plus one"). The part says once that the version is a counter of new acts; the CDDL comments keep draft 12's words.
-7. **Draft 26 cites anchoring as Development's task 11**; the frame and the part have it Envelopes'.
-8. **The frame's §9** listed "the keys of `for` and `text`" as values no text gives; the part now gives both numbers, so §9's line is overtaken (question 1 settles whether it is struck at the frame's next pass).
+None stopped the session but the one above; each listed, nothing else written.
+
+1. **"What stops a chain"** has no reason for an end (stopped; question 1). The stranger found the same.
+2. **"Not valid" of a declaration.** The frame's answers are said of acts; an end is an entry of a rotation. And an end naming MOR fails on its bytes alone, which §2's definitions would call invalid. Written as the lead wrote it, "**not valid**", the rotation itself judged by its checks; question 2.
+3. **Values outside `true` and `protocol-id`** (`false`, any other) are not given an answer; the declaration's value is `any` in the format. A null removes the kind (rule 31). Question 7.
+4. **The end's rotation still installs a signing key and commits a next chain key** (rotation check 4), both of no use after the end (the stranger's). Nothing written; the format is unchanged.
+5. **The word "end"** is also in "the end of what is held" (§4.5); see flaw 1.
+6. **The prompt's "two `acks` words"**: one remained in Identity's part; removed.
 
 ## For the codemeister
 
-- `core/src/act.rs`: the inside allows keys 0 to 10 (`int_map(v, 11, …)`) with key 7 `acks`; the part has key 7 not written (never reused) and adds key 11 `for` (to check). The bake's payload gains field 9 `text` (to check); fields 7 and 8 stay outside the format.
-- `core/src/envelopes.rs`: `VOW` (type 5) is not defined in the part; `RETIRED_COMMITMENT` (2) and `RETIRED_WITHDRAWAL` (3) stay undefined, never reused.
-- Tags unchanged: `MOR/act`, `MOR/inside`, `MOR/work`, `MOR/mmr-leaf`, `MOR/mmr-node`, `MOR/sealed/wrap`. The running-summary vectors unchanged.
-- Answer words: bytes failing rule 1 or 2, a type not defined, a payload outside the format, a bake with field 7 or 8 → "not an Envelopes act" (draft 12: invalid); rule 30's "unknown" → unchecked, naming the specification; a container that fails → no answer word, "delivers nothing".
-- The route to a text (the frame's §4): a bake by field 9; a key delivery through field 0; an encryption key none (to check); not valid where no text is reached, unchecked where the route runs through an act not held or not opened.
-- Vectors that carry `acks`, a vow, a collective's `to` or a scoped key's binding are of the record, not of the part.
+No byte changed: no code, vector or key was touched; the hashes below are of a document.
+
+1. **The end's kind**: a declaration `[ IDENTITY, 0, true / protocol-id ]`, kind 0 under Identity's own specification (I3's number for the transfer, kept), carried by a rotation only; a genesis carrying it is invalid. A `protocol-id` whose protocol is `mor` makes the end not valid. `protocol-id` is unchanged in bytes (the link claim's field 0 and the end).
+2. **One way**: a rotation at a later position is not valid ("Which rotation counts", 6); an everyday act whose binding names the end's rotation or a later one is not valid (everyday check 2), naming §4.7 and the end's rotation.
+3. **`acks`**: Identity's part no longer names it (inside key 7, not written, never reused, as Envelopes' part says).
 
 ## For the header
 
-The part's §3 writes header 2's V1 to V5 in the frame's form (`media`, `work`, `size once unlocked`, `locked or public`, `opens`), the route to a text (C4) as above, C5 (an act of Envelopes stands on no act by a field of its own; `refs` never entries), and "No line" (the nonce, the salt, the hashes, the keys, the fetch hints, the encryption key's fields). An encryption key carries no header lines (to check, question 2). An act of Envelopes carrying `for` shows the frame's `for` line.
+Nothing changes: acts of Identity carry no header line (the frame, §7). An end, and every answer about it, is never a line.
 
-## For Development's part
+## For Money's part
 
-Rule 28 and type 2: a relay's statement of what it holds is no act of the core; how a relay program states what it does is Development's. Transport: not specified, "only how to specify transport is". The successor protocol's prefix and "a specification … names its creator", both draft 12's section 1, left to Development. The answer for content that is "no specification": the part says unchecked to every verifier, naming the act (the stranger asks why not invalid: question 10). The name `ENVELOPES` (this part's fingerprint, or the document's). What an anchoring's Module reads, handed by the client as input (rule 22). Task 11's row in Development's table, to be reworded with no clock.
+The flow pointer and the vault of an ended identity stand as last validly declared, and cannot change. Whether a payment made to that pointer after the end counts, and how a payer's client is to see the end, is Money's, beside its rule 5 ("A receipt to the entry the receiver's chain showed at payment counts.", as the ledger quotes it).
 
 ## For the Dubsar Suite
 
-"I think it’s worth encouraging Dubsar to look into “self hosted aggregating relays for the user’s needs”" (his, 10 December): the route-per-scope cost in §4.7 is where it bites. Tags built above the core from `refs` (check 1). A document for client builders on what a media type may do (F1) and on what a public bake with locked media shows to everyone (the media type, the work hash, the size: the stranger's reading). "Plain text", as the lead answered for Text. The Dubs' rows that cite draft 12 by name.
+1. **The MOR2 case study**: leaving MOR 1 for MOR 2 is an end, one way, by the chain key, naming MOR 2 and an identifier there; the pointer while the identity lives is a link, task 3 being the other protocol's link cMIP. His: "It”s really an end to the identity on MOR1. That’s all that MOR1 sees, plus a pointer to the other protocol." What MOR 2 does with the pointer is the study's.
+2. **The inheritance cMIP**: unchanged by I4; inheritance among people is an agreement under it, and nothing of Identity passes. An ended identity signs nothing, so what it owes in agreements stays standing; the lead's "a person ends their identity last" is for the Suite's documents, not the MIR.
 
 ## What needs a choice
 
-One batch for the MOR lead; each with the pass's lean and the principle it rests on. The last three are set apart for Nobody, allegedly, with no lean.
+For the MOR lead, one batch, each with the scribe's lean and the principle line it rests on.
 
-1. **The two key numbers.** `for` at inside key 11 and the bake's `text` at field 9. Lean: keep both; they are the next free numbers and no number is reused. Principle: "Nothing is ever updated, it’s new acts."; the frame's §9 named these keys as unfixed.
-2. **The encryption key and the text link.** The part has it find no text, as header 2 reads it, against the frame's §4 MUST. Lean: header 2's reading, written into the frame's §4 exception ("acts of Identity's kind") at the frame's next pass. Principle: his "Identity does not need it, as it is universal on the protocol."; rule 8 already treats the encryption key as an Identity act.
-3. **"Not an act of that layer" for a cMIP's type.** The frame's list names layers; a cMIP is no layer. Lean: the same word with the cMIP's name in place of the layer's ("not an act of [the cMIP]"), the frame's §5 saying so once. Principle: one wording for every specification (F1's eight, 2).
-4. **Rules 1 and 2: "not an Envelopes act" for malformed bytes.** Draft 12 said invalid. Lean: as written. Principle: the frame's §2, an act is "in the one shape Envelopes gives"; nothing a verifier does changes.
-5. **Anchoring: the commitment, and "one cMIP".** Keep the commitment sentence (a hash the act determines, so that a payment made on a rail anchors its receipt)? Lean: keep, marked to check, until Money's part says whether its open parameter needs it. Principle: nothing rests on it in the part itself; Money 15's open parameter may. And "One anchoring cMIP fills task 11" against the frame's "Many cMIPs may compete for one task": lean: the frame's rule wins, and the part says "the anchoring cMIP an act names", Modules under it; but the one-cMIP line was draft 12's decision and may be his. Principle: the frame is read once.
-6. **The frame's §6 against "An anchoring names a Module".** Lean: the anchoring field names the cMIP, the Module being its parameter, so that it is a task; one sentence at the frame's next pass. Principle: "Every field of an act that names a cMIP is a task, and nothing else is."
-7. **Set apart.** *A reply to a public post: does it "concern a counterparty", so that a client SHOULD deliver it to the post's signer's inbox route?* The part says nothing either way, as draft 12 did. (The outbox research's question 2.)
-8. **A key delivery naming a Text act.** Its route reaches the Text act itself; the frame says acts of Text need no text. Lean: the Text act is the text reached; one clause in §3. Principle: the frame's §4, "through an act it names whose own route reaches one".
-9. **Field 9 naming an act that is not a Text act.** Lean: the route reaches no text, not valid; one clause in §3. Principle: the frame's §4.
-10. **"No specification" as unchecked, not invalid** (the stranger: if every verifier can tell, why unchecked?). Lean: Development's part decides; the part follows it. Principle: the answer belongs to the layer that defines what a specification is.
-11. **Identity's objects table, corrected to "a fork … which this part reads as normal".** Lean: as corrected. Principle: rule 15 leaves to each part whether a fork is normal or a conflict.
-12. **The container's "adding a recipient stays impossible"** (the stranger could not tell why). Lean: restore draft 12's one sentence as included commentary in §4.3 ("Adding a recipient, opening the act or moving a capsule to another container stays impossible, by the capsules and the locks"). Principle: his test for included commentary.
-13. **Set apart.** *"Envelopes" names both the shape every act has and a layer with three act types of its own; the stranger had to keep telling them apart. Is one name wanted for both?*
-14. **Set apart.** *A public bake with locked media shows its media type, work hash and size to everyone. Is that a stated cost for the core, or a Dubsar document's?*
+1. **"What stops a chain" after an end** (stopped). Lean: an eighth reason, "an end", stated first at the position after the end. Principle: "Yes, it is the purpose I think. It’s “I need to know this to decide” so “what is needed in order to decide must have the human translation of the bytes”"
+2. **An end naming MOR: "not valid" of an entry.** Lean: keep "not valid", the rotation counting as its checks say and ending nothing; the frame's wording looked at in the closing pass. Principle: "please, use my language, it was precise for a reason, to avoid falling in traps..."
+3. **The escape endorsement after a homeless end** (after by knot, bound before). Lean: keep "after" read through the binding, so the endorsement counts. Principle: "Are you creating rules for exceptions that are covered by logic?"
+4. **An end in a genesis: invalid.** Lean: keep; the genesis is not signed by a chain key. Principle: "Whatever the verifier can do alone is always best."
+5. **An ended operator's homes.** Lean: no new rule; an operator that ends declares closure in the same rotation (rule 51), and a client says so. Principle: "Are you creating rules for exceptions that are covered by logic?"
+6. **An ended identity's names and links keep counting** as last left. Lean: leave them; a reader sees the end, and the naming cMIP decides resolution. Principle: "Are you creating rules for exceptions that are covered by logic?"
+7. **The end's value**: `true` or a `protocol-id`; other values unanswered. Lean: any other value puts the end outside its kind, invalid, at the closing pass. Principle: "simple rulebook becomes complicated if cMIP ends up in it. it's all so simple... ingrdients for cMIPs that is it"
+8. **A number for the end.** Lean: none; it stands unnumbered, as "Which value counts" does, rules 37 to 39 not reused. Principle: "Nothing is ever updated, it’s new acts."
+9. **The pointer's check** (the answers to I3, 2: a reader checks it through a link claim to the same identifier). Lean: not written; the commentary's link covers it. Principle: "Whatever the verifier can do alone is always best."
+10. **"MOR1" written "MOR"**, the protocol `mor`. Lean: keep. Principle: "please, use my language, it was precise for a reason, to avoid falling in traps..."
+
+**Only Nobody, allegedly, can answer**, set apart, no lean:
+
+- Does the end, as written above, say what you meant, and is "end" the name you want for it?
+- "A person ends their identity last": the lead's commentary, not written by your test of 21:25. Should it be in the MIR?
 
 ## The check
 
-By script (`check.py`, in the session's scratchpad; its output in the commit message's history): rules 1 to 32 each written or named not written (27 written; 17, 18, 19, 28, 32 not written); the forbidden words absent from the part ("vow", "collective", "grant", "scoped key", "keeper's record", "clock", "time", "MICS", "acknowledg", "disputed", "witness": 0 each); no word defined twice (20 new bold terms in §2, none in the frame's or the earlier parts' definitions); every bold answer word in §4 in the frame's list; his 20 quoted lines in the companion's section 7 found word for word in the ledger; no key-like string, onion address, IP address or port in `MIR.md` or the companion; no line ends in a space; only `docs/mir/` touched since 0503aab2; the frame and the two parts differ from 0503aab2 only at lines marked "waits on Envelopes" (29 lines; the one line changed beyond them was put back); the part is appended after Text's. All pass.
+Script: `check.py` in the session's scratchpad, run on `docs/mir/` as pushed, as I3 ran it: 91 tests, all pass.
 
-**Standing check.** Bold terms new in the part, with whose they are, and the human words used as core terms, are the companion's 7.7. Words that are not his, for him to read: **media type**; **not an Envelopes act**; "anchoring Module" (the lead's); the task table's two questions and its trust column (the scribe's); "the relays' own business" for "the relay market's business".
+- every item written found in Identity's part once (a ×12, c ×2, d, the head), the companion's 5.12 present; I4 e listed here; the stopped place named here;
+- in Identity's part, whole words, case ignored: "transfer" 0, "ends nothing" 0, `acks` 0; and still 0: "succession", "successor", "witness", "reliance", "relied", "disputed";
+- I1's forbidden words 0 in the part: "collective", "grant key", "scoped key", "keeper's record", "keeper", "stake", "clock", "time", "MICS", "grant", "scoped", "void", "contested"; as I1 left them: "version" 12, "pending" 1, "unknown" 2;
+- every answer word of the part's §2, and every bold answer word in the part, in the frame's §5 list, save "not an Identity act", the frame's one wording;
+- every quotation of him in the companion's 5.12 and this report, word for word in the ledger on main, typos kept ("It”s", "stil", "yeh", "Mor", "ingrdients");
+- nothing forbidden in `MIR.md`, the companion or this report: no onion, IP address, URL, at-sign, bech32 string or secret; no hash literal in `MIR.md` or the companion; no line ends in a space; no tab; no personal name or nickname;
+- only `docs/mir/` touched since 4c10b7e3; the frame, Text's and Envelopes' parts identical; Identity's part changed.
 
-**The stranger** (a fresh Opus 5.5, `MIR.md` only). Its six: (1) the envelope and the outside answered from the frame's §2 and the part's §3; it noted that "envelope" is never defined as a noun and that "Envelopes" names a shape and a layer (question 13). (2) The route to a text read rightly for the three types; it found **not valid** used in §3 but missing from §2's list (fixed), asked about a key delivery to a private act (fixed: "or holds and cannot open"), to a Text act (question 8) and field 9 naming a non-Text act (question 9). (3) Private delivery answered rightly; it noted that a private act fetched outside a container shows `signer` and `to`, and that a public bake with locked media shows its details (question 14). (4) Anchoring: proves "existed by", not what a point is, not order across Modules; found flaws 3 and 4 and asked how "anyone may anchor any act" with no field of Envelopes (the task is a field of a layer above). (5) Withdrawal answered rightly by inference. (6) Its five least understood: the encryption key's route (question 2); "no specification" unchecked (question 10); the commitment naming an act not yet written (question 5; the part says "a hash the act determines", the act being written later, which is draft 12's); the container's outside, why reordering or adding is impossible, and whether `locked-act` is encrypted (the CDDL comment fixed; question 12); the cMIP's name in "not an act of that layer" (question 3). Fixed without a choice: three. Listed: the rest, above.
+**The standing check**, as I3 ran it: bold terms in the part 189 → 194. Removed: **Transfer**, **The transfer.** Added: **End**, **The end.**, **One way.**, and the bold answers of the new lines. Human words new: "end" (his, "an end to the identity on MOR1"; as the declaration's name the lead's), "the holder" (the lead's). `true` as a value, a format's.
+
+**The stranger**, a fresh Opus 5.5 given `MIR.md` alone, that had seen neither the ledger nor the prompt:
+
+1. The end, in five sentences: a declaration of kind 0 under `IDENTITY`, carried by a rotation, so by the chain key, its value `true` or a `protocol-id` naming another protocol; it counts once its rotation counts, a genesis carrying one invalid; after it, later rotations and acts bound to its rotation or later are not valid, nothing reviving it; old-key acts judged by rules 33 and 34; it gives no authority and moves nothing, and one naming MOR is not valid.
+2. An act after the end: not valid, naming §4.7 and the end's rotation; "after" read from knots, never a time. It found: old-key acts after the end caught by rule 34 instead; acts bound to an unheld end rotation unchecked; an end on a homeless rotation undone by an objection or beaten by rule 54; no stop reason in "What stops a chain"; the useless keys; an ended operator's homes not "gone"; other values and the rotation of an end naming MOR unsaid. Each is above.
+3. The commentary adds: the link, not an end, while alive; no passing to another person or out of an agreement; what is owed stands. It found the second close to "moves nothing", the third stated by no rule.
+4. Understood least: home receipt check 5's parenthesis; everyday check 2's "save" clause; §4.6's escape endorsement exception; home receipt check 4's audit requirement; "Re-homed without audit"'s "judged anew". None is in a line this pass wrote; nothing fixed.
 
 ## Counts
 
 | | Lines | Words |
 | --- | --- | --- |
-| Draft 12 | 545 | 10,075 |
-| Envelopes' part | 359 | 7,857 |
-| `MIR.md` at 0503aab2 | 913 | 21,001 |
-| `MIR.md` now | 1,272 | 28,864 |
-| The companion's section 7 | 229 | 11,100 |
+| `MIR.md` at 4c10b7e3 | 1,272 | 28,859 |
+| `MIR.md` now | 1,279 | 29,130 |
+| Identity's part at 4c10b7e3 | 635 | 12,941 |
+| Identity's part now | 642 | 13,212 |
+| §4.7, then / now | 14 / 20 | 362 / 544 |
+| The companion, then / now | 861 / 885 | 32,792 / 34,083 |
 
-Removed: 10 rows, each with his line. Taken out: to the companion's 7.3. Kept because something rests on it: 10. Included commentary: 4. Waiting lines: 32 (14, 15, 3), 9 corrected. Answer words: all given; stopped 1. Checks: 3. Flaws: 8. Citations to change: 4 texts and the Dubs. Questions: 14, of which 3 set apart.
+Items: written 6, listed 1, stopped 1. Commentary clauses: written 3 of 5 sub-clauses (two lines), not written 2. Removed: 3 rows. Flaws: 6. Codemeister 3, header 1, Money 1, Dubsar Suite 2. Questions: 10, and 2 set apart.
 
 ## The hashes
 
-`docs/mir/MIR.md` as this session leaves it, computed last, after every edit of the text:
+`docs/mir/MIR.md` as this session leaves it, computed last, after every edit of the text, by I3's method (a throwaway crate in the scratchpad depending on `core/` by path, which gives E1's `136b64c9…` for E1's text at 4c10b7e3):
 
-- tagged, by `Spec::mir_file_hash` (`core/src/development.rs`): `136b64c9d7bb70997c9836223f49b14a11ac0615126169e54a31e3e09813aa73`
-- plain `sha256sum`: `39be11175f8a646be24270dfcb3ab0ec43752830195b1fa40f6e5c2f99473f54`
+- tagged, by `Spec::mir_file_hash` (`core/src/development.rs`): `f17677191aff9ab1487c4cd9b5f3dcca3e07500a6f88087c6463d6ff2d4b8bf3`
+- plain `sha256sum`: `29982a0ac3c5ba9d2eda764f49f488d72ba0bc6328a9b52c6ec4c1162a45a22d`
