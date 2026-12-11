@@ -883,3 +883,192 @@ Every line of the frame, Identity's part and Text's part marked "(waits on Envel
 - **Money 15** (at 6fda2ee4): "Envelopes, draft 12" → Envelopes' part; rules 9, 11, 14, 15, 23 → stand, "Envelopes, rule n"; "a tip" and "a price tag" in the bare bake's citation → the part's "a payment naming the bake"; "sealing a receipt (rule 11)" → stands; the inbox route message → stands (Identity, §3); its open parameter on a payment commitment anchored on the rail → the part's §5, "Anchoring", the commitment sentence (to check).
 - **The Dubs**: DubLaw I2, V1, V2, V3 and DubPay E1, E2 cite draft 12's rules by number: the numbers stand; "Envelopes draft 12" → Envelopes' part. DubPay Mo5, Mo7 (the bare bake, the price tag): "price tag" → a payment naming the bake (Money). DubPay I1 and DubWeb 4, 5, 11, 12, 13 (the sealed container, key delivery, the bake's fetch hints, `refs`): rest on §3 and §4.3, nothing to change but the name of the text.
 - **Development draft 12**: its task table's row 11, "a proof it existed at a point on a named clock" → the part's §5 wording, with no clock; its rule 22 ("a Module's rule reads what the client hands it") is what the anchoring's Module reads, cited in §5 as "(Development)".
+
+## 8. Money's part
+
+*The scribe's session M1, 11 December 2026. A record of work, not a decision: what left draft 15 and where, each rule of draft 15 and where it stands in the part, the words given in the frame's list, the five places where an order "at payment" is read, the commentary against his test, the waiting lines, and the scenarios draft 15's companion carried, walked on the part. No verifier reads this; nothing in it binds.*
+
+The part is `docs/mir/MIR.md`, "Money", after Envelopes' part. Its sources, by short name:
+
+- **draft 15**: `docs/money-redraft/MIR-money-draft-15.md` at 6fda2ee4 on claude/money-draft-15-udhm0j (pull request 509; 298 lines, 5,124 words), the record, read whole and not edited; its companion and report at the same commit; **draft 14** on main, the older record, through draft 15's rule map (its companion, 2.4);
+- **the ground for Money**: `docs/lead/notes/2026-12-11-ground-for-money.md` (the MOR lead, 11 December 2026, pull request 585): the six changes, each on his line, what the bare minimum takes out, the one commentary to check, words and answers, tasks, what is open; every line the lead's, to check, but where it quotes him;
+- **the answers**: `docs/lead/notes/2026-11-30-answers-mo1.md`, "MO5's six"; `2026-12-10-answers-mics-audit-and-outbox.md`, the audit's answer 3 (the header's lines into the parts); `2026-12-11-answers-identity-and-client-audit.md`, "The audit's thirteen" (the window, at Money's turn), I3's four (item 4) and "I4's nine"; `2026-12-11-answers-text-and-ground-for-envelopes.md`, "E1's fourteen", 5 (the commitment sentence);
+- **the ledger**: `docs/decisions.md` on main, entries named by heading and date, each read whole, his words quoted exactly, its "Arrived at (to check)" lines the lead's;
+- **header 2**: `docs/header/header-section-draft-2.md` at e60cc942 (pull request 433), its lines M1, M2 and M3, its routes table, "The chain's fields" and "No line"; its companion's section 4, the ten Money rows of "What each layer's rewrite must add";
+- **draft 26** at 3d887056 (pull request 292), every line naming Money (its §2, §3.1 **Settlement**, §4.2 `amount`, 5.9.1, 5.9.2, K1's row), read only;
+- **the audit**: `docs/reviews/fable-mics-audit.md` (pull request 567), rows M1 to M25 and the rows of other letters naming Money; **the client audit**: `docs/reviews/fable-compromised-client-audit.md` (pull request 575, not merged), its point 3, F9, F13 to F16; **the Control research**: `docs/research/control-replacement-research.md` (pull request 553, not merged), its 8.1, items 6 and 7; each a finding, not a decision;
+- **the Dubs' stand-in rows** naming Money: DubLaw N1 to N5; DubPay Mo1 to Mo9 and M1 to M5; DubWeb 1, 9, 14 and 19; `reports/*/stand-ins.md` on Dubsar's main at cb9f4fe, read in a shallow clone.
+
+### 8.1 The rule, and the three moves
+
+His: "Yes, the core documents should only state the bare minimum. Dubsar can then cook documents that explore how the building blocks can be used. Only the sockets matter, and all that goes with it in terms of answers and format, and…" (the ledger, "Ready to truly write", 10 December). Of commentary: "It’s not a tutorial on how to use Mor. It’s really only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it" (the ledger, "Envelopes' three …", 11 December). The ground reads them for Money (the lead's, to check): draft 15 was redrafted five times this month, so this pass is a fitting and a trim; what Money's rules decide is not changed, and nothing is added save what his lines ask.
+
+The three moves: (1) what his decisions since draft 15 change is changed, each on his line (8.2); (2) the reasoning, examples, history and scenarios leave for this section or the record (8.3); (3) the rest is said once, in the frame's words, the frame's definitions not given again (rail, receipt, settled and not settled, the rail's four words, Text act, `for`, agreement, root, Terms, Module, cMIP, task).
+
+### 8.2 What changed, and what was removed, each with his line
+
+| What | His line | In the part |
+| --- | --- | --- |
+| **`serves` widened**: "the act it serves: Terms, or an assent (Agreements), by act id" | "Ok, widen it" (the ledger, "The invoice's `serves` is widened; a rail that splits is Module business", 10 December) | "the act of Agreements that makes this invoice due, by act id"; rule 13: "through that invoice it names the act of Agreements that makes the invoice due, and through that act the Terms it was made within (Agreements)"; M1's comparison: "names Terms, or an act made within them" (header 2: "names Terms, or an assent"); no list of kinds |
+| **No reliance in Money** | "Invoices simply say: pay this. A receipt states via the module that it has been paid. I struggle to see where the rely would be needed." and "So, the dispute is the agreement and all that follows" (the ledger, "Disowning stays in Identity; relying moves to Agreements", 11 December) | nothing to remove: draft 15 has no reliance ("relied" once, task 6's "the trusted party relied on", written "it rests on"); "disputed" 0; the confirmation, 8.7 |
+| **A rail that splits** | "I don’t see why the core should deal with this in the texts. It’s module business." (the same entry of 10 December) | nothing written; draft 15 had nothing either |
+| **`for` and the link to a text**: draft 15's `for` row in each of the four tables, and its open parameter "`for` and `text`: written here as Money's fields until the MICS gives them as fields common to every layer" | the frame's §4, from "Only agreements are acted for; one field, `for`" (1 December) and "Every act links to a text" (27 November): "The link is compulsory, how it is delivered, directly or indirectly may vary" | `for` is the frame's common field, at Envelopes' inside key 11 (§3, "**`for`.**"); draft 15's `for` rows leave the tables; "the same root `payee` names" becomes one sentence: "A payee pointer made for an agreement carries in `for` the root its `payee` names"; `text` stays Money's field, the route being each layer's part (the frame, §4), each row citing the frame |
+| **Identity as I4 left it**: draft 15's "Identity, draft 16. … (Identity rules 6 and 7); … (Identity rule 31); a fresh identity hosted by itself (Identity rule 4)" | "Yes, it does match." (the ledger, "The chain signature leaves Identity; the vault stands", 11 December: the vault "changed only with the chain key, by a rotation") | §1 cites Identity's §2, rules 6, 7, 31, 33 and 34; rule 4 (self-hosting) is cited by no rule of draft 15 and leaves the dependencies for 8.3 (anonymity by a fresh identity, the companion's reasoning); no succession, witness act or reliance is cited, draft 15 citing none |
+| **The header's three lines** | the audit's answer 3, the lead's: "The frame holds the header's rules and the lines common to every act; each layer's part holds its own lines" | M1, M2, M3 in §3, "The header lines", with the route to a text, line C5's fields, and matching (8.4) |
+| **"MICS"** (2: the open parameter on `for` and `text`, "until the MICS gives them") | "MICS" retires (the ledger, "One document, the MIR", 10 December) | gone with the parameter |
+| **"under"** (6, in "checked under", "Modules under a cMIP", "plug in under it", "the payment cMIP under which") | not his line: the prompt's check, the old `under` field being gone ("I’d make it agreement only, with the under still needed?", 1 December) | "by which", "beneath", "the payment cMIP it implements"; the word stays in the frame and Envelopes' part ("Modules under the payment cMIP") |
+| **K-letters** (K1 twice, K3 twice, K8 once) | the audit's answer 4, the lead's: "The K-letters are draft 26's own labels and leave when Agreements' part is written" | K3 → task 20, K1 → task 18, by the frame's table; "K8 is not reused" out, the frame's table saying which numbers are never reused |
+
+### 8.3 What was taken out, and where
+
+To this section, or left to the record (draft 15 at 6fda2ee4):
+
+- **"Where Money touches Agreements"**, its two bold paragraphs: the warning is the frame's §8, and again at the head of Agreements' part; "Money reads nothing above it. Why anyone should pay an invoice is never Money's" is the frame's direction rule (§3) and rule 8.
+- **"How to read this MIR"**: normal text and italic, rule numbering, the companion's name, the *client conformance* and *stated cost* marks: the part's head and the frame (§1, §3) say how it is read.
+- **"Dependencies"**: the part's §1, last paragraph. Its Agreements bullet ("read by nothing in this MIR … never valid in that name") is the frame's §3 and rule 4; its Development bullet's rule numbers (6, 8, 9, 15) are cited where a rule uses them, Development's fields 5, 11 and 13 kept; Identity rule 4 (a fresh identity hosted by itself) is the reasoning's, 8.3's last bullet.
+- **The closing sentence of the tables** ("An act of Money that has a field these tables do not give, lacks a required field, or holds in a field another kind of value than its own, is not a Money act"): the frame's §2 says it of every format; the part says "Every format of this part is closed (the frame, §2): bytes outside it are **not a Money act**".
+- **The italic "Every Money act links to a text …"** and "The vault, the routing declaration and the custody declaration link to no text": the part's "The route to a text".
+- **Rule 4's two sentences** the frame now says: "Money reads nothing of the agreement: whether such an act counts in the agreement's name is Agreements' to answer (Agreements, §5.6; task K3). Money judges by its own rules and those below it; of what rests on the agreement it answers shown" (the frame, §3 and §4; the part keeps "Whether such an act counts in the agreement's name is Agreements' (task 20; the frame, §3 and §4)"), and "A client that reads Money and not Agreements shows such an act as shown, naming that agreement" (the frame, §3, client conformance).
+- **Rule 11's example**: "(on Lightning the payment hash; on-chain the output the transaction created)".
+- **Rule 13's** "by its own rules: that cMIP plugs into Agreements' task K1, the words' task", written "plugged into Agreements' body task (task 18)".
+- **Rule 17's third bullet**, "An invoice that cannot be paid stays not settled; its signer may give a rail that carries its unit, or close it, not settled (rule 14)": it repeats rules 14 and 15 (8.6).
+- **Rule 17's last paragraph**, italic in draft 15: "A receiver's identity is always public: a payee pointer is public. Who may see its receipts is its choice, from counterparties only, the default, to public; public views SHOULD aggregate. A payer's own receipt, made public, is the payer's own choice of disclosure." (8.6).
+- **The tasks' sentences** "Tasks 16 and 17 take the next free numbers in Development's table; numbers are never reused" (the frame's §6 table) and "K8 is not reused" (8.2); draft 26's quotation "Anything more (a split, a price per unit, payouts) is in the words and the cMIPs" (Agreements' part to come).
+- **The open parameter's example**: "*A payment commitment, one hash over the payee, the amount, the invoice answered and the entry paid, carried on the rail (for Lightning, as the invoice's description hash, signed by the payee's node), is one such way.*" The part lists the payment commitment as an open parameter, without Lightning's way (8.9).
+- **The vault's, routing declaration's and custody declaration's three tables**, each one field: one table of three rows, nothing changed in what they hold.
+- **The reasoning** (draft 15's companion, section 1, 31 bullets), **the history** (its sections 0 to 0c and 2, draft 14's rules and where they went), **the stated costs** (its section 4: the open invoice after an ending; a stolen key, a cMIP's under tasks 17 and 11) and **the scenarios** (its section 3, walked again in 8.10): the record. Two bullets of the reasoning come from the Control research's 8.1, items 6 and 7 (who writes an agreement's first pointer is the power's cMIP's; the knot between a receipt and its invoice is the whole of what Money keeps of the old accounting): they stay findings, in the record, no rule resting on them.
+
+### 8.4 Draft 15's rules, by number
+
+Rules keep draft 15's numbers in the part; every rule is written. "As written" means draft 15's words, citations in the frame's form.
+
+| Draft 15 | The part | What changed |
+| --- | --- | --- |
+| Rule 1 | rule 1 | as written |
+| Rule 2 | rule 2 | as written; the included commentary added after it (8.8) |
+| Rule 3 | rule 3 | as written |
+| Rule 4 | rule 4 | "`for`, the agreement's root" → "`for` (§3)"; two sentences the frame says (8.3); "(Agreements, §5.6; task K3)" → "(task 20; the frame, §3 and §4)" |
+| Rule 5 | rule 5 | "counts for nothing" → "is **not valid**, naming this rule: it counts for nothing" (8.5) |
+| Rule 6 | rule 6 | "under which" → "by which"; "(Development rule 9)" → "(Development)" |
+| Rule 7 | rule 7 | as written |
+| Rule 8 | rule 8 | "by the agreement layer" → "by Agreements" |
+| Rule 9 | rule 9 | as written |
+| Rule 10 | rule 10 | as written |
+| Rule 11 | rule 11 | "(Development rule 9)" → "(the frame, §6)"; the example out (8.3); the first bullet's "the other counts for nothing" → "the other is **not valid**, naming this rule" (8.5) |
+| Rule 12 | rule 12 | as written |
+| Rule 13 | rule 13 | `serves` widened (8.2); the second paragraph trimmed (8.3); "is shown" bold, as an answer |
+| Rule 14 | rule 14 | as written |
+| Rule 15 | rule 15 | as written |
+| Rule 16 | rule 16 | as written |
+| Rule 17 | rule 17 | "Before signing" and "Nowhere to pay" as written, the inbox route's citation made exact; the third bullet and the last paragraph to 8.3 (8.6) |
+
+Beside the rules: §2's "The answers" (new, in the frame's words, each citing the rule that gives it); §3's "Types defined by Money" (the four names header 2's C3 gives, numbers the encoding's); §3's header lines, route, C5, matching and "No line" (header 2's); §5's fourth column (8.9); §6's last two items (8.9).
+
+### 8.5 The words given in the frame's list
+
+| Draft 15 | The part | Where |
+| --- | --- | --- |
+| "valid" (of a receipt, rule 15; "MUST NOT treat a receipt as valid", rule 9) | **valid** | §2; rules 9, 15 |
+| "counts for nothing" (rule 5, a receipt failing its conditions) | **not valid**, naming rule 5, "it counts for nothing" kept | rule 5; draft 15's rule 15 already reads a receipt failing rule 5 as not valid ("is valid (rules 5, 9 and 11)"). Its first condition (the Module named against the entry's) is fixed by the receipt and the act it names, which Identity's part would call invalid: the least is written, the question listed |
+| "the other counts for nothing" (rule 11, two receipts, the proof deciding) | **not valid**, naming rule 11 | rule 11 |
+| "the payee's contrary receipt stays shown beside it" (rule 11) | kept: "stays shown beside it"; **shown** in §2 | rule 11 |
+| "is shown, and counts for nothing" (rule 16, a refund route in the payee's receipt) | kept: of a field, no act's answer | rule 16 |
+| "invalid" (rule 7) | **invalid**: who signed, against `payee` and `for`, both in the act | rule 7 |
+| "not invalid for its signer" (rule 7) | kept | rule 7 |
+| "shown" (rules 4, 5, 7, 13, 14, 15) | **shown** | as draft 15 |
+| "as shown" (rule 15) | **as shown**; also of the latest pointer (rule 1, the frame's rule 1) | rules 1, 15 |
+| "fork" (rules 1, 14) | **fork** | rules 1, 14 |
+| "settled", "not settled" (rule 15) | **settled**, **not settled** | rule 15 |
+| "closed", "closes nothing" (rule 14) | kept: a fact about the acts held, no answer (§2, **Closed**) | rule 14 |
+| "is not a Money act" (the tables' closing sentence) | **not a Money act** (the frame's one wording) | §3 |
+| "valid, invalid, pending or unknown" (rule 9) | the rail's four words, kept apart (the frame, §5) | rule 9 |
+| "is no specification" (a request rail Module lacking payee or purpose in field 13), "is no rail Module" (rule 9) | kept: statements about a specification (Development), no answer of a verifier; what a verifier answers of a receipt naming such a Module draft 15 does not say (the report, "Flaws found") | §2, rule 9 |
+| "the trusted party relied on" (task 6) | "the trusted party it rests on" | §5 |
+| "by default" | written beside tasks 16 and 17's defaults (the frame, §5 and §6) | §5 |
+
+No word was stopped. "Unchecked" is not used by draft 15 and is not written: the frame's reader rules 4 and 5 hold for every layer.
+
+### 8.6 Rule 17's lines, read against his test and "client conformance"
+
+- **"Before signing"**: a rule. A SHOULD on the payee's client that no verifier can check, marked *client conformance* by draft 15's heading, as the frame's §3 asks of such a rule. It is no commentary: it says what a client does, not how to use MOR.
+- **"Nowhere to pay"**: a rule, the same way. Its last sentence ("The message is a text act like any other: it is no Money act.") is kept inside it: it says that no act of Money is made, which is the format's, not advice.
+- **"An invoice that cannot be paid"**: the companion's. It repeats rule 15 (not settled) and rule 14 (its signer may close it); his: "no need to repeat what yeh specs say" (the ledger, "Envelopes' three …", 11 December).
+- **The last paragraph** (who may see receipts): the companion's. Its first sentence repeats §3 ("Payee pointers are public"); "Who may see its receipts is its choice" and "counterparties only, the default" repeat §3's "private by default, visible to whom their signer gives them"; "A payer's own receipt, made public, is the payer's own choice of disclosure" repeats the same. "Public views SHOULD aggregate" is the one line that says something more; draft 15 wrote it in italic, as commentary, so moving it changes no rule; read against his test, it misleads no builder into building elsewhere what the protocol does another way. The audit's M23 reads it "still true": it stays so in the record. Listed for the lead (the report, "What needs a choice").
+
+### 8.7 No reliance in Money
+
+The lead asked whether any rule of Money makes a receipt depend on a pointer its owner later disowned (the ledger, "Disowning stays in Identity; relying moves to Agreements", *the lead's, to check*). None does. Rule 5 reads the pointer or vault "as the chain stood for that payment", and closes: "A receipt to the entry the receiver's chain showed at payment counts." A later rotation that leaves the pointer out (Identity, rule 34) makes that pointer not valid from then on; it does not reach back to the receipt, which counts by rule 5's own sentence, not because anyone relied on the pointer. What rule 5 does not reach (a payment made after the change) is the custody cMIP's (task 17). Rule 1's "Where the owner's later rotation keeps one side of a fork, that rotation decides it" says which pointer counts now, for the next payment, and nothing of a receipt already made. Rules 4, 7, 14 and 15 answer **shown** of what rests on an agreement and never "disputed", the frame giving that word to Agreements alone. What rule 5 leaves open is the order: 8.9.
+
+### 8.8 The commentary against his test
+
+The lead's (the ground, "One commentary"): "a taken signing key can point the flow elsewhere until the owner rotates; the protocol's other way is the vault, which only the chain key changes", from the client audit's F9 and F16 and the lead's answer to that audit ("Money states, beside its rules 2 and 3, the window in which a taken signing key redirects the flow, at Money's turn").
+
+His test: "It’s really only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it". Rule 2 says the flow changes with the signing key. Read alone, it could mislead a builder into protecting the flow where it is (a second approval of a pointer, a delay, a watcher on new pointers), when the protocol already has another way: the vault, which only the chain key changes, and the routing declaration, which only the chain key changes too and which sends payments to the vault (rule 3). It passes, and is written after rule 2, marked, as Identity's rule 13 and Envelopes' §4.12 state the same window for the inbox and the encryption key:
+
+> *Included commentary.* A thief holding the signing key can point the flow elsewhere until the owner rotates, as with the inbox route (Identity, rule 13); the rotation leaves the thief's pointer not valid (Identity, rule 34). What keeps a payment out of that window is not built beside the flow: it is the vault, and the routing declaration that sends payments there, which only the chain key changes.
+
+Two clauses beyond the lead's: "the rotation leaves the thief's pointer not valid (Identity, rule 34)", as Envelopes' §4.12 has it, and the routing declaration, without which a vault receives nothing (rule 3). Not written: who bears what was paid into the window (rule 5 decides it, the payer being protected where the payment went to the entry the chain showed; the client audit's F16, "inferred"); his "The key was not kept safe, the vendor did everything right." (the ledger, 11 December), which is said of an act another relied on, and is Agreements'.
+
+### 8.9 "At payment": what shows the order
+
+MOR has no clock: "No such thing as a clock on MOR. There is anchoring." (the ledger, 2 December). An act that names another came after it; between two acts neither of which names the other, no order is shown from the acts alone (the frame, §2). A rail payment is no act: it shows in MOR only through a receipt, which names the entry `paid` and comes after it. The five places:
+
+| # | Draft 15's words | What shows the order to a verifier |
+| --- | --- | --- |
+| 1 | rule 3, client conformance: "as their chain stands" | no verifier reads it: the payer's client, when paying, reads the pointer, the vault and the routing declaration as the acts it holds show them, as shown (the frame, §5, rule 1). What it paid is what the receipt's `paid` names, a knot |
+| 2 | rule 5: "counts by rules 1 and 2 as the chain stood for that payment" | that the pointer or vault declaration existed before the receipt: the receipt's `paid` names it (a knot). That the payment reached that entry: the rail's proof (rule 9). That no later pointer, or later rotation changing the vault, came before the payment on the rail: no knot shows it. An anchoring shows it, where the later act and the payment are anchored on Modules that compare (task 11), or the rail's proof itself where the rail is such a Module (a payment on a chain, a rotation anchored on the same chain). Otherwise nothing does |
+| 3 | rule 5: "A receipt to the entry the receiver's chain showed at payment counts." | as 2. Where the pointer was signed by a thief and left out by the owner's rotation, the rotation's kept ancestry shows that the pointer was not the owner's (Identity, rules 33 and 34), not when the payment was made: the order of the payment against the rotation is shown only by an anchoring, or by the rail's proof where the rail anchors |
+| 4 | rule 5: "such as a payment made after the change" | the change is a rotation (Identity, rule 31). The payment against it: an anchoring, or the rail's proof where the rail anchors; a receipt brought in by the payee is bound to a rotation (its `binding`), which orders the receipt, not the payment. Otherwise nothing; the custody cMIP answers with its ground (the frame, §6), and its ground is where the order comes from |
+| 5 | task 17: "the payee's chain as it stood at payment and after the change" | what the custody cMIP is handed; how it places the payment is its own ground, read from an anchoring Module or the rail's proof |
+
+So in places 2 to 5 the acts alone do not show the order, and draft 15 does not say what a verifier answers where a later pointer, or a rotation, is held and nothing orders the payment against it. Listed (the report, "Flaws found", 1), nothing written; no "time" and no "clock" is used.
+
+The payment commitment (§6) does not show this order either: it binds the payee, the amount, the invoice and the entry into the rail payment, so that the rail's proof shows what the payment was for; where the payment happened is the rail's. It is carried by the rail and proven by the rail Module's proof (task 6); it is no anchoring, and Money's part needs nothing of the anchoring task to accept it. So Envelopes' commitment sentence, kept "to check" until this part said whether it needs it (E1's fourteen, 5), is not needed by Money.
+
+"Version" (draft 15: five places, one in his quoted warning, which the part does not carry; four in the pointer's rows and rule 1): the pointer's counter of new acts, as Envelopes' part reads its encryption key ("Its "version" is a counter of new acts: nothing is updated (the frame, §1)") and as Identity's part reads the routes act (1 for the first, then the previous version plus one). Written in the `version` row: "a counter of new acts: 1, then the previous version plus one". His: "Nothing is ever updated, it’s new acts." Draft 15 does not say what version 0 or a skipped version is; Identity's routes act calls version 0 invalid. Nothing added; listed.
+
+### 8.10 The scenarios draft 15's companion carried, walked on the part
+
+Ids are letters in brackets; no hash, key or address. [P] is a payee, [Y] a payer, [S] an act of Agreements that makes an invoice due (an assent, or a Statement), [T] Terms, [F] an agreement. The header lines are now the part's M1, M2, M3 and the frame's C1 to C5; the lines draft 15's companion marked "(header to add)" are given: C4 by the route (§3), C5 by `serves`, `answers`, `closes` and `settled by`, M1 from `paid`. A2 (`for`) and A6 (`amount`) are header 2's lines, not yet in the MIR (the report, "What needs a choice").
+
+1. **A pull-rail invoice, settled** (3.1). [P] signs invoice [I], `serves` [S]; [Y] pays on a request rail; [P] brings in receipt [R], `answers` [I]; [P] signs invoice end [E], `settled by` [R]. Rules 7, 3, 5, 6, 9, 13, 15: settled, as shown. Unchanged; [S] is read as "the act of Agreements that makes the invoice due".
+2. **A receipt standing alone** (3.2). [Y] pays a vault entry on a push rail and brings in [R], `text` naming a Text act, no `answers`. Rules 3, 5, 9, 11, 12, 13: **shown**, answering nothing. Unchanged. Had [Y] wished not to be named, [Y] would have read the pointer and paid, bringing nothing in: "The best way to give it without signing: skip MOR, straight to wathever payment rail. Only use MOr to fetch the info for the payment" (the ledger, "A credit shows; an unnamed giving skips MOR", 29 November).
+3. **Closed without a transaction** (3.3). [E] `closes` [I], no `settled by`: rules 14, 15: closed, not settled. Unchanged.
+4. **Parts, as several invoices** (3.4). Three invoices, three receipts, three ends: each settled or not settled whole (rule 15). Unchanged; his: "It really means multiple debts masquerading as one" (the ledger, "Parts of a debt are several debts", 29 November), read in his labels of 30 November.
+5. **A payment below its invoice** (3.5). [R] moved 3,000 against 5,000; [E] names [R]: closed, not settled (rules 14, 15). Unchanged.
+6. **A payout for an agreement** (3.6). [F]'s pointer [PF] and invoice [I1] are made for [F] (`for` at inside key 11); Money shows them, naming [F]; whether they count in [F]'s name is Agreements' (task 20, draft 15's K3). Unchanged but for the task's number and where `for` sits.
+7. **An invoice for a million addressed to someone who agreed to nothing** (3.7). Rules 7, 8: it binds nobody; M3 shows `serves nothing you signed`. His: "I mean someone could adresss me an invoice for 1M USD, I have no reason to pay it if it sits alone" (the ledger, "Invoices and receipts", 30 November). Unchanged.
+8. **An invoice a taker signs for a payee agreement** (3.8). The taker signs [I], `payee` [F]'s root, `for` [F], `serves` [S]: rule 7, not invalid for its signer, shown, naming [F]; M1 shows `agreement` and [F]'s root, and its comparison `the agreement's own pointer`; M3 shows `serves an act you signed` to [Y]. Whether [I] counts in [F]'s name: Agreements', task 20. Unchanged.
+9. **A receipt answering it** (3.9). Settled, as shown, as far as Money's rules reach; shown for [F]'s name (rules 5, 9, 11, 13, 14, 15). Unchanged.
+10. **A stranger's invoice for an agreement** (3.10). As 8, Money cannot tell the stranger from the taker, and answers neither valid nor invalid in [F]'s name; the variants (`payee` an identity, `for` an agreement; `payee` one root, `for` another) are **invalid** by rule 7, on who signed. Unchanged.
+11. **An open invoice after an ending** (3.11). Money's answers do not change when [F] dissolves (rule 4); what [Y] sees before paying is Agreements' and the header's (`dissolved`, header 2). A stated cost of Agreements' making; nothing in the part. Unchanged.
+12. **A refund, paid against an invoice** (3.12). [D], a Statement made for [F], makes 5,000 owed back; [Y] signs invoice [IR], `serves` [D]. Draft 15 read [D] "by act id, as a fingerprint"; the part's widened `serves` names it in its own words: "the act of Agreements that makes this invoice due". The refund route (rule 16) as before. This is the case for which the row was widened ("Ok, widen it").
+
+All twelve still apply; one (12) reads better; none needs a rule the part lacks.
+
+### 8.11 What an end does to a payee pointer and a vault
+
+Reported, as the rules already decide it; nothing written (the answers to I3, item 4; I4's report, "For Money's part").
+
+- **The pointer.** It changes with the signing key (rule 2). After the end, every act bound to the end's rotation or a later one is not valid (Identity, §4.7; everyday check 2), so no new pointer counts: the last one stands, and rule 1 still gives it as the latest.
+- **The vault, the routing and custody declarations.** They change only by a rotation (rule 2), and no rotation after the end counts (Identity, "Which rotation counts", 6): they stand as last declared.
+- **A payment to an ended identity.** Rule 5: the pointer or vault entry counts by rules 1 and 2 as the chain stood for that payment, and the chain no longer changes. A receipt to the last pointer's entry counts, as the rules decide; nothing of Money reads the end. A payer's client implements Identity (the frame, §3) and holds the end beside the pointer; Money gives no rule telling it.
+- **What the ended identity can no longer sign.** No invoice, receipt or invoice end bound after the end counts. So its open invoices stay not settled, unless one made for an agreement is closed for it by another acting for that agreement (rule 14), and receipts of payments to it can be brought in only by their payers (rule 11).
+
+### 8.12 The waiting lines
+
+No line of the frame or the three parts carries the mark "waits on Money": the frame's convention ("a line marked 'waits on' a layer") was used for Envelopes and Development. Read as waiting on Money: every line that cites Money's part or rests on a Money rule, sixteen, each confirmed or corrected in place, or left and listed; nothing else of theirs touched.
+
+*The frame (10).* §2, "a unit" among the specifications → confirmed (Money, §2, **Unit**). §4 `for`, any act but an act of Identity → confirmed (Money, §3 and rule 4). §4 `text`, "Money's acts by `text`, or through the act they serve, answer or close" → confirmed (Money, §3, "The route to a text"). §5, "Of an invoice, **settled** or **not settled**: Money's part says when." → corrected: "(Money, rule 15)" added. §5, the rail's four words, "(Money's part)" twice → corrected: "(Money, §2 and rule 9)" and "(Money, rules 9 and 10)". §5, reader rule 3, "checked as Money's part says" → corrected: "(Money, rules 5, 9 and 11)" added. §6, **Module**, "a rail" → confirmed (Money, §2, **Rail Module**). §6, the table's rows 6, 7, 16 and 17, and "8, 9, 10" → confirmed (Money, §5). §7, "An amount is shown in Money's terms." → corrected: "(Money, §2)" added. §7, "No line", "the payer, or a gift" → confirmed (M1 to M3 carry neither; the M3 row says the invoice's `to` takes no line).
+
+*Identity's part (2).* §2, **Home receipt**, "(The frame's "receipt" is Money's; Identity's is the home receipt, so named here.)" → confirmed. §2, **Declaration**, "The layers' parts and cMIPs' specifications define the kinds" → confirmed: Money defines three, of `MONEY`, their numbers open (Money, §6).
+
+*Text's part (1).* §1, "Every act of Envelopes, Money, Agreements and Development links …" → confirmed (Money, §3).
+
+*Envelopes' part (3).* §5, "Anchoring", "as rails are Modules under the payment cMIP (Money)" → corrected: "(Money, task 6)". §2, **bare bake**, "named by the payment", and rule 23, "(a payment naming the bake, Money)" → **left and listed**: no field of Money's acts names a bake; a receipt can name one only in `refs`, which no part reads beyond "look at this" (Envelopes, rule 20). Rule 23's "paid to the uploader's payee pointer (Money)" → confirmed as rule 2 has it, with DubPay's Mo5 listed (rule 3's routing). §5, task 11's "a commitment an act determines under its specification (to check)" and "Anchoring"'s commitment sentence "(to check: the companion, 7.4)" → **left and listed**: Money's part does not need them (8.9); whether they stay is Envelopes', and dropping them would change what task 11 accepts.
+
+### 8.13 Citations to change
+
+- **Draft 26** (at 3d887056): §2's "Money, draft 15" → Money's part; its "the Terms, or the assent, the invoice serves (Money, rule 13)" → "the act of Agreements that makes the invoice due (Money, rule 13)"; "(Money, rule 4)" and "(Money, rule 11)" (§2, §3.1 **Settlement**, 5.9.1) stand; "Money's value form … (Money, §2)" and "it points to Money's sockets (Money, §2)" (§4.2 `amount`, 5.9.2) → "(Money, §2, **Amount**; §3)" and "(Money, §5)"; K1's row, "where Money settles an obligation by an invoice end" → stands (Money, rules 14 and 15); `for` as Money's own field → the frame's §4 (as E1 listed). The K-letters leave with Agreements' part.
+- **Header 2** (at e60cc942): M1, M2, M3 → Money's part, §3; its "(Money rule n)" → "Money, rule n"; M3's "(draft 26, §4.3)" and "as beside A2 (listed)" → "(Agreements)" and gone; A2's "Money's own field until the MICS gives it as a field common to every layer" → the frame's §4; A6's Money rows and A2's Money rows wait (the report).
+- **The Dubs**: DubLaw N1 (the keys: still open, the part's §6); N3 (rule 16 stands); N4 (no Control socket: gone, as the ledger has it); DubPay Mo1 (the custody declaration: written, §3), Mo2 (the payer's good faith: rule 5's sentence and task 17), Mo3, Mo4 (the refund route: rule 16 as written), Mo5 (rule 2 against rule 3: listed), Mo6 (where the conversion cMIP is named: listed, §6), Mo7 (`refs` and `prev` on Money acts: every act is in Envelopes' shape, §3), Mo8 (rule 11), Mo9 (a rail's fee: nothing in draft 15 or the part); M1 (the encoding: §6), M2 (`for`: the frame's §4); DubWeb 14 (the declarations are named in Money's part, §3), 19 (rule 11's "which payment" is the rail Module's answer).
