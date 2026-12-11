@@ -54,6 +54,9 @@
 | **Debts and credits as acts; the receiver; a Control socket in Money** | Money draft 14 | The ledger, "Invoices and receipts"; "Control is gone…" | Invoices, receipts and invoice ends; the payee pointer; powers in the Terms |
 | **The rule on a theft** | Money draft 14, rule 29 | Gone with draft 15 | A custody cMIP (task 17) and the anchoring task; the loss is the owner's where no anchoring is named |
 | **The split** | Money draft 14 | "The split is no task of Money's" (draft 15) | A split cMIP under the words' task (K1) |
+| **Conversion as a task** (number 7): how a conversion is priced and evidenced | Money drafts 14 and 15; Development's table | "I think conversion is an agreement built above money." | An agreement between whoever converts and whoever uses them, under a cMIP; Money sees only the invoices and receipts it produces. The number 7 is not reused |
+| **Who bears a payment made to a pointer its owner later disowned** | Money draft 15, rule 5, "counts" | "MOR stops at what it can compute. This is a clear “cannot compute” case. Humans have to settle it, and contest could follow if not settled right." | The agreement's cMIP and people; the rail's proof or an anchoring as evidence of the order; a contest |
+| **Who may see receipts; "public views SHOULD aggregate"** | Money draft 15, rule 17's last paragraph | The bare minimum; M1 moved it to the companion | A client's choice; a Dubsar document |
 | **A rule for a rail that splits in two** | Never written | "It’s module business." | A new rail Module for the side that changed; the payee chooses which it accepts |
 
 ## Across layers, and outside the core's texts
