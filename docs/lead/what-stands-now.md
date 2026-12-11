@@ -71,7 +71,7 @@ Not yet under review.
 - **The bare minimum:** only the sockets matter, and all that goes with them in answers and format, with room for what he might have forgotten; how the blocks are used is for Dubsar's documents. (The same entry.)
 - **Six layers by count,** 0 to 5. Identity is the ground, judged alone; the direction holds among the four that stack (Text, Envelopes, Money, Agreements); Development is read by all and judges no other layer's act. ("The frame's first draft: the report block leaves; the ground, the four and the free electron".)
 - **The report block leaves the core;** a cMIP's, on Dubsar's list. "Knot", "pointer", "statement", "root" stay. (The same entry.)
-- **The MIR so far** (PR 571, docs/mir/MIR.md): the frame, and Identity's part at 1895b654 (sha256 f526de7f…), under review.
+- **The MIR so far** (PR 571, docs/mir/MIR.md, at 2cf23c33; sha256 e2951bbc…): the frame, Identity's part and Text's part, under review. Next: Identity's third pass, then Envelopes (`docs/lead/notes/2026-12-11-answers-text-and-ground-for-envelopes.md`).
 - **Six layers,** Identity layer 0, Development the last. **The collective is gone from Identity,** replaced by an agreement as a party. ("Six layers; the collective is gone from Identity".)
 - **Words:** "the delegate" and "delegating", not "agent" or "hand their voice"; a cMIP "checks", "judge" being kept for humans; "mandate", "verdict", "pair", "act type", "the keepers' socket", "relied on, set aside", `anchoring` and "as anchored" stay. ("The core's words: the delegate, delegating, checks".)
 - **No time:** "time" leaves the texts with "clock"; the core keeps three guarantees about the anchoring; what a moment is, is the cMIP's. ("Time is the cMIPs' business".)
