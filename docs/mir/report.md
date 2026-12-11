@@ -154,14 +154,14 @@ Only he can answer, no lean:
 
 ## The check
 
-By script (`check.py`, the scribe's, in the session's scratchpad, not in the repository), 103 tests, 102 pass:
+By script (`check.py`, the scribe's, in the session's scratchpad, not in the repository), 105 tests, 104 pass:
 
 - every rule of draft 15, 1 to 17, written by number: pass;
 - "debt", "credit", "gift", "tip", "Owed", "Ended", "Credit" in the part: 0;
 - "clock", "time", "MICS", "under", "relied", "reliance", "disputed" in the part: 0;
 - no term of the part defined, or bold, before it: pass ("No line" and "The route to a text" are paragraph labels each part repeats, as Envelopes' does);
 - every answer word of the part in the frame's §5 list: pass;
-- every quotation of his, word for word, typos kept, found in the ledger or the principles: 23 of 23;
+- every quotation of his, word for word, typos kept, found in the ledger or the principles: 26 of 26;
 - every quotation in the part traced: one fail, explained: "Money, rule n" is the part's head saying how it cites itself;
 - no key, signing word, address, port, URL, at-sign, 64-hex string, personal name or scenario name; no line ends in a space; no tab: pass;
 - only `docs/mir/` touched; the frame and the three parts keep their 1,280 lines and differ from 0320d26e in 5 lines, each a waiting line: pass; the companion before section 8 unchanged: pass.
