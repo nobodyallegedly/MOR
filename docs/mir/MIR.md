@@ -18,7 +18,7 @@ Once frozen, the core never changes. Nothing in MOR is updated: an act, a specif
 - **One signer.** Every act has exactly one **signer**, an **identity**: the hash of its genesis act, which never changes; its keys sign for it (Identity). Anything that needs two identities is two acts, the second naming the first.
 - **Fingerprint**: the identifier the core gives to fixed bytes: a hash, SHA-256, 32 bytes, tagged in the style of BIP-340 so that hashes of different kinds of object are never confused; every tag the core uses begins with `MOR/`. "Named by fingerprint" means referred to by that identifier and nothing else. An act's own fingerprint is its **act id**, computed from its outside; the signature is not part of it, so a signature never changes which act is meant (waits on Envelopes). An act is named by its act id, never by a place.
 - **How an act is signed.** The signature signs the act id, under a **scheme** Identity names: a founding scheme by its number, or a signature-scheme specification by fingerprint; the key that signs is bound to the signer's identity chain: by the act's `binding` for every act but an act of that chain, whose key the chain act before it commits (Identity). A verifier MUST check that the signature is valid for the key it names, and, for an act that carries `binding`, that it names an act of the signer's identity chain that bound that key and counts (Identity). A verifier that does not implement the scheme MUST NOT treat the act as valid: it answers unchecked (§5; Identity).
-- **How an act is written.** Every act is encoded in deterministic CBOR, in the one shape Envelopes gives (waits on Envelopes). Every map a format defines is closed: a key the format does not list, a required key missing, or a value of another kind than the one written puts the act outside its format, and it is answered **not an act of that layer** (§5); the encoding and its conventions are written once, in Identity's part. Every text field is **canonical text**, one form for every text (waits on Text). Every act names, inside, the **specification** that defines its **type**, by fingerprint, and the type within it (waits on Envelopes). A **specification** (a layer's part, a cMIP, a Module, a unit, a signature scheme) is a Text act, named by its act id; a changed specification is a new specification, with a new name (its fields, and how its text is published: waits on Development).
+- **How an act is written.** Every act is encoded in deterministic CBOR, in the one shape Envelopes gives (waits on Envelopes). Every map a format defines is closed: a key the format does not list, a required key missing, or a value of another kind than the one written puts the act outside its format, and it is answered **not an act of that layer** (§5); the encoding and its conventions are written once, in Identity's part. Every text field is **canonical text**, one form for every text (Text). Every act names, inside, the **specification** that defines its **type**, by fingerprint, and the type within it (waits on Envelopes). A **specification** (a layer's part, a cMIP, a Module, a unit, a signature scheme) is a Text act, named by its act id; a changed specification is a new specification, with a new name (its fields, and how its text is published: waits on Development).
 - **Public and private.** A **public act** carries the key that opens its inside; a **private act**'s key is delivered to chosen recipients only, and a private act counts only once opened (waits on Envelopes).
 - **The signer's line.** Every act other than an act of the signer's identity chain names in `prev` the signer's previous act in its sequence, or none where it starts one, and carries its position and running summary (Identity; waits on Envelopes).
 - **Knot**: an act's naming of another act by fingerprint in one of its fields. What an act names is what it is read against; knots are read in fields, never in an act's content. An act that names another, directly or through acts that name it, came after it; between two acts of which neither so names the other, no order is shown from the acts alone.
@@ -42,7 +42,7 @@ Development is read by every layer, and gives no verdict on another layer's act:
 
 **`for`.** Any act but an act of Identity MAY carry `for`: the **root** of the agreement it is made for. An **agreement** is what Agreements' part defines: one **Terms** act, the act that states what is agreed, and the acts made within it; its root is the act id of its Terms act. Only agreements are acted for: `for` names an agreement, never a person. No one acts in a person's name: a person's acts are signed by that person's own keys, whatever any Terms say; what looks like acting for a person is an agreement of its own, a **mandate**, built by its cMIP. An act that carries `for` is read as made in that agreement's name; the power by which it does is read from that agreement's own Terms, and from no other act; whether it counts is Agreements' answer, **valid** or **not valid**, naming the cMIP or the Terms it was checked under (§5); the layer the act is of answers **shown**, naming the agreement (§3). In every layer, an act with no `for` is made in its signer's own name only, and MUST NOT later be counted as made for anyone (to check: the MOR lead's reading). An act of Identity never carries `for` (Identity).
 
-**`text`: the link to a Text act.** A **Text act** is an act of Text whose payload is canonical text that any client can show (waits on Text). Every act of Envelopes, Money, Agreements and Development MUST have a way to find its **text**, a Text act: directly, by a field naming it by act id, or through an act it names whose own route reaches one. In his words: "The link is compulsory, how it is delivered, directly or indirectly may vary". Acts of Identity, which are universal on the protocol, and acts of Text, which are text, need none (to check). The field by which each act type reaches its text is that layer's part: Money's acts by `text`, or through the act they serve, answer or close; Agreements' Terms by `body`, its Statements through `terms`; Envelopes' and Development's acts by a field their parts add. An act whose route reaches no text is **not valid**, by the rule its part gives the route; where the route runs through an act the verifier does not hold, the answer is **unchecked** (§5).
+**`text`: the link to a Text act.** A **Text act** is an act of Text, type 0, whose payload carries one canonical text, which any client can show (Text). Every act of Envelopes, Money, Agreements and Development MUST have a way to find its **text**, a Text act: directly, by a field naming it by act id, or through an act it names whose own route reaches one. In his words: "The link is compulsory, how it is delivered, directly or indirectly may vary". Acts of Identity, which are universal on the protocol, and acts of Text, which are text, need none (to check). The field by which each act type reaches its text is that layer's part: Money's acts by `text`, or through the act they serve, answer or close; Agreements' Terms by `body`, its Statements through `terms`; Envelopes' and Development's acts by a field their parts add. An act whose route reaches no text is **not valid**, by the rule its part gives the route; where the route runs through an act the verifier does not hold, the answer is **unchecked** (§5).
 
 ## 5. The answers
 
@@ -58,7 +58,7 @@ A verifier answers questions; it does not decide disputes. Every answer of the c
 - Of an agreement, **dissolved** or **not dissolved**; of an obligation under one, **met** or **not met**: Agreements' part says when. Of an invoice, **settled** or **not settled**: Money's part says when.
 - **Qualifiers.** **As shown**: as far as the acts this verifier holds show, naming what the answer rests on, and, where Terms name keepers (relays in a role Agreements' part gives, §7), how many of them and which. **As anchored**: given against the anchoring (task 11, §6) the Terms name, and **per anchoring**, with another anchoring named: Agreements' part says when. **Relied on, set aside**: Agreements' part says when.
 - **The rail's four words.** A **rail** is a payment system outside MOR, used through a rail Module whose rule checks the rail's proof (Money's part). A rail Module's rule answers a proof **valid**, **invalid**, **pending** or **unknown**, with that Module's fingerprint and the trusted party it rests on (Money's part). They are the Module's words about the proof, kept apart from the core's; what the core answers of the receipt that carries the proof is given in the core's words above.
-- The words Text, Envelopes and Development use today for the same answers (unknown, pending, void, disputed, scoped) are not in this list; each of those parts gives its answers in this list's words (waits on Text, Envelopes and Development). Identity's part gives its answers in this list's words.
+- The words Envelopes and Development use today for the same answers (unknown, pending, void, disputed, scoped) are not in this list; each of those parts gives its answers in this list's words (waits on Envelopes and Development). Identity's and Text's parts give their answers in this list's words.
 
 **How any reader answers.** These rules hold for every layer.
 
@@ -83,7 +83,7 @@ A verifier answers questions; it does not decide disputes. Every answer of the c
 | 1 | Identity | Identity proofs and credentials |
 | 2 | Identity | Naming |
 | 3 | Identity | Outside link proofs |
-| 4 | Text | Text format (waits on Text) |
+| 4 | Text | Text format |
 | 5 | Envelopes | Media interpretation (waits on Envelopes) |
 | 6 | Money | Payment |
 | 7 | Money | Conversion |
@@ -818,3 +818,116 @@ The values these rules depend on and this part does not fix.
 - **A shorter proof that an act lies within a kept ancestry** than rebuilding the line (the running summary's peaks and a path): not in this draft; a verifier that cannot rebuild a kept line answers unchecked, never not valid; such a proof can follow without changing any act.
 - **How a home is queried**: the requests and answers for an identity's chain, its home receipts, routes, names, public links, log summaries and proofs: transport's, which is not specified (the frame, §7; Development's part). The core fixes only what a verifier checks of what it is handed: the acts, and the proofs in the encoding §3 gives.
 - **Length bounds**: none beyond the formats'; homes and relays set their own.
+
+## Text
+
+*Layer 1. Text's part, first draft: the scribe's session T1, 11 December 2026, written from Text's draft 11 (`spec/MIR-text-draft-11.md`, which stays the record) by three moves and no fourth: what served only what is gone is removed; the reasoning, every example and the scenarios are in `MIR-companion.md`; the rest is said once, in the frame's words. What Text's rules decide is draft 11's. A line marked "to check" rests on this pass's reading, as the report says. In this part a bare § names one of its own sections; the frame's are written "the frame, §n", Identity's "Identity, §n". Rules keep draft 11's numbers, so that what the other parts cite stays; rule 14 stands beside the act it describes, as in draft 11. The other parts cite them as "Text, rule n".*
+
+### 1. Purpose
+
+Text is the only native media of MOR, because the protocol itself speaks in text: the words of Terms, names, messages. This part defines two things: canonical text (the frame, §2), the one form every piece of text takes inside any act, so that the same words always give the same bytes, and therefore the same hash; and the Text act (the frame, §4), a plain message every client can read: whatever cMIPs two clients use, their users can always exchange text. It hands one task to cMIPs, the text format (task 4, §5).
+
+Text reads Identity for signers, for the encoding and for the conventions of every format (Identity, §3), and Envelopes for the shape of an act (waits on Envelopes). Every client implements Text (the frame, §3). A Text act is judged by this part's rules and by Identity's (the frame, §3); no rule here needs an act of a layer above. Every act of Envelopes, Money, Agreements and Development links to a Text act, directly or indirectly (the frame, §4); a Text act itself finds no text and carries no header line (the frame, §4 and §7). A Text act MAY carry `for` (the frame, §4): Text reads nothing in it, and answers shown, naming the agreement (the frame, §3).
+
+### 2. Definitions
+
+A word in bold is defined where it first appears, here, in the frame or in Identity's part; no word either defines is defined again.
+
+- **Text field**: every CBOR text string anywhere in an act: on its outside, in its inside, in its payload, as a map key, inside an array or a tag, whatever specification defines the field, and whether or not the verifier implements it. Every text field of every act, of every part and of every cMIP, is canonical text (rule 1).
+- Canonical text is a text string that meets rules 7 to 12 (§4.1).
+- **Text format**: a cMIP in the one socket of a Text act (task 4), which gives a text extra meaning when displayed, such as emphasis or links. The text stays readable as plain text without it.
+- **Pinned Unicode version**: the version of the Unicode Standard whose tables every verifier uses for the normalization check: Unicode 17.0.
+- **Bidirectional controls**: the characters U+202A to U+202E and U+2066 to U+2069, which change the visual order of text without changing its bytes.
+
+**The answers.** Text answers in the frame's words and no other (the frame, §5). Of what each is said here:
+
+- **Invalid**: an act with a text field that is not canonical (rule 1), whatever else in it the verifier cannot read; a Text act carrying `acks` or `objects` (rule 14). The act itself shows each: no act the verifier does not hold could make it count.
+- **Not a Text act**: bytes claiming a type under `TEXT` that fall outside the format of §3: a type this part does not define, or a payload not in its form.
+- **Valid**: a Text act in its format, carrying what rule 14 says and no more, whose every text field is canonical (rule 1), and which passes Identity's checks on every act and its everyday checks (Identity, §4.2).
+- **Unchecked**: nothing of this part's own: no rule here needs a cMIP or an act the verifier might lack, and a text format the verifier does not implement is lacking for no rule (rule 4). A Text act is unchecked where Identity makes it so: the act its binding names, or its signer's chain, not held, or a scheme the verifier does not implement (Identity, §4.2; the frame, §2). Draft 11 called this "unknown".
+- **Shown**: of a Text act that carries `for`, naming the agreement (the frame, §3 and §4).
+- **Fork**: none of this part's: a Text act belongs to no chain this part defines (rule 14). Two Text acts naming one `prev` are two acts of a sequence (Identity, §2; waits on Envelopes).
+
+### 3. The data each act carries
+
+Encoding, formats, hashes, "Written for people" and the envelope are written once, in Identity's part (Identity, §3; the frame, §2); this part uses no tag of its own. Every act of Text names, inside, the specification that defines its type (the frame, §2), written here `TEXT`: how this document, or this part of it, is named once it is a Text act is the frame's §9 (Development's part).
+
+#### Types defined by Text
+
+| Type | Name | Signed by | Adds to |
+| --- | --- | --- | --- |
+| 0 | Text act | signing key | a sequence |
+
+On a list of acts a Text act is written `Text, Text act` (the frame, §7, C3); it carries no header line (the frame, §7).
+
+#### Text act (type 0)
+
+A Text act is an everyday act of its signer (Identity, §2), public or private as any act is (the frame, §2).
+
+```cddl
+text-payload = {
+  0 => tstr,        ; the text, canonical
+  ? 1 => hash       ; the text format: the cMIP that gives the text extra meaning (task 4)
+}
+```
+
+The payload is decoded strictly: a closed map, field 0 a text string, field 1, if present, a 32-byte hash, and no other field (Identity, §3, "Formats"). Bytes whose payload is not in this form, or whose type under `TEXT` is not 0, are **not a Text act** (the frame, §2 and §5); every client implements Text, so every client answers so.
+
+**Rule 14. What a Text act carries.** Besides what every act carries (waits on Envelopes), a Text act carries, on its outside, `signer`, `binding`, its content key if it is public, and `to` where it is addressed or answers someone; inside, `spec` (`TEXT`), `type` 0, the fields of the signer's line (`prev`, its position and its running summary: the frame, §2), the payload above, and optionally `refs` (the acts or web resources it responds to or mentions) and `hint`; and `for`, as any act of the four layers MAY carry it (the frame, §4). A Text act carrying `acks` is **invalid**. A Text act carrying `objects` is **invalid**: a Text act belongs to no chain but its signer's sequence.
+
+### 4. The validity rules
+
+#### 4.1 Canonical text
+
+**Rule 1. Every text field is canonical.** Every text field of every act MUST be canonical text. An act with a text field that is not canonical is **invalid**. For a private act, only those who hold its key can check this, and they MUST before relying on it. This holds whatever else in the act the verifier cannot read: an act of a specification the verifier does not implement, carrying a text field that is not canonical, is invalid, not unchecked (the frame, §5: the act itself shows it).
+
+**The six rules.** A canonical text is a sequence of Unicode characters, encoded as a CBOR text string, that meets all of rules 7 to 12.
+
+**Rule 7. UTF-8.** It is valid UTF-8. The character U+FEFF (byte order mark, zero-width no-break space) never appears, anywhere in the text.
+
+**Rule 8. One line break.** Lines are separated by LF (U+000A) only. CR (U+000D), and the line and paragraph separators U+2028 and U+2029, never appear.
+
+**Rule 9. No control characters.** No control characters other than LF: nothing from U+0000 to U+001F except U+000A, nothing from U+007F to U+009F. This excludes TAB.
+
+**Rule 10. No trailing spaces or line break.** No line ends with a space character, the text does not end with one, and the text does not end with LF. The **space characters** are: U+0020, U+00A0, U+1680, U+2000 to U+200A, U+202F, U+205F, U+3000. The list is fixed, so it cannot change with Unicode.
+
+**Rule 11. No noncharacters.** None of the 66 code points Unicode reserves for internal use, its **noncharacters**: U+FDD0 to U+FDEF, and the last two code points of every plane (U+FFFE, U+FFFF, U+1FFFE, U+1FFFF, and so on up to U+10FFFE, U+10FFFF).
+
+**Rule 12. NFC.** The text is in Normalization Form C, checked with the tables of the pinned Unicode version. A character not yet assigned in that version is left as it is.
+
+The empty string is canonical text. Bidirectional controls are canonical text: the protection against their misuse is in display (rule 6), not in validity.
+
+**Rule 13. Exactly, with the pinned tables.** A verifier MUST check rules 7 to 11 exactly, and rule 12 with the tables of the pinned Unicode version, never with whatever version its system happens to have. Where a text breaks more than one of rules 7 to 12, a verifier that names the rule broken names the lowest-numbered of them; the answer, invalid, is the same whichever is named.
+
+The words' header is lines of a text's own canonical text (the frame, §7); the least form's "no tab, no space at the end of a line" is rules 9 and 10.
+
+#### 4.2 The Text act
+
+**Rule 3. Plain text, always.** A client MUST be able to display any valid Text act as plain text, whatever its text format.
+
+**Rule 4. A text format the client lacks still shows its text.** A client that does not implement the text format a Text act names MUST still display its text as plain text. A text format the verifier does not implement is lacking for no rule of this part, so it makes nothing unchecked (the frame, §5, rule 4): the text itself is always understood.
+
+#### 4.3 What a client does
+
+**Rule 2. The client normalizes for the user.** A client composing text SHOULD normalize it for the user: convert line breaks to LF, apply NFC, remove trailing spaces and a final line break, remove U+FEFF, replace each TAB with spaces, and remove other control characters and noncharacters, telling the user when it removed something visible, so users never see a rejection for invisible reasons.
+
+**Rule 5. Warnings, not rules.** A client SHOULD warn about lookalike characters (letters from different scripts that look the same) and about invisible characters that can make text display differently from its bytes: the zero-width space (U+200B), the bidirectional marks (U+061C, U+200E, U+200F) and the format characters: every character of the pinned Unicode version whose general category is Cf (format) or whose property is Bidi_Control or Default_Ignorable_Code_Point. These are client warnings, not validity rules: text in every script, mixed as people need, stays valid. The zero-width joiner (U+200D) and non-joiner (U+200C) are needed by emoji sequences and several scripts, and are never warned about for their presence alone.
+
+**Rule 6. What you sign is what you saw.** *Client conformance.* Before any act is signed, a client MUST be able to show all of its text as plain text, character for character, and SHOULD show it that way by default for Terms and the acts made within an agreement (Agreements; to check: the report). Before signing Terms (Agreements), a client MUST show every bidirectional control visibly, as an escape, in that plain-text view, so that no clause can display in an order different from its bytes. What you sign is what you saw. No verifier can check it (the frame, §3).
+
+### 5. The task handed to cMIPs
+
+Text's task is 4 of the one numbering (the frame, §6): the field of a Text act that names a cMIP by fingerprint, its payload's field 1.
+
+| # | Task | Its one question | Accepts | Produces | Whom it makes you trust |
+| --- | --- | --- | --- | --- | --- |
+| 4 | Text format | How is this text displayed? | a canonical text | a rendering for display, within the bound below | the text format named, for how the text looks and for nothing it says: the plain text is always available (rules 3 and 4) |
+
+**What a text format may and may not hide.** A text format must accept every canonical text. It may change how text looks, but it may hide only its own markup: the characters its specification declares as markup, in the positions it declares them, and nothing else; and whatever its declaration says, it never hides a letter, a digit or a combining mark (general categories L, N and M), a currency sign (Sc), a mathematical sign (Sm) next to a digit, the percent, per-mille and per-ten-thousand signs (U+0025, U+066A, U+FE6A, U+FF05, U+2030, U+0609, U+2031), a character between two digits, a plus or minus sign (U+002B, U+002D, U+2212, and the dash-like minus signs U+2010, U+2011, U+2012, U+2013, U+2796, U+FE63, U+FF0D) directly before a digit or a currency sign or directly after a digit, any run of hidden characters between two digits (a line break that ends a block excepted, since a new block is shown, not hidden), emphasis or code markup between two digits, a full stop or comma directly before a digit, a bracket directly around an amount, a space or apostrophe between two letters, or a question or exclamation mark: these are the **floor**, what no declaration can make hideable. A text format's declaration says which of its hidden characters end a block; where the floor forbids hiding a markup character, the text format shows it as text rather than refusing the document; it must never add text that is not in the bytes. It shows the characters it does not hide in the order of the bytes, and it never makes one of them invisible or unreadable by styling: no colour, size or position hides one. Plain display is always the fallback, and before signing, the plain text is always available (rule 6). *Client conformance:* a client implementing a text format checks its rendering against this bound; no verifier can.
+
+### 6. Open technical parameters
+
+The values these rules depend on and this part does not fix.
+
+- **The specification an act of Text names** (`TEXT`, §3): whether it is this part's fingerprint or the whole document's: the frame's §9, Development's part.
+- **Length bounds**: none beyond the format's; relays set their own.
