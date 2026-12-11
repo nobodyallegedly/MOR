@@ -1,171 +1,176 @@
-# The MIR, Text's part: report of session T1
+# The MIR, Identity's part: report of session I3
 
-*The scribe's, 11 December 2026, for Nobody, allegedly, and the MOR lead. Nothing in it is a decision. Branch `claude/amazing-goldberg-6xxlz5`, pull request 571, from e92c7ab7 (I2's last commit). I2's report is in this file's history at e92c7ab7, I1's at 1895b654. One session on Fable 5.1: Text's part, first draft, written from Text's draft 11 (`spec/MIR-text-draft-11.md` on main, the record, read whole and not edited) by the lead's three moves and no fourth (`docs/lead/notes/2026-12-11-ground-for-text.md`, the lead's, to check); then one stranger, a fresh Opus 5.5 given the MIR alone. Identity's part is not touched; the frame is touched only at its four lines that waited on Text. Nothing of Identity's third pass (I3) is written.*
+*The scribe's, 11 December 2026, for Nobody, allegedly, and the MOR lead. Nothing in it is a decision. Branch `claude/amazing-goldberg-6xxlz5`, pull request 571, from 2cf23c33 (T1's last commit). T1's report is in this file's history at 2cf23c33, I2's at e92c7ab7, I1's at 1895b654. One pass on Opus 5.5, Identity's third, writing three of his decisions of 11 December and the MOR lead's answers to I2 (`docs/lead/notes/2026-12-11-answers-identity-and-client-audit.md`, "I2's five … and what Identity's third pass (I3) places", every line the lead's, to check, but where it quotes him). Text's part is not touched; the frame only at §1 (the mark), §5 and §8.*
+
+The wish, quoted: "We’re working towards a final draft." (the ledger, "Current wish", 10 December).
 
 ## In plain words
 
-Text is the layer every other layer links to: one act type any client can read, canonical text with its six rules, plain text always, and one socket, the text format. Draft 11 held that in 175 lines, with two pointers in `objects`, a list in rule 6 and a stated cost that served the grant, the collective and the clone, now gone. The part is written from draft 11 by three moves: what served only what is gone is removed, each with his line; the reasoning, the plain summary, the scenarios and the examples are in the companion or the record; the rest is said once, in the frame's words. What Text's rules decide does not change: every text field of every act is canonical text, checked exactly with the pinned tables; the Text act, type 0, carries its text and, optionally, a text format, and no `acks` and no `objects`; a client shows plain text always, and warns rather than rules; what you sign is what you saw, as client conformance; the text format may hide only its own markup and never the floor. Draft 11's one old answer word, "unknown", is given as the frame's unchecked, with its reason; its "invalid" for bytes outside the format is given as the frame's "not a Text act". Nothing was stopped at. One flaw is named: rule 6 protects the text of the act being signed, and the words of Terms are now a Text act signed before the Terms. The part is 2,500 words against draft 11's 3,591.
+Three of his decisions reach Identity's part, and this pass writes them. **Reliance leaves Identity.** An act its signer's rotation left out or disowned is now simply not valid, naming rule 34 and the rotation; whether another party's reliance makes it **disputed** is Agreements' question, and "disputed" joins the frame's closed list of answers, said by Agreements alone. With reliance goes the **witness act** (type 15, rules 10 and 11), whose purpose was reliance. **Succession retires**: an identity does not become someone else's. What stays is one declaration, the **transfer** (the lead's name, to check): by the chain key, in the declarations slot, it says that this identity continues on another protocol, as an identifier there; the latest stands, a null ends it, it is confirmed as that protocol's link cMIP says, and it ends nothing and gives no authority. And the sentence on the two keys is marked **included commentary**, the frame saying once what the mark means, in his words: "Commentary aimed at ensuring the core is used properly." With them, I2's five as the lead answered them: rule 32 tightened (the chain key has no place in a client), the head's "to check" sentence dropped. Nothing was stopped at. The part is 636 lines and 12,911 words, against 659 and 13,751.
 
-## What was removed
+## What I3 changed
 
-Each with his line, counted in draft 11 as whole words (the companion, 6.2):
+One row per item of the prompt; the companion's 5.11 gives each with its decision and source. Sizes by `wc -l` and `wc -w`: `MIR.md` 933 lines, 21,760 words → 913, 21,001; Identity's part 659, 13,751 → 636, 12,911; the frame 164, 5,513 → 167, 5,594 (to the line `## Identity`); Text's part unchanged; the companion 592, 19,544 → 632, 21,726.
 
-| Removed | His line | Count in draft 11 |
+| Item | Written, listed or stopped | Where |
 | --- | --- | --- |
-| The grant and the grant key: rule 14's first case (`[grantor, grant]`), "grants" in the Purpose, "and grants" and "a grant" in rule 6, the reasoning's first pointer, the scenario on a grant key | "Agreed. Grants can be built with safer mechanics elsewhere" ("No one acts in a person's name", 2 December) | "grant" 17, "scoped" 1 |
-| The collective and a collective's decision: rule 14's second case (`[collective, decision]`) and its client-conformance sentence, the paragraph on a verifier without Agreements, the reasoning's second pointer and "a collective's log", the scenario on a text for a collective | "That is gone. It was replaced by the concept of agreement as a party" ("Six layers; the collective is gone from Identity", 10 December) | "collective" 18, "decision" 14 |
-| The clone and versions of an agreement: "or a clone" in rule 6; "each version" in the chained-texts paragraph | "Nothing is ever updated, it’s new acts." (the principles); "Guarding its end, and forcing the creation of knots used to order stuff" ("No versions", 28 November); "I laughed… because to me it still always the same question." ("The clone is the new agreement", 27 November) | "clone" 2, "version" (of an agreement or a text) 1 |
-| The two pointers in `objects` (the paragraph after rule 14) | the lines above | 1 paragraph |
-| Rule 6's two lists: "agreements, terms and grants"; "terms, a grant or a clone" | the lines above; written "Terms and the acts made within an agreement" and "Terms" (question 1) | 2 lists |
-| The stated cost beside the collective's case | gone with it | 1 |
-| "Time": the four are "most of the time", in the mark's gloss, the plan, Part one's title and its plain summary | "Yes, the core documents should only state the bare minimum." ("Time is the cMIPs' business", 10 December) | "time" 4, "clock" 0; none was a rule |
-| "MICS" | "One document, the MIR" (9 December) | 1 |
+| a1, rule 32 tightened | written | rule 32: "A client keeps the signing key, and a separate key Module the chain key, which has no place in a client. They SHOULD come from separate seeds, on separate devices where possible, and both seeds SHOULD be backed up." |
+| a2, "unless relied on" out | written | as c |
+| a3, the stranger's five stay | written (nothing to change) | |
+| a4, the head's "to check" sentence | written | dropped; "third draft", "I1, I2 and I3"; "save where his decisions of 11 December change it (the companion, 5.11)" |
+| a5, "taken" stays | written (nothing to change) | |
+| b, included commentary | written | the frame's §1, one paragraph; §2's chain key; the frame's §8 |
+| c, rule 34 without reliance | written | rule 34; §2's "Not valid"; §2's "Valid by reliance" out; rule 36 out; everyday check 2; "Which value counts"; home receipt checks 5 and 6; the evidence paragraph (kept); "Every verifier gives the same answer"; objection check 1; log summaries 3 |
+| d, the witness act out | written | type 15, its format and section; rules 10, 11; §2; §4.3's title; the everyday checks' range; the link confirmation's succession paragraph; §1's "for acknowledgements"; the other lines that named it, listed below |
+| e, succession out, the transfer | written | rules 37 to 39 and the confirmation out; §4.7 "Transfer"; §2's **Transfer**; the rotation's field 9; the objects table's row; "Which value counts" 2; `successor` → `protocol-id`; task 2's citation |
+| f, the slot's sentence widened | written | §2's **Declaration**, rule 31, the genesis format's comment |
+| g, the frame's §5 | written | "**Disputed**" added; the last bullet corrected for "disputed" only |
+| h, items 7 and 8 | listed | "For Agreements' part", "For Development's part" below |
 
-By count: 7 things removed on his lines (the grant, the collective, the clone and versions, the two pointers, rule 6's lists, the stated cost, "MICS"), and "time" 4 times read and left to the record. Nothing was found to rest on any of them.
+Written 12, listed 2 (7 and 8, with the `acks` line for Envelopes), stopped 0.
 
-## What was taken out, and where
+**The other lines that named the witness act** (item d), with whether anything is left to say: home receipt check 6 (a home receipt "another identity acknowledged"): nothing left, since a home receipt its operator's rotation left out is not valid by check 5, and check 6 existed only for the acknowledged one: out. §1's "It reads Envelopes … for acknowledgements": nothing left: out. The envelope's `acks` (§3, "The envelope", twice: among the inside's fields, and not read on an identity-chain act): Envelopes' shape, which Identity describes and does not define; nothing of Identity reads it now; left for Envelopes' part (below).
 
-To the companion (6.3) or the record: "How to read this MIR" and the four-part plan; "Words used" as a glossary (each word now defined in bold where first used); Part one's plain summary; the locking sentences (Envelopes'); the chained-texts paragraph (a statement of what is a cMIP's, not a rule); every italic reason beside a rule; the ten reasoning bullets and the Tasks' reasoning on the floor; "Parameters" (the pinned version to §2, length bounds to §6, language tags to the companion); the freeze scenarios, walked in 6.9; "Dependencies" into §1.
+## What left, and on which line of his
 
-## What was kept because something rests on it
+Counted as whole words, case ignored: draft 16 / the part at 2cf23c33 / now.
 
-- **Rule 14's number and the closed Text act**: draft 26 (5.2.2, 5.2.6, §2) and Money 15 (four times) cite "Text, rule 14"; DubLaw T1 and DubPay T1 rest on it. Kept as rule 14, beside the act, as draft 11 has it, without its two exceptions.
-- **`to`, `refs`, `hint`** in rule 14: draft 11's list; DubWeb 18 asks whether `refs` stays: it does (waits on Envelopes for the shapes).
-- **`for` on a Text act**: the frame's §4 and draft 26's `powers` (a power's sort may name another layer's act type) rest on it; nothing in draft 11 stands against it. Confirmed for Text: written in §1 and rule 14; Text answers shown, naming the agreement.
-- **The text format's bound**: Development draft 12's table cites "Text's floor"; the frame's table names task 4. Kept whole.
-- **Rule 6 as client conformance**: the header rests on it (header 2; the audit's T6).
-- **Rules 9 and 10**: the frame's §7 least form rests on them ("no tab, no space at the end of a line"); the part says so after rule 13.
-- **Rule 1's "whatever else in the act the verifier cannot read"**: the frame's invalid says it; kept, Envelopes rule 30 no longer cited.
+- **Reliance** (rule 34's acknowledgement clause, "valid by reliance", rule 36 and what existed only for them): "relied" 14 / 6 / 0, "reliance" 4 / 8 / 0, "acknowledg…" 28 / 17 / 0, "disputed" 18 / 1 / 0. His: "But, we cannot do without the disown and rely. So, maybe narrowing where rely can be used is the answer."; "Agreed. It”s the only layer that needs it."; "So, the dispute is the agreement and all that follows" (the ledger, "Disowning stays in Identity; relying moves to Agreements", 11 December).
+- **The witness act** (type 15, rules 10 and 11): "witness" 22 / 15 / 0. His "Feels right, yes" to the split that takes it out (the ledger, ""Disputed" joins the answers; succession retires from Identity; leaving for another protocol is a transfer", 11 December).
+- **Succession** (rules 37 to 39, the confirmation, field 9, the word): "succession" 40 / 24 / 0, "successor" 21 / 12 / 0. His: "I think the way we had it was wrong… an entire identity should not become someone else’s." and "To me exit from MOR1 into MOR2 is not succession, it’s identity (and more) transfer to a new protocol" (the same entry).
 
-## The frame's four
+## Rules that read a removed rule
 
-Each line of the frame that waited on Text, in the frame's text (the frame otherwise untouched: 163 lines before and after, changed on four lines only):
+In Identity's part, each located, and what it reads now:
 
-1. **§2, canonical text**: confirmed. "(waits on Text)" → "(Text)".
-2. **§4, the Text act**: corrected. "an act of Text whose payload is canonical text that any client can show" → "an act of Text, type 0, whose payload carries one canonical text, which any client can show (Text)": the payload is a closed map carrying the text in field 0 and, optionally, its text format in field 1.
-3. **§6, task 4**: confirmed. "Text format (waits on Text)" → "Text format".
-4. **§5, the last bullet**: Text's words given. "The words Text, Envelopes and Development use today … (waits on Text, Envelopes and Development). Identity's part gives its answers in this list's words." → "The words Envelopes and Development use today … (waits on Envelopes and Development). Identity's and Text's parts give their answers in this list's words." I3 corrects this same line again for "disputed" (the answers to I2, 6); this pass touched only Text's marker.
+- **Everyday check 2** read rule 34's reliance for an act bound to an abandoned rotation: now "judged as rule 34 judges an act outside a rotation's kept ancestry: not valid".
+- **"A fork of the identity chain"** (§4.5) reads everyday check 2 "as rule 34 does": unchanged words; it now reads not valid, naming rule 34.
+- **"Which value counts"** read rule 34's reliance and §4.7's succession: its first sentence and its item 2 out; the transfer is a declaration, chosen by its item 1; items renumbered 2 to 4.
+- **Task 2** cited "Which value counts", 4: now 3.
+- **Home receipt check 5** named its counted home receipt "valid by reliance (rule 34)": now "stays **valid**, every answer naming this check"; what it decides (the receipt keeps counting, valid) is unchanged.
+- **Home receipt check 6** read rule 34's acknowledgement: out (above).
+- **"Evidence counts only while its signer's chain keeps it"** read reliance in its list and its last sentence: both out; the paragraph stays, for the evidence Identity's own rules read.
+- **Objection check 1** and **log summaries 3** read "acknowledged or not": the phrase out.
+- **"Every verifier gives the same answer"** listed acknowledgements among what verifiers hold: out.
+- **The link confirmation** (type 7) confirmed a succession, and the objects table had its row: both out; type 7 confirms claims only.
+- **The link claim's field 0** read the shape `successor`: now `protocol-id`, the same shape.
+- **Rule 31** and **§2's Declaration**: the kinds now "the layers' parts and cMIPs' specifications" define; the transfer is a kind Identity defines.
 
-Not one of the four, untouched: §4's "(to check)" on Identity's and Text's acts needing no text link; the part confirms Text's half (§1).
+In the other texts, listed for their parts, not written: Agreements' draft 26 §2 (the witness act, rule 10; rule 34's "kept because another relied on them"), §3.6 ("It is not Identity's "disputed" (Identity, rule 34)"); its 5.2.5 reads rule 34's disowning only, and still holds. Development's draft 12, its rule on a bake its creator's rotation disowned ("a bake relied on stays shown as disputed (Identity rule 34)") and its scenario; its rule 27 (succession). Envelopes' draft 12, its rule on which acts carry `acks` and its scenario of a witness act keeping a post disputed. Text's part, rule 14 and §2's "Invalid" (a Text act carrying `acks`). Money's draft 15 reads none.
 
-## Draft 11's answer words
+## Stated costs and the mark
 
-Each with the list's word, or the stop (the companion, 6.6):
+For the closing pass, listed, not changed. The scribe's reading of which sentences state a cost or a limit no verifier checks; marked or not:
 
-| Draft 11 | In the part | Stop? |
-| --- | --- | --- |
-| valid | **valid** | no |
-| invalid, where the act shows it (a non-canonical text field; `acks`; `objects`) | **invalid** | no |
-| invalid, for a payload outside the format or a type Text does not define | **not a Text act** (the frame, §2 and §5; F1's eight, 2) | no |
-| unknown (the signer's chain not held; the chain, decision or grant named not held; a Text-only verifier before one object) | **unchecked**, Identity's, with its reason; the rest gone with the cases | no |
-| "not unknown" (rule 1) | "not unchecked" | no |
-| "does not make an act unknown" (rule 4) | "makes nothing unchecked" (the frame, §5, rule 4); "the only case" not written (question 4) | no |
-| backed, not backed, unknown; nobody's; "counting for nothing in Agreements" | not written | gone with the grant and the collective |
-| a fork, of another MIR's chain | **fork**: none of this part's | no |
+- **The frame**: §3's "Such a rule holds only in a client that is not taken; the bytes cannot tell." (not marked); §7's "No verifier can check this: what a client showed a person leaves no act. The check protects the reader … sees nothing." (not marked); §8's warning (marked).
+- **Identity's part**: §2's two-keys sentence (marked); rule 3, a single home's security (not marked); rule 13, the inbox window after a theft (not marked); rule 17's second bullet, a link never decides anything binding (not marked); rule 20's "No verifier can check … completeness and freshness are the market's" (not marked); rule 24's "can mean losing the identity" (not marked); rule 29's "'Each allowed once' no verifier can check" and "A refusal by the homes that count stays unprovable from bytes" (not marked); rule 51's "An operator who has lost the chain key cannot close gracefully" (not marked); "Inclusion proofs travel"'s "left to the homes and the market" (not marked).
+- **Text's part**: rule 1's "For a private act, only those who hold its key can check this" (not marked); rule 5's "These are client warnings, not validity rules" (not marked); rule 6's "No verifier can check it" (not marked); §5's "no verifier can" (not marked).
 
-Stopped: 0.
+## For him to read
 
-## Citations to change
+**The two-keys sentence**, as it now stands after **Chain key** in §2:
 
-- **Draft 26** (3d887056): §2's "Text, draft 11" → Text's part; "(Text, rule 14)" in 5.2.2 and 5.2.6 stands; 5.2.2's and 5.2.6's "A Text act invalid under Text's own grammar rules is no Text act here" meets two words now, **invalid** and **not a Text act**: at Agreements' part the sentence says which, or both. 3 citations.
-- **Money 15** (6fda2ee4): "Text, draft 11" → Text's part; "(Text rule 14)" four times stands; "a text act like any other" stands. 1 to change, 5 standing.
-- **The Dubs**: DubWeb 18's kind `Text, text` → `Text, Text act`. 1.
+> *Included commentary.* Two keys, so that they can be kept separately, for safety: the chain key is single use, and has no place in a client.
 
-## Citations before I3
+From his two lines ("When we introduce the two keys, we need to make it clear that we came up with two keys SO they could be kept SEPARATELY for safety reasons." and "The chain key signature is single use, storing it in a client makes no sense."), made shorter as he asked ("I think we can make it a bit more elegant"); "has no place in a client" is the lead's wording of his last clause.
 
-The part cites Identity's §2 (everyday act, sequence), §3 (encoding, formats, "Written for people", the envelope), §4.2 (the checks on every act, the everyday checks) and §4.6 (what a rotation keeps, for two acts naming one `prev`). None of these is a line I3 changes (the witness act, rule 34's reliance, succession): 0 citations before I3. One line of the frame this pass touched, §5's last bullet, is one I3 corrects again (above). Rule 1's "before relying on it" is draft 11's plain word, not rule 34's reliance (question 6).
+**"Transfer"**, the lead's name for the declaration (to check), from his "it’s identity (and more) transfer to a new protocol".
 
-## The client audit's four
+**The words that are not his** (the companion, 5.7, brought current): **transfer**, as the declaration's name (the lead's); "has no place in a client" (the lead's); `protocol-id` (the scribe's, a format's name for draft 16's `successor` shape); and, carried: **home receipt**, **version** (the routes counter), **taken** (of a client). "Valid by reliance" is gone.
 
-Read against the part as written (the companion, 6.8); no rule changed for them, as the lead answered (no new core line; "plain text" for a Dubsar document).
+## For Agreements' part
 
-- **F1** (a rendering bounded in what it shows, never in what it does): the part says "a rendering for display", "how text looks", what a format may hide and may not, adds no text, keeps the order, hides nothing by styling. Nothing in it says a rendering fetches, embeds, follows or runs anything, and nothing says it does not. A careful reader reads display; the silence stands as the audit found it. The stranger, asked, read nothing in the part as telling a client to fetch, embed, follow or run.
-- **F2** (address-shaped text): the part's one such field is `refs`, "responds to or mentions" (rule 14), its shape Envelopes'. "Mentions" says look, not follow; the part says nothing of what is done with what is found. Nothing misleads into following.
-- **F3** (third-party strings shown unbounded): a Text act's text is one. The part's answer to the class is rules 3 to 6 and the task's bound; it presents the words as the signer's and warns of lookalikes and invisible characters. Nothing misleads.
-- **F5** ("plain text" undefined): used in rules 3, 4, 6 and the task, undefined, as draft 11 and the ground have it. Beside it stand "character for character" (rule 6) and "the characters it does not hide in the order of the bytes" (the task); whether plain text rules out a rendering that does more is not said. For a Dubsar document.
+Item 7 of the answers to I2, whole, listed and not written:
+
+1. A rule beside 5.12.6: an act made within an agreement that Identity answers not valid under rule 34, and on which another party's act rests (as 5.12.6 says an act rests on another), is **disputed**; every answer names the disowned act, the rotation and the act that rests on it.
+2. The dispute is the agreement's, and all that follows it.
+3. How it is settled is the cMIP's, said as included commentary under the warning at the part's head.
+4. Draft 26's lines that cite the witness act and "relied on" in Identity change: its §2 ("The witness act (rule 10) …"; "those kept because another relied on them (rule 34)") and §3.6 ("It is not Identity's "disputed"").
+5. Rule 11's second paragraph, that a client keeps a copy of what it acknowledged, left with the witness act; whether a party keeps what it relied on is the part's question, if any.
+
+Money needs nothing.
+
+## For Development's part
+
+Item 8: its rule 27's "Migration of identities, agreements and history to a successor is by succession and cloning" is rewritten on the transfer and on two acts. Also listed: draft 12's rule on a disowned bake, which reads rule 34's reliance ("a bake relied on stays shown as disputed"), and its scenario.
+
+## For Envelopes' part
+
+The `acks` line: Identity no longer reads `acks`; the witness act is gone, and neither draft 26 at 3d887056 nor Money 15 at 6fda2ee4 carries `acks`. What remains: Identity's §3, "The envelope", names `acks` twice in Envelopes' shape; Text's rule 14 and §2 answer a Text act carrying `acks` invalid; Envelopes' draft 12's rule on which acts carry `acks`. Whether `acks` stays is Envelopes' pass, as its ground says; those three lines follow it.
 
 ## Flaws found
 
 None stopped the session; each is listed, nothing written.
 
-1. **Rule 6 and the words of Terms.** Rule 6 protects the text of the act being signed ("all of its text", "in that plain-text view"); its bidirectional-control MUST was for "terms, a grant or a clone", the acts that carried the words. Under draft 26 the words of Terms are a Text act named by `body`, signed before the Terms (5.2.2), and the Terms act carries fingerprints and sockets. So the MUST, written "Before signing Terms", reaches the Terms act's own few text fields, and the words it binds were signed as a Text act, under rule 6's first sentence only (the MUST on plain text, not on bidirectional controls). Whether the MUST reaches the Text act whose header block says it is the words of Terms (the tool writes the header first, so a client knows), or the text an act finds (the frame, §4), is a choice (question 2). Nothing in the part changes a decision; the scenario (6.9, 4) is marked with the seam.
-2. **Rule 4's "only".** Draft 11 said the format is "the only case where an unknown cMIP does not make an act unknown" (Envelopes rule 32, "The one exception"), a claim across every layer. The frame's reader rule 4 gives unchecked only for answers that depend on the lacking cMIP, so the exception follows by logic for any task whose output no answer depends on; the part says that of the text format and does not say "only". Whether Envelopes' part keeps its rule 32 is Envelopes' (question 4).
-3. **"Statement", twice.** The frame bolds **statement** as a header line (§7) and uses "Statements" for Agreements' acts (§4) undefined; draft 26's Statement is an act type. Writing rule 6 ran into it: "the acts made within an agreement" is written, not "Statements". For Agreements' part and the closing pass; not Text's.
-4. **The stranger's five least understood** (below): one of Text's rewritten (the fork sentence), one of draft 11's words kept (rule 1's private act, now with the frame's pointer), one of the frame's (§7, "Text first": "names no act that comes after it" against "states the lines that act will carry"), one of the floor's (draft 11's "any run of hidden characters between two digits", whose reach beside "a character between two digits" the stranger could not tell), one a marker (fixed). Rewording the floor's or the frame's sentence could change what it decides: listed (question 7).
-5. **Lines that may be included commentary** (his, 11 December; placed by I3 and the closing pass, not here): rule 5's "These are client warnings, not validity rules: text in every script, mixed as people need, stays valid" and its zero-width joiner sentence; rule 2's "so users never see a rejection for invisible reasons"; rule 4's "the text itself is always understood"; the task's "Plain display is always the fallback". Listed for the pass that places the mark; nothing marked here.
+1. **How a transfer is confirmed** (the stranger's second answer). The transfer is "confirmed as that protocol's link cMIP says (task 3)", but task 3 accepts a link claim and its proof, not a transfer. Draft 16 had the same gap for a succession to another protocol. Question 2.
+2. **A transfer naming protocol "mor".** The shape `protocol-id` admits it; the part says "another protocol" and gives no answer for it. Reported, not written, as the answers ask. Set apart, for him.
+3. **The frame's head says "Rules only"**, while the MIR now holds included commentary, marked. The head is not among the places this pass touches. Question 4.
+4. **Rule 32's force.** "A client keeps the signing key, and a separate key Module the chain key" carries no MUST or SHOULD; the rest of the rule is SHOULD. Question 1.
+5. **Old §4.7's client lines**, not carried by the answer: a declared succession shown as declared until confirmed, followed only confirmed, and the owner told when the successor had not confirmed. Question 3.
 
 ## For the codemeister
 
-1. No byte changed: no code, vector or key was touched; the hashes below are of a document.
-2. `core/src/text.rs`, `check_act`, allows a Text act one `objects` entry (rule 14's two cases, F334), its comments naming Agreements rule 58, a grant key and a collective; under the part any `objects` on a Text act is invalid. `core/vectors/README.md`'s Text row (35 cases) holds cases on both cases ("a collective's text naming its own decision, valid"; "a grant key's text naming its grant"; "unknown while not held"). List and change nothing until the part is read.
-3. The error type's words, "not a text act in its format", already match the frame's "not a Text act"; the check's "unknown" for a Text-only verifier before one object (the README, "What the Python check judges") has no case left under the part.
-4. The pinned Unicode version, 17.0 (`PINNED_UNICODE_VERSION`), and `TextError`'s rules 7 to 12 match the part; rule 13's lowest-numbered rule is what `text_rule` returns.
-5. `Spec::mir_file_hash` was run from a throwaway crate in the session's scratchpad depending on `core/` by path; it gives I2's tagged hash for I2's text at e92c7ab7 (`988c5b31…`), then the hash below for this one.
+No byte changed: no code, vector or key was touched; the hashes below are of a document.
+
+1. **Type 15 retired**: the witness act is not defined; the number is never reused. The everyday checks run on types 2 to 14. Where `core/` or a vector encodes a witness act, or reads `acks` for Identity, list it and change nothing until the part is read.
+2. **The transfer's kind**: a declaration `[ IDENTITY, 0, protocol-id / null ]`, kind 0 under Identity's own specification (the scribe's number, the first kind Identity defines). The rotation's field 9 (`successor`) is not written and never reused: a rotation carrying key 9 is now outside its format. The shape is named `protocol-id` (draft 16's `successor`), the link claim's field 0 unchanged in bytes.
+3. **Rule 32**: a client keeps the signing key, a separate key Module the chain key; client conformance, no verifier check.
+4. Rule 34 no longer reads acknowledgements: an act left out or disowned is not valid, whatever else is held; home receipt check 6 is gone.
 
 ## For the header
 
-Text's acts carry no header line (the frame, §7); the part says so in §1 and §3. The type's name for C3 is "Text act", so a Text act on a list is written `Text, Text act` (the part, §3; DubWeb's stand-in `Text, text` changes). The least form's item 6, "no tab, no space at the end of a line", is rules 9 and 10, named after rule 13. The words' header being lines of the text's canonical text, no header line can end in a space or hold a tab, and `to come` and `none` are canonical as written.
+Nothing changes: Identity's acts carry no header line. **Disputed** is a verifier's answer, never a line (the frame, §7, "Whether an act is valid or not valid … is never a line").
 
 ## For the Dubsar Suite
 
-1. **DubLaw T1** (the Text act's form and id; a specification as a Text act): the part's §3; the frame's §2 for the specification, its fields Development's.
-2. **DubPay T1** (a Text act named by its act id, read as signed): the part's §3 and the frame's §2; nothing new.
-3. **DubWeb 18**: the type's name `Text, Text act`; a header's block sits in the first lines of the text (the frame, §7, the least form); a Text act still carries `refs` (rule 14; waits on Envelopes).
-4. **Chained texts** (a co-written document, a thread in one order) are a cMIP's by a companion act that names the texts: the companion, 6.3; no rule of the core.
-5. **"Plain text" for client builders**, and what a rendering may do beyond showing characters (F1, F5): a Dubsar document, as the lead answered; the part defines neither.
-6. **A text format**'s declaration of its markup and of which hidden characters end a block: the task's bound (§5) is what a format's text declares against.
+1. **The inheritance cMIP**: inheritance among people is an agreement under an inheritance cMIP (his: "It feels like most of this should be doable with agreements with a “inheritance” cMIP."); what can become someone else's (what others owe a person, a place in an agreement as its Terms allow) passes through Money and Agreements; nothing of Identity.
+2. **The MOR2 case study**: leaving MOR 1 for MOR 2 is a transfer (his: "To me exit from MOR1 into MOR2 is not succession, it’s identity (and more) transfer to a new protocol"): one declaration by the chain key, confirmed by MOR 2's link cMIP; the "(and more)" of his line is for the study.
+3. **DubLaw I1**: changed by I3: a relied-on act a rotation disowned is no longer valid in Identity; within an agreement, Agreements' part will say when it is disputed.
 
 ## What needs a choice
 
 For the MOR lead, one batch, each with the scribe's lean and the principle line it rests on.
 
-1. **Rule 6's acts.** Draft 11's "agreements, terms and grants" is written "Terms and the acts made within an agreement" (the frame's §4 words for an agreement), and "terms, a grant or a clone" is written "Terms", marked to check. Lean: as written. Principle: "please, use my language, it was precise for a reason, to avoid falling in traps..."
-2. **Rule 6's reach** (flaw 1). Whether the bidirectional-control MUST applies when signing a Text act whose header holds a block of an act of Agreements (text first: the tool knows what the text is for), or when signing any act, to the text its route finds (the frame, §4). Lean: the first, since the words a person reads to decide are in the Text act and its header says what it is for; it changes what rule 6 decides, so it is written only on his or the lead's word. Principle: "what is needed in order to decide must have the human translation of the bytes". This one may be his: it decides what the core protects at signing.
-3. **The client-conformance mark on rules 2 to 5.** Draft 11 marks rule 6 only. Rule 2 is the composing client's (the signer's own); rules 3 to 5 bind every client and no verifier checks them. Lean: mark rule 2 at the next pass, as I1 marked Identity's rule 3; leave 3 to 5 as draft 11 has them, the frame's mark being for "a rule that only the signer's own client can honour". Principle: "please, use my language" (the frame's own definition of the mark).
-4. **"The only case"** (flaw 2). Lean: not in Text's part; the frame's reader rule 4 covers it by logic. Principle: "Are you creating rules for exceptions that are covered by logic?"
-5. **The task's question and trust column.** Draft 11 gives the text format neither its one question nor whom it makes you trust; the part writes "How is this text displayed?" and "the text format named, for how the text looks and for nothing it says". Lean: keep, as the frame's table form asks of every task. Principle: "Only the sockets matter, and all that goes with it in terms of answers and format".
-6. **"Relying" in rule 1.** "They MUST before relying on it" is draft 11's plain word; "relying" is now Agreements' (I3). Lean: keep the plain word, with the frame's pointer added; or "before counting it" at a later pass. Principle: "please, use my language".
-7. **The stranger's three** (flaw 4): the frame's "Text first" sentence, the floor's "any run of hidden characters", and rule 1's private act. Lean: leave all three, each being a rule's wording and a rewording a change. Principle: "please, use my language".
-8. **Two words that are not his**: **text format** (for draft 11's "Format", since the frame uses "format" for an act's byte form) and **floor** (draft 11's and Development's word). Lean: keep both. Principle: "core speaks core".
+1. **Rule 32's force.** "A client keeps the signing key, and a separate key Module the chain key" states what each holds, with no MUST or SHOULD. Lean: leave it a statement under the client-conformance mark, as written. Principle: "Are you creating rules for exceptions that are covered by logic?"
+2. **How a transfer is confirmed.** Task 3 accepts a link claim. Lean: the transfer is confirmed through a link claim to the same identifier, which task 3 already checks, and the part says so at the closing pass; no new task. Principle: "It”s often my reply “use the core differently then."
+3. **Old §4.7's client lines** (shown as declared until confirmed; followed only confirmed; the owner told). Lean: not carried; when a client follows a transfer is its own or a cMIP's. Principle: "Are you creating rules for exceptions that are covered by logic?"
+4. **The frame's head, "Rules only".** Lean: brought to "rules and included commentary" at the closing pass, the head being the scribe's. Principle: "please, use my language, it was precise for a reason, to avoid falling in traps..."
+5. **Home receipt check 5's wording**, "stays **valid**, every answer naming this check", for the old "valid by reliance (rule 34)". Lean: keep; it decides what it decided. Principle: "please, use my language, it was precise for a reason, to avoid falling in traps..."
+6. **The transfer's kind number**, 0. Lean: keep. Principle: "simple rulebook becomes complicated if cMIP ends up in it. it's all so simple... ingrdients for cMIPs that is it"
+7. **The stated costs and the mark** (the list above): whether each carries it is for the closing pass. Lean: mark those that pass the lead's test (a builder who follows every rule and has not read it is in danger). Principle: "Yes, it is the purpose I think. It’s “I need to know this to decide” so “what is needed in order to decide must have the human translation of the bytes”"
 
-**Only Nobody, allegedly, can answer**, set apart, no lean: none. Question 2 is marked as one that may be his.
+**Only Nobody, allegedly, can answer**, set apart, no lean:
+
+- Does the two-keys sentence above say what you meant, now that it is shorter?
+- Is "transfer" the name you want for the declaration?
+- May the same declaration name another MOR identity, or only an identifier on another protocol?
 
 ## The check
 
-Script: `check.py` in the session's scratchpad, run on `docs/mir/` as committed at 3b7ae5ba, 99 tests, all pass:
+Script: `check.py` in the session's scratchpad, run on `docs/mir/` as pushed, as I2 ran it: 108 tests, all pass.
 
-- every rule of draft 11, 1 to 14, written in the part by its number, and each a row of the companion's 6.5;
-- forbidden words, whole words, case ignored, 0 in the part: "grant", "collective", "decision", "clone", "time", "clock", "MICS", "keeper", "stake", "pending", "void", "disputed", "scoped"; "version" only of Unicode (7); "unknown" once, as draft 11's quoted word;
-- no word defined twice across the frame, Identity's part and this one: the part's 7 new bold terms (text field, text format, pinned Unicode version, bidirectional controls, space characters, noncharacters, floor) are bold in neither;
-- every answer word of the part's §2 in the frame's §5 list (invalid, not a Text act, valid, unchecked, shown, fork); "dissolved", "met", "settled", "disputed", "relied on" absent;
-- every quotation of him in the companion's section (10) word for word in the ledger or the principles, typos and apostrophes kept;
-- nothing forbidden in `MIR.md` or the companion: no onion, URL, address or secret; no 64-character hash literal; no at-sign in the part or its companion section; no line ends in a space; no tab;
-- only `docs/mir/` touched since e92c7ab7; Identity's part byte for byte as at e92c7ab7; the frame 163 lines before and after, changed on four lines only (§2, §4, §5, §6's table); no "waits on Text" left;
-- the part's six sections in the frame's shape; task 4 in its table; the ten scenarios walked in 6.9.
+- every item written found in `MIR.md` once (a1, a4, b ×3, c ×3, d ×2, e ×4, f ×2, g ×2), and items 7 and 8 and the `acks` line listed in this report; nothing stopped;
+- "witness act", "witness", "successor", "succession", "reliance", "relied on", "relied", "acknowledged", "acknowledg…", "disputed", "valid by reliance" 0 in Identity's part; `acks` 2, both Envelopes' shape (above);
+- "**Disputed**" in the frame's §5, and "disputed" nowhere in Identity's part;
+- I1's forbidden words, whole words, case ignored, 0 in the part: "collective", "grant key", "scoped key", "keeper's record", "keeper", "stake", "clock", "time", "MICS", "grant", "scoped", "void", "contested"; and as I1 left them: "version" 12, "pending" 1, "unknown" 2;
+- every answer word of the part's §2 in the frame's §5 list (invalid, not valid, unchecked, fork, as shown), save "not an Identity act", the frame's one wording;
+- no line of the part cites rule 10, 11, 36 or 37 to 39, home receipt check 6, or "Which value counts" 4 or 5, but the lines that say they are not written; §4.7 is cited by §2's **Transfer** only;
+- every quotation of him in the frame, the part, the companion's 5.11 and this report that is his, word for word in the ledger, typos and capitals kept ("It”s", "SO", "SEPARATELY", "ingrdients");
+- nothing forbidden in `MIR.md`, the companion or this report: no onion, IP address, URL, at-sign, bech32 string or secret; no hash literal in `MIR.md` or the companion; no line ends in a space; no tab;
+- only `docs/mir/` touched since 2cf23c33; Text's part identical; the frame changed at four places only: §1's mark (one paragraph added), §5 (one bullet added, the last bullet corrected), §8 (the mark).
 
-**The standing check**, every bold term and answer word read against his "please, use my language" and "core speaks core": the part's new bold terms are draft 11's words (5) and two qualified or taken from draft 11's reasoning and Development's table (text format, floor); the human words used as core terms are "plain text", "lookalike characters", "markup", "floor", "warning", "media", "relying" (the companion, 6.7).
+**The standing check**, as I2 ran it: bold terms in the part 185 → 175. Removed: **Witness act**, **Succession**, **successor**, **Valid by reliance**, **valid by reliance**, and the titles of rules 10, 11, 36, 37, 38, 39, of the old confirmation, of rule 34 and of "Which value counts" (the last two retitled). Added: **Transfer**, **The transfer.**, and the two retitled. In the frame, 109 → 112: **Included commentary.**, **Disputed**, **disputed**. Human words new: "included commentary" (his), "transfer" (his word, the lead's name).
 
-**The stranger**, a fresh Opus 5.5 given `MIR.md` alone (the frame, Identity's part, Text's part), that had seen neither draft 11, nor the ledger, nor the prompt:
+**The stranger**, a fresh Opus 5.5 given the MIR alone, that had seen neither the ledger nor the prompt:
 
-1. What a Text act is and who can read it, in five sentences: an act of Text, type 0, whose payload carries one canonical text and optionally a text format; an everyday act of its signer, carrying `signer`, `binding`, `prev`, optionally `to`, `refs`, `hint` and `for`, invalid with `acks` or `objects`; a plain message every client can read, since every client implements Text; public or private as any act, a private one read by its recipients; whoever can open it reads the words as plain text, whatever its format (rules 3 and 4). As the part means it.
-2. What makes a text canonical: rules 7 to 12, each named rightly; the empty string and bidirectional controls canonical; a text that is not: invalid, for every text field of every act, whatever else the verifier cannot read, the lowest-numbered rule named (rule 13). As the part means it.
-3. What a text format may hide: only its own declared markup, never the floor (its list given whole), never adding text, keeping the order, hiding nothing by styling; conformance, no verifier checks. As the part means it.
-4. How an act of another layer reaches its text: the frame's §4, directly or through an act it names, each layer's route in its part; not valid where the route reaches no text, unchecked through an act not held; the header's C4. As the frame means it.
-5. Least understood: the part's fork sentence (fixed: Text says nothing of two Text acts naming one `prev`; the sequence is Identity's); rule 1's private act (the frame's pointer added; the word kept, question 7); the frame's "Text first" sentence (question 7); the floor's "any run of hidden characters between two digits" (question 7); rule 6's "to check: the report" (fixed: the marker now reads "to check", the head naming `report.md`).
-
-Asked whether anything in the part told a client to fetch, embed, follow or run anything: no; it named the two places that come near without saying (the text format's "such as emphasis or links"; `refs`' "web resources"), as F1 and F2 do.
-
-## The counts
-
-- Draft 11: 175 lines, 3,591 words. The part: 112 lines, 2,500 words.
-- `MIR.md`: 933 lines, 21,760 words (I2: 820, 19,264); the frame 163 lines, 5,511 words (I2: 163, 5,515: the four lines, 4 words fewer); Identity's part 658 lines, 13,749 words, unchanged; the part 112 lines, 2,500 words.
-- `MIR-companion.md`: 592 lines, 19,544 words (I2: 447, 14,453).
-- Bold terms new in the part: 7; the task's number: 4.
-- Removed: 7 things on his lines; "time" 4, read; words given in the list's words: 6 (valid, invalid, not a Text act, unchecked, "not unchecked", "makes nothing unchecked") and 1 given as "none of this part's" (fork); stopped 0; the frame's four: 3 confirmed, 1 corrected; citations to change: 5 (draft 26 3, Money 15 1, DubWeb 1); citations before I3: 0; flaws: 5; questions: 8, none set apart for him alone, 1 marked as possibly his.
+1. An act a rotation disowned: **not valid** under rule 34, the answer naming rule 34 and the rotation; unchecked where the kept lines cannot be rebuilt. A dispute over it, where another relied on it, goes to Agreements: the frame's §5 lists **disputed**, "Agreements' part says when", and a verifier "does not decide disputes". It noted that nothing is said of reliance on a disowned act outside an agreement (by his decision: "Agreed. It”s the only layer that needs it.").
+2. Leaving MOR: the transfer, a declaration under `IDENTITY`, kind 0, a `protocol-id`, by the chain key in a genesis or a counting rotation; the latest stands, a null ends it; confirmed as that protocol's link cMIP says; it ends nothing and gives no authority. It found that task 3 is defined for link claims only (flaw 1).
+3. "Included commentary": "Commentary aimed at ensuring the core is used properly"; it makes no rule, no verifier reads it; it appears at the frame's §8 and at the chain key.
+4. Understood least: the frame's §3 "taken" (I2's 5, stays); the frame's §6 "something the party who benefits cannot produce alone"; the frame's §7 matching's "(then, whose `for` is the act's)" (I2's stranger's five, stay); home receipt check 5's parenthesis (the same); "What stops a chain"'s "two or more homeless rotations there are final" (the same). None is in a line this pass wrote; nothing fixed.
 
 ## The hashes
 
-Of `docs/mir/MIR.md` at this pass's last edit of it (3b7ae5ba; no later commit changes it), computed last:
+Of `docs/mir/MIR.md` at this pass's last edit of it (5850ed33; no later commit changes it), computed last, by the method I2 ran (a throwaway crate in the scratchpad depending on `core/` by path, which gives I2's `988c5b31…` for I2's text at 9964fac):
 
-- tagged, by `Spec::mir_file_hash`: `3b0ed0d32100d201aaca4d02da0f2678c619d021fa5750612014e2f92c93921c`
-- plain, by `sha256sum`: `e2951bbcb05cc975fe2572d0ec28384bd6d4d538acab5353b9d55f6075d01bf7`
+- tagged, by `Spec::mir_file_hash`: `e8cbd0bdab9d4d05092ce0e46b2aded8db2adbf3dc65ed15823257f19b47219a`
+- plain, by `sha256sum`: `d719a70ac95a42477cb97c0189dc649a4de0680b32de40ea7834616ff6755532`
