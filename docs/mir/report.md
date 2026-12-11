@@ -92,7 +92,7 @@ For the MOR lead, one batch, each with the scribe's lean and the principle line 
 
 ## The check
 
-Script: `check.py` in the session's scratchpad, run on `docs/mir/` as pushed, 97 tests, all pass:
+Script: `check.py` in the session's scratchpad, run on `docs/mir/` as pushed, 96 tests, all pass:
 
 - the thirteen and the four beyond them each a row of the companion's 5.10;
 - "chain signature" 0 in the part;
