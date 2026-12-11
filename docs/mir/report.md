@@ -92,14 +92,14 @@ For the MOR lead, one batch, each with the scribe's lean and the principle line 
 
 ## The check
 
-Script: `check.py` in the session's scratchpad, run on `docs/mir/` at 0d1911a, 94 tests, all pass:
+Script: `check.py` in the session's scratchpad, run on `docs/mir/` as pushed, 97 tests, all pass:
 
 - the thirteen and the four beyond them each a row of the companion's 5.10;
 - "chain signature" 0 in the part;
 - I1's forbidden words, whole words, case ignored, 0 in the part: "collective", "grant key", "scoped key", "keeper's record", "keeper", "stake", "clock", "time", "MICS", "grant", "scoped", "void", "contested"; and as I1 left them: "version" 12 (the routes counter), "disputed" 1 (§2's quoted old word), "pending" 1 and "unknown" 2 (the cMIPs' words);
 - no "to check" marker left in the part;
 - every answer word of the part's §2 in the frame's §5 list, save "valid by reliance" (a qualified "valid", item 1) and "not an Identity act" (the frame's one wording);
-- every quotation of him in the part, the companion and this report word for word in the ledger, typos kept ("I meant if for the client"; "SO", "SEPARATELY");
+- every quotation of him in the part, the companion and this report word for word in the ledger, typos and capitals kept (his "if" for "it" of 29 November; "SO", "SEPARATELY");
 - nothing forbidden in `MIR.md`, the companion or this report: no onion, IP address, URL, at-sign, bech32 string or secret; no hash literal in the frame, the part or the companion; no line ends in a space; no tab;
 - only `docs/mir/` touched since 1895b654; the frame 163 lines before and after, changed on four lines only: §3's and §7's (one sentence appended each) and the two markers (§4, §9).
 
