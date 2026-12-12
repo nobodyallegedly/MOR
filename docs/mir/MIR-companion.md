@@ -1813,3 +1813,29 @@ In all, after D2: 40 marks on 35 lines, counted by D2's script (every "to check"
 - the checker's label (draft 12's field 12): "So, it needs to become a field in the specs publishing cMIP and module";
 - the fee (draft 12's rule 14 and field 7), and the address: "Let’s move this to Dubsar. With specs for specs of relays, clients, modules and cMIPs it gives an adress to map dynamically, we don’t build the mechanics, only the adressing";
 - the two labels moving with it, on his "It does yes" to the lead's split: the specification a specification replaces (field 8; rule 25), and the act types a specification defines (field 3), the second pending the closing pass's check of the header's C3, which reads field 3's names.
+
+## 11. The closing pass (C1)
+
+*The scribe's session C1, 12 December 2026, on the document at e330f50e. A record of work, not a decision. His words are quoted from the ledger at 462d2bdc; every other line is the scribe's, or the MOR lead's where it says so. The pass's report is `docs/mir/report.md`.*
+
+### 11.1 What the pass cut to here
+
+The included commentaries were tested against his narrowed line: "It’s not a tutorial on how to use Mor. It’s really only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it". What did not pass, word for word as it stood:
+
+- Identity, §2, the chain key: "Two keys, so that they can be kept separately, for safety". The rest stays: the chain key is single use and has no place in a client.
+- Envelopes, §4.7 (content found per identity): "A reader following many identities across several scopes reaches as many places as identities and scopes it follows, and consults their homes besides (Identity, rule 23)".
+- Development, rule 10: "*Included commentary.* A client decodes a specification's act before adopting it, and before listing it; it cannot implement around a specification that is none."
+
+### 11.2 The words retired, and where they stood
+
+- Development, §3, after the table of fields: "Kinds 6 and 8, draft 12's "the MICS document" and "a MIP", are not given". The rule (the two numbers never given, never reused) stays, without the names. His line: "MIP left long ago, as what we are cooking are not proposals".
+- Development's head: "an identity's leaving for another protocol an end, not a succession". His line: "To me exit from MOR1 into MOR2 is not succession, it’s identity (and more) transfer to a new protocol".
+- "now" (Identity, §1; Envelopes, the sealing scheme; Money's head; twice in Envelopes before stage 2), "currently" (Identity) and "hour" (Agreements' head). His line: "No such thing as a clock on MOR. There is anchoring."
+
+### 11.3 Costs given their label
+
+Each written once where its rule stands, labelled *Stated cost*: the inbox window (Identity, rule 13, naming the encryption key's and the flow's); the encryption key's window (Envelopes, §4.12, before included commentary); that a delivered key can be delivered on (Envelopes, after rule 11, before in the commentary); the flow's window (Money, §4.1, before in the commentary, which now keeps only the vault); E28's stand-ins (Agreements, the pair, before "at the cost that"). Money's rule 12 and Agreements' E6 (E18) were already so written.
+
+### 11.4 Corrections to 10.12
+
+10.12 counted 40 marks on 35 lines. The closing pass's script counts every "to check", "waits on" and "the codemeister's to confirm", verbs included: 47 occurrences on 42 lines before, 20 on 18 after, of which the head's description of the marks (line 3, twice), two verbs (lines 466 and 1966) and the direction rule's verb (line 39) are not marks. The marks that remain are listed in the report, "The marks".
