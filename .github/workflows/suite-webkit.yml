@@ -8,15 +8,8 @@
 # by hand.
 name: suite in WebKit
 
+# Stopped running here on 12 December 2026: Dubsar's repository runs it (its runs 48977533137 and 48977533108, green). It can still be started by hand.
 on:
-  push:
-    paths:
-      - clients/kit/**
-      - .github/workflows/suite-webkit.yml
-  pull_request:
-    paths:
-      - clients/kit/**
-      - .github/workflows/suite-webkit.yml
   workflow_dispatch:
 
 permissions:
