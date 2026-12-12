@@ -1320,9 +1320,11 @@ A word in bold is defined where it first appears, here, in the frame or in the p
 **The answers.** Money answers in the frame's words and no other (the frame, §5). Of what each is said here:
 
 - **Valid**: a receipt that passes rules 5, 9 and 11 (rule 15).
-- **Not valid**: a receipt that fails rule 5, or that rule 11 counts against another receipt of the same payment; any act of Money whose route reaches no text (§3, "The route to a text"); it counts for nothing while the answer stands.
-- **Invalid**: an invoice whose signer is neither its `payee` nor acting for a payee agreement (rule 7).
-- **Shown**: of what rests on an agreement, naming the agreement (rule 4); of a receipt that answers no invoice (rule 13); of a contrary receipt beside the one that decides (rule 11), and of a refund route that counts for nothing (rule 16).
+- **Not valid**: a receipt that fails rule 5's second or third condition (rule 5); one whose `rail` names no rail Module (rule 9); one that rule 11 counts against another receipt of the same payment, a contrary receipt among them (rule 11); any act of Money whose route reaches no text (§3, "The route to a text"); it counts for nothing while the answer stands.
+- **Invalid**: an invoice whose signer is neither its `payee` nor acting for a payee agreement (rule 7); a receipt that fails rule 5's first condition (rule 5).
+- **Unchecked**: a receipt whose proof its rail Module answers pending or unknown (rule 9).
+- **Not shown**: of rule 5's second condition, where the acts held do not show the order of the payment against a later payee pointer or a rotation (rule 5).
+- **Shown**: of what rests on an agreement, naming the agreement (rule 4); of a receipt that answers no invoice (rule 13); and of a refund route that counts for nothing (rule 16).
 - **As shown**: of which payee pointer is the latest (rule 1; the frame, §5, rule 1), and of settled or not settled (rule 15).
 - **Fork**: two payee pointers naming the same predecessor, or both naming none (rule 1); two invoice ends that close one invoice (rule 14).
 - **Settled**, **not settled**: of an invoice (rule 15).
@@ -1391,7 +1393,7 @@ For each payment a fresh receiving address is obtained from a vault entry's sour
 | `rail` | yes | the rail Module that carried the payment | rules 5, 6, 9 |
 | `proof` | yes | the rail's proof, as the payment cMIP and that rail Module define it | rules 9, 10, 11 |
 | `amount` | yes | how much was received, an `amount`: its unit named by act id, the value the rail Module's answer states (rule 9) | rules 11, 15 |
-| `paid` | yes | the pointer entry paid: the payee pointer act and the rail in it, or the vault declaration and the entry in it | rules 3, 5 |
+| `paid` | yes | the pointer entry paid: the payee pointer act and the rail in it, or the vault declaration and the entry in it; or, for a payment to a refund route, the receipt refunded, which names that route (rule 16) | rules 3, 5, 16 |
 | `answers` | no | the invoice this payment answers, by act id | rules 11, 13, 15 |
 | `text` | where `answers` is absent; allowed beside it | the Text act this receipt links to, by act id (the frame, §4) | a client; no rule |
 | `refund route` | no | a `rail`: where money owed back on this payment is to be paid; counted only in a receipt the payer brings in (rule 16) | rule 16 |
@@ -1412,12 +1414,13 @@ Every act of this part carries header lines (the frame, §7). Money's own lines,
 | M1 | `receiver` | the field that names who is paid: Payee pointer, `payee`; Invoice, `payee`; Receipt, `paid` (the invoice end names none) | pointer: the identity paid, or the agreement | wherever present | for `payee`, the identity's `mid`, or, where it names an agreement, `agreement` and its root, `mact`; for a receipt's `paid`, the `payee` of the payee pointer it names, or the identity whose vault declaration it names, written as for `payee`, then `, through` the act `paid` names, `mact`, and `rail` or `entry` and its position. **The comparison** (the lead's, to check): on an invoice whose `serves` names Terms, or an act made within them, read through to the Terms as C4's route reads it, a client that shows it writes after the value, from the bytes, `; ` and one of: `a signer the Terms name`, where `payee` names a party those Terms name as a signer; `the agreement's own pointer`, where `payee` names the agreement's root, those Terms' own act id (rule 4); or `neither`. It is a line the client shows, no rule: never written in a text's header, which holds the line without it; shown: not a line to compare; no verifier reads it |
 | M2 | `refund route` | Receipt, `refund route` | statement, with a pointer: the rail Module | wherever present | `exists, through` the rail Module's `mspec`; never that a refund will be made. Whether it counts (rule 16: only in a receipt the payer brings in) is Money's answer, which a client MAY show beside the line and never writes in a header; rule 3's entry does not bound it, and any bound on it is the routing cMIP's (rule 16, task 16), never a line |
 | M3 | `your signature` | Invoice, `serves`, and the signer (C2) and `for` of the act it names, with the reader's own assents, their `terms` (the lead's, to check) | statement | on an invoice a client shows to its reader; never written in a text's header, which is written before any reader is known; shown: not a line to compare | one of: `serves an act you signed`, where the act `serves` names is signed by the reader and carries no `for` (an assent of theirs, or Terms they published, which are their assent: Agreements); `serves Terms you assented to`, where it names Terms the reader did not sign, and the reader signed an assent, with no `for`, whose `terms` names them; `serves an act made for` and `agreement` and its root, `mact`, where the act `serves` names carries `for`, whoever signed it, since such an act is made in no one's own name (the frame, §4): it shows a claim, and beside it a client shows the served act's two answers, Money's and Agreements', each marked as its layer's, never one; `serves nothing you signed`, where none of these holds, or where the invoice carries no `serves`. The words say what the bytes say, and never that the reader agreed to the invoice: `serves` is the invoice's signer's to write. The invoice's `to` takes no line |
+| M4 | `amount` | Invoice, `amount`; Receipt, `amount` (its unit named by act id, its value the one the rail Module's answer states, rule 9) | statement: the amount | wherever present | its value in the unit's smallest part, a space, then the unit's `mact` (its Text act). On a receipt the line is shown: not a line to compare: a receipt states what came, and whether it settles its invoice is Money's answer, settled or not settled (rule 15), which a client MAY show beside the line and never writes in a header (the lead's, to check) |
 
 **The route to a text** (the frame, §4, C4). A payee pointer finds its text directly, by `text`. An invoice finds it through the act it `serves`, and that act's own route; where it serves none, directly, by `text`. A receipt finds it through the invoice it `answers`; where it answers none, directly, by `text`. An invoice end finds it through the invoice it `closes`. The vault, the routing declaration and the custody declaration are declarations of Identity's slot, and find no text (the frame, §4). An act of Money whose route reaches no text is not valid; where the route runs through an act the verifier does not hold, or holds and cannot open (Envelopes, rule 10), unchecked (the frame, §4).
 
 **Line C5.** The fields of this part that C5 names (the frame, §7): an invoice's `serves`; a receipt's `answers`; an invoice end's `closes` and `settled by`. A payee pointer's `previous` is a field of its signer's own line, never an entry of C5; a receipt's `paid` is M1's.
 
-**Matching** (the frame, §7). An act of Money with no block of its own is compared with the block of the nearest act on its route that has one: a receipt's M1 with that block's M1, by the identity or agreement it shows, what follows `, through` being shown, not compared; M3 and M1's comparison are shown: not a line to compare, whatever block they are read against.
+**Matching** (the frame, §7). An act of Money with no block of its own is compared with the block of the nearest act on its route that has one: a receipt's M1 with that block's M1, by the identity or agreement it shows, what follows `, through` being shown, not compared; M3, M1's comparison and a receipt's M4 are shown: not a line to compare, whatever block they are read against.
 
 **No line**, beyond the frame's list, which already holds an invoice's `to` and the three declarations, fields of an act of Identity: none.
 
@@ -1445,7 +1448,7 @@ An agreement holds a payee pointer only through acts made for it; it has no vaul
 - that pointer or vault is the payee's own, the vault declared in the payee's chain or the pointer whose `payee` names the payee, and counts by rules 1 and 2 as the chain stood for that payment; where the payee is an agreement, Money reads that the pointer names it and is made for it (rule 4), and answers shown for whether it is the agreement's own, naming the agreement;
 - that entry is the one rule 3 gives for that payment.
 
-A receipt that fails any of them is **not valid**, naming this rule: it counts for nothing, whatever its rail's proof shows. A payer whose rail the payee does not accept cannot pay on it.
+A receipt that fails the first is **invalid**, naming this rule; one that fails the second or the third is **not valid**, naming this rule: either counts for nothing, whatever its rail's proof shows. A payer whose rail the payee does not accept cannot pay on it.
 
 "As the chain stood for that payment" is read from the acts held. Where they do not show the order of the payment against a later payee pointer for that payee, or against a rotation that changed the vault or left the pointer out, the second condition's answer is **not shown**, naming this rule, that order being its reason; the rail's proof, or an anchoring (task 11), where there is one, is what would show it.
 
@@ -1463,7 +1466,7 @@ The receipt states, by its rail Module, that the payment happened (rule 9). Wher
 
 *Client conformance:* a client shows, beside an invoice addressed to its user, whether it serves an act that user signed, and which. An invoice that serves nothing its user signed is shown so.
 
-**Rule 9. Checked by the rail Module's rule.** A receipt's proof is checked by running the rule of the rail Module its `rail` names, as that Module's specification gives it. The answer is valid, invalid, pending or unknown, with that Module's fingerprint, and the trusted party it rests on where there is one (rule 10). Anyone can run the same rule. The answer states the amount the payment moved, read from the proof, and the entry it reached; a Module whose proof shows no amount, or no entry, is no rail Module.
+**Rule 9. Checked by the rail Module's rule.** A receipt's proof is checked by running the rule of the rail Module its `rail` names, as that Module's specification gives it. The answer is valid, invalid, pending or unknown, with that Module's fingerprint, and the trusted party it rests on where there is one (rule 10). Anyone can run the same rule. The answer states the amount the payment moved, read from the proof, and the entry it reached; a Module whose proof shows no amount, or no entry, is no rail Module. A receipt whose `rail` names no rail Module is **not valid**, naming this rule; one whose proof its rail Module answers pending or unknown is **unchecked**, naming this rule.
 
 A client MUST NOT treat a receipt as valid unless its proof's answer is valid.
 
@@ -1478,7 +1481,7 @@ A client MUST NOT treat a receipt as valid unless its proof's answer is valid.
 **Where two receipts of one payment disagree** in payee (read from `paid`, whose pointer or vault names it), in the invoice they answer, or in amount:
 
 - for each of payee and purpose that the rail Module's field 13 holds, the proof decides: the receipt naming what the proof commits to counts, the other is **not valid**, naming this rule;
-- for the purpose, where field 13 does not hold it, the payer's receipt decides, and the payee's contrary receipt stays shown beside it;
+- for the purpose, where field 13 does not hold it, the payer's receipt decides, and the payee's contrary receipt is **not valid**, naming this rule, and stays shown beside it;
 - for the payee, where field 13 does not hold it, neither receipt decides: the entry the rail Module's answer shows paid (rule 5) decides whose payment it is;
 - the amount received is the one the rail Module's answer states (rule 9).
 
@@ -1510,7 +1513,7 @@ Otherwise the invoice is **not settled**: where no invoice end closes it; where 
 
 The answer is **as shown**: it rests on the invoice ends and receipts the verifier holds. Where two invoice ends close one invoice (rule 14, a fork), the answer is given for each end, beside the fork, as shown; no end wins. Where the invoice, its end or the pointer paid is made for an agreement (rule 4), Money answers settled or not settled from its own facts alone, who signed each act, that the receipt answers the invoice and that its amount meets the invoice's, and answers shown, naming the agreement, for whether those acts count in its name: settled in an agreement's name is never Money's alone.
 
-**Rule 16. The refund route.** A receipt the payer brings in MAY name a `refund route`: where money owed back on that payment is to be paid. Whether anything is owed back is never Money's. A payment to the refund route a payer's receipt names meets rule 5's first two conditions as a payment to a rail of the payer's own naming; the third does not apply to it, and any bound on it is the payer's routing cMIP's (task 16). A refund route in a receipt the payee brings in is shown, and counts for nothing.
+**Rule 16. The refund route.** A receipt the payer brings in MAY name a `refund route`: where money owed back on that payment is to be paid. Whether anything is owed back is never Money's. A payment to the refund route a payer's receipt names meets rule 5's first two conditions as a payment to a rail of the payer's own naming; the third does not apply to it, and any bound on it is the payer's routing cMIP's (task 16). The receipt of such a payment MAY name in `paid` the receipt refunded. A refund route in a receipt the payee brings in is shown, and counts for nothing.
 
 #### 4.5 The owner is told
 
