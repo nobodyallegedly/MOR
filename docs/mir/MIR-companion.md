@@ -1109,7 +1109,7 @@ His lines of the day the lead read this by (the ledger, 11 December): "A receipt
 
 ### 8.15 Task 7 leaves
 
-His: "I think conversion is an agreement built above money." and "Agreed" (the ledger, "MOR stops at what it can compute: a payment to a disowned pointer is an unsettled dispute; conversion is an agreement above Money", 11 December, 22:54–23:01). The lead's (the answers, 13 and M2's item 4): "Task 7 leaves the part's table and the frame's §6; its number is not reused; the frame's count of tasks follows."
+His: "I think conversion is an agreement built above money." and "Agreed" (the ledger, "MOR stops at what it can compute: a payment to a disowned pointer is an unsettled dispute; conversion is an agreement above Money", 11 December, 22:54–23:01). The lead's (the answers, 13 and M2's item 4): "**Task 7 leaves** the part's table and the frame's §6; its number is not reused; the frame's count of tasks follows."
 
 Draft 15's task 7, quoted once (draft 15, "Tasks handed to cMIPs", at 6fda2ee4):
 
@@ -1136,13 +1136,13 @@ The frame's other lines are untouched; its row "8, 9, 10 … given by Developmen
 | 5 | Task 7 named by no field | resolved: his, task 7 leaves (answer 13; 8.15) |
 | 6 | An invoice's `to` and Envelopes' outside `to` | carried: the codemeister's |
 | 7 | Rule 5's first condition | resolved: answer 2, **invalid** |
-| 8 | "No rail Module", pending or unknown, the contrary receipt | resolved: answer 10, **not valid**, **unchecked**, **not valid** (rules 9 and 11, §2) |
+| 8 | "is no rail Module", pending or unknown, the contrary receipt | resolved: answer 10, **not valid**, **unchecked**, **not valid** (rules 9 and 11, §2) |
 | 9 | Version 0, or a skipped version | carried: answer 11, the part says nothing |
 | 10 | The vault's declaration kind | carried: the encoding's (§6) |
 | 11 | A refund receipt | resolved: answer 5, `paid` may name the receipt refunded (rule 16, the data table) |
 | 12 | Forks by `closes` and `previous`; rule 1's kept side | carried: answer 11, the part says nothing |
 | 13 | Development | carried: Development's part |
-| 14 | "The bytes the payer sees" | carried |
+| 14 | Rule 3's "the bytes the payer sees" | carried |
 | 15 | The tasks' fourth column | carried: answer 9, kept, to check |
 
 Resolved: 6 (1, 2, 5, 7, 8, 11). Carried: 9.
