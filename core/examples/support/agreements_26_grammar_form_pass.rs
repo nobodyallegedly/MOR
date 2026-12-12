@@ -535,24 +535,43 @@ pub fn apply(old: Vec<J>, stories: HashMap<usize, J>, draft: &str) -> Vec<J> {
         }
         let mut seen = vec![];
         decides.retain(|d| if seen.contains(d) { false } else { seen.push(d.clone()); true });
-        // Lines 66 and 67 ask whether an obligation is met: draft 26 as P20
+        // Lines 66 and 67 ask whether an obligation is met. Draft 26 as P20
         // left it answers that **met** or **not met** (§3.6), a move beyond
-        // the three the re-signing on P20 expects. Their answer stays as it
-        // was, with §3.6's sentence as P19 left it, and they are marked.
-        let p20_marked = i == 156 || i == 157;
+        // the three the re-signing on P20 expected, so P20's vectors kept
+        // their word and marked them. The MOR lead's answer 1 on PR 564
+        // makes it the expected move: on the MIR at e330f50e their word is
+        // **met** and **not met**, and §3.6's sentence as P19 left it gives
+        // way to the part's §2 sentence on a task's output.
+        let moved = i == 156 || i == 157;
+        if moved {
+            decides.retain(|d| d != D36_DEFAULT_P19);
+            decides.push(super::part::LINES_66_67_DECIDES.to_string());
+        }
         for d in &decides {
-            if d.starts_with("draft 26") && !(p20_marked && d == D36_DEFAULT_P19) {
+            if d.starts_with("draft 26") {
                 assert!(stands(d, draft), "case {i}: not found in draft 26: {d}");
             }
         }
         m.insert("decides".into(), json!(decides));
-        if p20_marked {
-            m.insert("for_the_codemeister".into(), json!({
-                "on": "the re-signing on P20 (draft 26 at 6c4d9125)",
-                "found": "draft 26, §3.6, *A task's output*, now: \"A verifier answers it **met** or **not met** where it asks whether an obligation is met, as it answers **dissolved** or **not dissolved** of the agreement, and **valid** or **not valid** for every other check under a socket\"",
-                "kept": "the answer's word as P19 left it (valid or not valid), with §3.6's sentence as P19 left it in `decides`, not found word for word at 6c4d9125; only the qualifier moved, per clock to as anchored",
-                "would_be": if i == 156 { "met, 5.5.3, as anchored, the K1 stub named" } else { "not met, 5.5.3, as anchored, the K1 stub named" },
-                "why_not_made": "a move beyond the three the re-signing expects (the MOR lead, 8 December): listed under \"moved otherwise\", not accepted, for the codemeister"
+        if moved {
+            let (old, new) = if i == 156 { ("valid", "met") } else { ("not valid", "not met") };
+            assert_eq!(m["answer"]["word"], json!(old));
+            m.get_mut("answer").unwrap()["word"] = json!(new);
+            // The case's reading always said that v1's anchoring to T is in
+            // the stand-in table ("so v1 is not provisional"); the builder
+            // had written only C's assent there. It is added, so that the
+            // table holds what the reading and the reason say.
+            let v1 = m["acts"].as_array().unwrap().iter().find(|a| a["label"].as_str().unwrap().ends_with("/v1, an anchoring, a role C fills")).unwrap().clone();
+            let rows = m.get_mut("layers").unwrap()["anchorings"][0]["times"].as_array_mut().unwrap();
+            rows.insert(0, json!({ "act": v1["id"], "label": v1["label"], "time": 900 }));
+            m.insert("moved".into(), json!({
+                "on": "the MIR at e330f50e (docs/mir/MIR.md, plain sha256 657a564762e55be2cf2db22d10857fbc3ebbdba725d07899f93312fb6e4b7bf9): the vectors for what the part answers",
+                "old": format!("{old}, 5.5.3, as anchored, the K1 stub named"),
+                "new": format!("{new}, 5.5.3, as anchored, the K1 stub named"),
+                "by": "the MOR lead's answer 1 to the codemeister's six on PR 564, 9 December, to check (docs/lead/notes/2026-11-30-answers-impact-sheet.md): \"**The two older cases asking whether an obligation is met:** moved to **met** and **not met**, 5.5.3, in the next vectors step; a fourth kind of move, expected.\"",
+                "decides": "draft 26's §3.6 sentence as P19 left it (\"A verifier answers it **valid** or **not valid**, naming that cMIP ...\"), not found at 6c4d9125, replaced by the part's §2 sentence on a task's output, quoted at e330f50e",
+                "anchorings": "v1's anchoring to anchoring T at 900 added to the stand-in table (layers.anchorings), before C's assent at 1000, as the case's reading and reason always said; without it, v1 would be provisional and the part's 5.8.5 would answer the obligation not shown (a question in the build log)",
+                "was_marked": "for_the_codemeister, on the re-signing on P20: the word kept, the move listed, not made",
             }));
         }
         m.insert("quoted_before".into(), json!({ "about": "quotations of draft 26 at b58e417 that this case carried when written, no longer found word for word in draft 26 at df056f6d: a record, not what decides it", "quotes": before }));
