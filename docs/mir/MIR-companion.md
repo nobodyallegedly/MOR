@@ -1839,3 +1839,11 @@ Each written once where its rule stands, labelled *Stated cost*: the inbox windo
 ### 11.4 Corrections to 10.12
 
 10.12 counted 40 marks on 35 lines. The closing pass's script counts every "to check", "waits on" and "the codemeister's to confirm", verbs included: 47 occurrences on 42 lines before, 20 on 18 after, of which the head's description of the marks (line 3, twice), two verbs (lines 466 and 1966) and the direction rule's verb (line 39) are not marks. The marks that remain are listed in the report, "The marks".
+
+## 12. The third closing pass (C3)
+
+*The scribe's session C3, 12 December 2026, on the document at 6068b32a. A record of work, not a decision. His words are quoted from the ledger at 56ab101f; every other line is the scribe's, or the MOR lead's where it says so. The pass's report is `docs/mir/report.md`.*
+
+**Why the header stops where it stops.** The frame's §7 now carries one sentence of included commentary, the MOR lead's wording, to check: Nobody, allegedly's to read: the header translates an act where it creates an obligation, and nothing before it; acts of Identity and of Text carry none by design. The line behind it is his, quoted in the ledger ("The header starts where an obligation starts; a specification's address is a map, said in the MIR", 12 December, 15:09–15:17) as the Fable window relayed it: "Personal responsibility has to start somewhere." Of it, he: "Personal responsibility is mine, but it’s commentary. I was just curious why it needed the extra nudge from me for the window to see the solution". It stands here, and not in the MIR's text. The window's item 6 (the acts which did the round's harm carry no header) is withdrawn by the same entry.
+
+**Where a specification's address leads.** Development's rule 3 now has one sentence of included commentary beside it, the MOR lead's wording, to check: Nobody, allegedly's to read: the map a specification's act id opens, by its creator's signature and by fields 4 and 5, and its limit. His lines, the same entry: "The spec leads to it specified specs no?"; "What are the fields we request when publishing a spec?"; "And the publishing itself is signed"; "Record it". And, from "The fee leaves the core; a specification is an address" (12 December): "we don’t build the mechanics, only the adressing". The sentence names no spot, no share and no mechanics.
