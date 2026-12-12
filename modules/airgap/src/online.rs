@@ -128,6 +128,7 @@ pub fn genesis(
         refs: None,
         hint: None,
         salt: random(rng),
+        for_: None,
     };
     let aux: [u8; 32] = random(rng);
     Ok(act::make(

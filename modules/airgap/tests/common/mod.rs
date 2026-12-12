@@ -275,6 +275,7 @@ impl Owner {
             refs: None,
             hint: None,
             salt,
+            for_: None,
         };
         let mut key = [0u8; 32];
         let mut nonce = [0u8; 24];

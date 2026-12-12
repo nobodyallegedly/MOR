@@ -304,6 +304,7 @@ fn three_acts() -> J {
                 None
             },
             salt: fixed_n(&format!("mor-core vector: salt {n}")),
+            for_: None,
         };
         let key: [u8; 32] = fixed(&format!("mor-core vector: content key {n}"));
         let nonce: [u8; 24] = fixed_n(&format!("mor-core vector: nonce {n}"));
@@ -366,6 +367,7 @@ fn invalid_acts() -> J {
         refs: None,
         hint: None,
         salt: fixed_n("mor-core vector: invalid salt"),
+        for_: None,
     };
     let mut cases: Vec<(String, act::Outside, Vec<u8>, &str)> = Vec::new();
 
@@ -520,6 +522,7 @@ fn sealed_container() -> J {
         refs: None,
         hint: None,
         salt: fixed_n("mor-core vector: sealed salt"),
+        for_: None,
     };
     let content_key: [u8; 32] = fixed("mor-core vector: sealed content key");
     let inner = act::make(

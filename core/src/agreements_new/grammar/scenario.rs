@@ -81,6 +81,7 @@ fn seal(seqs: &mut HashMap<Hash, Sequence>, label: &str, who: &Tid, spec: Hash, 
         refs: None,
         hint: None,
         salt: fixed(&format!("verifier/{label}/salt"))[..16].try_into().unwrap(),
+        for_: None,
     };
     let key = fixed(&format!("verifier/{label}/content key"));
     let nonce: [u8; 24] = fixed(&format!("verifier/{label}/nonce"))[..24].try_into().unwrap();

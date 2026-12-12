@@ -511,6 +511,7 @@ pub fn make_full(m: Make, acks: Option<Vec<Hash>>) -> Made {
         refs: None,
         hint: None,
         salt: fixed(&format!("{}/salt", m.label))[..16].try_into().unwrap(),
+        for_: None,
     };
     let key = fixed(&format!("{}/content key", m.label));
     let nonce: [u8; 24] = fixed(&format!("{}/nonce", m.label))[..24].try_into().unwrap();

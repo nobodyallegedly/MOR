@@ -56,6 +56,7 @@ fn raw(
         refs: None,
         hint: None,
         salt: sha256(label.as_bytes())[..16].try_into().unwrap(),
+        for_: None,
     };
     let key = sha256(format!("{label}/key").as_bytes());
     let nonce: [u8; 24] = sha256(format!("{label}/nonce").as_bytes())[..24].try_into().unwrap();
@@ -490,6 +491,7 @@ fn an_identity_born_under_a_scheme_the_client_lacks_is_unknown_8_4() {
         refs: None,
         hint: None,
         salt: [5; 16],
+        for_: None,
     };
     let ga = act::make(&inside, &[1; 32], &[2; 24], &Addressing { signer: None, binding: None, public: true, to: None }, |_| sig.clone());
     let gid = w.add(&ga);

@@ -97,6 +97,7 @@ fn make(m: Make) -> Made {
         refs: None,
         hint: None,
         salt: fixed(&format!("{}/salt", m.label))[..16].try_into().unwrap(),
+        for_: None,
     };
     if let Some(t) = m.tweak {
         t(&mut inside);
