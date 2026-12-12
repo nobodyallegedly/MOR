@@ -81,6 +81,10 @@ His message whole: "Let’s replace the wish… We’re working towards a final 
 - *Arrived at (to check):* the machine is a Module. The split of the rest sits right with him as the lead put it.
 - *The lead's, to check:* the wording of the split, all of it; that a rule published as a program names its machine by fingerprint, and a client lacking the machine answers unchecked; that no profile of a machine is written in the core; that the core is left as it is for a specification filling a spot.
 
+**The move is finished before adversarial review** (12 December, 13:38–13:41). The codemeister had reported a client's test, in `clients/nakisib`, hanging MOR's linux check for the second time in four days on a pull request that does not touch it; the MOR lead told him it was treating that as one more reason to finish the move to Dubsar's repository once the MIR is closed. He: "True. We need to finish the move to free you from that" Then: "Before adversial review" The lead read the order as the MIR's closing pass, then the move, then adversarial review, and asked whether to record the two lines: "Yes pls"
+- *Arrived at (to check):* the move to Dubsar's repository is finished before adversarial review.
+- *The lead's, to check:* that the closing pass comes first; that the move is timed with the codemeister, whose branch edits files that move; that the five steps of 29 November and their conditions stand, nothing being removed from MOR until Dubsar's checks are green and he says so.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**
