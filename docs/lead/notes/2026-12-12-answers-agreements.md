@@ -36,3 +36,20 @@
 6. **5.10.7 for an agreement holder:** by question 1, how an agreement signs an assent to its own filling is read as the rest of what it signs is; left for the closing pass.
 
 **For the codemeister, after A3:** the twelve format lines the session listed; payload key 4 retired; no new value.
+
+## A3's two questions, and the codemeister's four (12 December, 12:10)
+
+*The MOR lead's, to check. A3 left the document at 4b21bc72 (sha256 4068b451…555e, recomputed by the lead and matching).*
+
+**A3.** 1. Task 19 is the socket for 5.1.1: kept. 2. Task 19's row with its one added item: kept.
+
+**The codemeister, before the regeneration.**
+
+1. **The inside's key 11.** The lean: one small change to the core's act format first, as its own pull request: the inside gains an optional `for`, 32 bytes, at key 11; absent, no existing act changes a byte, shown by regenerating every layer's vectors unchanged. The builder does not write insides by hand. The core accepting keys 0 to 10 confirms that 11 is free: the "to check" on the key, in the frame's §9, Envelopes' §6 and Agreements' §6, is answered, and the closing pass removes the marks.
+2. **Which specification the acts name.** The lean: SPEC_DRAFT_26 stays, labelled a stand-in, until Development gives `AGREEMENTS` a value; then one re-signing.
+3. **What the vectors quote.** The lean: the cases that move quote the part at 4b21bc72; the rest move in the same re-signing as 2.
+4. **Terms carrying `for`.** Answered since by A3 (5.1.1): whether such Terms are the agreement's is the completion cMIP's (task 19), on his line in the ledger, "How an agreement makes Terms is not for MOR to specify: an agreement as a party, then cMIPs do the rest". So one checker case, passing in form, and no grammar case of the core's: there is nothing of the core's to compute there.
+
+**The keeper's identifier.** The reading now is the part's and Envelopes' rule 26: a relay has no identity of its own, and the identifier is its operator's identity hash. The vectors' label "stand-in" goes at the regeneration. That two relays of one operator cannot both be keepers (E18) stands as a stated cost, for the closing pass to see written.
+
+**For Envelopes' encoding, not now.** The part's inside does not write key 7 (`acks`); the core's does. No byte moves for it in this regeneration; it is listed for the day Envelopes' formats move to the MIR.
