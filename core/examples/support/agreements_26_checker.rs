@@ -614,6 +614,16 @@ pub fn write_checker(dir: &Path) {
     let m = am("amount, an empty list", arr(vec![]));
     push(&mut inv, Case { name: "terms: `amount` written as an empty list, `[]`", origin: "PR 518's answer 9 (on P20)", mark: "new", differs: None, acts: vec![&m], want: rejected("E19"), decides: &[Q_K22_FAULT], reading: &[R_LEAD_6, R_518_9] });
 
+    // On the MIR's Agreements part (4b21bc72): `for` at the inside's key 11.
+    // Made last, so that no other act's bytes move.
+    let wt = w("Terms made for X");
+    let m = terms_act("terms/Terms by A made for X, `for` at the inside's key 11", &a, first_terms(&a.id, &wt.id, &reader).for_(&xr.id));
+    push(&mut valid, Case { name: "terms: Terms by A carrying `for` at the inside's key 11, the root of X (an agreement authoring them): passing in form", origin: "the MIR's Agreements part (4b21bc72): Terms may carry `for`", mark: "new", differs: None, acts: vec![&wt, &m], want: PASS, decides: &[M_TERMS_FOR_ROW, M_511, M_FOR_ONE], reading: &[R_LEAD_1212_4, R_FOR_INSIDE, "whether these Terms are X's is the cMIP's in their `completion` socket (task 19; 5.1.1): no grammar case is written, there being nothing of the core's to compute; the checker reads the form only, and these Terms carry no `completion`"] });
+    let m = statement_act("statement/B's assent carrying payload key 4 [2, X]", &bb, stmt(&root.id, kind::ASSENT, None).set(sk::FOR, arr(vec![u(2), b(&xr.id)])));
+    push(&mut inv, Case { name: "statement: B's assent carrying payload key 4 in its old form, `[2, X's root]`, and no `for` in the inside", origin: "the MIR's Agreements part (4b21bc72): payload key 4 retired", mark: "new", differs: None, acts: vec![&m], want: rejected("E4"), decides: &[M_FOR_RETIRED, M_STMT_RETIRED, M_PRESENCE_E4], reading: &["encoding 3 at 6c4d9125 passed these bytes (E11's one form, `[2, root]`); the part retires the key, whatever it holds: rejected, E4"] });
+    let m = statement_act("statement/B's assent carrying payload key 4 [2, X] and for at key 11", &bb, stmt(&root.id, kind::ASSENT, None).set(sk::FOR, arr(vec![u(2), b(&xr.id)])).for_(&xr.id));
+    push(&mut inv, Case { name: "statement: B's assent carrying both payload key 4, `[2, X's root]`, and `for` at the inside's key 11, X's root", origin: "the MIR's Agreements part (4b21bc72): payload key 4 retired", mark: "new", differs: None, acts: vec![&m], want: rejected("E4"), decides: &[M_FOR_ONE, M_FOR_RETIRED, M_STMT_RETIRED, M_PRESENCE_E4], reading: &[R_FOR_INSIDE, "one fault only: a retired key; the inside's key 11 is in its one form, and naming the same root twice does not make the retired key read"] });
+
     let _ = (Q_ONE_ACT, Q_E19_AT, Q_S6, Q_D26_REPORT);
     let _ = Q_E28_STANDIN;
     write_file(dir, "valid.json", &json!({

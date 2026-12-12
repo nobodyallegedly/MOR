@@ -2184,6 +2184,66 @@
         "the MOR lead's answer 6 of 30 November, to check: \"As leaned: keys 12, 20, 21 and 22 written fresh; key 22's form is Money draft 15's `amount`.\"",
         "the MOR lead's answer 9 to PR 518, 30 November, to check (docs/lead/notes/2026-11-30-answers-impact-sheet.md): \"As leaned: rejected.\" The lean, in the build log's \"Vectors on the form pass\": \"E19, the rule of `amount`'s form.\""
       ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258200dc2123c12912bc6bc5fe5dab89ba48af197288edcb59e8c3b0ccc8bf5a1a1fd035820e3119fd7f0479796e6978c4264b23119338304ed92ff44ef8952650b7d7974f404581837e5625c0c00b4c929aedd46caa6165bc3d3222b23015589055820ce0a0c48a746607db3d22dd841c285dbcb18c0f7d08f0dbfe5b9002ae22407af58e01ae66392acaca6c4d9b0855c307aeb0c6f80dc70856e020d3f80b793a1b2c7e06be5e96cba59cc8c066a4481f84706bcb076c9dd6c758be378a9b980fd84792157058cb1c1860e75ac34076e0cf229dfbbf7d48e612af73de285ca52ced9a2c041a30504f2a7b4c0655de069e4b3f5b32ce9c82990a8dc5ca0912b74ef364b9fa7181bbc8a3419d0f3db52ff19740541d05556f2cd6542a0487f713afc3bfaf8bcc5d25fd5ba23bbaf8763dd932d7a594c315636f253e945b6f02c2e630a6104314a32a5daee9f1f28c88b92455ffa00b0e614cc4de0d41b4bc95e74145dccd483015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840dabda95639be63391ece3ad6bb630ac3c2d95d27ee3280be7178694ed4485f83d7118ee0217c8b2272a4862b8defddb54d329d7a64451f75f72cc1f5442091d5",
+          "id": "0183167111e231da65f1cc3e181ac6fc0836346beb708eed6127388353ac718c",
+          "key": null,
+          "label": "statement/B's assent carrying payload key 4 [2, X]",
+          "payload": "a4015820da9a84322fdc5511b149099207ddd18289a075e253589a4b2d09e433a053a7f402000482025820a42a0bf8aecaceac8dec20dd46619bd03f50eb0c271ceba533c5642aa1ca6c710680"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": "E4",
+        "verdict": "rejected"
+      },
+      "decides": [
+        "the MIR at 4b21bc72, Agreements, §3, \"`for` is one field\": \"A Statement's own `for`, encoding 3's payload key 4 in the form `[2, root]` (E11), is retired, never given again.\"",
+        "the MIR at 4b21bc72, Agreements, §3, the Statement's CDDL: \"; retired, never given again under SPEC_DRAFT_26 (section 2): 0, 5, 7; and 4, `for`, moved to the inside's key 11 (below)\"",
+        "the MIR at 4b21bc72, Agreements, §3, \"Presence, in a Statement\" (E20): \"Any of these otherwise, and a retired key (0, 4, 5 or 7), is not an Agreements act (E4, E20).\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "statement: B's assent carrying payload key 4 in its old form, `[2, X's root]`, and no `for` in the inside",
+      "origin": "the MIR's Agreements part (4b21bc72): payload key 4 retired",
+      "reading": [
+        "encoding 3 at 6c4d9125 passed these bytes (E11's one form, `[2, root]`); the part retires the key, whatever it holds: rejected, E4"
+      ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820cf055b8b7fdd665e74df6a5c99955b08e2d8904699d51e2c895935c9c86afc630358201bc4f9608044ce2d67d508780948127a187d34ae8571c5abb9e3dbedf9932d6d045818204e08267df97d39c4eea9e46af023d1a51546119c1398cf0558207ccb7bac1dfe9944aac65dc0e1994b23f2991fff977c451e057bd4e38aef90165901038c4ae0d48135467552908e335163cfb9ae34f24e5dcd3711347ef2528bb6459702e6351d7232ffebe198550aa1740dcf93be37c00c2f28aedc0bea53d5f8846ad2e385ca959926765b20a015bf17f7e3ddcb3c8a5231456c05e0aa2ea7babb257667887166903375cb82326b910e75749e2dbd42facd67b815629284b960fd5ae09f747e2adc1fe66ab1401754451bbd253a1c0b456190e74b1b0f7f86c3d74b5a146d1286b1e98e104f6b8a843cedcb8d3a344dff6d8e07ed57b970d76c36addcd0046634149a7080d3eb6a1e97c6f7f86b690c308c5e67cdc48d7723df2652ff83923aa4622a8d54e372762bc2928a63bec3a5a6a62a7b15c6929edbfefaf527602483015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea58406065205a67c00b067e0828da72680c5ba7a2832bb02c39a42ff4588087d051bbb51a3b7fe587bafc440888754376bd6ecdd94b54c28e5ce1708089a1e94e8673",
+          "id": "15042fe1a40511f4482d96cfcb52841c588e3e99a8ee1b20807c3bde43e8e980",
+          "key": null,
+          "label": "statement/B's assent carrying payload key 4 [2, X] and for at key 11",
+          "payload": "a4015820da9a84322fdc5511b149099207ddd18289a075e253589a4b2d09e433a053a7f402000482025820a42a0bf8aecaceac8dec20dd46619bd03f50eb0c271ceba533c5642aa1ca6c710680"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": "E4",
+        "verdict": "rejected"
+      },
+      "decides": [
+        "the MIR at 4b21bc72, Agreements, §3, \"`for` is one field\": \"Terms and Statements carry `for` as every act but an act of Identity does: the frame's common field (the frame, §4), at the inside's key 11 (Envelopes, §3; its key to check, Envelopes, §6), the root of the agreement the act is made for, by the act id of its Terms act.\"",
+        "the MIR at 4b21bc72, Agreements, §3, \"`for` is one field\": \"A Statement's own `for`, encoding 3's payload key 4 in the form `[2, root]` (E11), is retired, never given again.\"",
+        "the MIR at 4b21bc72, Agreements, §3, the Statement's CDDL: \"; retired, never given again under SPEC_DRAFT_26 (section 2): 0, 5, 7; and 4, `for`, moved to the inside's key 11 (below)\"",
+        "the MIR at 4b21bc72, Agreements, §3, \"Presence, in a Statement\" (E20): \"Any of these otherwise, and a retired key (0, 4, 5 or 7), is not an Agreements act (E4, E20).\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "statement: B's assent carrying both payload key 4, `[2, X's root]`, and `for` at the inside's key 11, X's root",
+      "origin": "the MIR's Agreements part (4b21bc72): payload key 4 retired",
+      "reading": [
+        "`for` is written at the inside's key 11 by the core's act format (`Inside::for_`, pull request 597), not in the payload; the MOR lead's answer 1 of 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md, \"The codemeister, before the regeneration\"): \"the inside gains an optional `for`, 32 bytes, at key 11\"",
+        "one fault only: a retired key; the inside's key 11 is in its one form, and naming the same root twice does not make the retired key read"
+      ]
     }
   ],
   "spec": {
