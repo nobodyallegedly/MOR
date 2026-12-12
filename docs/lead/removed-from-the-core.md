@@ -71,6 +71,14 @@
 | **The relay program; the gauntlet; clients and their sites** | The MOR repository | "MOR is MOR"; "Anything that is not core moves there" | Already Dubsar's, by the move |
 | **A simulated run with a compromised popular client** | Asked on 10 December | "Trying to make MOR1 perfect will slow MOR down." | If wanted, a scenario of Dubsar's own |
 
+## Development
+
+| What left | Where it stood | By which line | Rebuilt from (the lead's reading, to check) |
+| --- | --- | --- | --- |
+| **The label of a proof-of-delivery checker** (field 12 of a specification) | Development draft 12, rule 11's note and Part three | "So, it needs to become a field in the specs publishing cMIP and module" | A field in the cMIP and Module that publish specifications; no verifier ever read it |
+| **A MIP as a kind of specification** (kind 8); **the MICS document as a kind** (kind 6) | Development draft 12, Part three | "MIP left long ago, as what we are cooking are not proposals"; "I think a single document is best." | Nothing to rebuild for the core; forking a chapter or the document is a Module, Dubsar's ("Dubsar will work on module that allows chapters to be forked, not only the full document.") |
+| **Forking one chapter; telling a chapter from a document; composing a document from chapters; who forked what** | Never in the core | The same line | The chapter-forking Module, from the seven chapter names and a recipe that runs over any text (Dubsar's note, 4e0c9e0) |
+
 ## To add as the remaining parts are written
 
 Money's part, Agreements' part and Development's part will each add rows; so will the closing pass. Each part's report carries a table of what it removed, which is the source for this list.
