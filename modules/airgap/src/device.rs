@@ -1015,6 +1015,7 @@ impl Signer {
             refs: None,
             hint: None,
             salt: random(rng),
+            for_: None,
         };
         // Summarise from the exact bytes that will be signed.
         let exact = Inside::decode(&inside.encode()).map_err(|e| bad(format!("{e:?}")))?;
@@ -1373,6 +1374,7 @@ pub fn deal_genesis(
         refs: None,
         hint: None,
         salt: random(rng),
+        for_: None,
     };
     let opt_rand: [u8; 16] = random(rng);
     let a = act::make(

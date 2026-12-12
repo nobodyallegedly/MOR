@@ -191,6 +191,7 @@ impl Sc {
             refs: None,
             hint: None,
             salt: g(&format!("{label}/salt"))[..16].try_into().unwrap(),
+            for_: None,
         };
         let key = g(&format!("{label}/content key"));
         let nonce: [u8; 24] = g(&format!("{label}/nonce"))[..24].try_into().unwrap();

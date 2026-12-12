@@ -843,6 +843,7 @@ impl Node {
             refs: None,
             hint: None,
             salt: operator::random::<16>(),
+            for_: None,
         };
         let act = operator::seal_public(&inside, Some(op), None, |id| {
             chain_key.sign(id, Some(&operator::random::<16>()))

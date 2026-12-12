@@ -3173,6 +3173,7 @@ fn s7g_text(out: &mut Out) {
             refs: None,
             hint: None,
             salt: sha256(b"s7g text: a private act's salt")[..16].try_into().unwrap(),
+            for_: None,
         };
         let (key, nonce) = content_key_for(&inside, Some(p.id), Some(p.binding));
         let sk = p.sign.clone();

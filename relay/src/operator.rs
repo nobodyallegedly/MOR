@@ -201,6 +201,7 @@ pub fn create(identity_spec: &Hash, base: &str) -> (Keys, Act) {
         refs: None,
         hint: None,
         salt: random::<16>(),
+        for_: None,
     };
     let genesis = seal_public(&inside, None, None, |id| key.sign(id, &random::<32>()));
     let keys = Keys {
@@ -258,6 +259,7 @@ impl Operator {
             refs: None,
             hint: None,
             salt: random::<16>(),
+            for_: None,
         };
         seal_public(&inside, Some(self.id), Some(self.binding), |id| {
             self.key.sign(id, &random::<32>())

@@ -35,6 +35,7 @@ fn inside_with(refs: Vec<Ref>) -> Inside {
         refs: Some(refs),
         hint: None,
         salt: [7; 16],
+        for_: None,
     }
 }
 

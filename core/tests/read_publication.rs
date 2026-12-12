@@ -31,7 +31,7 @@ fn publication(owners: Option<Hash>) -> Publication {
 }
 
 fn inside(payload: Vec<(Value, Value)>, objects: Option<Vec<Object>>) -> Inside {
-    Inside { spec: h("the Agreements MIR"), type_: 6, prev: None, objects, payload, position: None, summary: None, acks: None, refs: None, hint: None, salt: [0; 16] }
+    Inside { spec: h("the Agreements MIR"), type_: 6, prev: None, objects, payload, position: None, summary: None, acks: None, refs: None, hint: None, salt: [0; 16], for_: None }
 }
 
 #[test]

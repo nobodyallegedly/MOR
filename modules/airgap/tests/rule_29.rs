@@ -42,6 +42,7 @@ fn thiefs_rotation(o: &Owner, label: &str) -> Act {
         refs: None,
         hint: None,
         salt: [3; 16],
+        for_: None,
     };
     act::make(&inside, &[1; 32], &[2; 24], &Addressing { signer: Some(o.identity), binding: None, public: true, to: None }, |id| key.sign(id, None))
 }

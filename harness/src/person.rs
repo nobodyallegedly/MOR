@@ -80,6 +80,7 @@ fn inside(spec: Hash, type_: u64, payload: Vec<(Value, Value)>) -> Inside {
         refs: None,
         hint: None,
         salt: random::<16>(),
+        for_: None,
     }
 }
 
