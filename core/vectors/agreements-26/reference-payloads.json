@@ -1,5 +1,5 @@
 {
-  "about": "Reference payloads, for comparing a stranger's encoder with this one: each payload's deterministic CBOR bytes, before signing, without the act around it, and their plain SHA-256; with the answer of a checker of encoding 3 (at 6c4d9125) handed the act that carries it alone, signed by `signed_by`, under draft 26's spec hash. X1, X2 (twice), X3, X6 and X8 are stage one's, kept; X4, X5, X6 (an author's assent) and X7 are retired (retired/reference-26-retired.json). Y1 to Y9: the codemeister's examples of 30 November. Z1 to Z7: the codemeister's examples after P18 and P19 (2 December), Z5 to Z7 written on Y5 as he corrected them. Every fingerprint is the SHA-256 of the ASCII label given. TEST DATA.",
+  "about": "Reference payloads, for comparing a stranger's encoder with this one: each payload's deterministic CBOR bytes, before signing, without the act around it, and their plain SHA-256; with the answer of a checker of encoding 3 (at 6c4d9125) handed the act that carries it alone, signed by `signed_by`, under draft 26's spec hash. X1, X2 (twice), X3, X6 and X8 are stage one's, kept; X4, X5, X6 (an author's assent) and X7 are retired (retired/reference-26-retired.json). Y1 to Y9: the codemeister's examples of 30 November. Z1 to Z7: the codemeister's examples after P18 and P19 (2 December), Z5 to Z7 written on Y5 as he corrected them, and written again on the MIR's Agreements part (4b21bc72): `for` is no longer in a payload but at the inside's key 11, so Z5 to Z7 give, beside the payload, `inside`: a reference inside around it (its fields listed there, labelled), its bytes, their plain SHA-256, and its commitment, `tagged_hash(\"MOR/inside\", inside)` (Envelopes, §3). Every fingerprint is the SHA-256 of the ASCII label given. TEST DATA.",
   "labels": [
     {
       "label": "test:ana",
@@ -432,6 +432,13 @@
         "rule": null,
         "verdict": "pass"
       },
+      "inside": {
+        "about": "a reference inside around this payload, labelled: 0 spec SPEC_DRAFT_26; 1 the type; 2 prev []; 4 this payload, byte for byte; 5 position 1; 6 the running summary of an empty sequence; 10 salt, the first 16 bytes of the SHA-256 of test:salt-1; 11 `for`, where present. Not an act's: the act around it (outside, lock, signature) is not given. TEST DATA",
+        "bytes": "a80058207ddb3b1111b6beb6fc3ecc0c54a0ac291d7b7aa836670f67eb318d4cb5eb879a0101028004a4015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d5020006800c01050106582000000000000000000000000000000000000000000000000000000000000000000a509acaf8bdb471244a91c3e485949f29580b5820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+        "commitment": "e7ace8ab2504c08606432309916083e3bbbc21df94ad78d8b016b4c12579c7d2",
+        "for": "ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+        "sha256": "c643b3138e407cbf0380de8b59bc7de1e06a12082e06661df6d786f473b5089f"
+      },
       "name": "Z5",
       "notes": [
         "written again on the MIR's Agreements part (4b21bc72): before, `for` was payload key 4, `[2, test:root-a]` (encoding 3, E11); now it is the inside's key 11, so the payload is Y5's and the inside carries 11: test:root-a",
@@ -454,6 +461,13 @@
         "rule": "E4",
         "verdict": "rejected"
       },
+      "inside": {
+        "about": "a reference inside around this payload, labelled: 0 spec SPEC_DRAFT_26; 1 the type; 2 prev []; 4 this payload, byte for byte; 5 position 1; 6 the running summary of an empty sequence; 10 salt, the first 16 bytes of the SHA-256 of test:salt-1; 11 `for`, where present. Not an act's: the act around it (outside, lock, signature) is not given. TEST DATA",
+        "bytes": "a70058207ddb3b1111b6beb6fc3ecc0c54a0ac291d7b7aa836670f67eb318d4cb5eb879a0101028004a5015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d502000482005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a306800c01050106582000000000000000000000000000000000000000000000000000000000000000000a509acaf8bdb471244a91c3e485949f2958",
+        "commitment": "5720544c463206af76aaf51b4b426de37af7347181d1d01f6564d213cbd34355",
+        "for": null,
+        "sha256": "2ea3b978a22a63c0a5669bd117a24b419946996d6e8c9a2936fb41058ee742dd"
+      },
       "name": "Z6",
       "notes": [
         "written again on the MIR's Agreements part (4b21bc72): the payload is unchanged, byte for byte; the answer moves from rejected, E11 (encoding 3: `for` in another form than `[2, root]`) to rejected, E4 (payload key 4 retired, whatever it holds)",
@@ -473,6 +487,13 @@
         ],
         "rule": "E4",
         "verdict": "rejected"
+      },
+      "inside": {
+        "about": "a reference inside around this payload, labelled: 0 spec SPEC_DRAFT_26; 1 the type; 2 prev []; 4 this payload, byte for byte; 5 position 1; 6 the running summary of an empty sequence; 10 salt, the first 16 bytes of the SHA-256 of test:salt-1; 11 `for`, where present. Not an act's: the act around it (outside, lock, signature) is not given. TEST DATA",
+        "bytes": "a80058207ddb3b1111b6beb6fc3ecc0c54a0ac291d7b7aa836670f67eb318d4cb5eb879a0101028004a5015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d50200055820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d506800c01050106582000000000000000000000000000000000000000000000000000000000000000000a509acaf8bdb471244a91c3e485949f29580b5820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+        "commitment": "8cf77b1f61485ca59db252b941a9c645a5012be306aeabd8caa22024747ffb8b",
+        "for": "ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+        "sha256": "b4a42d675a4523bad762fb64414ff7bebcdd944ff7e9bfb2465018392c52b7f1"
       },
       "name": "Z7",
       "notes": [
