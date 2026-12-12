@@ -62,7 +62,7 @@ const Q584: &str = "draft 26, 5.8.4: \"Terms that do not supply what a cMIP they
 const Q584_READ: &str = "draft 26, 5.8.4: \"A cMIP declares what it needs in its own published text, in the form Development gives (§2, §7), and a verifier reads it from that act; where the verifier lacks the cMIP, this rule is **unchecked** for it.\"";
 const Q583_LACK: &str = "draft 26, 5.8.3: \"Where the verifier lacks the cMIP, the answer is **unchecked** (§3.6).\"";
 const Q5124_RES: &str = "draft 26, 5.12.4: \"A resolve that resolves is answered **shown**, naming this rule, for what it does; one made under a power to resolve is also answered **valid** for that power's check (5.12.5).\"";
-const E24: &str = "encoding 3, E24: \"Statements whose payloads have the same bytes under the keys 1 (`terms`), 2 (`kind`), 3 (`content`), 4 (`for`), 9 (`settlement`), 10 (`resolves`), 11 (`continues`) and 12 (`role`), a key absent in one being absent in the other; their `previous` and `relies_on` may differ.\"";
+const E24: &str = "the MIR at 4b21bc72, Agreements, §3, \"One signing of an agreement\" (E24; 5.1.2): \"An agreement that signs by all its signers signs by one act of each: Statements whose payloads have the same bytes under keys 1, 2, 3, 9, 10, 11 and 12, a key absent in one being absent in the other, and which carry the same `for`, at the inside's key 11; their `previous` and `relies_on` may differ.\"";
 
 const D_FORK_TWO: &str = "draft 26, §3.3, **Fork**: \"two competing attempts to dissolve one agreement, each respecting all signatures and conditions, neither proven first (5.5.5)\"";
 const D_CASE9: &str = "draft 26, §4.4, case 9: \"under 5.2.4: a Statement whose route reaches no text.\"";
@@ -580,7 +580,7 @@ pub fn cases() -> Vec<G> {
         let n1 = s.root("5.12.4/N1, by A alone, closing X", &a, terms(signers(&[&a])).set(tk::CLOSING_POINTER, arr(vec![b(&x)])));
         let n2 = s.root("5.12.4/N2, by B alone, closing X", &bb, terms(signers(&[&bb])).set(tk::CLOSING_POINTER, arr(vec![b(&x)])));
         let cm = s.root("5.12.6/M, by C (C alone), relying on N2", &c, terms(signers(&[&c])).set(tk::RELIES_ON, arr(vec![b(&n2)])));
-        let r = s.st("5.12.4/A's resolve for X: N1 continues", &a, v::stmt(&x, v::kind::RESOLVE, None).set(sk::RESOLVES, v::sorted_set(vec![b(&n1), b(&n2)])).set(sk::CONTINUES, b(&n1)).set(sk::FOR, who_agreement(&x)));
+        let r = s.st("5.12.4/A's resolve for X: N1 continues", &a, v::stmt(&x, v::kind::RESOLVE, None).set(sk::RESOLVES, v::sorted_set(vec![b(&n1), b(&n2)])).set(sk::CONTINUES, b(&n1)).for_(&x));
         let k3 = || vec![asked("K3", stub::K3, "X's power of sort resolves: A's resolve", "yes: A is listed"), asked("K4", stub::K4, "do these acts meet X's ending condition? (parameters [0, 1])", "valid with either attempt alone: one known party")];
         out.push(nc("5.12.4, 5.12.5: two attempts to dissolve X resolved by a resolve made under X's power to resolve, its `for` naming X by its root: N1 continues", "5.12.4", vec![Q5124_TWO, Q5124_RES, D5125_ANS], &[], &s, "resolution", vec![r], k3(),
             ans("shown", "5.12.4", "as shown", "the resolve names both tips and continues N1, made under X's power to resolve, its `for` naming X by its root, the power read from X's own Terms: N1 counts as the attempt, N2 is set aside").who(&n1),
@@ -657,7 +657,7 @@ pub fn cases() -> Vec<G> {
         let x = s.root_body("5.1.2/dissolved/X, by J (J alone), a power of sort assent for J", &j, terms(signers(&[&j])).set(tk::POWERS, arr(vec![power(u(0), &[&j.id])])), k1(true));
         let dj = dissolve(&mut s, "5.1.2/dissolved/J's act that would dissolve X", &j, &x);
         let y = s.root("5.1.2/dissolved/Y, by A (A, and X as a party)", &a, terms(vec![v::party_signer(&a.id), arr(vec![u(2), b(&x)])]));
-        let ja = s.st("5.1.2/dissolved/J's assent to Y for X, after X is dissolved", &j, v::stmt(&y, v::kind::ASSENT, None).set(sk::FOR, who_agreement(&x)).set(sk::RELIES_ON, arr(vec![b(&dj)])));
+        let ja = s.st("5.1.2/dissolved/J's assent to Y for X, after X is dissolved", &j, v::stmt(&y, v::kind::ASSENT, None).for_(&x).set(sk::RELIES_ON, arr(vec![b(&dj)])));
         out.push(nc("5.1.2: J's act for X, shown after the act that dissolves X: X's Terms are dissolved: not X's signature", "5.1.2", vec![D512_SIG, D512_OWN, Q553_DISS], &[R_K7D], &s, "signature_of", vec![ja],
             vec![asked("K1", stub::K1, "X's words: is every open obligation met? (parameters {1: true})", "met")],
             ans("not shown", "5.1.2", "as shown", "its `for` names X by its root, and X's Terms, which that root names, are dissolved: J's act that would dissolve X meets its default (J, its one known party), and the K1 stub answers no open obligation not met; J's act is shown after it"), vec![]));
@@ -669,8 +669,8 @@ pub fn cases() -> Vec<G> {
             let x2 = s.root(&format!("5.1.2/one signing, {label}/X2, by J (J and K), no power"), &j, terms(signers(&[&j, &k])));
             s.assent(&format!("5.1.2/one signing, {label}/K's assent to X2"), &k, &x2, &x2);
             let y = s.root(&format!("5.1.2/one signing, {label}/Y, by A (A, X2 as a party, and two roles)"), &a, terms(vec![v::party_signer(&a.id), arr(vec![u(2), b(&x2)]), v::role(stub_socket(stub::K5, arr(vec![arr(vec![]), Value::Bool(true)]))), v::role(stub_socket(stub::K5, arr(vec![arr(vec![b(&j.id)]), Value::Bool(true)])))]));
-            let ja = s.st(&format!("5.1.2/one signing, {label}/J's assent to Y for X2, role 2"), &j, v::stmt(&y, v::kind::ASSENT, None).set(sk::FOR, who_agreement(&x2)).set(sk::ROLE, u(2)));
-            s.st(&format!("5.1.2/one signing, {label}/K's assent to Y for X2, role {}", if same { 2 } else { 3 }), &k, v::stmt(&y, v::kind::ASSENT, None).set(sk::FOR, who_agreement(&x2)).set(sk::ROLE, u(if same { 2 } else { 3 })));
+            let ja = s.st(&format!("5.1.2/one signing, {label}/J's assent to Y for X2, role 2"), &j, v::stmt(&y, v::kind::ASSENT, None).for_(&x2).set(sk::ROLE, u(2)));
+            s.st(&format!("5.1.2/one signing, {label}/K's assent to Y for X2, role {}", if same { 2 } else { 3 }), &k, v::stmt(&y, v::kind::ASSENT, None).for_(&x2).set(sk::ROLE, u(if same { 2 } else { 3 })));
             if same {
                 out.push(nc("5.1.2 (E24): J's and K's assents to Y for X2 carry the same `role`: one signing; X2 has signed", "5.1.2", vec![D512_ONE, E24], &[], &s, "signature_of", vec![ja], vec![],
                     ans("shown", "5.1.2", "as shown", "the two acts are the same act but for their signer and place in line, `role` included; X2 is complete, by default (J's Terms act, K's assent)"), vec![]));
@@ -760,7 +760,7 @@ pub fn cases() -> Vec<G> {
         s.assent(&format!("{l}/B's assent to D"), &bb, &d, &d);
         let y = s.root(&format!("{l}/Y, by C (C, and D as a party)"), &c, terms(vec![v::party_signer(&c.id), arr(vec![u(2), b(&d)])]));
         let ga_p = |rel: Option<Value>| {
-            let p = v::stmt(&y, v::kind::ASSENT, None).set(sk::FOR, who_agreement(&d));
+            let p = v::stmt(&y, v::kind::ASSENT, None).for_(&d);
             match rel {
                 Some(r) => p.set(sk::RELIES_ON, r),
                 None => p,
@@ -812,7 +812,7 @@ pub fn cases() -> Vec<G> {
         let d = s.root_body(&format!("{l}/D, by A (A and B), anchoring T, K4: from point 100, a power of sort assent for G"), &a, terms(signers(&[&a, &bb])).set(tk::ANCHORING, b(&anchoring)).set(tk::CONDITION, stub_socket(stub::K4, arr(vec![u(3), u(100)]))).set(tk::POWERS, arr(vec![power(u(0), &[&gg.id])])), k1(true));
         let bd = s.assent(&format!("{l}/B's assent to D"), &bb, &d, &d);
         let y = s.root(&format!("{l}/Y, by C (C, and D as a party), anchoring T"), &c, terms(vec![v::party_signer(&c.id), arr(vec![u(2), b(&d)])]).set(tk::ANCHORING, b(&anchoring)));
-        let ga = s.st(&format!("{l}/G's assent to Y, for D"), &gg, v::stmt(&y, v::kind::ASSENT, None).set(sk::FOR, who_agreement(&d)));
+        let ga = s.st(&format!("{l}/G's assent to Y, for D"), &gg, v::stmt(&y, v::kind::ASSENT, None).for_(&d));
         anchorings(&mut s, &anchoring, &[(d, 10), (bd, 20), (y, 30), (ga, at)]);
         s.stand_ins.push(("declared needs".into(), json!([{ "cmip": v::hx(&stub(stub::K4)), "stub": stub::K4, "needs": ["an anchoring"], "with_parameters": "[3, t]", "stand_in": "what a cMIP declares it needs in its own published text, labelled a stand-in: the form is Development's (draft 26, §7)" }])));
         let stubs = vec![
@@ -840,7 +840,7 @@ pub fn cases() -> Vec<G> {
         let note = |c: &str| P::new().set(sk::TERMS, b(&x)).set(sk::KIND, stub_socket(stub::K7, Value::Null)).set(sk::PREVIOUS, previous(Some(&bx))).set(sk::CONTENT, txt(c));
         let n1 = s.st_raw("5.12.5/line/B's note", &bb, note("one"));
         let n2 = s.st_raw("5.12.5/line/B's other note, naming the same previous", &bb, note("the other"));
-        let r = s.st("5.12.5/line/G's resolve of B's line, for M: B's note continues", &gg, v::stmt(&x, v::kind::RESOLVE, None).set(sk::RESOLVES, v::sorted_set(vec![b(&n1), b(&n2)])).set(sk::CONTINUES, b(&n1)).set(sk::FOR, who_agreement(&m)));
+        let r = s.st("5.12.5/line/G's resolve of B's line, for M: B's note continues", &gg, v::stmt(&x, v::kind::RESOLVE, None).set(sk::RESOLVES, v::sorted_set(vec![b(&n1), b(&n2)])).set(sk::CONTINUES, b(&n1)).for_(&m));
         let k3 = || vec![asked("K3", stub::K3, "M's power of sort resolves: G's resolve of B's line in X", "yes: G is listed")];
         out.push(nc("5.12.5: B's line in X forks (two notes naming his assent); G resolves it under M's power to resolve, M being B's Terms, its `for` naming M: shown, and valid for the power's check, naming its K3 cMIP and G", "5.12.5", vec![D5125_LINE, D5125_VALID, D5124_SHOWN], &[R_EVE_6], &s, "resolution", vec![r], k3(),
             ans("shown", "5.12.4", "as shown", "the resolve names both tips of B's line and continues his first note; made under M's power to resolve, M carrying B's assent (his Terms act), its `for` naming M by its root, its `previous` G's own (none: G's first act within X)").who(&n1),

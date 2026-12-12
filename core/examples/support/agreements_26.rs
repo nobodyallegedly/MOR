@@ -220,9 +220,9 @@ pub fn party_role(sort: Option<u64>, what: Option<&Hash>, spot: Option<Value>) -
 }
 
 /// The keeper field, key 8 (encoding 3, section 4): a list always, a set
-/// (sorted, each keeper once). Each entry is a keeper's identifier; until
-/// Identity and Envelopes give a relay one, the identity hash of the relay's
-/// operator, labelled a stand-in (E6). Here, test stand-ins.
+/// (sorted, each keeper once). Each entry is a keeper's identifier: the
+/// identity hash of the relay's operator (the MIR at 4b21bc72, Agreements,
+/// §3, E6; Envelopes, rule 26). Here, test identities.
 pub fn keeper(ids: &[Hash]) -> Value {
     sorted_set(ids.iter().map(b).collect())
 }
@@ -244,7 +244,8 @@ pub fn amount(unit: &Hash, value: u64) -> Value {
 /// `control`, `calls`, `data`), a Statement's keys 0 and 7, and a role's
 /// keys 0 and 1. Terms keys 0, 1, 17 and 18 (a version, a resolving update)
 /// are left: the stories that carry them are retired, and the act that
-/// carries them is rejected (E4), as encoding 3 says.
+/// carries them is rejected (E4), as encoding 3 says. A Statement's key 4,
+/// `for` in the form `[2, root]`, is moved to the inside's key 11.
 pub fn strip_retired(type_: u64, p: P) -> P {
     let mut p = p;
     if type_ == TERMS {
@@ -267,6 +268,17 @@ pub fn strip_retired(type_: u64, p: P) -> P {
     } else if type_ == STATEMENT {
         for k in sk::RETIRED {
             p = p.drop(*k);
+        }
+        // `for` as the older builders write it, payload key 4 `[2, root]`
+        // (encoding 3, E11), is the inside's key 11 now (the MIR at
+        // 4b21bc72, Agreements, §3, "`for` is one field"): moved there. Any
+        // other form stays where it is written; no case written holds one
+        // (`agreements_26_grammar::write` checks it).
+        if let Some((_, Value::Array(w))) = p.0.iter().find(|(k, _)| *k == sk::FOR).cloned() {
+            if let [Value::Uint(2), Value::Bytes(root)] = w.as_slice() {
+                let root: Hash = root.as_slice().try_into().unwrap();
+                p = p.drop(sk::FOR).for_(&root);
+            }
         }
     }
     p
@@ -331,6 +343,12 @@ pub mod sk {
     pub const TERMS: u64 = 1;
     pub const KIND: u64 = 2;
     pub const CONTENT: u64 = 3;
+    /// Payload key 4: `for` as encoding 3 wrote it, `[2, root]` (E11).
+    /// Retired by the MIR's Agreements part at 4b21bc72 (§3, the Statement's
+    /// CDDL: "retired, never given again under SPEC_DRAFT_26 (section 2): 0,
+    /// 5, 7; and 4, `for`, moved to the inside's key 11"): written now only
+    /// in a vector that holds it on purpose. An act made for an agreement
+    /// carries `for` in the inside ([`super::P::for_`]).
     pub const FOR: u64 = 4;
     pub const UNDER: u64 = 5;
     pub const PREVIOUS: u64 = 6;
@@ -353,6 +371,10 @@ pub mod kind {
     pub const CONTEST: u64 = 2;
     pub const RESOLVE: u64 = 3;
 }
+
+/// Not a payload key: where [`P::for_`] holds the root of the agreement an
+/// act is made for, which the builder writes at the inside's key 11.
+pub const INSIDE_FOR: u64 = u64::MAX;
 
 /// A payload: a closed map of small unsigned keys (E4). `cbor::encode`
 /// sorts the keys, so the order given here is not the order written.
@@ -377,8 +399,28 @@ impl P {
         self
     }
 
+    /// The act is made for the agreement whose root is `root`: `for`, the
+    /// frame's common field, at the inside's key 11 (the MIR at 4b21bc72,
+    /// the frame, §4; Envelopes, §3; Agreements, §3, "`for` is one field").
+    /// It is held beside the payload's keys under [`INSIDE_FOR`] and written
+    /// into the inside's `for_` by [`make_full`] and the grammar's `Sc::make`,
+    /// never into the payload.
+    pub fn for_(self, root: &Hash) -> Self {
+        self.set(INSIDE_FOR, b(root))
+    }
+
+    /// The root `for` names, where [`P::for_`] set one.
+    pub fn inside_for(&self) -> Option<Hash> {
+        self.0.iter().find(|(k, _)| *k == INSIDE_FOR).map(|(_, v)| match v {
+            Value::Bytes(x) => <Hash>::try_from(x.as_slice()).expect("`for` at the inside's key 11 is 32 bytes"),
+            _ => unreachable!(),
+        })
+    }
+
+    /// The payload's entries: every key set, but [`INSIDE_FOR`], which is
+    /// the inside's.
     pub fn entries(&self) -> Vec<(Value, Value)> {
-        self.0.iter().map(|(k, v)| (u(*k), v.clone())).collect()
+        self.0.iter().filter(|(k, _)| *k != INSIDE_FOR).map(|(k, v)| (u(*k), v.clone())).collect()
     }
 
     /// The payload's bytes, as they stand in the act's inside.
@@ -511,7 +553,7 @@ pub fn make_full(m: Make, acks: Option<Vec<Hash>>) -> Made {
         refs: None,
         hint: None,
         salt: fixed(&format!("{}/salt", m.label))[..16].try_into().unwrap(),
-        for_: None,
+        for_: m.payload.inside_for(),
     };
     let key = fixed(&format!("{}/content key", m.label));
     let nonce: [u8; 24] = fixed(&format!("{}/nonce", m.label))[..24].try_into().unwrap();

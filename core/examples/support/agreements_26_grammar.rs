@@ -63,8 +63,10 @@ pub fn g(label: &str) -> Hash {
 /// checker's: `agreements-26/test identity X`), so the same test identities.
 pub use crate::agreements_26::{tid, Tid};
 
-/// A test keeper: its identifier is its identity hash (taken by the
-/// codemeister, to check: encoding 3, section 11, item 7). Test data.
+/// A test keeper: its identifier is its operator's identity hash, here a
+/// test identity's (the MIR at 4b21bc72, Agreements, §3, E6; Envelopes, rule
+/// 26; earlier taken by the codemeister: encoding 3, section 11, item 7).
+/// Test data.
 pub fn keeper_id(label: &str) -> Hash {
     tid(&format!("keeper {label}")).id
 }
@@ -175,7 +177,9 @@ impl Sc {
 
     /// Seal and sign the next act of `who`'s sequence in this case.
     /// Under draft 26's spec hash, every retired key and value is taken out
-    /// before signing ([`v::strip_retired`]): encoding 3, section 2.
+    /// before signing ([`v::strip_retired`]): encoding 3, section 2; and
+    /// `for`, where the act is made for an agreement, is written at the
+    /// inside's key 11 ([`P::for_`]; the MIR at 4b21bc72, Agreements, §3).
     pub fn make(&mut self, label: &str, who: &Tid, spec: Hash, type_: u64, payload: P, public: bool) -> Hash {
         let payload = if spec == SPEC_DRAFT_26 { v::strip_retired(type_, payload) } else { payload };
         let q = self.seqs.entry(who.id).or_default();
@@ -191,7 +195,7 @@ impl Sc {
             refs: None,
             hint: None,
             salt: g(&format!("{label}/salt"))[..16].try_into().unwrap(),
-            for_: None,
+            for_: payload.inside_for(),
         };
         let key = g(&format!("{label}/content key"));
         let nonce: [u8; 24] = g(&format!("{label}/nonce"))[..24].try_into().unwrap();
@@ -595,7 +599,8 @@ pub fn write(dir: &Path) {
     names.dedup();
     assert_eq!(n, names.len(), "two grammar cases share a name");
     // After P18 (encoding 3, section 2): no Statement written carries key 5,
-    // `under`, or a `for` naming a signer (`[0, signer]`).
+    // `under`. After the MIR's Agreements part (at 4b21bc72, §3): no
+    // Statement written carries key 4, `for` being the inside's key 11.
     for c in &cases {
         for a in c["acts"].as_array().unwrap() {
             let p = hex::decode(a["payload"].as_str().unwrap()).unwrap();
@@ -603,9 +608,7 @@ pub fn write(dir: &Path) {
                 let statement = x.map_get(1).is_some() && x.map_get(2).is_some() && x.map_get(6).is_some() && x.map_get(19).is_none();
                 if statement {
                     assert!(x.map_get(5).is_none(), "{}: a Statement carrying key 5, `under`", c["name"]);
-                    if let Some(Value::Array(w)) = x.map_get(4) {
-                        assert!(w.first() == Some(&u(2)), "{}: a `for` not naming an agreement", c["name"]);
-                    }
+                    assert!(x.map_get(4).is_none(), "{}: a Statement carrying payload key 4, `for` (retired)", c["name"]);
                 }
             }
         }
@@ -619,7 +622,7 @@ pub fn write(dir: &Path) {
         }
     }
     v::write_file(dir, "grammar.json", &json!({
-        "about": "The grammar verifier's answers under Agreements draft 26, in the bytes of encoding 3 (both at commit 6c4d9125, draft 26 as the scribe's session P20 left it), each case built from complete acts signed by test identities. Each case lists the acts held (label, id, complete bytes in hex, payload), acts named and not held, the stand-in tables of the layers beside (each keeper's fetch answer: holds, does not hold, cannot be reached; an anchoring's points; Money; an envelope's chain; other stand-ins, each labelled), the reader, the question, what each stub cMIP was asked and answered, and the expected answer: its word, the grammar rule named, its qualifier, the keepers it rests on and those that do not hold the act, who it names, the cMIP named, and the reason. `also` gives further answers. `form_pass` gives the case's marks on the impact sheet on the form pass (story and answer: kept, rewritten; or new) and where the answer differs from the sheet's prediction. Every answer is read from draft 26, quoted in `decides` (each sentence found word for word in draft 26 at 6c4d9125) and named in `reading`, never from code: no grammar verifier of draft 26 exists yet. TEST DATA: every identity, keeper, anchoring, key, cMIP and stand-in is derived from a fixed label.",
+        "about": "The grammar verifier's answers under Agreements draft 26, in the bytes of encoding 3 (both at commit 6c4d9125, draft 26 as the scribe's session P20 left it), each case built from complete acts signed by test identities. Each case lists the acts held (label, id, complete bytes in hex, payload), acts named and not held, the stand-in tables of the layers beside (each keeper's fetch answer: holds, does not hold, cannot be reached; an anchoring's points; Money; an envelope's chain; other stand-ins, each labelled), the reader, the question, what each stub cMIP was asked and answered, and the expected answer: its word, the grammar rule named, its qualifier, the keepers it rests on and those that do not hold the act, who it names, the cMIP named, and the reason. `also` gives further answers. `form_pass` gives the case's marks on the impact sheet on the form pass (story and answer: kept, rewritten; or new) and where the answer differs from the sheet's prediction. Every answer is read from draft 26, quoted in `decides` (each sentence found word for word in draft 26 at 6c4d9125; the sentences of the cases that moved with `for`, in the MIR at 4b21bc72, `spec.agreements_part`) and named in `reading`, never from code: no grammar verifier of draft 26 exists yet. TEST DATA: every identity, keeper, anchoring, key, cMIP and stand-in is derived from a fixed label.",
         "spec": v::spec_json(),
         "asks": ASKS.iter().map(|(a, d)| json!({ "ask": a, "about": d })).collect::<Vec<_>>(),
         "stubs": stub::ALL.iter().map(|(t, n, p)| json!({ "task": t, "stub": n, "cmip": v::hx(&stub(n)), "parameters": p, "for": "tests only: answers from its own parameters, as a table" })).collect::<Vec<_>>(),
