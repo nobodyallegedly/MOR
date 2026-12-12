@@ -99,6 +99,10 @@ His message whole: "Let’s replace the wish… We’re working towards a final 
 - Then (13:55), he: "And also to the only fable window that went through the simulation"
 - *Arrived at (to check):* the full draft also goes to the one Fable window that went through the simulation, for its reactions.
 
+**Three traps on the way out are stated as costs, not fixed by rules** (12 December, 14:48–14:50; the reactions of the Fable window that went through the simulation, `market/odile-ferrant/reactions-to-the-mir-2026-12-12.md` in the project, read on the MIR at 6068b32a). The MOR lead checked its main claims against the text and put its first three to him as one case three times, the draft consistent in each and silent about the trap: someone who loses both keys has no act left in the core, only the chain key ending an identity; Terms that name one keeper become unreadable for good the day that keeper stops, and with buyers under them can never be dissolved; with no ending condition named, one signer gone for good means the agreement can never end. The lead's lean: no new rule, on "MOR stops at what it can compute" and "The key was not kept safe, the vendor did everything right."; each cost said once, plainly, where its rule stands. Asked whether that sits right for the three, or whether any is to be fixed by a rule: "It is fine."
+- *Arrived at (to check):* the three are stated as costs, each once, where its rule stands. No rule is changed for them.
+- *The lead's, to check:* the three descriptions above; the wording of the three sentences, which he reads with the others marked as his.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**
