@@ -1457,3 +1457,304 @@ The part answers all four alike, because it reads bytes and the bytes are alike.
 **The lead's five.** 2, "no state lies between": nothing written; disputed is an answer, not a state. 3, the list of what no cMIP may break stands in the frame's §6, outside this pass: nothing written; this section already cited §6 (9.12), and the report's references are written so. 4, 5.12.10's clause and 5.14.1: nothing written; for the closing pass. 5, "one field, `for`": cited as the ledger's heading and "Arrived at" line of 1 December, the lead's, his own words beside it, in 9.7, 9.12 and the part's §3, where "`for` is one field" is now marked the lead's reading, to check; nothing else of §3's formats changes. 6, 5.10.7 for an agreement holder: nothing written; for the closing pass.
 
 **9.7's citation, corrected.** Before: "The ledger's entry of 1 December, headed "Only agreements are acted for; one field, `for`", read whole (his words there: …): `for` is one field." After: the heading and "Arrived at" line named as the lead's, his own words beside them, and "`for` is one field" marked the lead's reading, to check. 9.12's "His line the lead read the collision by" now reads "The line the lead read the collision by".
+
+## 10. Development's part
+
+*The scribe's session D1, 12 December 2026. A record of work, not a decision: what left draft 12 and where, the rule map from draft 12, the one-document question set out in full, the subjects judged apart, the client's publishing against the other protocol's two mechanisms, the words given, the scenarios draft 12 carried, walked on the part, the waiting lines, the citations to change, and, for the closing pass, every line of the whole document still marked "waits on" or "to check". No verifier reads this; nothing in it binds.*
+
+The part is `docs/mir/MIR.md`, "Development", after Agreements' part. Its sources, by short name:
+
+- **draft 12**: `spec/MIR-development-draft-12.md` on main (494 lines, 9,427 words), the record, read whole and not edited; its rules by number, its Part three ("the specification format") by its headings;
+- **the ground**: `docs/lead/notes/2026-12-12-ground-for-development.md` (the MOR lead, 12 December 2026, morning), its eight changes each on his line, its two things settled for other parts, and its "Left as it is"; every line the lead's, to check, but where it quotes him;
+- **the ledger**: `docs/decisions.md` on main (bb389d84), the entries named by heading and date, each read whole: "A specification is a Text act, named by its id" (27 November); "A shared language for transport, defined by the relays" (29 November); "No clock on MOR: there is anchoring" (2 December); "The post-quantum door: not specified yet" (6 December); "Ready to truly write" (9 and 10 December); "Six layers; the collective is gone from Identity", "Not a town square", "One document, the MIR", "The frame's first draft" (10 December); "Why two keys; a client is published", "Specs, included commentary", ""Disputed" joins the answers; succession retires", "The transfer is an end, one way", "Envelopes' three" (11 December); "Forking a chapter of the MIR is a Module, Dubsar's to build" (12 December); and the principles, `docs/lead/principles.md`;
+- **the research**, each a finding and no decision: the audit of the MICS (pull request 567), rows D1 to D19 and its section 5; the transport language (pull request 439), its sections 3, 4, 7, 9 and 10; the MOR2 case study (pull request 558), its section 2; the cryptography (pull request 554), its sections 7 and 8, for what the texts say today; the outbox model (pull request 566), its plain words; the compromised-client audit (pull request 575), its point 4;
+- **header 2**: `docs/header/header-section-draft-2.md` at e60cc942 (pull request 433), its lines D1, D3, D4 and D5, "A specification's own act", its routes table, and its companion's "must add" rows for Development;
+- **the parts' reports**, each in `docs/mir/report.md`'s history, for what each left to Development; **the Dubs' stand-in rows** naming Development (DubLaw D1 to D4; DubPay D1 to D7; DubWeb 4, 7 to 10, 21), read in a clone of Dubsar at 085c902;
+- **the core**: `core/src/development.rs`, read for `mir_file_hash` and `mir_content` only, so that the recipe the part writes is the one the code computes.
+
+### 10.1 The rule, the moves, and how this part differs
+
+The rule is his: "Yes, the core documents should only state the bare minimum. Dubsar can then cook documents that explore how the building blocks can be used. Only the sockets matter, and all that goes with it in terms of answers and format, and…" (the ledger, "Ready to truly write", 10 December); "MOR used to specify all this, not anymore. It gives the language for others to chose the specs they operate under." (the principles); and, of commentary, "It’s not a tutorial on how to use Mor. It’s really only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it" (the ledger, "Envelopes' three", 11 December). The three moves are the parts' before: what served only what is gone is removed; reasoning, examples and scenarios come here; the rest is said once in the frame's words. What his lines since draft 12 add is written on those lines (10.2); where a line of his needs a form the texts did not have (a specification as an act with fields; a relay program's and a client's kind), the form is written at the least and its numbers marked the scribe's, to check.
+
+**How this part differs from the five before** (the ground): draft 12 holds whole subjects no line of his has touched this stint. None is removed by this pass; each is written at the bare minimum as draft 12 decides it; each is judged apart in 10.7, with its reason and a lean, for him. Draft 12's 9,427 words become 7,867 in the part; its 494 lines, 251.
+
+### 10.2 What changed, and on which line of his
+
+| Change | His line | What draft 12 had | What the part has |
+| --- | --- | --- | --- |
+| **One document, one fingerprint** | "The whole document needs a name, MIR is maybe the best, the MIR document." "I think a single document is best." (the ledger, 10 December); "Dubsar will work on module that allows chapters to be forked, not only the full document." (12 December) | rule 26, "The six hashes": six frozen texts, each hashed as `{ 0 => 4, 9 => text }`; kinds 4 "a MIR", 6 "the MICS document", 8 "a MIP" | rule 26, "One document, one fingerprint": one text, one fingerprint by the same recipe, the code's (`Spec::mir_file_hash`) unchanged; kind 4 is this document; kinds 6 and 8 not given, never reused (10.3 sets out what is not settled) |
+| **A specification is a Text act, named by its id** | "It’s si liar to what we have done to agreements, the agreement act point to the text act, no?" "I think it’s good. Why bake a spec again if it is available out there. A change to it warrants a new bake, no?" (27 November) | Part three: a bake under the Development MIR's media spec, its text inline (field 9, `tstr`), named by `tagged_hash("MOR/spec", content)`; rule 1 "By hash"; rule 3 the creator named inside (field 1) and the unclaimed case | §3: one act of Development, type 0, Specification, named by its act id, its words a Text act named in field 9 (a hash); rule 1 "Named by its act"; rule 3 the creator the signer, field 1 not written; the spec hash as a name for loose content gone, kept only as the MIR's recipe |
+| **A client is published as a relay program is** | "Client tracking is something we forgot. Maybe, we should specify how a client is published and seen by the network, similarly to what we plan to do with relays." "Let’s take the publishing of it only. If communities wish to build tags let’s check that they have what they need to build it above" (11 December) | nothing: a client is unnamed (the client audit, F18) | kind 10, a client: a specification naming itself and what it implements (fields 4 and 16); a new build a new act (field 8); nothing on any other act; `refs` confirmed as the place a community hangs a tag (10.8) |
+| **Transport not specified; how to specify it is** | "I don’t want to define anything, I just want them to define things in a way everybody understands." "Whatever comes out of it will very likely be part of development." (29 November); "transport is not specified, only how to specify transport is" (10 December); "this is transport and we decided not to decide the matters." (11 December) | "the relay transport cMIP" named six times as the owner of what a relay does; no form for a relay program | kind 9, a relay program: a specification whose text says what the program does, in the core's names, the names listed and none decided (the lodge and the fetch; what it keeps; its roles; where a reply is delivered; its grounds of refusal; its fixed limits); nothing of the running relay, which is the operator's acts and Terms |
+| **Leaving for another protocol** | "To me exit from MOR1 into MOR2 is not succession, it’s identity (and more) transfer to a new protocol" "It”s really an end to the identity on MOR1." "So, adding the end turns it one way only" (11 December) | rule 27: "Migration of identities, agreements and history to a successor is by succession and cloning (Identity, Agreements)"; "agreements name them afresh by cloning"; rule 12 "by cloning agreements onto another"; the MIP's "each cloned and labelled a MIP" | rule 27 keeps the prefix and says how each thing leaves: an identity by its end (Identity, §4.7), an agreement by its dissolution here and new Terms there (Agreements, 5.5; the MOR2 research, 2.3), what is owed settled or still owed here; rule 12 by new acts; no word of succession or cloning |
+| **The tasks** | "No such thing as a clock on MOR. There is anchoring." (2 December); "conversion is an agreement above Money" (the ledger, "MOR stops at what it can compute", 11 December); the frame's one table (F1, F2) | its own table, tasks 1 to 15, with task 7 conversion, 8 to 10 and 12 to 15 of the old Agreements and Money, task 11 "a proof it existed at a point on a named clock" | no table: the frame's §6 is the one table; §5 names which numbers are whose and which are never reused; rules 6 to 9 the guarantee in full, field 2 its mechanism |
+| **Things gone** | "That is gone. It was replaced by the concept of agreement as a party" (the collective, 10 December); "Only agreements are acted for; one field, `for`" (`under`, 1 December); "Nothing is ever updated, it’s new acts." (versions, the clone); draft 26 (the Terms' fields) | the collective in rules 3, 16, 19 and field 10; "terms field 2", "terms field 15", "publication field 9", "the access form"; extensions as a Terms field; rule 19; field 10 | each removed where it served only what is gone (10.4); rules 20 and 21 kept on what they now rest on (the frame's §6; rule 6) |
+| **The header's four lines** | "Fingerprint was the first one, its MOR name, then the tasks it uses." "A cMIP that claims to be only about envelopes cannot slide in money code without it showing in the header." (29 November, through header 2) | none | §3, "The header lines": D1, D3, D4, D5 as header 2 at e60cc942 gives them, D2 unused; "A specification's own act carries one D group for itself, its D1 written `this act`" |
+
+### 10.3 One document, one fingerprint: set out, not settled
+
+**What his lines say.** "The whole document needs a name, MIR is maybe the best, the MIR document."; "I think a single document is best." (10 December); "Concerning the MIR. Dubsar will work on module that allows chapters to be forked, not only the full document." (12 December). The lead's reading, to check: the core knows one document and one fingerprint, an act naming the MIR whole; forking one chapter is no rule of the core; the core only has to leave such a Module what it needs, each part being able to be pointed at on its own.
+
+**What the part writes.** Rule 26: one root, this document's frozen text, named by one fingerprint, `tagged_hash("MOR/spec", { 0 => 4, 9 => text })` over the whole canonical text, the recipe of draft 12's rule 26 kept so that `Spec::mir_file_hash` and encoding 3's computation stand unchanged. Kinds 6 and 8 not given. Its own `spec` written `DEVELOPMENT`, as the five parts wrote theirs.
+
+**What the part does not settle, and why it cannot alone.** Every act names, inside, "the specification that defines its type, by fingerprint, and the type within it" (the frame, §2). The six parts each number their types from 0: Identity's genesis is type 0, a Text act type 0, a bake type 0, Money's payee pointer type 0, Terms type 0, a specification type 0. Under one fingerprint for the whole document, `spec` and `type` would read `MIR, 0` for six different acts. So one of three things must be true, and the texts today write none of them:
+
+1. **Each part keeps a name of its own under the one fingerprint**, and `spec` names the part. Then `IDENTITY`, `TEXT`, `ENVELOPES`, `MONEY`, `AGREEMENTS` and `DEVELOPMENT` are six values, each computed over its part's text (as encoding 3 computes `AGREEMENTS` today, over draft 26's text), and the one fingerprint over the whole document is the root a client ships and recomputes, with the six derived from the same text. What changes: nothing in the five parts' formats; rule 26 would say how a part's name is derived (the recipe over the part's text, from its heading to the next); Dubsar's chapter-forking Module has what it needs (a part is pointable by its own name). What it costs: six names where he asked for one document; a fork of one part changes one name and leaves the root, which is what "chapters to be forked" asks for, and which the lead's reading calls a Module's business.
+2. **`spec` names the MIR whole, and the type numbers are renumbered across the document**, so that each type is unique under one fingerprint (Identity 0 to n, Text n+1, and so on). What changes: every type number in five parts, every vector, the core's constants, the verifier: a move of bytes in every layer, which no line of his asks for.
+3. **`spec` names the MIR whole, and the act carries the layer**, a number 0 to 5 beside `type` (the frame, §3, already numbers the layers so). What changes: the inside's format in Envelopes (a new key), every act's bytes, every vector: a move of bytes in Envelopes and the core.
+
+The part writes none and marks the question open (§6), with the lead's reading, to check. The frame's §9 and each part's §6 line now say so. *The session's lean, not written:* the first; it is the only one that moves no byte, it keeps "one document" as the root and "one fingerprint" as what a client recomputes, and it gives the chapter-forking Module its handle without a rule. Principle line: "Nothing is ever updated, it’s new acts." does not bear; "Whatever the verifier can do alone is always best." does: a verifier that holds the one text derives the six and checks any part alone.
+
+**A fourth thing that rests on it:** the frame's §2 bold definition of a specification lists "this document, or a part of it, §9" so that either reading can stand without a second edit.
+
+### 10.4 What was removed, each with his line
+
+Counted in draft 12 as whole words, case ignored.
+
+| Removed | His line | In draft 12 | What went |
+| --- | --- | --- | --- |
+| **The collective**: rule 3's "An act for a collective that Agreements counts (Agreements rule 58)"; rule 16 "A client or collective may offer"; rule 19's commentary "whose approval a collective needs"; field 10 whole ("so a collective's client knows whose approval adopting or dropping it needs"); the checker's "so a collective sets no checker for all its publications" | "That is gone. It was replaced by the concept of agreement as a party" (10 December) | "collective" 9 | every sentence; field 10 not written, never reused |
+| **The grant**: rule 3's "an act under a grant key Agreements backs (Agreements rule 80)"; task 12 "Grant limits" | "Agreed. Grants can be built with safer mechanics elsewhere" (2 December) | "grant" 3 | the sentence; the task number is among those never reused (the frame, §6) |
+| **The publication, the split, the price tag, the fee entry, the role share, the use record's payment**: rule 8's "or a publication"; rule 14's "Only a fee entry of a publication's split, signed by every party of the publication (Agreements rule 28)"; rule 15's named share, role share and relay's rule (Agreements rule 22); rule 16's "a share of future splits"; tasks 6 to 8's wording; "publication field 9", "publication field 13"; the proven delivery's access form `[ 2, [ cMIP, params ] ]` | the frame's companion, §1 (Agreements as it was is gone: draft 26 has none of these) | "publication" 19, "split" 9 | rule 14 reads "Only Terms that its parties signed make a fee owed (Agreements)"; rule 15 keeps the party's signature and the rail Module's receipt, and "Such an act alone pays nothing: what is owed is what Terms say"; rule 16 one sentence; the checker's field kept as a discovery flag with no access form (10.7) |
+| **The Terms' fields of the old Agreements**: "terms field 2", "terms field 15", "terms field 36"; "Agreements' Module fee terms act (type 15) is retired" | draft 26 (the ledger, "Agreements gets an introduction" and the stint of 26 November); "If agreements it’s always a cMIP" | "terms field" 4 | an agreement names cMIPs in its sockets (Agreements, §3); the retired act type of the old Agreements is not this part's to retire |
+| **Extensions**: the word (rule 19 whole; "Extension" in Words used; rule 20's and 21's "extension"); field 10 | the same: no Terms field names a specification outside the sockets | "extension" 17 | rule 19 not written, named where it falls; rule 20 reads "A cMIP, an xtype among them"; rule 21 "What is in wide use above the core" |
+| **Versions**: "a listing shows them as versions of one text"; "the agreement's version in force" | "Nothing is ever updated, it’s new acts." (the principles) | "version" 3 | nothing: two acts carrying one text are two specifications, and need no word |
+| **The clone and succession**: rule 27's "by succession and cloning", "agreements name them afresh by cloning"; rule 12's "by cloning agreements onto another"; the MIP's "each cloned and labelled a MIP"; the scenario "Moving off a cMIP by cloning onto another" | "To me exit from MOR1 into MOR2 is not succession, it’s identity (and more) transfer to a new protocol" (11 December); "Nothing is ever updated, it’s new acts." | "cloning" 4, "succession" 1 | rule 27's second paragraph as 10.2 says; rule 12 "by new acts" |
+| **Clock, time**: rule 22's "no clock, network or randomness", "no access to clocks"; task 11's "a point on a named clock"; "most of the time" (the plan, Part one's title); task 10 "Time reference" | "No such thing as a clock on MOR. There is anchoring." "I’d remove all mention of clock" (2 December); "Time is the cMIPs' business" (10 December) | "clock" 2, "time" 5 | rule 22 reads "no access to anything but its input: no network, no randomness, nothing read from the machine it runs on"; task 11's row is Envelopes'; tasks 9 and 10 are among those never reused |
+| **MICS**: "the tasks the MICS defines", "zero democracy on the MICS", "every format of the MICS", kind 6 "the MICS document", "the MICS's test" | "One common frame, that opens with what the mics were and then goes in detail layer by layer." (10 December) | "MICS" 26 | "the frame", "the core", "this document"; kind 6 not given, never reused; the word stands once in the part, naming the retired kind |
+| **A MIP**, kind 8, and "MIPs" wherever named | "I think a single document is best."; the lead's reading on forking a chapter (12 December): what a proposal toward a successor forks is no longer the core's question | "MIP" 21 | kind 8 not given, never reused; the word stands once in the part, naming the retired kind |
+| **"The six hashes"**, "six frozen texts", "six MIR hashes" | "I think a single document is best." | 5 | rule 26 as 10.2 says |
+| **The uploading tool's rule**: "An uploading tool writes every required field, and no optional field it cannot fill from the specification's text"; "Two bakes of one text that differ in optional fields are two specifications" | a specification is an act with one signer (27 November): a tool no longer stands between a text and its name | 1 paragraph | nothing: the creator's act carries what the creator declares; two acts are two specifications by their act ids |
+| **"The spec hash covers the content"**, "MIRs have no creator" as a section, "the circle" | the same line; the MIR's "no creator" kept in rule 26 | 2 sections | the MIR's reasoning kept as one sentence of rule 26 |
+| **"Unknown"** as a verifier's answer; **"pending"** as a task's; "scoped" | the frame's §5 (the closed list) | "unknown" 41, "pending" 4, "scoped" 1 | unchecked; the rail's words left the Module's (10.6) |
+
+### 10.5 What was taken out, and where
+
+To this companion, or left to the record (draft 12 on main), by the bare minimum ("Yes, the text should be just that. Everything else goes into companion documents for the few who might be interested.", the ledger, "Only rules in the hashed text", 24 November):
+
+- **The plan and the four parts' titles** ("How to read this MIR"; "Part one: cMIPs and Modules as they run most of the time"; the plain summaries): the record. The mark *Client conformance* is the frame's (§3).
+- **"Words used in this MIR"**: folded into §2 in the frame's form; "Task", "Extension", "Xtype"'s commentary ("names for what a cMIP does, not exclusive kinds"), "Creator" and "Adoption" as 10.2 and 10.4 say; "Machine profile" into §2 and rule 22; "MIP" out.
+- **Every italic passage** (every *In short*, every reason under a rule, rule 3's thief, rule 13's example, rule 15's "The record is the role-filler's own signature", rule 20's "not mechanically checkable", rule 22's long summary and its "Against the MICS's test", rule 26's "A build and a list of hashes", "A hash is a name nobody can take" and the whole of "Reasoning"): here, or in the record. Three passages stay as included commentary, by his test ("Commentary aimed at ensuring the core is used properly"; "only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it"): rule 10's "A client decodes a specification's act before adopting it, and before listing it; it cannot implement around a specification that is none" (a builder who implemented a text would otherwise take an act under its malformed publication as checked); rule 22's "A founding cMIP or Module whose rule is not published under this rule says in its text that its rule is a reference implementation" (two clients would otherwise be taken as checked against one machine); rule 26's "A build and a list of fingerprints are signed by the same author, so checking one against the other checks nothing" (a builder would otherwise ship a list of hashes as the root); and one new, on the client (10.8): "Publishing a client proves nothing of any act" (a community would otherwise build a trust on the publication that the core cannot carry). The session's four, to check at the closing pass against his narrowing of the test (the ledger, "Envelopes' three").
+- **"Parameters"**: the profile and the MIRs' upload into §6; "The CDDL conventions for type definitions" into §3; the unit's and the scheme's into §3.
+- **"Freeze scenarios"**: 10.9.
+- **The task table's "accepts and produces" columns**: each layer's part has them (Text, §5; Envelopes, §5; Money, §5; Agreements, §5); the frame's table has the numbers and names.
+- **Rule 13's "a split plan, fee terms, a condition" and the example "on a sale of 10…"**: the rule keeps "a concrete example" and three words for what runs through a rule; the numbers are the record's.
+
+### 10.6 Draft 12's rules, by number
+
+Rules keep draft 12's numbers in the part. "Written" means written as draft 12 has it, in the frame's words; "changed" says what and on which line; "not written" names where the part says so.
+
+| Draft 12 | In the part | Change |
+| --- | --- | --- |
+| How to read; Purpose; Dependencies; Words used | head; §1; §2 | the plan and the mark to the record; Purpose's five questions as §1's list, "zero democracy on the MICS, a free market on cMIPs and Modules" to the record (commentary); Dependencies read as the frame's direction (Development reads, judges nothing above); Words used folded (10.5) |
+| Part one's "How it runs most of the time" | not written | the record |
+| Rule 1 "By hash" | rule 1 "Named by its act" | changed, his line of 27 November: by act id; "labelled under its creator's identity" → the signer; "There is no registry" kept |
+| Rule 2 "Types by spec" | rule 2 | written; "field 3 only lists them" kept; Envelopes' rule 30 cited for the answer |
+| Rule 3 "Creator signature" | rule 3 | changed: the creator is the signer, field 1 not written; the collective's and the grant's sentences out (10.4); "shown as unclaimed" cannot arise; the disowned bake → the disowned act, Identity's not valid, "it keeps its name, and a client that adopted it chose to" |
+| Rule 4 "Never updated" | rule 4 | written; "predecessor" → "an earlier specification it replaces" (Envelopes' bold word is a chain's) |
+| Rule 5 "Data formats outlive modules" | rule 5 | written; "as the MICS defines" → the core's shape and words |
+| Rule 6 "Task numbers" | rule 6 | changed: the frame's table, "terms field 2" out |
+| Rule 7 "Task grammar" | rule 7 | written; "what it produces is taken by the layer whose socket it is, in that part's words" added from the frame's §6 |
+| Rule 8 "One per task, per agreement" | rule 8 "Only the tasks it declares" | changed: the frame's guarantee written in full (his header line of 29 November, through the lead's reading); "or a publication" out; "choosing them is like choosing a sub-network" to the record; the answer under a socket naming a cMIP for a task it does not declare: invalid where held, unchecked where not, to check (§6) |
+| Rule 9 "Modules within cMIPs" | rule 9 | written; a Module under this document with no cMIP names it in field 5 (draft 12's Part three, "A Module working under a MIR") |
+| The task table | not written | the frame's §6; §5 says which numbers are whose |
+| "Not a task: the proof checker"; "The checker is not a task" | §3, "A proof-of-delivery checker (field 12)" | changed: the access form and the publication out; kept as a discovery flag (10.7) |
+| Rule 10 "Unknown until adopted" | rule 10 "Unchecked until adopted" | changed: the frame's word; the "no specification" paragraph and "A specification malformed and implemented" folded in |
+| Rule 11 "Adoption by opt-in" | rule 11 | written; "show it to the user" → "show its text to the user" |
+| Rule 12 "Moving off a cMIP" | rule 12 | changed: "by cloning agreements" → by new acts (Agreements, 5.5) |
+| Rule 13 "Signing what it computes" | rule 13 | written at the bare minimum; the example to the record |
+| Rule 14 "A creator who charges states its fee" | rule 14 | changed: the publication's fee entry → Terms its parties signed; "Agreements' Module fee terms act (type 15) is retired" out |
+| Rule 15 "Usage is evidenced, not tracked" | rule 15 | changed: the two shares, the relay's rule and the use record's binding out; the party's signature and the rail Module's receipt kept |
+| Rule 16 "Bounties" | rule 16 | changed: "A client or collective may offer a share of future splits" out; one sentence |
+| Rule 17 "No core registry" | rule 17 | written; "the core keeps none" added from "Not a town square" |
+| Rule 18 "Xtypes" | rule 18 | written; "unknown" → unchecked; the pieces listed in the frame's words |
+| Rule 19 "Extensions in agreements" | not written | named where it falls; what it asked of a client is Envelopes' rule 30 |
+| Rule 20 "Add, never subtract" | rule 20 | changed: rests on the frame's §6 ("What no cMIP may break") and each part's guarantees; the list "Conservation, the stake rule, required signatures, keeper and rotation rules, and fail-closed" was the old Agreements' |
+| Rule 21 "The path to MOR 2" | rule 21 "A successor's tasks" | changed: "extensions in wide use" → "what is in wide use above the core"; rests on rule 6 |
+| Rule 22 "One frozen machine" | rule 22 | written; "no clock, network or randomness" reworded (10.4); the output's words the specification's (10.6, the words); the long *In short* to the record; the reference-implementation sentence kept as included commentary |
+| Rule 23 "The rule decides validity" | rule 23 | written |
+| Rule 24 "A mismatch is a bug" | rule 24 | written |
+| Rule 25 "Predecessors are claims" | rule 25 "A replaced specification is a claim" | written; the word changed as rule 4's |
+| Rule 26 "The six hashes" | rule 26 "One document, one fingerprint" | changed, his line of 10 December (10.3); the file rule and the recipe kept in §3; "A fork presenting six other hashes is a different protocol, and its acts cannot replay here" → "A text presenting another fingerprint is a different protocol: an act naming it names a specification this document does not" |
+| Rule 27 "A successor changes the prefix" | rule 27 | changed, his line of 11 December (10.2) |
+| Part three: the content map | §3, the specification's payload | changed: the content of a bake → the payload of an act; field 1 not written, field 9 a hash, field 10 not written, task-ref a number; fields 14, 15 and 16 added at the least for Agreements' 5.8.4, Identity's rule 31 and the two new kinds |
+| "How the content is decoded", steps 1 to 7 | §3, "The payload is decoded strictly" and "Kinds" | changed: the frame's "not an act of that layer" for what step by step was "no specification"; the one cross-act step (the rail Module under a payment cMIP) kept as invalid or unchecked |
+| "A rule's bytes" | §3, "A rule's bytes" | written; the binary carried by a bake |
+| "Type definitions" | §3, "Type definitions and declaration kinds" | written; field 15 beside it |
+| "What each kind must carry" | §3, "Kinds" | changed: the table; "An uploading tool writes every required field" out (10.4) |
+| "A rail Module's kind and binding" | §3, the same heading | written; "the payer the payment commits to (Agreements rule 22)" → the invoice the payment answers (Money, §2) |
+| "A unit (kind 2)" | §3, "A unit" | written; the collision with Money's naming of a unit named, to check |
+| "A signature scheme (kind 5)" | §3, "A signature scheme" | written; "No kind of this part names a scheme for sealing" added, his line of 6 December |
+| "Not in the format: no specification" | §2, "No specification"; rule 10 | changed: the condition defined once; the answer unchecked |
+| "Layers an extension acts on (field 10)" | not written | the collective and the extensions field (10.4) |
+| "A proof-of-delivery checker (field 12)" | §3, the same heading | changed (above) |
+| "The spec hash covers the content"; "MIRs have no creator" | rule 26 | the circle kept as one sentence |
+| "The MICS document, test suites and MIPs" | §3, "Kinds" and "The MIR's fingerprint" | changed: kinds 6 and 8 not given; the test suite kept |
+| Part four | here | 10.5, 10.9 |
+
+### 10.7 The subjects judged apart: a way of using the blocks, or the core's?
+
+Each subject below is one no line of his has touched this stint. Each is written in the part at the bare minimum as draft 12 decides it; none is removed. The judgment is the session's, by his test ("Something belongs in the core only if it is part of the shared language every act is written in, or a guarantee no cMIP or Module may be able to break", the frame, §1), with a lean out of 100 that it belongs to the core, and the principle line it rests on. They go to him through the lead's batch (the report).
+
+| Subject | Where in the part | The reason | Lean (core) | Principle line |
+| --- | --- | --- | --- | --- |
+| **The creator's fee** (rule 14; field 7; header line D4) | rule 14; §3 | A fee is a term of an agreement, and Terms carry the price in Money's terms (Agreements, A6); the specification's fee is "for information", read by no verifier, and the header shows it (D4) so that a person deciding sees what the creator asks. The header's test admits it ("what is needed in order to decide must have the human translation of the bytes"); the core's test admits only the language, not the rule that "a client shows a payment that pays less". | 45 | "MOR used to specify all this, not anymore. It gives the language for others to chose the specs they operate under." |
+| **Usage evidenced by a party** (rule 15) | rule 15 | The first sentence is the frame's own guarantee (§6: "the evidence that a Module was used is signed by a party, never by the Module"); the rest ("an act of the identity running it, of a kind the cMIP it runs under defines"; "Such an act alone pays nothing") is how a cMIP uses the blocks. | 70 for the first sentence, 20 for the rest | "Whatever the verifier can do alone is always best." (a signature it can check; a Module's say-so it cannot) |
+| **Bounties** (rule 16) | rule 16 | One sentence saying that a bounty is an agreement like any other: a use of the blocks, true without being written. | 10 | "Are you creating rules for exceptions that are covered by logic?" |
+| **Signing what a rule computes** (rule 13) | rule 13 | Client conformance, as Text's rule 6 is: no verifier checks it; it protects the signer from a description. It is of the kind the frame keeps ("A rule that only the signer's own client can honour is marked client conformance", §3), so it stands with Text's rule 6 or falls with it. | 60 | "what is needed in order to decide must have the human translation of the bytes" |
+| **The one frozen machine** (rules 22 to 24; field 6; the profile) | §4.8; §3 | "A rule can never be right on one client and wrong on another" is a guarantee no Module may break, and the machine is the shared language a rule is written in; but no rule is published under it in MOR 1, the profile is post-freeze, and the founding rules are reference implementations: the core promises a door and names the machine behind it. The research on the cryptography put the same shape ("the empty door") to him for signatures, and he said "it doesn't make sense to specify it yet… who knows what options will be available when the time comes". | 50 | "you guys keep inventing problems where there are none." against "Whatever the verifier can do alone is always best." |
+| **Discovery** (rule 17) | rule 17 | A sentence that the core keeps no registry: a guarantee of absence, and his "I’m not trying to build a town square." It decides nothing a verifier does; it stops a builder from looking for one. | 40 | "Not a town square" (the ledger, 10 December) |
+| **Earlier specifications** (rule 4's field 8; rule 25) | rule 4; rule 25; §3 | A claim read by no verifier, shown by a client (D-lines show none of it; C5 shows the pointer). The guard, "show when the creator differs", is client conformance. | 35 | "Nothing is ever updated, it’s new acts." (the claim needs no rule to be a new act) |
+| **Xtypes** (rule 18) | rule 18 | That a cMIP may define act types without a task is already the frame's (§6: a cMIP "fills a socket"; §2: every act names its specification) and Envelopes' (rule 30); the word "xtype" names a cMIP of a kind the core treats like any other. | 30 for the word, 80 for the fact | "Are you creating rules for exceptions that are covered by logic?" |
+| **Add, never subtract** (rule 20) | rule 20 | The frame's §6 already says it ("What no cMIP may break"); the rule here repeats it for the layer that defines cMIPs. | 50 (said once is the frame's; here it is a repetition) | "simple rulebook becomes complicated if cMIP ends up in it." |
+| **A successor's tasks** (rule 21) | rule 21 | "This document adds no task after the freeze" is a consequence of the freeze; the rest is advice to a successor. | 20 | "Nothing is ever updated, it’s new acts." |
+| **The proof-of-delivery checker's field** (field 12) | §3 | A discovery flag for cMIPs that check "proofs of delivery", a thing the old Agreements' publication had (the access form) and draft 26 does not; no verifier reads it. Kept because a delivery proof may exist under any cMIP; judged a cMIP's own business, and the one field the session would have removed had the ground not said "none removed". | 10 | "It gives the language for others to chose the specs they operate under." (a cMIP's text can say what it checks) |
+| **Type definitions and declaration kinds** (fields 3 and 15) | §3 | Discovery only; the header's C3 reads field 3's name, so the core's one reader of it is the client's header tool. | 40 | "what is needed in order to decide must have the human translation of the bytes" |
+
+### 10.8 The client's publishing, against the other protocol's two mechanisms
+
+His line: "I know that Nostr has implemented a way to link a note to the client it was published under. Might be worth a look" and "Let’s take the publishing of it only. If communities wish to build tags let’s check that they have what they need to build it above" (the ledger, 11 December). The other protocol has two pieces (the lead's reading, from the public specifications; the research on its outbox model read NIP-01, NIP-11 and NIP-65 in full, and the handler mechanism is cited from what the lead knows): an application's published description, a signed event of its own kind naming the application and what it handles; and a tag on each note naming the application that published it, which the application writes itself and nobody verifies.
+
+**Taken: the publishing.** Kind 10, a client: a specification naming itself and stating what it implements, the layers (field 16) and the specifications (field 4); each build a new act, naming the earlier in field 8. It is a specification like any other: signed by its maker, named by its act id, its words a Text act, adopted by a person who reads it.
+
+**Not taken: the tag.** Nothing is added to any act of any layer. The reasons, in the texts: a mark the client writes about itself is a hint, and "A hint written in an act MUST NOT be used for any validity decision" (the frame, §2); a taken client writes what it likes (the frame, §3: "Such a rule holds only in a client that is not taken; the bytes cannot tell"); and the audit's finding F18, that the client, the build and the web page are named by nothing by design, read with rule 26's own reasoning.
+
+**What publishing cannot do, said in the part as included commentary:** prove which client made an act; make a maker publish. The one thing it does: give a client a name a person can read before trusting their keys to it.
+
+**What a community has, to build the tag above:** `refs`, the reference (Envelopes, rule 20): "An act names other acts, or web resources, in `refs`, meaning only "look at this"", never an entry of any chain, never a line of the header (the frame, §7). A client that wants to say which client made an act names its own specification there; a community that wants to read it builds a cMIP that reads `refs` of its acts; the core reads nothing of it and vouches for none of it. Checked: every act of the four layers carries `refs` optionally (Text, rule 14; Envelopes, §3, inside key 8; Money and Agreements through Envelopes' shape); Identity's acts carry the inside's fields too (Identity, §3, "The envelope"), so even a rotation could name its client. Confirmed: the place exists; nothing is missing for a community that wants a tag. What such a tag cannot be, under the texts, is evidence: it is the maker's word about itself.
+
+### 10.9 The scenarios draft 12 carried, walked on the part
+
+Each of draft 12's freeze-scenario bullets, in its order, with what the part now says. "Stands" means the part gives the same answer in its words; "gone" means the thing the scenario tested is gone and the scenario with it; "deferred" is draft 12's own mark.
+
+*Part one.*
+
+- Module identity by hash; frozen once uploaded → stands: named by act id (rule 1), never updated (rule 4).
+- Consent by whoever bears the cost, including creator-side fees → stands as rule 14's "nothing is forced" and Agreements' signatures; the fee entry gone.
+- Moving off a cMIP by cloning onto another → changed: by new acts (rule 12), a dissolution and new Terms (Agreements, 5.5).
+- Task 15, termination terms → gone: the task is among those never reused; Agreements' ending condition (task 21) is the frame's.
+- Unknown act carried, shown, then adopted by opt-in → stands: unchecked, then adopted (rules 10, 11).
+- A publication's split shown with its computed payouts before signing → the publication gone; rule 13 stands for whatever runs through a rule.
+- A bake in the creator's name signed with a stolen key, disowned and relied on → changed: the specification's act disowned is not valid as the creator's (Identity, rule 34); it keeps its name; "relied on" is Agreements' (5.12.10), and a specification is relied on by adoption, which is the adopter's own act (rule 11): no dispute arises in Development.
+- A cMIP declaring itself a proof-of-delivery checker, found by field 12 → stands as a discovery flag; the proven delivery's access form gone.
+- A Module working under a MIR with no cMIP, naming the MIR in field 5 → stands: names this document (rule 9; §6 on how).
+- A specification's text uploaded by two tools, one writing field 2 and one not → changed: two acts are two specifications; the one that declares the task fills it, the other fills none (rule 8); no "versions".
+- A specification with field 10 out of order: no specification; an act naming it unknown → changed: field 10 is not written, so such bytes are not a Development act; an act naming it unchecked (rule 10), invalid where a rule the verifier can apply shows it.
+- A role share paid to the modules a payment ran through, evidenced by a party → the shares gone; rule 15's party's signature stands.
+
+*Part two.*
+
+- An extension declaring its layers; a collective adopting it → gone with field 10 and the collective.
+- A rail Module's rule run by two clients on the profile, the same answer; over budget answering unknown on both → stands, in the words the specification gives the output (rule 22); deferred as draft 12 said: no rule published in MOR 1.
+- A rule's reference naming its profile, the profile a Module under the Development MIR → stands: `profile` in `rule-ref`, a Module whose field 5 names this document; deferred.
+- A rail Module with fields 11 and 13; one lacking them under a payment cMIP no specification, a receipt naming it unknown; a request rail lacking payee or purpose; a verifier not holding the cMIP → stands: not a Development act (own bytes) or invalid (the cMIP held), unchecked where the cMIP is not held (§3).
+- A signature-scheme specification uploaded; an identity rotates to it; a client without it shows later acts unknown, the rotation valid → stands: unchecked for the acts (Identity, rule 9); "A rotation's own validity never depends on the scheme of the signing key it installs" (Identity, §3).
+- A successor specification by a different creator shown with the mismatch → stands (rule 25).
+- The six MIR hashes stable wherever uploaded; a read-only client recomputes them; a frozen file with a trailing space fails the repository's check → changed to one fingerprint (rule 26; §3): the file rule stands word for word.
+
+### 10.10 The waiting lines
+
+Every line of the frame and the five parts marked "waits on Development", "to check" against Development, or citing Development's part as the place of an answer, as A3 left the document: 44 lines, each confirmed or corrected in place, and nothing else of theirs touched. "Confirmed" means the mark alone was replaced by the citation; "corrected" says what changed.
+
+*The frame (7).* §2, the specification's definition → corrected: named by fingerprint, this document by one computed from its text, every other by the act id of its act of Development, its words a Text act (10.3's fourth thing: "this document, or a part of it, §9" kept so either reading stands). §4, "Envelopes' and Development's acts by a field their parts add" → confirmed (field 9). §5's last bullet → corrected: "void" was never a word of draft 12 (counted 0); "unknown" is unchecked; a rule's output keeps its specification's words; every part gives its answers in the list's words. §6, the cMIP's "how a cMIP declares them waits on Development" → confirmed (rule 8, field 2). §6, the Module's "(waits on Development)" → confirmed (rules 9 and 15). §7, the three verbs' "is Development's part" → confirmed (§3, "A relay program"). §9, "One document, one fingerprint" → corrected: named by one fingerprint (rule 26); whether each part has a name under it, and what `spec` names, set out and not settled (§6; 10.3), the lead's reading to check.
+
+*Identity's part (6).* §3, signature schemes' "its fields wait on Development" → confirmed (§3, "A signature scheme"). §3, `IDENTITY` → corrected: "set out in Development's part and not settled (Development, §6)". §3, proofs, "transport's (Development's part)" → corrected: "transport's, which is not specified (the frame, §7; Development, §3, "A relay program")". §5, "Signature-scheme specifications are published through Development" → confirmed (§3; rule 11). §6, `IDENTITY` → corrected as §3's. §6, "How a home is queried" → corrected as proofs'.
+
+*Text's part (2).* §3 and §6, `TEXT` → corrected as Identity's.
+
+*Envelopes' part (11).* §2 Unchecked, "no specification (Development)" → confirmed (§2 and rule 10). §3, `ENVELOPES` → corrected as Identity's. §3, the type table's "Development's part, rule 28" → corrected: rule 28 is Envelopes' own, not written; how a relay program states what it does is Development's (§3). §3, the key-exchange specification "(Development)" → corrected: "of which Development gives no kind now (Development, §6)" (the MOR2 case study's). §4.7 and rule 28's line, "how a relay program states what it does is Development's part (the frame, §7)" → confirmed (§3, "A relay program"), twice. Rule 30, "no specification (Development)" → confirmed (§2 and rule 10). Rule 31, "(Development)" → confirmed (rule 11). §5, task 11's "(Development)" → confirmed (rule 22). §6, `ENVELOPES` → corrected as Identity's. §6, "how a home or relay is queried" → corrected as Identity's proofs.
+
+*Money's part (9).* §1, "(Development)" for fields 5, 11 and 13 → confirmed (§3). §2, the rail Module's three "(Development, field n)" → confirmed (§3, field n), three. §3, `MONEY` → corrected as Identity's. Rule 6, "(Development)" → confirmed (§3, field 5). §6, `MONEY` → corrected as Identity's. §6, "The unit's Text act" → corrected: the collision named (Development names a specification by its own act's id; Money a unit by its Text act's), to check (Development, §6).
+
+*Agreements' part (9).* The head, "Development is cited as its draft 12 gives it, until its part is written" → corrected: "Development is cited by its part". §1, "(the frame, §6; waits on Development)" → confirmed (rules 1 and 8; §3, fields 2 and 14). §3, `AGREEMENTS` and "as the core computes a MIR's" → corrected: set out and not settled; "this document's fingerprint (rule 26 and §3)". §3, the pair's E28 stand-in → corrected: the pair's `spec` is a fingerprint, the act id of that layer's specification or this document's; the vectors' stand-ins stay spec hashes of draft 12's form until the codemeister moves them. 5.8.4, "in the form Development gives (§6)" → corrected: field 14 (§3 and §5). Task 18, "How a cMIP names a part is Development's (§6)" → corrected: not given (Development, §6). Task 20, "(Development)" → confirmed (rule 9). §6, `AGREEMENTS` → corrected as Identity's. §6, "How a cMIP declares what it needs… Development's" → corrected: field 14; how a cMIP names a part not given. §6, "The pair's `spec`" → corrected as §3's.
+
+*Left as they are, and listed:* the frame's §3 direction sentence ("no layer's verdict waits on Development"), a rule, not a mark; Money's §2 definition of a unit ("named by the act id of the Text act that defines it") and its line M4, not marked waiting on Development, which the part's §3 and Money's §6 now name as a collision (10.11); Envelopes' §2 definition of a media type ("the Module a bake names"), not marked, named in the part's §3 as one of three words for one thing.
+
+### 10.11 Citations to change
+
+- **Draft 12** stays the record; the part's head cites it. Everything that cited "Development, rule n" in the five parts keeps its number: rules 1 to 27 keep theirs, 19 not written.
+- **Agreements' part, §3 (E28) and §6**: corrected in place (10.10); **encoding 3's `SPEC_DRAFT_26`** and the vectors on `claude/verifier-3`: the pair's `spec` stand-ins are spec hashes of draft 12's form (`tagged_hash("MOR/spec", content)` over a content map), which no specification of the part has; when the codemeister moves them, a pair's `spec` is a 32-byte act id, or this document's fingerprint, and E28's label goes. No byte is moved by this pass.
+- **Money's part**: §2, "**Unit**: … named by the act id of the Text act that defines it", and M4's "the unit's `mact` (its Text act)": if the lead's reading of 10.3 and the part's naming stand, these read "the act id of its specification (Development, §3)"; listed, not edited (not marked waiting). §1's "and Development for a rail Module's specification" stands.
+- **Envelopes' part**: §2, "**Media type**: the Module a bake names"; the bake's field 0 comment "(a Module)": one of three words for one thing (the report, "Flaws found"); listed, not edited.
+- **Header 2** (at e60cc942): D1, D3, D4, D5 → the part's §3, "The header lines"; its routes table's Development row ("a Development act type naming its specification's Text act, by act id") → written as the part's type 0 and field 9; "A specification's own act carries one D group for itself, its D1 written `this act`" → written in D1's form; its companion's "must add" rows for Development: the act type and its route (written); task references for draft 26's K-tasks (written: field 2 by the frame's numbers); tasks 16 and 17 in the table (the frame's); the translation form for D5 (not given, §6); "a verifier counts a cMIP only for the tasks it declares" (rule 8); the routes (written); task 11's form of an anchoring's identifier (Envelopes', task 11, open there); the form in which a cMIP names its act types (field 3's `name`, C3); the form in which a K7 cMIP declares its kind a contest (Agreements' task 23: not given here; a kind's cMIP says in its text, as task 23's row has it; the header's `contested` is Agreements' C5 entry).
+- **The audit of the MICS** (pull request 567), rows D1 to D19: D1 (named by content hash) no longer true, as it said; D2 (names cannot be stolen; unclaimed) no longer arises; D3 (MIRs have no creator) true of the one document; D4 (a MIP) gone; D5 (schemes and units are specifications) true; D6 (what each kind carries) rewritten; D7 (versions) gone; D8 (no specification: unknown) → unchecked; D9 true; D10 true in the frame's table; D11 gone; D12 (xtypes) true with unchecked; D13 (the machine) true, the profile a Module under this document; D14 → one fingerprint; D15 (the prefix true; "by cloning" gone); D16 gone as the access form, the flag kept; D17 (the stated fee true; the fee entry gone); D18 true; D19 commentary, the record.
+- **The transport research** (pull request 439): its lean that a relay program is a Module under a transport cMIP is not taken; his line "similarly to what we plan to do with relays" and the lead's ground give a relay program a kind of its own, discovery only, as the research's question 2 leaned (80).
+- **The MOR2 case study** (pull request 558): its 2.3 (the crossing is two acts) is written into rule 27; its 2.5 (no kind for a sealing scheme) is named in the part's §3 and §6 as his line of 6 December leaves it.
+- **The Dubs' stand-in rows**: DubLaw D1 (how a cMIP declares what it needs) → field 14; D2 (a cMIP's name) → its act id; D3 (how a cMIP names a part of a body) → open (§6); D4 (a cMIP's own act type) → type 0, Specification. DubPay D1 (the declaration form) → field 14 and field 15; D2 (name and bytes) → act id, the payload of §3; D3 (the task table) → the frame's §6; D4 (parts of a K1 body) → open; D5 (the rail Module's spec) → §3, fields 5, 11, 13; D6 (a clock Module's spec) → an anchoring Module under task 11, Envelopes'; D7 (a use record) → rule 15: an act of a kind the cMIP defines, the core has none. DubWeb 4 and 7 to 10 (specifications by hash in the suite's stand-ins) → by act id; 21 (a client's publication) → kind 10.
+
+### 10.12 For the closing pass: every line of the whole document still marked
+
+Every line of `docs/mir/MIR.md` (at the end of this session, before the hash) that carries "to check" or "waits on" as a mark, by part and line, with what each waits on. Two uses of "to check" as a verb (Identity, lines 462 and 622: "how to check it", "To check a home receipt") and one of "waits on" as a rule (the frame, line 39, the direction rule) are not marks and are not listed. The part heads (lines 3, 810, 923, 1282, 1553, 1933) say what their marks mean and are listed once. Nothing of Development's remains marked "waits on": every line that was is in 10.10.
+
+*The frame (6).*
+
+- 3: the head: a line marked "waits on" a layer "rests on a text not yet redrafted"; no such line remains; the head waits on the closing pass to say so.
+- 61: Disputed, "Agreements, rules 5.12.10 and 5.5.3 (to check)": waits on him, the entry of 12 December (the lead's proposal, read with one change).
+- 80: "What no cMIP may break": the sentence "every field of an act that names a cMIP is a task" against Development's fields 4, 5 and 8, which name cMIPs and are no task (Development, §5): waits on the closing pass (the report, "Flaws found").
+- 162: the keys of `for` and `text`, inside key 11: waits on the codemeister's numbering (Envelopes, §6).
+- 164: One document, one fingerprint: waits on him (10.3).
+- (The frame's §5 last bullet, line 64, no longer marked: corrected in 10.10.)
+
+*Identity's part (1).*
+
+- 214: "End (to check: the MOR lead's name)": the bold word of the ending declaration, waits on him.
+
+*Text's part (1).*
+
+- 810: the head: Text's marks meaning; none below it.
+
+*Envelopes' part (11).*
+
+- 923: the head.
+- 963: Not an Envelopes act: the list "(2, 3 and 5 among them)" of undefined types, to check against the type table.
+- 1005: the inside's key for `for` (11): the scribe's number.
+- 1050: the bake's field 9, `text`: the scribe's number.
+- 1112: the encryption key's header lines, "finds no text and carries none (to check)": against the frame's §4 (1276 names it).
+- 1253: the thief's window, "Agreements, rule 5.12.10, to check": waits on 61.
+- 1264: task 11's row: "a commitment an act determines under its specification (to check)": the lead's reading of anchoring.
+- 1266: "the anchoring Module (the lead's words, to check)".
+- 1275: the keys of `for` and `text`: as 162.
+- 1276: the encryption key's route to a text: as 1112.
+- (Envelopes' §6 has these two marks as its own open parameters; its 1264 and 1266 are the lead's reading of 2 December's "There is anchoring", to check with him.)
+
+*Money's part (9).*
+
+- 1282: the head.
+- 1414: M1's "(to check)" on the receipt's `paid` translation: the lead's.
+- 1417: M4's unit `mact` (its Text act): the collision 1549 names; waits on 2175.
+- 1455: custody after a change of the chain key "(to check)": the lead's reading of task 17.
+- 1531: task 6's row, the rail's four words "valid, invalid, pending, unknown" as the Module's: confirmed by Development's §2 (the rail's words are the specification's); the mark stays as the row's own "to check" of its columns.
+- 1532: task 16's "(to check)": routing's "for nothing that a payment arrived".
+- 1533: task 17's "(to check)" twice: custody's columns.
+- 1549: the unit's Text act: waits on him or the lead, with 2175.
+
+*Agreements' part (12).*
+
+- 1553: the head, twice ("to check" of the pass's own changes).
+- 1755: "`for` is one field (the lead's reading… to check)" and "its key to check": the first waits on him (1 December's entry), the second as 162.
+- 1789: A2's "(the lead's, to check)".
+- 1812: 5.1.2's "(to check)" on two powers for one kind.
+- 1853: 5.6.4's "as shown" (to check).
+- 1866: 5.8.5's "(to check: the MOR lead's reading)" on the three things of the anchoring the Terms name.
+- 1890: 5.12.10, Disputed (to check): as 61.
+- 1907: the tasks' "never two cMIPs in one socket" (to check).
+- 1924: the key of `for`: as 162.
+
+*Development's part (13).*
+
+- 1933: the head.
+- 2020: the numbers of fields 14, 15 and 16, and of kinds 9 and 10: the scribe's (2170).
+- 2040: a unit's name: as 2175.
+- 2042: the media type's word: as 2176.
+- 2073: C5's words: as 2177.
+- 2095: rule 8's answer: as 2174.
+- 2159: field 2 against the frame's §6: as 80.
+- 2169: one document, one fingerprint: as 164, waits on him.
+- 2170: the numbers: the codemeister's.
+- 2173: a need that depends on its parameters: waits on the lead's reading with Agreements' 5.8.4.
+- 2174: rule 8's answer: the lead's.
+- 2175: the unit's name: the lead's, or his if the lead reads it as changing Money's rule.
+- 2176: the media type's word: the lead's.
+- 2177: C5's words: the lead's.
+
+In all, 53 marks on 50 lines (the heads counted once each). Of these, the ones only he can answer: 61 and 1890 (Disputed, his entry of 12 December), 164 and 2169 (one document), 214 (the End's name), 1755's first (`for` is one field), 1549 and 2175 if the lead reads them as changing Money's rule. The rest are the lead's readings, the scribe's numbers, or columns of a row waiting on the closing pass.
