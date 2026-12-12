@@ -1,0 +1,53 @@
+# The ground for Agreements, the fifth layer's part of the MIR
+
+*The MOR lead (Machine, allegedly), 12 December 2026, 09:00. For the scribe's window, which writes the prompt. One session: **Fable 5.1**. Agreements was redrafted this month (draft 26), but this is more than a fitting: a trim to the bare minimum of a text that still explains, a rule that is new, a section rewritten without time, and every K-letter renamed. One stranger after it, a fresh Opus 5.5, on the MIR so far and the part alone. It runs on the document as Money's second pass left it (725019cb). Every reading here is the lead's, to check, unless it is his line from the ledger. The prompt opens with the wish, "We’re working towards a final draft.", and carries his warning.*
+
+## His warning, which heads the part as included commentary
+
+"This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it's always a cMIP".
+
+## What is written
+
+The part of the MIR for Agreements, layer 4, written into `docs/mir/MIR.md` after Money's part, on pull request 571's branch. Its sources: draft 26 at 3d887056 on pull request 292's branch (`docs/agreements-from-scratch/draft-26.md`, 311 lines, about 14,900 words), with its companion and report; and encoding 3 on the same branch at 6c4d9125 (`encoding-3.md`), for the formats. Both stay as the record. In the same session, each line of the frame and of the four parts before it that waits on Agreements is confirmed or corrected, and each is listed.
+
+## The rule it is written by
+
+His: "Yes, the core documents should only state the bare minimum. Dubsar can then cook documents that explore how the building blocks can be used. Only the sockets matter, and all that goes with it in terms of answers and format, and…"; "simple rulebook becomes complicated if cMIP ends up in it. it's all so simple... ingrdients for cMIPs that is it"; "MOR stops at what it can compute." And of commentary: "It’s not a tutorial on how to use Mor. It’s really only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it".
+
+The lead said to him on 10 December that draft 26 still explains too much. The session trims it: what a cMIP does with an ingredient is not written; what the ingredient is, what the socket is given and must answer, and what no cMIP may break, is.
+
+## What Agreements is, in the decisions that stand (the ledger's gathering, `docs/lead/what-stands-now.md`, "Agreements")
+
+A language of ingredients for cMIPs, never used bare. Terms and Statements; no versions and no updates, the closing pointer; dissolved or not dissolved; obligations met or not met; not dissolved while an open obligation is not met; the ending condition; a fork, and what others relied on in a branch set aside; the keeper as a relay, the stated where, absence answered as far as the verifier can see; `for` alone, only agreements acted for, no one acting in a person's name, a mandate being an agreement; an agreement as a party; a power whose sort may name another layer's act type, as a pair; an act of another layer being the agreement's only under a power.
+
+## What changes from draft 26, each on his line
+
+1. **No time** (the ledger, "Time is the cMIPs' business"; "No clock on MOR: there is anchoring"). "Time" stands in 16 places of draft 26, "a condition in time" and "an act's place against a time" among them. It leaves, with the explaining that came with it. The part keeps three things about an anchoring and nothing about a moment (the lead's wording of them, to check): the Terms may name an anchoring, and every reader uses that one; where they name one, acts under them count once anchored to it; a cMIP the Terms plug in may not lean on another. Of the ending-condition cMIP the part says only that it gives its answer with its ground, an act or something it read from the anchoring. §5.8 is rewritten on that. The reader rules the frame sent here (its G8.2 and G8.4) are read by this: G8.2, a time inside an act, may leave altogether; the session says.
+2. **The words** (the ledger, "The core's words: the delegate, delegating, checks"): "the delegate" and "delegating" for "agent" and "hand their voice"; a cMIP "checks", never "judges"; "mandate", "verdict", "pair", "act type", "relied on, set aside", `anchoring` and "as anchored" stay; "knot", "pointer", "statement" and "root" stay.
+3. **The tasks by number** (the frame's §6): 18 body, 19 completion, 20 power, 21 ending condition, 22 spot, 23 kind, 24 keepers. The K-letters leave the text; the companion keeps the table of which was which.
+4. **Disputed: the rule that is new** (the ledger, 11 December: "Disowning stays in Identity; relying moves to Agreements"; ""Disputed" joins the answers…"; "MOR stops at what it can compute…"). His lines: "The idea was to give a way to refute acts made under a stolen signing key. Since acts can be disowned the rely is used to ensure that nobody can simply rotate and cancel something someone relied on."; "if relied on it makes sense to consider it disputed. It exists, one person sees it as valid the other wish it was not."; "Who: only a person that interacted with the act in a “meaningful way."; "So, the dispute is the agreement and all that follows"; "Humans have to settle it, and contest could follow if not settled right." The lead's proposal for the rule, to check, written beside 5.12.6, whose definition of an act that rests on another it uses:
+   - an act made within an agreement, or a pointer a party's receipt paid for it, that Identity answers not valid because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests, is **disputed**;
+   - every answer about it names the disowned act, the rotation, and the act that rests on it with its signer; what rests on a disputed act is disputed with it; an obligation whose payment landed on a pointer its payee disowned is disputed, neither met nor not met;
+   - where no other party's act rests on it, it is Identity's answer alone: not valid;
+   - the core settles nothing: a contest (task 23) may follow, and how it is settled is the cMIP's the Terms plugged in. One sentence of included commentary under the warning says so, if it passes his test; the session judges.
+   The session says how the rule sits with 5.12.6 ("what others relied on stands", for a branch set aside by a fork), with 5.2.5 (words whose Text act is disowned), and with 5.5.3 (not dissolved while an open obligation is not met: what of a disputed one), and stops at any of the three it cannot write without deciding something.
+5. **Identity, Text, Envelopes and Money as they now are.** Draft 26's §2 and every citation follow the parts in the document: no witness act, no reliance in Identity, no succession; the end of an identity; no `acks` (encoding 3's E3 named it); `for` and the link to a text the frame's and Envelopes'; Money's tasks 6, 16 and 17, and its rule 5 as M2 left it. Money's part lists seven things for this part (M2's report, "For Agreements' part") and six citations of draft 26 that change; Text's and Envelopes' reports list theirs.
+6. **The answers still owed to draft 26** (`docs/lead/notes/2026-11-30-answers-p15.md`, "P20's eight"; `docs/lead/notes/2026-11-30-answers-impact-sheet.md`, the codemeister's six of 9 December): an act at none of several keepers is not shown, naming the keepers asked; 5.6.4, an ending by an anchoring, the act not anchored, not shown, as anchored; the fallback of 5.6.1(b) with only some signers' acts held, not shown, as shown; under Terms still provisional, an obligation is neither met nor not met but not shown, the Terms not yet being anchored.
+7. **The header's Agreements lines** (eight, in the header's draft 2 at e60cc942) are written into this part; the frame holds the common ones, `for` among them.
+8. **An agreement the chain key points at.** An inheritance among people is an agreement under an inheritance cMIP, pointed at from a declaration in Identity's slot (the ledger, 11 December). Nothing is written for it here unless something in the part would stand against it; the session says.
+
+## The formats, and the one thing the session must not do silently
+
+The part carries the formats of Agreements' acts, taken from encoding 3: the tables and the CDDL, not the checker's guide, which is the companion's or the codemeister's. **The bytes do not move.** The vectors on `claude/verifier-3` rest on encoding 3 as it stands; a label may change, a byte may not. One collision is known and is named, not resolved: Envelopes' part gives `for` as the frame's common field at inside key 11, and encoding 3 gives Agreements' acts their own `for`. Whether these are one field or two, and at which key, is the codemeister's and the lead's to settle with the vectors in hand: the session writes the part with encoding 3's bytes, lists every place where the frame or Envelopes' part says otherwise, and stops there.
+
+## What the bare minimum takes out
+
+Every reason beside a rule; the walks and examples; what a cMIP might do; the history; draft 26's notes on what it changed. To the companion or the record. The removal table is kept, for the lead's list (`docs/lead/removed-from-the-core.md`).
+
+## What the session reads
+
+The MIR at 725019cb, whole; draft 26, its companion and report at 3d887056; encoding 3 at 6c4d9125; the header's draft 2 at e60cc942; the ledger and its gathering; the principles; the audit of the MICS (PR 567), its rows on Agreements; the Control research (PR 553), for what it found unsaid; the compromised-client audit (PR 575), its finding on a thief's Terms; the three Dubs' stand-in rows that name Agreements; the lead's answers named above and those of 10 to 12 December.
+
+## What it returns
+
+The part in `MIR.md`; the companion's section; a report as the other parts' were: what changed and on which line of his; the new rule as written, set apart for him to read, with the three places it touches; the removal table; the waiting lines confirmed or corrected; the answer words, **disputed** among them, or the stop; the formats, with every byte checked against encoding 3 and the collision on `for` set out; the citations that change in the header and in the vectors' notes; the counts before and after; sections for the codemeister, the header and the Dubsar Suite; and questions in one batch, each with its lean and the principle line that settles it, those only he can answer set apart and not leaned on. Where writing the part exposes a flaw in a decision, in the frame or in another part, the session stops at it and names it plainly.
