@@ -11,24 +11,8 @@
 # Macs is in docs/nakisib-report.md, section 5.
 name: nakisib
 
+# Stopped running here on 12 December 2026: Dubsar's repository runs it (its run 48984597048 on its main at c766c734, green). It can still be started by hand.
 on:
-  push:
-    branches: [main]
-    paths:
-      - clients/nakisib/**
-      - clients/kishib/**
-      - clients/kit/**
-      - modules/airgap/**
-      - core/**
-      - .github/workflows/nakisib.yml
-  pull_request:
-    paths:
-      - clients/nakisib/**
-      - clients/kishib/**
-      - clients/kit/**
-      - modules/airgap/**
-      - core/**
-      - .github/workflows/nakisib.yml
   workflow_dispatch:
 
 permissions:

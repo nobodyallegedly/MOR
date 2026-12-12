@@ -8,16 +8,8 @@
 # in docs/runner-draft-3-report.md, section 5.
 name: kishib seal (macOS)
 
+# Stopped running here on 12 December 2026: Dubsar's repository runs it (its run 48984597112 on its main at c766c734, green). It can still be started by hand.
 on:
-  push:
-    branches: [main]
-    paths:
-      - clients/kishib/**
-      - .github/workflows/kishib-seal-macos.yml
-  pull_request:
-    paths:
-      - clients/kishib/**
-      - .github/workflows/kishib-seal-macos.yml
   workflow_dispatch:
 
 permissions:
