@@ -89,6 +89,10 @@ His message whole: "Let’s replace the wish… We’re working towards a final 
 - *Arrived at (to check):* once Dubsar's checks run the clients' tests, MOR's checks stop running them; nothing is removed by that. The lead asks once: where he has agreed to a thing put to him, that is recorded without a second question.
 - *The lead's, to check:* the answers given to the Dubsar lead the same hour: step 3 may start, copying MOR's main at 1b977624 as it is and pinning the core there, without `claude/verifier-3`'s edits; Dubsar takes `wasm/` whole and MOR trims its own in the closing pull request; before MOR removes anything, the core's test-only dependency on `mor-control` is replaced by a stand-in and `harness/` leaves MOR's workspace, the lead's with the codemeister; "green" means that what passed in MOR at the copied commit passes in Dubsar on the same core, and not that it speaks the MIR; the sorting of what moved into live, to mend and retired comes after, from `docs/lead/removed-from-the-core.md`; `tools/agreements-check` stays in MOR. His earlier rule stands beside the new one: nothing is saved before agreement is reached.
 
+**The field that names a bake is called `bake`** (12 December, 13:47–13:50; the closing pass's one question for him alone). Agreements has a field named `envelope` that holds a bake's act id, against his line of 11 December, "Envelopes is the layer, keeps layers to one word. The envelope is the term that describes the actual bytes packet." The MOR lead asked whether to rename it `bake`, no byte moving, the name being the text's label for a numbered key. He: "Bake is good yes"
+- *Arrived at (to check):* the field is named `bake`.
+- *The lead's, to check:* that `envelope_at` and the header's line A5 follow; that no byte moves.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**
