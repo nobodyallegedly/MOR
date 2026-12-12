@@ -23,3 +23,16 @@
 4. **An agreement may author Terms** (his): Terms may carry `for`; they are then the agreement's, made under a power of its own Terms or by every one of its signers (5.1.2). The scribe says what 5.4.1's completion and the author's own assent read as, for such Terms, and stops if it cannot be written without deciding something.
 5. **`for` is one field** (his "one field, `for`"): the part's formats take the frame's common `for` (Envelopes' part, inside key 11, still to check); the key Agreements' encoding gave its own `for` is retired and never given again. This moves bytes, and it is the only move: the scribe lists every format line that changes and hands the list to the codemeister, who regenerates the vectors.
 6. **Answers 6 and 7** above.
+
+## A2's six questions, answered (12 December, 10:40)
+
+*The MOR lead's, to check, but for question 1, which is his. For a short third pass (A3, Opus 5.5) on the document at ef28c361 (sha256 dd532853…b493, recomputed by the lead and matching).*
+
+1. **Terms an agreement authors. His, the ledger, 12 December, "How an agreement makes Terms is not for MOR to specify: an agreement as a party, then cMIPs do the rest":** "Not for MOR to specify. All that is needed is an agreement as a party. Then cMIPs do the rest"; "Agreement is not to be used bare." Neither the session's lean (one signer publishes, the others assent) nor the lead's (a power naming Terms) is written. 5.1.1 keeps "Terms MAY carry `for`" and loses its mark as waiting on the lead. The part says, once and shortly, that whether Terms carrying `for` are the agreement's is answered by a cMIP, under a socket the part already has; it names no new task, adds no value to the format, and writes no case for an agreement without a cMIP. 5.1.2's fallback is not read as reaching Terms. Where 5.3.1, 5.4.1, 5.6.3 or "An author's first act" would give an answer of the core's own for such Terms, each is made to give way to the cMIP's answer in the fewest words; if no socket already there fits, the session stops and names it, and proposes nothing.
+2. **"No state lies between":** the lean. Disputed is an answer, not a state; no change.
+3. **The list stays in §6.** The lead's note named §5 wrongly.
+4. **5.12.10's clause and 5.14.1:** the lean; both stand, read together at the closing pass.
+5. **"one field, `for`":** the session is right and the slip is the lead's. Those words are the ledger's heading and "Arrived at" line of 1 December, the lead's; his own words there are "I’d make it agreement only, with the under still needed?" and "That’s the old grant. Can’t that simply be cooked via agrément cMIP?" Cited so from now on. The reading that the two fields are one stays the lead's, to check.
+6. **5.10.7 for an agreement holder:** by question 1, how an agreement signs an assent to its own filling is read as the rest of what it signs is; left for the closing pass.
+
+**For the codemeister, after A3:** the twelve format lines the session listed; payload key 4 retired; no new value.
