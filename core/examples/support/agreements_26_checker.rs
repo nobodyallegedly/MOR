@@ -91,9 +91,11 @@ pub fn case_json(c: &Case) -> J {
 pub fn spec_json() -> J {
     json!({
         "draft_26": hx(&SPEC_DRAFT_26),
+        "draft_26_is": "a stand-in: the specification every act here names, until Development gives `AGREEMENTS` a value (the MIR at 4b21bc72, Agreements, §3, \"The specification an act names, and its type\", and §6); then one re-signing. The MOR lead's answer 2 of 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md)",
         "draft_26_file": DRAFT_26_FILE,
         "draft_26_at": "6c4d9125 (branch claude/draft-26-outline-vbtvu7, the scribe's session P20; draft-26.md as at 3d887056), plain sha256 44af221f50a943ed26e0f3a9c5ba4778bb21ae1521779d9ff58389cfb4745b56",
         "encoding_3_at": "6c4d9125 (the codemeister's bytes of pull request 516 and after P18, pull request 544; the step for 5.2.6 after P19, pull request 550; P19, P20 and the codemeister after P20 changed no byte, key or E-rule)",
+        "agreements_part": "the MIR's Agreements part, docs/mir/MIR.md at 4b21bc72 (pull request 571, branch claude/amazing-goldberg-6xxlz5; plain sha256 4068b4512d02c3d7f6863ad4f104c417d23e627f737f8512236778769cda555e): its one move of bytes from encoding 3 is written in these files: `for` is the frame's common field at the inside's key 11, not in a payload; a Statement's payload key 4 is retired. The cases that move quote it; every other case quotes draft 26 and encoding 3 at 6c4d9125",
         "types": { "terms": TERMS, "statement": STATEMENT },
         "text": TEXT_FILES.iter().map(|(n, f)| json!({ "draft": n, "file": f, "spec": hx(&file_hash(f)) })).collect::<Vec<_>>(),
         "not_this_encoding": { "draft_25": hx(&an::SPEC_DRAFT_25), "report_block_4": hx(&an::SPEC_REPORT_BLOCK_4) },
@@ -213,8 +215,26 @@ const R_526: &str = "encoding 3 at 6c4d9125 gives the checker's step for 5.2.6 (
 const R_CM_P18: &str = "the codemeister's bytes after P18 (encoding 3 at d6bc1337, section 11, items 29 to 32), the codemeister's, to check; the MOR lead's answer 9 of 2 December (docs/lead/notes/2026-11-30-answers-p15.md, \"P18's nine\"): \"As leaned: E11 keeps `[2, root: hash]` only; the codemeister's.\"";
 const R_STANDIN_SPEC: &str = "the pair's `spec` is a stand-in fingerprint of another layer's specification (E28: while Development names no specification by its Text act id, a spec hash), test data";
 
+// The MIR at 4b21bc72 (docs/mir/MIR.md, plain sha256 4068b451…555e): the
+// sentences that decide the cases that move with `for` (the build log,
+// "Vectors on the MIR's Agreements part"). Every one is checked, word for
+// word, against that file by the script there.
+const M_ENV_CDDL_FOR: &str = "the MIR at 4b21bc72, Envelopes, §3, \"The act\", the inside's CDDL: \"? 11 => hash          ; for: the root of the agreement the act is made for (the frame, §4)\"";
+const M_FOR_ONE: &str = "the MIR at 4b21bc72, Agreements, §3, \"`for` is one field\": \"Terms and Statements carry `for` as every act but an act of Identity does: the frame's common field (the frame, §4), at the inside's key 11 (Envelopes, §3; its key to check, Envelopes, §6), the root of the agreement the act is made for, by the act id of its Terms act.\"";
+const M_FOR_RETIRED: &str = "the MIR at 4b21bc72, Agreements, §3, \"`for` is one field\": \"A Statement's own `for`, encoding 3's payload key 4 in the form `[2, root]` (E11), is retired, never given again.\"";
+const M_STMT_RETIRED: &str = "the MIR at 4b21bc72, Agreements, §3, the Statement's CDDL: \"; retired, never given again under SPEC_DRAFT_26 (section 2): 0, 5, 7; and 4, `for`, moved to the inside's key 11 (below)\"";
+const M_PRESENCE_E4: &str = "the MIR at 4b21bc72, Agreements, §3, \"Presence, in a Statement\" (E20): \"Any of these otherwise, and a retired key (0, 4, 5 or 7), is not an Agreements act (E4, E20).\"";
+const M_STMT_FOR_ROW: &str = "the MIR at 4b21bc72, Agreements, §3, the Statement's table, `for`: \"the frame's common field, at the inside's key 11 (Envelopes, §3), not in the payload: the root of the agreement the act is made for: the agreement in whose name it counts, where 5.6 says so; never a signer (the frame, §4).\"";
+const M_ASSENT_FOR: &str = "the MIR at 4b21bc72, Agreements, §3, \"Presence, in a Statement\": \"an assent MAY carry `for`, which is how an agreement that is a party signs by each of its signers (5.1.2).\"";
+const M_TERMS_FOR_ROW: &str = "the MIR at 4b21bc72, Agreements, §3, the Terms table, `for`: \"the frame's common field, at the inside's key 11 (Envelopes, §3), not in the payload: the root of the agreement in whose name these Terms are made, an agreement authoring them (5.1.1)\"";
+const M_511: &str = "the MIR at 4b21bc72, Agreements, 5.1.1: \"Terms MAY carry `for`, naming an agreement by its root (the frame, §4; §3): an agreement may author Terms. Whether Terms carrying `for` are that agreement's is answered by the cMIP in their `completion` socket (task 19); 5.1.2's fallback is for Statements and does not reach them.\"";
+const M_D41_KIND: &str = "the MIR at 4b21bc72, Agreements, §3, \"Not an Agreements act, invalid, or not read\": \"a field the act does not carry, being what it is (`resolves` or `continues` on a Statement of another kind than `resolve`; `role` on a Statement of another kind than `assent`)\"";
+const R_LEAD_1212_4: &str = "the MOR lead's answer 4 of 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md, \"A3's two questions, and the codemeister's four\"): \"So one checker case, passing in form, and no grammar case of the core's: there is nothing of the core's to compute there.\"";
+const R_LEAD_1212_KEEPER: &str = "the MOR lead's reading of 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md, \"The keeper's identifier\"): \"The reading now is the part's and Envelopes' rule 26: a relay has no identity of its own, and the identifier is its operator's identity hash. The vectors' label \\\"stand-in\\\" goes at the regeneration.\" No byte moves for it; the operator is a test identity (test data)";
+const R_FOR_INSIDE: &str = "`for` is written at the inside's key 11 by the core's act format (`Inside::for_`, pull request 597), not in the payload; the MOR lead's answer 1 of 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md, \"The codemeister, before the regeneration\"): \"the inside gains an optional `for`, 32 bytes, at key 11\"";
+
 const R_TEXT: &str = "the text alone";
-const R_STANDIN_OP: &str = "a keeper's identifier: the identity hash of a test operator, a labelled stand-in (encoding 3, E6; the MOR lead's answer 9 of 30 November, to check)";
+const R_STANDIN_OP: &str = "a keeper's identifier: the identity hash of the relay's operator, here a test operator's (test data) (encoding 3, E6; the MOR lead's answer 9 of 30 November, to check)";
 const R_LEAD_1: &str = "the MOR lead's answer 1 of 30 November, to check (docs/lead/notes/2026-11-30-answers-impact-sheet.md): \"Yes, all at once, before any vector of encoding 3 is written again; a retired key never given again.\"";
 const R_LEAD_2: &str = "the MOR lead's answer 2 of 30 November, to check: \"As leaned: both rejected (E20, E19)\"";
 const R_LEAD_4: &str = "the MOR lead's answer 4 of 30 November, to check: \"As leaned: yes, E27.\"";
@@ -530,13 +550,13 @@ pub fn write_checker(dir: &Path) {
     let op2 = tid("operator 2 (a relay's operator, stand-in)");
     let wk = w("keeper by its operator");
     let m = terms_act("terms/one keeper, its operator's identity hash", &a, first_terms(&a.id, &wk.id, &reader).set(tk::KEEPER, keeper(&[op.id])));
-    push(&mut valid, Case { name: "terms: one keeper, named by the identity hash of the relay's operator (a labelled stand-in)", origin: "part 3, E6, a keeper's identifier", mark: "new", differs: None, acts: vec![&m], want: PASS, decides: &[Q_E6_STANDIN, Q_E6], reading: &[R_STANDIN_OP] });
+    push(&mut valid, Case { name: "terms: one keeper, named by its identifier, the identity hash of the relay's operator", origin: "part 3, E6, a keeper's identifier", mark: "new", differs: None, acts: vec![&m], want: PASS, decides: &[Q_E6_STANDIN, Q_E6], reading: &[R_STANDIN_OP, R_LEAD_1212_KEEPER] });
     let wk = w("two relays two operators");
     let m = terms_act("terms/two keepers, two operators", &a, first_terms(&a.id, &wk.id, &reader).set(tk::KEEPER, keeper(&[op.id, op2.id])));
-    push(&mut valid, Case { name: "terms: two keepers, relays of two operators, each named by its operator's identity hash (stand-ins)", origin: "part 3, E6, a keeper's identifier", mark: "new", differs: None, acts: vec![&m], want: PASS, decides: &[Q_E6_STANDIN, Q_E18_SORTED], reading: &[R_STANDIN_OP] });
+    push(&mut valid, Case { name: "terms: two keepers, relays of two operators, each named by its identifier, its operator's identity hash", origin: "part 3, E6, a keeper's identifier", mark: "new", differs: None, acts: vec![&m], want: PASS, decides: &[Q_E6_STANDIN, Q_E18_SORTED], reading: &[R_STANDIN_OP, R_LEAD_1212_KEEPER] });
     let wk = w("two relays one operator");
     let m = terms_act("terms/two relays of one operator, the stand-in twice", &a, first_terms(&a.id, &wk.id, &reader).set(tk::KEEPER, arr(vec![b(&op.id), b(&op.id)])));
-    push(&mut inv, Case { name: "terms: two keepers that are two relays of one operator, each written by the stand-in, the operator's identity hash: the same 32 bytes twice", origin: "part 3, E6, two relays of one operator", mark: "new", differs: None, acts: vec![&m], want: rejected("E18"), decides: &[Q_E6_TWO, Q_E6_TWO_KEEPERS, Q_E18_SET], reading: &[R_STANDIN_OP, "what the stand-in cannot say: two relays of one operator are two keepers, and these bytes cannot name both. A note for the Identity and Envelopes rewrites (encoding 3, E6)"] });
+    push(&mut inv, Case { name: "terms: two keepers that are two relays of one operator, each written by its identifier, the operator's identity hash: the same 32 bytes twice", origin: "part 3, E6, two relays of one operator", mark: "new", differs: None, acts: vec![&m], want: rejected("E18"), decides: &[Q_E6_TWO, Q_E6_TWO_KEEPERS, Q_E18_SET], reading: &[R_STANDIN_OP, R_LEAD_1212_KEEPER, "what the identifier cannot say: two relays of one operator are two keepers, and these bytes cannot name both: a stated cost (the MOR lead's reading of 12 December, \"The keeper's identifier\", to check: \"That two relays of one operator cannot both be keepers (E18) stands as a stated cost, for the closing pass to see written.\")"] });
 
 
     // ================================================================ after P18 and P19: `under` gone, `for` an agreement's root, the pair
@@ -545,13 +565,13 @@ pub fn write_checker(dir: &Path) {
     push(&mut inv, Case { name: "statement: B's assent carrying a Statement's key 5, `under` (retired after P18), alone", origin: "P19, item 6 of P18 for the codemeister: key 5 on a Statement", mark: "new", differs: None, acts: vec![&m], want: rejected("E4"), decides: &[Q_S5_UNDER, Q_D26_NO_UNDER, Q_E4], reading: &[R_CM_P18] });
     let wx = w("an agreement X acted for");
     let xr = terms_act("terms/an agreement X, its root", &a, first_terms(&a.id, &wx.id, &reader));
-    let m = statement_act("statement/B's assent for X, under X", &bb, stmt(&root.id, kind::ASSENT, None).set(sk::FOR, arr(vec![u(2), b(&xr.id)])).set(sk::UNDER, b(&xr.id)));
-    push(&mut inv, Case { name: "statement: B's assent made for X, `for` `[2, X's root]`, with key 5, `under`, naming X's Terms, as encoding 3 wrote it before P18", origin: "P19, item 6 of P18 for the codemeister: key 5 on a Statement", mark: "new", differs: None, acts: vec![&m], want: rejected("E4"), decides: &[Q_S5_UNDER, Q_D26_NO_UNDER, Q_E4], reading: &[R_CM_P18, "one fault only: `for` is in its one form, so key 5 alone is at fault"] });
-    // ---------------------------------------------------------------- `for` (E11)
-    let m = statement_act("statement/B's assent for X", &bb, stmt(&root.id, kind::ASSENT, None).set(sk::FOR, arr(vec![u(2), b(&xr.id)])));
-    push(&mut valid, Case { name: "statement: B's assent made for the agreement X, `for` `[2, X's root]`, no key 5", origin: "P19: `for` in its one form", mark: "new", differs: None, acts: vec![&m], want: PASS, decides: &[Q_E11_CDDL, Q_E11_ONE, Q_D26_FOR], reading: &[R_CM_P18, "whether it counts in X's name is the grammar's (5.1.2, 5.6.1(b)); the checker reads only the form"] });
+    let m = statement_act("statement/B's assent for X, under X", &bb, stmt(&root.id, kind::ASSENT, None).for_(&xr.id).set(sk::UNDER, b(&xr.id)));
+    push(&mut inv, Case { name: "statement: B's assent made for X, `for` at the inside's key 11, with key 5, `under`, naming X's Terms, as encoding 3 wrote it before P18", origin: "P19, item 6 of P18 for the codemeister: key 5 on a Statement; `for` moved to the inside's key 11 on the MIR's Agreements part (4b21bc72)", mark: "new", differs: None, acts: vec![&m], want: rejected("E4"), decides: &[Q_S5_UNDER, Q_D26_NO_UNDER, Q_E4], reading: &[R_CM_P18, R_FOR_INSIDE, "one fault only: `for` is at the inside's key 11, its one place, so key 5 alone is at fault"] });
+    // ---------------------------------------------------------------- `for`: the inside's key 11 (the MIR at 4b21bc72; encoding 3's E11 before)
+    let m = statement_act("statement/B's assent for X", &bb, stmt(&root.id, kind::ASSENT, None).for_(&xr.id));
+    push(&mut valid, Case { name: "statement: B's assent made for the agreement X, `for` at the inside's key 11 (X's root), no key 5", origin: "P19: `for` in its one form; moved to the inside's key 11 on the MIR's Agreements part (4b21bc72)", mark: "new", differs: None, acts: vec![&m], want: PASS, decides: &[M_FOR_ONE, M_STMT_FOR_ROW, M_ENV_CDDL_FOR], reading: &[R_FOR_INSIDE, "whether it counts in X's name is the grammar's (5.1.2, 5.6.1(b)); the checker reads only the form"] });
     let m = statement_act("statement/B's assent for A, a signer", &bb, stmt(&root.id, kind::ASSENT, None).set(sk::FOR, arr(vec![u(0), b(&a.id)])));
-    push(&mut inv, Case { name: "statement: B's assent whose `for` is `[0, A]`, naming a signer (the form retired after P18)", origin: "P19: `for` naming a signer", mark: "new", differs: None, acts: vec![&m], want: rejected("E11"), decides: &[Q_E11_ONE, Q_D26_FOR, Q_D26_561B_PERSON], reading: &[R_CM_P18] });
+    push(&mut inv, Case { name: "statement: B's assent carrying payload key 4, `for` written `[0, A]`, naming a signer (retired: `for` is the inside's key 11)", origin: "P19: `for` naming a signer; on the MIR's Agreements part (4b21bc72), payload key 4 retired: E11 before, E4 now", mark: "new", differs: None, acts: vec![&m], want: rejected("E4"), decides: &[M_STMT_RETIRED, M_PRESENCE_E4, M_FOR_RETIRED], reading: &["the rule before (encoding 3 at 6c4d9125): rejected, E11 (\"`[0, signer: hash]` among it\"); now payload key 4 is retired, whatever it holds, and its form is never read: rejected, E4", "its payload is unchanged, byte for byte; its bytes and id move only because B's act before it in his sequence moved (`prev`, running summary)"] });
     // ---------------------------------------------------------------- a power's sort as the pair (E14, E28)
     let spec_other = fixed("another layer's specification (stand-in)");
     let k3 = |l: &str| socket(&fixed(&format!("cMIP: power, {l} (stand-in)")), Value::Null);
@@ -594,6 +614,16 @@ pub fn write_checker(dir: &Path) {
     let m = am("amount, an empty list", arr(vec![]));
     push(&mut inv, Case { name: "terms: `amount` written as an empty list, `[]`", origin: "PR 518's answer 9 (on P20)", mark: "new", differs: None, acts: vec![&m], want: rejected("E19"), decides: &[Q_K22_FAULT], reading: &[R_LEAD_6, R_518_9] });
 
+    // On the MIR's Agreements part (4b21bc72): `for` at the inside's key 11.
+    // Made last, so that no other act's bytes move.
+    let wt = w("Terms made for X");
+    let m = terms_act("terms/Terms by A made for X, `for` at the inside's key 11", &a, first_terms(&a.id, &wt.id, &reader).for_(&xr.id));
+    push(&mut valid, Case { name: "terms: Terms by A carrying `for` at the inside's key 11, the root of X (an agreement authoring them): passing in form", origin: "the MIR's Agreements part (4b21bc72): Terms may carry `for`", mark: "new", differs: None, acts: vec![&wt, &m], want: PASS, decides: &[M_TERMS_FOR_ROW, M_511, M_FOR_ONE], reading: &[R_LEAD_1212_4, R_FOR_INSIDE, "whether these Terms are X's is the cMIP's in their `completion` socket (task 19; 5.1.1): no grammar case is written, there being nothing of the core's to compute; the checker reads the form only, and these Terms carry no `completion`"] });
+    let m = statement_act("statement/B's assent carrying payload key 4 [2, X]", &bb, stmt(&root.id, kind::ASSENT, None).set(sk::FOR, arr(vec![u(2), b(&xr.id)])));
+    push(&mut inv, Case { name: "statement: B's assent carrying payload key 4 in its old form, `[2, X's root]`, and no `for` in the inside", origin: "the MIR's Agreements part (4b21bc72): payload key 4 retired", mark: "new", differs: None, acts: vec![&m], want: rejected("E4"), decides: &[M_FOR_RETIRED, M_STMT_RETIRED, M_PRESENCE_E4], reading: &["encoding 3 at 6c4d9125 passed these bytes (E11's one form, `[2, root]`); the part retires the key, whatever it holds: rejected, E4"] });
+    let m = statement_act("statement/B's assent carrying payload key 4 [2, X] and for at key 11", &bb, stmt(&root.id, kind::ASSENT, None).set(sk::FOR, arr(vec![u(2), b(&xr.id)])).for_(&xr.id));
+    push(&mut inv, Case { name: "statement: B's assent carrying both payload key 4, `[2, X's root]`, and `for` at the inside's key 11, X's root", origin: "the MIR's Agreements part (4b21bc72): payload key 4 retired", mark: "new", differs: None, acts: vec![&m], want: rejected("E4"), decides: &[M_FOR_ONE, M_FOR_RETIRED, M_STMT_RETIRED, M_PRESENCE_E4], reading: &[R_FOR_INSIDE, "one fault only: a retired key; the inside's key 11 is in its one form, and naming the same root twice does not make the retired key read"] });
+
     let _ = (Q_ONE_ACT, Q_E19_AT, Q_S6, Q_D26_REPORT);
     let _ = Q_E28_STANDIN;
     write_file(dir, "valid.json", &json!({
@@ -624,6 +654,43 @@ fn reference(name: &str, about: &str, type_: u64, p: &P, signer: &str, answer: J
         "answer_alone": answer,
         "notes": notes,
     })
+}
+
+/// A reference payload made for an agreement, or written beside one (Z5 to
+/// Z7): `for` is no longer in the payload but at the inside's key 11 (the
+/// MIR at 4b21bc72, Agreements, §3), so the inside's bytes are given beside
+/// the payload's, labelled, for a stranger to compare both. The inside is a
+/// reference inside, not one taken from an act: `spec` `SPEC_DRAFT_26`, the
+/// type, `prev` `[]`, the payload, position 1, the running summary of an
+/// empty sequence (the core's `Sequence::summary`), the salt the first 16
+/// bytes of the SHA-256 of `test:salt-1`, and `for` where the example
+/// carries it; no `objects`, `acks`, `refs` or hint. Test data.
+fn reference_inside(name: &str, about: &str, type_: u64, p: &P, signer: &str, answer: J, notes: &[&str]) -> J {
+    let inside = Inside {
+        spec: SPEC_DRAFT_26,
+        type_,
+        prev: Some(vec![]),
+        objects: None,
+        payload: p.entries(),
+        position: Some(1),
+        summary: Some(Sequence::new().summary()),
+        acks: None,
+        refs: None,
+        hint: None,
+        salt: test_fp("test:salt-1")[..16].try_into().unwrap(),
+        for_: p.inside_for(),
+    };
+    let bytes = inside.encode();
+    let mut r = reference(name, about, type_, p, signer, answer, notes);
+    let m = r.as_object_mut().unwrap();
+    m.insert("inside".into(), json!({
+        "about": "a reference inside around this payload, labelled: 0 spec SPEC_DRAFT_26; 1 the type; 2 prev []; 4 this payload, byte for byte; 5 position 1; 6 the running summary of an empty sequence; 10 salt, the first 16 bytes of the SHA-256 of test:salt-1; 11 `for`, where present. Not an act's: the act around it (outside, lock, signature) is not given. TEST DATA",
+        "for": p.inside_for().map(|h| hx(&h)),
+        "bytes": hx(&bytes),
+        "sha256": hx(&sha256(&bytes)),
+        "commitment": hx(&inside.commitment()),
+    }));
+    r
 }
 
 fn ans(verdict: &str, rule: Option<&str>, says: &[&str]) -> J {
@@ -679,7 +746,7 @@ pub fn write_reference(dir: &Path) {
         reference("Y5", "an assent by ben, within the Terms test:terms-1, filling the role at position 1; previous []", STATEMENT, &y5, "test:ben", ans("pass", None, &[Q_K12]), &["handed alone, test:terms-1 not held: the checker reads nothing among acts held and gives no note (encoding 3, section 7: \"A checker handed several acts reads them as the acts a verifier holds.\"). Handed among other acts that do not hold test:terms-1, it passes with a note naming 5.2.4 (E27)"]),
         reference("Y6", "Y5, a counter signature (kind 1) instead of an assent, `role` 1 still written", STATEMENT, &y6, "test:ben", ans("rejected", Some("E20"), &[Q_K12_KIND]), &[]),
         reference("Y7", "Y3, with relies_on naming test:root-a", TERMS, &y3.clone().set(tk::RELIES_ON, arr(vec![b(&ra)])), "test:ana", ans("rejected", Some("E18"), &[Q_K21_REL, Q_E18_CLOSED]), &["test:root-a both in closing_pointer and in relies_on"]),
-        reference("Y8", "Y1 whose two keepers are two relays run by one operator, test:operator-1: each keeper written by the stand-in, the operator's identity hash, so the same 32 bytes twice", TERMS, &y8, "test:ana", ans("rejected", Some("E18"), &[Q_E6_STANDIN, Q_E6_TWO]), &["the writer cannot name both relays with the stand-in: written as the two keepers are, the list repeats an entry. Written as a set (each once), it names one keeper, which is not what the example says"]),
+        reference("Y8", "Y1 whose two keepers are two relays run by one operator, test:operator-1: each keeper written by its identifier, the operator's identity hash, so the same 32 bytes twice", TERMS, &y8, "test:ana", ans("rejected", Some("E18"), &[Q_E6_STANDIN, Q_E6_TWO]), &["the writer cannot name both relays with that identifier: written as the two keepers are, the list repeats an entry. Written as a set (each once), it names one keeper, which is not what the example says"]),
         reference("Y9", "Y1 with a receiver, ben, written as encoding 3 wrote it before pull request 516: key 10, `[0, position]`, ben at position 1", TERMS, &y9, "test:ana", ans("rejected", Some("E4"), &[Q_RETIRED, Q_E4]), &["E12's form before pull request 516 was `[0, position]` or `[2, root]`: a signer is named by position in `parties`, not by identity hash; key 10 is retired"]),
     ]);
     // Z1 to Z7: the codemeister's examples after P18 and P19 (2 December), Z5 to Z7 as corrected (on Y5).
@@ -688,7 +755,10 @@ pub fn write_reference(dir: &Path) {
     let z2 = y1.clone().set(tk::POWERS, arr(vec![arr(vec![arr(vec![b(&SPEC_DRAFT_26), u(7)]), k3.clone()])]));
     let z3 = y1.clone().set(tk::POWERS, arr(vec![arr(vec![arr(vec![b(&t("test:spec-other")), u(7), u(0)]), k3.clone()])]));
     let z4 = y1.clone().set(tk::POWERS, arr(vec![arr(vec![b(&t("test:cmip-k7")), k3.clone()])]));
-    let z5 = y5.clone().set(sk::FOR, arr(vec![u(2), b(&ra)]));
+    // Z5 to Z7 on the MIR's Agreements part (4b21bc72): `for` is the
+    // inside's key 11, not in the payload; each gives the inside's bytes
+    // beside the payload's ([`reference_inside`]).
+    let z5 = y5.clone().for_(&ra);
     let z6 = y5.clone().set(sk::FOR, arr(vec![u(0), b(&ben)]));
     let z7 = z5.clone().set(sk::UNDER, b(&t("test:terms-1")));
     out.extend([
@@ -696,18 +766,18 @@ pub fn write_reference(dir: &Path) {
         reference("Z2", "Z1, the pair naming this text's own specification (SPEC_DRAFT_26, the 32 bytes encoding 3's E2 gives) in place of test:spec-other", TERMS, &z2, "test:ana", ans("rejected", Some("E28"), &[Q_E28_SELF]), &["SPEC_DRAFT_26 is not a test label: it is E2's value at d6bc1337, given in `spec` of valid.json"]),
         reference("Z3", "Z1, the pair written with a third item, 0: `[spec, 7, 0]`", TERMS, &z3, "test:ana", ans("rejected", Some("E14"), &[Q_E14_PAIR_FAULT]), &[]),
         reference("Z4", "Y1, with one power: its sort the K7 kind test:cmip-k7 (a bare 32-byte fingerprint); its rule the cMIP test:cmip-k3, no parameters (null)", TERMS, &z4, "test:ana", ans("pass", None, &[Q_E14_MAJOR]), &["a byte string is a K7 kind's cMIP, an array the pair (E14)"]),
-        reference("Z5", "Y5 (an assent by ben, within the Terms test:terms-1, filling the role at position 1; previous []), made for the agreement whose root is test:root-a: `for` (key 4) `[2, test:root-a]`", STATEMENT, &z5, "test:ben", ans("pass", None, &[Q_E11_CDDL, Q_E11_ONE, Q_D41_KIND]), &["an assent may carry `for`: draft 26's §4.3 gives `for` to a Statement with no kind named, and §4.1's table names the fields a Statement of one kind does not carry (`resolves`, `continues`, `role`), not `for`; 5.1.2 has an agreement sign \"one act by each of them, its `for` naming x\"", "handed alone, test:terms-1 not held: no note (as Y5)"]),
-        reference("Z6", "Z5, `for` written in the form encoding 3 gave before P18, naming the signer test:ben: `[0, test:ben]`", STATEMENT, &z6, "test:ben", ans("rejected", Some("E11"), &[Q_E11_ONE, Q_D26_FOR]), &["one fault only: `for`'s retired form"]),
-        reference("Z7", "Z5, with key 5 (`under`) holding the bare hash test:terms-1, as encoding 3 wrote it before P18", STATEMENT, &z7, "test:ben", ans("rejected", Some("E4"), &[Q_S5_UNDER, Q_E4]), &["one fault only: key 5, retired; `for` is in its one form"]),
+        reference_inside("Z5", "Y5 (an assent by ben, within the Terms test:terms-1, filling the role at position 1; previous []), made for the agreement whose root is test:root-a: `for` at the inside's key 11, test:root-a; the payload is Y5's, byte for byte", STATEMENT, &z5, "test:ben", ans("pass", None, &[M_FOR_ONE, M_ASSENT_FOR, M_D41_KIND]), &["written again on the MIR's Agreements part (4b21bc72): before, `for` was payload key 4, `[2, test:root-a]` (encoding 3, E11); now it is the inside's key 11, so the payload is Y5's and the inside carries 11: test:root-a", "an assent may carry `for` (the part's \"Presence, in a Statement\"); §4.1's table names the fields a Statement of one kind does not carry (`resolves`, `continues`, `role`), not `for`", "handed alone, test:terms-1 not held: no note (as Y5)"]),
+        reference_inside("Z6", "Y5, carrying payload key 4 as encoding 3 wrote `for` before P18, naming the signer test:ben: `[0, test:ben]`; the inside carries no `for`", STATEMENT, &z6, "test:ben", ans("rejected", Some("E4"), &[M_STMT_RETIRED, M_PRESENCE_E4, M_FOR_RETIRED]), &["written again on the MIR's Agreements part (4b21bc72): the payload is unchanged, byte for byte; the answer moves from rejected, E11 (encoding 3: `for` in another form than `[2, root]`) to rejected, E4 (payload key 4 retired, whatever it holds)", "one fault only: a retired key"]),
+        reference_inside("Z7", "Z5, with key 5 (`under`) holding the bare hash test:terms-1, as encoding 3 wrote it before P18; `for` at the inside's key 11, test:root-a", STATEMENT, &z7, "test:ben", ans("rejected", Some("E4"), &[M_STMT_RETIRED, M_PRESENCE_E4]), &["written again on the MIR's Agreements part (4b21bc72): `for` leaves the payload for the inside's key 11, so the payload is Y5's with key 5; the answer holds", "one fault only: key 5, retired; `for` is at the inside's key 11, its one place"]),
     ]);
     let labels: Vec<J> = [
-        "test:ana", "test:ben", "test:words-1", "test:cmip-in-force", "test:keeper-1", "test:keeper-2", "test:anchoring-1", "test:terms-v1", "test:payment-1", "test:cmip-k1", "test:cmip-k9", "test:root-a", "test:root-b", "test:unit-1", "test:terms-1", "test:operator-1", "test:spec-other", "test:cmip-k3", "test:cmip-k7",
+        "test:ana", "test:ben", "test:words-1", "test:cmip-in-force", "test:keeper-1", "test:keeper-2", "test:anchoring-1", "test:terms-v1", "test:payment-1", "test:cmip-k1", "test:cmip-k9", "test:root-a", "test:root-b", "test:unit-1", "test:terms-1", "test:operator-1", "test:spec-other", "test:cmip-k3", "test:cmip-k7", "test:salt-1",
     ]
     .iter()
     .map(|l| json!({ "label": l, "sha256": hx(&test_fp(l)) }))
     .collect();
     write_file(dir, "reference-payloads.json", &json!({
-        "about": "Reference payloads, for comparing a stranger's encoder with this one: each payload's deterministic CBOR bytes, before signing, without the act around it, and their plain SHA-256; with the answer of a checker of encoding 3 (at 6c4d9125) handed the act that carries it alone, signed by `signed_by`, under draft 26's spec hash. X1, X2 (twice), X3, X6 and X8 are stage one's, kept; X4, X5, X6 (an author's assent) and X7 are retired (retired/reference-26-retired.json). Y1 to Y9: the codemeister's examples of 30 November. Z1 to Z7: the codemeister's examples after P18 and P19 (2 December), Z5 to Z7 written on Y5 as he corrected them. Every fingerprint is the SHA-256 of the ASCII label given. TEST DATA.",
+        "about": "Reference payloads, for comparing a stranger's encoder with this one: each payload's deterministic CBOR bytes, before signing, without the act around it, and their plain SHA-256; with the answer of a checker of encoding 3 (at 6c4d9125) handed the act that carries it alone, signed by `signed_by`, under draft 26's spec hash. X1, X2 (twice), X3, X6 and X8 are stage one's, kept; X4, X5, X6 (an author's assent) and X7 are retired (retired/reference-26-retired.json). Y1 to Y9: the codemeister's examples of 30 November. Z1 to Z7: the codemeister's examples after P18 and P19 (2 December), Z5 to Z7 written on Y5 as he corrected them, and written again on the MIR's Agreements part (4b21bc72): `for` is no longer in a payload but at the inside's key 11, so Z5 to Z7 give, beside the payload, `inside`: a reference inside around it (its fields listed there, labelled), its bytes, their plain SHA-256, and its commitment, `tagged_hash(\"MOR/inside\", inside)` (Envelopes, §3). Every fingerprint is the SHA-256 of the ASCII label given. TEST DATA.",
         "labels": labels,
         "payloads": out,
     }));

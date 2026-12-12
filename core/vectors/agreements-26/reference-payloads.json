@@ -1,5 +1,5 @@
 {
-  "about": "Reference payloads, for comparing a stranger's encoder with this one: each payload's deterministic CBOR bytes, before signing, without the act around it, and their plain SHA-256; with the answer of a checker of encoding 3 (at 6c4d9125) handed the act that carries it alone, signed by `signed_by`, under draft 26's spec hash. X1, X2 (twice), X3, X6 and X8 are stage one's, kept; X4, X5, X6 (an author's assent) and X7 are retired (retired/reference-26-retired.json). Y1 to Y9: the codemeister's examples of 30 November. Z1 to Z7: the codemeister's examples after P18 and P19 (2 December), Z5 to Z7 written on Y5 as he corrected them. Every fingerprint is the SHA-256 of the ASCII label given. TEST DATA.",
+  "about": "Reference payloads, for comparing a stranger's encoder with this one: each payload's deterministic CBOR bytes, before signing, without the act around it, and their plain SHA-256; with the answer of a checker of encoding 3 (at 6c4d9125) handed the act that carries it alone, signed by `signed_by`, under draft 26's spec hash. X1, X2 (twice), X3, X6 and X8 are stage one's, kept; X4, X5, X6 (an author's assent) and X7 are retired (retired/reference-26-retired.json). Y1 to Y9: the codemeister's examples of 30 November. Z1 to Z7: the codemeister's examples after P18 and P19 (2 December), Z5 to Z7 written on Y5 as he corrected them, and written again on the MIR's Agreements part (4b21bc72): `for` is no longer in a payload but at the inside's key 11, so Z5 to Z7 give, beside the payload, `inside`: a reference inside around it (its fields listed there, labelled), its bytes, their plain SHA-256, and its commitment, `tagged_hash(\"MOR/inside\", inside)` (Envelopes, §3). Every fingerprint is the SHA-256 of the ASCII label given. TEST DATA.",
   "labels": [
     {
       "label": "test:ana",
@@ -76,6 +76,10 @@
     {
       "label": "test:cmip-k7",
       "sha256": "2245a0d073c70fd3c0b3cfea520673ffde78ee123cb5a1eaf88be3ea69ab0f15"
+    },
+    {
+      "label": "test:salt-1",
+      "sha256": "9acaf8bdb471244a91c3e485949f295805626d9c82ab1406c147b89ed483bd28"
     }
   ],
   "payloads": [
@@ -307,7 +311,7 @@
       "type": 0
     },
     {
-      "about": "Y1 whose two keepers are two relays run by one operator, test:operator-1: each keeper written by the stand-in, the operator's identity hash, so the same 32 bytes twice",
+      "about": "Y1 whose two keepers are two relays run by one operator, test:operator-1: each keeper written by its identifier, the operator's identity hash, so the same 32 bytes twice",
       "answer_alone": {
         "decides": [
           "encoding 3, E6: \"**Until their rewrites give it**, the 32 bytes are the identity hash of the relay's operator (the act id of the operator's genesis, as a signer is named, E5), **labelled a stand-in**: they name who operates the relay, not the relay.\"",
@@ -318,7 +322,7 @@
       },
       "name": "Y8",
       "notes": [
-        "the writer cannot name both relays with the stand-in: written as the two keepers are, the list repeats an entry. Written as a set (each once), it names one keeper, which is not what the example says"
+        "the writer cannot name both relays with that identifier: written as the two keepers are, the list repeats an entry. Written as a set (each once), it names one keeper, which is not what the example says"
       ],
       "payload": "a60282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df608825820a0698a309e9a1e308f14ddceebe37e9348c4606dd072ed5287778345a2943ac65820a0698a309e9a1e308f14ddceebe37e9348c4606dd072ed5287778345a2943ac61380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
       "payload_sha256": "83218aede545e50caa26a2c7d58cc163125e3476cbc2d62796b68f81c0ff9db3",
@@ -418,39 +422,56 @@
       "type": 0
     },
     {
-      "about": "Y5 (an assent by ben, within the Terms test:terms-1, filling the role at position 1; previous []), made for the agreement whose root is test:root-a: `for` (key 4) `[2, test:root-a]`",
+      "about": "Y5 (an assent by ben, within the Terms test:terms-1, filling the role at position 1; previous []), made for the agreement whose root is test:root-a: `for` at the inside's key 11, test:root-a; the payload is Y5's, byte for byte",
       "answer_alone": {
         "decides": [
-          "encoding 3, E11: \"who = [2, root: hash]   ; the agreement the act is made for, by its root; tag 0 (a signer) retired (section 2)\"",
-          "encoding 3, E11: \"One form: the agreement, by its root, with E9's first item for an agreement. Anything else is rejected, under E11: `[0, signer: hash]` among it, and a role, which is never written here.\"",
-          "draft 26, §4.1: \"a field the act does not carry, being what it is (`resolves` or `continues` on a Statement of another kind than `resolve`; `role` on a Statement of another kind than `assent`)\""
+          "the MIR at 4b21bc72, Agreements, §3, \"`for` is one field\": \"Terms and Statements carry `for` as every act but an act of Identity does: the frame's common field (the frame, §4), at the inside's key 11 (Envelopes, §3; its key to check, Envelopes, §6), the root of the agreement the act is made for, by the act id of its Terms act.\"",
+          "the MIR at 4b21bc72, Agreements, §3, \"Presence, in a Statement\": \"an assent MAY carry `for`, which is how an agreement that is a party signs by each of its signers (5.1.2).\"",
+          "the MIR at 4b21bc72, Agreements, §3, \"Not an Agreements act, invalid, or not read\": \"a field the act does not carry, being what it is (`resolves` or `continues` on a Statement of another kind than `resolve`; `role` on a Statement of another kind than `assent`)\""
         ],
         "rule": null,
         "verdict": "pass"
       },
+      "inside": {
+        "about": "a reference inside around this payload, labelled: 0 spec SPEC_DRAFT_26; 1 the type; 2 prev []; 4 this payload, byte for byte; 5 position 1; 6 the running summary of an empty sequence; 10 salt, the first 16 bytes of the SHA-256 of test:salt-1; 11 `for`, where present. Not an act's: the act around it (outside, lock, signature) is not given. TEST DATA",
+        "bytes": "a80058207ddb3b1111b6beb6fc3ecc0c54a0ac291d7b7aa836670f67eb318d4cb5eb879a0101028004a4015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d5020006800c01050106582000000000000000000000000000000000000000000000000000000000000000000a509acaf8bdb471244a91c3e485949f29580b5820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+        "commitment": "e7ace8ab2504c08606432309916083e3bbbc21df94ad78d8b016b4c12579c7d2",
+        "for": "ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+        "sha256": "c643b3138e407cbf0380de8b59bc7de1e06a12082e06661df6d786f473b5089f"
+      },
       "name": "Z5",
       "notes": [
-        "an assent may carry `for`: draft 26's §4.3 gives `for` to a Statement with no kind named, and §4.1's table names the fields a Statement of one kind does not carry (`resolves`, `continues`, `role`), not `for`; 5.1.2 has an agreement sign \"one act by each of them, its `for` naming x\"",
+        "written again on the MIR's Agreements part (4b21bc72): before, `for` was payload key 4, `[2, test:root-a]` (encoding 3, E11); now it is the inside's key 11, so the payload is Y5's and the inside carries 11: test:root-a",
+        "an assent may carry `for` (the part's \"Presence, in a Statement\"); §4.1's table names the fields a Statement of one kind does not carry (`resolves`, `continues`, `role`), not `for`",
         "handed alone, test:terms-1 not held: no note (as Y5)"
       ],
-      "payload": "a5015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d502000482025820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e106800c01",
-      "payload_sha256": "25963a37390c6352c2454e3581ff77cc4b45a946788ba69642406828466d9c05",
+      "payload": "a4015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d5020006800c01",
+      "payload_sha256": "7e615fbde2852e1552c108505df9dac0c6b7828c262a14174a946c3b34031313",
       "signed_by": "test:ben",
       "type": 1
     },
     {
-      "about": "Z5, `for` written in the form encoding 3 gave before P18, naming the signer test:ben: `[0, test:ben]`",
+      "about": "Y5, carrying payload key 4 as encoding 3 wrote `for` before P18, naming the signer test:ben: `[0, test:ben]`; the inside carries no `for`",
       "answer_alone": {
         "decides": [
-          "encoding 3, E11: \"One form: the agreement, by its root, with E9's first item for an agreement. Anything else is rejected, under E11: `[0, signer: hash]` among it, and a role, which is never written here.\"",
-          "draft 26, §4.3, `for`: \"the root of the agreement the act is made for: the agreement in whose name it counts, where §5.6 says so; never a signer.\""
+          "the MIR at 4b21bc72, Agreements, §3, the Statement's CDDL: \"; retired, never given again under SPEC_DRAFT_26 (section 2): 0, 5, 7; and 4, `for`, moved to the inside's key 11 (below)\"",
+          "the MIR at 4b21bc72, Agreements, §3, \"Presence, in a Statement\" (E20): \"Any of these otherwise, and a retired key (0, 4, 5 or 7), is not an Agreements act (E4, E20).\"",
+          "the MIR at 4b21bc72, Agreements, §3, \"`for` is one field\": \"A Statement's own `for`, encoding 3's payload key 4 in the form `[2, root]` (E11), is retired, never given again.\""
         ],
-        "rule": "E11",
+        "rule": "E4",
         "verdict": "rejected"
+      },
+      "inside": {
+        "about": "a reference inside around this payload, labelled: 0 spec SPEC_DRAFT_26; 1 the type; 2 prev []; 4 this payload, byte for byte; 5 position 1; 6 the running summary of an empty sequence; 10 salt, the first 16 bytes of the SHA-256 of test:salt-1; 11 `for`, where present. Not an act's: the act around it (outside, lock, signature) is not given. TEST DATA",
+        "bytes": "a70058207ddb3b1111b6beb6fc3ecc0c54a0ac291d7b7aa836670f67eb318d4cb5eb879a0101028004a5015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d502000482005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a306800c01050106582000000000000000000000000000000000000000000000000000000000000000000a509acaf8bdb471244a91c3e485949f2958",
+        "commitment": "5720544c463206af76aaf51b4b426de37af7347181d1d01f6564d213cbd34355",
+        "for": null,
+        "sha256": "2ea3b978a22a63c0a5669bd117a24b419946996d6e8c9a2936fb41058ee742dd"
       },
       "name": "Z6",
       "notes": [
-        "one fault only: `for`'s retired form"
+        "written again on the MIR's Agreements part (4b21bc72): the payload is unchanged, byte for byte; the answer moves from rejected, E11 (encoding 3: `for` in another form than `[2, root]`) to rejected, E4 (payload key 4 retired, whatever it holds)",
+        "one fault only: a retired key"
       ],
       "payload": "a5015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d502000482005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a306800c01",
       "payload_sha256": "96e795af3209456aaa304d7c326bcedc5d6fb6e279024532260febaca00169ea",
@@ -458,21 +479,29 @@
       "type": 1
     },
     {
-      "about": "Z5, with key 5 (`under`) holding the bare hash test:terms-1, as encoding 3 wrote it before P18",
+      "about": "Z5, with key 5 (`under`) holding the bare hash test:terms-1, as encoding 3 wrote it before P18; `for` at the inside's key 11, test:root-a",
       "answer_alone": {
         "decides": [
-          "encoding 3, section 5: \"so is key 5 (`under`), after P18: an act made for an agreement carries `for` alone, \"and the power is read from that agreement's own Terms\" (draft 26, §1), and a Statement that carries key 5 is rejected (E4).\"",
-          "encoding 3, E4: \"A key it does not list, or one that is not an unsigned integer, makes the act rejected.\""
+          "the MIR at 4b21bc72, Agreements, §3, the Statement's CDDL: \"; retired, never given again under SPEC_DRAFT_26 (section 2): 0, 5, 7; and 4, `for`, moved to the inside's key 11 (below)\"",
+          "the MIR at 4b21bc72, Agreements, §3, \"Presence, in a Statement\" (E20): \"Any of these otherwise, and a retired key (0, 4, 5 or 7), is not an Agreements act (E4, E20).\""
         ],
         "rule": "E4",
         "verdict": "rejected"
       },
+      "inside": {
+        "about": "a reference inside around this payload, labelled: 0 spec SPEC_DRAFT_26; 1 the type; 2 prev []; 4 this payload, byte for byte; 5 position 1; 6 the running summary of an empty sequence; 10 salt, the first 16 bytes of the SHA-256 of test:salt-1; 11 `for`, where present. Not an act's: the act around it (outside, lock, signature) is not given. TEST DATA",
+        "bytes": "a80058207ddb3b1111b6beb6fc3ecc0c54a0ac291d7b7aa836670f67eb318d4cb5eb879a0101028004a5015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d50200055820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d506800c01050106582000000000000000000000000000000000000000000000000000000000000000000a509acaf8bdb471244a91c3e485949f29580b5820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+        "commitment": "8cf77b1f61485ca59db252b941a9c645a5012be306aeabd8caa22024747ffb8b",
+        "for": "ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+        "sha256": "b4a42d675a4523bad762fb64414ff7bebcdd944ff7e9bfb2465018392c52b7f1"
+      },
       "name": "Z7",
       "notes": [
-        "one fault only: key 5, retired; `for` is in its one form"
+        "written again on the MIR's Agreements part (4b21bc72): `for` leaves the payload for the inside's key 11, so the payload is Y5's with key 5; the answer holds",
+        "one fault only: key 5, retired; `for` is at the inside's key 11, its one place"
       ],
-      "payload": "a6015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d502000482025820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1055820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d506800c01",
-      "payload_sha256": "0c45b15f342bdcd15e4883730d15b7ae2bb869f0983217017dfa8a6054d5797d",
+      "payload": "a5015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d50200055820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d506800c01",
+      "payload_sha256": "7ed6d63419cc6d9a797d0c79ac76eb95e266845bd7b230308b4d9cd96e41e924",
       "signed_by": "test:ben",
       "type": 1
     }

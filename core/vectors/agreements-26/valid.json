@@ -625,10 +625,11 @@
       ],
       "differs_from_sheet": null,
       "mark": "new",
-      "name": "terms: one keeper, named by the identity hash of the relay's operator (a labelled stand-in)",
+      "name": "terms: one keeper, named by its identifier, the identity hash of the relay's operator",
       "origin": "part 3, E6, a keeper's identifier",
       "reading": [
-        "a keeper's identifier: the identity hash of a test operator, a labelled stand-in (encoding 3, E6; the MOR lead's answer 9 of 30 November, to check)"
+        "a keeper's identifier: the identity hash of the relay's operator, here a test operator's (test data) (encoding 3, E6; the MOR lead's answer 9 of 30 November, to check)",
+        "the MOR lead's reading of 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md, \"The keeper's identifier\"): \"The reading now is the part's and Envelopes' rule 26: a relay has no identity of its own, and the identifier is its operator's identity hash. The vectors' label \\\"stand-in\\\" goes at the regeneration.\" No byte moves for it; the operator is a test identity (test data)"
       ]
     },
     {
@@ -653,20 +654,21 @@
       ],
       "differs_from_sheet": null,
       "mark": "new",
-      "name": "terms: two keepers, relays of two operators, each named by its operator's identity hash (stand-ins)",
+      "name": "terms: two keepers, relays of two operators, each named by its identifier, its operator's identity hash",
       "origin": "part 3, E6, a keeper's identifier",
       "reading": [
-        "a keeper's identifier: the identity hash of a test operator, a labelled stand-in (encoding 3, E6; the MOR lead's answer 9 of 30 November, to check)"
+        "a keeper's identifier: the identity hash of the relay's operator, here a test operator's (test data) (encoding 3, E6; the MOR lead's answer 9 of 30 November, to check)",
+        "the MOR lead's reading of 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md, \"The keeper's identifier\"): \"The reading now is the part's and Envelopes' rule 26: a relay has no identity of its own, and the identifier is its operator's identity hash. The vectors' label \\\"stand-in\\\" goes at the regeneration.\" No byte moves for it; the operator is a test identity (test data)"
       ]
     },
     {
       "acts": [
         {
-          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820ca2fd0e4a0bb45a80f41775624d0d406fd922c8fee07002c9df18cd06aa6a48e0358200dd16c3b582b241300b703de84cecbc4c66e5e0919e909fe3c9f04688b7bcb59045818144371000a5d21768aff3e382227625d24173d3e7bdc681f055820ecc4e20ad69873539d1f1df01f2d0cd9d1fc986abd3071ba44785f480f79a3b958dfa4456e2e48db63d4a83820ac259861eb30f20c316e92ecd06a5a15bbc5fec85700da307a7ffc7bd9291f1a53c6838a80e5659c06acc4d503699164ffcf82bb2ec7691455fa207bb27e3f6ba2a9beb5fda3c5796015b53772fe2996aca6432c8e0dcf5d035aa695b93258191c326040100af020f1aa06a0f2308288633f9a95bd12ae61dc4687dc273f5a75b995d4528d876f9c83ec152a3cf7cc985c0cdc3ef4ed4738cbb20a54d810e63207160db60d08785dad0030cea34ae237a7acbb99dfbc7be1707cf99fde1d7ec4a487b39db03a2472c46bbefc39c8ddc02f89ea5683015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea584046505a7686522276871e331ce3db0d08dfa5f2a6c6813ba33995484db9926840e72f3ec85d2a5b4116c988394adcc06093e5a5af31abd4c4a8c6665df9b1991f",
-          "id": "b768f537a715d6b1f3e87be226f9488856dd648c6d056b990d054edd98537d63",
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820a3cb3552f498d64649e4bbc0c2771b136b93f14ddecfd4f78b49e2055ee89349035820bdd1acc81011791be4ceadde67bb86c729aa6efae156bef581701d6b819e28b9045818144371000a5d21768aff3e382227625d24173d3e7bdc681f055820ecc4e20ad69873539d1f1df01f2d0cd9d1fc986abd3071ba44785f480f79a3b958ddab456e2e48db63d4a83820ac259861eb30f20c316e92ecd06a5a15bbc5fec85700da307a7ffc7bd9291ff21aa9c2e61d8101a885b04eb320df307c6d29d3c693b03cdd656c3dfab65f7e6ba5a9beb5fda3c5796015b53772fe2996aca6432c8e0dcf5d035aa695b93258191c326040100af222f6e5205cf88a68131538e28d2334ef0eef908879e8f9fe7132d1c7ad1ad97c54d2fd1ec6f5f88ba4109f52deecbec654df11d27feed16d797d98d664bc4fb1ed7cd21931445aaa594a1c8e990ea4efe8479fd810a9f38bd522baa31eb5feb2902cd166671731b557797f83015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840ab1f642252772d873780f8beee0069243d629320ffdfaf9c805c7ff889b84817e61e4ae85466eb00e40ecf439c003c82d91aff4649829832709d8582b0d3e531",
+          "id": "95979ad802bb591c6501c30eab12fe64d47697bb685d76eadd85ee41d555f50f",
           "key": null,
           "label": "statement/B's assent for X",
-          "payload": "a4015820da9a84322fdc5511b149099207ddd18289a075e253589a4b2d09e433a053a7f402000482025820a42a0bf8aecaceac8dec20dd46619bd03f50eb0c271ceba533c5642aa1ca6c710680"
+          "payload": "a3015820da9a84322fdc5511b149099207ddd18289a075e253589a4b2d09e433a053a7f402000680"
         }
       ],
       "answer": {
@@ -676,16 +678,16 @@
         "verdict": "pass"
       },
       "decides": [
-        "encoding 3, E11: \"who = [2, root: hash]   ; the agreement the act is made for, by its root; tag 0 (a signer) retired (section 2)\"",
-        "encoding 3, E11: \"One form: the agreement, by its root, with E9's first item for an agreement. Anything else is rejected, under E11: `[0, signer: hash]` among it, and a role, which is never written here.\"",
-        "draft 26, §4.3, `for`: \"the root of the agreement the act is made for: the agreement in whose name it counts, where §5.6 says so; never a signer.\""
+        "the MIR at 4b21bc72, Agreements, §3, \"`for` is one field\": \"Terms and Statements carry `for` as every act but an act of Identity does: the frame's common field (the frame, §4), at the inside's key 11 (Envelopes, §3; its key to check, Envelopes, §6), the root of the agreement the act is made for, by the act id of its Terms act.\"",
+        "the MIR at 4b21bc72, Agreements, §3, the Statement's table, `for`: \"the frame's common field, at the inside's key 11 (Envelopes, §3), not in the payload: the root of the agreement the act is made for: the agreement in whose name it counts, where 5.6 says so; never a signer (the frame, §4).\"",
+        "the MIR at 4b21bc72, Envelopes, §3, \"The act\", the inside's CDDL: \"? 11 => hash          ; for: the root of the agreement the act is made for (the frame, §4)\""
       ],
       "differs_from_sheet": null,
       "mark": "new",
-      "name": "statement: B's assent made for the agreement X, `for` `[2, X's root]`, no key 5",
-      "origin": "P19: `for` in its one form",
+      "name": "statement: B's assent made for the agreement X, `for` at the inside's key 11 (X's root), no key 5",
+      "origin": "P19: `for` in its one form; moved to the inside's key 11 on the MIR's Agreements part (4b21bc72)",
       "reading": [
-        "the codemeister's bytes after P18 (encoding 3 at d6bc1337, section 11, items 29 to 32), the codemeister's, to check; the MOR lead's answer 9 of 2 December (docs/lead/notes/2026-11-30-answers-p15.md, \"P18's nine\"): \"As leaned: E11 keeps `[2, root: hash]` only; the codemeister's.\"",
+        "`for` is written at the inside's key 11 by the core's act format (`Inside::for_`, pull request 597), not in the payload; the MOR lead's answer 1 of 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md, \"The codemeister, before the regeneration\"): \"the inside gains an optional `for`, 32 bytes, at key 11\"",
         "whether it counts in X's name is the grammar's (5.1.2, 5.6.1(b)); the checker reads only the form"
       ]
     },
@@ -843,12 +845,52 @@
       "reading": [
         "the codemeister's bytes after P18 (encoding 3 at d6bc1337, section 11, items 29 to 32), the codemeister's, to check; the MOR lead's answer 9 of 2 December (docs/lead/notes/2026-11-30-answers-p15.md, \"P18's nine\"): \"As leaned: E11 keeps `[2, root: hash]` only; the codemeister's.\""
       ]
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820fdb5e72b24d2aa2f5ed3c9a844d3730fefad7c07dab21768690b54acae61ee790358203441f63a776809c984a2b1497bf66f7613aff99edaade0452b0bcd7ad63bb641045818f972d27e5cbfb881271c39c25ad47943b2d2f8c7c582b6bb055820c49b62d8e0b9daa57e87a4e1fd7b814914e6901f3bff9d4525a84130105492d258bca7d9d03f965c1987e4305e18cf07ce90b87dfa2e5de440b3692ec82198f913cad74c49a5e7cb6d7c815e1bbce571a5bbffcccc40d077487420d941cac4267c8177c54d9e705b428481ade7a493561af6ff2c12ad62cbf46bcec39a674db872e7c6d515695dee64cd9d7e86c9735a57e34a3cfa3ec4859d0522dc21927fc9124bf4ae014f95849e750e5b6117aad6636cfc46ff7c0078f99f5b1803b2c92c2dc03cdeb671bedbcd46e2a8318eb14d92e60de8f38ae7509ee03261467f83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840f6e00b94f44a3601f2a0e89e5a395a9fbe09d722b063d22fab0216a4870459825915acd82956d2323a7bbdcfdeb0797b9074dd70d3115b30435be80638045e55",
+          "id": "538a578edd75250f6fac5c99c73b73942b74e4f9ec2ea3798703d81acf4354dc",
+          "key": null,
+          "label": "words/Terms made for X",
+          "payload": "a100782554686520776f726473206f66205465726d73206d61646520666f722058202874657374292e"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820ade185359030a78bb701c24f3ae89f90240ef5000ce14ca22ff978d03227ed90035820d62f03a81e14d984ce55172e91048a2af9bbc97cfc169dac48315f3b42fa2fea0458183381e33f04d8e52f3e9175fffb3d4ebafc02b8e91ce099af0558203f46bdc67a64fd54148fcc079c8f18ef6ab23c49b9f83c4135ed0660e340e5b559012a752f18d4bbbc039ce39fa9279c84863ebf05083b767c5306139b0d980d6a323d4264b85eaf0030f3be740ac80ed398d4dcd6e23f84040b62f7dfaf67efa8dec96ae939214ed9a66bc00b669417152f16a576cd93da5802b5f33641326408933705505b5861a6c5c4b36220fbab12e370ade556ad2e6e1b8aeade549e46d4931749dd77fac83099dbb83b1933ec1d1aab68b24e88a53b13004b73594372e7df1fa9e6bb1b4eb2931f17655391cf9b583233cb8317ee0b4f6e06ae248df5a36ad4910711e0033cb3670a92d508b2846309441453445f813cf0f9a4bfb244134362067df8a22920f8472e81bd60d584703f9f1668d35a7947edb921374f27046bdc746bb5e297a5003030e7c1ab0cd1f2d4c29cd6f373df69f6b8efebe47fc383d87f6fe46c17888b02a50b83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840a3b4c7e110b37460977ed61f9b788562440df412656db6686d8df6342a99a5a5f9fc0305b53b71c22b5e75e87e3a9b76b2f76f0297c5bc6521057cdb0aba23ff",
+          "id": "57c3994785b6fa8a52fbfc05219f4d220b55396f2212016c39090f5fc595de35",
+          "key": null,
+          "label": "terms/Terms by A made for X, `for` at the inside's key 11",
+          "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd603810004825820538a578edd75250f6fac5c99c73b73942b74e4f9ec2ea3798703d81acf4354dc8258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
+        }
+      ],
+      "answer": {
+        "invalid": [],
+        "notes": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "decides": [
+        "the MIR at 4b21bc72, Agreements, §3, the Terms table, `for`: \"the frame's common field, at the inside's key 11 (Envelopes, §3), not in the payload: the root of the agreement in whose name these Terms are made, an agreement authoring them (5.1.1)\"",
+        "the MIR at 4b21bc72, Agreements, 5.1.1: \"Terms MAY carry `for`, naming an agreement by its root (the frame, §4; §3): an agreement may author Terms. Whether Terms carrying `for` are that agreement's is answered by the cMIP in their `completion` socket (task 19); 5.1.2's fallback is for Statements and does not reach them.\"",
+        "the MIR at 4b21bc72, Agreements, §3, \"`for` is one field\": \"Terms and Statements carry `for` as every act but an act of Identity does: the frame's common field (the frame, §4), at the inside's key 11 (Envelopes, §3; its key to check, Envelopes, §6), the root of the agreement the act is made for, by the act id of its Terms act.\""
+      ],
+      "differs_from_sheet": null,
+      "mark": "new",
+      "name": "terms: Terms by A carrying `for` at the inside's key 11, the root of X (an agreement authoring them): passing in form",
+      "origin": "the MIR's Agreements part (4b21bc72): Terms may carry `for`",
+      "reading": [
+        "the MOR lead's answer 4 of 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md, \"A3's two questions, and the codemeister's four\"): \"So one checker case, passing in form, and no grammar case of the core's: there is nothing of the core's to compute there.\"",
+        "`for` is written at the inside's key 11 by the core's act format (`Inside::for_`, pull request 597), not in the payload; the MOR lead's answer 1 of 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md, \"The codemeister, before the regeneration\"): \"the inside gains an optional `for`, 32 bytes, at key 11\"",
+        "whether these Terms are X's is the cMIP's in their `completion` socket (task 19; 5.1.1): no grammar case is written, there being nothing of the core's to compute; the checker reads the form only, and these Terms carry no `completion`"
+      ]
     }
   ],
   "spec": {
+    "agreements_part": "the MIR's Agreements part, docs/mir/MIR.md at 4b21bc72 (pull request 571, branch claude/amazing-goldberg-6xxlz5; plain sha256 4068b4512d02c3d7f6863ad4f104c417d23e627f737f8512236778769cda555e): its one move of bytes from encoding 3 is written in these files: `for` is the frame's common field at the inside's key 11, not in a payload; a Statement's payload key 4 is retired. The cases that move quote it; every other case quotes draft 26 and encoding 3 at 6c4d9125",
     "draft_26": "7ddb3b1111b6beb6fc3ecc0c54a0ac291d7b7aa836670f67eb318d4cb5eb879a",
     "draft_26_at": "6c4d9125 (branch claude/draft-26-outline-vbtvu7, the scribe's session P20; draft-26.md as at 3d887056), plain sha256 44af221f50a943ed26e0f3a9c5ba4778bb21ae1521779d9ff58389cfb4745b56",
     "draft_26_file": "docs/agreements-from-scratch/draft-26.md",
+    "draft_26_is": "a stand-in: the specification every act here names, until Development gives `AGREEMENTS` a value (the MIR at 4b21bc72, Agreements, §3, \"The specification an act names, and its type\", and §6); then one re-signing. The MOR lead's answer 2 of 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md)",
     "encoding_3_at": "6c4d9125 (the codemeister's bytes of pull request 516 and after P18, pull request 544; the step for 5.2.6 after P19, pull request 550; P19, P20 and the codemeister after P20 changed no byte, key or E-rule)",
     "not_this_encoding": {
       "draft_25": "dd90f8af2aa7694b6f5b9924505ad71077e0be7bf578caa007446442ce263b2c",
