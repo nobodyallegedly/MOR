@@ -47,3 +47,14 @@ Two contradicting answers from one anchoring wait for Envelopes' task 11 and are
 ## What it returns
 
 As C1 did: the document, the fingerprint, the seven cuts checked, the citations resolving, the counts of MUST and the like with any change explained, every "judge" changed with its line, and the marks that remain, which should be those that are his to read and the codemeister's numbers.
+
+## C2's six questions, answered (12 December, 14:15)
+
+*C2 left the document at 6068b32a (sha256 bb1140be…38f9, recomputed by the lead and matching). The lead's, to check. For the last small pass, which also places what he changes when he reads the eleven sentences marked as his.*
+
+1. A media type is a cMIP of kind 0 whose field 2 declares task 5; kind 3 is not given again, its number never reused. Placed in the last small pass, not left to the encoding's: the flaw it closes (a bake naming a kind-3 media type invalid by rule 8) should not stand in a draft others read.
+2. Task 11 listed with 1, 3 and 6 as asked another way: kept.
+3. `paid` in 5.12.10's reading only, 5.12.6 as it is: kept.
+4. Envelopes §4.7 citing Identity's where-it-lives form: kept.
+5. A chapter's name in a pair names no act: nothing more.
+6. The header's D1: for the header's pass.
