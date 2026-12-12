@@ -59,3 +59,14 @@ The document and its companion; the fingerprint; the seven chapters' cuts checke
 ## The stranger after it
 
 A fresh Fable 5.1 with the document alone, no companion, no ledger. Asked: to say what MOR is from the frame; to follow one act through each chapter; to compute, as far as the text allows, one act id and one chapter's name, and say exactly where it could not; to name the ten sentences it understood least; and to say where the text invites building something the protocol already does another way. Its findings come to the lead, who brings him only what is his.
+
+## Added at 13:40: six from the codemeister's stranger
+
+*A fresh Opus wrote Agreements' reference examples Z5 to Z7 from the MIR alone at e330f50e and reached the builder's bytes. What it found in the text, each for this pass; the lead's, to check.*
+
+1. **"No parameters" has no written form.** The frame gives `socket = [ cmip: any, params: any ]` and stops. Encoding 3 said a cMIP that takes none is given `null` (E7), and the vectors write `null`. The sentence is restored where the socket's format stands; no byte moves.
+2. **Terms carrying `for` with no `completion`.** 5.4.1 says its default "does not reach them"; §3 and task 19's row say "Empty: the default of 5.4.1". 5.4.1 stands, as A3 wrote it on his line ("Not for MOR to specify. All that is needed is an agreement as a party. Then cMIPs do the rest"): the two other lines are corrected to say the default is for Terms that carry no `for`. No case is written for such Terms beyond that ("Agreement is not to be used bare."), and the codemeister writes no vector for it.
+3. **`relies_on` for the words and the body's cMIP:** they are not "other pieces"; one clause says so.
+4. **E24's two "11":** the payload's key 11 (`continues`) and the inside's key 11 (`for`) are each named.
+5. **Section numbers:** "§4.1's table" sits in §3, and the rules under "### 4" are numbered 5.n. Every reference inside Agreements' part is made to point where the thing is; rule numbers do not change, since vectors and the companion cite them.
+6. **Key 11's three marks** go, as section 1 above already says.
