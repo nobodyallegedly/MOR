@@ -57,6 +57,10 @@ His message whole: "Let’s replace the wish… We’re working towards a final 
 - *Arrived at (to check):* an agreement may fill a spot. An agreement may author Terms. So an agreement is a party wherever a party can be: named in the Terms, arriving later, or proposing the deal; the old collectives are kept through agreements.
 - *The lead's, to check:* that whether a given spot admits an agreement is its cMIP's (task 22) to say; that "one field, `for`" settles the collision, Agreements' acts carrying the frame's common `for` and their own key being retired and never reused, the move the codemeister's, with the vectors regenerated and every move listed; that a reader follows an agreement made by an agreement one level unless the Terms say otherwise, as the part already has it.
 
+**Forking a chapter of the MIR is a Module, Dubsar's to build** (12 December, 10:09; after the MOR lead said Development's session would bring back the question of what an act names as its specification, the one document or a layer's part). His message whole: "Concerning the MIR. Dubsar will work on module that allows chapters to be forked, not only the full document. Why no code boxes for the messages to other windows?" Asked whether to record the line and add it to Development's ground: "Yes pls"
+- *Arrived at (to check):* a Module, which Dubsar will work on, allows a chapter of the MIR to be forked, and not only the full document.
+- *The lead's, to check:* that the core therefore knows one document and one fingerprint, an act naming the MIR whole; that forking one chapter is no rule of the core; and that the core only has to leave such a Module what it needs, each part being able to be pointed at on its own. The messages for other windows are given in code boxes from here on.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**
