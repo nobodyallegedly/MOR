@@ -886,7 +886,7 @@ Every line of the frame, Identity's part and Text's part marked "(waits on Envel
 
 ## 8. Money's part
 
-*The scribe's session M1, 11 December 2026. A record of work, not a decision: what left draft 15 and where, each rule of draft 15 and where it stands in the part, the words given in the frame's list, the five places where an order "at payment" is read, the commentary against his test, the waiting lines, and the scenarios draft 15's companion carried, walked on the part. No verifier reads this; nothing in it binds.*
+*The scribe's session M1, 11 December 2026. A record of work, not a decision: what left draft 15 and where, each rule of draft 15 and where it stands in the part, the words given in the frame's list, the five places where an order "at payment" is read, the commentary against his test, the waiting lines, and the scenarios draft 15's companion carried, walked on the part. Revised by the scribe's session M2, 12 December 2026, placing his two answers of 11 December and the MOR lead's eleven (`docs/lead/notes/2026-12-11-answers-money.md`): 8.4, 8.7, 8.8, 8.9, 8.11 and 8.13 in place; 8.14 to 8.16 added; M1's readings stay in this file's history at 25f9a3ea. No verifier reads this; nothing in it binds.*
 
 The part is `docs/mir/MIR.md`, "Money", after Envelopes' part. Its sources, by short name:
 
@@ -948,18 +948,18 @@ Rules keep draft 15's numbers in the part; every rule is written. "As written" m
 | Rule 2 | rule 2 | as written; the included commentary added after it (8.8) |
 | Rule 3 | rule 3 | as written |
 | Rule 4 | rule 4 | "`for`, the agreement's root" → "`for` (§3)"; two sentences the frame says (8.3); "(Agreements, §5.6; task K3)" → "(task 20; the frame, §3 and §4)" |
-| Rule 5 | rule 5 | "counts for nothing" → "is **not valid**, naming this rule: it counts for nothing" (8.5) |
+| Rule 5 | rule 5 | "counts for nothing" → "is **not valid**, naming this rule: it counts for nothing" (8.5); M2: the first condition **invalid** (the lead's answer 2); "as the chain stood for that payment" answered **not shown** where the acts held do not show the order (8.9); the last paragraph rewritten on his answer, "A receipt to the entry the receiver's chain showed at payment counts." out (8.14) |
 | Rule 6 | rule 6 | "under which" → "by which"; "(Development rule 9)" → "(Development)" |
 | Rule 7 | rule 7 | as written |
 | Rule 8 | rule 8 | "by the agreement layer" → "by Agreements" |
-| Rule 9 | rule 9 | as written |
+| Rule 9 | rule 9 | as written; M2: a receipt naming no rail Module **not valid**, one whose Module answers pending or unknown **unchecked** (the lead's answer 10) |
 | Rule 10 | rule 10 | as written |
-| Rule 11 | rule 11 | "(Development rule 9)" → "(the frame, §6)"; the example out (8.3); the first bullet's "the other counts for nothing" → "the other is **not valid**, naming this rule" (8.5) |
+| Rule 11 | rule 11 | "(Development rule 9)" → "(the frame, §6)"; the example out (8.3); the first bullet's "the other counts for nothing" → "the other is **not valid**, naming this rule" (8.5); M2: the contrary receipt **not valid** (the lead's answer 10) |
 | Rule 12 | rule 12 | as written |
 | Rule 13 | rule 13 | `serves` widened (8.2); the second paragraph trimmed (8.3); "is shown" bold, as an answer |
 | Rule 14 | rule 14 | as written |
 | Rule 15 | rule 15 | as written |
-| Rule 16 | rule 16 | as written |
+| Rule 16 | rule 16 | as written; M2: a refund's receipt MAY name in `paid` the receipt refunded, and the data table's `paid` row says so (the lead's answer 5) |
 | Rule 17 | rule 17 | "Before signing" and "Nowhere to pay" as written, the inbox route's citation made exact; the third bullet and the last paragraph to 8.3 (8.6) |
 
 Beside the rules: §2's "The answers" (new, in the frame's words, each citing the rule that gives it); §3's "Types defined by Money" (the four names header 2's C3 gives, numbers the encoding's); §3's header lines, route, C5, matching and "No line" (header 2's); §5's fourth column (8.9); §6's last two items (8.9).
@@ -997,31 +997,39 @@ No word was stopped. "Unchecked" is not used by draft 15 and is not written: the
 
 ### 8.7 No reliance in Money
 
-The lead asked whether any rule of Money makes a receipt depend on a pointer its owner later disowned (the ledger, "Disowning stays in Identity; relying moves to Agreements", *the lead's, to check*). None does. Rule 5 reads the pointer or vault "as the chain stood for that payment", and closes: "A receipt to the entry the receiver's chain showed at payment counts." A later rotation that leaves the pointer out (Identity, rule 34) makes that pointer not valid from then on; it does not reach back to the receipt, which counts by rule 5's own sentence, not because anyone relied on the pointer. What rule 5 does not reach (a payment made after the change) is the custody cMIP's (task 17). Rule 1's "Where the owner's later rotation keeps one side of a fork, that rotation decides it" says which pointer counts now, for the next payment, and nothing of a receipt already made. Rules 4, 7, 14 and 15 answer **shown** of what rests on an agreement and never "disputed", the frame giving that word to Agreements alone. What rule 5 leaves open is the order: 8.9.
+M1 read rule 5's sentence "A receipt to the entry the receiver's chain showed at payment counts." as the reason no rule of Money made a receipt depend on a pointer its owner later disowned, and a stranger read the sentence against Identity's rule 34 as a contradiction (the report of M1, flaw 2). His answer: "Not a contradiction, but an unsettled “dispute”." and "Exactly. MOR stops at what it can compute. This is a clear “cannot compute” case. Humans have to settle it, and contest could follow if not settled right." (the ledger, "MOR stops at what it can compute: a payment to a disowned pointer is an unsettled dispute; conversion is an agreement above Money", 11 December, 22:54–23:01). M2 took the sentence out and wrote rule 5's last paragraph on his answer (8.14). Money still holds no reliance: "relied" and "reliance" are not in the part, and "disputed" stands once, as Agreements' answer, named, in rule 5's last paragraph. Rules 4, 7, 14 and 15 answer **shown** of what rests on an agreement.
 
 ### 8.8 The commentary against his test
 
-The lead's (the ground, "One commentary"): "a taken signing key can point the flow elsewhere until the owner rotates; the protocol's other way is the vault, which only the chain key changes", from the client audit's F9 and F16 and the lead's answer to that audit ("Money states, beside its rules 2 and 3, the window in which a taken signing key redirects the flow, at Money's turn").
+His test: "It’s really only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it" (the ledger, "Envelopes' three …", 11 December). The lead's (the answers, M2's item 3): the commentary on the two pots "rewritten on his line: MOR stops at what it can compute; a payment to a flow pointer its owner later disowned is a dispute for people to settle; the vault, which only the chain key changes, is the protocol's way to keep money out of a taken signing key's reach. Read against his test, written only as far as it passes." As written, after rule 2:
 
-His test: "It’s really only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it". Rule 2 says the flow changes with the signing key. Read alone, it could mislead a builder into protecting the flow where it is (a second approval of a pointer, a delay, a watcher on new pointers), when the protocol already has another way: the vault, which only the chain key changes, and the routing declaration, which only the chain key changes too and which sends payments to the vault (rule 3). It passes, and is written after rule 2, marked, as Identity's rule 13 and Envelopes' §4.12 state the same window for the inbox and the encryption key:
+> *Included commentary.* MOR stops at what it can compute. A thief holding the signing key can point the flow elsewhere until the owner rotates, as with the inbox route (Identity, rule 13); a payment to a flow pointer its owner later disowned (Identity, rule 34) is a dispute for people to settle, of which Money states the facts (rule 5). The protocol's way to keep money out of a taken signing key's reach is not built beside the flow: it is the vault, which only the chain key changes, and the routing declaration that sends payments there, which only that key changes too (rule 3).
 
-> *Included commentary.* A thief holding the signing key can point the flow elsewhere until the owner rotates, as with the inbox route (Identity, rule 13); the rotation leaves the thief's pointer not valid (Identity, rule 34). What keeps a payment out of that window is not built beside the flow: it is the vault, and the routing declaration that sends payments there, which only the chain key changes.
+Read against his test, clause by clause:
 
-Two clauses beyond the lead's: "the rotation leaves the thief's pointer not valid (Identity, rule 34)", as Envelopes' §4.12 has it, and the routing declaration, without which a vault receives nothing (rule 3). Not written: who bears what was paid into the window (rule 5 decides it, the payer being protected where the payment went to the entry the chain showed; the client audit's F16, "inferred"); his "The key was not kept safe, the vendor did everything right." (the ledger, 11 December), which is said of an act another relied on, and is Agreements'.
+- **"MOR stops at what it can compute."** His words ("Exactly. MOR stops at what it can compute."). Rule 5's last paragraph read alone could lead a builder to compute, inside Money, who bears a payment to a disowned pointer (a reversal, a void, a share); the protocol's way is people, Agreements' **disputed**, and a contest. Passes.
+- **The window.** Rule 2 alone could lead a builder to guard the flow where it is (a second approval of a pointer, a delay, a watcher on new pointers). Identity's rule 13 and Envelopes' §4.12 state the same window for the inbox and the encryption key. Passes, as M1 had it.
+- **The disowned pointer.** M1's clause on Identity's rule 34 ("the rotation leaves the thief's pointer not valid") is rewritten by the lead's answer 8, through answer 12: the clause now says the payment to such a pointer is a dispute for people to settle, of which Money states the facts (rule 5). Passes, with the first clause.
+- **The vault.** The protocol's other way, which only the chain key changes. Passes.
+- **The routing declaration (answer 8: kept if it passes, the scribe judging).** Kept. Rule 2 and the vault's definition say the vault changes only with the chain key; they do not say that a payment reaches it. By rule 3, with no routing declaration, a payment lands in the flow. A commentary naming the vault alone would point a builder at the vault and leave the sending to be built beside the flow (a forward, a sweep from flow to vault), when the protocol already has a way: the routing declaration, which only the chain key changes too. That is the case his test names. It is written as one clause.
+
+Not written: his "The key was not kept safe, the vendor did everything right." (the ledger, "Why two keys; a client is published; what a thief signed and another relied on", 11 December), said of an act another relied on, which is Agreements'; and who bears what was paid into the window, which Money no longer answers (8.14).
 
 ### 8.9 "At payment": what shows the order
 
-MOR has no clock: "No such thing as a clock on MOR. There is anchoring." (the ledger, 2 December). An act that names another came after it; between two acts neither of which names the other, no order is shown from the acts alone (the frame, §2). A rail payment is no act: it shows in MOR only through a receipt, which names the entry `paid` and comes after it. The five places:
+MOR has no clock: "No such thing as a clock on MOR. There is anchoring." (the ledger, 2 December). An act that names another came after it; between two acts neither of which names the other, no order is shown from the acts alone (the frame, §2). A rail payment is no act: it shows in MOR only through a receipt, which names the entry `paid` and comes after it.
 
-| # | Draft 15's words | What shows the order to a verifier |
-| --- | --- | --- |
-| 1 | rule 3, client conformance: "as their chain stands" | no verifier reads it: the payer's client, when paying, reads the pointer, the vault and the routing declaration as the acts it holds show them, as shown (the frame, §5, rule 1). What it paid is what the receipt's `paid` names, a knot |
-| 2 | rule 5: "counts by rules 1 and 2 as the chain stood for that payment" | that the pointer or vault declaration existed before the receipt: the receipt's `paid` names it (a knot). That the payment reached that entry: the rail's proof (rule 9). That no later pointer, or later rotation changing the vault, came before the payment on the rail: no knot shows it. An anchoring shows it, where the later act and the payment are anchored on Modules that compare (task 11), or the rail's proof itself where the rail is such a Module (a payment on a chain, a rotation anchored on the same chain). Otherwise nothing does |
-| 3 | rule 5: "A receipt to the entry the receiver's chain showed at payment counts." | as 2. Where the pointer was signed by a thief and left out by the owner's rotation, the rotation's kept ancestry shows that the pointer was not the owner's (Identity, rules 33 and 34), not when the payment was made: the order of the payment against the rotation is shown only by an anchoring, or by the rail's proof where the rail anchors |
-| 4 | rule 5: "such as a payment made after the change" | the change is a rotation (Identity, rule 31). The payment against it: an anchoring, or the rail's proof where the rail anchors; a receipt brought in by the payee is bound to a rotation (its `binding`), which orders the receipt, not the payment. Otherwise nothing; the custody cMIP answers with its ground (the frame, §6), and its ground is where the order comes from |
-| 5 | task 17: "the payee's chain as it stood at payment and after the change" | what the custody cMIP is handed; how it places the payment is its own ground, read from an anchoring Module or the rail's proof |
+M1 found five places where draft 15 reads an order "at payment" that the acts alone do not show, and draft 15 did not say what a verifier answers then (the report of M1, flaw 1). His answer gives no default for before or after: the order is evidence for whoever settles it (the ledger, the MOR lead's reading in the entry cited in 8.7). The lead's (the answers, 1 and M2's item 2): the words are "kept only where a verifier can apply them from the acts held; where the order of a payment against a rotation or a later pointer is not shown, the answer is **not shown**, and the rail's proof or an anchoring, where there is one, is named as what would show it." Each place, revisited:
 
-So in places 2 to 5 the acts alone do not show the order, and draft 15 does not say what a verifier answers where a later pointer, or a rotation, is held and nothing orders the payment against it. Listed (the report, "Flaws found", 1), nothing written; no "time" and no "clock" is used.
+| # | M1's words | M2's wording | What shows the order to a verifier |
+| --- | --- | --- | --- |
+| 1 | rule 3, client conformance: "as their chain stands" | kept as written | no verifier reads it: the payer's client, when paying, reads the pointer, the vault and the routing declaration as the acts it holds show them, as shown (the frame, §5, rule 1); a client's own reading, at its own paying, which it can apply |
+| 2 | rule 5, the second condition: "counts by rules 1 and 2 as the chain stood for that payment" | kept, and followed by: ""As the chain stood for that payment" is read from the acts held. Where they do not show the order of the payment against a later payee pointer for that payee, or against a rotation that changed the vault or left the pointer out, the second condition's answer is **not shown**, naming this rule, that order being its reason; the rail's proof, or an anchoring (task 11), where there is one, is what would show it." | a verifier applies it where the acts held show it: the receipt's `paid` names the pointer or the vault declaration (it came first), and no later pointer or rotation is held, as shown; or one is held, and the rail's proof, where the rail anchors, or an anchoring of that act, orders the payment against it. Otherwise **not shown**, with that reason. The lead's answer 1 (an ordinary change of pointer) is placed by the same sentence |
+| 3 | rule 5: "A receipt to the entry the receiver's chain showed at payment counts." | out, with the sentence (8.14) | nothing left to show |
+| 4 | rule 5: "such as a payment made after the change" | out: the custody sentence reads "Where the payee's chain declares a custody cMIP, that cMIP answers which receipt counts after a change of the chain key, for a vault (task 17) (to check)." | the custody cMIP answers with its ground (the frame, §6); no verifier applies an order here |
+| 5 | task 17, accepts: "the payee's chain as it stood at payment and after the change" | "the payee's chain as the acts held show it, before the change and after; the rail's proof or an anchoring that orders the payment against the change, where there is one" | what the custody cMIP is handed, each piece something a verifier holds or names |
+
+Revised: five; kept as written, 1; kept with the not-shown sentence after it, 1; out, 2; reworded, 1. Still unshown, and answered so: where the rail does not anchor and no anchoring orders the payment against a later pointer or a rotation, the order stays **not shown**, and rule 5's second condition answers so; that is an answer, no longer a gap. Task 17's default ("with no cMIP declared, rule 5's sentence alone, by default") rested on the sentence that left; no default is written (to check; the report, "What needs a choice"). No "time" and no "clock" is used in the part.
 
 The payment commitment (§6) does not show this order either: it binds the payee, the amount, the invoice and the entry into the rail payment, so that the rail's proof shows what the payment was for; where the payment happened is the rail's. It is carried by the rail and proven by the rail Module's proof (task 6); it is no anchoring, and Money's part needs nothing of the anchoring task to accept it. So Envelopes' commitment sentence, kept "to check" until this part said whether it needs it (E1's fourteen, 5), is not needed by Money.
 
@@ -1052,7 +1060,7 @@ Reported, as the rules already decide it; nothing written (the answers to I3, it
 
 - **The pointer.** It changes with the signing key (rule 2). After the end, every act bound to the end's rotation or a later one is not valid (Identity, §4.7; everyday check 2), so no new pointer counts: the last one stands, and rule 1 still gives it as the latest.
 - **The vault, the routing and custody declarations.** They change only by a rotation (rule 2), and no rotation after the end counts (Identity, "Which rotation counts", 6): they stand as last declared.
-- **A payment to an ended identity.** Rule 5: the pointer or vault entry counts by rules 1 and 2 as the chain stood for that payment, and the chain no longer changes. A receipt to the last pointer's entry counts, as the rules decide; nothing of Money reads the end. A payer's client implements Identity (the frame, §3) and holds the end beside the pointer; Money gives no rule telling it.
+- **A payment to an ended identity.** Rule 5: the pointer or vault entry counts by rules 1 and 2 as the chain stood for that payment, and the chain no longer changes. A receipt to the last pointer's entry is valid where it passes rules 5, 9 and 11, as the rules decide; nothing of Money reads the end. A payer's client implements Identity (the frame, §3) and holds the end beside the pointer; Money gives no rule telling it.
 - **What the ended identity can no longer sign.** No invoice, receipt or invoice end bound after the end counts. So its open invoices stay not settled, unless one made for an agreement is closed for it by another acting for that agreement (rule 14), and receipts of payments to it can be brought in only by their payers (rule 11).
 
 ### 8.12 The waiting lines
@@ -1071,4 +1079,70 @@ No line of the frame or the three parts carries the mark "waits on Money": the f
 
 - **Draft 26** (at 3d887056): §2's "Money, draft 15" → Money's part; its "the Terms, or the assent, the invoice serves (Money, rule 13)" → "the act of Agreements that makes the invoice due (Money, rule 13)"; "(Money, rule 4)" and "(Money, rule 11)" (§2, §3.1 **Settlement**, 5.9.1) stand; "Money's value form … (Money, §2)" and "it points to Money's sockets (Money, §2)" (§4.2 `amount`, 5.9.2) → "(Money, §2, **Amount**; §3)" and "(Money, §5)"; K1's row, "where Money settles an obligation by an invoice end" → stands (Money, rules 14 and 15); `for` as Money's own field → the frame's §4 (as E1 listed). The K-letters leave with Agreements' part.
 - **Header 2** (at e60cc942): M1, M2, M3 → Money's part, §3; its "(Money rule n)" → "Money, rule n"; M3's "(draft 26, §4.3)" and "as beside A2 (listed)" → "(Agreements)" and gone; A2's "Money's own field until the MICS gives it as a field common to every layer" → the frame's §4; A6's Money rows and A2's Money rows wait (the report).
-- **The Dubs**: DubLaw N1 (the keys: still open, the part's §6); N3 (rule 16 stands); N4 (no Control socket: gone, as the ledger has it); DubPay Mo1 (the custody declaration: written, §3), Mo2 (the payer's good faith: rule 5's sentence and task 17), Mo3, Mo4 (the refund route: rule 16 as written), Mo5 (rule 2 against rule 3: listed), Mo6 (where the conversion cMIP is named: listed, §6), Mo7 (`refs` and `prev` on Money acts: every act is in Envelopes' shape, §3), Mo8 (rule 11), Mo9 (a rail's fee: nothing in draft 15 or the part); M1 (the encoding: §6), M2 (`for`: the frame's §4); DubWeb 14 (the declarations are named in Money's part, §3), 19 (rule 11's "which payment" is the rail Module's answer).
+- **The Dubs**: DubLaw N1 (the keys: still open, the part's §6); N3 (rule 16 stands); N4 (no Control socket: gone, as the ledger has it); DubPay Mo1 (the custody declaration: written, §3), Mo2 (the payer's good faith: rule 5's sentence and task 17), Mo3, Mo4 (the refund route: rule 16 as written), Mo5 (rule 2 against rule 3: listed), Mo6 (where the conversion cMIP is named: task 7 left the core, on his answer; 8.15), Mo7 (`refs` and `prev` on Money acts: every act is in Envelopes' shape, §3), Mo8 (rule 11), Mo9 (a rail's fee: nothing in draft 15 or the part); M1 (the encoding: §6), M2 (`for`: the frame's §4); DubWeb 14 (the declarations are named in Money's part, §3), 19 (rule 11's "which payment" is the rail Module's answer).
+
+### 8.14 The disowned pointer, walked on the part as it now reads
+
+His: "Not a contradiction, but an unsettled “dispute”." and "Exactly. MOR stops at what it can compute. This is a clear “cannot compute” case. Humans have to settle it, and contest could follow if not settled right." (the ledger, "MOR stops at what it can compute: a payment to a disowned pointer is an unsettled dispute; conversion is an agreement above Money", 11 December, 22:54–23:01). Rule 5's last paragraph, before (M1):
+
+> A receipt to the entry the receiver's chain showed at payment counts. Where the payee's chain declares a custody cMIP, that cMIP answers which receipt counts after a change of the chain key (task 17), and only what the sentence before does not reach, such as a payment made after the change; with none declared, that sentence alone.
+
+After (M2), two paragraphs and a third before them (8.9, place 2):
+
+> Where the payee's chain declares a custody cMIP, that cMIP answers which receipt counts after a change of the chain key, for a vault (task 17) (to check).
+>
+> The receipt states, by its rail Module, that the payment happened (rule 9). Where the pointer or vault entry it paid is one its owner's rotation left out or disowned (Identity, rule 34), Money states both and answers no more: it does not say that the receipt goes toward anything, and it does not say that it is not valid for the disowning. An invoice is settled only by an invoice end (rule 15), which is the payee's to sign (rule 14). Whether an obligation the payment was made for is met, not met or disputed is Agreements' answer, **shown**, naming the agreement (rule 4).
+
+The custody sentence stands as a paragraph of its own, before the last, so that the last paragraph carries no "counts": the lead's item 1 keeps the custody cMIP's "which receipt counts", task 17's one question, and the check asks for no "counts" in the last paragraph; the two meet only in layout (the report).
+
+The walk. Ids are letters in brackets; no hash, key or address. [P] a payee, the owner; [X] a thief holding [P]'s signing key; [Y] a payer; [T] Terms; [S] [Y]'s assent to [T]; [I] an invoice [P] signed, `serves` [S]; [Q] a payee pointer [X] signs in [P]'s name, `previous` [P]'s last pointer; [R] the receipt [Y] brings in, `answers` [I], `paid` [Q]; [K] [P]'s rotation, which leaves [Q] out.
+
+1. **Rule 9.** [R]'s rail Module answers its proof valid: the payment happened, its amount, the entry it reached. The rail's words, kept apart.
+2. **Rule 5, the first condition.** The rail Module [R] names is the one [Q]'s rail names, and the entry reached is [Q]'s: met. Had it failed, [R] is **invalid**.
+3. **Rule 5, the second condition.** [Q]'s `payee` names [P]. As the chain stood for that payment: the verifier holds [K]. [R] names [Q], so [Q] came first; nothing among the acts orders the payment against [K]. The answer is **not shown**, naming rule 5, that order being its reason; an anchoring of [K], or the rail's proof where the rail anchors, is what would show it. Shown with [K] after the payment: met. Shown with [K] before it: not met, and [R] is **not valid** by this condition (the report, "What needs a choice", 1).
+4. **Rule 5, the third condition.** The entry rule 3 gives, from [P]'s routing declaration as the payer saw it.
+5. **Rule 5, the last paragraph.** [Q] is one [P]'s rotation left out (Identity, rule 34): [Q] is **not valid**, naming that rule and [K]. Money states both: [R], which states by its rail Module that the payment happened, and the leaving out. It answers no more.
+6. **Rule 15.** [I] is settled only by an invoice end, [P]'s to sign. [P] signs none: [I] is **not settled**, as shown. Were [P] to sign one naming [R], rule 15 would apply to it as to any invoice end: that is [P]'s to sign.
+7. **Where Money ends.** Here: "cannot compute". What follows is not Money's. It goes to [P]'s invoice end (rule 15), which [P] signs or not; and to Agreements: whether [Y]'s obligation under [T], for which [R]'s payment was made, is met, not met or **disputed** is Agreements' answer, shown by Money, naming the agreement (rule 4). The lead's (the answers, M2's item 5, for Agreements' part): "an obligation whose payment landed on a pointer its payee disowned is **disputed**; a contest (task K7) may follow." The lead's reading in the ledger: "outside an agreement nothing was owed": an [I] serving nothing leaves Money's answers as all there is.
+
+His lines of the day the lead read this by (the ledger, 11 December): "A receipt states via the module that it has been paid"; "The key was not kept safe, the vendor did everything right." The first is rule 5's last paragraph's first sentence; the second is said of an act another relied on, Agreements'.
+
+### 8.15 Task 7 leaves
+
+His: "I think conversion is an agreement built above money." and "Agreed" (the ledger, "MOR stops at what it can compute: a payment to a disowned pointer is an unsettled dispute; conversion is an agreement above Money", 11 December, 22:54–23:01). The lead's (the answers, 13 and M2's item 4): "Task 7 leaves the part's table and the frame's §6; its number is not reused; the frame's count of tasks follows."
+
+Draft 15's task 7, quoted once (draft 15, "Tasks handed to cMIPs", at 6fda2ee4):
+
+> | 7 | Conversion | How is a conversion priced and evidenced? | a conversion service's stated rate, and a payment received on one rail or unit | how the service's onward payment on another rail or unit is evidenced, as invoices and receipts of its own |
+
+What left, by line:
+
+- **The part, §1**: "It hands four tasks to cMIPs: payment (task 6), conversion (task 7), routing (task 16) and custody (task 17), §5." → "It hands three tasks to cMIPs: payment (task 6), routing (task 16) and custody (task 17), §5."
+- **The part, §5**: "Money's tasks are 6, 7, 16 and 17 of the one numbering" → "Money's tasks are 6, 16 and 17 of the one numbering"; "Where the conversion cMIP is named is open (§6)." out.
+- **The part, §5's table**: the row "| 7 | Conversion | … | the conversion service, for its stated rate (to check) |" out.
+- **The part, §6**: "**Where the conversion cMIP is named** (task 7): no field of this part names it (to check)." out.
+- **The frame, §6**: the row "| 7 | Money | Conversion |" out; after "One numbering for the whole document; a number is never reused." one sentence added: "Number 7, given to a task of Money's in its earlier drafts, which left the core, is not given here, and never reused." The frame gives no count of tasks after its table: nothing else follows.
+
+The frame's other lines are untouched; its row "8, 9, 10 … given by Development draft 12 to tasks of the earlier texts of Agreements and Money" stands. M1's flaw 5 ("Task 7 is named by no field") is resolved by the leaving. A conversion is built above Money as an agreement, its invoices and receipts Money's own acts; nothing of it is written in the core.
+
+### 8.16 M1's flaws, resolved or carried
+
+| # | M1's flaw | Now |
+| --- | --- | --- |
+| 1 | The order "at payment" | resolved: his "no default", the lead's answers 1 and M2's item 2: **not shown**, with what would show it (8.9) |
+| 2 | Rule 5 and Identity's rule 34 | resolved: his, "Not a contradiction, but an unsettled “dispute”." (answer 12): rule 5's last paragraph (8.14) |
+| 3 | The bare bake | carried: answer 4, a payment to its uploader, listed for Envelopes' next pass |
+| 4 | Rule 23 against rule 3 | carried: Envelopes' next pass (DubPay Mo5) |
+| 5 | Task 7 named by no field | resolved: his, task 7 leaves (answer 13; 8.15) |
+| 6 | An invoice's `to` and Envelopes' outside `to` | carried: the codemeister's |
+| 7 | Rule 5's first condition | resolved: answer 2, **invalid** |
+| 8 | "No rail Module", pending or unknown, the contrary receipt | resolved: answer 10, **not valid**, **unchecked**, **not valid** (rules 9 and 11, §2) |
+| 9 | Version 0, or a skipped version | carried: answer 11, the part says nothing |
+| 10 | The vault's declaration kind | carried: the encoding's (§6) |
+| 11 | A refund receipt | resolved: answer 5, `paid` may name the receipt refunded (rule 16, the data table) |
+| 12 | Forks by `closes` and `previous`; rule 1's kept side | carried: answer 11, the part says nothing |
+| 13 | Development | carried: Development's part |
+| 14 | "The bytes the payer sees" | carried |
+| 15 | The tasks' fourth column | carried: answer 9, kept, to check |
+
+Resolved: 6 (1, 2, 5, 7, 8, 11). Carried: 9.
