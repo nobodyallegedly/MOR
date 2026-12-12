@@ -103,6 +103,10 @@ His message whole: "Let’s replace the wish… We’re working towards a final 
 - *Arrived at (to check):* the three are stated as costs, each once, where its rule stands. No rule is changed for them.
 - *The lead's, to check:* the three descriptions above; the wording of the three sentences, which he reads with the others marked as his.
 
+**The payer is a MOR identity tied to the payment** (12 December, 14:50–14:53; DubPay's first case in its reactions to the MIR, Dubsar's repository at 0ff41ca, `reports/dubpay/reactions-to-the-mir-2026-12-12.md`). Money's rule 11 says that where a payment's proof does not hold its purpose, "the payer's receipt decides"; on a rail whose proof is public, nothing in the bytes shows who the payer was, so a stranger holding the proof can bring in a receipt that aims another's payment at his own invoice, or attaches his own refund route, and the draft counts it as the payer's. The MOR lead put DubPay's fix to him: the payer is the identity the invoice is addressed to; where an invoice is addressed to nobody and the proof binds no purpose, no receipt decides the purpose and no refund route counts, the answer being not shown; the cost, that such a payment to an open invoice shows that money arrived and not what it was for. He: "Agreed. It need a Mor identity tied to it"
+- *Arrived at (to check):* the fix is agreed. A payment's payer is a MOR identity tied to it.
+- *The lead's, to check:* that the tie is the invoice's `to`; that with none, and a proof that binds no purpose, the purpose is not shown and no refund route counts; the wording of the rule and of its stated cost.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**
