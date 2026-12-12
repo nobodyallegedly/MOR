@@ -79,7 +79,7 @@ A verifier answers questions; it does not decide disputes. Every answer of the c
 - **Answers with their ground.** Every cMIP and Module gives its answer with its ground; a verifier takes a task's output and uses it where its rules say, and never computes it itself.
 - **What no cMIP may break.** Beneath every cMIP, the core keeps: who signed (§2); what names what (§2); a fork (§2); the words and how a reader gives them (§5); that a cMIP counts only for the tasks it declares; that a record which decides status or money counts only alongside something the party who benefits cannot produce alone; that every protection others hold over a party needs that party's signature to change; and each layer's own guarantees, stated in its part.
 
-**The tasks.** One numbering for the whole document; a number is never reused. Each task is defined in the part of its layer, with its one question, what it accepts and what it produces.
+**The tasks.** One numbering for the whole document; a number is never reused. Number 7, given to a task of Money's in its earlier drafts, which left the core, is not given here, and never reused. Each task is defined in the part of its layer, with its one question, what it accepts and what it produces.
 
 | # | Layer | Task |
 | --- | --- | --- |
@@ -89,7 +89,6 @@ A verifier answers questions; it does not decide disputes. Every answer of the c
 | 4 | Text | Text format |
 | 5 | Envelopes | Media interpretation |
 | 6 | Money | Payment |
-| 7 | Money | Conversion |
 | 8, 9, 10 | | given by Development draft 12 to tasks of the earlier texts of Agreements and Money; not given here, and never reused |
 | 11 | Envelopes | Anchoring |
 | 12, 13, 14, 15 | | given by Development draft 12 to tasks of the earlier text of Agreements; not given here, and never reused |
@@ -1280,13 +1279,13 @@ The values these rules depend on and this part does not fix.
 
 ## Money
 
-*Layer 3. Money's part, first draft: the scribe's session M1, 11 December 2026, written from Money's draft 15 (`docs/money-redraft/MIR-money-draft-15.md` at 6fda2ee4, pull request 509, which stays the record) by three moves: what his decisions since draft 15 change is changed, each on his line (an invoice's `serves` widened; nothing of Money turns on a later disowning; `for` and the link to a text given by the frame; Identity as its part now stands); the reasoning, every example and the scenarios are in `MIR-companion.md`, and the commentary aimed at ensuring the core is used properly stays here, marked *included commentary* (the frame, §1); the rest is said once, in the frame's words. What Money's rules decide is draft 15's. A line marked "to check" rests on this pass's reading, listed in `report.md`. In this part a bare § names one of its own sections; the frame's are written "the frame, §n", the other parts' "Identity, rule n", "Text, rule n", "Envelopes, rule n". Development and Agreements are cited as their drafts 12 and 26 give them, until their parts are written; their tasks by the frame's one numbering (the frame, §6). Rules keep draft 15's numbers, so that what the other texts cite stays. The other parts cite them as "Money, rule n".*
+*Layer 3. Money's part, second pass: the scribe's session M1, 11 December 2026, written from Money's draft 15 (`docs/money-redraft/MIR-money-draft-15.md` at 6fda2ee4, pull request 509, which stays the record) by three moves: what his decisions since draft 15 change is changed, each on his line (an invoice's `serves` widened; nothing of Money turns on a later disowning; `for` and the link to a text given by the frame; Identity as its part now stands); the reasoning, every example and the scenarios are in `MIR-companion.md`, and the commentary aimed at ensuring the core is used properly stays here, marked *included commentary* (the frame, §1); the rest is said once, in the frame's words. What Money's rules decide is draft 15's, but where his two answers of 11 December change it (the ledger, "MOR stops at what it can compute: …", 11 December): rule 5's last paragraphs, and the task that left; the scribe's session M2, 12 December 2026, placed them, with the MOR lead's eleven (`docs/lead/notes/2026-12-11-answers-money.md`). A line marked "to check" rests on a pass's reading, listed in `report.md`. In this part a bare § names one of its own sections; the frame's are written "the frame, §n", the other parts' "Identity, rule n", "Text, rule n", "Envelopes, rule n". Development and Agreements are cited as their drafts 12 and 26 give them, until their parts are written; their tasks by the frame's one numbering (the frame, §6). Rules keep draft 15's numbers, so that what the other texts cite stays. The other parts cite them as "Money, rule n".*
 
 ### 1. Purpose
 
 Money gives three statements, the same on every payment rail: the invoice, which says "pay this"; the receipt, a payment that happened on a rail, brought into MOR; and the invoice end, which closes an invoice. An invoice is settled or not settled, nothing between (the frame, §5). In the words of Nobody, allegedly: "all we have are invoices and receipts, invoices can then be marked as settled or not".
 
-Money also gives where a payment lands: the payee pointer and the vault, the two pots, each changed by its own key, and sockets for the cMIPs that say which pot a payment goes to and which receipt counts after a change of the chain key. It hands four tasks to cMIPs: payment (task 6), conversion (task 7), routing (task 16) and custody (task 17), §5.
+Money also gives where a payment lands: the payee pointer and the vault, the two pots, each changed by its own key, and sockets for the cMIPs that say which pot a payment goes to and which receipt counts after a change of the chain key. It hands three tasks to cMIPs: payment (task 6), routing (task 16) and custody (task 17), §5.
 
 Money never defines a rail. A rail is used through a rail Module, whose rule checks the rail's proof. Money does no sums, holds no state between settled and not settled, and passes nothing to anyone new: what is paid to someone stays theirs, and anything that moves, moves through agreements.
 
@@ -1430,7 +1429,7 @@ Every act of this part carries header lines (the frame, §7). Money's own lines,
 
 **Rule 2. The two pots change with different keys.** A payee pointer is changed with the signing key. The vault, the routing declaration and the custody declaration are changed only with the chain key, in genesis or a rotation that counts (Identity, rules 7 and 31). An identity that declares no vault has one pot, the flow. A bake has no pointer of its own: money sent to a bare bake goes to its uploader's pointer (Envelopes, rule 23).
 
-*Included commentary.* A thief holding the signing key can point the flow elsewhere until the owner rotates, as with the inbox route (Identity, rule 13); the rotation leaves the thief's pointer not valid (Identity, rule 34). What keeps a payment out of that window is not built beside the flow: it is the vault, and the routing declaration that sends payments there, which only the chain key changes.
+*Included commentary.* MOR stops at what it can compute. A thief holding the signing key can point the flow elsewhere until the owner rotates, as with the inbox route (Identity, rule 13); a payment to a flow pointer its owner later disowned (Identity, rule 34) is a dispute for people to settle, of which Money states the facts (rule 5). The protocol's way to keep money out of a taken signing key's reach is not built beside the flow: it is the vault, which only the chain key changes, and the routing declaration that sends payments there, which only that key changes too (rule 3).
 
 **Rule 3. Which pot: the receiver's to say.** Where a payment lands is the receiver's to say. Where the payee's chain declares a routing cMIP, the entry to pay is that cMIP's answer (task 16), read from the bytes the payer sees; with none declared, the flow.
 
@@ -1448,7 +1447,11 @@ An agreement holds a payee pointer only through acts made for it; it has no vaul
 
 A receipt that fails any of them is **not valid**, naming this rule: it counts for nothing, whatever its rail's proof shows. A payer whose rail the payee does not accept cannot pay on it.
 
-A receipt to the entry the receiver's chain showed at payment counts. Where the payee's chain declares a custody cMIP, that cMIP answers which receipt counts after a change of the chain key (task 17), and only what the sentence before does not reach, such as a payment made after the change; with none declared, that sentence alone.
+"As the chain stood for that payment" is read from the acts held. Where they do not show the order of the payment against a later payee pointer for that payee, or against a rotation that changed the vault or left the pointer out, the second condition's answer is **not shown**, naming this rule, that order being its reason; the rail's proof, or an anchoring (task 11), where there is one, is what would show it.
+
+Where the payee's chain declares a custody cMIP, that cMIP answers which receipt counts after a change of the chain key, for a vault (task 17) (to check).
+
+The receipt states, by its rail Module, that the payment happened (rule 9). Where the pointer or vault entry it paid is one its owner's rotation left out or disowned (Identity, rule 34), Money states both and answers no more: it does not say that the receipt goes toward anything, and it does not say that it is not valid for the disowning. An invoice is settled only by an invoice end (rule 15), which is the payee's to sign (rule 14). Whether an obligation the payment was made for is met, not met or disputed is Agreements' answer, **shown**, naming the agreement (rule 4).
 
 **Rule 6. The payment cMIP is the rail Module's.** The payment cMIP by which a receipt is checked is the one the rail Module of the rail paid names in its field 5 (Development). Nothing else names it: no field of an invoice, a receipt or an invoice end, and no field of the Terms an invoice serves.
 
@@ -1518,14 +1521,13 @@ The answer is **as shown**: it rests on the invoice ends and receipts the verifi
 
 ### 5. The tasks handed to cMIPs
 
-Money's tasks are 6, 7, 16 and 17 of the one numbering (the frame, §6). The payment cMIP is named by the field 5 of the rail Module a receipt's `rail` names (rule 6); the routing cMIP by the routing declaration, and the custody cMIP by the custody declaration (§3). Where the conversion cMIP is named is open (§6).
+Money's tasks are 6, 16 and 17 of the one numbering (the frame, §6). The payment cMIP is named by the field 5 of the rail Module a receipt's `rail` names (rule 6); the routing cMIP by the routing declaration, and the custody cMIP by the custody declaration (§3).
 
 | # | Task | Its one question | Accepts | Produces | Whom it makes you trust |
 | --- | --- | --- | --- | --- | --- |
 | 6 | Payment | How is a payment on a rail carried and proven? | the invoice answered, if any; an amount; the entry paid | how rail Modules plug in, one per rail; how a payment on a rail carries what its receipt will say (who is paid, how much, for which invoice); how a receipt carries a rail's proof; how a verifier checks it, by the named rail Module's rule: valid, invalid, pending, unknown, and the trusted party it rests on | the rail Module named, its rule and the rail it reads, and the trusted party it names, where there is one (rule 10) (to check) |
-| 7 | Conversion | How is a conversion priced and evidenced? | a conversion service's stated rate, and a payment received on one rail or unit | how the service's onward payment on another rail or unit is evidenced, as invoices and receipts of its own | the conversion service, for its stated rate (to check) |
 | 16 | Routing | Which entry does this payment land in? | the routing declaration's parameters, and the bytes the payer sees: the amount, its unit, the rail, the invoice and what it serves | one entry of the payee's pointer or vault; with no cMIP declared, the flow, by default | the routing cMIP the payee declares, for which entry, and for nothing that a payment arrived (to check) |
-| 17 | Custody | Which receipt counts after a change of the chain key? | the custody declaration's parameters; a receipt; the payee's chain as it stood at payment and after the change | which receipt counts after a change of the chain key; with no cMIP declared, rule 5's sentence alone, by default | the custody cMIP the payee declares, for which receipt counts (to check) |
+| 17 | Custody | Which receipt counts after a change of the chain key? | the custody declaration's parameters; a receipt; the payee's chain as the acts held show it, before the change and after; the rail's proof or an anchoring that orders the payment against the change, where there is one | which receipt counts after a change of the chain key, for a vault (to check) | the custody cMIP the payee declares, for which receipt counts (to check) |
 
 Each rail Module defines how a fresh receiving address is obtained from a source; its specification states its kind (field 11) and what its proof binds (field 13), and the payment cMIP reads both there. The evidence that a rail Module carried a payment is a receipt naming it in `rail`, signed by a party (the frame, §6).
 
@@ -1542,4 +1544,3 @@ The values these rules depend on and this part does not fix.
 - **The payment commitment**: whether a payment on a rail carries one hash over the payee, the amount, the invoice answered and the entry paid, and how: the payment cMIP's and its rail Modules', as is how a payment on a rail carries what its receipt will say.
 - **Rail proof formats and vault-source formats**: each rail Module's.
 - **The unit's Text act**: what its text says, Development's.
-- **Where the conversion cMIP is named** (task 7): no field of this part names it (to check).
