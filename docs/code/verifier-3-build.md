@@ -710,3 +710,40 @@ Each from a sentence of the part at 4b21bc72, quoted in its `decides`; each made
 ### Part 5: the inside beside the payload (traced; checked by script)
 
 The reference payloads are payloads only, and `for` is no longer in a payload. So Z5, Z6 and Z7 (the only reference examples made for an agreement, or written beside one; X6 is an assent made in its signer's own name) now carry `inside` beside `payload`: a reference inside around that payload, from the core's own `Inside::encode`, its fields labelled (0 `SPEC_DRAFT_26`; 1 the type; 2 `[]`; 4 the payload; 5 position 1; 6 the running summary of an empty sequence; 10 the first 16 bytes of the SHA-256 of `test:salt-1`, a label added to `labels`; 11 `for`, where present), with its bytes, their plain SHA-256 and its commitment (`MOR/inside`). The README says how a stranger compares both. Checked outside the repository by a second encoder (Python's `cbor2`, canonical form, and a BIP-340-style tagged hash written apart): for each of the three, the inside decodes, re-encodes to the same bytes, its key 4 is the payload given, its key 11 is the SHA-256 of `test:root-a` in Z5 and Z7 and absent in Z6, its salt is as labelled, and the SHA-256 and the commitment match.
+
+### The counts and the checks (counted)
+
+**The counts**, from the files (before → after): valid 24 → 25 cases (46 → 47 acts); invalid 71 → 73 (89 → 91 acts); grammar 145 cases and 632 acts, unchanged in number; reference payloads 22, three of them now with `inside`, and 19 → 20 labels (`test:salt-1`). Acts whose id moved: 26 places in the files (23 carrying `for`, 3 naming or following one); new acts: 4 (the three new cases' last acts and the words of the new Terms).
+
+**The checks.**
+- `cargo test -p mor-core --locked`: 35 runs, 579 passed, 0 failed, 1 ignored (`verifier2_export`), the same as on pull request 597's head before this work; no file under `core/tests` or `core/src` changed, so verifier 2's own tests are unchanged.
+- `gen_vectors_26` run twice into two directories: the same bytes (`diff -r`), and the files written are those committed. `gen_vectors` then writes `core/vectors/agreements-new` and every other layer's files unchanged (`git status`: clean).
+- Quotations: every `decides` sentence added or changed (26 places: the 16 of part 3 and 10 in the new cases; 12 distinct sentences) is found word for word in `docs/mir/MIR.md` at 4b21bc72; every one left (592 places) is found where it was before, but the one kept on purpose in lines 66 and 67.
+- A scan of the lines this work adds: no personal name, no "/Users/", no server or onion address, no port (the one hit, "16:46", is the wish's hour), no key but labelled test stand-ins from fixed labels. `core/vectors/check.py` was not run: it needs a `unicodedata2` of another Unicode version than the one installable here, and it reads no file of `agreements-26`.
+
+### What the part answers and has no vector yet (inferred: read from the part against the live cases, not counted by script)
+
+A list only; none written in this session.
+- 5.12.10, **disputed**: an act made within an agreement that Identity answers not valid because its signer's rotation left it out or disowned it, and on which another party's act rests: disputed, both sides named (who disowned, with the act and the rotation; who relied, with the act), Identity's not valid beside it; what rests on it disputed with it; where nothing rests on it, Identity's answer alone.
+- 5.12.10 with Money: a payee pointer a party's receipt paid for, disowned: the obligation disputed, neither met nor not met.
+- 5.5.3, **disputed** for the dissolution: the ending condition met (and by which signatures) and an open obligation disputed; **not dissolved** stays for one not met.
+- 5.2.5: the words act left out or disowned by its signer's rotation: the Terms stand, whether they are invalid is unchecked with that reason, and disputed as 5.12.10 says.
+- 5.10.2 and §2: a spot filled by an agreement, by its root, its act signed as 5.1.2 has an agreement sign; whether a spot admits one is task 22's.
+- 5.1.1, 5.3.1, 5.4.1, 5.6.3 and "An author's first act", for Terms carrying `for`: each gives way to the completion cMIP's answer (task 19). By the lead's answer 4, no grammar case of the core's; only the checker's form case is written.
+- 5.8.3: an act at none of the keepers named, one or several: **not shown** at the where, naming the keepers asked (listed on P20 as not in draft 26; now in the part).
+- 5.14.1 and task 23: a contest of a kind whose cMIP declares it a contest, read by 5.14.1's standing.
+- §5 and the frame's §6: no cMIP may answer over a dispute without naming it.
+- 5.9.1: a payment's place in order through the anchored Statement naming its receipt in `settlement`; a payment out placed the same way.
+- Task 18: met answered from a valid receipt that meets the amount, with no invoice end.
+- 5.8.5: two answers of the anchoring that contradict each other (P20's "not written" 2, still).
+
+### Questions, one batch, those that change an answer first
+
+1. **An inside whose key 11 is not 32 bytes** (not written). The core's act format refuses it before the checker. The frame's §2 and Envelopes' rule 1 and §2 read as **not an Envelopes act**; Agreements' table, first row ("Bytes that cannot be read as an act"), reads as **not an Agreements act** (case 1); and the checker's answers have no word for the first. *Lean:* **not an Envelopes act**, the inside's format being Envelopes'; the checker's file gains that verdict for bytes the act format refuses, and one vector is written, its inside sealed by hand (`seal_encoded`) and labelled so, as a test of the act format, if the lead allows that one exception to "the builder does not write insides by hand". Agreements' first row read as "never reaches §4".
+2. **The rule a payload key 4 is rejected under.** Written **E4**, as keys 0, 5 and 7 (the part: "a retired key (0, 4, 5 or 7), is not an Agreements act (E4, E20)"). *Lean:* E4 stands; E20 is named beside it only for the other faults of that sentence.
+3. **A Terms act's own `for` and its other answers.** Only the form case is written. Whether, for instance, 5.7.1's line or 5.6.3's "Terms carrying `for` count … only as 5.1.1 says" need a grammar case of the core's is answered no by the lead's answer 4. *Lean:* none, until a completion cMIP's stub is wanted for something else.
+4. **The e cases' `decides`.** They still quote encoding 3's E6, "labelled a stand-in", the label they no longer carry; by the lead's answer 3, only the cases that move quote the part. *Lean:* the part's E6 sentence ("A keeper's identifier is the relay's: its operator's identity (Envelopes, rule 26; the frame, §9), the 32 bytes being the operator's identity hash.") replaces it at the one re-signing, when `AGREEMENTS` gets a value; the act labels that still hold the word "stand-in" (their bytes derive from them) change then too.
+5. **The a cases' `decides`.** The grammar's a cases keep draft 26's sentences (5.1.2's "its `for` names x", 5.6.4, 5.12.4 …), which still decide them; only the one checker case whose sentences were encoding 3's E11 was moved to the part's. *Lean:* as done.
+6. **How the older builders write `for`.** They still write payload key 4 `[2, root]`, and `strip_retired` moves it to the inside before signing, as it takes out key 0; the newer builders call `for_`. *Lean:* keep; the bytes are the same either way, and the builder's own check now refuses any payload key 4 in a grammar Statement.
+7. **The reference inside's stand-in values** (position 1, the empty sequence's summary, the salt from `test:salt-1`). *Lean:* keep, labelled; they make the inside reproducible, and no answer rests on them.
+8. **Lines 66 and 67** (P20's question 1) are as P20 left them; nothing here touches them.
