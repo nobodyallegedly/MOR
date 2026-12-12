@@ -1460,7 +1460,7 @@ The part answers all four alike, because it reads bytes and the bytes are alike.
 
 ## 10. Development's part
 
-*The scribe's session D1, 12 December 2026. A record of work, not a decision: what left draft 12 and where, the rule map from draft 12, the one-document question set out in full, the subjects judged apart, the client's publishing against the other protocol's two mechanisms, the words given, the scenarios draft 12 carried, walked on the part, the waiting lines, the citations to change, and, for the closing pass, every line of the whole document still marked "waits on" or "to check". No verifier reads this; nothing in it binds.*
+*The scribe's session D1, 12 December 2026. A record of work, not a decision: what left draft 12 and where, the rule map from draft 12, the one-document question set out in full, the subjects judged apart, the client's publishing against the other protocol's two mechanisms, the words given, the scenarios draft 12 carried, walked on the part, the waiting lines, the citations to change, and, for the closing pass, every line of the whole document still marked "waits on" or "to check". The scribe's session D2, the same day, placed his four answers and the lead's nine (10.13); where 10.13 and the sections before it differ, 10.13 says what the part now writes, and the sections before stay D1's record but where D2 revised them (10.3, 10.7, 10.12). No verifier reads this; nothing in it binds.*
 
 The part is `docs/mir/MIR.md`, "Development", after Agreements' part. Its sources, by short name:
 
@@ -1491,7 +1491,7 @@ The rule is his: "Yes, the core documents should only state the bare minimum. Du
 | **Things gone** | "That is gone. It was replaced by the concept of agreement as a party" (the collective, 10 December); "Only agreements are acted for; one field, `for`" (`under`, 1 December); "Nothing is ever updated, it’s new acts." (versions, the clone); draft 26 (the Terms' fields) | the collective in rules 3, 16, 19 and field 10; "terms field 2", "terms field 15", "publication field 9", "the access form"; extensions as a Terms field; rule 19; field 10 | each removed where it served only what is gone (10.4); rules 20 and 21 kept on what they now rest on (the frame's §6; rule 6) |
 | **The header's four lines** | "Fingerprint was the first one, its MOR name, then the tasks it uses." "A cMIP that claims to be only about envelopes cannot slide in money code without it showing in the header." (29 November, through header 2) | none | §3, "The header lines": D1, D3, D4, D5 as header 2 at e60cc942 gives them, D2 unused; a specification's own act "carries one D group for itself, its D1 written `this act`" |
 
-### 10.3 One document, one fingerprint: set out, not settled
+### 10.3 One document, one fingerprint: set out, then answered
 
 **What his lines say.** "The whole document needs a name, MIR is maybe the best, the MIR document."; "I think a single document is best." (10 December); "Concerning the MIR. Dubsar will work on module that allows chapters to be forked, not only the full document." (12 December). The lead's reading, to check: the core knows one document and one fingerprint, an act naming the MIR whole; forking one chapter is no rule of the core; the core only has to leave such a Module what it needs, each part being able to be pointed at on its own.
 
@@ -1506,6 +1506,8 @@ The rule is his: "Yes, the core documents should only state the bare minimum. Du
 The part writes none and marks the question open (§6), with the lead's reading, to check. The frame's §9 and each part's §6 line now say so. *The session's lean, not written:* the first; it is the only one that moves no byte, it keeps "one document" as the root and "one fingerprint" as what a client recomputes, and it gives the chapter-forking Module its handle without a rule. Principle line: "Nothing is ever updated, it’s new acts." does not bear; "Whatever the verifier can do alone is always best." does: a verifier that holds the one text derives the six and checks any part alone.
 
 **A fourth thing that rests on it:** the frame's §2 bold definition of a specification lists "this document, or a part of it, §9" so that either reading can stand without a second edit.
+
+**Answered** (D2). The ledger, 12 December, 12:10–12:16, "An act names its chapter; the one fingerprint stays the root; seven names": the MOR lead put the first answer to him with the Dubsar lead's three conditions (seven names, the frame being a chapter; each cut stated to the byte; a recipe that can be run over any text: Dubsar's `reports/lead/notes/2026-12-12-chapter-forking-sockets.md` at 4e0c9e0, read in a clone). His words: "Want to chat with Dubsar to align development of the module to your needs?"; "It does, yes"; "Go ahead". What the exchange arrived at, the ledger's, to check: each chapter of the MIR, the frame among them, has a name computed from its own text; an act names its chapter; the one fingerprint over the whole document stays the root; no byte moves. The lead's reading of 10:09, that an act names the MIR whole, is withdrawn by that entry. **Not taken:** the second answer above (the type numbers renumbered across the document) and the third (the act carrying its layer beside its type). The part writes the first (rule 26, "One root, seven names"; 10.13), and the frame's §2 now reads "this document, or a **chapter** of it".
 
 ### 10.4 What was removed, each with his line
 
@@ -1611,6 +1613,23 @@ Each subject below is one no line of his has touched this stint. Each is written
 | **The proof-of-delivery checker's field** (field 12) | §3 | A discovery flag for cMIPs that check "proofs of delivery", a thing the old Agreements' publication had (the access form) and draft 26 does not; no verifier reads it. Kept because a delivery proof may exist under any cMIP; judged a cMIP's own business, and the one field the session would have removed had the ground not said "none removed". | 10 | "It gives the language for others to chose the specs they operate under." (a cMIP's text can say what it checks) |
 | **Type definitions and declaration kinds** (fields 3 and 15) | §3 | Discovery only; the header's C3 reads field 3's name, so the core's one reader of it is the client's header tool. | 40 | "what is needed in order to decide must have the human translation of the bytes" |
 
+**Their fate, on his lines of 12 December (D2).** The table above is D1's record, written when none of these had been put to him. Each subject's fate, on the ledger's entry that decided it; his words quoted from the ledger at 4ee2288e, and what each line was said to is the ledger's account, read whole:
+
+| Subject | Fate in the part | His line |
+| --- | --- | --- |
+| The creator's fee (rule 14; field 7; D4) | leaves: rule 14 and field 7 not written, numbers never reused; D4 listed for the header's next pass, not edited | "No need, however it makes me wonder wether spec has a party should be allowed"; "Let’s move this to Dubsar. With specs for specs of relays, clients, modules and cMIPs it gives an adress to map dynamically, we don’t build the mechanics, only the adressing" ("The fee leaves the core; a specification is an address: the core gives the addressing, Dubsar the mechanics") |
+| Usage evidenced by a party (rule 15) | the first sentence stays; the rest leaves | "It does yes", to the lead's split ("The machine is a Module; what only explains leaves Development, and what no verifier reads moves with the label") |
+| Bounties (rule 16) | leaves; number never reused | the same |
+| Signing what a rule computes (rule 13) | stays; its example "a fee" goes with the fee | the same |
+| The one frozen machine (rules 22 to 24; field 6; the profile) | the machine is a Module: rule 22 rewritten (10.13); rules 23 and 24 stay, 24 without field 8; no machine and no profile written | "Machine as a module feels like the better fit, no?"; "It does yes" (the same entry) |
+| Discovery (rule 17) | stays | "It does yes", to the split |
+| Earlier specifications (field 8; rule 25) | leave, with the label, to the cMIP and Module that publish specifications; rule 4 keeps "the earlier one stays exactly as it was" | the same |
+| Xtypes (rule 18) | the word leaves; the fact stays, in the frame's words | the same |
+| Add, never subtract (rule 20) | stays | the same |
+| A successor's tasks (rule 21) | leaves; number never reused | the same |
+| The proof-of-delivery checker's field (field 12) | leaves; number never reused; listed for Dubsar | "So, it needs to become a field in the specs publishing cMIP and module" ("The MIP left long ago; the checker's label becomes a field of the cMIP and Module that publish specifications") |
+| Type definitions and declaration kinds (fields 3 and 15) | field 3 left in place, listed for the closing pass, which checks the header's C3 first; field 15 stays, the split not naming it | "It does yes", to the split |
+
 ### 10.8 The client's publishing, against the other protocol's two mechanisms
 
 His line: "I know that Nostr has implemented a way to link a note to the client it was published under. Might be worth a look" and "Let’s take the publishing of it only. If communities wish to build tags let’s check that they have what they need to build it above" (the ledger, 11 December). The other protocol has two pieces (the lead's reading, from the public specifications; the research on its outbox model read NIP-01, NIP-11 and NIP-65 in full, and the handler mechanism is cited from what the lead knows): an application's published description, a signed event of its own kind naming the application and what it handles; and a tag on each note naming the application that published it, which the application writes itself and nobody verifies.
@@ -1684,15 +1703,15 @@ Every line of the frame and the five parts marked "waits on Development", "to ch
 
 ### 10.12 For the closing pass: every line of the whole document still marked
 
-Every line of `docs/mir/MIR.md` (at the end of this session, before the hash) that carries "to check" or "waits on" as a mark, by part and line, with what each waits on. Two uses of "to check" as a verb (Identity, lines 462 and 622: "how to check it", "To check a home receipt") and one of "waits on" as a rule (the frame, line 39, the direction rule) are not marks and are not listed. The part heads (lines 3, 810, 923, 1282, 1553, 1933) say what their marks mean and are listed once. Nothing of Development's remains marked "waits on": every line that was is in 10.10.
+Every line of `docs/mir/MIR.md` (revised by D2, at the end of that session, before the hash) that carries "to check" or "waits on" as a mark, by part and line, with what each waits on. Three uses of "to check" as a verb (Identity, lines 462 and 622: "how to check it", "To check a home receipt"; Development, line 1950: "which anyone can run to check") and one of "waits on" as a rule (the frame, line 39, the direction rule) are not marks and are not listed. Lines before Development's part keep their numbers: D2 changed thirteen lines there and added or removed none. The part heads (lines 3, 810, 923, 1282, 1553, 1933) say what their marks mean and are listed once. Nothing of Development's remains marked "waits on": every line that was is in 10.10. D2 removed every mark of Development's but its head, and the frame's line 164.
 
-*The frame (6).*
+*The frame (5).*
 
 - 3: the head: a line marked "waits on" a layer "rests on a text not yet redrafted"; no such line remains; the head waits on the closing pass to say so.
+- 47: the frame's §4, "Acts of Identity, which are universal on the protocol, and acts of Text, which are text, need none (to check)": the lead's reading; listed by D2, D1's list having counted it and not named it.
 - 61: Disputed, "Agreements, rules 5.12.10 and 5.5.3 (to check)": waits on him, the entry of 12 December (the lead's proposal, read with one change).
-- 80: "What no cMIP may break": the sentence "every field of an act that names a cMIP is a task" against Development's fields 4, 5 and 8, which name cMIPs and are no task (Development, §5): waits on the closing pass (the report, "Flaws found").
+- 80: "What no cMIP may break": Disputed among the guarantees, "the MOR lead's, to check": as 61. (D1 listed here the sentence of line 76, "every field of an act that names a cMIP is a task"; D2 reworded that sentence on the lead's 8, and it carries no mark.)
 - 162: the keys of `for` and `text`, inside key 11: waits on the codemeister's numbering (Envelopes, §6).
-- 164: One document, one fingerprint: waits on him (10.3).
 - (The frame's §5 last bullet, line 64, no longer marked: corrected in 10.10.)
 
 *Identity's part (1).*
@@ -1740,21 +1759,57 @@ Every line of `docs/mir/MIR.md` (at the end of this session, before the hash) th
 - 1907: the tasks' "never two cMIPs in one socket" (to check).
 - 1924: the key of `for`: as 162.
 
-*Development's part (13).*
+*Development's part (1).*
 
-- 1933: the head.
-- 2020: the numbers of fields 14, 15 and 16, and of kinds 9 and 10: the scribe's (2170).
-- 2040: a unit's name: as 2175.
-- 2042: the media type's word: as 2176.
-- 2073: C5's words: as 2177.
-- 2095: rule 8's answer: as 2174.
-- 2159: field 2 against the frame's §6: as 80.
-- 2169: one document, one fingerprint: as 164, waits on him.
-- 2170: the numbers: the codemeister's.
-- 2173: a need that depends on its parameters: waits on the lead's reading with Agreements' 5.8.4.
-- 2174: rule 8's answer: the lead's.
-- 2175: the unit's name: the lead's, or his if the lead reads it as changing Money's rule.
-- 2176: the media type's word: the lead's.
-- 2177: C5's words: the lead's.
+- 1933: the head. (D1's thirteen others are gone: the numbers and C5's word now the codemeister's to confirm, rule 8, the unit, the media type's word, field 14 and the frame's §6 sentence placed on the lead's nine; one document answered by his line.)
 
-In all, 53 marks on 50 lines (the heads counted once each). Of these, the ones only he can answer: 61 and 1890 (Disputed, his entry of 12 December), 164 and 2169 (one document), 214 (the End's name), 1755's first (`for` is one field), 1549 and 2175 if the lead reads them as changing Money's rule. The rest are the lead's readings, the scribe's numbers, or columns of a row waiting on the closing pass.
+In all, after D2: 40 marks on 35 lines, counted by D2's script (every "to check" and "waits on", the verbs and the direction rule above left out; the heads counted as marks). The same count gives 54 marks on 49 lines for D1's file, against D1's 53 on 50 counted by hand. Of these, the ones only he can answer: 61, 80 and 1890 (Disputed, his entry of 12 December), 214 (the End's name), 1755's first (`for` is one field), and 1549 if the lead reads Money's next pass as changing Money's rule. The rest are the lead's readings, the scribe's numbers, or columns of a row waiting on the closing pass.
+
+*Added by D2 for the closing pass, not marks:* the header's D4 line, which translates field 7, no longer written (the header's next pass); field 3 (the header's C3 checked first); the three words for what a bake's field 0 names; rule 10's and the client's included commentaries, against his narrowed test; Envelopes' task 11 row (line 1264), which cites Development's rule 22 for "what its Module reads, handed to the Module's rule by the client as input", which rule 22 no longer says; Agreements' E28 (line 1670), "the act id of that layer's specification or this document's (Development, rule 1 and §6)", which now reads a chapter's name; Money's unit (§2 and M4, lines 1302 and 1417, and its §6, 1549), for Money's next pass.
+
+### 10.13 The second pass (D2): his four and the lead's nine, placed
+
+*The scribe's session D2, 12 December 2026, on the part at e1791376. A record of work, not a decision. His words are quoted from the ledger at 4ee2288e, under the entries' headings; every other line is the lead's, from `docs/lead/notes/2026-12-12-answers-development.md`, to check, or the scribe's.*
+
+**His four.**
+
+1. **"An act names its chapter; the one fingerprint stays the root; seven names"**: "Want to chat with Dubsar to align development of the module to your needs?"; "It does, yes"; "Go ahead". Placed: rule 26, "One root, seven names", the seven cuts to the byte; §3's tag sentence (the recipe may be computed over any text, a value so made over another a different protocol's name); field 5 and rule 9, "this document or a chapter of it"; kind 4's row; §3's paragraph on the MIR's fingerprint; `DEVELOPMENT` and the five parts' lines (§3 and §6 of each, ten lines), "this chapter's name, computed from its own text; its value waits for the frozen text"; the frame's §2 (a **chapter** defined there, and what `spec` names) and §9. Telling a chapter from a document, composing one, and who forked what: a Module's, not written. No byte moves.
+2. **"The MIP left long ago; the checker's label becomes a field of the cMIP and Module that publish specifications"**: "MIP left long ago, as what we are cooking are not proposals"; "What did we lose if anything?"; "So, it needs to become a field in the specs publishing cMIP and module"; "Yes pls". Placed: kinds 6 and 8 not given, never reused, confirmed in the part's words ("neither is a kind of specification of this document"); field 12 and its paragraph out.
+3. **"The fee leaves the core; a specification is an address: the core gives the addressing, Dubsar the mechanics"**: "No need, however it makes me wonder wether spec has a party should be allowed"; "It’s treating the spec has a participant, the same way an agreement does. The spec is signed, so an ID can be traced, and so are the payment pointers. It’s a small price that helps implementing the shower economic model. If it does not carry risks…"; "Could the spec fill an unknown party slot?"; "Let’s move this to Dubsar. With specs for specs of relays, clients, modules and cMIPs it gives an adress to map dynamically, we don’t build the mechanics, only the adressing"; "Yes pls". Placed: rule 14, field 7, `fee` and `rate` out; §1's "where a fee states one" and rule 13's example "a fee" out with them. The address is confirmed without a new sentence: the kinds table gives a cMIP, a Module, a relay program and a client as acts; rule 3 makes a specification its creator's by its signature, and nothing inside it; a specification carrying `for` is made in an agreement's name (§1; the frame, §4). Nothing on pointers or payments; nothing for a specification filling a spot (the lead's, by "only the adressing").
+4. **"The machine is a Module; what only explains leaves Development, and what no verifier reads moves with the label"**: "Machine as a module feels like the better fit, no?"; "It does yes"; "Yes pls". Placed: rule 22, below; field 6; rules 23 and 24 stay, 24 without field 8; rule 22's included commentary out. Out: rule 16; rule 21; the word "xtype" (rule 18's fact stays: "A cMIP that fills no task is named in no socket"; §4.7 is headed "New act types"; rule 20 reads "A cMIP may add rules"); rule 15 after its first sentence; rule 25 and field 8; the frozen machine's and the profile's definitions in §2. Field 3 left in place.
+
+**Rule 22, before** (D1, at e1791376):
+
+> **Rule 22. One frozen machine.** Where a specification says that anyone can run its rule, its verification rule MUST be published as a program for the frozen machine, RV32IM, with: a fixed memory size, stated in the profile; an exact step budget, stated in the rule's reference (`budget`), every instruction counting as one step; no access to anything but its input: no network, no randomness, nothing read from the machine it runs on; its input, the act and the data the act names, which may include what a Module reads, handed to the rule by the client (what an anchoring Module reads among them: Envelopes, task 11), and its output, in the words the specification gives it (§2), passed in the encoding the profile fixes; and an environment call or a misaligned access answering, in those words, that the rule cannot tell, as a rail Module's rule answers unknown (the frame, §5). A rule that exceeds its budget answers so, everywhere; a client that holds no data the rule names gets the answer the rule gives without it.
+>
+> The profile, the memory layout, the input and output encoding and the entry point, is a specification of its own: a Module whose field 5 names this document, published after the freeze with test vectors, and adopted as any specification is; it is not a parameter of the freeze. A rule names the profile it runs on in its reference (`profile`). Until a profile is published, no rule is published under this rule, and no verifier reads field 6.
+>
+> *Included commentary.* A founding cMIP or Module whose rule is not published under this rule says in its text that its rule is a reference implementation, one client's code, so that no reader takes two clients to have been checked against one machine.
+
+**After:**
+
+> **Rule 22. What a home serves besides the chain.** A home SHOULD store and serve the identity's latest routes act, name acts and public links, and MUST store and serve the sealed form of its private links, since a private link counts only where it is published (rule 17).
+
+**What field 6 keeps, and why.** Draft 12's reference was `[ bytes-hash, size, budget, profile ]`, and no verifier read it until a profile was uploaded (draft 12, "A rule's bytes"). It is now `[ bytes-hash, machine ]`: `machine` names the machine by fingerprint, which a verifier reads to answer unchecked, naming it, where it lacks it; `bytes-hash` names the rule's binary, which a verifier reads to run it, and without which field 6 names no rule (the scribe's reading of "keep what names the machine": the least that leaves field 6 naming a rule; to check). `size` and `budget` are the machine's: no verifier of the core reads them, and how a step counts, the memory, the input and the output are what the machine Module says.
+
+**What placing field 8's leaving touched**, its mention alone in each: rule 4 (its second sentence; "the earlier one stays exactly as it was" kept); the client's kind ("a new build is a new specification"); line C5 (`replaces` out; `implements` alone); §2's unchecked ("the specification field 5 names") and fork ("an earlier specification named in field 8 is a claim, not a chain" out); rule 24; the kinds table. Placing the profile's leaving touched rule 9's example ("the profile, rule 22" out) and §2's unchecked ("what a rule runs on, rule 22").
+
+**The lead's nine.**
+
+1. Rule 8, the cMIP held: invalid; the mark and §6's item go.
+2. Field 14: as written; §6's "to check" on a need that depends on parameters goes.
+3. A bake's field 0 names a Module: written in §3, "A media type", and §6; the three words listed for the closing pass.
+4. A unit named by its specification's act id: written in §3, "A unit", and §6; Money's line listed for Money's next pass, Money not edited.
+5. The numbers of fields 14, 15, 16 and kinds 9, 10, and C5's word: as written, the codemeister's to confirm.
+6. His four, above.
+7. Rule 10's and the client's included commentaries stay, for the closing pass's test; rule 22's goes; rule 26's is untouched, the chapters' names needing nothing of it.
+8. The frame's §6 sentence (line 76): "Every field of an act that names a cMIP as the answer to a question is a task"; the part's §5 read against it: fields 4 and 5 ask no question, so neither is a task.
+9. The direction rule: left.
+
+**Numbers never reused, one list.** Of a specification, fields 1, 7, 8, 10 and 12; kinds 6 and 8; of this part, rules 14, 16, 19, 21 and 25; of the header, D2; of the tasks, 7, 8 to 10 and 12 to 15 (the frame, §6).
+
+**For Dubsar**, in his words:
+
+- the checker's label (draft 12's field 12): "So, it needs to become a field in the specs publishing cMIP and module";
+- the fee (draft 12's rule 14 and field 7), and the address: "Let’s move this to Dubsar. With specs for specs of relays, clients, modules and cMIPs it gives an adress to map dynamically, we don’t build the mechanics, only the adressing";
+- the two labels moving with it, on his "It does yes" to the lead's split: the specification a specification replaces (field 8; rule 25), and the act types a specification defines (field 3), the second pending the closing pass's check of the header's C3, which reads field 3's names.
