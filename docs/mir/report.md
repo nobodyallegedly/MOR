@@ -1,195 +1,214 @@
-# The MIR: report of the second closing pass, session C2
+# The MIR: report of the third closing pass, session C3
 
-*The scribe's, 12 December 2026, for Nobody, allegedly, and the MOR lead. Nothing in it is a decision. Branch `claude/amazing-goldberg-6xxlz5`, pull request 571, from 3d195b40 (C1's last commit; C1's report is in this file's history there). Commits: d3e12ef6 (stage 1, his two), f67fe05e (stage 2, the six), 7ecfc591 (stage 3, C1's ten), 47f9525a (stage 4, the wording), 435aca93 and b60c509e (stage 5, the three clauses), and the commit that carries this report (stage 6, the check). Only `docs/mir/` was touched, and in it only `MIR.md` and this file.*
+*The scribe's, 12 December 2026, for Nobody, allegedly, and the MOR lead. Nothing in it is a decision. Branch `claude/amazing-goldberg-6xxlz5`, pull request 571, from 6068b32a (C2's last commit; C2's report is in this file's history there). Commits: 6e48d9a (stage 1, his two), da653e3 (stage 2, from the Fable window), 3b9c957 (stage 3, from the Dubs), d891869 (stage 4, the sentences least understood, and the media type), and the commit that carries this report (stage 5, the check). Only `docs/mir/` was touched, and in it only `MIR.md` and this file; the companion was not.*
 
 The wish, quoted: "We’re working towards a final draft." (the ledger, "Current wish", 10 December).
 
 His two warnings, quoted, kept where they stand, at the head of Agreements' part and in the frame's §8: "This version of agreements is not to be used bare. Big warning needs to be placed on it." "If agreements it’s always a cMIP"
 
-His words for this pass, quoted from the ledger at 91224ca9: "Bake is good yes"; "4. I don’t like judge, let’s keep that for humans." and "4. Checks is fine"; "Not for MOR to specify. All that is needed is an agreement as a party. Then cMIPs do the rest"; "Agreement is not to be used bare."; "Envelopes is the layer, keeps layers to one word. The envelope is the term that describes the actual bytes packet."; "Trying to make MOR1 perfect will slow MOR down."; "MOR stops at what it can compute."; "It’s not a tutorial on how to use Mor. It’s really only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it". The answers placed are the MOR lead's (`docs/lead/notes/2026-12-12-answers-closing-pass.md` and the last section of `docs/lead/notes/2026-12-12-ground-for-the-closing-pass.md`, on main), each the lead's, to check.
+His words for this pass, quoted from the ledger at 7f286294: "It is fine." ("Three traps on the way out are stated as costs, not fixed by rules", 12 December); "Agreed. It need a Mor identity tied to it" ("The payer is a MOR identity tied to the payment", 12 December); "That’s all that MOR1 sees, plus a pointer to the other protocol." (11 December); "MOR stops at what it can compute."; "The key was not kept safe, the vendor did everything right."; "Trying to make MOR1 perfect will slow MOR down."; "It’s not a tutorial on how to use Mor. It’s really only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it". What is placed is the MOR lead's note, `docs/lead/notes/2026-12-12-answers-reactions.md` on main, every line of it the lead's, to check.
+
+The four readings were read where they are: `docs/reactions/2026-12-12-simulation-fable-reactions-to-the-mir.md` on main, and the three Dubs' `reactions-to-the-mir-2026-12-12.md` in Dubsar's repository at 0ff41ca (`reports/dublaw/`, `reports/dubpay/`, `reports/dubweb/`), cloned read-only outside this repository. All four were reachable.
 
 ## In plain words
 
-The document was read once more and the answers given since C1 were put where they belong. The field that holds a bake is now called `bake`, as he said. "Judge" is no longer said of software, a layer or a rule: they check, read, answer or apply. The six small things the codemeister's stranger found, the ten choices C1 left (answered by the lead), the wording items from the stranger's fourteen and the three clauses the vectors asked for are placed. No byte of any format moved, no rule was added beyond the three clauses, and no rule was removed; one sentence that the lead said goes (the commitment sentence) is gone. Two places where an answer met another rule are stopped and named below (a media type's kind; the header's D group), and five findings that would move bytes are kept untouched as a list for the adversarial review.
+Four readers took the whole draft cold, and none found a thing the old texts did that cannot be rebuilt above the core. What they found were places where the text was silent about a cost, said something the bytes do not show, or was worded so as to mislead. This pass wrote, where each rule stands, the sentence the lead gave for each. Seven costs are now said plainly, each once, each marked for him to read: someone robbed of both keys has no act left; Terms whose keepers vanish become unreadable for good; the default way to end an agreement needs every party; the payment to an invoice addressed to nobody shows only that money arrived; an agreement as payee has one pointer and nothing more; anchored Terms count nothing before they are anchored; and a lost signing key with a vanished single home and no auditors leaves an identity that can be read and never bound. Two answers change, as given: the payer is the identity the invoice names in `to`; and a body's cMIP must always say what obligations there are, "none" included. Four sentences that two readers each could not follow are said again plainly. A media type is now a cMIP like any other, and kind 3 is retired. No byte of any act moved but that retired kind, no rule was added or removed, and nothing was written for the items set aside for Dubsar and the codemeister.
 
-## His two, placed
+## THE TABLE
 
-**The field that names a bake is `bake`** ("Bake is good yes"). `envelope` as a field name and `envelope_at`: 13 occurrences on 9 lines → 0; `bake` 0 → 7, `bake_at` 0 → 6. Every place (line numbers of the file before): Agreements, §3, the Terms table's two rows (1705, 1706); the CDDL comments of keys 11 and 12 (1722, 1723, where "the envelope's chain" also became "the bake's chain"); Presence (1739); the table of forms at fault (1785); the header's line A5 (1810); Line C5 (1817); 5.13.1 (1914). The keys (11, 12) are unchanged: no byte moves. Kept, as the layer's name and as the packet, his own sense: "the envelope" at lines 33 (his quotation), 264 ("an act's payload in the envelope"), 312 (Identity's heading "The envelope") and 856 (Text: "the envelope are written once"); "Envelopes" as the layer everywhere.
+Every item of the note's five sections. "Line" is the line of `MIR.md` after the pass.
 
-**"Judge" is for humans** ("I don’t like judge, let’s keep that for humans."; "4. Checks is fine"). 39 uses on 33 lines, every one of a verifier, a layer, a rule or a rotation, none of a person: all changed, none kept. In `MIR.md` now: 0. Each, by line of the file before:
+### Section 1, his
 
-- 35, 176: an act of Identity "is checked in Identity alone".
-- 37: a layer "checks an act by its own rules".
-- 565: "is answered as rule 34 answers an act outside a rotation's kept ancestry".
-- 566: "A rotation applies only to acts signed with the key it replaces."
-- 587: "the rotation is read first".
-- 621 (twice), 763, 794: home receipts and rotations "checked under" an audit requirement.
-- 622: "the operator's later rotations apply to it as rule 34 applies them to any act of the operator's".
-- 672: "are checked against the chain the rotation that counts leaves"; "which everyday check 2 answers as rule 34 does".
-- 674, 687: the reason a chain stops, "evidence that cannot be checked" ("evidence the verifier cannot check"). The reason's name changes with the word; no rule reads the name, and no code or vector in the repository carries it (searched).
-- 693: "Each rotation applies only to the acts signed with the key it replaces, except an escape endorsement naming that rotation, to which it never applies."
-- 715: "What that rotation keeps is read as every rotation's is".
-- 727, 780 (first): "it is then checked as everyday check 2 says"; "are checked as everyday check 2 says".
-- 780 (second): "The rotation it endorses never applies to an escape endorsement (rules 33 to 35): the endorsement cannot lie…", the subject turned so that the verb fits, "it" written "the endorsement".
-- 788: "the position is checked anew".
-- 798: "the rest are checked as before".
-- 833, 946, 1308, 1581, 1955, 2132: an act or a specification "is checked by this part's rules" (or "by its own rules").
-- 852, 1980: "which Identity checks".
-- 981: "the line a position or a running summary is checked against".
-- 1202: "is read as one whose position or summary does not fit".
-- 1210: "Every "before" in the core is read inside one named chain".
-- 1236: "It cannot be checked without the media's key".
-- 2064: "no verifier checks an act, or a declaration, against field 3 or field 15".
+| Item | Placed | Where | The sentence written |
+| --- | --- | --- | --- |
+| The robbed | yes | Identity, §2, beside **Owner** (line 189), where a newcomer reads first | "*Stated cost:* whoever holds both keys is the owner: an identity taken with both keys can be ended, rotated or linked only by whoever took it, and the core has no act by which the one robbed says so (the MOR lead's wording; to check: Nobody, allegedly's to read)." |
+| One keeper | yes | Agreements, 5.8.1, the rule that names a keeper (line 1882) | "*Stated cost:* where the keepers the Terms name can no longer be reached, every answer that needs them is unchecked for good (5.8.3), a filling's standing (5.10.6) and the dissolution (5.5.3) with it; naming one keeper is naming that risk (the mark)." |
+| The default ending condition | yes | Agreements, 5.5.2(e) (line 1860) | "*Stated cost:* the default needs every known party's signature, so it can never be met once one of them can no longer sign (the mark)." |
+| The payer | yes, **changes an answer** | Money, §2's answers, the invoice table's `to`, rules 11, 12 and 16; Agreements, task 18's row | below, "His two" |
 
-No sentence's sense was changed by the verb; where the verb took another construction ("applies to", 566, 693, 780) the sentence still says only what rules 33 to 35 do.
+### Section 2, the lead's, from the Fable window
 
-## The six that missed C1
+| Item | Placed | Where | The sentence written |
+| --- | --- | --- | --- |
+| The end's pointer | yes | Identity, §4.7, after "An end gives no authority, and moves nothing." | "Its pointer is the holder's own claim, made by the chain key, and shows nothing of the other side: a link confirmed while the identity was alive is what shows both sides (rule 14). In his words: "That’s all that MOR1 sees, plus a pointer to the other protocol."" Development's rule 27 read with it: it says only that an identity leaves "by its end", nothing of the pointer; not edited. |
+| Nothing counts before anchored | yes | Agreements, 5.8.5, at its end | "*Stated cost:* under Terms that name an anchoring, nothing counts before it is anchored; the parties choose that by naming an anchoring. An act's anchoring shows that it existed by a point: a verifier can show that an act was anchored at a point, never that it was made after one (the mark)." DubLaw's case 4 is the second sentence; "anchored at" is written as a verb, not as an answer word (a question, below). |
+| Chain key kept, signing key lost, single home gone, no auditors | yes | Identity, rule 52 (line 755); rule 52 stays a SHOULD | "*Stated cost:* an owner who kept the chain key, lost the signing key, and whose only home vanished without a closure, with no auditors declared, can re-home, and nothing binding may rest on the result, for good (§4.11, "Re-homed without audit") (the mark)." |
+| A client keeps its owner's own chain acts | yes, **client conformance widened by a clause** | Identity, rule 32 | "…and both seeds, with the owner's own identity-chain acts from the genesis on, which a new home needs to check a rotation (rule 18), SHOULD be backed up." (was "and both seeds SHOULD be backed up"); no SHOULD added |
+| What an ended identity is owed | yes | Identity, §4.7's included commentary, beside "what the identity owes in agreements stays standing after its end." | "What it is owed stays owed, and is met only as the agreement's words say." |
+| T6, T2, Part 2 item 1, the rest of Part 2 | no | — | for Dubsar (below) |
 
-1. **"No parameters"**: Agreements, §3, the socket's bullet: "a cMIP that takes no parameters is given `null` (E7)". No byte moves; the vectors already write it.
-2. **Terms carrying `for` with no `completion`**: 5.4.1 stands as A3 wrote it. §3's row ("empty means, for Terms that carry no `for`, the default of 5.4.1"), its CDDL comment and task 19's row ("Empty: for Terms that carry no `for`, the default of 5.4.1") corrected. No case written beyond that.
-3. **`relies_on`**: the Terms row: "the words and the body's cMIP, which `body` names, are not other pieces".
-4. **E24's two "11"**: "the payload's keys 1, 2, 3, 9, 10, 11 (`continues`) and 12 … the same `for`, at the inside's key 11, not the payload's".
-5. **Section numbers inside Agreements**: "§4.1's table below" now names the table where it is ("the table of this section, "Not an Agreements act, invalid, or not read", below"); the head says that 5.n.m and 5.n stand under §4 with draft 26's numbers and that "§5 is the tasks, never a rule"; §4's opening says "Rules keep draft 26's numbers, 5.n.m, under this §4"; each of the part's own three "§5" reads `§5, "The tasks handed to cMIPs"`; the head's list of numbers not given writes "5.11" for draft 26's group, not "§5.11". Rule numbers unchanged.
-6. **Key 11's three marks**: confirmed gone; C1 cleared them (pull request 597 at 042c8f85), and no mark on key 11 remains.
+### Section 3, the lead's, from the Dubs
 
-## C1's ten, placed
+| Item | Placed | Where | The sentence written |
+| --- | --- | --- | --- |
+| DubLaw 1, DubPay part 1 | yes | Agreements, task 18's row and §6's bullet; Development, §5 and §6's bullet | "A cMIP that reads parts names them in its own parameters; the core gives no form" (each was "not given") |
+| DubLaw 2, the silent body | yes, **changes an answer** | Agreements, task 18's row, Produces; 5.5.3 | below, "The two that change an answer" |
+| DubLaw 3 | yes | Agreements, task 23's row, Produces | "A kind's cMIP declares what it needs as every cMIP does (Development, §3, field 14; 5.8.4); where the Terms the Statement is made within do not supply it, the kind's answer is **not shown**, naming the need" |
+| DubLaw 5, DubLaw 6 | no | — | nothing in the core (the note) |
+| DubPay 3, DubWeb (2, item 6 of its list) | yes | Envelopes, rule 23 | "Said through the fields Money has: money that lands on the uploader's own pointer or vault (Money, rule 5), where Money's routing gives the uploader's payments to land (Money, rule 3), and answers no invoice serving an agreement (Money, §3, the invoice's `serves`), is the uploader's, unsplit; a bake decides nothing of money." (was "(a payment naming the bake, Money) … What a payment names decides: one naming the bake is a bare bake's, whatever agreement also sells that bake;") |
+| DubPay 4 | yes | Money, rule 4, second paragraph | "*Stated cost:* a payee that is an agreement has one pointer, no vault and no routing by amount (the mark)." |
+| DubPay 5 | yes | Money, rule 17 | "in a unit that no rail of its pointer carries, as the rail Module's specification states in its words, and no entry of its vault carries" |
+| DubWeb 2.1 | the line only; the proof **not written** | Identity, §6 | "…not in this draft, and to be written before the freeze: without it, a rotation makes earlier acts unchecked to a reader who cannot rebuild the line. … (to check: the codemeister's to write, in a session of its own)." |
+| DubWeb 2.3 | yes | Identity, rule 14 | "clients MUST NOT display it as a link, wherever they show it" (was "next to the identity it names") |
+| DubWeb 2.4 | yes | Identity, rule 12 | "anyone can query the home, where its client speaks the home's transport (§6, "How a home is queried")," |
+| DubWeb 2.5 | yes, **client conformance widened by a clause** | Identity, rule 29's paragraph, after the escape's sentence | "*Client conformance:* so it does for a rotation that carries an end (§4.7), a closure (rule 50) or a change of homes." |
 
-1. **A bake's field 0**: Envelopes' §2 ("Media type: the cMIP a bake names in its field 0, which answers task 5…; the code that plays them is a Module under it"), the bake's CDDL comment, Development's kind 3 ("A media type is the cMIP a bake names in its field 0 …; the code that plays its bytes is a Module under it"), and Development's D-line sentence, which no longer calls a media type a Module. **Stopped at one sentence**: kind 3 carries no field 2, and by rule 8 a cMIP counts only for the tasks its field 2 declares; saying that a kind-3 media type fills task 5 would decide what rule 8 answers of every bake. Not written; Development's §6 bullet now names it, marked "to check: the MOR lead's to say" (a flaw, below).
-2. **The anchoring**: the frame's §6, "An **anchoring** is named by its Module and that Module's parameters; the anchoring cMIP, which answers task 11, is the one that Module works under (Development, rule 9)"; with the task definition (item 8), "a field that names … a Module … is not a socket" and the anchoring sentence now agree. Envelopes' §5 and task 11's row say how the task is asked; Agreements' E6 ("it names the anchoring, by its Module and that Module's parameters") and §6.
-3. **The commitment sentence** (Envelopes, §5) is gone, with its mark and with the commitment in task 11's row (Accepts, Produces). The other way is not written as a rule.
-4. **The unit**: named by its specification's act id, in Money's §2, its CDDL, its reading line, M4 and §6 (mark cleared), Agreements' E5, its CDDL and A6, and Development's "A unit"; Development's §6 bullet on it removed (answered). As text only: the bytes of `amount` are listed for the codemeister and for Money's encoding.
-5. **How Agreements names a specification**: E5 (an act id, or a chapter's name, the stand-ins the codemeister's), E14's sort (a cMIP's act id), 5.2.6 ("A specification, named as Development names it": invalid where the act it names is held, opens and is no specification, Development, §2), case 2 ("held and no specification"); the pair's sentence says the stand-ins move "at the one re-signing".
-6. **The bare bake**: Envelopes, rule 23, "it lands where Money's routing gives the uploader's payments to land (Money, rule 3), unsplit"; Money, rule 2 said the same way.
-7. **An end naming another value**: confirmed, as written in Identity, §4.7 ("An end of any other value is **invalid**"; the rotation "counts by its own checks"). Nothing changed.
-8. **The task definition**: the frame's §6 now reads "**Task**: a question the core hands to a cMIP. Most are asked through a **socket**: a field of an act that names the cMIP that answers it. … Where a task is asked another way (tasks 1, 3, 6 and 11), its row says how." The cMIP line ("fills a task"), the paragraph after the table, Identity's §5 and its three rows, Envelopes' §5 and its two rows, Money's task 6 row, and Development's §5 ("so neither is a socket") follow. Task 11 is in the list beside the lead's 1, 3 and 6, by item 2: an anchoring is named by its Module, not by a field naming the cMIP (a question, below).
-9. As "His two", above.
-10. **Money's "three statements"**: "three payment acts" (three places; 3 → 0).
+### Section 4, the sentences least understood
 
-## From the fourteen
+Four rewritten, the rest listed: below, "The sentences least understood".
 
-Placed:
+### Section 5
 
-- "a transfer" in the row of the field now `bake_at`: gone (Agreements: 1 → 0).
-- Envelopes, rule 20: "An act that names a bake, or any other act, in `refs` is never a bake of its own: it pays nobody by itself." (was "A repost is a reference to a bake or a post"). Development, a relay program: "where an act that names, in `refs`, an act it holds is delivered" (was "a reply"). No "reply", "post" or "repost" remains used as if defined.
-- Envelopes, §4.7: "an identity is shared with a pointer to its home, in Identity's where-it-lives form, whose hints decide nothing (Identity, §3, "Where an identity lives")" (was "in a form that is a cMIP's"): one cites the other (a question, below).
-- Task 1's row says how it is asked (stage 3, item 8).
-- The frame's §2: "the genesis, which has no chain act before it, is signed by the signing key it declares (Identity, rule 1)".
-- The "§5" in Agreements: stage 2, item 5.
+| Item | Placed | Where | The sentence written |
+| --- | --- | --- | --- |
+| A media type is a cMIP of kind 0, field 2 declaring task 5; kind 3 not given again, never reused | yes | Development, §2 ("a cMIP (a media type among them)"), the CDDL comment of field 0 ("0 a cMIP, a media type among them … 3, 6 and 8 are not given, and never reused"), "Numbers never reused" ("kinds 3, 6 and 8"), the kinds table's row 3 ("not given | no | draft 12's media type; a media type is a cMIP, kind 0, whose field 2 declares task 5; the number is never reused"), the paragraph after it, "A media type" ("A media type is a cMIP, kind 0, whose field 2 declares task 5: …"; "Draft 12 gave it a kind of its own, 3, which is not given again, and never reused."); Envelopes, §2's **Media type**, read with it ("a cMIP, kind 0, whose field 2 declares task 5 (Development, §3)") | C2's mark at Development's §6 cleared: the bullet "Which tasks a media type of kind 3 declares" removed |
 
-**Listed and not touched**, for the adversarial review, each of which would move bytes or remove a field ("Trying to make MOR1 perfect will slow MOR down."): a home's log beside the operator's sequence; `objects` chains no part defines; 5.7.1's `previous` beside `prev`; the invoice's `to` beside the outside's key 6; the refund route beside the payer's own pointer.
+**Totals.** Section 1: 4 placed, 0 not placed. Section 2: 5 placed, 4 not placed (T6, T2, Part 2 item 1, the rest of Part 2). Section 3: 10 placed (DubWeb 2.1 as its line only), 3 not placed (DubLaw 5, DubLaw 6, DubWeb 2.1's proof). Section 4: 4 rewritten, 37 listed and not touched. Section 5: 1 placed. In all: 24 placed, 7 not placed, 37 listed.
 
-## The three clauses
+## His two
 
-The lead's reading of the vectors' questions (pull request 604), to check. As written:
+**The three costs, as written** ("It is fine."), each once, each marked "the MOR lead's wording; to check: Nobody, allegedly's to read":
 
-- **"Disputed" carries "as shown"** (5.12.10): "…is **disputed**, **as shown**: the answer rests on the acts held, the rotation and the act relied on." Agreements' §2 now lists 5.12.10 among the rules that give qualifiers. The codemeister's lean in pull request 604 was the opposite (none); the lead's is placed.
-- **Disowned words** (5.2.5): "words whose signer's rotation left them out or disowned them, on which another party's assent rests (it names the Terms in `terms`, and the Terms name the words in `body`), are **disputed**, both sides named, by 5.12.10's own terms." Until this pass they answered unchecked only (the vectors wrote that).
-- **A receipt rests on the pointer it paid** (5.12.10): "…in `terms`, `for` or `relies_on`, or, a receipt, in `paid` (Money, §3), …". Named where 5.12.10 reads 5.12.6's fields; 5.12.6's own sentence, which decides "relied on, set aside", is not widened (stopped there: widening it would change what that rule decides; a question, below).
-- **Two qualifiers in one answer** (Agreements, §2): "Where one answer would carry two qualifiers, a second answer is given beside the first, each with its own."
+1. Identity, §2, at **Owner**: "whoever holds both keys is the owner: an identity taken with both keys can be ended, rotated or linked only by whoever took it, and the core has no act by which the one robbed says so".
+2. Agreements, 5.8.1: "where the keepers the Terms name can no longer be reached, every answer that needs them is unchecked for good (5.8.3), a filling's standing (5.10.6) and the dissolution (5.5.3) with it; naming one keeper is naming that risk".
+3. Agreements, 5.5.2(e): "the default needs every known party's signature, so it can never be met once one of them can no longer sign".
 
-**Listed, not written**: two contradicting answers from one anchoring, which wait for Envelopes' task 11.
+No rule changed for them.
+
+**The payer** ("Agreed. It need a Mor identity tied to it"). **It changes an answer**: who decides a payment's purpose where the rail's proof does not bind it, and whose refund route counts.
+
+Before (Money, rule 11): "for the purpose, where field 13 does not hold it, the payer's receipt decides, and the payee's contrary receipt is **not valid**, naming this rule, and stays shown beside it;" with nothing saying who the payer is, so a stranger holding a public proof counted as the payer.
+
+After (Money, rule 11): "**The payer** is the MOR identity tied to the payment: the identity the invoice a receipt answers names in `to` (rule 8); a receipt the payer brings in is one that identity signs. In his words: "Agreed. It need a Mor identity tied to it"" and "for the purpose, where field 13 does not hold it, the payer's receipt decides, and the payee's contrary receipt is **not valid**, naming this rule, and stays shown beside it; where the invoice names none in `to`, no receipt decides the purpose: the purpose is **not shown**, naming this rule, and no refund route counts (rule 16); where two payers' receipts of one payment name different purposes, the same answer;", then, once: "*Stated cost:* a payment on a rail whose proof does not bind the purpose, to an invoice addressed to nobody, shows that money arrived, and not what it was for (the mark)."
+
+Every place "the payer" or "payer" stands in Money, read against the invoice's `to` (lines after the pass):
+
+- 1316 (§2, the rail Module: "on which the payer pays"): the role, unchanged.
+- §2's answers, **Not shown**: "and of a payment's purpose, where no receipt decides it (rule 11)", added (the line names the purpose, not the payer).
+- 1401 (the invoice's `to`): "the payer it is addressed to"; its "Read by" now "rules 8, 11, 16".
+- 1415 (the receipt's `refund route`: "counted only in a receipt the payer brings in"): true by rule 11; unchanged.
+- 1431 (header line M2: "only in a receipt the payer brings in"): the header's own text, not edited; true by rule 11.
+- 1455, 1457 (rule 3: "the bytes the payer sees", "a payer's client"): the role, unchanged.
+- 1469 (rule 5: "A payer whose rail the payee does not accept"): the role, unchanged.
+- 1483 (rule 8: "naming no payer, or name in `to` the payer it is addressed to"): the source of the tie; unchanged.
+- 1495 (rule 11: who brings a receipt in; **The payer**): the definition, added.
+- 1502 (rule 11, the purpose): as above.
+- 1506 (rule 11: "Where a payer holds a valid proof … the payer's receipt alone shows the money arrived"): unchanged; with no `to` there is no payer, and this sentence then says nothing (a question, below).
+- 1510 (rule 12: "nothing more of the payer"; now "The payer is read from the invoice's `to` (rule 11); any other link to the payer's MOR identity is the payer's to add, by an act of the payer's own; a payee adds none beyond that `to`.", was "A link to the payer's MOR identity is the payer's to add, by an act of the payer's own; a payee adds none.").
+- 1512 (rule 12's stated cost: "where it names no payer, it names nobody"): unchanged.
+- 1536 (rule 16): "A receipt the payer (rule 11) brings in MAY name a `refund route`"; "A refund route in any other receipt, the payee's among them, is shown, and counts for nothing." (was "in a receipt the payee brings in").
+- 1543, 1552 (rule 17, the payer's wallet; task 16's row, "the bytes the payer sees"): the role, unchanged.
+
+Agreements, task 18's row, where it reads met from a receipt: "…and a cMIP that waits for the invoice end states that cost; there, the payer is the identity the invoice names in `to` (Money, rule 11), and where Money answers the purpose not shown, met is not shown from that receipt." No other place in the MIR speaks of the payer but the header's list of what a template never carries (the frame, §7), untouched.
+
+## The two that change an answer
+
+1. **The payer**, above. A receipt to an invoice that names no `to`, on a rail whose proof does not bind the purpose, decides no purpose: **not shown**, and no refund route counts; two payers' receipts of one payment naming different purposes, the same. Placed as given and no further.
+2. **The silent body** (DubLaw 2). Task 18's row, Produces: "among them, in every case, the part about obligations, which a body's cMIP MUST give, "none" being an answer, and, for each obligation, met or not met, …". 5.5.3, read with it: "where it gives no part about obligations, which task 18 asks of every body's cMIP, "none" being an answer, a verifier answers **not shown** for the dissolution, with the reason that the body gives no such part;". A body whose cMIP answers "none" leaves no open obligation, so its agreement is shown dissolved once its ending condition is met; a cMIP that gives no such part keeps "not shown". One requirement on what a cMIP produces: MUST 70 → 71.
+
+## The sentences least understood
+
+Read from the four files' lists (DubLaw's ten, DubPay's eight, DubWeb's nine; the Fable window's file has no such list, its Part 2 being for Dubsar) and the two strangers' before them (C1's ten and its runners-up, in this file's history at 3d195b40; D1's ten, at e1791376).
+
+**Named by two readers, rewritten, sense unchanged:**
+
+1. The frame, §6 (DubLaw 1, DubWeb 1, C1's runner-up). Before: "that a record which decides status or money counts only alongside something the party who benefits cannot produce alone;". After: "that a record which decides someone's status or money counts only together with something that the party it benefits could not have produced alone;". What a "record" is, which readers also asked, is not answered: that would change the sense.
+2. Money, rule 16 (DubPay 6, C1's runner-up). Before: "A payment to the refund route a payer's receipt names meets rule 5's first two conditions as a payment to a rail of the payer's own naming; the third does not apply to it, and any bound on it is the payer's routing cMIP's (task 16)." After: "A payment to the refund route a payer's receipt names is read by rule 5 as if the payer had named that route as its own pointer entry: the first two conditions are met by that route, as the payer's own; the third, the routing, does not apply to it, and any bound on it is the payer's routing cMIP's (task 16)."
+3. Agreements, 5.5.5 (C1 9, D1 9, the same test in its earlier wording). Before: "Where they name none, knots alone order them (5.13): one attempt is shown after the other where it meets the ending condition only by counting signatures shown after the other's acts." After: "Where they name none, knots alone order them (5.13): one attempt, B, is shown after the other, A, where B meets the ending condition only when signatures shown after A's acts are counted, and does not meet it without them."
+4. Agreements, 5.9.1 (DubLaw 7, DubPay 8). Before: "A payment out is placed as a payment in: by a Statement made for the agreement, naming the payout's receipt in `settlement`, anchored." After: "A payment the agreement makes is placed in order the same way as one it receives: by an anchored Statement, made for the agreement, that names the payout's receipt in `settlement`." Which power that Statement needs, which both asked, is not answered (a question, below).
+
+**Named by two, already met before this pass, not touched:** the task's definition (C1 2, D1 3: rewritten by C2, item 8); the anchoring of a commitment (C1 7, D1 7: removed by C2, item 3). **Named by two as one passage, different sentences, not touched:** Identity, §4.5, "What stops a chain" (C1 6, the reason "evidence that cannot be checked"; D1 6, the order of reasons).
+
+**Listed, not touched (37):** DubLaw 2 (5.5.3, "the later of"), 3 (E24's two key 11s), 4 (task 20, "the acts its fields name"), 5 (5.8.3, "alone could hold"), 6 (5.1.1 and 5.6.3), 8 (task 18, task 20's answers), 9 (5.14.1), 10 (the frame, §5, **Disputed**); DubPay 1 (5.9.2), 2 (Money, rule 4), 3 (Money, rule 11, "made for it"), 4 (Money, rule 5's second condition), 5 (task 18, the ground), 7 (5.8.2, "held anywhere else"); DubWeb 2 (the frame, §6, "that party"), 3 (Identity, §4.6, "following"), 4 (Identity, rule 17), 5 (Identity, "Which value counts", 2), 6 (Envelopes, rule 23: met by section 3's item), 7 (the frame, §3, "acts on"), 8 (the frame, §7, field 0), 9 (Development, rule 10); C1 1 (met by C2), 3 (the frame, §7, Matching), 4 (Identity, §3, an entry's chain), 5 (home receipt check 4, "alone"), 6 (above), 8 (5.2.6: met by C2, item 5), 10 (5.10.6, "toward the holder"), and its remark on "§5" (met by C2, item 5); D1 1 ("taken"), 2 (the direction rule), 4 ("universal on the protocol"), 5 (home receipt check 5), 6 (above), 8 (the custody cMIP), 10 ("It is not shown as after them": no longer in the text).
 
 ## What was removed
 
-| What | Where | His line |
-|---|---|---|
-| The commitment sentence, its mark, and the commitment in task 11's row | Envelopes, §5 | "It’s not a tutorial on how to use Mor. It’s really only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it" |
-| "a transfer" | Agreements, `bake_at` | "please, use my language, it was precise for a reason, to avoid falling in traps..." |
-| "A repost is a reference to a bake or a post"; "a reply" | Envelopes, rule 20; Development, a relay program | the same |
-| "in a form that is a cMIP's" | Envelopes, §4.7 | the same |
-| The §6 bullet "Which name an amount gives its unit" | Development, §6 | none of his: answered (the lead's item 4) |
-| The unit's mark and the "two different acts" sentences | Money, §6; Development, "A unit" | the same |
-| The §6 bullet on the three words for a bake's field 0, replaced by the kind-3 question | Development, §6 | the same (item 1) |
-| "judge(d/s)", 39 uses | every chapter | "I don’t like judge, let’s keep that for humans." |
-| "three statements" | Money | none of his: the lead's item 10 |
+| What | Where | Why |
+| --- | --- | --- |
+| The bullet "Which tasks a media type of kind 3 declares", with its mark | Development, §6 | answered: section 5 |
+| "3 a media type" in field 0's CDDL comment; "media type | yes | MAY carry 4" in the kinds table; "a media type" in §2's list of kinds; "(kind 3)" in the media type's heading; "Draft 12 gives it a kind of its own, kept here (§6)." | Development | section 5: kind 3 not given again |
+| "(a payment naming the bake, Money)"; "What a payment names decides: one naming the bake is a bare bake's, whatever agreement also sells that bake;" | Envelopes, rule 23 | DubPay 3, DubWeb: said through Money's fields |
+| "not given", four times, of how a cMIP names a part | Agreements, task 18 and §6; Development, §5 and §6 | DubLaw 1, DubPay part 1 |
+| "next to the identity it names" | Identity, rule 14 | DubWeb 2.3 |
+
+## For Dubsar
+
+Not placed, by the note: the Fable window's T6 (Text acts and private deliveries carry no header), T2 (a relay's answer cut short), Part 2, item 1 (the redundant assent that forks), and every other item of its Part 2; DubLaw's cases 5 (a pair power for Money's types) and 6 (one keeper's identifier is its operator): nothing in the core.
 
 ## For the codemeister
 
-- The one re-signing: `amount`'s unit is now the unit's specification's act id (Money and Agreements); the vectors' unit stand-ins are Text act ids. E5's and 5.2.6's stand-ins (spec hashes of draft 12's form) move to act ids or chapter names.
-- `null`: written now as E7 had it; the vectors already write it, nothing moves.
-- `bake`, `bake_at`: names only; keys 11 and 12 unchanged.
-
-## For Money's encoding
-
-- The unit is named by its specification's act id: `amount`'s bytes follow at the encoding.
-- "Three payment acts": the encoding's keys and types for them are still the encoding's (Money, §6).
-
-## For the header's pass
-
-- A5's name is now `bake`; the header's own text was not edited.
-- D4 (C1: removed from the MIR, for the header's own text) and M1's refund line, as C1 listed them.
-- The media type is now a cMIP: Development's D1 still lists "Envelopes, tasks 5 and 11" among sockets, and the sentence after D5 still shows a media type by V1 alone, with no D group. Task 11 is no socket now. Not touched: which lines a bake carries is the header's.
+- **DubWeb 2.1**: the shorter proof that an act lies within a kept ancestry (the running summary's peaks and a path), not written; Identity, §6's line now says it is to be written before the freeze, and why, marked "to check: the codemeister's to write, in a session of its own".
+- **Kind 3**: no longer given, never reused; a media type is a kind-0 cMIP whose field 2 holds 5. A vector or a decoder that writes kind 3 moves with it.
+- Rule 14's wording ("as a link, wherever they show it") and task 18's requirement (the obligations part, "none" an answer) are what a vector of a body cMIP or a client would now test.
 
 ## For the adversarial review
 
-The five listed and not touched, above, with his line: "Trying to make MOR1 perfect will slow MOR down."
+C2's five, carried, untouched, each of which would move bytes or remove a field ("Trying to make MOR1 perfect will slow MOR down."): a home's log beside the operator's sequence; `objects` chains no part defines; 5.7.1's `previous` beside `prev`; the invoice's `to` beside the outside's key 6 (now also the payer's tie); the refund route beside the payer's own pointer.
 
 ## The marks remaining
 
-By script: 18 hits on 17 lines; 4 are not marks (the head's description of the marks, line 3, twice; "waits on" as a verb, line 39; "to check" as a verb, lines 466 and 1966). The marks, 14 on 14 lines:
+By script, after the pass, 21 marks (14 before):
 
-- Nobody, allegedly's to read (the lead's wording): the frame, §6 (80); Text, rule 6 (919); Envelopes, the anchoring Module (1283); Money, M1's comparison (1430), M4 (1433), the trust column (1545); Agreements, `for` is one field (1773), 5.6.4 (1871), 5.8.5 (1884), 5.12.10 (1908, his reading of the lead's wording).
-- The codemeister's to confirm (the scribe's numbers): the bake's field 9 (1292); fields 14 to 16 and kinds 9 and 10 (2169); C5's word `implements` (2174).
-- New, the MOR lead's to say: which tasks a media type of kind 3 declares (2173).
+- **Nobody, allegedly's to read** (the lead's wording), 17: old, 10: the frame, §6 (line 80); Text, rule 6 (919); Envelopes, the anchoring Module (1283); Money, M1's comparison (1430), M4 (1433), the trust column (1547); Agreements, `for` is one field (1775), 5.6.4 (1873), 5.8.5's three things (1886), 5.12.10 (1910, his reading of the lead's wording). New, 7, the stated costs: Identity, Owner (189), rule 52 (755); Money, rule 4 (1461), rule 11 (1508); Agreements, 5.5.2(e) (1860), 5.8.1 (1882), 5.8.5 (1886).
+- **The codemeister's**, 4: old, 3: the bake's field 9 (1292); fields 14 to 16 and kinds 9 and 10 (2171); C5's word `implements` (2175). New, 1: Identity, §6, the shorter proof (821).
+- **The MOR lead's to say**, 0: the kind-3 mark (C2's) cleared.
 
-Cleared: the commitment sentence's (Envelopes) and the unit's (Money, §6).
+Not marks, as C2 counted: the head's description of the marks (line 3), "waits on" (39), "to check" as a verb (466, 651, 1968).
 
 ## Flaws found
 
-- **A media type's kind against rule 8.** A media type is now the cMIP of task 5, and Development's kind 3 carries no field 2, by which a cMIP declares its tasks; by rule 8 a cMIP counts only for the tasks it declares, so a bake naming a kind-3 media type would be invalid. Stopped; marked in Development's §6.
-- **The header's D1 against the definition.** D1 lists task 11 as a socket, and the bake's field 0 now names a cMIP that D1 would give a D group beside V1. For the header's pass.
+- **A receipt with no payer** (Money, rule 11). The stated cost says a payment to an invoice addressed to nobody "shows that money arrived"; rule 11's sentence "Where a payer holds a valid proof and the payee has brought in no receipt, the payer's receipt alone shows the money arrived" gives that showing to the payer's receipt, and with no `to` there is no payer. What shows it then is the rail Module's answer on the proof (rule 9: "The answer states the amount the payment moved … and the entry it reached"). Not edited; a question, below.
+- **Who brings a receipt in** (Money, rule 11, first sentence): "the payee that received, or the payer that paid"; rule 12's stated cost has anyone holding a push rail's proof bring one in. With the payer now an identity named in `to`, a third signer, neither, is plain. Not edited: it was so before, and the stated cost says it.
 
 ## What needs a choice
 
 For the MOR lead, one batch, each with a lean and the principle line it rests on:
 
-1. **A media type of kind 3 and rule 8.** Lean: a media type is a cMIP, kind 0, its field 2 holding 5; kind 3 is then not given again, at the encoding's pass. Principle: "Are you creating rules for exceptions that are covered by logic?"
-2. **Task 11 beside tasks 1, 3 and 6.** Your item 8 lists 1, 3 and 6 as asked another way; item 2 names an anchoring by its Module, so task 11 is asked through the Module's field 5, as task 6 is. Placed with 11 in the list. Lean: keep. Principle: "It”s often my reply “use the core differently then."
-3. **`paid` and 5.12.6.** Placed where 5.12.10 reads 5.12.6's fields; 5.12.6's own sentence ("relied on, set aside") not widened. Lean: leave 5.12.6 as it is. Principle: "Are you creating rules for exceptions that are covered by logic?"
-4. **The where-it-lives form** (Envelopes, §4.7) now replaces "a form that is a cMIP's". Lean: keep. Principle: "It”s often my reply “use the core differently then."
-5. **A chapter's name in a pair** (5.2.6): its clauses speak of an act named; a chapter's name names none, and nothing more is written. Lean: nothing more. Principle: "Agreed. Whatever the verifier can do alone is always best."
-6. **The header's D1 and the bake** (for the header's pass). Lean: V1 alone for a bake's media type; D1's list loses task 11. Principle: "It’s “I need to know this to decide” so “what is needed in order to decide must have the human translation of the bytes”"
+1. **"Two receipts of one payment name different purposes."** Written "two payers' receipts": read bare, it would make every disagreement between the payer's receipt and the payee's "not shown", against the same bullet's "the payer's receipt decides". Lean: keep "two payers' receipts". Principle: "Are you creating rules for exceptions that are covered by logic?"
+2. **The refund route with no `to`.** With the payer the identity in `to`, a receipt to an invoice naming none has no payer, so no refund route counts whatever field 13 holds; your note names the case beside a proof that binds no purpose. Nothing more was written; rule 16's last sentence now reads "any other receipt, the payee's among them". Lean: keep. Principle: "Agreed. Whatever the verifier can do alone is always best."
+3. **A receipt with no payer shows money arrived by rule 9** (the flaw above). Lean: nothing written; rule 9 already says it. Principle: "Are you creating rules for exceptions that are covered by logic?"
+4. **Rule 23 without "whatever agreement also sells that bake".** Money landing on the uploader's own pointer that answers an invoice serving an agreement is no longer the uploader's by this rule. No computed answer changes, since no field named a bake. Lean: keep, as given. Principle: "It”s often my reply “use the core differently then."
+5. **"Anchored at" as a verb.** Your item reads 'a verifier answers "anchored at", never "made after"'; written "a verifier can show that an act was anchored at a point, never that it was made after one", so that §5's closed list gains no word. Lean: keep. Principle: "please, use my language, it was precise for a reason, to avoid falling in traps..."
+6. **5.9.1's power** (DubLaw 7, DubPay 8: which power the payout's Statement needs; one Statement per payout). Rewritten plainly, the question not answered. Lean: nothing in the core: 5.6 and task 20 answer it as for any Statement made for the agreement, and `settlement` holding one receipt says one per payout. Principle: "Are you creating rules for exceptions that are covered by logic?"
+7. **Where the one-keeper cost stands.** Your note says "at `keeper` and 5.8"; said once, at 5.8.1, not in §2's definition or §3's row. Lean: keep. Principle: "It’s not a tutorial on how to use Mor. It’s really only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it" (his line on commentary, in the ledger).
 
-**His alone, set apart, no lean:** none new. The lead's wordings marked "Nobody, allegedly's to read" remain, as listed under "The marks remaining".
+**His alone, set apart, no lean:** none new. The seven new stated costs are his to read, as listed under "The marks remaining".
 
 ## The check
 
-By script (in the scribe's scratch, not the repository), on `MIR.md` after the pass against the file at 3d195b40:
+By script (in the scribe's scratch, not the repository), on `MIR.md` after the pass against the file at 6068b32a:
 
-- `envelope` as a field name or in `envelope_at`: 13 → 0. "envelope" as a word: 13 → 4, each the layer's sense or the packet, listed above. Pass.
-- "judge", "judged", "judges": 39 → 0; no use of a person existed. Pass.
-- "three statements": 3 → 0. Pass. "a transfer" in Agreements: 1 → 0. Pass.
-- `null` at the socket's format: 1 (the socket's bullet). Pass. (`null` in the whole file: 3 → 4; the other three are Identity's encoding.)
-- References inside Agreements' part: every bare § names one of its sections 1 to 6; every 5.n.m and 5.n names a rule or group of §4, but the numbers the head lists as draft 26's, not given here (5.5.6, 5.6.2, 5.10.4, 5.10.5, 5.11, 5.12.8). Pass.
-- Every "§5" inside Agreements: the part's own three read `§5, "The tasks handed to cMIPs"`, and the head's "§5 is the tasks, never a rule"; the rest are other chapters' ("the frame, §5", "Money, §5", "Envelopes, §5", "Development, §3 and §5"). Pass.
-- Citations across chapters ("Chapter, rule n", "Chapter, §n", "Chapter, task n", "Agreements, 5.n.m"), by this session's script: 595 before, 611 after, all resolving to a rule, a rule named as not written, a numbered rule of Agreements, a section heading or a task row of the chapter named. Pass. (C1's script counted differently: 611 on the file before.)
-- The forbidden words of C1: clock, time, MICS, MIP, collective, succession, xtype, void, "disputed by": 0 each. Pass.
-- Every answer word is in the frame's §5: the words added ("disputed", "as shown") are the frame's. Pass.
-- His quotations: 9 in `MIR.md`, each word for word in the ledger at 91224ca9, typos kept; none added. Pass.
-- No word defined twice: "Task" and "socket" are defined once, in the frame's §6, as they were; "Media type" once, in Envelopes, §2. Pass.
-- The seven chapters' cuts are canonical by `text::check`: all seven, and the whole text. Pass.
-- Rules: every rule (Identity 49, Text 14, Envelopes 27, Money 17, Development 22), numbered rule of Agreements (49), numbered table row (tasks, types and kinds: 56 in all) and header line (25) present before is present after; none added. Pass.
-- MUST 70 → 70, MUST NOT 37 → 37 (107 → 107, C1's count), SHOULD 22 → 22, MAY 63 → 63. The three clauses add none. Pass.
-- Nothing forbidden: no key, signing word, address, onion address, port, access detail, personal name or nickname; the four dotted numbers are RFC 9162's section numbers; no line ends in a space. Pass.
+- Every new stated cost carries the mark "the MOR lead's wording; to check: Nobody, allegedly's to read": 7 new stated costs (14 in all, 7 before), 7 marked. The mark's exact string: 2 → 9. Pass.
+- "The payer" in Money read against the invoice's `to`: every place listed above. Pass.
+- The forbidden words: clock, time, MICS, MIP, collective, succession, xtype, void, "disputed by", "judge" (of anything), `envelope` as a field, `envelope_at`: 0 each, before and after. Pass.
+- Every answer word is in the frame's §5: the words used by this pass's sentences (not shown, unchecked, valid, not valid) are the frame's; "anchored at" is not used as an answer (question 5). Pass.
+- His quotations: the two added ("That’s all that MOR1 sees, plus a pointer to the other protocol."; "Agreed. It need a Mor identity tied to it", the typo kept) and every earlier one introduced "In his words" or "In the words of Nobody, allegedly" are word for word in the ledger at 7f286294. Pass.
+- No word defined twice: **The payer** is defined once (Money, rule 11); the bold words defined in more than one list (the answers each part lists, "Length bounds" in two §6s) are the same before and after. Pass.
+- Citations across chapters ("Chapter, rule n", "Chapter, §n", "Chapter, task n", "Agreements, 5.n.m"), by this session's script: 551 before, 556 after, all resolving to a rule, a rule named as not written, a numbered rule of Agreements or one named as not given, a section heading or a task row of the chapter named. Pass. (C2's script counted differently: 611 on the file before.) The citations inside a chapter that this pass added (Identity: rules 14, 18, 50, §4.7, §4.11 "Re-homed without audit", §6 "How a home is queried"; Money: rules 3, 5, 8, 11, 16, §3; Agreements: 5.5.3, 5.8.3, 5.8.4, 5.10.6; Development, §3, field 14) each name what is there. Pass.
+- The seven chapters' cuts are canonical by `text::check` after the edits: all seven, and the whole text. Pass.
+- Rules: every rule (Identity 49, Text 14, Envelopes 27, Money 17, Development 22), numbered rule of Agreements (49), numbered table row (tasks, types and kinds: 58 by this script, kind 3's row kept, its text changed) and header line (25) present before is present after; none added. Pass.
+- MUST 70 → 71: task 18's requirement (DubLaw 2). MUST NOT 37 → 37: rule 14's MUST NOT reworded (DubWeb 2.3), not added. SHOULD 22 → 22: rule 52 still a SHOULD; rule 32's clause adds none (its one SHOULD now covers the chain acts). MAY 63 → 62: kind 3's row, "MAY carry 4", gone with the kind (section 5). The two client-conformance clauses (rule 32; the end, a closure or a change of homes at rule 29) add no MUST, SHOULD or MAY. Pass.
+- Nothing forbidden: no key, signing word, address, onion address, port, access detail, personal name or nickname; no line ends in a space. Pass.
 - Only `docs/mir/` touched (`MIR.md` and this report). Pass.
 
 ## The counts
 
-The whole MIR: 332,820 bytes, 2,178 lines, 60,113 words (`wc`) before; 334,576 bytes, 2,177 lines, 60,402 words after.
+The whole MIR: 334,576 bytes, 2,177 lines, 60,402 words (`wc`) before; 339,103 bytes, 2,178 lines, 61,207 words after.
 
 | Chapter | Bytes before | Bytes after |
-|---|---|---|
-| The frame | 32,749 | 33,421 |
-| Identity | 75,096 | 75,408 |
-| Text | 14,222 | 14,223 |
-| Envelopes | 43,875 | 43,886 |
-| Money | 36,054 | 35,954 |
-| Agreements | 91,911 | 93,265 |
-| Development | 38,900 | 38,406 |
+| --- | --- | --- |
+| The frame | 33,421 | 33,448 |
+| Identity | 75,408 | 76,831 |
+| Text | 14,223 | 14,223 |
+| Envelopes | 43,886 | 43,980 |
+| Money | 35,954 | 37,136 |
+| Agreements | 93,265 | 94,839 |
+| Development | 38,406 | 38,633 |
 
 ## The hashes
 
-Computed last, after every other edit of `MIR.md`, by a scratch crate calling `Spec::mir_file_hash`, which gives C1's `90db4218…958e` on the file at 3d195b40:
+Computed last, after every other edit of `MIR.md`, by a scratch crate calling `Spec::mir_file_hash`, which gives C2's `9ac53033…fd0e` on the file at 6068b32a:
 
-- Tagged, by `Spec::mir_file_hash`: `9ac530333c01ee76641c4928fe8e63d1c62833400ce0bc57462961e42062fd0e` (before: `90db421897a3bd6126f1458ab2cb061911d3c3cba81bd14e3a209937b806958e`).
-- Plain sha256 of `docs/mir/MIR.md`: `bb1140be383e3c56ca54bc0e487c1318ff80049338c4ac7afd84df176e0d38f9` (before: `41fd061cdd5200e607b1c444044528208385f2c20078c356901e1992072e7d0d`).
+- Tagged, by `Spec::mir_file_hash`: `3c15953cb3d9395947d2f585f1c99941fda7c0bd0817d0cdad8e2e34cee1ccc7` (before: `9ac530333c01ee76641c4928fe8e63d1c62833400ce0bc57462961e42062fd0e`).
+- Plain sha256 of `docs/mir/MIR.md`: `c578914cc787e147e4aef60c2a02450ae679551c200484c892e1293c69c73d34` (before: `bb1140be383e3c56ca54bc0e487c1318ff80049338c4ac7afd84df176e0d38f9`).
