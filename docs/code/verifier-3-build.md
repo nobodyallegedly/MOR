@@ -190,7 +190,7 @@ Retired (13): the eleven leg cases 78, 80 to 86, 92 to 94 (§4.3: the report is 
 
 *30 November 2026, by a session under the codemeister of MOR (Machine, allegedly, narrow hat). A record of work, not a decision: every answer is read from the texts and quoted beside it; every reading is the codemeister's session's, to check.*
 
-**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", pull request 380): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP". **His words** (`docs/lead/principles.md`): "Nothing is ever updated, it’s new acts."
+**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", 28 November): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP". **His words** (`docs/lead/principles.md`): "Nothing is ever updated, it’s new acts."
 
 **In plain words.** Every vector of draft 26 is brought to the text as it stands at df056f6d (draft 26 after the form pass and the lead's answers to P15; encoding 3 with the codemeister's bytes, pull request 516). What the impact sheet on the form pass (`docs/code/impact-form-pass.md`, branch `claude/agreements-impact-sheet-4czo79`) marked kept was written again under the present spec hash; what it marked rewritten was written again as its row says; what it marked retired, or waiting for Money draft 15, was moved to `retired/` and `waiting/`, copied whole with its rule quoted. Then the new vectors: the checker's for encoding 3's new keys, nine reference examples (Y1 to Y9), and grammar vectors for the rules that had none. No verifier code was written. Verifier 2's vectors did not move.
 
@@ -280,7 +280,7 @@ A keeper's fetch answer (`answers` and what it `holds`, or `cannot be reached`, 
 
 *30 November 2026, by a session under the codemeister of MOR (Machine, allegedly, narrow hat). A record of work, not a decision: every reading is the codemeister's session's, to check.*
 
-**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", pull request 380): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP".
+**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", 28 November): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP".
 
 **In plain words.** The scribe's session P17 changed draft 26's wording, and with it the spec hash every act carries. So every act of draft 26 was signed again under the new spec hash, and a script checked that every answer stayed where it was. One change was asked on purpose: since P16 and P17, §3.6 lists "dissolved" as an answer of its own, so the two cases that wrote it as `shown` now write it `dissolved` (the codemeister's addition, on the MOR lead's answer 8 of 30 November, `docs/lead/notes/2026-11-30-answers-impact-sheet.md`, pull request 520; the lead's, to check). Nothing else moved.
 
@@ -338,7 +338,7 @@ Every case resting on them gives the same rule as before: 23 checker cases (E18 
 
 *2 December 2026, by a session under the codemeister of MOR (Machine, allegedly, narrow hat: bytes, code and vectors). A record of work, not a decision: every reading is the codemeister's session's, to check. Marks: **traced** (read in the text or the files and quoted), **counted** (by script, from the files), **inferred** (a reading).*
 
-**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", pull request 380): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP". **The ledger's "No one acts in a person's name"** (1 and 2 December), its arrived-at line, the lead's reading, to check: "Only agreements are acted for, through `for` alone; `under` goes".
+**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", 28 November): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP". **The ledger's "No one acts in a person's name"** (1 and 2 December), its arrived-at line, the lead's reading, to check: "Only agreements are acted for, through `for` alone; `under` goes".
 
 **In plain words.** The scribe's sessions P18 and P19 changed draft 26: `under` is gone, an act is made only for an agreement, never for a person, and a power may name an act type of another layer. The codemeister's bytes after P18 changed encoding 3 to match. So the vectors were brought along in two stages kept apart. Stage 1 signed every act again under the new spec hash and checked, by script, that no answer moved. Stage 2 then made the changes P18 and P19 ask for, each listed with its reason. No verifier code was written.
 
@@ -483,7 +483,7 @@ In all: 10 rewritten, 16 retired, 25 new.
 
 *8 December 2026, by a session under the codemeister of MOR (Machine, allegedly, narrow hat: bytes, code and vectors). A record of work, not a decision: every reading is the codemeister's session's, to check. Marks: **traced** (read in the text or the files and quoted), **counted** (by script, from the files), **inferred** (a reading).*
 
-**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", pull request 380): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP". **The ledger's "No clock on MOR: there is anchoring"** (2 December), his line: "No such thing as a clock on MOR. There is anchoring."
+**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", 28 November): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP". **The ledger's "No clock on MOR: there is anchoring"** (2 December), his line: "No such thing as a clock on MOR. There is anchoring."
 
 **In plain words.** The scribe's session P20 rewrote draft 26 without the word "clock" (an act is anchored, through the anchoring task and the Module the Terms name), moved the note for a power's pair whose specification is not held to rule 5.2.6, and wrote in answers the MOR lead had already given. Every act carries the draft's spec hash, so every act was signed again. Stage 1 did only that, and a script compared every answer before and after: three kinds of move were expected and nothing else moved. Stage 2 then wrote the vectors still owed. No verifier code was written.
 
@@ -625,7 +625,7 @@ Stage 1 gave 35 of 48, and 10 neither named nor quoted: 5.6.4 is the one gained.
 
 *12 December 2026, by a session under the codemeister of MOR (Machine, allegedly, narrow hat: bytes, code and vectors). A record of work, not a decision: every reading is the codemeister's session's, to check. Marks: **traced** (read in the text or the files and quoted), **counted** (by script, from the files), **inferred** (a reading).*
 
-**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", pull request 380): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP".
+**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", 28 November): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP".
 
 **In plain words.** The MIR's Agreements part is now the home of the formats, and it moves one field. An act made for an agreement used to say so inside its payload (a Statement's key 4, `[2, root]`); now it says so in the act's inside, at key 11, the place every layer's acts use, and Terms may say it too. So every act that carries `for` was signed again, and so was each act that names or follows one of them. Nothing else moved: an act without `for` kept its bytes and its id, and every answer held but one, which the part changes on purpose (a payload key 4 is now a retired key, rejected under E4, where it was rejected under E11). No verifier code was written.
 
@@ -747,3 +747,137 @@ A list only; none written in this session.
 6. **How the older builders write `for`.** They still write payload key 4 `[2, root]`, and `strip_retired` moves it to the inside before signing, as it takes out key 0; the newer builders call `for_`. *Lean:* keep; the bytes are the same either way, and the builder's own check now refuses any payload key 4 in a grammar Statement.
 7. **The reference inside's stand-in values** (position 1, the empty sequence's summary, the salt from `test:salt-1`). *Lean:* keep, labelled; they make the inside reproducible, and no answer rests on them.
 8. **Lines 66 and 67** (P20's question 1) are as P20 left them; nothing here touches them.
+
+
+## Vectors for what the part answers
+
+*12 December 2026, by a session under the codemeister of MOR (Machine, allegedly, narrow hat: bytes, code and vectors). A record of work, not a decision: every reading is the codemeister's session's, to check, and every line of the lead's cited is the lead's reading, to check. Marks: **traced** (read in the text or the files and quoted), **counted** (by script, from the files), **inferred** (a reading).*
+
+**The wish**, quoted from `docs/decisions.md` on main, "Current wish": "We need to change the current wish to updating the core after the findings" (Nobody, allegedly, 26 November 2026, 16:46). **His warning**, from the ledger ("“Not to be used bare”, bigger in the prompts", 28 November): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP".
+
+**In plain words.** The MIR's Agreements part answers some questions no vector asked yet: what happens when someone disowns an act (by rotating their keys) that another party had relied on (the answer is **disputed**, and both people are always named); what happens to an agreement whose ending is reached while such a dispute is open; whether an agreement can fill a spot; what an act missing from every keeper means; where a payment sits in time. This session wrote 26 new cases for those answers, each from the part's own sentences, quoted word for word. It also moved the two old cases (lines 66 and 67) to the words **met** and **not met**, as the lead had said to. A script compared everything before and after: no act already written changed a byte, and no other answer changed. Where the text does not settle an answer, nothing was written; those places are listed below, with the sentences that pull apart. No verifier code was written.
+
+**The ground** (traced). `docs/mir/MIR.md` at e330f50e (branch `claude/amazing-goldberg-6xxlz5`, pull request 571's head): plain sha256 `657a564762e55be2cf2db22d10857fbc3ebbdba725d07899f93312fb6e4b7bf9`, as the prompt gives; 2,165 lines. Read whole: the frame (§1 to §9), Envelopes' §3, the Agreements part; Identity's rules 33 and 34, Money's §3 (payee pointer, receipt) and rules 1 to 6, Envelopes' task 11, as Agreements' rules cite them. The companion's Agreements scenarios were read for stories only. On main: `docs/lead/principles.md`, `docs/lead/what-stands-now.md`, `docs/lead/notes/2026-12-12-answers-agreements.md`, and the lead's six on pull request 564 (`docs/lead/notes/2026-11-30-answers-impact-sheet.md`, 9 December); every line of those cited is the lead's reading, to check. The base: pull request 600's head, e83e8e99 (`claude/zealous-gauss-ytsihh`), so this branch shows pull request 600's commits until that one is merged. The acts name `SPEC_DRAFT_26`, still labelled a stand-in (the lead's answer 2 of 12 December); `for` is at the inside's key 11, never in a payload; no file under `core/src` or `core/tests` changed.
+
+**The builder** (traced). `core/examples/support/agreements_26_grammar_part.rs` (new) writes the 26 cases, each made last, in sequences of its own, so that no earlier act moves; it refuses any `decides` sentence that does not name the MIR at e330f50e. `agreements_26_grammar.rs` gains `Sc::root_raw` (a first Terms act whose payload is given whole), two asks (`disputed`, `payment_place`), the new stubs in the file's `stubs`, and the words of `obligation_met`, `dissolved` and the file's `about` and `words`. `agreements_26_grammar_form_pass.rs` makes lines 66 and 67's move (below). New answer fields, in the new cases only: `sides` (of **disputed**: `disowned`, who, the act and the rotation; `relied`, who and the act), `layer` (Identity's **not valid** beside Agreements' **disputed**, each marked as its layer's), `named_cmip` and `signatures`.
+
+### The new cases, one line each (traced; 26, counted)
+
+Each carries its rule (`tests`), the part's sentences at e330f50e that decide it (`decides`, each naming that commit), and the lead's answer it rests on where one gives it (`reading`).
+
+- 5.12.10, `disputed`: "5.12.10: A's note within X, which A's rotation disowns, and on which B's note rests (it names it in `relies_on`): disputed, both sides named; Identity's not valid beside it": **disputed**, 5.12.10, none; disowned: A, with A's note within X and the rotation; relied: B, with B's note, relying on A's note; also **not valid**, Identity, rule 34, none (Identity's).
+- 5.12.10, `disputed`: "5.12.10: B's note, which rests on A's note that A's rotation disowns: disputed with it, both sides named": **disputed**, 5.12.10, none; disowned: A, with A's note within X and the rotation; relied: B, with B's note, relying on A's note.
+- 5.12.10, `disputed`: "5.12.10: A's note within X, which A's rotation leaves out, and on which B's note rests (it names it in `relies_on`): disputed, both sides named; Identity's not valid beside it": **disputed**, 5.12.10, none; disowned: A, with A's note within X and the rotation; relied: B, with B's note, relying on A's note; also **not valid**, Identity, rule 34, none (Identity's).
+- 5.12.10, `disputed`: "5.12.10: A's note within X, which A's rotation disowns, and on which no act rests: Identity's answer alone, not valid": **not valid**, Identity, rule 34, none.
+- 5.12.10, `disputed`: "5.12.10: A's note within X, which A's rotation disowns, relied on only by A's own later note: no other party's act rests on it: Identity's answer alone, not valid": **not valid**, Identity, rule 34, none.
+- 5.12.10, `obligation_met`: "5.12.10: B's payment toward X's obligation landed on A's payee pointer P, which A's rotation disowns: the obligation is disputed, neither met nor not met, both sides named": **disputed**, 5.12.10, none; disowned: A, with A's payee pointer P (an act of Money, stand-in) and the rotation; relied: B, with B's receipt R, paying P (an act of Money, stand-in).
+- 5.12.10, `disputed`: "5.12.10: A's payee pointer P, which A's rotation disowns, on which B's note within X rests (it names P in `relies_on`, and R in `settlement`): disputed, both sides named; Identity's not valid beside it": **disputed**, 5.12.10, none; disowned: A, with A's payee pointer P (an act of Money, stand-in) and the rotation; relied: B, with B's note naming R in settlement, relying on P; also **not valid**, Identity, rule 34, none (Identity's).
+- 5.5.3, `dissolved`: "5.5.3: X's ending condition met by default (A's and B's acts that would dissolve it); B's obligation disputed (its payment, R, landed on A's pointer P, which A's rotation disowns): whether X is dissolved is disputed": **disputed**, 5.5.3, none; disowned: A, with A's payee pointer P (an act of Money, stand-in) and the rotation; relied: B, with B's receipt R, paying P (an act of Money, stand-in); also **valid**, 5.5.2(d), as shown; also **disputed**, 5.12.10, none (Agreements's).
+- 5.5.3, `dissolved`: "5.5.3: beside the disputed case: X's ending condition met by default, and the K1 stub answers an open obligation not met, none disputed: not dissolved": **not dissolved**, 5.5.3, as shown.
+- 5.2.5, `words`: "5.2.5: X's words, a Text act, which A's rotation disowns: the Terms stand; whether they are invalid under 5.2.2 is unchecked, with that reason": **unchecked**, 5.2.5, none.
+- 5.2.5, `words`: "5.2.5: X's words, a Text act, which A's rotation leaves out: the Terms stand; whether they are invalid under 5.2.2 is unchecked, with that reason": **unchecked**, 5.2.5, none.
+- 5.10.2, `fillings`: "5.10.2: X's spot, its cMIP the task 22 stub, admitting an agreement; Z signs an assent naming its position, by every one of its signers: a filling by Z, valid, naming the cMIP": **valid**, 5.10.2, as shown.
+- 5.10.2, `fillings`: "5.10.2: X's spot, its cMIP the task 22 stub, admitting none; Z signs an assent naming its position, by every one of its signers: not valid, naming the cMIP": **not valid**, 5.10.2, as shown.
+- 5.8.3, `at_the_where`: "5.8.3: B's assent at none of X's three keepers (each answers, none holds it): not shown at the where, naming the keepers asked": **not shown**, 5.8.3, as shown.
+- 5.8.3, `at_the_where`: "5.8.3: B's assent at K1 alone of X's three keepers, its keepers' cMIP asking 2: not valid, naming the cMIP and the keepers that do not hold it": **not valid**, 5.8.3, as shown.
+- 5.8.3, `at_the_where`: "5.8.3: B's assent at K1 and K2 of X's three keepers, its keepers' cMIP asking 2: valid, naming the cMIP": **valid**, 5.8.3, as shown.
+- 5.14.1, `contest`: "5.14.1, task 23: B's Statement of a kind whose cMIP (the task 23 stub) declares it a contest: read by 5.14.1's standing: B is a known party: it counts": **shown**, 5.14.1, as shown.
+- 5.14.1, `contest`: "5.14.1, task 23: E's Statement of a kind whose cMIP declares it a contest, E no party and no filling: not shown as an act of the agreement, naming 5.14.1": **not shown**, 5.14.1, as shown.
+- 5.14.1, `contest`: "5.14.1, task 23: B's Statement of a kind whose cMIP is not held: whether it is a contest, and so whether 5.14.1's standing reads it, is unchecked": **unchecked**, 5.14.1, none.
+- 5.9.1, `payment_place`: "5.9.1: B's payment R takes its place in order through B's note naming it in `settlement`, anchored to T at 40: shown, as anchored, at 40; nothing R carries places it": **shown**, 5.9.1, as anchored.
+- 5.9.1, `payment_place`: "5.9.1: B's payment R, named in `settlement` by B's note, which is not anchored to T: not shown as placed against it; nothing R carries places it": **not shown**, 5.9.1, as anchored.
+- 5.9.1, `payment_place`: "5.9.1: a payment out, RO, placed as a payment in: A's note made for X (under X's power of the note's kind, the K3 stub listing A) names RO in `settlement`, anchored to T at 50: shown, as anchored, at 50": **shown**, 5.9.1, as anchored.
+- 5.5.3, `obligation_met`: "task 18, 5.5.3: B's obligation to pay A 100 under X: the body's cMIP (the task 18 stub) answers met from R, a valid receipt meeting the amount, with no invoice end: met": **met**, 5.5.3, as shown.
+- 5.6.4, `counts_in_name`: "5.6.4: D ended by an anchoring (its K4 stub valid from point 100 of anchoring T); G's assent to Y, for D, not anchored to T: not shown as counting through D's Terms, as anchored": **not shown**, 5.6.4, as anchored.
+- 5.1.2, `signature_of`: "5.1.2, 5.6.1(b): the fallback: X2 gives no power, and only J's assent to Y for X2 is held, none of K's: X2 not shown as having signed, as shown": **not shown**, 5.1.2, as shown.
+- 5.8.5, `obligation_met`: "5.8.5, task 18: X states anchoring T, no anchoring of X held: whether the obligations under X are met is neither met nor not met: not shown, the Terms are not yet anchored": **not shown**, 5.8.5, as anchored.
+
+**Stand-ins** (traced), each labelled in its case and given one line in the README: a rotation and what it leaves out or disowns (`layers.stand_ins`, `identity: rotation`; 10 cases); Money's payee pointer and receipt (`layers.money`, 14 entries in 8 cases, never Money's bytes); a keeper's fetch answer; an anchoring's points; and three new stubs, named by the part's task numbers: task 18 by receipt, task 22 for agreements, task 23 a contest. The README now maps K1 to K9 to tasks 18 to 24 by the tasks' names (draft 26, §6; the part, §5): K1 18, K2 19, K3 20, K4 21, K5 22, K7 23, K9 24; K6 and K8 none.
+
+### Lines 66 and 67: the expected move (traced; counted)
+
+The lead's answer 1 on pull request 564: "**The two older cases asking whether an obligation is met:** moved to **met** and **not met**, 5.5.3, in the next vectors step; a fourth kind of move, expected."
+- Line 66: **valid**, 5.5.3, as anchored, the K1 stub named → **met**, 5.5.3, as anchored, the K1 stub named.
+- Line 67: **not valid**, 5.5.3, as anchored, the K1 stub named → **not met**, 5.5.3, as anchored, the K1 stub named.
+
+Their `decides` lose §3.6's sentence as P19 left it (not found at 6c4d9125) and gain the part's §2 sentence on a task's output, at e330f50e: "It is answered met or not met where it asks whether an obligation is met, dissolved or not dissolved of the agreement, and valid or not valid otherwise, …". `for_the_codemeister` gives way to `moved` (old, new, by, and what else changed). **One thing more moved in these two cases, and it is listed, not hidden:** their stand-in anchoring table held only C's assent (point 1000), though each case's reading has always said "an anchoring of v1 to anchoring T is added to it, so v1 is not provisional (5.8.5)", and line 66's reason "from the anchorings of v1 and of her assent". v1's row (point 900) is added. Without it, the part's 5.8.5 would answer the obligation **not shown** ("an obligation under them is neither met nor not met but **not shown**, with that reason"), not **met**. No act byte moved for it (question 2).
+
+### The proof that nothing else moved (counted, by script)
+
+Before anything changed, the four files were saved outside the repository; after, a script compared every case by name: each act's label, id and bytes; each answer and `also`; every other field.
+
+```
+valid.json identical bytes
+invalid.json identical bytes
+reference-payloads.json identical bytes
+grammar cases before 145, after 171; only before 0, only after 26
+acts of existing cases: 632, byte for byte the same: 632
+existing answers (answer and also) the same: 143 of 145
+moved, expected (lines 66 and 67):
+   line 66: valid -> met, 5.5.3, as anchored -> as anchored
+   line 67: not valid -> not met, 5.5.3, as anchored -> as anchored
+moved otherwise: 0
+other fields that differ in existing cases:
+   decides: line 66, line 67
+   for_the_codemeister: line 66, line 67
+   layers: line 66, line 67
+   moved: line 66, line 67
+file-level field differs: about
+file-level field differs: asks
+file-level field differs: stubs
+file-level field differs: words
+new cases: 26
+```
+
+The four file-level fields are the new asks, the new stubs, and the words of `about` and `words`. Nothing is listed under "moved otherwise".
+
+### Where the text does not settle an answer (traced; nothing written for these)
+
+1. **An act at none of the keepers, where the Terms name one.** The part, 5.8.3: "**One keeper or several.** An act that is at none of the keepers named, one or several, is an absence, never a no: it is **not shown** at the where, naming the keepers asked". A live case answers that very story otherwise: "5.8.2: an act not at the where: keeper K, the one keeper named, does not hold B's note: not valid, by default", from draft 26's 5.8.2 and 5.8.3 as they stood. Writing the one-keeper case would put two answers to one story in the file, and moving the live case is a move beyond the one expected. So the three cases of several keepers are written, and the one-keeper case is not (question 1).
+2. **Two answers of one anchoring that contradict each other.** The part settles the word, 5.8.5: "Where the verifier holds no answer from the anchoring the Terms name, or holds two that contradict each other, every answer that rests on it is **unchecked**, and not as shown." But it gives no form for an anchoring's answer: 5.8.5, "What an act is anchored on is the Module's, and how an anchoring is identified is the anchoring task's (Envelopes, task 11)"; §6, "**How an act is anchored** (5.8.5, 5.6.4): what the Module named gives, through the anchoring task (Envelopes, task 11), as an act's anchoring, and how a verifier holds it"; Envelopes, task 11: "The cMIP says what an anchoring is, how two anchorings on one Module compare". What makes two of its answers contradict is the anchoring cMIP's, and the stand-in table has no form to write it in (question 7).
+3. **Two qualifiers in one answer** (the lead's answer 5 on pull request 564: "the codemeister's form, a second answer in `also`, no new field; it is the vectors' form, not the text's"). The part at e330f50e carries no clause giving one answer two qualifiers: its §2 gives "the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5 and 5.12.6 say", and each rule written gives one. Waiting for the text (question 4).
+4. **Whether Terms whose words were disowned are disputed.** 5.2.5: "whether they are disputed is 5.12.10's, an answer of **disputed** naming both sides as 5.12.10 says". 5.12.10 reaches "An act made within an agreement, or a payee pointer a party's receipt paid for it", resting on it "as 5.12.6 reads "rests on": it names it, in `terms`, `for` or `relies_on`, or was made within or for an agreement of that act's branch". The words are a Text act made before the Terms (5.2.2: "The Text act comes first"), named by the Terms' `body`; an assent names the Terms in `terms`, not the words. Whether the words are "made within an agreement", and whether an assent rests on them, are not said. The **unchecked** answer, which 5.2.5 settles, is written; **disputed** is not (question 5).
+5. **Whether a receipt rests on the pointer it paid.** 5.12.10 names "a payee pointer a party's receipt paid for it", then asks that another party's act rest on it "as 5.12.6 reads "rests on"" (`terms`, `for`, `relies_on`, or made within or for an agreement of its branch). A receipt names the pointer in `paid` (Money, §3, "Receipt": "`paid` | yes | the pointer entry paid"), none of those. The obligation's answer is settled apart ("An obligation whose payment landed on a pointer its payee disowned is disputed: neither met nor not met") and is written; the pointer's own **disputed** is written only where B's Statement names P in `relies_on` (question 6).
+6. **A payout through a Statement that does not count in the agreement's name.** 5.9.1: "A payment out is placed as a payment in: by a Statement made for the agreement, naming the payout's receipt in `settlement`, anchored." 5.6.3: "An act with `for` … counts only as 5.6.1(b) says". Whether a Statement made for the agreement places a payout even where it counts in no name is not said; the case written gives X a power for it, so it counts either way (question 9).
+7. **The qualifier of disputed** (written, but on a reading). §2: "the qualifiers … where 5.5.3, 5.8.5 and 5.12.6 say"; 5.12.10 names none, and 5.5.3's **as shown** is for "Answers of absence". The frame's §5: "**As shown**: as far as the acts this verifier holds show, naming what the answer rests on". Written `none` (question 3).
+
+### The rules of the part's §4 with no live vector (counted, by script)
+
+A rule is live where a case names it as the rule it tests or answers under (`tests`, `answer.rule`, `also[].rule`), or among a checker answer's rule, `invalid` entries and notes; the rules are those numbered 5.x.y in the Agreements part at e330f50e.
+
+```
+before this work:
+rules of the part's §4 (5.x.y) at e330f50e: 49
+with a live vector naming it: 36
+quoted in decides only, named by none: 4 5.1.1 5.5.1 5.8.1 5.13.2
+neither named nor quoted: 9 5.8.6 5.9.1 5.10.1 5.10.3 5.10.7 5.12.1 5.12.2 5.12.9 5.12.10
+after:
+rules of the part's §4 (5.x.y) at e330f50e: 49
+with a live vector naming it: 38
+quoted in decides only, named by none: 4 5.1.1 5.5.1 5.8.1 5.13.2
+neither named nor quoted: 7 5.8.6 5.10.1 5.10.3 5.10.7 5.12.1 5.12.2 5.12.9
+```
+
+5.9.1 and 5.12.10 are gained (49 rules, where P20 counted 48 in draft 26: the part adds 5.12.10). Of the eleven left (inferred): 5.12.9 is client conformance; 5.1.1 (Terms carrying `for`) has its checker case only, by the lead's answer 4 of 12 December ("no grammar case of the core's"); 5.12.1 and 5.12.2 say what a fork is, which the fork cases use under 5.7.2, 5.5.5 and 5.12.3 to 5.12.7; 5.5.1, 5.8.1 and 5.13.2 are quoted by cases that answer under other rules; 5.8.6, 5.10.1, 5.10.3 and 5.10.7 have no case that names them.
+
+### The checks (counted unless marked)
+
+- Every existing case's acts byte for byte the same (632 of 632), every existing answer the same (143 of 145) but lines 66 and 67; "moved otherwise": 0 (above). `valid.json`, `invalid.json` and `reference-payloads.json` are byte for byte as before.
+- `cargo test -p mor-core --locked`: 35 runs, 579 passed, 0 failed, 1 ignored (`verifier2_export`), as on pull request 600; verifier 2's own tests unchanged (no file under `core/tests` changed).
+- `gen_vectors_26` run twice, into the repository and into a scratch directory: the same bytes (`diff -r`), and the files written are those committed. `gen_vectors` then leaves every other layer's files unchanged (`git status`: only this work's files).
+- Quotations: 85 `decides` places name the MIR at e330f50e (83 in the new cases, 2 in lines 66 and 67), 40 distinct sentences, every one found word for word in `docs/mir/MIR.md` at e330f50e by script (`git show e330f50e:docs/mir/MIR.md`); no new case quotes another text. Every other `decides` is as it was.
+- Counts, from the files: grammar 145 → 171 cases, 632 → 742 acts (110 new); stubs 8 → 11; asks 23 → 25; the checker's files and the reference payloads unchanged.
+- A scan of the lines this work adds: no personal name, no "/Users/", no server or onion address, no port, no key; the only 64-hex strings outside the files' ids are the MIR's plain sha256, and every id is a test stand-in from a fixed label.
+
+### Questions, one batch, those that change an answer first
+
+1. **The live one-keeper case** ("5.8.2: an act not at the where: keeper K, the one keeper named, does not hold B's note: not valid, by default"). The part's 5.8.3 now answers it **not shown** at the where, naming K: "An act that is at none of the keepers named, one or several, is an absence, never a no". *Lean:* move it, as an expected move at the next vectors step, to **not shown**, 5.8.3, as shown, naming K, and quote the part; until then it stays, marked here.
+2. **Lines 66 and 67's anchoring table.** v1's anchoring (point 900) is added, as their reading always said. Without it the part answers **not shown**, "not yet anchored". *Lean:* keep the row; it makes the table say what the case says.
+3. **The qualifier of disputed.** Written `none` (the part's §2 gives qualifiers only where 5.5.3, 5.8.5 and 5.12.6 say). *Lean:* none; **as shown** would read a dispute as an absence.
+4. **Two qualifiers in one answer.** No clause in the part. *Lean:* one clause from the scribe at the closing pass; then the second answer in `also`, as the lead's answer 5 gives the form.
+5. **Terms whose words were disowned: disputed?** *Lean:* one clause from the scribe saying whether the words are an act 5.12.10 reaches, and whether an assent to the Terms rests on them; until then, **unchecked** only.
+6. **A receipt resting on the pointer it paid.** *Lean:* 5.12.10's own words, "a payee pointer a party's receipt paid for it", read the payment as the reliance; one clause naming `paid` beside 5.12.6's fields at the closing pass; until then, the pointer's **disputed** only where a Statement names it in `relies_on`.
+7. **Two contradicting answers of an anchoring.** *Lean:* wait for the anchoring cMIP's form (Envelopes, task 11); no stand-in invented for it.
+8. **The vectors' new forms:** the asks `disputed` and `payment_place`; the answer fields `sides`, `layer`, `named_cmip`, `signatures`; the new stubs named by task number (18, 22, 23) while the old keep their K-names. *Lean:* keep, labelled; the codemeister's form, not the text's.
+9. **The payout.** Written with a power, so the Statement made for X counts in X's name. *Lean:* as written; the case where it counts in no name waits for a clause.
+10. **The fallback with one signer's act** repeats v2 51's answer (**not shown**, 5.1.2, as shown), now from the part's words. *Lean:* keep both; v2 51 moves to the part's words at the one re-signing, when `AGREEMENTS` gets a value.
