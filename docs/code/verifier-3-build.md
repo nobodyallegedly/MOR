@@ -713,12 +713,12 @@ The reference payloads are payloads only, and `for` is no longer in a payload. S
 
 ### The counts and the checks (counted)
 
-**The counts**, from the files (before → after): valid 24 → 25 cases (46 → 47 acts); invalid 71 → 73 (89 → 91 acts); grammar 145 cases and 632 acts, unchanged in number; reference payloads 22, three of them now with `inside`, and 19 → 20 labels (`test:salt-1`). Acts whose id moved: 26 places in the files (23 carrying `for`, 3 naming or following one); new acts: 4 (the three new cases' last acts and the words of the new Terms).
+**The counts**, from the files (before → after): valid 24 → 25 cases (45 → 47 acts); invalid 71 → 73 (89 → 91 acts); grammar 145 cases and 632 acts, unchanged in number; reference payloads 22, three of them now with `inside`, and 19 → 20 labels (`test:salt-1`). Acts whose id moved: 26 places in the files (23 carrying `for`, 3 naming or following one); new acts: 4 (the three new cases' last acts and the words of the new Terms).
 
 **The checks.**
 - `cargo test -p mor-core --locked`: 35 runs, 579 passed, 0 failed, 1 ignored (`verifier2_export`), the same as on pull request 597's head before this work; no file under `core/tests` or `core/src` changed, so verifier 2's own tests are unchanged.
 - `gen_vectors_26` run twice into two directories: the same bytes (`diff -r`), and the files written are those committed. `gen_vectors` then writes `core/vectors/agreements-new` and every other layer's files unchanged (`git status`: clean).
-- Quotations: every `decides` sentence added or changed (26 places: the 16 of part 3 and 10 in the new cases; 12 distinct sentences) is found word for word in `docs/mir/MIR.md` at 4b21bc72; every one left (592 places) is found where it was before, but the one kept on purpose in lines 66 and 67.
+- Quotations: every `decides` sentence added or changed (26 places: the 16 of part 3 and 10 in the new cases; 11 distinct sentences) is found word for word in `docs/mir/MIR.md` at 4b21bc72; every one left (592 places) is found where it was before, but the one kept on purpose in lines 66 and 67.
 - A scan of the lines this work adds: no personal name, no "/Users/", no server or onion address, no port (the one hit, "16:46", is the wish's hour), no key but labelled test stand-ins from fixed labels. `core/vectors/check.py` was not run: it needs a `unicodedata2` of another Unicode version than the one installable here, and it reads no file of `agreements-26`.
 
 ### What the part answers and has no vector yet (inferred: read from the part against the live cases, not counted by script)
