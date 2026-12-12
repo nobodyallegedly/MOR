@@ -93,6 +93,10 @@ His message whole: "Let’s replace the wish… We’re working towards a final 
 - *Arrived at (to check):* the field is named `bake`.
 - *The lead's, to check:* that `envelope_at` and the header's line A5 follow; that no byte moves.
 
+**The full draft goes to the Dubs first, for reactions** (12 December, 13:54; while the second closing pass over the MIR was being prepared). He: "Once we have a full draft, let’s send it to the dubs first for some reactions."
+- *Arrived at (to check):* once there is a full draft of the MIR, it is sent to the Dubs first, for their reactions.
+- *The lead's, to check:* that "a full draft" is the document as the second closing pass leaves it; that "first" is before the adversarial review, the move running beside it.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**
