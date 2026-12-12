@@ -25,3 +25,12 @@
 3. **The commentary on the two pots,** rewritten on his line: MOR stops at what it can compute; a payment to a flow pointer its owner later disowned is a dispute for people to settle; the vault, which only the chain key changes, is the protocol's way to keep money out of a taken signing key's reach. Read against his test, written only as far as it passes.
 4. **Task 7 leaves** the part's table and the frame's §6; its number is not reused; the frame's count of tasks follows.
 5. **For Agreements' part, listed:** the rule on a disowned act another party relied on reaches the pointer a party's receipt paid: an obligation whose payment landed on a pointer its payee disowned is **disputed**; a contest (task K7) may follow.
+
+## M2's four (PR 571 at 725019cb)
+
+*The MOR lead, 12 December 2026, 08:45. All four as the session leans; none for him.*
+
+1. **Rule 5's second condition where the order is shown:** as leaned, to check, and told to him: where an anchoring or the rail's proof shows that the rotation came before the payment, the pointer was not the payee's when it was paid, and the receipt is **not valid** as any payment to a pointer not the payee's is; that is computed, not a default ("MOR stops at what it can compute"). Everything else is the last paragraph's: both facts, and no more.
+2. **Task 17's default:** none.
+3. **The label M4** for A6's Money rows: kept.
+4. **The header's M1 for a refund's `paid`:** the header's next pass.
