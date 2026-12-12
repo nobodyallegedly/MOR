@@ -49,3 +49,10 @@ C2's question 1: a media type is a cMIP of kind 0 whose field 2 declares task 5;
 ## What it returns
 
 As C2 did; and a table of every item above: placed, where, the sentence written; or not placed, why. The marks that remain are his to read and the codemeister's numbers, with the new ones this pass adds.
+
+## Added at 15:20: two sentences of included commentary
+
+*The ledger, 12 December, "The header starts where an obligation starts; a specification's address is a map, said in the MIR". Neither changes a rule. Each is marked as included commentary and as his to read. The Fable window's item 6 is withdrawn.*
+
+1. **At the frame, §7**: the header translates an act where it creates an obligation, and nothing before it; acts of Identity and of Text carry none by design. His line, "Personal responsibility has to start somewhere.", is quoted in the companion and not in the MIR's text.
+2. **At Development, beside the address sentence D2 placed**: a specification's act id leads, by its creator's signature, to an identity or an agreement and its payee pointer; and, by the specifications it names (fields 4 and 5), to theirs in the same way. What is paid along that map is the Terms' business. One clause on its limit: field 5 is read by verifiers; field 4 is its creator's own claim. The sentence names no spot, no share and no mechanics ("we don’t build the mechanics, only the adressing").
