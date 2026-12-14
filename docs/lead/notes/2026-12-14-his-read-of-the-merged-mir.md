@@ -62,3 +62,12 @@ Today the frame's section on the act says an act has an outside, a locked inside
 - **Guards**: no byte moves; no answer changes; rule numbers inside Envelopes are not renumbered (moved rules keep their numbers as numbers never given again there, and take the frame's own numbering); every citation of a moved line follows, by content; the cuts of the two chapters are checked; the counts of rules and of MUST and the like are the same in total.
 - **One thing that may be his**: bytes outside the common shape are answered today "not an Envelopes act". Once the shape is the frame's, the true words may be "not an act". If the session finds the answer's words must change, it stops and the lead brings it to him.
 - **For the codemeister**: every vector, test and rejection code that cites a moved rule by "Envelopes, rule n".
+
+## 8. The fingerprint and the act id, two definitions (the ledger, same entry, 18:31–18:33). In the single pass, with items 1 to 6.
+
+The frame's bullet **Fingerprint** becomes two, as he accepted them:
+
+- **Fingerprint**: the identifier the core gives to fixed bytes. It is a SHA-256 hash, 32 bytes, tagged in the style of BIP-340 so that hashes of different kinds of object are never confused; every tag the core uses begins with `MOR/`. What is named by fingerprint is referred to by that identifier and nothing else.
+- **Act id**: an act's fingerprint. It is computed from the act's outside and not from its signature, so a signature never changes which act is meant. An act is named by its act id, never by a place.
+
+The pointer "(Envelopes, §3)" is kept at the act id until item 7 moves the shape into the frame, and goes then.
