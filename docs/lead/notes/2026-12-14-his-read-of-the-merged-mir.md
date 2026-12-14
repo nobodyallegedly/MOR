@@ -31,3 +31,7 @@ The frame's sections become: 1 Purpose; 2 The six layers, and the direction; 3 T
 - **Every citation follows.** "the frame, §2" and "the frame, §3" change places wherever they stand, in the seven chapters and in the companion: about a hundred in the MIR. The pass does it by section title and not by number alone, checks that every citation resolves and still points at the sentence it cited, and lists the count before and after. Bare "§2" and "§3" inside the frame are each read for which they mean.
 - **What the layers' section uses before it is defined.** Where it leans on a word the act's section defines (act, verifier, act id, signer), it carries a forward pointer, "(§3)", at the first use, and no definition is moved or repeated.
 - **For the codemeister**, listed: any vector, test name or comment that cites the frame's §2 or §3 by number.
+
+## 4. "Envelopes is the layer; the envelope is the actual packet of bytes." (the ledger, same entry, 18:17)
+
+Out of the frame's section on the layers. It stands nowhere else in the MIR, so it is moved, not cut: to Envelopes' chapter, among its definitions (§2), as the definition of **the envelope**, in the fewest words; where that chapter already defines the envelope in other words, the two are made one and the pass says which words it kept.
