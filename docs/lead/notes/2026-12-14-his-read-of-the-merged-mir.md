@@ -104,6 +104,16 @@ The frame's bullet becomes, his two sentences and the third he accepted:
 
 The two clauses cut ("What an act names is what it is read against"; "knots are read in fields, never in an act's content") go to the companion; where a rule elsewhere cites either, the pass mends the citation and lists it.
 
+## 12. Hint, and held (the ledger, same entry, 19:15–19:17). In the single pass.
+
+The frame's bullet "Hints never decide" becomes, as he accepted it:
+
+- **Hint**: a field that only helps a reader find or show something: where a home can be reached, where bytes can be fetched, a note for a client. A hint is never checked, and MUST NOT be used for any validity decision.
+
+The pointer to Envelopes' rule 6 is kept or dropped as item 7 leaves it; Envelopes' own definition of a hint (§2) is made to agree, in the fewest words. The count of MUST NOT is unchanged.
+
+"Held, or not held" stays as it stands, with one word added, his: "An act counts for a verifier only once the verifier holds it **fully**." Nothing else in the bullet changes.
+
 ## A check of its own, from the pattern of his read (the lead's)
 
 The pass lists every term the frame uses before it defines it, and every term used in the frame and defined nowhere in it, each with the line of its first use: his read stopped three times on such words ("format", "specification", "type") and once on a coined one where a plain word existed ("taken"). It changes none of them; the list comes back to the lead.
