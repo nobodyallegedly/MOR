@@ -2,6 +2,9 @@
 //! Nothing here recomputes a vector from the generator: each file is read as
 //! published and every value in it is checked.
 
+#[path = "../test-support/control/mod.rs"]
+mod mor_control;
+
 use mor_core::act::{self, ActError, Inside, Outside, Sequence};
 use mor_core::cbor;
 use mor_core::hash::{sha256, tagged_hash, Hash};

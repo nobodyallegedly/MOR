@@ -17,6 +17,9 @@
 //!
 //! Test identities only.
 
+#[path = "../test-support/control/mod.rs"]
+mod mor_control;
+
 mod common;
 
 use common::{home, Person, Rot, World};

@@ -21,6 +21,9 @@
 //! and `LAW_INVARIANT_CASES`, still work, for earlier records' replays): the same stories, in the same order, the same
 //! failure shrunk the same way (`docs/law-invariants.md`, "Seeds").
 
+#[path = "../test-support/control/mod.rs"]
+mod mor_control;
+
 mod common;
 
 use common::{own_home, publication, Person, World};

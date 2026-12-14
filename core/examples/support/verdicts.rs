@@ -7,6 +7,9 @@
 //! published only when the library gives it; `tests/vectors.rs` then reads
 //! the published bytes back into a fresh verifier and asks again.
 
+#[path = "../../test-support/control/mod.rs"]
+mod mor_control;
+
 use super::common::*;
 use mor_core::act::Object;
 use mor_core::agreements::{

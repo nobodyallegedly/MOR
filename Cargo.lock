@@ -1769,7 +1769,6 @@ dependencies = [
  "libcrux-curve25519",
  "libcrux-ml-kem",
  "libcrux-sha3",
- "mor-control",
  "proptest",
  "rand_core 0.6.4",
  "serde_json",

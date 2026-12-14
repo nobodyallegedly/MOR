@@ -3,6 +3,9 @@
 //! step it follows. The flows on a collective's own sequence are in
 //! `agreements_collective.rs`.
 
+#[path = "../test-support/control/mod.rs"]
+mod mor_control;
+
 use mor_core::cbor::{self, Value};
 use mor_core::hash::{sha256, Hash};
 use mor_core::agreements::{
