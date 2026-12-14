@@ -166,6 +166,8 @@ The MOR lead set it beside the text as merged: the promise sentence and "it move
 - *The lead's, to check:* the two touches of English, which he did not answer one by one; that the link is to `MIR-companion.md`; that the terms the section defines keep their bold where the rest of the document relies on it.
 - Then (17:57), on that section's last paragraph: "The last paragraph should be in italic, and so should all commentary"
 - *Arrived at (to check):* every passage of included commentary in the MIR is set in italic, whole, §1's paragraph on it among them.
+- Then (17:58), the lead having said it reads the stated costs as staying upright: "Stated costs are upright yes, they are a bit more than commentary but not rules"
+- *Arrived at (to check):* stated costs stay upright. A stated cost is a bit more than commentary and is not a rule.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
