@@ -215,6 +215,10 @@ The MOR lead set it beside the text as merged: the promise sentence and "it move
 - *Arrived at (to check):* the three computing helpers leave MOR's build. At some point DubLaw becomes a sort of official tester.
 - *The lead's, to check:* which bindings count as "making and reading acts" and which as computing, by the codemeister's list; what DubLaw tests, and when, which he has not said.
 
+**Bytes outside the shape of an act are answered "not an act"** (14 December, 21:28–21:30). The scribe's session L7 listed what in Envelopes' chapter and in Identity's §3 is the shape every act has (`docs/mir/item-7-the-shape-of-an-act.md`, pull request 649: of 137 units, 33 the frame's, 66 the chapter's own, 38 not clear; nothing moved), and set one thing apart as his: the words of the answer for bytes outside the shape, today "not an Envelopes act" on four lines, which would name a layer the bytes never reached once the shape is the frame's. The MOR lead proposed "not an act", joining the closed list of answers beside "not an act of that layer", which stays for bytes that have the common shape and fail one layer's own format. He: "Not an act yes"
+- *Arrived at (to check):* bytes outside the shape of an act are answered "not an act".
+- *The lead's, to check:* that it is a new entry of the frame's closed list of answers; that "not an act of that layer" stays as it is; where exactly each of the two applies, as the mover writes it.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**
