@@ -142,6 +142,10 @@ Between the two days (14 December, 14:42), on the case studies being next once t
 - *Arrived at (to check):* the warning stays, in the MIR's own voice; his quoted words move to the companion with the others.
 - *The lead's, to check:* the wording above, and that the rest of each warning's paragraph stays as it is.
 
+**The MIR's final draft is merged: it is the draft the work goes on from** (14 December, 17:38–17:40). After the short pass C5 (pull request 571 at 9b62d0e1; `docs/mir/MIR.md`, sha256 59bb592dc5a42b61639dd8eadb361368f027ca414c672b6c719712493e42de07, recomputed by the MOR lead; 58,892 words, 178 rules), the lead told him that no sentence waits on him, the marks left being the codemeister's (some field numbers, Money's byte format, the short proof for reading acts after a key change), called it a final draft, and set out what follows in his order: merging it; the codemeister's work; the end of the move; the freeze test suite for the MIR; adversarial review; the case studies and the research paper. It said that merging freezes nothing and makes the MIR the text of record in place of the eight earlier texts, and asked whether to merge. He: "Yes pls"
+- *Arrived at (to check):* the MIR is merged into the repository.
+- *The lead's, to check:* "final draft" as a name for it; that `spec/` is from now the earlier drafts, kept where they are because the code and the vectors on `main` still cite them; the order of what follows. Not frozen: no text is.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**
