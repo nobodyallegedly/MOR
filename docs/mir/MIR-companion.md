@@ -132,6 +132,7 @@ Every line of §7 is header 2's, in its words or shortened, except where noted; 
 ### §8 The warning
 
 - His two lines, word for word, apostrophe included: the prompt; the ledger, "Not to be used bare, bigger in the prompts" (28 November) and the principles: "In agreements, everything is a cMIP. Never to be used bare". Its place in the frame and again at the head of Agreements' part: answers 15 (W17).
+- **In the MIR's own voice** (C5, 14 December 2026). In the frame's §8 and at the head of Agreements' part, the warning opens: "**Agreements is not to be used bare.** What an agreement does is always a cMIP's answer." His two lines, which it quoted by his name until C5, stand here, word for word (the ledger, "Not to be used bare, bigger in the prompts", 28 November, 14:06): "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP". His words on the change: "Agreed with the change. Thanks" (the ledger, "The warning on Agreements is in the MIR's own voice", 14 December, 15:52–15:53).
 
 ### §9 Open technical parameters
 
