@@ -196,7 +196,8 @@ The MOR lead set it beside the text as merged: the promise sentence and "it move
 - *Arrived at (to check):* the frame defines the specification and the type, in those two lines.
 - *The lead's, to check:* the bullet "How an act is written", on which he did not speak.
 - Then (19:08), on the definition of the knot, which he quoted whole: "This one needs work…" and "Can be a whole lot shorter" The lead cut it to three sentences. He (19:09): "The second sentence calls for another just before that hints at why knots are useful" The lead added that MOR has no clock, knots being the only order the acts give. He (19:11): "Knot: an act naming another act by its act id, in one of its fields. An act that names another came after it, providing a trace of order." The lead took his two sentences and asked to keep a third, on what the absence of a knot means, a rule verifiers lean on: "Where no knot ties two acts, directly or through others, the acts show no order between them." He (19:12): "Yes, and it is solved later on once we get to anchoring"
-- *Arrived at (to check):* the knot's definition is his two sentences and that third.
+- Then (19:13), the lead having called a knot's order a thread: "Knots do more… because there are many interactions going on and each creates a « trace of order »… once they are combined." The lead: right, it is a web and not a thread; one clause would say so in the definition, "combined, these traces order acts across signers", or it stays implied. He (19:14): "I think it’s good to include it here. It’s early in the document and starts to reveal what Mor is"
+- *Arrived at (to check):* the knot's definition is his two sentences, the clause on the traces combined, and the third sentence.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
