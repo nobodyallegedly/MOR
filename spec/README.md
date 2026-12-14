@@ -1,8 +1,20 @@
-# The MICS, in draft
+# The core's texts
+
+## LATEST: the MIR, final draft (14 December 2026)
+
+The current text of the core is **one document, the MIR** (MOR Inscribed Rules): a common frame and six chapters, Identity, Text, Envelopes, Money, Agreements and Development. It is in [`docs/mir/MIR.md`](../docs/mir/MIR.md), with its companion ([`docs/mir/MIR-companion.md`](../docs/mir/MIR-companion.md): the reasons, and what was moved out of the rules) and the report of its last session ([`docs/mir/report.md`](../docs/mir/report.md)). Merged on 14 December 2026 at the word of Nobody, allegedly (the ledger, `docs/decisions.md`). SHA-256 of `MIR.md`: `59bb592dc5a42b61639dd8eadb361368f027ca414c672b6c719712493e42de07`.
+
+It is a final draft, not frozen. What it still waits on is marked in it and is the codemeister's: some field numbers to confirm, Money's byte format, and the short proof that an act lies within a kept line. The chapters' names have no final values until the text is frozen.
+
+**Everything below is the earlier drafts**, the MICS document, the six separate MIRs and the freeze test suite, kept in place because the code and the conformance vectors on `main` were written from them and still cite them. Where they differ from the MIR, the MIR is the text. The freeze test suite has not yet been rewritten for the MIR.
+
+---
+
+# The MICS, in draft (the earlier texts)
 
 These are the current drafts of the core, the **MICS** (MOR Inscribed Core Spec): its own document, the map; the six **MIRs** (MOR Inscribed Rules), each a set of rules giving a layer by layer look at it; and the freeze test suite. They are drafts, not frozen: their spec hashes will change at freeze.
 
-## LATEST: the freeze-ready drafts, for Nobody, allegedly, to approve
+## The freeze-ready drafts of November (marked LATEST until 14 December 2026)
 
 These eight texts are the freeze-ready drafts (`docs/freeze-ready-drafts-report.md`): the six MIRs, the MICS document and the freeze test suite, each standing on its own for a reader holding only the eight. No history, no finding numbers, no review labels, no pointers outside the eight; every rule cited by its MIR's name and current number; "Open before freeze" empty, every point still open put as a question in the report. Why each rule exists: `docs/freeze-provenance.md`. One meaning per word: `docs/freeze-ready-glossary.md`. Until approved, the drafts below stand as recorded.
 
