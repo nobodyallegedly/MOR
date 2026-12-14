@@ -6,7 +6,9 @@
 
 The section reads:
 
-**MOR** (Media Over Relays) is the law where bytes can prove it, and keeps the record where they cannot: what a signature, a hash, or the naming of one act by another proves, every **verifier** (whoever applies these rules to the acts it holds) decides alike; what bytes cannot prove, MOR keeps signed and leaves to the people. The record then becomes an evidence and accounting layer: it proves who owes what and who lied.
+**MOR** (Media Over Relays) is the law where bytes can prove it, and the record where they cannot. Everything in it is an **act**: a few bytes signed by an identity, naming the act that came before it (§3). Every **verifier**, whoever applies these rules, decides alike what a signature, a hash or the naming of one act by another proves.
+
+*(His wording of 18:12 and 18:13, the ledger; it replaces the first paragraph given here before. "(§3)" is the act's section after item 3's move. The sentence on what bytes cannot prove, and the clause "it proves who owes what and who lied", go to the companion with the other sentences cut: the opening sentence already says the first.)*
 
 **The core** is the frozen part of the protocol. Its rules are held in this document, **the MIR** (MOR Inscribed Rules): MOR's common frame, then one **part** for each of six **layers**, Identity first (§3). The core states the bare minimum. It gives the language, and nothing else: how the building blocks are used, every rule of agreeing, and every use of MOR are outside it, in the **cMIPs** (community specifications that plug into the core's sockets, §6), the Modules beneath them (§6), and their own documents.
 
