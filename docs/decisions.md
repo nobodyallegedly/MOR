@@ -146,6 +146,9 @@ Between the two days (14 December, 14:42), on the case studies being next once t
 - *Arrived at (to check):* the MIR is merged into the repository.
 - *The lead's, to check:* "final draft" as a name for it; that `spec/` is from now the earlier drafts, kept where they are because the code and the vectors on `main` still cite them; the order of what follows. Not frozen: no text is.
 
+**CLAUDE.md names the MIR** (14 December, 17:41). The MOR lead put to him one sentence of `CLAUDE.md`, "The protocol is defined by the drafts in `spec/`: the MICS document, the six MIRs and the freeze test suite.", and its replacement: "The protocol is defined by the MIR (`docs/mir/MIR.md`), one document: a common frame and six chapters. Its companion holds the reasons; the freeze test suite is being rewritten for it. The earlier drafts are in `spec/`." Asked whether the wording is right: "Yes"
+- *Arrived at (to check):* that sentence of `CLAUDE.md` is replaced as written. The wording is the lead's, approved by him.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**
