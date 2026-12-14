@@ -1780,26 +1780,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "mor-harness"
-version = "0.1.0"
-dependencies = [
- "axum",
- "bitcoin",
- "clap",
- "lightning-invoice",
- "mor-anchoring",
- "mor-conversion",
- "mor-core",
- "mor-lightning",
- "mor-onchain",
- "mor-payment",
- "mor-relay",
- "reqwest",
- "slh-dsa",
- "tokio",
-]
-
-[[package]]
 name = "mor-lightning"
 version = "0.1.0"
 dependencies = [
@@ -1836,10 +1816,6 @@ dependencies = [
  "slh-dsa",
  "tokio",
 ]
-
-[[package]]
-name = "mor-ordering-sim"
-version = "0.1.0"
 
 [[package]]
 name = "mor-payment"
