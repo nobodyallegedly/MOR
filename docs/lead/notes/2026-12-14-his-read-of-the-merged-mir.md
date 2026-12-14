@@ -98,7 +98,9 @@ The frame's bullet "How an act is written" becomes:
 
 The frame's bullet becomes, his two sentences and the third he accepted:
 
-- **Knot**: an act naming another act by its act id, in one of its fields. An act that names another came after it, providing a trace of order. Where no knot ties two acts, directly or through others, the acts show no order between them.
+- **Knot**: an act naming another act by its act id, in one of its fields. An act that names another came after it, providing a trace of order; combined, these traces order acts across signers. Where no knot ties two acts, directly or through others, the acts show no order between them.
+
+*(The clause "combined, these traces order acts across signers" added on his word of 19:14.)*
 
 The two clauses cut ("What an act names is what it is read against"; "knots are read in fields, never in an act's content") go to the companion; where a rule elsewhere cites either, the pass mends the citation and lists it.
 
