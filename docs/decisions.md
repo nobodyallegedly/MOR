@@ -177,6 +177,8 @@ The MOR lead set it beside the text as merged: the promise sentence and "it move
 - Then (18:17), on the layers' section: "3. Remove or move « Envelopes is the layer; the envelope is the actual packet of bytes. »"
 - *Arrived at (to check):* that sentence leaves the frame's section on the layers.
 - *The lead's, to check:* that it is moved, not lost: it stands nowhere else in the MIR, and it goes to Envelopes' own definitions, as what "the envelope" means there.
+- Then (18:19), on the same section: "Same for « So whether an act made for an agreement counts in that agreement's name is Agreements' to answer (§4); the layer the act is of answers shown, naming the agreement, never valid in that name. » if kept elsewhere or as commentary, it needs redrafting." The lead: it goes from the layers' section as a repeat, the section on `for` already stating it; and it redrafted that section's sentence as three: "An act that carries `for` is made in that agreement's name. Whether it counts there is Agreements' answer, **valid** or **not valid**, by the power that agreement's own Terms give and by no other act. The layer the act belongs to answers only **shown**, naming the agreement." He (18:20): "Yes, right place, better words, thanks"
+- *Arrived at (to check):* the sentence leaves the layers' section; the section on `for` says it once, in the three sentences above.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 

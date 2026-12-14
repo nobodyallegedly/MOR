@@ -35,3 +35,13 @@ The frame's sections become: 1 Purpose; 2 The six layers, and the direction; 3 T
 ## 4. "Envelopes is the layer; the envelope is the actual packet of bytes." (the ledger, same entry, 18:17)
 
 Out of the frame's section on the layers. It stands nowhere else in the MIR, so it is moved, not cut: to Envelopes' chapter, among its definitions (§2), as the definition of **the envelope**, in the fewest words; where that chapter already defines the envelope in other words, the two are made one and the pass says which words it kept.
+
+## 5. The direction's example on `for` (the ledger, same entry, 18:19–18:20)
+
+In the layers' section, the sentence "So whether an act made for an agreement counts in that agreement's name is Agreements' to answer (§4); the layer the act is of answers shown, naming the agreement, never valid in that name." is cut: a repeat.
+
+In the common fields' section, under `for`, the sentence beginning "An act that carries `for` is read as made in that agreement's name; the power by which it does…" down to "…answers **shown**, naming the agreement (§3)." is replaced by, as he accepted it:
+
+"An act that carries `for` is made in that agreement's name. Whether it counts there is Agreements' answer, **valid** or **not valid**, by the power that agreement's own Terms give and by no other act. The layer the act belongs to answers only **shown**, naming the agreement."
+
+The pointers the old sentence carried are kept only where a rule needs them to be applied: that every valid names what it was checked under is the answers' section's own; the pass says where each pointer went. Any citation elsewhere of the cut sentence is mended and listed.
