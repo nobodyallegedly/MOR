@@ -49,3 +49,16 @@ The pointers the old sentence carried are kept only where a rule needs them to b
 ## 6. "Compromised", not "taken" (the ledger, same entry, 18:23)
 
 The paragraph on client conformance ends, in his words: "Such a rule holds only in a client that is not compromised; the bytes cannot tell." The definition of **taken** goes with the term. Where "taken" carried that sense elsewhere it becomes "compromised": "one taken client" (the frame, the header's section, client conformance: matching) and "a taken signing key's reach" (Money, the commentary at rule 2). Every other "taken" is the ordinary verb and stays, "an identity taken with both keys" among them, which he read and kept. The pass lists each occurrence and what it did.
+
+## 7. The shape of an act moves into the frame (the ledger, same entry, 18:25–18:27). A pass of its own.
+
+*Not part of the single pass for items 1 to 6 and whatever follows them: it runs after it, alone, Fable 5.1 to plan and check, Opus 5.5 to move, since it is a restructure across two chapters.*
+
+Today the frame's section on the act says an act has an outside, a locked inside and a signature, and cites Envelopes, §3, where the format is. His words: "even a text act is shaped that way". The format every act has is the frame's to state.
+
+- **What moves**: the format of an act as every layer's acts have it (the outside's and the inside's fields that are common, the signature, how the act id is computed, the lock and the commitments, the one shape and what puts bytes outside it), and the rules that say only that. Each is moved whole, words unchanged but for what the move requires.
+- **What stays in Envelopes**: what an act of Envelopes adds or decides: public and private, sealing and the delivery of keys, the bake and media, routes of delivery, anchoring, its tasks.
+- **The session first lists, and stops**: every format line and rule of Envelopes, sorted as the shape of every act, Envelopes' own, or not clear, with its reason. The lead reads the list before anything moves.
+- **Guards**: no byte moves; no answer changes; rule numbers inside Envelopes are not renumbered (moved rules keep their numbers as numbers never given again there, and take the frame's own numbering); every citation of a moved line follows, by content; the cuts of the two chapters are checked; the counts of rules and of MUST and the like are the same in total.
+- **One thing that may be his**: bytes outside the common shape are answered today "not an Envelopes act". Once the shape is the frame's, the true words may be "not an act". If the session finds the answer's words must change, it stops and the lead brings it to him.
+- **For the codemeister**: every vector, test and rejection code that cites a moved rule by "Envelopes, rule n".
