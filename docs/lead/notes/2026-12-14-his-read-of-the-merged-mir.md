@@ -112,7 +112,7 @@ The frame's bullet "Hints never decide" becomes, as he accepted it:
 
 The pointer to Envelopes' rule 6 is kept or dropped as item 7 leaves it; Envelopes' own definition of a hint (§2) is made to agree, in the fewest words. The count of MUST NOT is unchanged.
 
-"Held, or not held" stays as it stands, with one word added, his: "An act counts for a verifier only once the verifier holds it **fully**." Nothing else in the bullet changes.
+"Held, or not held" stays as it stands, with his two additions (19:17 and 19:19), and reads: "An act counts for a verifier only once the verifier holds it fully. An act a verifier does not hold, or only holds in part, decides nothing: it never becomes a yes, and never a no (§5)." Nothing else in the bullet changes.
 
 ## A check of its own, from the pattern of his read (the lead's)
 

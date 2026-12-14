@@ -201,6 +201,8 @@ The MOR lead set it beside the text as merged: the promise sentence and "it move
 - Then (19:15), on "Hints never decide": "Hint needs to be defined" The lead: "**Hint**: a field that only helps a reader find or show something: where a home can be reached, where bytes can be fetched, a note for a client. A hint is never checked, and MUST NOT be used for any validity decision." He (19:16): "Yes, now it makes sense. Last one… a verifier holds? Holds is under defined" The lead proposed a definition of held as having the act's own bytes. He (19:17): "The original was almost fine… holds it fully"
 - *Arrived at (to check):* the hint is defined, in that line. "Held, or not held" stays as it stood, with one word: an act counts for a verifier only once the verifier holds it fully. That was the last of the frame's section on the act.
 - *The lead's, to check:* its proposed definition of held is withdrawn.
+- Then (19:19), on the bullet's second sentence: "… does not hold, or only holds in part,…"
+- *Arrived at (to check):* the bullet reads: "An act counts for a verifier only once the verifier holds it fully. An act a verifier does not hold, or only holds in part, decides nothing: it never becomes a yes, and never a no (§5)."
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
