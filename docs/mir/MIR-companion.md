@@ -2057,3 +2057,30 @@ Part three of the MOR lead's note, his words for it quoted from the ledger: "I w
 - *rule 19* (history). Left, whole: “Draft 12's "extension", a cMIP Terms named outside the tasks, is not a thing of this part.”
 - *rule 26* (a reason). Left: “This document has no creator: it is the protocol itself, and every identity's acts name it, so it cannot name a creator whose own genesis needs its name.” Stands now: “This document has no creator.”
 - *§5* (history; repeats the frame, §6). Left: “; 7, draft 12's conversion task, left the core (Money, §1); 8 to 10 and 12 to 15, given by draft 12 to tasks of the earlier texts, are not given, and never reused. Draft 12's own table is not written: the frame's is the one table, and each task's row is in its layer's part.” Stands now: “; 7, 8 to 10 and 12 to 15 are not given, and never reused.”
+
+## 14. R1: his read of the merged MIR placed
+
+*The scribe's, session R1, 14 December 2026. A record of work, not a decision. It places the MOR lead's note `docs/lead/notes/2026-12-14-his-read-of-the-merged-mir.md` on main at bbec00f9, items 1 to 6 and 8 to 13; item 7, the shape of an act moving from Envelopes into the frame, is a pass of its own and was not done. His words are in the ledger, "His own redraft of the MIR's first section" (14 December, 17:55–19:19). The report is `docs/mir/report.md`.*
+
+### 14.1 What left the MIR, and where it stands here
+
+| What left | From | Where it stands here |
+| --- | --- | --- |
+| §1 as it stood, whole: among it "what bytes cannot prove, MOR keeps signed and leaves to the people"; "Its promise is not "nobody can take unfairly" but "nobody can take unseen"."; "The record becomes an evidence and accounting layer: it proves who owes what and who lied, and it moves nothing. Its only force is what a proven liar stands to lose."; "(whoever applies these rules to the acts it holds)"; "All other commentary is outside the MIR." | the frame, §1 | §2 of this companion, "§1 Purpose", the bullet "His redraft of §1" |
+| "Envelopes is the layer; the envelope is the actual packet of bytes." | the frame, the layers' section (§2, before R1 §3) | moved, not cut: Envelopes, §2, "**Envelope**: the actual packet of bytes; Envelopes is the layer."; recorded under "§2 The six layers, and the direction" |
+| "So whether an act made for an agreement counts in that agreement's name is Agreements' to answer (§4); the layer the act is of answers shown, naming the agreement, never valid in that name." | the frame, the direction | "§2 The six layers, and the direction", the bullet "Cut from the direction" |
+| The sentence on `for` from "An act that carries `for` is read as made…" to "…naming the agreement (§3)." | the frame, §4 | "§4 The common fields", the bullet "`for`, in three sentences" |
+| "…not **taken**: controlled by someone other than the person it acts for; …" | the frame, client conformance | "§2 The six layers, and the direction", the bullet "Compromised" |
+| The bullets Fingerprint, How an act is signed, How an act is written, Knot, Hints never decide, Held, or not held, as they stood | the frame, the act's section (§3, before R1 §2) | "§3 The act", the bullet "R1 (14 December 2026): the bullets he reworked", each whole, with where what it said now stands |
+| Envelopes' "**Hint**: a text field of the inside, never load-bearing (the frame, §2)." | Envelopes, §2 | "§3 The act", the same bullet, under *Hints never decide* |
+| The marks "the codemeister's to confirm" (Envelopes, §6, the bake's field 9; Development, §6, fields 14 to 16 and kinds 9 and 10; Development, §6, the word `implements`) and the head's clause "a number or a word marked "the codemeister's to confirm" is the scribe's" | Envelopes, §6; Development, §6; the head | here: the codemeister read the three against the code (its branch `claude/pensive-rubin-rociwo`, `docs/code/mir-marks-for-the-codemeister.md`) and found each free; the lead's, 14 December, 19:25. "Confirmed" means free, not built. The mark on the shorter proof (Identity, §6) stays |
+
+### 14.2 Citations mended because what they cited left the frame
+
+- Identity, §3, "Signature schemes": "(the frame, §2; Development, §3, "A signature scheme")" became "(Development, §3, "A signature scheme")": the frame no longer says how a scheme is named; Identity says it there.
+- Envelopes, rule 30: "A later format is a new specification, with a new name (the frame, §2)" now cites "(Development, rule 4)", where the sentence stands.
+- Agreements, §3, "Kinds of value", the pair: "(Development, rule 26; the frame, §2)" became "(Development, rule 26)".
+- Development, §2: "A specification, a chapter, a cMIP, …" lost "a chapter, ": the frame no longer defines a chapter; Development, rule 26 says what the seven chapters are.
+- Development, rule 4: "(the frame, §1 and §2)" became "(the frame, §1)", §1 still saying "Nothing in MOR is updated".
+- Development, rule 26: "an act's `spec` names its chapter (the frame, §2)" lost its citation: the rule now states it alone.
+- The frame, §9, "One root, seven names": "(§1, §2)" became "(§1)".
