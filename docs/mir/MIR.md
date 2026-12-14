@@ -39,7 +39,7 @@ Development is read by every layer, and gives no verdict on another layer's act:
 - **Specification**: a text that defines kinds of act and the rules they are read by: a chapter of this document, or one published as Development's part says, a cMIP or a Module among them. It is named by fingerprint.
 - **Type**: one kind of act that a specification defines, with its format. Every act names, inside, its specification and its type within it.
 - **Public and private.** A **public act** carries the key that opens its inside; a **private act**'s key is delivered to chosen recipients only, and a private act counts only once opened (Envelopes, rules 7 and 10).
-- **The signer's line.** Every act other than an act of the signer's identity chain names in `prev` the signer's previous act in its sequence, or none where it starts one, and carries its position and running summary (Identity; Envelopes, rule 13).
+- **The signer's line.** Every act other than an act of the signer's identity chain names in `prev` the signer's previous act in its sequence, or none where it starts one, and carries its position and running summary (Identity; rule 4).
 - **Knot**: an act naming another act by its act id, in one of its fields. An act that names another came after it, providing a trace of order; combined, these traces order acts across signers. Where no knot ties two acts, directly or through others, the acts show no order between them.
 - **Fork**: two acts naming the same predecessor, neither replacing the other. A verifier holding both answers **fork** (§5). What a fork means for the acts of a layer, and what resolves it, is that layer's part.
 - **Hint**: a field that only helps a reader find or show something: where a home can be reached, where bytes can be fetched, a note for a client. A hint is never checked, and MUST NOT be used for any validity decision (Envelopes, rule 6).
@@ -56,7 +56,7 @@ Written here once, for every part.
 3. The keys of each map are distinct and ordered by the bytewise lexicographic order of their encodings.
 4. A floating-point value is in the shortest of the half, single and double forms that preserves its value exactly, NaN payloads included (RFC 8949, section 4.1, preferred serialization).
 5. A text string is valid UTF-8.
-6. No data item is nested more than 128 levels below the outermost one (Envelopes, rule 2): an array's items, a map's keys and values, and a tag's content each sit one level below what holds them.
+6. No data item is nested more than 128 levels below the outermost one (rule 2): an array's items, a map's keys and values, and a tag's content each sit one level below what holds them.
 7. The bytes hold exactly one data item, with nothing after it.
 8. A simple value is written in one byte where it can be (0 to 23, `false`, `true`, `null`, `undefined`); a two-byte simple value below 32 is not well-formed.
 
@@ -78,6 +78,7 @@ The frame's tags are `MOR/inside`, `MOR/mmr-leaf` and `MOR/mmr-node`.
 - **Locked bytes**: the inside, encoded and locked with a content key. The outside commits to them by their hash, the **locked hash**, and to the unlocked inside by the **inside commitment**, a tagged hash of the encoded inside (§3).
 - **Salt**: 16 bytes of the inside, unpredictable to anyone without the signer's secrets, so that the inside commitment cannot be guessed from a short inside.
 - A hint, here, is a text field of the inside (§3).
+- **Chain**: the acts on one object, each naming in `objects` the chain and the act it follows in it, that act being its **predecessor** in the chain. A chain is named by its root act.
 
 ```cddl
 act = [ outside, locked: bstr, signature ]
@@ -96,12 +97,12 @@ inside = {
   0 => hash,            ; spec: the specification defining the type
   1 => uint,            ; type, numbered within that specification
   ? 2 => [* hash],      ; prev: the previous act in the signer's sequence, at most one; required on every
-                        ; everyday act, empty on the first of a sequence (Envelopes, rule 13)
-  ? 3 => [+ object],    ; objects: the chains this act belongs to, and the act it follows in each (Envelopes, rule 14)
+                        ; everyday act, empty on the first of a sequence (rule 4)
+  ? 3 => [+ object],    ; objects: the chains this act belongs to, and the act it follows in each (rule 5)
   4 => { * any => any },; payload, defined by the type
-  ? 5 => uint,          ; position in the signer's sequence (Envelopes, rule 13)
-  ? 6 => hash,          ; running summary of the signer's sequence before this act (Envelopes, rule 13)
-  ? 8 => [+ ref],       ; refs: acts or web resources this act refers to (Envelopes, rule 20)
+  ? 5 => uint,          ; position in the signer's sequence (rule 4)
+  ? 6 => hash,          ; running summary of the signer's sequence before this act (rule 4)
+  ? 8 => [+ ref],       ; refs: acts or web resources this act refers to (rule 6)
   ? 9 => tstr,          ; hint: never load-bearing (Envelopes, rule 6)
   10 => bstr .size 16,  ; salt
   ? 11 => hash          ; for: the root of the agreement the act is made for (§4); never on an act of
@@ -111,7 +112,7 @@ inside = {
 object = [ chain: hash, predecessor: hash ]   ; the chain's root act, and the act in that chain this one follows
 
 ref = hash                           ; another act, by its id
-    / [ act: hash, signer: hash ]    ; another act, and the identity that signed it (Envelopes, rule 20)
+    / [ act: hash, signer: hash ]    ; another act, and the identity that signed it (rule 6)
     / [ address: tstr, ? hash ]      ; a web resource, and optionally the hash of what was there
 
 signature = [ scheme: 1 / 2 / 3 / hash, key: bstr, sig: bstr ]   ; scheme as Identity defines it (Identity, §3)
@@ -138,11 +139,42 @@ Inside key 7 is not written, and never reused (the companion, 7.2). The two arra
 
 **Which summary an act carries.** The act at position `p` of a sequence carries `S(p − 1)`: the summary over every act before it, up to and including the previous one; the first act, at position 1, carries `S(0)`. A rotation records, in its kept tip for the act at position `p`, `S(p)`, the summary including that act: the one the act after it would carry (Identity, §3, "Rotation (type 1)"). Its test vectors, `S(0)` to `S(11)` and a three-act sequence among them, are given with Envelopes' conformance vectors (Envelopes, §6; §9), computed exactly as written here.
 
+### Every act
+
+A verifier checks the rules below in the order the bytes allow: the outside, then the locked bytes against the locked hash, then the inside once unlocked, against the inside commitment, then the inside's shape and its text. Bytes that fail rule 1 or 2 are not an Envelopes act; an act that fails rule 3, or Envelopes, rule 5 or 7, is invalid, whichever the verifier finds first; a scheme it does not implement (Envelopes, rule 4) makes the act unchecked only where no rule it can apply fails (Envelopes, §2, "Invalid").
+
+**Rule 1. One shape, in deterministic CBOR.** An act MUST decode as deterministic CBOR in the shape §3 gives ("The act"), the encoding and its conventions being those §3 gives ("Encoding and conventions"). Bytes with a key the shape does not list, outside or inside, are **not an Envelopes act** (§3).
+
+**Rule 2. No deeper than 128 levels.** In an encoded act, and in an encoded inside, no data item is nested more than 128 levels below the outermost item, the outermost item being at level 0 (§3, the encoding's item 6). Bytes that nest deeper are **not an Envelopes act**, for every verifier.
+
+**Rule 3. The lock and the commitments match.** The locked bytes MUST hash to the locked hash. Whoever unlocks the inside MUST check it against the inside commitment; an inside that does not match makes the act **invalid**.
+
+### Sequences
+
+Every everyday act (Identity, §2) carries, inside, its position in the signer's sequence and the running summary of that sequence before it (§3, "The running summary").
+
+- **Single lines.** Within a sequence, every act names at most one predecessor in `prev`. Parallel devices keep separate sequences (Identity, §2).
+- **Position.** The first act of a sequence (empty `prev`) has position 1; every later act has its predecessor's position plus one.
+
+**Rule 4. Position and summary.** An everyday act MUST carry a position and a running summary consistent with the line before it (the empty summary for the first act of a sequence), and `prev` (empty for the first act of a sequence), with at most one entry. An everyday act that carries no `prev` is **invalid**; one whose `prev` carries more than one entry is **invalid** too, act by act, as a missing `prev` is: the field's two bad shapes get one answer, which needs nothing but the act.
+
+Position and summary are not checked act by act, and nor is their absence: an everyday act missing either is read as one whose position or summary does not fit. They are checked when a line is rebuilt (Identity, §4.6, kept ancestry): an act whose position or summary does not fit the line leading to a kept tip cannot be proven kept, and is **unchecked** to a verifier that cannot rebuild the line (Identity, §4.6). Proving that a private act lies on a line needs that act's key, which its recipients and its signer hold.
+
+### Chains
+
+**Rule 5. Chains.** An act that belongs to an object's chain names, in `objects`, that chain and the act it follows in it: one entry normally, several where branches of one chain merge (the same chain in each entry), or where one act belongs to several chains (different chains). A chain may branch and merge.
+
 ## 4. The common fields
 
 **`for`.** Any act but an act of Identity MAY carry `for`: the **root** of the agreement it is made for. An **agreement** is what Agreements' part defines: one **Terms** act, the act that states what is agreed, and the acts made within it; its root is the act id of its Terms act. Only agreements are acted for: `for` names an agreement, never a person. No one acts in a person's name: a person's acts are signed by that person's own keys, whatever any Terms say; what looks like acting for a person is an agreement of its own, a **mandate**, built by its cMIP. An act that carries `for` is made in that agreement's name. Whether it counts there is Agreements' answer, **valid** or **not valid**, by the power that agreement's own Terms give and by no other act. The layer the act belongs to answers only **shown**, naming the agreement. In every layer, an act with no `for` is made in its signer's own name only, and MUST NOT later be counted as made for anyone (Agreements, rule 5.6.3).
 
 **`text`: the link to a Text act.** A **Text act** is an act of Text, type 0, whose payload carries one canonical text, which any client can show (Text). Every act of Envelopes, Money, Agreements and Development MUST have a way to find its **text**, a Text act: directly, by a field naming it by act id, or through an act it names whose own route reaches one. Acts of Identity, which are universal on the protocol, and acts of Text, which are text, need none; nor does an encryption key (Envelopes, type 4), an act of Identity's kind (Envelopes, rule 8). The field by which each act type reaches its text is that layer's part: Money's acts by `text`, or through the act they serve, answer or close; Agreements' Terms by `body`, its Statements through `terms`; Envelopes' and Development's acts by a field their parts add (Envelopes, §3; Development, §3, field 9). An act whose route reaches no text is **not valid**, by the rule its part gives the route; where the route runs through an act the verifier does not hold, the answer is **unchecked** (§5).
+
+**`refs`.** **Rule 6. References.** An act names other acts, or web resources, in `refs` (§7), meaning only "look at this": a reference is no entry of any chain, and no part reads what it means beyond that. A web reference MAY carry the hash of what was there when it was referenced, so that a reader can check it has not changed. An act that names a bake, or any other act, in `refs` is never a bake of its own: it pays nobody by itself.
+
+**A reference may name the act's signer.** A reference to an act MAY carry, beside the act id, the identity hash of the act's signer (§3, `ref`). A reader uses it only to know where to look: the signer's identity, its homes, its routes, then the act. It is never a validity rule: a reference that names no signer never makes an act invalid, and an act whose reference names a wrong signer stays valid; a wrong signer shows when the reference is followed, since the act fetched shows its own signer. The signer of a genesis is the identity it makes, whose hash is the genesis's own id.
+
+*Client conformance.* When the act referenced is public, the client that writes the reference MUST hold that act and MUST name its signer. When the act referenced is private, naming its signer is the writer's choice. A web reference names no signer.
 
 ## 5. The answers
 
@@ -228,7 +260,7 @@ Tasks 1, 3, 6 and 11 are asked another way than through a socket, each as its ro
 
 **`for`'s line.** Every act of the four layers that carries `for` (§4) carries the line A2, `for`, as a common line, in the form Agreements' part gives it (Agreements, §3, "The header lines").
 
-A field of the signer's own line (`prev`, §3, and any field a layer's part uses in its place) and a **reference** (`refs`: the field by which an act says "look at this" of an act it does not stand on; Envelopes, rule 20) are never entries of C5. Whether an act is valid or not valid, the latest, a fork, anchored, or any other answer of a verifier is never a line; a client MAY show the answer beside the line it bears on, in the words of the part that gives it, marked as the verifier's.
+A field of the signer's own line (`prev`, §3, and any field a layer's part uses in its place) and a **reference** (`refs`: the field by which an act says "look at this" of an act it does not stand on; rule 6) are never entries of C5. Whether an act is valid or not valid, the latest, a fork, anchored, or any other answer of a verifier is never a line; a client MAY show the answer beside the line it bears on, in the words of the part that gives it, marked as the verifier's.
 
 **The words' header is lines inside the text.** A text that acts are to find carries its header as lines of its own canonical text, written by a tool from the bytes of every act the text is used for, directly or indirectly. A header MUST NOT be written by hand: a tool writes it, from bytes, and from nothing else.
 
@@ -630,7 +662,7 @@ Rule 8 is not written (the companion).
 
 **The checks on every act.**
 
-1. Decode the act; reject it unless it is deterministic CBOR in Envelopes' shape (Envelopes, rule 1).
+1. Decode the act; reject it unless it is deterministic CBOR in Envelopes' shape (the frame, rule 1).
 2. Check that it is public, save a private link (rule 17): its content key is on the outside, and it opens the inside, which matches the inside commitment.
 3. Compute the act id from the outside.
 4. Check that the scheme is one this verifier implements and the signature is valid for the act id under the key in the signature. A scheme this verifier does not implement makes the act unchecked, not invalid.
@@ -923,7 +955,7 @@ A word in bold is defined where it first appears, here, in the frame or in Ident
 - **Valid**: a Text act in its format, carrying what rule 14 says and no more, whose every text field is canonical (rule 1), and which passes Identity's checks on every act and its everyday checks (Identity, §4.2).
 - **Unchecked**: nothing of this part's own: no rule here needs a cMIP or an act the verifier might lack, and a text format the verifier does not implement is lacking for no rule (rule 4). A Text act is unchecked where Identity makes it so: the act its binding names, or its signer's chain, not held, or a scheme the verifier does not implement (Identity, §4.2; the frame, §3).
 - **Shown**: of a Text act that carries `for`, naming the agreement (the frame, §2 and §4).
-- **Fork**: none of this part's: a Text act carries no `objects`, so it belongs to no chain this part defines (rule 14). Two Text acts naming one `prev` are a matter of the signer's sequence, which Identity checks (Identity, §2 and §4.6; Envelopes, §4.4); this part says nothing of them.
+- **Fork**: none of this part's: a Text act carries no `objects`, so it belongs to no chain this part defines (rule 14). Two Text acts naming one `prev` are a matter of the signer's sequence, which Identity checks (Identity, §2 and §4.6; the frame, §3, "Sequences"); this part says nothing of them.
 
 ### 3. The data each act carries
 
@@ -1025,7 +1057,7 @@ A word in bold is defined where it first appears, here, in the frame or in the p
 
 - **Envelope**: the actual packet of bytes; Envelopes is the layer.
 - **Content key**: the key that locks one inside or one media object; a new one for every object (rule 9).
-- **Chain**: the acts on one object, each naming in `objects` the chain and the act it follows in it, that act being its **predecessor** in the chain. A chain is named by its root act. Each part that defines an object defines its chain's rules; this part defines what all chains share (§4.5).
+- Each part that defines an object defines its chain's rules; this part defines what all chains share (§4.5).
 
 **Locking and delivery.**
 
@@ -1046,9 +1078,9 @@ A word in bold is defined where it first appears, here, in the frame or in the p
 
 **The answers.** Envelopes answers in the frame's words and no other (the frame, §5). Of what each is said here:
 
-- **Invalid**: an act that fails a check its own bytes fix: its locked bytes do not hash to the locked hash, or its opened inside does not match the inside commitment (rule 3); a text field that is not canonical (rule 5; Text, rule 1); a public act whose content key does not open its inside (rule 7); an act of Identity, or an encryption key, that is private, save a private link (rule 8); an everyday act with no `prev`, or with two entries in it (rule 13); an encryption key of version 0, of version 1 carrying field 1 or of a later version without it, or an X-Wing key of another length than its scheme's (§3). Where a rule the verifier can apply shows an act invalid, that is the answer, whatever else in the act the verifier cannot read (the frame, §5): an act of a specification the verifier does not implement, carrying a text field that is not canonical, is invalid, not unchecked (Text, rule 1).
-- **Not an Envelopes act**: bytes that do not decode as deterministic CBOR in the shape of the frame, §3 (an unlisted key, outside or inside, among them) or that nest deeper than the encoding allows (rules 1 and 2; the frame, §3); and bytes claiming a type of this part that fall outside its formats: a type this part does not define (2, 3 and 5 among them), a payload not in the form §3 gives, a bake carrying field 7 or 8. The same test, under its own specification, answers an act of every other layer and of every cMIP whose type that specification does not define, or whose payload is not in the format it gives: it is not an act of that layer, said with the layer's name, or, of a type a cMIP defines, with the cMIP named (the frame, §3 and §5).
-- **Unchecked**: the verifier lacks what a rule needs: the specification an act names, which it does not implement (rule 30); a scheme it does not implement (rule 4; Identity, rule 9); a private act's key, for every answer that depends on the inside (rule 10); the act or media a key delivery names, so that whether its key opens it cannot be told; the line a position or a running summary is checked against (rule 13). An act naming as its specification an act that is no specification (Development, §2 and rule 10) is unchecked to every verifier, naming that act: no client has adopted it, and none can.
+- **Invalid**: an act that fails a check its own bytes fix: its locked bytes do not hash to the locked hash, or its opened inside does not match the inside commitment (the frame, rule 3); a text field that is not canonical (rule 5; Text, rule 1); a public act whose content key does not open its inside (rule 7); an act of Identity, or an encryption key, that is private, save a private link (rule 8); an everyday act with no `prev`, or with two entries in it (the frame, rule 4); an encryption key of version 0, of version 1 carrying field 1 or of a later version without it, or an X-Wing key of another length than its scheme's (§3). Where a rule the verifier can apply shows an act invalid, that is the answer, whatever else in the act the verifier cannot read (the frame, §5): an act of a specification the verifier does not implement, carrying a text field that is not canonical, is invalid, not unchecked (Text, rule 1).
+- **Not an Envelopes act**: bytes that do not decode as deterministic CBOR in the shape of the frame, §3 (an unlisted key, outside or inside, among them) or that nest deeper than the encoding allows (the frame, §3 and rules 1 and 2); and bytes claiming a type of this part that fall outside its formats: a type this part does not define (2, 3 and 5 among them), a payload not in the form §3 gives, a bake carrying field 7 or 8. The same test, under its own specification, answers an act of every other layer and of every cMIP whose type that specification does not define, or whose payload is not in the format it gives: it is not an act of that layer, said with the layer's name, or, of a type a cMIP defines, with the cMIP named (the frame, §3 and §5).
+- **Unchecked**: the verifier lacks what a rule needs: the specification an act names, which it does not implement (rule 30); a scheme it does not implement (rule 4; Identity, rule 9); a private act's key, for every answer that depends on the inside (rule 10); the act or media a key delivery names, so that whether its key opens it cannot be told; the line a position or a running summary is checked against (the frame, rule 4). An act naming as its specification an act that is no specification (Development, §2 and rule 10) is unchecked to every verifier, naming that act: no client has adopted it, and none can.
 - **Valid**: an act in this part's shape and formats that passes the rules this part applies to it, Text's and Identity's (the frame, §2).
 - **Not valid**: an act of this part whose route reaches no text (§3, "The route to a text"; the frame, §4).
 - **Fork**: two acts naming the same predecessor in the same chain (rule 15); and, of the encryption key's chain, two acts naming one predecessor, resolved as Identity resolves a fork of the routes chain (§4.3).
@@ -1136,7 +1168,7 @@ contents = [ act: bstr, ? key: bstr .size 32 ]   ; the inner act, encoded whole,
 1. **Recipients.** `to` lists the recipients' identity hashes, and `capsules` holds one capsule per entry, in the same order. A container for a bare key has an empty `to` and exactly one capsule; a bare key is never combined with other recipients.
 2. **Locking.** A fresh 32-byte container key locks `contents` with XChaCha20-Poly1305 under the nonce, with no associated data. For each recipient, X-Wing encapsulates to its key (the identity's encryption key that counts, or the bare key) with fresh randomness: `ct` is the X-Wing ciphertext, and `wrapped` is the container key locked with XChaCha20-Poly1305 under the key `tagged_hash("MOR/sealed/wrap", shared secret)` and a nonce of 24 zero bytes.
 3. **No signature.** The container carries no key of its own and no signature: nothing on its outside is signed, and nothing in the core relies on it (rule 12). The core's one tag for the container is `MOR/sealed/wrap`; nothing is hashed under `MOR/sealed`, and a relay's own name for a container, a hash of its bytes, is the relay's business, above the core.
-4. **Opening.** A recipient decapsulates its own capsule, unwraps the container key, opens `contents`, and opens the inner act with the key given (or its own, for a public act), checked against its outside as any act is (rules 1 to 7). A key given for a public act fails this step.
+4. **Opening.** A recipient decapsulates its own capsule, unwraps the container key, opens `contents`, and opens the inner act with the key given (or its own, for a public act), checked against its outside as any act is (the frame, rules 1 to 3; rules 4 to 7). A key given for a public act fails this step.
 5. **Addressing (rule 11).** An inner act sent to an identity names that identity in its own `to`; one sent to a bare key names no one.
 
 #### The header lines
@@ -1163,13 +1195,7 @@ Every act of Envelopes but an encryption key carries header lines (the frame, §
 
 Every act names, inside, the specification that defines its type, by fingerprint, and a type number within it (the frame, §3). Every tag used by MOR begins with `MOR/` (the frame, §3).
 
-A verifier checks the rules below in the order the bytes allow: the outside, then the locked bytes against the locked hash, then the inside once unlocked, against the inside commitment, then the inside's shape and its text. Bytes that fail rule 1 or 2 are not an Envelopes act; an act that fails rule 3, 5 or 7 is invalid, whichever the verifier finds first; a scheme it does not implement (rule 4) makes the act unchecked only where no rule it can apply fails (§2, "Invalid").
-
-**Rule 1. One shape, in deterministic CBOR.** An act MUST decode as deterministic CBOR in the shape the frame gives (the frame, §3, "The act"), the encoding and its conventions being the frame's (the frame, §3). Bytes with a key the shape does not list, outside or inside, are **not an Envelopes act** (the frame, §3).
-
-**Rule 2. No deeper than 128 levels.** In an encoded act, and in an encoded inside, no data item is nested more than 128 levels below the outermost item, the outermost item being at level 0 (the frame, §3, the encoding's item 6). Bytes that nest deeper are **not an Envelopes act**, for every verifier.
-
-**Rule 3. The lock and the commitments match.** The locked bytes MUST hash to the locked hash. Whoever unlocks the inside MUST check it against the inside commitment; an inside that does not match makes the act **invalid**.
+Rules 1, 2 and 3 are not written: they are the frame's rules 1, 2 and 3 (the frame, §3).
 
 **Rule 4. The signature scheme.** An act's signature and scheme are checked as Identity says (the frame, §3; Identity, §3 and rule 9): a scheme the verifier does not implement makes the act **unchecked**, never valid.
 
@@ -1207,18 +1233,11 @@ A private act carries no key on its outside. Its key reaches each recipient in a
 
 #### 4.4 Sequences
 
-Every everyday act (Identity, §2) carries, inside, its position in the signer's sequence and the running summary of that sequence before it (the frame, §3, "The running summary").
-
-- **Single lines.** Within a sequence, every act names at most one predecessor in `prev`. Parallel devices keep separate sequences (Identity, §2).
-- **Position.** The first act of a sequence (empty `prev`) has position 1; every later act has its predecessor's position plus one.
-
-**Rule 13. Position and summary.** An everyday act MUST carry a position and a running summary consistent with the line before it (the empty summary for the first act of a sequence), and `prev` (empty for the first act of a sequence), with at most one entry. An everyday act that carries no `prev` is **invalid**; one whose `prev` carries more than one entry is **invalid** too, act by act, as a missing `prev` is: the field's two bad shapes get one answer, which needs nothing but the act.
-
-Position and summary are not checked act by act, and nor is their absence: an everyday act missing either is read as one whose position or summary does not fit. They are checked when a line is rebuilt (Identity, §4.6, kept ancestry): an act whose position or summary does not fit the line leading to a kept tip cannot be proven kept, and is **unchecked** to a verifier that cannot rebuild the line (Identity, §4.6). Proving that a private act lies on a line needs that act's key, which its recipients and its signer hold.
+Rule 13 is not written: it is the frame's rule 4 (the frame, §3).
 
 #### 4.5 Chains
 
-**Rule 14. Chains.** An act that belongs to an object's chain names, in `objects`, that chain and the act it follows in it: one entry normally, several where branches of one chain merge (the same chain in each entry), or where one act belongs to several chains (different chains). A chain may branch and merge.
+Rule 14 is not written: it is the frame's rule 5 (the frame, §3).
 
 **Rule 15. Forks.** Two valid acts naming the same predecessor in the same chain are a **fork**, provable from their signatures and insides (the frame, §3). Whether a fork is normal or a conflict, and what resolves it, is defined by the part that defines the object.
 
@@ -1228,11 +1247,7 @@ Position and summary are not checked act by act, and nor is their absence: an ev
 
 Rules 17, 18 and 19 are not written (the companion, 7.2).
 
-**Rule 20. References.** An act names other acts, or web resources, in `refs` (the frame, §7), meaning only "look at this": a reference is no entry of any chain, and no part reads what it means beyond that. A web reference MAY carry the hash of what was there when it was referenced, so that a reader can check it has not changed. An act that names a bake, or any other act, in `refs` is never a bake of its own: it pays nobody by itself.
-
-**A reference may name the act's signer.** A reference to an act MAY carry, beside the act id, the identity hash of the act's signer (the frame, §3, `ref`). A reader uses it only to know where to look: the signer's identity, its homes, its routes, then the act. It is never a validity rule: a reference that names no signer never makes an act invalid, and an act whose reference names a wrong signer stays valid; a wrong signer shows when the reference is followed, since the act fetched shows its own signer. The signer of a genesis is the identity it makes, whose hash is the genesis's own id.
-
-*Client conformance.* When the act referenced is public, the client that writes the reference MUST hold that act and MUST name its signer. When the act referenced is private, naming its signer is the writer's choice. A web reference names no signer.
+Rule 20 is not written: it is the frame's rule 6 (the frame, §4).
 
 #### 4.7 How acts reach people
 
@@ -1304,7 +1319,7 @@ The values these rules depend on and this part does not fix.
 - **The running-summary test vectors** (the frame, §3): `S(0)` to `S(11)` and a three-act sequence, given with this part's conformance vectors; the summaries over stand-in act ids are final, and the three-act sequence's at the freeze, when the specification fingerprints its acts name are fixed.
 - **The bake's field 9, `text`** (§3): the scribe's number.
 - **How a client finds the key deliveries and sealed containers addressed to it**, and how a home or relay is queried: transport's, which is not specified (the frame, §7; Development, §3, "A relay program"). The core fixes only what a client checks of what it finds: the act, the sealed container and the key delivery, in the formats of the frame, §3, and of §3.
-- **Length bounds**: none beyond the formats' and the encoding's depth (rule 2); homes and relays set their own.
+- **Length bounds**: none beyond the formats' and the encoding's depth (the frame, rule 2); homes and relays set their own.
 
 ## Money
 
@@ -1318,7 +1333,7 @@ Money also gives where a payment lands: the payee pointer and the vault, the two
 
 Money never defines a rail. A rail is used through a rail Module, whose rule checks the rail's proof. Money does no sums, holds no state between settled and not settled, and passes nothing to anyone new: what is paid to someone stays theirs, and anything that moves, moves through agreements.
 
-Money reads Identity for signers and their two keys (Identity, §2; rules 6 and 7), for the declarations slot (Identity, rule 31) and for what a rotation keeps (Identity, rules 33 and 34); the frame for the shape of an act (the frame, §3); Envelopes for its chains and forks (Envelopes, rules 14 and 15), for private acts (Envelopes, §4.2 and §4.3) and for money sent to a bare bake (Envelopes, rule 23); Text for the Text act to which a Money act links (Text, rule 14; the frame, §4); and Development for a rail Module's specification, its fields 5, 11 and 13, and for a unit, named by its specification's act id (Development, §3). An act of Money is checked by this part's rules, Envelopes', Text's and Identity's (the frame, §2); of what rests on an agreement it answers shown (rule 4). Every act of Money finds its text as §3 says.
+Money reads Identity for signers and their two keys (Identity, §2; rules 6 and 7), for the declarations slot (Identity, rule 31) and for what a rotation keeps (Identity, rules 33 and 34); the frame for the shape of an act and its chains (the frame, §3 and rule 5); Envelopes for forks (Envelopes, rule 15), for private acts (Envelopes, §4.2 and §4.3) and for money sent to a bare bake (Envelopes, rule 23); Text for the Text act to which a Money act links (Text, rule 14; the frame, §4); and Development for a rail Module's specification, its fields 5, 11 and 13, and for a unit, named by its specification's act id (Development, §3). An act of Money is checked by this part's rules, Envelopes', Text's and Identity's (the frame, §2); of what rests on an agreement it answers shown (rule 4). Every act of Money finds its text as §3 says.
 
 ### 2. Definitions
 
@@ -1591,7 +1606,7 @@ Agreements gives two acts, Terms and the Statement, and the rules by which a ver
 
 Every rule of this part is checked from copies of acts alone, and from what the keepers the Terms name hold, where 5.8 applies. No rule needs a particular server, platform or software author to remain for an agreement to be left: its parties dissolve it by a new agreement whose closing pointer meets its ending condition, wherever the new one is kept (5.5); what no later act reaches is said once, in 5.10.6.
 
-Agreements reads Identity for signers and their two keys, for what a rotation keeps and leaves out (Identity, rules 33 and 34) and for the declarations slot (Identity, rule 31); Text for the Text act that carries the words of Terms (Text, rule 14; the frame, §4); the frame for the shape of an act (the frame, §3); Envelopes for `prev`, sequences and forks (Envelopes, rules 13 and 15), for private acts (Envelopes, rule 10), for relays and the three verbs (the frame, §7; Envelopes, rule 26), for the bake and its chain, which Terms may name (Envelopes, §3 and §4.5), and for the anchoring task (Envelopes, task 11); Money for the invoice, the receipt and the invoice end, for what a receipt names (Money, rule 13), for every act of Money made for an agreement (Money, rule 4) and for an amount (Money, §2); and Development for how a cMIP is named and declares the tasks it fills and what it needs (the frame, §6; Development, rules 1 and 8, and §3, fields 2 and 14). An act of Agreements is checked by this part's rules, Money's, Envelopes', Text's and Identity's (the frame, §2); whether an act of another layer made for an agreement counts in its name is answered here (the frame, §2 and §4). Every act of Agreements finds its text as §3 says.
+Agreements reads Identity for signers and their two keys, for what a rotation keeps and leaves out (Identity, rules 33 and 34) and for the declarations slot (Identity, rule 31); Text for the Text act that carries the words of Terms (Text, rule 14; the frame, §4); the frame for the shape of an act, `prev` and sequences (the frame, §3 and rule 4); Envelopes for forks (Envelopes, rule 15), for private acts (Envelopes, rule 10), for relays and the three verbs (the frame, §7; Envelopes, rule 26), for the bake and its chain, which Terms may name (Envelopes, §3 and §4.5), and for the anchoring task (Envelopes, task 11); Money for the invoice, the receipt and the invoice end, for what a receipt names (Money, rule 13), for every act of Money made for an agreement (Money, rule 4) and for an amount (Money, §2); and Development for how a cMIP is named and declares the tasks it fills and what it needs (the frame, §6; Development, rules 1 and 8, and §3, fields 2 and 14). An act of Agreements is checked by this part's rules, Money's, Envelopes', Text's and Identity's (the frame, §2); whether an act of another layer made for an agreement counts in its name is answered here (the frame, §2 and §4). Every act of Agreements finds its text as §3 says.
 
 ### 2. Definitions
 
@@ -1640,7 +1655,7 @@ Every format of this part is closed (the frame, §3): bytes outside it are not a
 
 **The specification an act names, and its type** (E2). Terms are type 0, a Statement type 1. The specification is written `AGREEMENTS`: this chapter's name, computed from its own text (Development, rule 26; the frame, §9); its value waits for the frozen text. Encoding 3 computes it as the core computes this document's fingerprint (`Spec::mir_file_hash`; Development, rule 26 and §3), and gives draft 26's own, `SPEC_DRAFT_26` (`7ddb3b11…`), as the value its vectors rest on (§6). Under `AGREEMENTS`, a type other than 0 or 1 is not an Agreements act; an act that names another specification is no act of this part, and gets no answer here (the frame, §3).
 
-**The act around the payload** (E1, E3). A Terms act and a Statement are everyday acts: their outside names their signer and the binding of their signing key (Identity, §4.2), their inside carries `prev`, a position and a running summary, the next of all the signer's acts, a Text act included (Envelopes, rule 13), and they MAY be public or private. An act of this part MUST NOT carry `objects`: one that does is not an Agreements act (E3). It MAY carry `refs` and a hint (Envelopes, rules 6 and 20); `prev` and `refs` are knots, read by 5.13 as a naming in the payload is.
+**The act around the payload** (E1, E3). A Terms act and a Statement are everyday acts: their outside names their signer and the binding of their signing key (Identity, §4.2), their inside carries `prev`, a position and a running summary, the next of all the signer's acts, a Text act included (the frame, rule 4), and they MAY be public or private. An act of this part MUST NOT carry `objects`: one that does is not an Agreements act (E3). It MAY carry `refs` and a hint (Envelopes, rule 6; the frame, rule 6); `prev` and `refs` are knots, read by 5.13 as a naming in the payload is.
 
 #### Kinds of value
 
@@ -2072,7 +2087,7 @@ A field present on a kind that does not carry it, or absent where its kind carri
 
 **A relay program (kind 9).** A relay program is published as a specification, as a cMIP is. Its text says what the program does, in the core's names and no other: for which of the three verbs it answers, the lodge and the fetch (the frame, §7); what it keeps, acts, sealed containers or media, public acts or private too, of which layers (field 16); the roles it can play, a relay, a home, an inbox or a keeper (the frame, §7; Identity, §2; Agreements, §2); where an act that names, in `refs`, an act it holds is delivered; the grounds on which it refuses a lodge on its own account; and the limits the program fixes. The core decides none of these, and depends on none of them (the frame, §7): it gives the names. A relay program's specification says nothing of a running relay: not its address, not its operator, not its price, not how long it keeps, not whom it serves; those are the operator's signed acts and the Terms it sells under (Identity, §2; Envelopes, rules 26 and 29; Agreements). Transport is not specified (the frame, §7).
 
-**A client (kind 10).** A client is published as a specification of its own kind: its text names it and states what it implements, the layers (field 16) and the specifications (field 4); a new build is a new specification. Nothing is added to any other act for it: no act carries a mark of the client that made it, and this part reads none. An act MAY name the client that made it among its references (Envelopes, rule 20), which say "look at this" and decide nothing. *Included commentary. Publishing a client proves nothing of any act: it cannot show which client made an act, and it cannot make a maker publish. It gives a client a name, by fingerprint, that a person can read before trusting their keys to it, and that a community can point at; a community that wants an act to say which client made it builds that above the core, in the references, and the core vouches for none of it.*
+**A client (kind 10).** A client is published as a specification of its own kind: its text names it and states what it implements, the layers (field 16) and the specifications (field 4); a new build is a new specification. Nothing is added to any other act for it: no act carries a mark of the client that made it, and this part reads none. An act MAY name the client that made it among its references (the frame, rule 6), which say "look at this" and decide nothing. *Included commentary. Publishing a client proves nothing of any act: it cannot show which client made an act, and it cannot make a maker publish. It gives a client a name, by fingerprint, that a person can read before trusting their keys to it, and that a community can point at; a community that wants an act to say which client made it builds that above the core, in the references, and the core vouches for none of it.*
 
 **The MIR's fingerprint, and a test suite's (kinds 4 and 7).** This document is named by one fingerprint: `tagged_hash("MOR/spec", content)`, `content` the deterministic CBOR encoding of the map `{ 0 => 4, 9 => text }`, 4 the number of its kind and `text` its whole canonical text (Text, §4.1); a test suite's is the same, with 7. Each chapter of this document is named the same way, with 4 and the chapter's text, cut as rule 26 says. None is an act, and none has a creator (rule 26). The frozen text is committed to the genesis repository as a file of canonical text, save that the file may end with exactly one line break, which is not part of the text: the text is the file's content as UTF-8 with that one final line break removed, if present; a file whose text so read is not canonical text is refused. Anyone MAY publish the text as a Text act, so that it can be fetched as every text is; that act names nothing: the fingerprint names the document.
 
