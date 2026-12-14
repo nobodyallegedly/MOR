@@ -2,7 +2,7 @@
 
 ## LATEST: the MIR, final draft (14 December 2026)
 
-The current text of the core is **one document, the MIR** (MOR Inscribed Rules): a common frame and six chapters, Identity, Text, Envelopes, Money, Agreements and Development. It is in [`docs/mir/MIR.md`](../docs/mir/MIR.md), with its companion ([`docs/mir/MIR-companion.md`](../docs/mir/MIR-companion.md): the reasons, and what was moved out of the rules) and the report of its last session ([`docs/mir/report.md`](../docs/mir/report.md)). Merged on 14 December 2026 at the word of Nobody, allegedly (the ledger, `docs/decisions.md`). SHA-256 of `MIR.md`: `59bb592dc5a42b61639dd8eadb361368f027ca414c672b6c719712493e42de07`.
+The current text of the core is **one document, the MIR** (MOR Inscribed Rules): a common frame and six chapters, Identity, Text, Envelopes, Money, Agreements and Development. It is in [`docs/mir/MIR.md`](../docs/mir/MIR.md), with its companion ([`docs/mir/MIR-companion.md`](../docs/mir/MIR-companion.md): the reasons, and what was moved out of the rules) and the report of its last session ([`docs/mir/report.md`](../docs/mir/report.md)). Merged on 14 December 2026 at the word of Nobody, allegedly (the ledger, `docs/decisions.md`), and changed since by his own read of its first sections, the same day. SHA-256 of `MIR.md`: `c021da232a053c86be3df3d83363bc9c935d1ba3c5b698d1bfcee0a988352a45`.
 
 It is a final draft, not frozen. What it still waits on is marked in it and is the codemeister's: some field numbers to confirm, Money's byte format, and the short proof that an act lies within a kept line. The chapters' names have no final values until the text is frozen.
 

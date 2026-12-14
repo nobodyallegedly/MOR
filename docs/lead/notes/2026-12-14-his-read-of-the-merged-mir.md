@@ -121,3 +121,13 @@ The codemeister read the three against the code (its branch `claude/pensive-rubi
 ## A check of its own, from the pattern of his read (the lead's)
 
 The pass lists every term the frame uses before it defines it, and every term used in the frame and defined nowhere in it, each with the line of its first use: his read stopped three times on such words ("format", "specification", "type") and once on a coined one where a plain word existed ("taken"). It changes none of them; the list comes back to the lead.
+
+## R1's nine questions, answered (14 December, 19:50)
+
+*R1 placed items 1 to 6 and 8 to 13 (pull request 643, merged; `MIR.md` sha256 c021da232a053c86be3df3d83363bc9c935d1ba3c5b698d1bfcee0a988352a45, recomputed by the lead; 58,678 words; counts unchanged). The lead's, to check. Two small things wait for the next pass over the document; nothing runs for them alone.*
+
+1, 2, 3, 6, 8, 9: kept, as the session leans. 4: no list is added for the three kinds of sentence; the head keeps its own until the freeze.
+5. **The signing bullet's pointer** reads "(Identity, rules 1, 5 and 27)": the genesis, an act of the chain, and `binding`. At the next pass.
+7. **Identity's rule 12** takes "fully" where it repeats that a verifier holds an act, to say one thing with the frame. At the next pass.
+
+**The check of its own** (22 terms used before they are defined; 33 used in the frame and defined nowhere in it) is in `docs/mir/report.md` and goes to the sweep for misplaced things as its ground.
