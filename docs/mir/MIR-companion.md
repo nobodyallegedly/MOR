@@ -1932,3 +1932,13 @@ The column "Whom it makes you trust" left every chapter's task table; each cell 
 | 22 | Spot (Terms, the socket of each role in `parties`) | whoever the cMIP names as confirming |
 | 23 | Kind (Statement, `kind`, where it is a socket) | none: definition only |
 | 24 | Keepers (Terms, the keepers' socket beside `keeper`) | the keepers it counts; anyone can recompute what the keepers hold |
+
+### 13.3 His sentences that were quoted in the MIR's text
+
+Part two of the MOR lead's note: his sentences quoted inside the MIR's text, each introduced "In his words", leave the MIR and stand here, beside the rule each explained; the rules say what they said without them. Each is word for word in the ledger at bbb5b62b.
+
+- **The frame, §4, "`text`: the link to a Text act"**, after "…through an act it names whose own route reaches one.": "The link is compulsory, how it is delivered, directly or indirectly may vary" (the ledger, "Every act links to a text", 27 November, 23:18–23:19). The rule keeps it: every act of the four layers MUST have a way to find its text, directly or through an act it names.
+- **Identity, §4.7, "The end"**, after "…a link confirmed while the identity was alive is what shows both sides (rule 14).": "That’s all that MOR1 sees, plus a pointer to the other protocol." (the ledger, "The transfer is an end, one way; the pointer while alive is a link", 11 December, 19:37–19:42). The rule keeps it: an end's pointer is the holder's own claim, and shows nothing of the other side.
+- **Money, rule 11, "The payer"**, after "…a receipt the payer brings in is one that identity signs.": "Agreed. It need a Mor identity tied to it" (the ledger, "The payer is a MOR identity tied to the payment", 12 December, 14:50–14:53; the typo kept). The rule keeps it: the payer is the MOR identity the invoice names in `to`.
+
+C3's nine questions for the MOR lead ("What needs a choice" in C3's report) are answered by its note: the session's leans, all; the ninth moot, the commentary it bore on (the frame, §7) having left the MIR (13.1, item 2). No line of the MIR changed for them.
