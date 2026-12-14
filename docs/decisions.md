@@ -111,6 +111,9 @@ His message whole: "Let’s replace the wish… We’re working towards a final 
 - *Arrived at (to check):* "Personal responsibility has to start somewhere." is his, and it is commentary. A specification leads to the specifications it specifies; its publishing is signed.
 - *The lead's, to check:* the two sentences of included commentary, neither changing a rule: at the frame's §7, that the header translates an act where it creates an obligation and nothing before it, acts of Identity and of Text carrying none by design; at Development, that a specification's act id leads, by its creator's signature, to an identity or an agreement and its payee pointer, and by the specifications it names, to theirs in the same way, what is paid along that map being the Terms' business. That the second names no spot and no mechanics. That the link from a Module to its cMIP is read by verifiers and the rest of the map is each creator's own claim.
 
+**The case studies are next for the MOR team, once the MIR is finalized** (14 December, 14:20–14:30). He asked for "MOR in one page" to be redrafted (version 12, the MOR lead's; version 13, the scribe's editor's pass, checked by the lead with two corrections; both in `docs/`, not yet approved) and for the repository's README to be cleaned and updated (pull request 616). The lead flagged that the case studies were written before the rewrite and name things the core no longer holds. He: "Absolutely, once the MIR is finalized and Dubsar works on prototypes the case studies documents are next for MOR team"
+- *Arrived at (to check):* once the MIR is finalized, and while Dubsar works on prototypes, the case studies are the MOR team's next documents.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**
