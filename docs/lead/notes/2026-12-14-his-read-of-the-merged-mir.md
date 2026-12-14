@@ -45,3 +45,7 @@ In the common fields' section, under `for`, the sentence beginning "An act that 
 "An act that carries `for` is made in that agreement's name. Whether it counts there is Agreements' answer, **valid** or **not valid**, by the power that agreement's own Terms give and by no other act. The layer the act belongs to answers only **shown**, naming the agreement."
 
 The pointers the old sentence carried are kept only where a rule needs them to be applied: that every valid names what it was checked under is the answers' section's own; the pass says where each pointer went. Any citation elsewhere of the cut sentence is mended and listed.
+
+## 6. "Compromised", not "taken" (the ledger, same entry, 18:23)
+
+The paragraph on client conformance ends, in his words: "Such a rule holds only in a client that is not compromised; the bytes cannot tell." The definition of **taken** goes with the term. Where "taken" carried that sense elsewhere it becomes "compromised": "one taken client" (the frame, the header's section, client conformance: matching) and "a taken signing key's reach" (Money, the commentary at rule 2). Every other "taken" is the ordinary verb and stays, "an identity taken with both keys" among them, which he read and kept. The pass lists each occurrence and what it did.
