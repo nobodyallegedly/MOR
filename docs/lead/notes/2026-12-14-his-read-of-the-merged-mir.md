@@ -93,3 +93,15 @@ The frame's bullet "How an act is written" becomes:
 *(Five bullets for one, then. The last two replace "Specification and type", which he found to hold what was not needed and to leave unclear what it defined; the ledger, 18:58–18:59.)*
 
 **Format**, **Specification** and **Type** are as he accepted them; **Closed formats** is the text as it stood, which he kept; the first bullet is the lead's, to check. What leaves the frame here (how a chapter and every other specification get their names; "a changed specification is a new specification"; the list of the kinds of specification; the document's one fingerprint and the seven names "in the same way"; "whose words are a Text act it names"; the pointers to Envelopes, §3) is shown to stand in Development's chapter, or moved there, and listed. Where a later sentence of the MIR defines "format" in other words, the two are made one.
+
+## 11. Knot (the ledger, same entry, 19:08–19:12). In the single pass.
+
+The frame's bullet becomes, his two sentences and the third he accepted:
+
+- **Knot**: an act naming another act by its act id, in one of its fields. An act that names another came after it, providing a trace of order. Where no knot ties two acts, directly or through others, the acts show no order between them.
+
+The two clauses cut ("What an act names is what it is read against"; "knots are read in fields, never in an act's content") go to the companion; where a rule elsewhere cites either, the pass mends the citation and lists it.
+
+## A check of its own, from the pattern of his read (the lead's)
+
+The pass lists every term the frame uses before it defines it, and every term used in the frame and defined nowhere in it, each with the line of its first use: his read stopped three times on such words ("format", "specification", "type") and once on a coined one where a plain word existed ("taken"). It changes none of them; the list comes back to the lead.
