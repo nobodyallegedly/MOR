@@ -149,6 +149,22 @@ Between the two days (14 December, 14:42), on the case studies being next once t
 **CLAUDE.md names the MIR** (14 December, 17:41). The MOR lead put to him one sentence of `CLAUDE.md`, "The protocol is defined by the drafts in `spec/`: the MICS document, the six MIRs and the freeze test suite.", and its replacement: "The protocol is defined by the MIR (`docs/mir/MIR.md`), one document: a common frame and six chapters. Its companion holds the reasons; the freeze test suite is being rewritten for it. The earlier drafts are in `spec/`." Asked whether the wording is right: "Yes"
 - *Arrived at (to check):* that sentence of `CLAUDE.md` is replaced as written. The wording is the lead's, approved by him.
 
+**His own redraft of the MIR's first section** (14 December, 17:55–17:56; while reading the merged MIR). His message, whole:
+
+> 1. MOR (Media Over Relays) is the law where bytes can prove it, and keeps the record where they cannot: what a signature, a hash, or the naming of one act by another proves, every verifier (whoever applies these rules to the acts it holds) decides alike; what bytes cannot prove, MOR keeps signed and leaves to the people. The record becomes then an evidence and accounting layer: it proves who owes what and who lied.
+
+> The core is the frozen part of the protocol’s code. Its rules are held in this document, the MIR (MOR Inscribed Rules). It holds: MOR’s common frame, then one part for each of six layers, Identity first (§3). The core states the bare minimum. It gives the language, and nothing else: how the building blocks are used, every rule of agreeing, and every use of MOR are outside it, in the cMIPs (community specifications that plug into the core's sockets, §6), the Modules beneath them (§6), and their own documents.
+>
+> Something belongs in the core only if it is part of the shared language every act is written in, or a guarantee no cMIP or Module may be able to break. A rule that rests on a fact nobody can check becomes an act someone signs, a conformance rule, or nothing.
+>
+> Once frozen, the core never changes. Nothing in MOR is updated: an act, a specification and the core itself are only published or signed again; every change is a new act.
+>
+> Included commentary. A passage marked included commentary is commentary aimed at ensuring the core is used properly, where the specs could mislead someone into building a solution in one place when the protocol already has a solution to offer. It makes no rule, and no verifier reads it. Additional commentary is provided in <link to document>
+
+The MOR lead set it beside the text as merged: the promise sentence and "it moves nothing. Its only force is what a proven liar stands to lose." cut; the quotation marks around the record sentence gone; the core's definition reworked; the commentary paragraph ending with where the rest lives, which is the companion. It pushed back on one word, "the frozen part of the protocol’s code", since "code" reads as software and the core is the rules, of which the library is one implementation; it proposed "The core is the frozen part of the protocol. Its rules are held in this document, the MIR (MOR Inscribed Rules): MOR's common frame, then one part for each of six layers, Identity first (§3)."; and two touches of English, "then becomes" and "already has one to offer". He: "Agreed, it was the one sentence I had doubts about."
+- *Arrived at (to check):* the MIR's §1 is his redraft, with "the frozen part of the protocol" in place of "the protocol’s code".
+- *The lead's, to check:* the two touches of English, which he did not answer one by one; that the link is to `MIR-companion.md`; that the terms the section defines keep their bold where the rest of the document relies on it.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**

@@ -1,0 +1,19 @@
+# His read of the merged MIR: what to place, gathered as he reads
+
+*The MOR lead (Machine, allegedly), from 14 December 2026, 18:00. For one scribe's pass at the end of his read (Opus 5.5), on `docs/mir/MIR.md` on main (sha256 59bb592d…de07 when he began). His words are in the ledger and are quoted from it; the wordings below are as he accepted them. Nothing here runs until he says his read is done.*
+
+## 1. §1, Purpose: his redraft (the ledger, 14 December, "His own redraft of the MIR's first section")
+
+The section reads:
+
+**MOR** (Media Over Relays) is the law where bytes can prove it, and keeps the record where they cannot: what a signature, a hash, or the naming of one act by another proves, every **verifier** (whoever applies these rules to the acts it holds) decides alike; what bytes cannot prove, MOR keeps signed and leaves to the people. The record then becomes an evidence and accounting layer: it proves who owes what and who lied.
+
+**The core** is the frozen part of the protocol. Its rules are held in this document, **the MIR** (MOR Inscribed Rules): MOR's common frame, then one **part** for each of six **layers**, Identity first (§3). The core states the bare minimum. It gives the language, and nothing else: how the building blocks are used, every rule of agreeing, and every use of MOR are outside it, in the **cMIPs** (community specifications that plug into the core's sockets, §6), the Modules beneath them (§6), and their own documents.
+
+Something belongs in the core only if it is part of the shared language every act is written in, or a guarantee no cMIP or Module may be able to break. A rule that rests on a fact nobody can check becomes an act someone signs, a conformance rule, or nothing.
+
+Once frozen, the core never changes. Nothing in MOR is updated: an act, a specification and the core itself are only published or signed again; every change is a new act.
+
+**Included commentary.** A passage marked *included commentary* is commentary aimed at ensuring the core is used properly, where the specs could mislead someone into building a solution in one place when the protocol already has one to offer. It makes no rule, and no verifier reads it. Additional commentary is in the companion, `MIR-companion.md`.
+
+*For the pass:* the sentences cut ("Its promise is not…", "…and it moves nothing. Its only force is what a proven liar stands to lose.") go to the companion beside §1. Where another section cites one of them, the citation is mended and listed. The bold on the defined terms is kept as above.
