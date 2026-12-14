@@ -71,3 +71,11 @@ The frame's bullet **Fingerprint** becomes two, as he accepted them:
 - **Act id**: an act's fingerprint. It is computed from the act's outside and not from its signature, so a signature never changes which act is meant. An act is named by its act id, never by a place.
 
 The pointer "(Envelopes, §3)" is kept at the act id until item 7 moves the shape into the frame, and goes then.
+
+## 9. How an act is signed (the ledger, same entry, 18:34–18:36). In the single pass.
+
+The frame's bullet becomes, as he accepted it:
+
+- **How an act is signed.** The signature signs the act id, with a key of the signer's identity, under a scheme Identity names. Which key signs which act, and how it is bound to the identity, is Identity's (Identity, rule 1). A verifier MUST check that the signature is valid for that key, and that the key is bound to the signer's identity by an act that counts. A verifier that does not implement the scheme MUST NOT treat the act as valid: it answers **unchecked** (§5).
+
+**Before the three cases leave the frame**, the pass shows where Identity's chapter states each: that every act but an act of the identity chain is bound by its `binding`; that an act of the chain is signed by the key the chain act before it commits; that the genesis is signed by the signing key it declares; and that a scheme is named by a founding scheme's number or by a signature-scheme specification's fingerprint. A clause that stands only in the frame today is moved to Identity, in its words, and listed; none is dropped. The count of MUST and MUST NOT is unchanged by this item.
