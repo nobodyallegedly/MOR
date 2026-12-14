@@ -79,3 +79,14 @@ The frame's bullet becomes, as he accepted it:
 - **How an act is signed.** The signature signs the act id, with a key of the signer's identity, under a scheme Identity names. Which key signs which act, and how it is bound to the identity, is Identity's (Identity, rule 1). A verifier MUST check that the signature is valid for that key, and that the key is bound to the signer's identity by an act that counts. A verifier that does not implement the scheme MUST NOT treat the act as valid: it answers **unchecked** (§5).
 
 **Before the three cases leave the frame**, the pass shows where Identity's chapter states each: that every act but an act of the identity chain is bound by its `binding`; that an act of the chain is signed by the key the chain act before it commits; that the genesis is signed by the signing key it declares; and that a scheme is named by a founding scheme's number or by a signature-scheme specification's fingerprint. A clause that stands only in the frame today is moved to Identity, in its words, and listed; none is dropped. The count of MUST and MUST NOT is unchanged by this item.
+
+## 10. How an act is written: four bullets for one (the ledger, same entry, 18:45–18:50). In the single pass.
+
+The frame's bullet "How an act is written" becomes:
+
+- **How an act is written.** Every act is encoded in deterministic CBOR, in one shape; the encoding's conventions are written once, in Identity's part. Every text field is canonical text (Text).
+- **Format**: what a type of act carries, written out field by field: which fields, of what kind, and which are required. Each layer's part gives the formats of its acts.
+- **Closed formats.** Every map a format defines is closed. A key the format does not list, a required key missing, or a value of the wrong kind puts the bytes outside the format, and the answer is **not an act of that layer** (§5).
+- **Specification and type.** Every act names, inside, the **specification** that defines its **type**, and the type within it. A specification is named by fingerprint: a chapter of this document by a name computed from its own text, every other specification by the act id of the act that publishes it (Development, rule 26). A changed specification is a new specification, with a new name.
+
+**Format** is his, accepted word for word; **Closed formats** is the text as it stood, which he kept; the first and the fourth are the lead's split, to check. What leaves the frame here (the list of the kinds of specification; the document's one fingerprint and the seven names "in the same way"; "whose words are a Text act it names"; the pointers to Envelopes, §3) is shown to stand in Development's chapter, or moved there, and listed. Where a later sentence of the MIR defines "format" in other words, the two are made one.
