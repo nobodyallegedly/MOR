@@ -335,3 +335,95 @@ Not changed by the move: "not an act of that layer" stands on six lines (38, 64 
 The code's words. The core at c625dd77 does not use the MIR's words for this case: `open-act.json` answers `shape` (three cases) and `cbor` (one); `core/src/agreements_new/check.rs:123–126` answers "Rejected" with the rule's name ("Envelopes rule 1", "Envelopes rule 2"); `core/examples/gen_vectors.rs:485` still says "an unknown key on the outside makes the act invalid", draft 12's word, which E1 changed to "not an Envelopes act" (the companion, 767–768). Whatever he decides, the codemeister's list (stage 4) carries these.
 
 History, for the lead: draft 12's rule 1 said "an unknown key, outside or inside, makes it invalid"; E1 wrote "**not an Envelopes act**" (the companion, 7.5, 767–768, and 881, 888), the frame's word "with this layer's name" (845, 849). The frame's §3 Closed formats and §5 were written for a layer's format; the shape was a layer's format then.
+
+## Stage 3. The proof, and the counts
+
+### The proof: every A unit on a Text act, a Money act and an Identity act
+
+His line: "even a text act is shaped that way". Each A unit is shown to apply to a Text act by Text's own lines, then to an act of Money (an invoice, or any act of Money: Money's chapter states its acts' shape in one pointer) and to an everyday act of Identity (a routes act, type 3) by Identity's lines. Where a chapter does not name the field itself, the proof is the chapter's pointer to the shape, which is itself the point: the pointer reads the same for every layer.
+
+| A unit | A Text act (Text, §2 and §3) | A Money act (Money, §1 and §3) | An Identity act (Identity, §3 and §4.2) |
+| --- | --- | --- | --- |
+| A1, the triple | 882: "Besides what every act carries (Envelopes, §3), a Text act carries …" | 1353: "Every act of this part is an act in Envelopes' shape (Envelopes, §3)" | 319: "Every act is an act in Envelopes' shape: an outside …, a locked inside …, and a signature"; 562, step 1: "Decode the act" |
+| A2, the outside | 882: "on its outside, `signer`, `binding`, its content key if it is public, and `to` where it is addressed or answers someone" | 1353: "Payee pointers are public; invoices, receipts and invoice ends are private by default" (the content key's presence); the rest by 1353's pointer | 319: "`signer`, `binding`, commitments, and for a public act its content key"; 323: the genesis and a rotation carry no `binding`; "outside `to`" not read on a chain act; 566, everyday check 1: "`signer`, `binding` and `prev` are present" |
+| A3, the inside | 882: "inside, `spec` (`TEXT`), `type` 0, the fields of the signer's line (`prev`, its position and its running summary …), the payload above, and optionally `refs` … and `hint`; and `for`" | 1353: "names, inside, the specification that defines its type"; 1371: "`for` … at inside key 11 (Envelopes, §3)"; the rest by 1353's pointer | 319: "`spec`, `type`, `prev`, `objects`, payload, position, summary, `refs`, hint, salt, `for`"; 291: `spec` written `IDENTITY`; 323: "an inside position or running summary (inside keys 5 and 6) on an identity-chain act is not read" |
+| A4, `object` | 882: "A Text act carrying `objects` is **invalid**": the entry is read to be refused | 1308: Envelopes read "for the shape of an act, its chains and forks (Envelopes, §3; rules 14 and 15)" | 325: "the act carries the entry `[ chain, named ]`"; the table 329–333 |
+| A5, `ref` | 882: "optionally `refs` (the acts or web resources it responds to or mentions)" | by 1353's pointer (Money's chapter names `refs` nowhere) | 319 lists `refs`; 323: "nor are its `refs`" on a chain act |
+| A6, the signature | 863: "Signed by: signing key" | 1308: "Money reads Identity for signers and their two keys" | 562, step 4: "the signature is valid for the act id under the key in the signature"; 287 |
+| A7, key 7 unused; the `ref` forms | by 882's "what every act carries" | by 1353's pointer | by 319 |
+| A8, how it fits together | 871: "public or private as any act is (the frame, §3)"; 888: "a private act counts only once opened" | 1353: public, or "private by default, visible to whom their signer gives them (Envelopes, §4.2 and §4.3)" | 562, steps 2 and 3: "its content key is on the outside, and it opens the inside, which matches the inside commitment. Compute the act id from the outside." |
+| A9, the order of checks | 880: "The payload is decoded strictly … Bytes whose payload is not in this form … are **not a Text act**": the inside's shape after the outside's | by 1353's pointer and "Every format of this part is closed (the frame, §3)" | 562, steps 1 to 4, in that order |
+| A10, rule 1 | 859: "Encoding, formats, hashes, "Written for people" and the envelope are written once, in Identity's part"; 880 | 1353: "Encoding, formats, hashes and "Written for people" are written once, in Identity's part" | 562, step 1: "reject it unless it is deterministic CBOR in Envelopes' shape (Envelopes, rule 1)" |
+| A11, rule 2 | 859 (the encoding, Identity's, whose item 6 is this rule) | 1353 (the same) | 258: "No data item is nested more than 128 levels below the outermost one (Envelopes, rule 2)" |
+| A12, rule 3 | 882: "its content key if it is public"; 888: "only those who hold its key can check this, and they MUST before counting it" | 1353: public or private by default | 562, step 2: "it opens the inside, which matches the inside commitment" |
+| A13 to A15, locked bytes, salt, hint | 882: "`hint`"; the salt among "what every act carries" | by 1353's pointer | 319: "hint, salt"; 323: "hint … not read" on a chain act |
+| A16, sequences and rule 13 | 882: "the fields of the signer's line (`prev`, its position and its running summary: the frame, §3)"; 855: "Two Text acts naming one `prev` are a matter of the signer's sequence, which Identity checks (…; Envelopes, §4.4)" | Money's chapter names neither `prev`, position nor the summary: its acts carry them by 1353's pointer alone (an observation for the lead, not a flaw found) | 202: the kept tip's "position in the sequence and the running summary"; 323: the genesis and a rotation carry no `prev`, "Their position is the one in their payload"; 566: "`signer`, `binding` and `prev` are present" |
+| A17, the running summary | 882: "its running summary" | by 1353's pointer | 202: "(Envelopes, §3, "The running summary")"; 666: the kept tip's summary "(Envelopes, §3, "The running summary")" |
+| A18, rule 20 | 882: "`refs` (the acts or web resources it responds to or mentions)" | by 1353's pointer | 319; 323 |
+| A19 to A28, the encoding and formats | 859: "written once, in Identity's part (Identity, §3; the frame, §3)"; 880: "decoded strictly: a closed map, … (Identity, §3, "Formats")" | 1353: "written once, in Identity's part (Identity, §3; the frame, §3)"; "Every format of this part is closed" | 249: "Written here once, for every part (the frame, §3)" |
+| A29, the act id | 882 (what every act carries); the frame's C1, 130 | 1353 | 276; 562, step 3 |
+
+Development's specification, for completeness: 2002, "A specification is an everyday act of its signer (Identity, §2), public or private as any act is (the frame, §3)"; 1984: "a specification carries no `objects` … Two specifications naming one `prev` are a matter of the signer's sequence". Agreements' Terms: 1626 ("The acts are written as every act is (Envelopes, §3)") and 1630 ("their inside carries `prev`, a position and a running summary … (Envelopes, rule 13) … It MAY carry `refs` and a hint (Envelopes, rules 6 and 20)").
+
+### The counts
+
+| Count | Value |
+| --- | --- |
+| Units inventoried | 137 (Envelopes 108; Identity's §3 29) |
+| A, the frame's | 33 (Envelopes 23; Identity 10) |
+| B, the chapter's own | 66 (Envelopes 59; Identity 7) |
+| C, not clear | 38 (Envelopes 26; Identity 12) |
+| Envelopes' rules written | 27 (1 to 16, 20 to 27, 29, 30, 31) |
+| Rules in A | 5: rules 1, 2, 3, 13, 20 |
+| Rules in B | 10: rules 11, 12, 21, 22, 23, 24, 25, 26, 27, 29 |
+| Rules in C | 12: rules 4, 5, 6, 7, 8, 9, 10, 14, 15, 16, 30, 31 |
+| MUST in the A rules | 6 (rule 1: 1; rule 3: 2; rule 13: 1; rule 20's client-conformance paragraph, 1222: 2) |
+| MUST NOT in the A rules | 0 |
+| SHOULD in the A rules | 0 |
+| MAY in the A rules | 2 (1218; 1220) |
+| In A units that are not rules | MUST 1 (Identity, 262: "A verifier MUST reject bytes that are not in this encoding"); no other obligation word |
+| The total the next pass must keep, A rules alone | MUST 6, MUST NOT 0, SHOULD 0, MAY 2 |
+| The total if Identity's conventions move too | MUST 7, MUST NOT 0, SHOULD 0, MAY 2 |
+| The MIR's totals, unchanged by any move | MUST 71, MUST NOT 37, SHOULD 22, MAY 62 (R1's guard) |
+
+**Citations to mend**, by count and by file (a citation is a line that names a moved unit by "Envelopes, §3", "Envelopes, rule n", "§3" inside Envelopes, or by the words "Envelopes' shape"):
+
+| Where | Lines | Count |
+| --- | --- | --- |
+| `MIR.md`, the frame | 31, 34, 42, 138, 171 | 5 |
+| `MIR.md`, Identity | 185, 202, 258, 276, 319 (with its words), 562 (with its words), 666 | 7 |
+| `MIR.md`, Text | 836, 882 | 2 |
+| `MIR.md`, Envelopes, lines that stay and cite a moved unit | 981, 982, 983, 1115, 1256, 1293, 1294 | 7 |
+| `MIR.md`, Money | 1308, 1353 (with its words), 1371 | 3 |
+| `MIR.md`, Agreements | 1581, 1626, 1630, 1688, 1710, 1749, 1807 | 7 |
+| `MIR.md`, Development | 1959, 2062, 2092, 2098 | 4 |
+| **`MIR.md`, in all, if the A column moves as listed** | | **35** |
+| `MIR.md`, more, if Identity's conventions (A19 to A28) move too | 36 (its words), 859, 880, 947, 994, 1990, 2032 | 7, so 42 in all |
+| `MIR-companion.md`, §2 "§3 The act", describing the frame as it stands | 108, 110 | 2 (would follow) |
+| `MIR-companion.md`, records that keep their day's numbers | 902, 904, 906, 912, 1106, 1332, 1334, 1336, 1673, 1902 | 10 (not mended) |
+| `core/src/act.rs` | 122, 445, 632, 641, 721, 746 | 6 (3 draft-era numbering) |
+| `core/src/identity.rs` | 7 | 1 |
+| `core/src/cbor.rs` | 87, 115 | 2 (draft-era numbering) |
+| `core/src/agreements_new/check.rs` | 124, 125, 126, 212, 215, 216 | 6 (rejection strings and comments) |
+| `core/vectors/agreements_new_check.py` | 358, 360, 366, 371, 378, 380, 384, 386, 405 | 9 (rejection strings) |
+| `core/vectors/agreements-new/invalid.json` | 14, 19, 31, 36, 48, 53, 65, 70, 184, 189, 201, 206 | 12 (vectors) |
+| `core/vectors/agreements-new/README.md` | 17 | 1 |
+| `core/examples/support/agreements_new.rs` | 554, 555, 558, 562, 578, 581 | 6 (vector cases) |
+| `core/tests/agreements_new_vectors.rs` | 77 | 1 |
+| `core/tests/act.rs` | 2, 292 | 2 |
+| `core/tests/drafts_after_step_15.rs` | 8, 224 | 2 |
+| `core/tests/refs_f272.rs` | 1 | 1 (cites draft 9's rule 20) |
+| `core/examples/gen_vectors.rs` | 485, 500 | 2 |
+| `core/examples/support/verdicts.rs` | 543, 1382, 1407, 1416, 3382, 3383, 3393 | 7 (vector cases) |
+| `core/vectors/verdicts.json` | 9663, 9713, 9730, 9893, 9910, 9928 | 6 (vectors) |
+| `core/vectors/README.md` | 26, 27 | 2 |
+| `core/vectors/check.py` | 495 | 1 |
+| `core/examples/support/agreements_26_checker.rs` | 222, 227, 229 | 3 (quote the MIR at a pinned commit: a record) |
+| `core/vectors/agreements-26/valid.json`, `reference-payloads.json`, `invalid.json` | 682, 683, 873; 428; 2234 | 5 (the same pinned quotes) |
+| **The code at c625dd77, in all** | 21 files | **75 lines**, of which 5 draft-era numbering and 9 pinned quotes |
+| The code, more, if Identity's conventions move | `core/src/cbor.rs:4`, `core/src/lib.rs:8`, `core/src/text.rs:154`, `core/vectors/README.md:22`, `core/vectors/agreements-new/README.md:7` | 5 |
+| The code on main at 4ebd3e80 | the same files less `agreements_new`, `agreements-new` and `agreements-26` (which are on `claude/verifier-3` only), at shifted lines (`act.rs` 438, 622, 631, 711, 736; `gen_vectors.rs` 479, 541; `verdicts.rs` 546, 1385, 1410, 1419, 3384, 3385, 3395; `drafts_after_step_15.rs` 8, 223) | 36 lines in 12 files |
+
+The codemeister's sheet (`docs/code/mir-marks-for-the-codemeister.md` on `claude/pensive-rubin-rociwo`) cites Envelopes, §3 for the bake's field 9 only (B); nothing in it cites a moved unit.
+
+**Answers whose words might change**: one answer, the words said of bytes outside the shape, "not an Envelopes act", on 4 lines (982 first sentence, 1153, 1155, 1157). No other answer's words change: "invalid" (rules 3 and 13), "unchecked" (rule 13), "valid" (rule 20) and "not an act of that layer" (6 lines) stay.
