@@ -114,6 +114,10 @@ The pointer to Envelopes' rule 6 is kept or dropped as item 7 leaves it; Envelop
 
 "Held, or not held" stays as it stands, with his two additions (19:17 and 19:19), and reads: "An act counts for a verifier only once the verifier holds it fully. An act a verifier does not hold, or only holds in part, decides nothing: it never becomes a yes, and never a no (§5)." Nothing else in the bullet changes.
 
+## 13. Three marks go: the codemeister confirmed them (the lead's; 14 December, 19:25). In the single pass.
+
+The codemeister read the three against the code (its branch `claude/pensive-rubin-rociwo`, `docs/code/mir-marks-for-the-codemeister.md`): the bake's field 9, `text`; Development's fields 14, 15 and 16 and kinds 9 and 10; the word `implements` of line C5's entries. Each is free and collides with nothing. The three marks "the codemeister's to confirm" go from the MIR, and the head's sentence about such marks with them if none is left. "Confirmed" here means free, not built: the code does not read these yet, which is the codemeister's work and no mark of the text's. The mark on the shorter proof stays.
+
 ## A check of its own, from the pattern of his read (the lead's)
 
 The pass lists every term the frame uses before it defines it, and every term used in the frame and defined nowhere in it, each with the line of its first use: his read stopped three times on such words ("format", "specification", "type") and once on a coined one where a plain word existed ("taken"). It changes none of them; the list comes back to the lead.
