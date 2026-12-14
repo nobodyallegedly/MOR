@@ -8,9 +8,59 @@ His warning, quoted (the ledger, ""Not to be used bare", bigger in the prompts",
 
 His words for this session (the ledger, "His own redraft of the MIR's first section", 14 December, 18:25): "Right, even a text act is shaped that way" And his test for the core, the MIR's §1: "Something belongs in the core only if it is part of the shared language every act is written in, or a guarantee no cMIP or Module may be able to break."
 
-The brief is the MOR lead's: item 7 of `docs/lead/notes/2026-12-14-his-read-of-the-merged-mir.md` ("The shape of an act moves into the frame"), its words "The session first lists, and stops". The head of this file (in plain words, the columns' sizes, the answers whose words might change, what needs a choice) is written last, in stage 4, and stands below this paragraph once written.
+The brief is the MOR lead's: item 7 of `docs/lead/notes/2026-12-14-his-read-of-the-merged-mir.md` ("The shape of an act moves into the frame"), its words "The session first lists, and stops". The head of this file (in plain words, the columns' sizes, the answers whose words might change, what needs a choice) was written last, in stage 4, and stands below.
 
-<!-- HEAD -->
+## In plain words
+
+Every act in MOR has one shape: an outside a relay can read, a locked inside, a signature, an act id computed one way, encoded one way. Today that shape is written in Envelopes' chapter, and the encoding's conventions in Identity's, because those chapters were drafted first; the frame cites them. He said the shape is the frame's: "even a text act is shaped that way". Before anything moves, the lead asked for a sorted list.
+
+This file sorts every unit of Envelopes' chapter (108) and of Identity's §3 (29) into three columns. **A, the frame's** (33 units): the CDDL of the act, its outside and its inside, the `object`, `ref` and `signature` lines, the note on the unused key 7, "How it fits together" (the lock, the two commitments, the act id), the order of checks on every act, rules 1, 2, 3, 13 and 20 with their paragraphs, the running summary, the three definitions of 956, the salt, the hint line; and Identity's encoding, strict decoding, CDDL conventions and act id. **B, the chapter's own** (66): sealing and the delivery of keys, the bake and media, relays, the tasks, the types' formats, and Identity's keys, schemes and shared parts. **C, not clear** (38), each with its reason: public and private (rules 7, 9, 10: A by the test, "stays" by the brief), chains (D7, rules 14 to 16), the repeats the move exposes (rules 4, 5, 6, 30, line 1151, the closed map at 266), the answers' bullets that mix A and B sentences, the tags list, "Written for people", and the units of Identity's §3 that restate the shape.
+
+One answer's words would have to change. Bytes outside the shape are answered "not an Envelopes act" on four lines. Once the shape is the frame's, those words name a layer whose format the bytes no longer fail, and the frame's own word, "not an act of that layer", needs a layer's name that such bytes do not give; the frame's list of answers is closed. The true words would have to be other words, or a new case: his. This file proposes none. The words stay where Envelopes speaks of its own types.
+
+Everything in A is shown to apply to a Text act by Text's own lines, and to an act of Money and of Identity. Thirty-five lines of `MIR.md` cite what would move (42 if Identity's conventions move too), and 75 lines in 21 files of the code at c625dd77. Nothing moved: `MIR.md`, the companion and the report are byte for byte as on main.
+
+One note on the ground: the branch was opened on main at 4ebd3e80, one merge past the 6d8fb874 the brief names; the difference is `Cargo.lock` and `Cargo.toml` only, and the three files of `docs/mir/` are identical at both.
+
+## The three columns' sizes
+
+| Column | Envelopes' chapter | Identity's §3 | In all |
+| --- | --- | --- | --- |
+| A, the frame's | 23 | 10 | **33** |
+| B, the chapter's own | 59 | 7 | **66** |
+| C, not clear | 26 | 12 | **38** |
+| Units | 108 | 29 | 137 |
+
+Envelopes' rules in A: **1, 2, 3, 13, 20**. In B: 11, 12, 21 to 27, 29. In C: 4 to 10, 14 to 16, 30, 31.
+
+## The answers whose words might change
+
+One: the words said of bytes outside the shape, "not an Envelopes act", on 4 lines of `MIR.md` (982, first sentence; 1153; 1155; 1157). The finding is in stage 2, "The answer's words". No other answer's words change.
+
+## What needs a choice
+
+For the MOR lead, one batch, each with a lean and the principle line it rests on; where no line of `docs/lead/principles.md` decides it, the line it fails on is named. His alone are set apart below, with no lean.
+
+1. **Identity's conventions (A19 to A28).** The test puts the encoding, strict decoding, the CDDL conventions and the act id's formula in A; they stand in Identity by the frame's own bullet "How an act is written" (36), the lead's wording of R1's item 10, to check, which says "the encoding's conventions are written once, in Identity's part". Move them, or keep them in Identity with the frame citing them? Lean: keep them this pass, the shape moving first and alone (the sweep note's order), and list them as A so the frame lister of the sweep sees them; moving them adds no rule and mends fourteen citations. Principle: "Yes, the core documents should only state the bare minimum." (the ledger, "Ready to truly write"); the sentence stays stated once either way.
+2. **The shape block's place.** §3, after the bullets, or §4, before `for`? Lean: §3, after the bullets: §3 is "The act", and the common fields follow it in his order. Principle, his: "First flesh out the layers, then define the act, it’s common fields(4)…" (the ledger, "His own redraft", 18:04).
+3. **The frame's numbering of moved rules.** The frame numbers no rule today. Lean: "the frame, rule n", from 1, in the order moved (Envelopes' 1, 2, 3, 13, 20 become the frame's 1 to 5), Envelopes' numbers named where they fall. No principle line decides it; the brief's guard does ("moved rules keep their numbers as numbers never given again there, and take the frame's own numbering").
+4. **Public and private: rules 7, 9, 10 and the content key (C4, C16, C18, C19).** A by the test, "stays in Envelopes" by the brief's list; "the lock and the commitments" move by the same list. Lean: they stay this pass, the frame's bullet "Public and private" keeping its pointer "(Envelopes, rules 7 and 10)", and the sweep's eighth reader takes them. No principle line decides it: two lines of the brief pull apart, and the lead wrote both.
+5. **Rule 20, references (A18).** A by the test, beyond the brief's own list of what moves. Lean: move it with the shape, into §4 as `refs`: the frame's §7 already defines the reference by pointing at it, and `refs` are knots on every act (Agreements, 1630). Principle, his: "Knots is a MOR wide concept, but in agreement Rely is a good place to discuss their importance." (the ledger, "Agreements gets an introduction", 27 November).
+6. **Chains (C5, C10, C20 to C23).** Lean: the definitions of chain and predecessor (960, first two sentences) and rule 14 to the frame, since the frame's bullet Fork and §5 use both words undefined; rules 15 and 16 and line 1044 stay for the sweep. Principle: the same line of his on knots; it does not name chains, so it decides only the direction.
+7. **The repeats the move exposes (C2, C12, C13, C14, C15, C25, C27).** Lean: nothing cut this pass; each listed to the sweep's repeats question, with what each place says that the other does not. Principle: the brief's guard ("the counts of rules and of MUST and the like are the same in total"); no line of his decides it.
+8. **Rule 8 (C17).** Identity's for Identity's acts (rule 17 says it), Envelopes' for the encryption key, the frame's in its last sentence. Lean: stays whole for the sweep. No principle line decides it.
+9. **Rules 30 and 31 (C25, C26).** Lean: stay for the sweep, whose frame lister carries client conformance across chapters as a second brief. No principle line decides it.
+10. **The tags and the vectors (C9, C24, C28).** Lean: `MOR/inside`, `MOR/mmr-leaf` and `MOR/mmr-node` become the frame's, listed in the shape block, Identity's "each other part names its own" (274) counting the frame; the running summary's vectors stay in Envelopes' set, the frame's §9 pointing at them. No principle line decides it.
+11. **"Envelopes' shape" at 319, 562 and 1353 (C37).** Mend as citations by content, the mover's words to check? Lean: yes. Principle: "please, use my language, it was precise for a reason, to avoid falling in traps...": these three are not his words, so the mover's.
+12. **Envelopes' purpose sentence (C1).** Lean: the mover redrafts it to the fewest words, cutting what moved, and lists the clauses cut, to check. Principle: "Yes, the core documents should only state the bare minimum."
+13. **"Written for people", the schemes, the hashes, the closed map, `hash`, "No line" (C27 to C38, C11).** Lean: not this pass; the sweep's frame lister and Identity lister. No principle line decides it.
+14. **The envelope's definition (C3).** Lean: stays where R1's item 4 put it. Principle: "please, use my language, it was precise for a reason, to avoid falling in traps..." (his 18:17: "Remove or move").
+
+**His alone, set apart, no lean:**
+
+- **The words of the answer for bytes outside the shape**, today "not an Envelopes act" (982, 1153, 1155, 1157), once the shape is the frame's: a new word, or a case of "not an act of that layer" said with no layer's name, is a change to the closed list of answers (the frame, §5). The lead's note names one possibility; this file proposes none.
+- **Nothing else the test could not sort** was found to be his: every unit is in A, B or C, and C is the lead's to read, by the brief.
+
 
 ## How the sort was made
 
@@ -243,9 +293,9 @@ Where a unit would go is named, not written. The frame holds no CDDL and no numb
 
 **A18. R20, P4.6a, P4.6b, lines 1218–1222: references.** Reason: `refs` is a field of every act of the four layers and of Identity's everyday acts; what a reference means ("look at this", no entry of any chain), its optional hash, its signer form and what a client writes in it read the same on a Text act (882: "the acts or web resources it responds to or mentions") and on a Money act; the frame's §7 already defines the reference by pointing here (138). Its last sentence names a bake as its example ("An act that names a bake, or any other act, in `refs` is never a bake of its own"), generalised by its own words. This is beyond the brief's own list of what moves (the format's fields and the rules that say only that); the test puts it in A, so it is listed here, and asked (stage 4, question 5). Would go: §4, The common fields, a new paragraph `refs`, which §7's definition would then point at. Citations: MIR 138 (Envelopes, rule 20), 1630 (Envelopes, rules 6 and 20), 2062 (Envelopes, rule 20); internal 1020 (rule 20), 1030 (rule 20). Companion 1106, 1673. Code: `core/examples/support/verdicts.rs:3393` and `core/vectors/verdicts.json:9928` ("Envelopes rule 20: an act whose reference names a wrong signer stays valid"); `core/tests/refs_f272.rs`. Answer's words: no ("stays valid"). Rule number: 20 left never reused.
 
-**A19 to A28. I0 to I9, lines 249–272: the encoding and the conventions of every format.** Reason: deterministic CBOR (I1), strict decoding (I2), CDDL (I3), optional fields (I5), the types and canonical text in every `tstr` (I6), the payload's convention (I7), arrays (I8), no length bound (I9), and the sentence "Written here once, for every part" (I0) are conventions every format uses; Text (859, 880), Envelopes (947, 994, 1155), Money (1353), Agreements (1626) and Development (1959, 1990, 2032) all point at them as such. They are A by the test. They stand in Identity by the frame's own bullet "How an act is written" (36: "the encoding's conventions are written once, in Identity's part"), the lead's wording of R1, item 10, to check; moving them changes that bullet's words. So: A, and the first question of stage 4. Would go: §3, the bullet "How an act is written", expanded into a block "Encoding and formats"; or they stay, the frame citing them as today. Citations if they move: MIR 36 (written once, in Identity's part), 836 (Identity, §3), 859 (Identity, §3), 880 (Identity, §3, "Formats"), 947 (Identity, §3), 982 (Identity, §3), 994 (Identity, §3), 1155 (Identity, §3), 1157 (Identity, §3), 1353 (Identity, §3), 1626 (Identity, §3), 1959 (Identity, §3), 1990 (Identity, §3), 2032 (Identity, §3, "Formats"): fourteen lines; and I1's item 6 cites 258 (Envelopes, rule 2) (A11). The "Identity, §3" that point at Identity's own stay: 1033, 1077, 1127, 1161, 1228, 1543, 1600, 2058, and 1122 (`tagged_hash`, I10: C). Code: `core/src/cbor.rs:4`, `core/src/lib.rs:8`, `core/src/text.rs:154` ("Identity, "Encoding""), `core/vectors/README.md:22` ("Identity, Part three", draft-era), `core/vectors/agreements-new/README.md:7` ("Identity, "Encoding and conventions""), `core/vectors/cbor.json`, `core/vectors/canonical-text.json`. Answer's words: no (I2's "reject" is no answer word; I4, the closed map's "not an act of that layer", is C). Rule number: none (Identity's §3 numbers no rule). I2 carries one MUST.
+**A19 to A27. I0 to I9 save I4 (C27), lines 249–272, nine units: the encoding and the conventions of every format.** Reason: deterministic CBOR (I1), strict decoding (I2), CDDL (I3), optional fields (I5), the types and canonical text in every `tstr` (I6), the payload's convention (I7), arrays (I8), no length bound (I9), and the sentence "Written here once, for every part" (I0) are conventions every format uses; Text (859, 880), Envelopes (947, 994, 1155), Money (1353), Agreements (1626) and Development (1959, 1990, 2032) all point at them as such. They are A by the test. They stand in Identity by the frame's own bullet "How an act is written" (36: "the encoding's conventions are written once, in Identity's part"), the lead's wording of R1, item 10, to check; moving them changes that bullet's words. So: A, and the first question of stage 4. Would go: §3, the bullet "How an act is written", expanded into a block "Encoding and formats"; or they stay, the frame citing them as today. Citations if they move: MIR 36 (written once, in Identity's part), 836 (Identity, §3), 859 (Identity, §3), 880 (Identity, §3, "Formats"), 947 (Identity, §3), 982 (Identity, §3), 994 (Identity, §3), 1155 (Identity, §3), 1157 (Identity, §3), 1353 (Identity, §3), 1626 (Identity, §3), 1959 (Identity, §3), 1990 (Identity, §3), 2032 (Identity, §3, "Formats"): fourteen lines; and I1's item 6 cites 258 (Envelopes, rule 2) (A11). The "Identity, §3" that point at Identity's own stay: 1033, 1077, 1127, 1161, 1228, 1543, 1600, 2058, and 1122 (`tagged_hash`, I10: C). Code: `core/src/cbor.rs:4`, `core/src/lib.rs:8`, `core/src/text.rs:154` ("Identity, "Encoding""), `core/vectors/README.md:22` ("Identity, Part three", draft-era), `core/vectors/agreements-new/README.md:7` ("Identity, "Encoding and conventions""), `core/vectors/cbor.json`, `core/vectors/canonical-text.json`. Answer's words: no (I2's "reject" is no answer word; I4, the closed map's "not an act of that layer", is C). Rule number: none (Identity's §3 numbers no rule). I2 carries one MUST.
 
-**A29. I11, line 276: the act id's computation.** Reason: `tagged_hash("MOR/act", outside)`, the outside committing to the locked inside, the signature apart: the frame's bullet Act id (34) states it in words and cites Envelopes, §3; Envelopes' step 3 (1042) states the formula and cites Identity, §3; Identity's checks on every act compute it (562, step 3). One formula, three places, every act. The tag `MOR/act` is listed at 274 as Identity's (I10: C). Would go: §3, the bullet Act id. Citations: MIR 34 (Envelopes, §3), 1042 (Identity, §3); the frame's C1 row (130: "the act's own act id, computed from its outside"). Code: `core/src/act.rs` (`id`), `core/vectors/tagged-hash.json`, `core/vectors/check.py`. Answer's words: no. Rule number: none.
+**A28. I11, line 276: the act id's computation.** Reason: `tagged_hash("MOR/act", outside)`, the outside committing to the locked inside, the signature apart: the frame's bullet Act id (34) states it in words and cites Envelopes, §3; Envelopes' step 3 (1042) states the formula and cites Identity, §3; Identity's checks on every act compute it (562, step 3). One formula, three places, every act. The tag `MOR/act` is listed at 274 as Identity's (I10: C). Would go: §3, the bullet Act id. Citations: MIR 34 (Envelopes, §3), 1042 (Identity, §3); the frame's C1 row (130: "the act's own act id, computed from its outside"). Code: `core/src/act.rs` (`id`), `core/vectors/tagged-hash.json`, `core/vectors/check.py`. Answer's words: no. Rule number: none.
 
 ### B. The chapter's own (66 units)
 
@@ -360,8 +410,8 @@ His line: "even a text act is shaped that way". Each A unit is shown to apply to
 | A16, sequences and rule 13 | 882: "the fields of the signer's line (`prev`, its position and its running summary: the frame, §3)"; 855: "Two Text acts naming one `prev` are a matter of the signer's sequence, which Identity checks (…; Envelopes, §4.4)" | Money's chapter names neither `prev`, position nor the summary: its acts carry them by 1353's pointer alone (an observation for the lead, not a flaw found) | 202: the kept tip's "position in the sequence and the running summary"; 323: the genesis and a rotation carry no `prev`, "Their position is the one in their payload"; 566: "`signer`, `binding` and `prev` are present" |
 | A17, the running summary | 882: "its running summary" | by 1353's pointer | 202: "(Envelopes, §3, "The running summary")"; 666: the kept tip's summary "(Envelopes, §3, "The running summary")" |
 | A18, rule 20 | 882: "`refs` (the acts or web resources it responds to or mentions)" | by 1353's pointer | 319; 323 |
-| A19 to A28, the encoding and formats | 859: "written once, in Identity's part (Identity, §3; the frame, §3)"; 880: "decoded strictly: a closed map, … (Identity, §3, "Formats")" | 1353: "written once, in Identity's part (Identity, §3; the frame, §3)"; "Every format of this part is closed" | 249: "Written here once, for every part (the frame, §3)" |
-| A29, the act id | 882 (what every act carries); the frame's C1, 130 | 1353 | 276; 562, step 3 |
+| A19 to A27, the encoding and formats | 859: "written once, in Identity's part (Identity, §3; the frame, §3)"; 880: "decoded strictly: a closed map, … (Identity, §3, "Formats")" | 1353: "written once, in Identity's part (Identity, §3; the frame, §3)"; "Every format of this part is closed" | 249: "Written here once, for every part (the frame, §3)" |
+| A28, the act id | 882 (what every act carries); the frame's C1, 130 | 1353 | 276; 562, step 3 |
 
 Development's specification, for completeness: 2002, "A specification is an everyday act of its signer (Identity, §2), public or private as any act is (the frame, §3)"; 1984: "a specification carries no `objects` … Two specifications naming one `prev` are a matter of the signer's sequence". Agreements' Terms: 1626 ("The acts are written as every act is (Envelopes, §3)") and 1630 ("their inside carries `prev`, a position and a running summary … (Envelopes, rule 13) … It MAY carry `refs` and a hint (Envelopes, rules 6 and 20)").
 
@@ -398,7 +448,7 @@ Development's specification, for completeness: 2002, "A specification is an ever
 | `MIR.md`, Agreements | 1581, 1626, 1630, 1688, 1710, 1749, 1807 | 7 |
 | `MIR.md`, Development | 1959, 2062, 2092, 2098 | 4 |
 | **`MIR.md`, in all, if the A column moves as listed** | | **35** |
-| `MIR.md`, more, if Identity's conventions (A19 to A28) move too | 36 (its words), 859, 880, 947, 994, 1990, 2032 | 7, so 42 in all |
+| `MIR.md`, more, if Identity's conventions (A19 to A27) move too | 36 (its words), 859, 880, 947, 994, 1990, 2032 | 7, so 42 in all |
 | `MIR-companion.md`, §2 "§3 The act", describing the frame as it stands | 108, 110 | 2 (would follow) |
 | `MIR-companion.md`, records that keep their day's numbers | 902, 904, 906, 912, 1106, 1332, 1334, 1336, 1673, 1902 | 10 (not mended) |
 | `core/src/act.rs` | 122, 445, 632, 641, 721, 746 | 6 (3 draft-era numbering) |
@@ -427,3 +477,56 @@ Development's specification, for completeness: 2002, "A specification is an ever
 The codemeister's sheet (`docs/code/mir-marks-for-the-codemeister.md` on `claude/pensive-rubin-rociwo`) cites Envelopes, §3 for the bake's field 9 only (B); nothing in it cites a moved unit.
 
 **Answers whose words might change**: one answer, the words said of bytes outside the shape, "not an Envelopes act", on 4 lines (982 first sentence, 1153, 1155, 1157). No other answer's words change: "invalid" (rules 3 and 13), "unchecked" (rule 13), "valid" (rule 20) and "not an act of that layer" (6 lines) stay.
+
+## Stage 4. The plan for the moving pass
+
+A list the lead can turn into a prompt; nothing here runs. The mover is Opus 5.5, by the brief; it moves on the document as the sweep leaves it, by sessions that did not list.
+
+**Before the mover starts** (the lead's, and his):
+
+1. The lead sorts C: which of C1 to C38 join A, which join B, which wait for the sweep. Until sorted, every C unit stays where it is.
+2. His answer on the words of the shape's answer (today "not an Envelopes act", 4 lines). If the words change, the mover carries his words into commit 2; if not, commit 2 moves rules 1 and 2 and line 1153 with the words as they stand, and the lead says so in the prompt.
+3. The lead names the shape block's place (§3 after the bullets, or §4 before `for`) and the frame's numbering for moved rules.
+
+**The order of moves**, each a commit, so that no citation dangles between commits (a moved unit and every citation of it change in the same commit):
+
+1. **The shape**: A1 to A8 and A13 to A15 (the CDDL, the note on key 7 and the `ref` forms, "How it fits together", the three definitions of 956, the salt, the hint line) into the frame's shape block. Envelopes' §3 "The act" becomes one sentence pointing at the frame (the mover's words, to check, the fewest). The twenty "Envelopes, §3" citations of the shape and the three "Envelopes' shape" word-places (319, 562, 1353) follow by content; the frame's own pointers at 31 and 34 go; Envelopes' 982, 1115, 1256 and 1293 are mended; C1 (E1) and C2 (D1) as the lead sorted them. Check: the fenced CDDL block byte for byte the same wherever it stands; every chapter's §3 pointer resolves.
+2. **The rules of the shape**: A9 to A12 (line 1153, rules 1, 2 and 3) into the frame beside the block, under the frame's numbers, words unchanged but for pointers ("the shape §3 gives" becomes the frame's own; "(Identity, §3)" stays), and with his words for the answer if they changed. Identity's 258 and 562 and Envelopes' 981, 982, 983 and 1294 are mended; Envelopes' §4.1 keeps rules 4, 5 and 6 (C, unless sorted) and gains the line "Rules 1, 2 and 3 are not written here: the frame's". MUST moved: 3.
+3. **The signer's line**: A16 and A17 (§4.4's paragraphs, rule 13, the running summary) into the frame's bullet "The signer's line", expanded into a block. The frame's 42, Identity's 185, 202 and 666, Agreements' 1581 and 1630 are mended; the tags `MOR/mmr-leaf` and `MOR/mmr-node`, and `MOR/inside` from commit 1, are listed as the frame's where the lead sorted C9 and C28; O3 as the lead sorted C24. Envelopes' §4.4 keeps its heading with "Rule 13 is not written here: the frame's". MUST moved: 1.
+4. **References**: A18 (rule 20 and its two paragraphs) into the frame's §4 as `refs`, if the lead keeps it in A (question 5); §7's definition (138) then points at §4; Agreements' 1630 and Development's 2062 are mended; Envelopes' §4.6 line "Rules 17, 18 and 19 are not written" names 20 too. MUST moved: 2; MAY moved: 2.
+5. **Identity's conventions**, only if the lead says they move (question 1): A19 to A28 into the frame's bullet "How an act is written", expanded into a block; the bullet's own words change (the lead's bullet, to check); the fourteen "Identity, §3" citations and the frame's 36 are mended; Identity's §3 keeps the hashes (as C28 is sorted), the schemes, the chain key commitment, the specification's name, "Written for people", "The envelope" and "Shared parts". MUST moved: 1.
+6. **The record**: the companion's §2, "§3 The act" (108, 110) follows the frame as it stands; a new section of the companion records each move: the line before, the line after, the citations touched; the mover's report beside this file, as R1's `report.md`.
+7. **The check**, by a session that moved nothing: the stranger's questions below, and every guard.
+
+**The guards**, each checked by script at every commit and at the end:
+
+- **No byte.** Every CDDL block byte for byte equal before and after, wherever it stands; no key number, tag string, size or length changes; `core/vectors/` not touched.
+- **No answer.** The words of every answer the same, save the one he decides; checked by counting each answer word per chapter before and after, and by walking `core/vectors/open-act.json`'s ten cases against the text before and after.
+- **Rule numbers never reused.** Envelopes' 1, 2, 3, 13 and 20 are never given again there, each named where it falls, as 17, 18, 19, 28 and 32 are today; moved rules take the frame's own numbering as the lead gives it; nothing else is renumbered: rules, tasks, fields, kinds.
+- **Citations follow by content.** Each of the 35 lines (42 with commit 5) is mended to the line that now holds the words it cited; R1's script resolves every "the frame, §n", "Chapter, §n" and "Chapter, rule n" (554 before; the count after reported); none dangles between commits.
+- **Cuts of the two chapters checked**: the seven chapters' cuts (Development, rule 26) recomputed, and reported as R1 did; all seven change, Text's included (836 and 882 are mended).
+- **Counts the same in total**: rules 178; MUST 71, MUST NOT 37, SHOULD 22, MAY 62; stated costs 13; "included commentary" 13; the set of rule headings, numbered rules, task rows and header rows the same (152), moved rules counted under their new numbers with the mapping listed.
+- **Nothing cut.** A repeat the move exposes (C12 to C15, C25, C27) is listed for the sweep's repeats question, not cut.
+- **His wordings of 14 December not lost.** The bullets R1 placed (Fingerprint, Act id, How an act is signed, How an act is written, Format, Closed formats, Specification, Type, Knot, Hint, Held) keep their words; the shape block stands after them, not inside them.
+
+**What the mover must not touch**: every B unit; every C unit until the lead sorts it; the code and the vectors; the companion's records (§§5 to 13); the ledger; `CLAUDE.md`; any wording of an answer.
+
+**The stranger's questions after the move** (a fresh Opus, as the brief's practice):
+
+1. Does every chapter find the shape by one pointer, and does the frame state it once?
+2. Walk `open-act.json`'s ten cases and the vectors' rule strings against the text: does each case's answer read the same before and after, save the shape's case if he changed its words?
+3. Are rules 1, 2, 3, 13 and 20 absent from Envelopes' §4, each named where it falls, and present in the frame under the frame's numbers, words unchanged but for pointers?
+4. Does any sentence of B stand in the frame (public and private, sealing, the bake, relays, anchoring)? Does any sentence of the shape still stand in Envelopes?
+5. Does Identity's §4.2, step 1, still name the shape it checks, and Identity's encoding item 6 the depth rule?
+6. Does the frame now use "chain", "predecessor", "sequence", "position" and "running summary" (five of the report's 33 undefined terms) with or without a definition, and did the move change that list?
+7. Are the counts the same in total, and the cuts recomputed?
+8. Does the frame now say one thing twice (the shape block against the bullets Act, Act id, How an act is written, Public and private, The signer's line, Hint)? List; do not cut.
+
+**For the codemeister**: every vector, test and rejection code that cites a moved rule by "Envelopes, rule n", the shape by "Envelopes, §3", or the conventions by "Identity, §3": the table of stage 3, 75 lines in 21 files at c625dd77 (36 lines in 12 files on main), with:
+
+- the rejection strings "Envelopes rule 1", "rule 2", "rule 3", "rule 13" in `core/src/agreements_new/check.rs:124–126, 212–216`, `core/vectors/agreements_new_check.py:358–405`, `core/vectors/agreements-new/invalid.json` (12 lines), `core/vectors/agreements-new/README.md:17`, `core/examples/support/agreements_new.rs:554–581`, `core/tests/agreements_new_vectors.rs:77`: to become the frame's rule names once the lead gives them;
+- the rule strings for 13 and 20 in `core/examples/support/verdicts.rs` and `core/vectors/verdicts.json`;
+- `core/vectors/open-act.json`'s result words (`shape`, `cbor`) and `gen_vectors.rs:485`'s "invalid", if his answer's words give the shape's case a name: a label, not a byte;
+- the five draft-era comments (`act.rs:641, 721, 746`; `cbor.rs:87, 115`), to be read as drafts' numbers, not this move's;
+- the nine pinned quotes (`agreements_26_checker.rs:222, 227, 229`; `agreements-26/*.json`, five lines; `refs_f272.rs:1`), records that stay;
+- the five lines for Identity's conventions, only with commit 5.
