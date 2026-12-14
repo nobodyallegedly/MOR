@@ -211,6 +211,10 @@ The MOR lead set it beside the text as merged: the promise sentence and "it move
 - *Arrived at (to check):* repetitions inside a paragraph and inside a section are looked for too.
 - *The lead's, to check:* that it is the same agents' second question, each in its own chapter, and the eighth reader's across chapters; listed first, cut by the mover.
 
+**MOR's browser build judges no agreement and computes none; DubLaw becomes a sort of official tester** (14 December, 19:54–21:28). The codemeister reported its pull request 646, which trims MOR's WebAssembly build to the core alone: every judgment of an agreement leaves it for Dubsar's copy, each having read through a cMIP; making and reading Agreements' acts stay; and it asked, as his to say, whether the Agreements bindings that need only the core stay too. The MOR lead put it to him: making and reading acts stays, being the language; the three helpers that compute (dividing a stake, tallying a split, answering control) go to Dubsar with the rest, a core library that computes splits inviting the bare use his warning forbids. He: "Agreed. DubLaw becomes sort of an of official tester at some point"
+- *Arrived at (to check):* the three computing helpers leave MOR's build. At some point DubLaw becomes a sort of official tester.
+- *The lead's, to check:* which bindings count as "making and reading acts" and which as computing, by the codemeister's list; what DubLaw tests, and when, which he has not said.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**
