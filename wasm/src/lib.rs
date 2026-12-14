@@ -504,68 +504,6 @@ pub fn act_id(bytes: &[u8]) -> R<String> {
     Ok(hx(&Act::decode(bytes).map_err(err)?.id()))
 }
 
-#[derive(Deserialize)]
-struct DivideIn {
-    total: u64,
-    holders: Vec<(String, u64)>,
-    /// Each holder's leftover units from this stake so far, as the split
-    /// service's previous split act for the stake carries them, in the
-    /// holders' order (F165, F171): from `Verifier.agreementsSplitTurns`. Absent:
-    /// a tie is reported, not settled.
-    #[serde(default)]
-    turns: Option<Vec<u64>>,
-}
-
-/// Agreements rule 15a (F150, F165): `{ total, holders: [[hex, share]], turns }`
-/// divided among the holders by their shares, each holder its exact share
-/// rounded down, leftover units one each to the largest fractional
-/// remainders; holders with equal remainders take turns: the fewest
-/// leftover units so far (`turns`) first, then the smallest identity hash.
-/// The parts, in the holders' order; an error where a tie decides a unit
-/// and no turns are given.
-#[wasm_bindgen(js_name = agreementsDivideStake)]
-pub fn agreements_divide_stake(input: JsValue) -> R<Vec<f64>> {
-    let i: DivideIn = from_js(input)?;
-    let holders = i.holders.iter().map(|(h, n)| Ok((unhex(h)?, *n))).collect::<R<Vec<_>>>()?;
-    let ties = match &i.turns {
-        Some(t) => agreements::Ties::Turns(t),
-        None => agreements::Ties::Open,
-    };
-    let parts = agreements::divide_stake(i.total, &holders, ties).map_err(|w| JsError::new(&w))?;
-    Ok(parts.into_iter().map(|n| n as f64).collect())
-}
-
-#[derive(Deserialize)]
-struct TallyIn {
-    /// What the split pays the stake.
-    pot: u64,
-    /// The stake's holders, each `[hex, share]`.
-    holders: Vec<(String, u64)>,
-    /// What the split pays each receiver on the stake, `[hex, amount]`.
-    paid: Vec<(String, u64)>,
-    /// The running count the previous split for the stake carries, `[hex,
-    /// count]`; empty for the first.
-    #[serde(default)]
-    before: Vec<(String, u64)>,
-}
-
-/// Agreements rule 15a (F165, F171): the running count a split act carries for a
-/// stake (field 4, PROPOSED format, to confirm with Nobody, allegedly):
-/// `{ pot, holders, paid, before }` gives `before` plus each holder's
-/// leftover units in `paid` (what it was paid above its exact share of
-/// `pot` rounded down), every holder named, as `[hex, count]` sorted by
-/// identity hash.
-#[wasm_bindgen(js_name = agreementsSplitTally)]
-pub fn agreements_split_tally(input: JsValue) -> R<JsValue> {
-    let i: TallyIn = from_js(input)?;
-    let pairs = |v: &[(String, u64)]| v.iter().map(|(h, n)| Ok((unhex(h)?, *n))).collect::<R<Vec<_>>>();
-    let holders = pairs(&i.holders)?;
-    let mut before = pairs(&i.before)?;
-    before.extend(holders.iter().map(|(h, _)| (*h, 0)));
-    let c = agreements::running_count(&before, &agreements::leftovers(i.pot, &holders, &pairs(&i.paid)?));
-    to_js(&c.iter().map(|(h, n)| (hx(h), *n)).collect::<Vec<_>>())
-}
-
 /// The running summary of a sequence of act ids (Envelopes, "Sequences").
 #[wasm_bindgen(js_name = runningSummary)]
 pub fn running_summary(ids: Vec<String>) -> R<String> {
@@ -1754,16 +1692,6 @@ fn lerr(e: agreements::AgreementsError) -> JsError {
     JsError::new(&format!("law/{}: {e}", e.code()))
 }
 
-/// A control model's answer, given as CBOR in Agreements rule 99's format,
-/// as the rule reads it: "overreaching", "refused", "unknown", "an act, no
-/// area", "an act, area N" or "a clone". Throws only on bytes that are no
-/// CBOR item.
-#[wasm_bindgen(js_name = agreementsControlAnswer)]
-pub fn agreements_control_answer(answer: &[u8]) -> R<String> {
-    let v = cbor::decode(answer).map_err(|e| JsError::new(&format!("cbor: {e:?}")))?;
-    Ok(agreements::control::answer_reading(&v))
-}
-
 /// A share of the split plan (field 8): its kind ("stake", "role",
 /// "receiver" or "metric"), what it names, and its part.
 #[derive(Serialize)]
@@ -1867,31 +1795,6 @@ pub(crate) fn plan_out(p: &agreements::SplitPlan) -> PlanOut {
         metrics: p.metrics.iter().map(|m| (hx(&m.module), hx(&m.measurer))).collect(),
         fees: p.fees.iter().map(publication_js::FeeIn::of).collect(),
     }
-}
-
-/// A grant (Agreements type 9) as the core decodes it: whom it names
-/// (field 0), its scope (0 sign new deals, 1 manage named ones, 2 act for
-/// an identity), and whether it names "this agreement", the deal whose
-/// terms list it in field 14 (F129, H4).
-#[derive(Serialize)]
-#[serde(rename_all = "camelCase")]
-struct GrantOut {
-    grantee: String,
-    scope: u64,
-    agreements: Option<Vec<String>>,
-}
-
-/// Read a grant's payload as the core library decodes it, so a client can
-/// name the split service a deal's payees granted (terms field 14) without
-/// reading the format itself. Throws if the payload is not a grant.
-#[wasm_bindgen(js_name = readGrant)]
-pub fn read_grant(payload: &[u8]) -> R<JsValue> {
-    let g = agreements::Grant::decode(&payload_of(payload)?).map_err(lerr)?;
-    to_js(&GrantOut {
-        grantee: hx(&g.grantee),
-        scope: g.scope,
-        agreements: g.agreements.as_ref().map(|v| v.iter().map(hx).collect()),
-    })
 }
 
 /// A signature payload (Agreements type 1), as CBOR. The act carries, in

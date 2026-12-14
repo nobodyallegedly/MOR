@@ -7,7 +7,7 @@
 //! only fetches, stores and shows. Hashes are hex strings; bytes are
 //! `Uint8Array`s.
 
-use super::{arr, err, from_js, hx, to_js, unhex, Verifier, R};
+use super::{err, from_js, hx, to_js, unhex, Verifier, R};
 use mor_core::cbor::{self, Value};
 use mor_core::hash::Hash;
 use mor_core::identity::Payload as Id;
@@ -329,16 +329,6 @@ pub fn money_destination(vault: JsValue, amount: JsValue) -> R<JsValue> {
 
 fn purchase_of(p: &Option<(String, String)>) -> R<Option<money::Purchase>> {
     p.as_ref().map(|(a, l)| Ok(money::Purchase { agreement: unhex(a)?, line: unhex(l)? })).transpose()
-}
-
-// ---------------------------------------------------------------- the on-chain rail Module
-
-/// The x-only public key of a secp256k1 secret (BIP 340): what an
-/// on-chain rail address names as its request key.
-#[wasm_bindgen(js_name = onchainKey)]
-pub fn onchain_key(secret: &[u8]) -> R<String> {
-    let k = k256::schnorr::SigningKey::from_bytes(&arr::<32>(secret, "a secret")?).map_err(|_| err("not a valid secret"))?;
-    Ok(hex::encode(k.verifying_key().to_bytes()))
 }
 
 #[wasm_bindgen]
