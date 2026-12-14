@@ -111,7 +111,7 @@ The verifier indexed an act again each time it was given it. A reader fetches th
 1. **F96, a key grammar survives the loss of any one key holder** (decided earlier, written in now): checked from the agreement alone.
 2. **F100, a collective signs its own releases** (decided by Nobody, allegedly): an act of a collective of a type its grammar lists counts only with visible signatures of parties who signed the agreement in force, which is the one its own chain declared at the act's binding. The collective's rotation at a member change fences the old rules off. Agreements draft 6, freeze test suite v15.
 
-The readings Agreements draft 6 takes where the texts were silent are listed in `clients/repo/README.md`.
+The readings Agreements draft 6 takes where the texts were silent are listed in `clients/repo/README.md`, in the Dubsar repository.
 
 ## Aligned to the freeze-ready texts (S2)
 
