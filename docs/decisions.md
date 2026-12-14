@@ -168,6 +168,8 @@ The MOR lead set it beside the text as merged: the promise sentence and "it move
 - *Arrived at (to check):* every passage of included commentary in the MIR is set in italic, whole, §1's paragraph on it among them.
 - Then (17:58), the lead having said it reads the stated costs as staying upright: "Stated costs are upright yes, they are a bit more than commentary but not rules"
 - *Arrived at (to check):* stated costs stay upright. A stated cost is a bit more than commentary and is not a rule.
+- Then (18:04), reading the frame, whose sections stand as 1 Purpose, 2 The act, 3 The six layers, and the direction, 4 The common fields: "I’d have 3 before 2. First flesh out the layers, then define the act, it’s common fields(4)…"
+- *Arrived at (to check):* in the frame, the section on the six layers comes before the section on the act, the common fields after it.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 

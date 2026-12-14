@@ -21,3 +21,11 @@ Once frozen, the core never changes. Nothing in MOR is updated: an act, a specif
 ## 2. All commentary in italic (the ledger, same entry, 17:57)
 
 Every passage marked *included commentary* is set in italic whole, label and text, from its first word to its last, across the seven chapters; §1's paragraph that defines included commentary is set in italic too. Code spans and bold inside a passage keep working inside the italic. Stated costs stay upright, their label alone in italic as now; his words, 17:58, in the ledger: they are "a bit more than commentary but not rules". So the pass counts no stated cost among the rules, and where §1 or §5 lists what the document holds (rules, included commentary), it names stated costs as a third thing in a clause, if it does not already. The pass lists every passage it set, and checks that no rule's sentence fell inside an italic span.
+
+## 3. The frame's order: the layers before the act (the ledger, same entry, 18:04)
+
+The frame's sections become: 1 Purpose; 2 The six layers, and the direction; 3 The act; 4 The common fields; the rest as they are. The two sections change places whole; no sentence in them changes but what the move requires.
+
+- **Every citation follows.** "the frame, §2" and "the frame, §3" change places wherever they stand, in the seven chapters and in the companion: about a hundred in the MIR. The pass does it by section title and not by number alone, checks that every citation resolves and still points at the sentence it cited, and lists the count before and after. Bare "§2" and "§3" inside the frame are each read for which they mean.
+- **What the layers' section uses before it is defined.** Where it leans on a word the act's section defines (act, verifier, act id, signer), it carries a forward pointer, "(§3)", at the first use, and no definition is moved or repeated.
+- **For the codemeister**, listed: any vector, test name or comment that cites the frame's §2 or §3 by number.
