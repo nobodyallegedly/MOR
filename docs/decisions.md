@@ -164,6 +164,8 @@ Between the two days (14 December, 14:42), on the case studies being next once t
 The MOR lead set it beside the text as merged: the promise sentence and "it moves nothing. Its only force is what a proven liar stands to lose." cut; the quotation marks around the record sentence gone; the core's definition reworked; the commentary paragraph ending with where the rest lives, which is the companion. It pushed back on one word, "the frozen part of the protocol’s code", since "code" reads as software and the core is the rules, of which the library is one implementation; it proposed "The core is the frozen part of the protocol. Its rules are held in this document, the MIR (MOR Inscribed Rules): MOR's common frame, then one part for each of six layers, Identity first (§3)."; and two touches of English, "then becomes" and "already has one to offer". He: "Agreed, it was the one sentence I had doubts about."
 - *Arrived at (to check):* the MIR's §1 is his redraft, with "the frozen part of the protocol" in place of "the protocol’s code".
 - *The lead's, to check:* the two touches of English, which he did not answer one by one; that the link is to `MIR-companion.md`; that the terms the section defines keep their bold where the rest of the document relies on it.
+- Then (17:57), on that section's last paragraph: "The last paragraph should be in italic, and so should all commentary"
+- *Arrived at (to check):* every passage of included commentary in the MIR is set in italic, whole, §1's paragraph on it among them.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 

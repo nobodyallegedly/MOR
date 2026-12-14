@@ -17,3 +17,7 @@ Once frozen, the core never changes. Nothing in MOR is updated: an act, a specif
 **Included commentary.** A passage marked *included commentary* is commentary aimed at ensuring the core is used properly, where the specs could mislead someone into building a solution in one place when the protocol already has one to offer. It makes no rule, and no verifier reads it. Additional commentary is in the companion, `MIR-companion.md`.
 
 *For the pass:* the sentences cut ("Its promise is not…", "…and it moves nothing. Its only force is what a proven liar stands to lose.") go to the companion beside §1. Where another section cites one of them, the citation is mended and listed. The bold on the defined terms is kept as above.
+
+## 2. All commentary in italic (the ledger, same entry, 17:57)
+
+Every passage marked *included commentary* is set in italic whole, label and text, from its first word to its last, across the seven chapters; §1's paragraph that defines included commentary is set in italic too. Code spans and bold inside a passage keep working inside the italic. Stated costs are rules' sentences, not commentary: they stay upright, their label alone in italic as now. The pass lists every passage it set, and checks that no rule's sentence fell inside an italic span.
