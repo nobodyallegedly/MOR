@@ -1,9 +1,8 @@
 //! The publication (Agreements type 6) for the TypeScript clients: its
-//! payload made from the fields a client names and decoded back strictly,
-//! a publication judged, and whether a price tag counts under one. As
-//! everywhere in these bindings, the core library decides.
+//! payload made from the fields a client names and decoded back strictly.
+//! As everywhere in these bindings, the core library decides.
 
-use super::{err, from_js, hx, lerr, payload_of, plan_out, specs_of, to_js, unhex, PlanOut, Verifier, R};
+use super::{err, from_js, hx, lerr, payload_of, plan_out, to_js, unhex, PlanOut, R};
 use mor_core::agreements::{self, Partner, Publication, RefundTerms, ShareRule, Sold, SplitPlan, Unfilled};
 use mor_core::cbor::{self, Value};
 use mor_core::hash::Hash;
@@ -288,85 +287,4 @@ pub fn read_publication(payload: &[u8]) -> R<JsValue> {
         backups: p.backups.iter().map(hx).collect(),
         failed: p.failed.as_ref().map(bytes),
     })
-}
-
-#[derive(Serialize)]
-#[serde(rename_all = "camelCase")]
-struct PublicationOut {
-    id: String,
-    first: String,
-    drafter: String,
-    parties: Vec<String>,
-    unsigned: Vec<String>,
-    counts: bool,
-    problems: Vec<String>,
-    latest: Vec<String>,
-    ends: bool,
-    split_agreement: bool,
-    outside_claims: Vec<String>,
-    owners: Option<String>,
-    sold: Vec<SoldIn>,
-    partners: Vec<PartnerIn>,
-    service: String,
-    backups: Vec<String>,
-    designated: Option<String>,
-    words: Option<String>,
-    plan: PlanOut,
-}
-
-#[wasm_bindgen]
-impl Verifier {
-    /// A publication, judged (Agreements rule 11): its parties and who has
-    /// not signed, whether it counts and why not, the latest versions of its
-    /// line, whether this version ends it, and the ownership agreements
-    /// claiming what it sells that it stands outside of (rule 14).
-    #[wasm_bindgen(js_name = agreementsPublication)]
-    pub fn agreements_publication(&self, specs: JsValue, id: &str) -> R<JsValue> {
-        let s = specs_of(specs)?;
-        let view = s.view(&self.inner)?;
-        let e = view.publication(&unhex(id)?).map_err(lerr)?;
-        let p = &e.publication;
-        to_js(&PublicationOut {
-            id: hx(&e.id),
-            first: hx(&e.first),
-            drafter: hx(&e.drafter),
-            parties: e.parties.iter().map(hx).collect(),
-            unsigned: e.unsigned.iter().map(hx).collect(),
-            counts: e.counts,
-            problems: e.problems.clone(),
-            latest: e.latest.iter().map(hx).collect(),
-            ends: e.ends,
-            split_agreement: p.is_split_agreement(),
-            outside_claims: e.outside_claims.iter().map(hx).collect(),
-            owners: p.owners.as_ref().map(hx),
-            sold: p.sold.iter().flatten().map(sold_out).collect(),
-            partners: p.partners.iter().map(|q| PartnerIn { identity: hx(&q.identity), share: q.share, label: q.label.clone() }).collect(),
-            service: hx(&p.service),
-            backups: p.backups.iter().map(hx).collect(),
-            designated: p.designated.as_ref().map(hx),
-            words: p.words.clone(),
-            plan: plan_out(&p.plan),
-        })
-    }
-
-    /// Whether a price tag counts under its publication (Money rule 18;
-    /// Agreements rule 12): "counts" (with the publication, and whether this
-    /// version withdraws the tag), "nobody's offer" or "unknown", with why.
-    #[wasm_bindgen(js_name = agreementsTagUnder)]
-    pub fn agreements_tag_under(&self, specs: JsValue, tag: &str) -> R<JsValue> {
-        let s = specs_of(specs)?;
-        let view = s.view(&self.inner)?;
-        #[derive(Serialize)]
-        struct Out {
-            verdict: &'static str,
-            publication: Option<String>,
-            withdrawn: bool,
-            why: Option<String>,
-        }
-        to_js(&match view.tag_under(&unhex(tag)?).map_err(lerr)? {
-            agreements::TagUnder::Counts { publication, withdrawn } => Out { verdict: "counts", publication: Some(hx(&publication)), withdrawn, why: None },
-            agreements::TagUnder::Nobodys(w) => Out { verdict: "nobody's offer", publication: None, withdrawn: false, why: Some(w) },
-            agreements::TagUnder::Unknown(w) => Out { verdict: "unknown", publication: None, withdrawn: false, why: Some(w) },
-        })
-    }
 }
