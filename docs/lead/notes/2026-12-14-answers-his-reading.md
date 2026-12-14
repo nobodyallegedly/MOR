@@ -54,3 +54,17 @@ His words: "I wish the MIR to be dry specs as much as possible" and "We can prob
 ## What it returns
 
 The document, its companion, the fingerprint; the words before and after, by chapter; the table of the nineteen, each as placed; the list of what moved under part three; the included commentaries kept, each with its justification; the marks that remain, which should be the codemeister's alone; and anything it would not move without asking.
+
+## C4's nine questions, answered (14 December, 16:00): a short pass, C5
+
+*C4 left the document at a1df404a (sha256 648ea4ab…67c1, recomputed by the lead and matching; 58,932 words). The lead's, to check. One short session, Opus 5.5; nothing changes but what is listed.*
+
+1. **5.6.4's MUST is restored**: "A verifier MUST answer from the order the acts show (5.13), **as shown**." The lighter wording he accepted lost it by the lead's slip, not by his word; the count of MUST returns to 71.
+2. **Restored**: "as anchored" on the two not-shown answers (5.6.4's third paragraph; 5.8.5's provisional answer), and "(the dissolution stands where 5.5.3 says)" in 5.6.4.
+3. **Agreements' head**, the sentence after the warning: it ends with item 18's words, "until it is settled within the rules and the agreement of those involved; a contest may follow", in place of "whose cMIP says how it is settled (task 23)".
+4. **The document's head** stays until the freeze.
+5 to 9. Kept, each as the session leans.
+
+**Flaw 3.** Rule 52's stated cost takes back its citation, "(§4.11)". Text's rule 6: "as an escape, in that plain-text view" stands in the implementers' note, with the characters' technical name.
+
+**The two warnings' attribution** ("In the words of Nobody, allegedly: …", the frame and Agreements' head) is not touched by this pass: it is with him.
