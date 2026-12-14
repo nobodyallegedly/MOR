@@ -2021,7 +2021,7 @@ impl Terms {
             self.check_grammar(g)?;
             self.check_layers()?;
             // The areas are the control model's answers, checked by the
-            // model itself (Agreements rule 99; `cmips/control`).
+            // model itself (Agreements rule 99; the default control cMIP, in the Dubsar repository).
             if self.parent.is_none() {
                 // F105, rule 36b: every founder signs the founding terms, so
                 // each is judged under this clause. A clone's coverage is

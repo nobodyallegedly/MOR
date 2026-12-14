@@ -6,7 +6,7 @@
 //! stream's name is a vow (Envelopes type 5, "announcement" in the texts
 //! until the redraft, F241), and everything else about streams (segments,
 //! who signs them, closing, branches, the recording's computation) is the
-//! live media cMIP's (`cmips/cmip-live-media-draft-1.md`). What changed and
+//! live media cMIP's (`cmips/cmip-live-media-draft-1.md`, in the Dubsar repository). What changed and
 //! why, test by test (`docs/vow-grammar-build.md`):
 //!
 //! 1. the work claim checks no form of its hash: unchanged (rule 15, works
