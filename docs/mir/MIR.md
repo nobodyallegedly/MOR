@@ -6,13 +6,13 @@
 
 **MOR** (Media Over Relays) is the law where bytes can prove it, and keeps the record where they cannot: what a signature, a hash, or the naming of one act by another proves, every **verifier** (whoever applies these rules to the acts it holds) decides alike; what bytes cannot prove, MOR keeps signed and leaves to the people. Its promise is not "nobody can take unfairly" but "nobody can take unseen". "The record becomes an evidence and accounting layer: it proves who owes what and who lied, and it moves nothing. Its only force is what a proven liar stands to lose."
 
-**The core** is what this document, **the MIR** (MOR Inscribed Rules), holds: this common frame, then one **part** for each of six **layers**, Identity first (§3). The core states the bare minimum. In the words of Nobody, allegedly: "Yes, the core documents should only state the bare minimum. Dubsar can then cook documents that explore how the building blocks can be used. Only the sockets matter, and all that goes with it in terms of answers and format, and…" The core gives the language, and nothing else: how the building blocks are used, every rule of agreeing, and every use of MOR are outside it, in the **cMIPs** (community specifications that plug into the core's sockets, §6), the Modules beneath them (§6), and their own documents.
+**The core** is what this document, **the MIR** (MOR Inscribed Rules), holds: this common frame, then one **part** for each of six **layers**, Identity first (§3). The core states the bare minimum. The core gives the language, and nothing else: how the building blocks are used, every rule of agreeing, and every use of MOR are outside it, in the **cMIPs** (community specifications that plug into the core's sockets, §6), the Modules beneath them (§6), and their own documents.
 
 Something belongs in the core only if it is part of the shared language every act is written in, or a guarantee no cMIP or Module may be able to break. A rule that rests on a fact nobody can check becomes an act someone signs, a conformance rule, or nothing.
 
 Once frozen, the core never changes. Nothing in MOR is updated: an act, a specification and the core itself are only published or signed again; every change is a new act.
 
-**Included commentary.** A passage marked *included commentary* is, in the words of Nobody, allegedly, "Commentary aimed at ensuring the core is used properly." And: "It’s not a tutorial on how to use Mor. It’s really only needed where the specs could mislead someone to build a solution there when the protocol already has another way to do it". It makes no rule, and no verifier reads it. All other commentary is outside the MIR.
+**Included commentary.** A passage marked *included commentary* is commentary aimed at ensuring the core is used properly, where the specs could mislead someone into building a solution in one place when the protocol already has another way. It makes no rule, and no verifier reads it. All other commentary is outside the MIR.
 
 ## 2. The act
 
@@ -30,7 +30,7 @@ Once frozen, the core never changes. Nothing in MOR is updated: an act, a specif
 
 ## 3. The six layers, and the direction
 
-The core is six layers, counted from Identity and numbered so wherever a format names a layer: 0 Identity, 1 Text, 2 Envelopes, 3 Money, 4 Agreements, 5 Development. The numbers count the layers; the direction between them is below. Each layer has one part of this document, called by its layer's name; a layer's acts, its rules and its sockets are written there, and nowhere else. In the words of Nobody, allegedly: "Envelopes is the layer, keeps layers to one word. The envelope is the term that describes the actual bytes packet."
+The core is six layers, counted from Identity and numbered so wherever a format names a layer: 0 Identity, 1 Text, 2 Envelopes, 3 Money, 4 Agreements, 5 Development. The numbers count the layers; the direction between them is below. Each layer has one part of this document, called by its layer's name; a layer's acts, its rules and its sockets are written there, and nowhere else. Envelopes is the layer; the envelope is the actual packet of bytes.
 
 Identity is the ground: everything rests on it, and nothing works without it. An act of Identity is checked in Identity alone, by Identity's rules, whatever rests on it.
 
@@ -61,7 +61,7 @@ A verifier answers questions; it does not decide disputes. Every answer of the c
 - **Disputed**: of an act in an agreement that its maker disowned and another party relied on, and of what rests on it; and of whether an agreement is dissolved, where its ending condition is met and an open obligation under it is disputed. Every such answer names who disowned and who relied: Agreements, rules 5.12.10 and 5.5.3.
 - **Qualifiers.** **As shown**: as far as the acts this verifier holds show, naming what the answer rests on, and, where Terms name keepers (relays in a role Agreements' part gives, §7; Agreements, rule 5.8.1), how many of them and which. **As anchored**: given against the anchoring (task 11, §6) the Terms name, and **per anchoring**, with another anchoring named: Agreements, rule 5.8.5. **Relied on, set aside**: Agreements, rule 5.12.6.
 - **The rail's four words.** A **rail** is a payment system outside MOR, used through a rail Module whose rule checks the rail's proof (Money, §2 and rule 9). A rail Module's rule answers a proof **valid**, **invalid**, **pending** or **unknown**, with that Module's fingerprint and the trusted party it rests on (Money, rules 9 and 10). They are the Module's words about the proof, kept apart from the core's; what the core answers of the receipt that carries the proof is given in the core's words above.
-- Development's draft 12 used, for what a verifier answers, "unknown" and "pending", and in its commentary "scoped"; its part gives its answers in this list's words (Development, §2): its "unknown" is unchecked, and a verification rule's output keeps the words its specification gives it, the rail's four among them. Every part gives its answers in this list's words.
+- Development's part gives its answers in this list's words (Development, §2), and a verification rule's output keeps the words its specification gives it, the rail's four among them. Every part gives its answers in this list's words.
 
 **How any reader answers.** These rules hold for every layer.
 
@@ -79,7 +79,7 @@ A verifier answers questions; it does not decide disputes. Every answer of the c
 - **Answers with their ground.** Every cMIP and Module gives its answer with its ground; a verifier takes a task's output and uses it where its rules say, and never computes it itself.
 - **What no cMIP may break.** Beneath every cMIP, the core keeps: who signed (§2); what names what (§2); a fork (§2); the words and how a reader gives them (§5); that a cMIP counts only for the tasks it declares; that a record which decides someone's status or money counts only together with something that the party it benefits could not have produced alone; that every protection others hold over a party needs that party's signature to change; that no cMIP may answer over a dispute without naming it: a disputed act, and what rests on it, is shown as disputed, with who disowned and who relied, until it is settled within the rules and the agreement of those involved (Agreements, rule 5.12.10); and each layer's own guarantees, stated in its part.
 
-**The tasks.** One numbering for the whole document; a number is never reused. Number 7, given to a task of Money's in its earlier drafts, which left the core, is not given here, and never reused. Each task is defined in the part of its layer, with its one question, what it accepts and what it produces.
+**The tasks.** One numbering for the whole document; a number is never reused. Number 7 is not given, and never reused. Each task is defined in the part of its layer, with its one question, what it accepts and what it produces.
 
 | # | Layer | Task |
 | --- | --- | --- |
@@ -89,9 +89,9 @@ A verifier answers questions; it does not decide disputes. Every answer of the c
 | 4 | Text | Text format |
 | 5 | Envelopes | Media interpretation |
 | 6 | Money | Payment |
-| 8, 9, 10 | | given by Development draft 12 to tasks of the earlier texts of Agreements and Money; not given here, and never reused |
+| 8, 9, 10 | | not given, and never reused |
 | 11 | Envelopes | Anchoring |
-| 12, 13, 14, 15 | | given by Development draft 12 to tasks of the earlier text of Agreements; not given here, and never reused |
+| 12, 13, 14, 15 | | not given, and never reused |
 | 16 | Money | Routing |
 | 17 | Money | Custody |
 | 18 | Agreements | Body |
@@ -169,11 +169,11 @@ The values these rules depend on and this frame does not fix.
 
 ## Identity
 
-*Layer 0, the ground. Identity's part, fourth draft: the scribe's sessions I1 to I4, 10 and 11 December 2026, written from Identity's draft 16 (`spec/MIR-identity-draft-16.md`, which stays the record) by three moves and no fourth: what served only what is gone is removed; reasoning, advice, history and every example are in `MIR-companion.md`; the rest is said once, in the frame's words. What Identity's rules decide is draft 16's, save where his decisions of 11 December change it (the companion, 5.11 and 5.12). In this part a bare § names one of its own sections; the frame's are written "the frame, §n". Rules keep draft 16's numbers, so that what the other parts cite stays; a number whose rule is not written is named where it falls. The other parts cite them as "Identity, rule n".*
+*Layer 0, the ground. In this part a bare § names one of its own sections; the frame's are written "the frame, §n". Rules keep draft 16's numbers; a number whose rule is not written is named where it falls. The other parts cite them as "Identity, rule n".*
 
 ### 1. Purpose
 
-Identity defines what an identity is, how it is born, how its keys are replaced, where others check it, how others reach it, how it relates to other identities, and how it ends. Every act is signed by an identity (the frame, §2), so every client implements Identity (the frame, §3). An act of Identity is checked in Identity alone (the frame, §3). Every format of Identity is closed (the frame, §2) and none lists `for` or a route to a text: an act of Identity carries neither (the frame, §4).
+Identity defines what an identity is, how it is born, how its keys are replaced, where others check it, how others reach it, how it relates to other identities, and how it ends. Every format of Identity is closed (the frame, §2) and none lists `for` or a route to a text: an act of Identity carries neither (the frame, §4).
 
 An identity is the act id of its genesis (the frame, §2), and never changes. Keys sign for it, and are replaced by rotation. Its homes are where anyone holding the identity learns which key signs for it, and where its content and its inbox are found.
 
@@ -372,7 +372,7 @@ How an address hint and a null operator are read is in §4.4 ("A home's address"
 | 13 | Absence statement | the auditor's signing key | the auditor's sequence |
 | 14 | Escape endorsement | the owner's current signing key | a sequence |
 
-Types 11, 15 and 16 are not defined, and no such number is reused: 11 was retired by draft 16 (a home closes by a rotation of its operator, rule 50); 15 and 16 are not written in this part (the companion, 5.11 and 5.4).
+Types 11, 15 and 16 are not defined, and no such number is reused.
 
 On a list of acts an act of Identity is written `Identity, ` and its type's name as this table gives it (the frame, §7, C3); it carries no header line (the frame, §7).
 
@@ -605,7 +605,7 @@ Only key holders can tell a private act's type, so a verifier that opens a priva
 
 **Rule 21. Rely on home receipts.** Clients SHOULD rely on home receipts, not on a home's unsigned answers.
 
-**Rule 22. What a home serves besides the chain.** A home SHOULD store and serve the identity's latest routes act, name acts and public links, and MUST store and serve the sealed form of its private links, since a private link counts only where it is published (rule 17).
+**Rule 22. What a home serves besides the chain.** A home SHOULD store and serve the identity's latest routes act, name acts and public links, and MUST store and serve the sealed form of its private links (rule 17).
 
 **Rule 23. Consult the homes.** A client SHOULD consult the homes before relying on an identity's act.
 
@@ -750,7 +750,7 @@ An end gives no authority, and moves nothing. Its pointer is the holder's own cl
 
 **Rule 50. Closure, by the operator's rotation.** A rotation MAY declare closure. Closure ends the signer's role as a home operator for good; it does not affect the signer's own sequences or identity.
 
-**Rule 51. A home that closes says so.** A home that closes SHOULD do so by a rotation of its operator declaring closure, so that its identities are provably homeless. An operator who has lost the chain key cannot close gracefully; its identities rely on auditors' absence statements or the verifier's own attempt.
+**Rule 51. A home that closes says so.** A home that closes SHOULD do so by a rotation of its operator declaring closure, so that its identities are provably homeless.
 
 **Rule 52. Auditors for a single home.** *Client conformance.* Clients SHOULD recommend declared auditors to owners with a single home. *Stated cost:* an owner with a single home and no auditors takes a risk. If that home vanishes without closing, and the owner has also lost the signing key, the chain key can still move the identity to a new home, where it is read and followed as before. Nothing binding may rest on it again.
 
@@ -769,15 +769,13 @@ An end gives no authority, and moves nothing. Its pointer is the holder's own cl
 1. Each is valid as an everyday act of the home's operator or the auditor, and counts only while its signer's chain keeps it valid: one its signer's rotation left out is shown, undoes nothing and proves nothing gone.
 2. An objection counts only from a home in the old home set of the identity it names, and not from a home whose operator's counting rotation has declared closure. An absence statement counts only from an auditor that identity declares.
 
-Because nobody can know an act id before the act exists, an objection naming a homeless rotation shows the home was alive after that rotation was made, and an absence statement shows the auditor looked for the home after it was made.
-
 #### 4.10 Escape with both keys
 
 **Rule 53. Both keys always get out.** A homeless rotation endorsed with the owner's current signing key cannot be made not valid by an objection. An owner holding both keys can always leave homes that refuse them.
 
 **Escape with both keys.** A homeless rotation that has a valid escape endorsement counts without steps 3 and 4 of the homeless procedure: objections do not undo it, and the old homes need not be gone. Steps 1, 2 and 5 still apply, so a rotation that counts under the old home rule at the same position still beats it, except a rotation the endorsement lists as abandoned. It is also the way out of a fork of two rotations under one chain key, at a self-hosted home (rule 4), where one home's conflict leaves the others short of the rule (rule 44), or where competing rotations each miss the home rule (rule 40): the endorsement lists both as abandoned, and the Module signs it only on the competing rotation's bytes (rule 29).
 
-**The escape endorsement.** An escape endorsement names a homeless rotation in `objects`. Its payload may list, under key 0, earlier rotations at the same position that the owner abandons; an **abandoned** rotation can never count afterwards, and the acts bound to it are checked as everyday check 2 says. It is signed by the owner's current signing key: the one bound by the identity-chain act just before the homeless rotation, which its `binding` names. A homeless rotation with an endorsement carries both of the owner's keys: the chain key in the rotation, the signing key in the endorsement. The rotation it endorses never applies to an escape endorsement (rules 33 to 35): the endorsement cannot lie in that rotation's kept ancestry, since it names the rotation and so is made after it.
+**The escape endorsement.** An escape endorsement names a homeless rotation in `objects`. Its payload may list, under key 0, earlier rotations at the same position that the owner abandons; an **abandoned** rotation can never count afterwards, and the acts bound to it are checked as everyday check 2 says. It is signed by the owner's current signing key: the one bound by the identity-chain act just before the homeless rotation, which its `binding` names. A homeless rotation with an endorsement carries both of the owner's keys: the chain key in the rotation, the signing key in the endorsement. The rotation it endorses never applies to an escape endorsement (rules 33 to 35): the endorsement cannot lie in that rotation's kept ancestry.
 
 #### 4.11 Finality
 
@@ -811,7 +809,7 @@ Identity's tasks are 1, 2 and 3 of the one numbering (the frame, §6). Task 2 is
 | 2 | Naming (Name, field 1) | Which identity does this name resolve to, and what names does this identity have? | a name, or an identity | an identity, or the identity's names; a name resolves only if the identity signs it (type 4, "Which value counts", 3) |
 | 3 | Outside link proofs (Link claim, field 1, the proof: asked by the cMIP a reader adopts for the protocol field 0 names; one cMIP per protocol, and clients opt in to the protocols they support) | Did the account named on the other protocol sign this claim's act id? | a link claim and its proof, for the protocol the cMIP is for | the cMIP's answer about the proof (valid, invalid or unknown: the cMIP's words, kept apart as above) |
 
-Key storage, backup and recovery are Modules built on this vocabulary; they need no task because they create no act the core must read. Signature-scheme specifications are published as Development says (Development, §3, "A signature scheme"); a new signing-key scheme is adopted by clients implementing it (Development, rule 11), and installed by rotation.
+Key storage, backup and recovery are Modules built on this vocabulary; they need no task. Signature-scheme specifications are published as Development says (Development, §3, "A signature scheme"); a new signing-key scheme is adopted by clients implementing it (Development, rule 11), and installed by rotation.
 
 ### 6. Open technical parameters
 
@@ -824,13 +822,13 @@ The values these rules depend on and this part does not fix.
 
 ## Text
 
-*Layer 1. Text's part, first draft: the scribe's session T1, 11 December 2026, written from Text's draft 11 (`spec/MIR-text-draft-11.md`, which stays the record) by three moves and no fourth: what served only what is gone is removed; the reasoning, every example and the scenarios are in `MIR-companion.md`; the rest is said once, in the frame's words. What Text's rules decide is draft 11's. In this part a bare § names one of its own sections; the frame's are written "the frame, §n", Identity's "Identity, §n". Rules keep draft 11's numbers, so that what the other parts cite stays; rule 14 stands beside the act it describes, as in draft 11. The other parts cite them as "Text, rule n".*
+*Layer 1. In this part a bare § names one of its own sections; the frame's are written "the frame, §n", Identity's "Identity, §n". Rules keep draft 11's numbers; rule 14 stands beside the act it describes. The other parts cite them as "Text, rule n".*
 
 ### 1. Purpose
 
-Text is the only native media of MOR, because the protocol itself speaks in text: the words of Terms, names, messages. This part defines two things: canonical text (the frame, §2), the one form every piece of text takes inside any act, so that the same words always give the same bytes, and therefore the same hash; and the Text act (the frame, §4), a plain message every client can read: whatever cMIPs two clients use, their users can always exchange text. It hands one task to cMIPs, the text format (task 4, §5).
+Text is the only native media of MOR. This part defines two things: canonical text (the frame, §2), the one form every piece of text takes inside any act, so that the same words always give the same bytes, and therefore the same hash; and the Text act (the frame, §4), a plain message every client can read: whatever cMIPs two clients use, their users can always exchange text. It hands one task to cMIPs, the text format (task 4, §5).
 
-Text reads Identity for signers, for the encoding and for the conventions of every format (Identity, §3), and Envelopes for the shape of an act (Envelopes, §3). Every client implements Text (the frame, §3). A Text act is checked by this part's rules and by Identity's (the frame, §3); no rule here needs an act of a layer above. Every act of Envelopes, Money, Agreements and Development links to a Text act, directly or indirectly (the frame, §4); a Text act itself finds no text and carries no header line (the frame, §4 and §7). A Text act MAY carry `for` (the frame, §4): Text reads nothing in it, and answers shown, naming the agreement (the frame, §3).
+Text reads Identity for signers, for the encoding and for the conventions of every format (Identity, §3), and Envelopes for the shape of an act (Envelopes, §3). A Text act is checked by this part's rules and by Identity's (the frame, §3); no rule here needs an act of a layer above. A Text act MAY carry `for` (the frame, §4): Text reads nothing in it, and answers shown, naming the agreement (the frame, §3).
 
 ### 2. Definitions
 
@@ -847,7 +845,7 @@ A word in bold is defined where it first appears, here, in the frame or in Ident
 - **Invalid**: an act with a text field that is not canonical (rule 1), whatever else in it the verifier cannot read; a Text act carrying `acks` or `objects` (rule 14). The act itself shows each: no act the verifier does not hold could make it count.
 - **Not a Text act**: bytes claiming a type under `TEXT` that fall outside the format of §3: a type this part does not define, or a payload not in its form.
 - **Valid**: a Text act in its format, carrying what rule 14 says and no more, whose every text field is canonical (rule 1), and which passes Identity's checks on every act and its everyday checks (Identity, §4.2).
-- **Unchecked**: nothing of this part's own: no rule here needs a cMIP or an act the verifier might lack, and a text format the verifier does not implement is lacking for no rule (rule 4). A Text act is unchecked where Identity makes it so: the act its binding names, or its signer's chain, not held, or a scheme the verifier does not implement (Identity, §4.2; the frame, §2). Draft 11 called this "unknown".
+- **Unchecked**: nothing of this part's own: no rule here needs a cMIP or an act the verifier might lack, and a text format the verifier does not implement is lacking for no rule (rule 4). A Text act is unchecked where Identity makes it so: the act its binding names, or its signer's chain, not held, or a scheme the verifier does not implement (Identity, §4.2; the frame, §2).
 - **Shown**: of a Text act that carries `for`, naming the agreement (the frame, §3 and §4).
 - **Fork**: none of this part's: a Text act carries no `objects`, so it belongs to no chain this part defines (rule 14). Two Text acts naming one `prev` are a matter of the signer's sequence, which Identity checks (Identity, §2 and §4.6; Envelopes, §4.4); this part says nothing of them.
 
@@ -902,8 +900,6 @@ The empty string is canonical text. Bidirectional controls are canonical text: t
 
 **Rule 13. Exactly, with the pinned tables.** A verifier MUST check rules 7 to 11 exactly, and rule 12 with the tables of the pinned Unicode version, never with whatever version its system happens to have. Where a text breaks more than one of rules 7 to 12, a verifier that names the rule broken names the lowest-numbered of them; the answer, invalid, is the same whichever is named.
 
-The words' header is lines of a text's own canonical text (the frame, §7); the least form's "no tab, no space at the end of a line" is rules 9 and 10.
-
 #### 4.2 The Text act
 
 **Rule 3. Plain text, always.** A client MUST be able to display any valid Text act as plain text, whatever its text format.
@@ -937,13 +933,13 @@ The values these rules depend on and this part does not fix.
 
 ## Envelopes
 
-*Layer 2. Envelopes' part, first draft: the scribe's session E1, 11 December 2026, written from Envelopes' draft 12 (`spec/MIR-envelopes-draft-12.md`, which stays the record) by three moves and one addition: what served only what is gone is removed; the reasoning, every example and the scenarios are in `MIR-companion.md`, and the commentary aimed at ensuring the core is used properly stays here, marked *included commentary* (the frame, §1); the rest is said once, in the frame's words; and the field by which an act of this part finds its text is given its form (the frame, §4). What Envelopes' rules decide is draft 12's. In this part a bare § names one of its own sections; the frame's are written "the frame, §n", Identity's "Identity, §n" or "Identity, rule n", Text's "Text, rule n". Rules keep draft 12's numbers, so that what the other parts cite stays; a number whose rule is not written is named where it falls. The other parts cite them as "Envelopes, rule n".*
+*Layer 2. In this part a bare § names one of its own sections; the frame's are written "the frame, §n", Identity's "Identity, §n" or "Identity, rule n", Text's "Text, rule n". Rules keep draft 12's numbers; a number whose rule is not written is named where it falls. The other parts cite them as "Envelopes, rule n".*
 
 ### 1. Purpose
 
 Envelopes is the shape every act is written in (the frame, §2): the outside a relay reads and the locked inside; how an inside is locked, and how its key is made public or delivered privately; the signer's line and the chains of objects; references; media and the bake; what a relay does by rule; what a client does with an act whose specification it does not implement; and the field by which an act of this part finds its text (the frame, §4). It hands two tasks to cMIPs: media interpretation (task 5) and anchoring (task 11), §5.
 
-Envelopes reads Identity for signers, keys and bindings, for the encoding and the conventions of every format (Identity, §3), for sequences and kept tips (Identity, §2 and §4.6) and for the routes by which an identity is reached (Identity, §4.3); and Text for canonical text in every text field (Text, rule 1). Every client implements Envelopes (the frame, §3). An act of Envelopes is checked by this part's rules, by Text's and by Identity's (the frame, §3); no rule here needs an act of a layer above. Every act of Envelopes finds its text as §3 says. An act of Envelopes MAY carry `for` (the frame, §4): Envelopes reads nothing in it, and answers shown, naming the agreement (the frame, §3).
+Envelopes reads Identity for signers, keys and bindings, for the encoding and the conventions of every format (Identity, §3), for sequences and kept tips (Identity, §2 and §4.6) and for the routes by which an identity is reached (Identity, §4.3); and Text for canonical text in every text field (Text, rule 1). An act of Envelopes is checked by this part's rules, by Text's and by Identity's (the frame, §3); no rule here needs an act of a layer above. Every act of Envelopes finds its text as §3 says. An act of Envelopes MAY carry `for` (the frame, §4): Envelopes reads nothing in it, and answers shown, naming the agreement (the frame, §3).
 
 ### 2. Definitions
 
@@ -976,9 +972,9 @@ A word in bold is defined where it first appears, here, in the frame or in the p
 
 **The answers.** Envelopes answers in the frame's words and no other (the frame, §5). Of what each is said here:
 
-- **Invalid**: an act that fails a check its own bytes fix: its locked bytes do not hash to the locked hash, or its opened inside does not match the inside commitment (rule 3); a text field that is not canonical (rule 5; Text, rule 1); a public act whose content key does not open its inside (rule 7); an act of Identity, or an encryption key, that is private, save a private link (rule 8); an everyday act with no `prev`, or with two entries in it (rule 13); an encryption key of version 0, of version 1 carrying field 1 or of a later version without it, or an X-Wing key of another length than its scheme's (§3). Where a rule the verifier can apply shows an act invalid, that is the answer, whatever else in the act the verifier cannot read (the frame, §5): an act of a specification the verifier does not implement, carrying a text field that is not canonical, is invalid, not unchecked (Text, rule 1). Draft 12 said this as "invalid beats unknown".
-- **Not an Envelopes act**: bytes that do not decode as deterministic CBOR in the shape of §3 (an unlisted key, outside or inside, among them) or that nest deeper than the encoding allows (rules 1 and 2; Identity, §3); and bytes claiming a type of this part that fall outside its formats: a type this part does not define (2, 3 and 5 among them), a payload not in the form §3 gives, a bake carrying field 7 or 8. Draft 12 called these "invalid". The same test, under its own specification, answers an act of every other layer and of every cMIP whose type that specification does not define, or whose payload is not in the format it gives: it is not an act of that layer, said with the layer's name, or, of a type a cMIP defines, with the cMIP named (the frame, §2 and §5).
-- **Unchecked**: the verifier lacks what a rule needs: the specification an act names, which it does not implement (rule 30); a scheme it does not implement (rule 4; Identity, rule 9); a private act's key, for every answer that depends on the inside (rule 10); the act or media a key delivery names, so that whether its key opens it cannot be told; the line a position or a running summary is checked against (rule 13). Draft 12 called the first two "unknown". An act naming as its specification an act that is no specification (Development, §2 and rule 10) is unchecked to every verifier, naming that act: no client has adopted it, and none can.
+- **Invalid**: an act that fails a check its own bytes fix: its locked bytes do not hash to the locked hash, or its opened inside does not match the inside commitment (rule 3); a text field that is not canonical (rule 5; Text, rule 1); a public act whose content key does not open its inside (rule 7); an act of Identity, or an encryption key, that is private, save a private link (rule 8); an everyday act with no `prev`, or with two entries in it (rule 13); an encryption key of version 0, of version 1 carrying field 1 or of a later version without it, or an X-Wing key of another length than its scheme's (§3). Where a rule the verifier can apply shows an act invalid, that is the answer, whatever else in the act the verifier cannot read (the frame, §5): an act of a specification the verifier does not implement, carrying a text field that is not canonical, is invalid, not unchecked (Text, rule 1).
+- **Not an Envelopes act**: bytes that do not decode as deterministic CBOR in the shape of §3 (an unlisted key, outside or inside, among them) or that nest deeper than the encoding allows (rules 1 and 2; Identity, §3); and bytes claiming a type of this part that fall outside its formats: a type this part does not define (2, 3 and 5 among them), a payload not in the form §3 gives, a bake carrying field 7 or 8. The same test, under its own specification, answers an act of every other layer and of every cMIP whose type that specification does not define, or whose payload is not in the format it gives: it is not an act of that layer, said with the layer's name, or, of a type a cMIP defines, with the cMIP named (the frame, §2 and §5).
+- **Unchecked**: the verifier lacks what a rule needs: the specification an act names, which it does not implement (rule 30); a scheme it does not implement (rule 4; Identity, rule 9); a private act's key, for every answer that depends on the inside (rule 10); the act or media a key delivery names, so that whether its key opens it cannot be told; the line a position or a running summary is checked against (rule 13). An act naming as its specification an act that is no specification (Development, §2 and rule 10) is unchecked to every verifier, naming that act: no client has adopted it, and none can.
 - **Valid**: an act in this part's shape and formats that passes the rules this part applies to it, Text's and Identity's (the frame, §3).
 - **Not valid**: an act of this part whose route reaches no text (§3, "The route to a text"; the frame, §4).
 - **Fork**: two acts naming the same predecessor in the same chain (rule 15); and, of the encryption key's chain, two acts naming one predecessor, resolved as Identity resolves a fork of the routes chain (§4.3).
@@ -1049,7 +1045,7 @@ Each `objects` entry names its chain, so two entries with the same chain are a m
 | 1 | Key delivery | private, addressed to its recipient, in a sealed container; or public, addressed to no one, to make something public |
 | 4 | Encryption key | public (rule 8) |
 
-Types 2, 3 and 5 are not defined, and no such number is reused: 2 was retired by draft 12 (a relay's statement of what it holds is no act of the core: rule 28, not written; how a relay program states what it does is Development's: Development, §3); 3 was retired by draft 12 (a bake is never withdrawn, rule 24); 5 is not written in this part (the companion, 7.2).
+Types 2, 3 and 5 are not defined, and no such number is reused.
 
 On a list of acts an act of Envelopes is written `Envelopes, ` and its type's name as this table gives it (the frame, §7, C3).
 
@@ -1207,7 +1203,7 @@ Position and summary are not checked act by act, and nor is their absence: an ev
 
 **Rule 15. Forks.** Two valid acts naming the same predecessor in the same chain are a **fork**, provable from their signatures and insides (the frame, §2). Whether a fork is normal or a conflict, and what resolves it, is defined by the part that defines the object.
 
-**Rule 16. Order.** A chain's order records when acts were added to it, never when the things they refer to were created. Hints are never load-bearing (rule 6). Every "before" in the core is read inside one named chain, by reference to a specific act (the frame, §2).
+**Rule 16. Order.** A chain's order records when acts were added to it, never when the things they refer to were created. Every "before" in the core is read inside one named chain, by reference to a specific act (the frame, §2).
 
 #### 4.6 References
 
@@ -1221,7 +1217,7 @@ Rules 17, 18 and 19 are not written (the companion, 7.2).
 
 #### 4.7 How acts reach people
 
-An act counts for a verifier only once the verifier holds it (the frame, §2). Nothing forces propagation; delivery is the signer's interest (Identity, rule 12). Any two identities can find each other without already sharing a relay, through identity, home and routes (Identity, rule 12). Clients SHOULD deliver an act that concerns a counterparty to that counterparty's inbox route where one is declared (Identity, §2 and §3, "Routes (type 3)").
+Nothing forces propagation; delivery is the signer's interest (Identity, rule 12). Clients SHOULD deliver an act that concerns a counterparty to that counterparty's inbox route where one is declared (Identity, §2 and §3, "Routes (type 3)").
 
 Whether a relay accepts deliveries, from whom, at what price and for how long, and whether it passes acts on to other relays, is the relays' own business, not the core's; spam control, metadata privacy and gossip are cMIPs'. The first hop from an identity to its home is not the core's: an identity is shared with a pointer to its home, in Identity's where-it-lives form, whose hints decide nothing (Identity, §3, "Where an identity lives"). How a client finds the key deliveries and sealed containers addressed to it is transport's, which is not specified; how a relay program states what it does is Development's (the frame, §7; Development, §3, "A relay program").
 
@@ -1235,7 +1231,7 @@ A bake is a neutral carrier: it says only that its uploader lodged these bytes, 
 
 **Rule 22. A size that does not match is shown.** A bake whose size (field 3) is not the size of the unlocked media is shown so by the client that unlocks it. It cannot be checked without the media's key, so it is no validity rule on the act, and no answer of a verifier changes by it.
 
-**Rule 23. Money sent to a bare bake is its uploader's.** Said through the fields Money has: money that lands on the uploader's own pointer or vault (Money, rule 5), where Money's routing gives the uploader's payments to land (Money, rule 3), and answers no invoice serving an agreement (Money, §3, the invoice's `serves`), is the uploader's, unsplit; a bake decides nothing of money. A payment made through an agreement goes as that agreement's Terms and cMIP say (Agreements). This rule is said once, here; Money's part cites it.
+**Rule 23. Money sent to a bare bake is its uploader's.** Said through the fields Money has: money that lands on the uploader's own pointer or vault (Money, rule 5), where Money's routing gives the uploader's payments to land (Money, rule 3), and answers no invoice serving an agreement (Money, §3, the invoice's `serves`), is the uploader's, unsplit; a bake decides nothing of money. A payment made through an agreement goes as that agreement's Terms and cMIP say (Agreements).
 
 *Included commentary.* Whoever uploads a bake, someone else's work included, receives the payments sent to that bake; what others hold over the work shows beside it only through Agreements.
 
@@ -1243,7 +1239,7 @@ A bake is a neutral carrier: it says only that its uploader lodged these bytes, 
 
 #### 4.9 Withdrawals belong where the act lives
 
-**Rule 24. A bake is never withdrawn.** A bake is never withdrawn by the protocol: that its uploader lodged these bytes stays true. Type 3 is not defined, and its number is never reused (§3). Each stop lives where its act lives: what ends an act of another layer is that layer's part; taking a bake's bytes off homes and relays is their own policy, never an answer of a verifier.
+**Rule 24. A bake is never withdrawn.** A bake is never withdrawn by the protocol: that its uploader lodged these bytes stays true. Each stop lives where its act lives: what ends an act of another layer is that layer's part; taking a bake's bytes off homes and relays is their own policy, never an answer of a verifier.
 
 #### 4.10 Relays
 
@@ -1267,9 +1263,7 @@ Rule 32 is not written: that a text is shown as plain text whatever its text for
 
 #### 4.12 Theft of the signing key
 
-*Stated cost:* a thief holding the signing key can publish a new encryption key, and every private delivery until the owner rotates goes to the thief; the rotation leaves the thief's act not valid (Identity, rule 34), and what was delivered into that window is a matter for the layer whose act it served (Agreements, rule 5.12.10). It is the cost of changing the encryption key with the signing key, as the inbox route's is (Identity, rule 13).
-
-A fork in the encryption key's chain is a fork from that point, as for routes (§4.3); a fork behind an act the owner's later rotation kept is settled by that rotation.
+*Stated cost:* a thief holding the signing key can publish a new encryption key, and every private delivery until the owner rotates goes to the thief; the rotation leaves the thief's act not valid (Identity, rule 34), and what was delivered into that window is a matter for the layer whose act it served (Agreements, rule 5.12.10).
 
 ### 5. The tasks handed to cMIPs
 
@@ -1295,11 +1289,11 @@ The values these rules depend on and this part does not fix.
 
 ## Money
 
-*Layer 3. Money's part, second pass: the scribe's session M1, 11 December 2026, written from Money's draft 15 (`docs/money-redraft/MIR-money-draft-15.md` at 6fda2ee4, pull request 509, which stays the record) by three moves: what his decisions since draft 15 change is changed, each on his line (an invoice's `serves` widened; nothing of Money turns on a later disowning; `for` and the link to a text given by the frame; Identity as its part is written); the reasoning, every example and the scenarios are in `MIR-companion.md`, and the commentary aimed at ensuring the core is used properly stays here, marked *included commentary* (the frame, §1); the rest is said once, in the frame's words. What Money's rules decide is draft 15's, but where his two answers of 11 December change it (the ledger, "MOR stops at what it can compute: …", 11 December): rule 5's last paragraphs, and the task that left; the scribe's session M2, 12 December 2026, placed them, with the MOR lead's eleven (`docs/lead/notes/2026-12-11-answers-money.md`). In this part a bare § names one of its own sections; the frame's are written "the frame, §n", the other parts' "Identity, rule n", "Text, rule n", "Envelopes, rule n". Development and Agreements are cited by their parts; their tasks by the frame's one numbering (the frame, §6). Rules keep draft 15's numbers, so that what the other texts cite stays. The other parts cite them as "Money, rule n".*
+*Layer 3. In this part a bare § names one of its own sections; the frame's are written "the frame, §n", the other parts' "Identity, rule n", "Text, rule n", "Envelopes, rule n". Development and Agreements are cited by their parts; their tasks by the frame's one numbering (the frame, §6). Rules keep draft 15's numbers. The other parts cite them as "Money, rule n".*
 
 ### 1. Purpose
 
-Money gives three payment acts, the same on every payment rail: the invoice, which says "pay this"; the receipt, a payment that happened on a rail, brought into MOR; and the invoice end, which closes an invoice. An invoice is settled or not settled, nothing between (the frame, §5). In the words of Nobody, allegedly: "all we have are invoices and receipts, invoices can then be marked as settled or not".
+Money gives three payment acts, the same on every payment rail: the invoice, which says "pay this"; the receipt, a payment that happened on a rail, brought into MOR; and the invoice end, which closes an invoice. An invoice is settled or not settled, nothing between (the frame, §5).
 
 Money also gives where a payment lands: the payee pointer and the vault, the two pots, each changed by its own key, and sockets for the cMIPs that say which pot a payment goes to and which receipt counts after a change of the chain key. It hands three tasks to cMIPs: payment (task 6), routing (task 16) and custody (task 17), §5.
 
@@ -1448,7 +1442,7 @@ Every act of this part carries header lines (the frame, §7). Money's own lines,
 
 **Rule 2. The two pots change with different keys.** A payee pointer is changed with the signing key. The vault, the routing declaration and the custody declaration are changed only with the chain key, in genesis or a rotation that counts (Identity, rules 7 and 31). An identity that declares no vault has one pot, the flow. A bake has no pointer of its own: money sent to a bare bake lands where its uploader's payments land (rule 3; Envelopes, rule 23).
 
-*Stated cost:* MOR stops at what it can compute. A thief holding the signing key can point the flow elsewhere until the owner rotates, as with the inbox route (Identity, rule 13); a payment to a flow pointer its owner later disowned (Identity, rule 34) is a dispute for people to settle, of which Money states the facts (rule 5).
+*Stated cost:* a thief holding the signing key can point the flow elsewhere until the owner rotates, as with the inbox route (Identity, rule 13); a payment to a flow pointer its owner later disowned (Identity, rule 34) is a dispute for people to settle, of which Money states the facts (rule 5).
 
 *Included commentary.* The protocol's way to keep money out of a taken signing key's reach is not built beside the flow: it is the vault, which only the chain key changes, and the routing declaration that sends payments there, which only that key changes too (rule 3).
 
@@ -1554,15 +1548,13 @@ Money's tasks are 6, 16 and 17 of the one numbering (the frame, §6). The paymen
 
 Each rail Module defines how a fresh receiving address is obtained from a source; its specification states its kind (field 11) and what its proof binds (field 13), and the payment cMIP reads both there. The evidence that a rail Module carried a payment is a receipt naming it in `rail`, signed by a party (the frame, §6).
 
-**The split is no task of Money's.** One payment answering several invoices is a cMIP's, in Agreements' body task (task 18); Money keeps only the receipt naming its invoice (rule 13).
-
 ### 6. Open technical parameters
 
 The values these rules depend on and this part does not fix.
 
-- **The keys of the three payment acts and of the payee pointer**, and the numbers of their types (§3): the encoding's. Draft 14's act types 1 to 5 and their keys are not carried over.
-- **The routing declaration's kind and the custody declaration's kind** in the declarations slot, of the specification `MONEY`: the encoding's. Draft 14's kinds were 0, the vault, and 1, the anchoring declaration.
-- **The vault entry's form**, without draft 14's limit: the encoding's.
+- **The keys of the three payment acts and of the payee pointer**, and the numbers of their types (§3): the encoding's.
+- **The routing declaration's kind and the custody declaration's kind** in the declarations slot, of the specification `MONEY`: the encoding's.
+- **The vault entry's form**: the encoding's.
 - **The specification an act of Money names** (`MONEY`, §3): this chapter's name, computed from its own text (Development, rule 26; the frame, §9); its value waits for the frozen text.
 - **The payment commitment**: whether a payment on a rail carries one hash over the payee, the amount, the invoice answered and the entry paid, and how: the payment cMIP's and its rail Modules', as is how a payment on a rail carries what its receipt will say.
 - **Rail proof formats and vault-source formats**: each rail Module's.
@@ -1570,7 +1562,7 @@ The values these rules depend on and this part does not fix.
 
 ## Agreements
 
-*Layer 4. Agreements' part, third pass: the scribe's session A3, 12 December 2026, on the second, the scribe's session A2's, and the first, A1's, of the same day, written from Agreements' draft 26 (`docs/agreements-from-scratch/draft-26.md` at 3d887056, pull request 292, which stays the record) and from its encoding, the third (`encoding-3.md` at 6c4d9125 on the same branch, which stays the record of the bytes), by a trim to the bare minimum: what a cMIP does with an ingredient is not written; what the ingredient is, what each socket is given and must answer, and what no cMIP may break, is. What draft 26's rules decide is not changed, save where his lines of 10 and 11 December say (no reading but the anchoring the Terms name; the core's words; the tasks by the frame's numbers; and one rule that is new, 5.12.10); the reasoning, every example and the scenarios are in `MIR-companion.md`, and the commentary aimed at ensuring the core is used properly stays here, marked *included commentary* (the frame, §1). Rules keep draft 26's numbers (5.1.1 to 5.14.1), so that what the other texts cite still points right; the numbers draft 26 no longer gives (§3.5; 5.4.2, 5.4.4, 5.5.2(b) and (f), 5.5.6, 5.6.2, 5.10.4, 5.10.5, 5.11 and 5.12.8; case 4) are not given here, and never reused. The formats are encoding 3's, its rules E1 to E28 cited by number; one move of bytes, `for` as one field (§3), is written here and handed to the codemeister with the vectors, and no other byte of them is moved. In this part a bare § names one of its own sections, and a number of the form 5.n.m, or 5.n, one of its rules, or a group of them, which stand under §4 with draft 26's numbers: §5 is the tasks, never a rule; the frame's sections are written "the frame, §n", the other parts' "Identity, rule n", "Text, rule n", "Envelopes, rule n", "Money, rule n". Development is cited by its part.*
+*Layer 4. Rules keep draft 26's numbers (5.1.1 to 5.14.1); the numbers draft 26 no longer gives (§3.5; 5.4.2, 5.4.4, 5.5.2(b) and (f), 5.5.6, 5.6.2, 5.10.4, 5.10.5, 5.11 and 5.12.8; case 4) are not given here, and never reused. The formats are encoding 3's, its rules E1 to E28 cited by number; one move of bytes, `for` as one field (§3), is written here and handed to the codemeister with the vectors, and no other byte of them is moved. In this part a bare § names one of its own sections, and a number of the form 5.n.m, or 5.n, one of its rules, or a group of them, which stand under §4 with draft 26's numbers: §5 is the tasks, never a rule; the frame's sections are written "the frame, §n", the other parts' "Identity, rule n", "Text, rule n", "Envelopes, rule n", "Money, rule n". Development is cited by its part.*
 
 *Included commentary.* **Agreements is not to be used bare.** In the words of Nobody, allegedly: "This version of agreements is not to be used bare. Big warning needs to be placed on it." And: "If agreements it’s always a cMIP". Agreements is not one way of agreeing: it offers the sockets from which rule books are drafted, more a language used to decide how to agree than a set of rules for agreeing; what an agreement does is always a cMIP's answer, and every rule people agree by is written in a cMIP built on it. An act disowned by its maker and relied on by another party is disputed, both sides named (5.12.10): the core settles nothing of it; humans settle it, and a contest may follow, whose cMIP says how it is settled (task 23).
 
@@ -1780,7 +1772,7 @@ statement = {
 
 #### Not an Agreements act, invalid, or not read
 
-Each field holds one kind of value, given in its row. A form at fault is answered so (§4.1 of draft 26):
+Each field holds one kind of value, given in its row. A form at fault is answered so:
 
 | The form at fault | The answer |
 | --- | --- |
@@ -1952,11 +1944,11 @@ The values these rules depend on and this part does not fix.
 
 ## Development
 
-*Layer 5, the last. Development's part, second draft: the scribe's sessions D1 and D2, 12 December 2026, written from Development's draft 12 (`spec/MIR-development-draft-12.md`, which stays the record) by three moves and what his lines since add: what served only what is gone is removed; the reasoning, every example and the scenarios are in `MIR-companion.md`, and the commentary aimed at ensuring the core is used properly stays here, marked *included commentary* (the frame, §1); the rest is said once, in the frame's words. What draft 12's rules decide is not changed, save where his lines say (the companion, §10): one document, one root, and a name for each of its seven chapters; a specification published as an act, its words a Text act; a relay program and a client published as a cMIP is; an identity's leaving for another protocol an end; the tasks the frame's; what is gone from the other parts gone here; and what his lines of 12 December take out of the core (the companion, 10.13). The subjects of draft 12 that remain are written at the bare minimum as draft 12 decides them. In this part a bare § names one of its own sections; the frame's are written "the frame, §n", the other parts' "Identity, rule n", "Text, rule n", "Envelopes, rule n", "Money, rule n", "Agreements, 5.n.m". Rules keep draft 12's numbers, so that what the other parts cite stays; a number whose rule is not written is named where it falls. The other parts cite them as "Development, rule n".*
+*Layer 5, the last. In this part a bare § names one of its own sections; the frame's are written "the frame, §n", the other parts' "Identity, rule n", "Text, rule n", "Envelopes, rule n", "Money, rule n", "Agreements, 5.n.m". Rules keep draft 12's numbers; a number whose rule is not written is named where it falls. The other parts cite them as "Development, rule n".*
 
 ### 1. Purpose
 
-Development is the grammar in which everything built above the core is written. Every layer reads it, and it gives no verdict on another layer's act (the frame, §3). It defines one act, the specification (the frame, §2): how a specification is published and named, what it carries by kind, and what a verifier reads from it; how a cMIP declares the tasks it fills, what it needs, and the act types and the declaration kinds it defines; how a Module names what it works under, and what a rail Module's specification states; what a unit's and a signature scheme's text must say; how a relay program and a client are published; how a client adopts a specification, and what it answers under one it has not adopted; how a verification rule anyone can run names what it runs on; how this document and its chapters are named; and the prefix a successor protocol changes. It hands no task to cMIPs (§5).
+Development is the grammar in which everything built above the core is written. It defines one act, the specification (the frame, §2): how a specification is published and named, what it carries by kind, and what a verifier reads from it; how a cMIP declares the tasks it fills, what it needs, and the act types and the declaration kinds it defines; how a Module names what it works under, and what a rail Module's specification states; what a unit's and a signature scheme's text must say; how a relay program and a client are published; how a client adopts a specification, and what it answers under one it has not adopted; how a verification rule anyone can run names what it runs on; how this document and its chapters are named; and the prefix a successor protocol changes. It hands no task to cMIPs (§5).
 
 Development reads Identity for signers, for the encoding and the conventions of every format (Identity, §3), for what a rotation keeps (Identity, rules 33 and 34) and for the declarations slot (Identity, rule 31); Text for the Text act that carries a specification's words (Text, rule 14; the frame, §4); Envelopes for the shape of an act (Envelopes, §3), for the bake that carries a rule's binary (Envelopes, §3) and for what a client does under a specification it lacks (Envelopes, rules 30 and 31); and Money for the form of an amount (Money, §2), a reading and no verdict. A specification is checked by this part's rules, Envelopes', Text's and Identity's (the frame, §3); no rule here needs an act of Money or of Agreements. Every specification finds its text as §3 says. A specification MAY carry `for` (the frame, §4): Development reads nothing in it, and answers shown, naming the agreement (the frame, §3).
 
@@ -1977,15 +1969,15 @@ A word in bold is defined where it first appears, here, in the frame or in the p
 
 **The answers.** Development answers in the frame's words and no other (the frame, §5). Of what each is said here:
 
-- **Not a Development act**: bytes claiming a type under `DEVELOPMENT` that fall outside the format of §3: a type other than 0; a payload not in its form; a field given against its rule by the act's own bytes (a kind not listed; a field a kind does not carry, or one absent where its kind carries it; field 13 out of order or outside 0 to 2; a request rail whose field 13 lacks the payee or the purpose; field 11 without 13, or 13 without 11). Draft 12 called this "not in the format" and "no specification".
+- **Not a Development act**: bytes claiming a type under `DEVELOPMENT` that fall outside the format of §3: a type other than 0; a payload not in its form; a field given against its rule by the act's own bytes (a kind not listed; a field a kind does not carry, or one absent where its kind carries it; field 13 out of order or outside 0 to 2; a request rail whose field 13 lacks the payee or the purpose; field 11 without 13, or 13 without 11).
 - **Invalid**: a Module that lacks fields 11 and 13 and whose field 5 names an act the verifier holds that is a payment cMIP (§3, "A rail Module's kind and binding"); a text field that is not canonical (Text, rule 1); whatever Envelopes and Identity make invalid in any act. The act itself, with the acts held, shows it: no act the verifier does not hold could make it count.
-- **Unchecked**: the verifier does not hold an act a field names (the Text act of field 9; the specification field 5 names; a rule's binary; what a rule runs on, rule 22), or does not implement the scheme the act is signed under (Identity, rule 9); every act under a specification the verifier has not adopted, naming the specification (rule 10); an act whose `spec` names an act that is no specification, naming that act (rule 10); a cMIP named in a socket of a task it does not declare, where the verifier does not hold the cMIP (rule 8). Draft 12 called the second and the third "unknown".
+- **Unchecked**: the verifier does not hold an act a field names (the Text act of field 9; the specification field 5 names; a rule's binary; what a rule runs on, rule 22), or does not implement the scheme the act is signed under (Identity, rule 9); every act under a specification the verifier has not adopted, naming the specification (rule 10); an act whose `spec` names an act that is no specification, naming that act (rule 10); a cMIP named in a socket of a task it does not declare, where the verifier does not hold the cMIP (rule 8).
 - **Not valid**: a specification whose route reaches no text: its field 9 names an act the verifier holds that is not a Text act (§3; the frame, §4); and, as Identity's answer, a specification its creator's rotation left out or disowned (Identity, rule 34; rule 3).
 - **Valid**: a specification in this part's format that passes the rules this part applies to it, Envelopes', Text's and Identity's (the frame, §3).
 - **Shown**: of a specification that carries `for`, naming the agreement (the frame, §3 and §4).
 - **Fork**: none of this part's: a specification carries no `objects` and belongs to no chain this part defines (§3). Two specifications naming one `prev` are a matter of the signer's sequence, which Identity checks (Identity, §2 and §4.6).
 
-The words draft 12 gave a verification rule's output and a task's answer, "valid, invalid, pending or unknown", are not this part's answers. A rule's output is in the words the specification that names it gives it: for a rail Module's rule, the rail's four words, the Module's about the proof (the frame, §5; Money, rule 9); for a cMIP in a socket, the words the part whose socket it is takes from it (the frame, §6). Draft 12's "unknown" for what a verifier answers is **unchecked** here, as in Envelopes' part; its "scoped" was a word of its commentary, and is not written.
+"Valid, invalid, pending or unknown", as a verification rule's output or a task's answer, are not this part's answers. A rule's output is in the words the specification that names it gives it: for a rail Module's rule, the rail's four words, the Module's about the proof (the frame, §5; Money, rule 9); for a cMIP in a socket, the words the part whose socket it is takes from it (the frame, §6).
 
 ### 3. The data each act carries
 
@@ -2042,20 +2034,20 @@ The payload is decoded strictly (Identity, §3, "Formats"): a closed map, every 
 | 0 | cMIP | yes | field 2 where it fills a task; MAY carry 3, 4, 6, 14, 15 |
 | 1 | Module | yes | field 5; where field 5 names a payment cMIP, 11 and 13; MAY carry 3, 4, 6, 15 |
 | 2 | unit | yes | MAY carry 4 |
-| 3 | not given | no | draft 12's media type; a media type is a cMIP, kind 0, whose field 2 declares task 5; the number is never reused |
+| 3 | not given | no | a media type is a cMIP, kind 0, whose field 2 declares task 5; the number is never reused |
 | 4 | the MIR | no | its fingerprint, and each chapter's name, computed from their text (rule 26) |
 | 5 | signature scheme | yes | MAY carry 4, 6 |
 | 7 | test suite | no | as the MIR |
 | 9 | relay program | yes | MAY carry 4, 16 |
 | 10 | client | yes | MAY carry 4, 16 |
 
-A field present on a kind that does not carry it, or absent where its kind carries it, puts the act outside its format: not a Development act. Field 2 cannot be required by bytes: no decoder can tell that a text fills a task; a cMIP without it fills none (rule 8). Kind 3, draft 12's media type, is not given again: a media type is a cMIP, kind 0, whose field 2 declares task 5 (below). Kinds 6 and 8, draft 12's, are not given: neither is a kind of specification of this document (the companion, §10); the numbers are never reused.
+A field present on a kind that does not carry it, or absent where its kind carries it, puts the act outside its format: not a Development act. Field 2 cannot be required by bytes: no decoder can tell that a text fills a task; a cMIP without it fills none (rule 8).
 
 **A rail Module's kind and binding (fields 11 and 13).** A Module whose field 5 names a payment cMIP, a cMIP whose field 2 lists the payment task, 6 (Money, §2 and rule 6), carries field 11, the rail's kind, and field 13, what its proof binds, ascending and without repeats from 0 the payee, 1 the purpose and 2 the previous hop, empty where it binds none; where field 11 is 0, a request rail, field 13 holds 0 and 1. The payment cMIP reads both from the Module's specification, never from its code (Money, §2 and rule 9). A Module carrying one without the other, a field 11 other than 0 or 1, a field 13 out of order or outside 0 to 2, or a request rail whose field 13 lacks 0 or 1, is not a Development act. A Module lacking both whose field 5 names an act the verifier holds that is a payment cMIP is **invalid**: no act the verifier does not hold could make it a rail Module; where the verifier does not hold that act, whether the Module is a specification is **unchecked**, and so is every answer that rests on it. Where field 13 holds part of the set, Money reads it element by element (Money, rule 11); a proof binding the purpose binds the invoice the payment answers (Money, §2).
 
 **A unit (kind 2).** A unit is a specification whose text MUST say: what one smallest, indivisible part of the unit is, which every amount naming it counts (Money, §2); how many smallest parts make the unit as people write it, and the symbol or code a client shows, for display only; and what makes it distinct from any other unit. A verifier reads nothing of a unit but its name, the act id of its specification, as every specification is named (rule 1): two amounts are in one unit only where they name the same specification, and no rule of the core converts between units (Money, §1). Money names a unit so (Money, §2).
 
-**A media type.** A media type is a cMIP, kind 0, whose field 2 declares task 5: the cMIP a bake names in its field 0 (Envelopes, §3), the socket of task 5 (Envelopes, §5); the code that plays its bytes is a Module under it. What it must say, and what that Module accepts and produces, is that task's. Draft 12 gave it a kind of its own, 3, which is not given again, and never reused.
+**A media type.** A media type is a cMIP, kind 0, whose field 2 declares task 5: the cMIP a bake names in its field 0 (Envelopes, §3), the socket of task 5 (Envelopes, §5); the code that plays its bytes is a Module under it. What it must say, and what that Module accepts and produces, is that task's.
 
 **A signature scheme (kind 5).** A scheme named by fingerprint (Identity, §3) is a specification of this kind, and the fingerprint is its act id. Its text MUST state: its public key's encoding and length, as the bytes Identity's `signing-key` and a signature's `key` carry; its signature's encoding and length, as the bytes a signature's `sig` carries; how a signature is verified over the 32-byte act id, with any context string it uses; which roles it may fill, a signing key, a chain key or both, and, for a chain key, that its commitment is Identity's `tagged_hash("MOR/safety", scheme || key)`, `scheme` being this specification's act id; and test vectors: keys, act ids and signatures, valid and invalid. It MAY carry field 6. A verifier that has not adopted the scheme answers unchecked for every act signed under it, never valid or invalid, whatever the lengths (Identity, rule 9); one that has adopted it verifies as the text says. No kind of this part names a scheme for sealing: the key-exchange specification Envelopes names has none here (Envelopes, §3; §6).
 
@@ -2063,7 +2055,7 @@ A field present on a kind that does not carry it, or absent where its kind carri
 
 **A client (kind 10).** A client is published as a specification of its own kind: its text names it and states what it implements, the layers (field 16) and the specifications (field 4); a new build is a new specification. Nothing is added to any other act for it: no act carries a mark of the client that made it, and this part reads none. An act MAY name the client that made it among its references (Envelopes, rule 20), which say "look at this" and decide nothing. *Included commentary.* Publishing a client proves nothing of any act: it cannot show which client made an act, and it cannot make a maker publish. It gives a client a name, by fingerprint, that a person can read before trusting their keys to it, and that a community can point at; a community that wants an act to say which client made it builds that above the core, in the references, and the core vouches for none of it.
 
-**The MIR's fingerprint, and a test suite's (kinds 4 and 7).** This document is named by one fingerprint: `tagged_hash("MOR/spec", content)`, `content` the deterministic CBOR encoding of the map `{ 0 => 4, 9 => text }`, 4 the number of its kind and `text` its whole canonical text (Text, §4.1); a test suite's is the same, with 7. Each chapter of this document is named the same way, with 4 and the chapter's text, cut as rule 26 says. None is an act, and none has a creator (rule 26); the number of the kind and the key of the text stand in the map as draft 12 gave them, so that the computation the core already makes (`Spec::mir_file_hash`) stands as it is. The frozen text is committed to the genesis repository as a file of canonical text, save that the file may end with exactly one line break, which is not part of the text: the text is the file's content as UTF-8 with that one final line break removed, if present; a file whose text so read is not canonical text is refused. Anyone MAY publish the text as a Text act, so that it can be fetched as every text is; that act names nothing: the fingerprint names the document.
+**The MIR's fingerprint, and a test suite's (kinds 4 and 7).** This document is named by one fingerprint: `tagged_hash("MOR/spec", content)`, `content` the deterministic CBOR encoding of the map `{ 0 => 4, 9 => text }`, 4 the number of its kind and `text` its whole canonical text (Text, §4.1); a test suite's is the same, with 7. Each chapter of this document is named the same way, with 4 and the chapter's text, cut as rule 26 says. None is an act, and none has a creator (rule 26). The frozen text is committed to the genesis repository as a file of canonical text, save that the file may end with exactly one line break, which is not part of the text: the text is the file's content as UTF-8 with that one final line break removed, if present; a file whose text so read is not canonical text is refused. Anyone MAY publish the text as a Text act, so that it can be fetched as every text is; that act names nothing: the fingerprint names the document.
 
 **A rule's bytes (field 6).** A verification rule's binary is a media object of its own, carried by a bake (Envelopes, §3); `bytes-hash` is its work hash, `tagged_hash("MOR/work", binary)` over its complete bytes (Envelopes, §3), and `machine` the fingerprint of the machine the rule runs on (rule 22). A verifier reads both: the binary, to run it; the machine, to answer unchecked, naming it, where it lacks it. The binary's length, its step budget, and what else running it needs are the machine's: no verifier of the core reads them.
 
@@ -2079,7 +2071,7 @@ Every specification carries header lines (the frame, §7). Development's own lin
 | D3 | `tasks` | the cMIP's specification, field 2 | statement | for each cMIP named | each task it declares, by its layer's name and the task's name in the frame's table (`Agreements, Ending condition`; `Money, Routing`), entries separated by `; `: every task it declares, not only the one it is named for; `none` where field 2 is absent |
 | D5 | `parameters` | the parameters the socket holds beside the cMIP | statement | wherever the socket holds parameters | `as` the cMIP's `mspec` `reads them:`, then the translation of those bytes that the cMIP's own specification gives; where it gives none, `no translation given`; never a translation of the header's own, and never a fingerprint of the parameters. The form in which a specification gives the translation is not given (§6) |
 
-D2's number is not used (the header's draft 2), nor D4's, which translated field 7, not written (§3). A media type in a bake's field 0, a rail Module and the Module an anchoring names are each shown by their own layer's line (Envelopes, V1; Money, M2; Agreements, A4), with no D group.
+D2's and D4's numbers are not used. A media type in a bake's field 0, a rail Module and the Module an anchoring names are each shown by their own layer's line (Envelopes, V1; Money, M2; Agreements, A4), with no D group.
 
 **The route to a text** (the frame, §4, C4). A specification finds its text directly, by field 9. A specification whose field 9 names an act the verifier holds that is not a Text act is **not valid**; where that act is not held, **unchecked** (the frame, §4).
 
@@ -2137,7 +2129,7 @@ Rule 16 is not written (§3, "Numbers never reused").
 
 **Rule 18. New act types need no task.** A cMIP may define act types for what no task foresaw, built from the core's pieces. Its acts are checked by its own rules, as a verifier that adopted it implements them, with the core's rules beneath (rule 20); a verifier that has not adopted it answers unchecked (rule 10). A cMIP that fills no task is named in no socket; its act types are named in `spec` and `type`, as every act's are (rule 2).
 
-Rule 19 is not written: an agreement names cMIPs in its sockets and nowhere else (Agreements, §3), and Terms have no field for a specification outside them; what rule 19 asked of a client, that it sign nothing under a specification it does not implement, is Envelopes' rule 30 (the frame, §3). Draft 12's "extension", a cMIP Terms named outside the tasks, is not a thing of this part.
+Rule 19 is not written: an agreement names cMIPs in its sockets and nowhere else (Agreements, §3), and Terms have no field for a specification outside them; what rule 19 asked of a client, that it sign nothing under a specification it does not implement, is Envelopes' rule 30 (the frame, §3).
 
 **Rule 20. Add, never subtract.** A cMIP may add rules, never relax the core's: what no cMIP may break (the frame, §6), and each part's own guarantees, hold whatever a specification says; an act the core's rules make invalid or not valid is so whatever a cMIP answers of it, and a verifier MUST NOT count it as valid under the cMIP.
 
@@ -2155,13 +2147,13 @@ Rule 25 is not written (§3, "Numbers never reused").
 
 #### 4.9 The root and a successor
 
-**Rule 26. One root, seven names.** Below every specification there is one root: the frozen text of this document, named by its one fingerprint, computed from its canonical text as §3 says. Each of its seven chapters, the frame and the six parts, has a name computed from its own text by the same recipe (§3), and an act's `spec` names its chapter (the frame, §2). A chapter's text is a cut of the document's text, no byte changed. The frame's begins at the first byte of the document's text; each part's at the first byte of its heading line, `## ` and its layer's name (`## Identity`, `## Text`, `## Envelopes`, `## Money`, `## Agreements`, `## Development`), the one line of the document that is so written. Each chapter but the last ends at the last byte before the line break that ends its last line, which is out, as is the empty line after it: the two line breaks before the next chapter's heading line are in no chapter. Development's ends at the last byte of the document's text. So each chapter's text is canonical text on its own. A client ships the text, or its canonical bytes, and recomputes the fingerprint it accepts and the seven names, so that two clients can differ only about a text, which anyone can read. Every act a client accepts names this document, a chapter of it, or a specification whose text rests on it. This document has no creator: it is the protocol itself, and every identity's acts name it, so it cannot name a creator whose own genesis needs its name. A test suite is named the same way (§3). A text presenting another fingerprint is a different protocol: an act naming it names a specification this document does not (rule 10). *Included commentary.* A build and a list of fingerprints are signed by the same author, so checking one against the other checks nothing; a text anyone can read and hash is a root nobody has to take on trust.
+**Rule 26. One root, seven names.** Below every specification there is one root: the frozen text of this document, named by its one fingerprint, computed from its canonical text as §3 says. Each of its seven chapters, the frame and the six parts, has a name computed from its own text by the same recipe (§3), and an act's `spec` names its chapter (the frame, §2). A chapter's text is a cut of the document's text, no byte changed. The frame's begins at the first byte of the document's text; each part's at the first byte of its heading line, `## ` and its layer's name (`## Identity`, `## Text`, `## Envelopes`, `## Money`, `## Agreements`, `## Development`), the one line of the document that is so written. Each chapter but the last ends at the last byte before the line break that ends its last line, which is out, as is the empty line after it: the two line breaks before the next chapter's heading line are in no chapter. Development's ends at the last byte of the document's text. So each chapter's text is canonical text on its own. A client ships the text, or its canonical bytes, and recomputes the fingerprint it accepts and the seven names, so that two clients can differ only about a text, which anyone can read. Every act a client accepts names this document, a chapter of it, or a specification whose text rests on it. This document has no creator. A test suite is named the same way (§3). A text presenting another fingerprint is a different protocol: an act naming it names a specification this document does not (rule 10). *Included commentary.* A build and a list of fingerprints are signed by the same author, so checking one against the other checks nothing; a text anyone can read and hash is a root nobody has to take on trust.
 
 **Rule 27. A successor changes the prefix.** A protocol that succeeds MOR and reuses its formats MUST use a different tag prefix in every tagged hash (the frame, §2), so that no act of one protocol is valid in the other. Nothing crosses as it is, and nothing is reinterpreted: an identity leaves for a successor by its end (Identity, §4.7); an agreement by its dissolution here, under its own ending condition, and new Terms there (Agreements, 5.5); what is owed is settled here or stays owed here (Money). A successor's specifications have new names.
 
 ### 5. The tasks handed to cMIPs
 
-Development hands no task to cMIPs, and no field of a specification is a socket: fields 4 and 5 name specifications, cMIPs among them, and ask them no question, so neither is a socket (the frame, §6); field 2 names tasks by number. The tasks the other parts hand to cMIPs are numbered once, in the frame's table (the frame, §6): 1 to 3 Identity's, 4 Text's, 5 and 11 Envelopes', 6, 16 and 17 Money's, 18 to 24 Agreements'; 7, draft 12's conversion task, left the core (Money, §1); 8 to 10 and 12 to 15, given by draft 12 to tasks of the earlier texts, are not given, and never reused. Draft 12's own table is not written: the frame's is the one table, and each task's row is in its layer's part.
+Development hands no task to cMIPs, and no field of a specification is a socket: fields 4 and 5 name specifications, cMIPs among them, and ask them no question, so neither is a socket (the frame, §6); field 2 names tasks by number. The tasks the other parts hand to cMIPs are numbered once, in the frame's table (the frame, §6): 1 to 3 Identity's, 4 Text's, 5 and 11 Envelopes', 6, 16 and 17 Money's, 18 to 24 Agreements'; 7, 8 to 10 and 12 to 15 are not given, and never reused.
 
 **What a cMIP declares.** A cMIP declares in its specification, and a verifier reads there and nowhere else: the tasks it fills (field 2; rule 8); the fields that an act naming it in a socket must carry for it (field 14; Agreements, 5.8.4), by their keys in the format of the layer whose socket it fills, so that a Terms act that lacks one is invalid as Agreements says; and, for discovery, the act types (field 3) and the declaration kinds (field 15) it defines. What a cMIP needs that depends on its parameters is not declared in bytes (§6). How a cMIP names a part of a body it reads, which Agreements' task 18 leaves to this part: a cMIP that reads parts names them in its own parameters; the core gives no form (§6).
 
