@@ -67,4 +67,4 @@ The document, its companion, the fingerprint; the words before and after, by cha
 
 **Flaw 3.** Rule 52's stated cost takes back its citation, "(§4.11)". Text's rule 6: "as an escape, in that plain-text view" stands in the implementers' note, with the characters' technical name.
 
-**The two warnings' attribution** ("In the words of Nobody, allegedly: …", the frame and Agreements' head) is not touched by this pass: it is with him.
+**The two warnings, in the MIR's own voice** (the ledger, 14 December, "The warning on Agreements is in the MIR's own voice": "Agreed with the change. Thanks"). In the frame and at Agreements' head, "In the words of Nobody, allegedly: … And: …" goes, and each warning opens: "**Agreements is not to be used bare.** What an agreement does is always a cMIP's answer." Where the paragraph already says the second sentence further on, it is said once. His two quoted lines move to the companion, beside the warning, exact. The rest of each paragraph stays.

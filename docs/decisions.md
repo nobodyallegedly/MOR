@@ -138,6 +138,10 @@ Between the two days (14 December, 14:42), on the case studies being next once t
 - *Arrived at (to check):* the nineteen are read. The MIR is to be dry specs as much as possible; the dry rule is applied to what was drafted, and more words move to the companion. A specification has no line naming its authors: its signature leads to the identity. The research paper is next with the case studies.
 - *The lead's, to check:* each wording it proposed above, as placed by the next pass; that "dry" is read as each sentence saying what a verifier, or a client where a rule is client conformance, does; that the stated costs he read stay in the MIR, being his; that the trust column leaves every chapter's task table for the companion; that his sentences quoted in the MIR's text move to the companion. Withdrawn: the lead's proposal that the payee's receipt state the purpose where no payer is tied.
 
+**The warning on Agreements is in the MIR's own voice** (14 December, 15:52–15:53; after the pass that placed his reading and applied the dry rule, PR 571 at a1df404a). The pass left for him the two places, the frame and Agreements' head, where the warning quotes him by name: "In the words of Nobody, allegedly: …". The MOR lead proposed keeping the warning and having the rulebook say it itself: "**Agreements is not to be used bare.** What an agreement does is always a cMIP's answer." He: "Agreed with the change. Thanks"
+- *Arrived at (to check):* the warning stays, in the MIR's own voice; his quoted words move to the companion with the others.
+- *The lead's, to check:* the wording above, and that the rest of each warning's paragraph stays as it is.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**
