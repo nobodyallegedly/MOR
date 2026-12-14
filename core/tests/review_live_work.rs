@@ -27,6 +27,9 @@
 //! Test identities only; the specification hashes are test values until
 //! the freeze, as in the other Agreements tests.
 
+#[path = "../test-support/control/mod.rs"]
+mod mor_control;
+
 mod common;
 
 use common::{own_home, Person, World};

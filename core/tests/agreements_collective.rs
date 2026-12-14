@@ -10,6 +10,9 @@
 //! laptop and a tablet. Acts and signatures are real: signed, held, judged
 //! by the core library.
 
+#[path = "../test-support/control/mod.rs"]
+mod mor_control;
+
 mod common;
 
 use common::{agreements_spec, own_home, publication, schnorr, signing_key, Person, Rot, World};

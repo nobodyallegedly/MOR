@@ -2,6 +2,9 @@
 //! Agreements acts, at the verifier) and the owners' acts (types 26 to 28,
 //! the default control cMIP's own since Agreements draft 19). The flows of the owners' matters are in `agreements_owners.rs`.
 
+#[path = "../test-support/control/mod.rs"]
+mod mor_control;
+
 mod common;
 
 use common::{agreements_spec, own_home, World};

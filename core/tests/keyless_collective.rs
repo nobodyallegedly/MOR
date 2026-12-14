@@ -10,6 +10,9 @@
 //! grant key, its grantee acting with its own; its homeless rotation is
 //! its own escape endorsement (Q14).
 
+#[path = "../test-support/control/mod.rs"]
+mod mor_control;
+
 mod common;
 
 use common::*;

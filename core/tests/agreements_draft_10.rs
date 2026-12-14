@@ -3,6 +3,9 @@
 //! (F119, rules 19 and 22; step 2.4e), and who claims an anonymous refund
 //! (F113, rule 32; steps 2.6 and 2.6b). Test identities only.
 
+#[path = "../test-support/control/mod.rs"]
+mod mor_control;
+
 mod common;
 
 use common::{own_home, Person, World};
