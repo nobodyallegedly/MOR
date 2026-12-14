@@ -21,6 +21,8 @@ Hashes cross the boundary as lowercase hex strings, larger data as `Uint8Array`.
 
 ## Build
 
+`scripts/build-wasm.sh`, from anywhere, runs both steps below and writes the JavaScript glue into `target/wasm-bindgen`:
+
 ```
 cargo build -p mor-wasm --release --target wasm32-unknown-unknown --locked
 wasm-bindgen --target web --remove-producers-section --out-dir <folder> target/wasm32-unknown-unknown/release/mor_wasm.wasm
