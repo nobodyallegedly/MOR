@@ -375,7 +375,7 @@ fn the_vault_declaration() {
 /// Rule 14: a payment to the flow counts only for what names that flow
 /// pointer's version or a later one; to the vault, for anything. The story
 /// of freeze scenario 1, step 5c, over a rail, is in
-/// `modules/lightning/tests/flow_theft.rs`.
+/// the Dubsar repository's `modules/lightning/tests/flow_theft.rs`.
 #[test]
 fn rule_14_older_obligations_and_the_flow() {
     assert!(counts_toward(1, PaidInto::Flow(1)));

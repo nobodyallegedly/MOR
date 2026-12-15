@@ -1,5 +1,5 @@
 // TEST-ONLY STAND-IN. A copy, logic unchanged, of the default control cMIP
-// (crate `mor-control`, cmips/control/src/) as it stood in this repository at
+// (crate `mor-control`, cmips/control/src/, now in the Dubsar repository) as it stood in this repository at
 // commit 411f9366bb7c72d41e2ada95079dda54c589ac47, kept only for the core's
 // tests and vector generators, which build collectives naming it. The cMIP
 // itself lives in the Dubsar repository. Nothing here is the core's: it is
@@ -9,7 +9,7 @@
 // Left out, as nothing in core/ reaches it: `stated::Stated::held`.
 #![allow(dead_code)]
 
-//! The default control cMIP, draft 2 (`cmips/cmip-collective-control-draft-2.md`;
+//! The default control cMIP, draft 2 (`cmips/cmip-collective-control-draft-2.md` in the Dubsar repository;
 //! Agreements draft 19, rule 99).
 //!
 //! In plain words: a collective names this cMIP in its terms' field 35,

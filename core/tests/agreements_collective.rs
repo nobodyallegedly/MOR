@@ -1,6 +1,6 @@
 //! Agreements draft 9 on a collective's own sequences (F109): freeze suite v21,
 //! scenario 3 (the label), its step 7o (the ordering stories, each named
-//! after its test in `harness/ordering/tests/stories.rs`), steps 7k, 8 and
+//! after its test in `harness/ordering/tests/stories.rs`, now in the Dubsar repository), steps 7k, 8 and
 //! 8b with the abandonment declaration (B12), Flaw B1 and B11, Flaws B17
 //! and B18, and scenario 1 (the film, a deal, with Flaw B19).
 //!

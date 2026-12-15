@@ -10,7 +10,7 @@
 //! and its checker runs on data, never on the cMIP's say-so. A verifier
 //! that holds no checker for that cMIP cannot check the proof, so the
 //! delivery is not proven for it. The anchoring cMIP's existing judgment
-//! is the first checker (`mor_anchoring::service::Checker`).
+//! is the first checker (`mor_anchoring::service::Checker`, in the Dubsar repository).
 //!
 //! Inside a vow, a proof (a key delivered in keeping it, F264) is evidence
 //! beside the buyer's confirmation or contest, never moving the sale's

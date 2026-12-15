@@ -44,8 +44,6 @@ REASONS = [
      'roadmap: a step done or a decision taken, in the words of its day (a record)'),
     # Earlier versions of current documents keep their words.
     (r'^docs/case-studies/(04-.*-v3|08-.*-v[23]|09-.*-v[23]|10-.*-v[23]|11-.*-v1|15-.*-v2|16-.*-v[12]|19-.*-v2|20-.*-v[1-4])\.md$', None, 'an earlier version of a case study'),
-    (r'^cmips/cmip-(conversion-draft-1|relay-transport-draft-2|release-manifest-draft-1|website-draft-[234])\.md$', None, 'an earlier draft of a cMIP'),
-    (r'^cmips/cmip-website-draft-5\.md$', r'^\*Draft [1-4],', "a dated note of an earlier draft, kept in the latest one"),
     # Outside this pass's list: left as written, questions in the report.
     (r'^docs/paper/', None, "outside the pass's list: the paper (a question in the report)"),
     (r'^docs/adversarial-test-plan-v4\.md$', None, "outside the pass's list: the adversarial test plan (a question in the report)"),
@@ -53,7 +51,6 @@ REASONS = [
     # Bytes that must not change.
     (r'^core/vectors/[^/]+\.json$', None, 'a published test vector: byte for byte unchanged'),
     (r'^core/examples/gen_vectors\.rs$', r'"description":', "the vector generator's description, written into a published vector"),
-    (r'^clients/site/built/', None, 'the released display client: rebuilt and released after the merge, not by this pass'),
     (r'^core/tests/data/NormalizationTest-', r'HANGUL SYLLABLE MIP', "Unicode's own test data: a Korean syllable's name"),
 ]
 

@@ -109,7 +109,7 @@ pub struct AgreementsView<'a> {
     /// Receipts and claims whose rail proof the caller checked under the
     /// payment cMIP and found valid (Money rules 2 and 4: `verify`, or
     /// `verify_under` with the payment cMIP the agreement names), with where
-    /// the proof says the payment was paid (`mor_payment::paid_at`). The
+    /// the proof says the payment was paid (`mor_payment::paid_at`, in the Dubsar repository). The
     /// rail's answer, a fact the caller states: the core reads no rail. A
     /// receipt or claim not listed has no rail answer, and pays nothing
     /// toward a debt ([`Self::paid_toward`]).
@@ -123,7 +123,7 @@ pub struct AgreementsView<'a> {
     pub rail_pending: BTreeSet<Hash>,
     /// What "the same payment" is (Money rule 12; F200, F380): for each
     /// receipt's or claim's proof (field 1, the payment cMIP's bytes), the
-    /// payment its rail Module says it is (`mor_payment::payment`: on-chain
+    /// payment its rail Module says it is (`mor_payment::payment`, in the Dubsar repository: on-chain
     /// the output the transaction created, on Lightning the payment hash).
     /// Money's rules that tell payments apart (10, 11, 12, 15, 29) compare
     /// these, never the proofs' bytes, so two proofs of one payment (a

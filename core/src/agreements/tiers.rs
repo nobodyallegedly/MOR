@@ -7,7 +7,7 @@
 //! judicial tier, every member whose voice remains; both, both. The core
 //! reads these itself and never asks a model. What an operational change
 //! needs is the collective's control model's answer (its areas, its layer
-//! rules, its clone rule: `cmips/control`), or, with no model, the last
+//! rules, its clone rule: the default control cMIP, in the Dubsar repository), or, with no model, the last
 //! resort. Which power is needed is read from the bytes, never from what the
 //! clone says of itself.
 
