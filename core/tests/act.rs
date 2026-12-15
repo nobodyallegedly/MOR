@@ -21,6 +21,7 @@ fn inside(prev: Option<Vec<Hash>>, position: Option<u64>, summary: Option<Hash>)
         refs: None,
         hint: None,
         salt: [1; 16],
+        for_: None,
     }
 }
 
@@ -284,4 +285,165 @@ fn every_text_in_the_inside_is_canonical() {
         hash: None,
     }]);
     assert!(matches!(sealed(&i).open(None), Err(ActError::Text(_))));
+}
+
+// ---------------------------------------------------------------- inside key 11, `for`
+//
+// The frame, §4 and §9; Envelopes, §3: an inside MAY carry `for` at key 11,
+// one hash, the root of the agreement the act is made for. Absent, no
+// existing act changes a byte. Test data only: fixed hashes and salts.
+
+/// An inside with every optional field but `for` present.
+fn full_inside() -> Inside {
+    Inside {
+        spec: sha256(b"spec"),
+        type_: 3,
+        prev: Some(vec![sha256(b"prev")]),
+        objects: Some(vec![act::Object {
+            chain: sha256(b"chain"),
+            predecessor: sha256(b"pred"),
+        }]),
+        payload: vec![(Value::Uint(0), Value::Text("hi".into()))],
+        position: Some(2),
+        summary: Some(sha256(b"summary")),
+        acks: Some(vec![sha256(b"ack")]),
+        refs: Some(vec![act::Ref::Act(sha256(b"ref"))]),
+        hint: Some("a hint".into()),
+        salt: [7; 16],
+        for_: None,
+    }
+}
+
+/// The smallest inside: the four required fields only.
+fn minimal_inside() -> Inside {
+    Inside {
+        spec: sha256(b"spec"),
+        type_: 0,
+        prev: None,
+        objects: None,
+        payload: vec![],
+        position: None,
+        summary: None,
+        acks: None,
+        refs: None,
+        hint: None,
+        salt: [1; 16],
+        for_: None,
+    }
+}
+
+/// Without `for`, an inside encodes exactly as it did before key 11 existed:
+/// these bytes were written by the code before the change.
+#[test]
+fn inside_without_for_encodes_as_before() {
+    const FULL: &str = "ab005820d4f02eaafd1a9e9de7d10972ca8e47fa7a985825c3c9c1e249c72683cb3e4f1901030281582084fd9bac333ad79154348296204fa7f8c537a96e08983e5f73b3f5aca8e8edf703818258209414886b1ebf025db067a4cbd13a0903fbd9733a5372bba1b58bd72c1699b7985820a426dfbaa8dd42e211238cb4d58a9ae95fb1644520949eba53f56fa399adc6ac04a1006268690502065820761b7ad8ad439b2855fcbb611331c646ef0870b0631247bba3f3025cb6df5a530781582064a37929fb113e18daa6263a1fb1f90c51d262552efa5a50596f5f653ba955f8088158203ff6c05723bb069d19953340320fa9512f0be584742703e60226ded28bb438610966612068696e740a5007070707070707070707070707070707";
+    const MIN: &str = "a4005820d4f02eaafd1a9e9de7d10972ca8e47fa7a985825c3c9c1e249c72683cb3e4f19010004a00a5001010101010101010101010101010101";
+    for (i, bytes) in [(full_inside(), FULL), (minimal_inside(), MIN)] {
+        assert_eq!(hex::encode(i.encode()), bytes);
+        let back = Inside::decode(&hex::decode(bytes).unwrap()).unwrap();
+        assert_eq!(back, i);
+        assert_eq!(back.for_, None);
+    }
+}
+
+/// With `for`, the inside round-trips byte for byte, key 11 written last.
+#[test]
+fn inside_with_for_round_trips() {
+    for base in [full_inside(), minimal_inside()] {
+        let with = Inside {
+            for_: Some(sha256(b"an agreement's root")),
+            ..base.clone()
+        };
+        let bytes = with.encode();
+        // One more entry in the map, and the old entries unchanged before it.
+        let old = base.encode();
+        assert_eq!(bytes[0], old[0] + 1);
+        assert_eq!(&bytes[1..old.len()], &old[1..]);
+        let mut tail = vec![0x0b, 0x58, 0x20];
+        tail.extend_from_slice(&sha256(b"an agreement's root"));
+        assert_eq!(&bytes[old.len()..], &tail[..]);
+        let back = Inside::decode(&bytes).unwrap();
+        assert_eq!(back, with);
+        assert_eq!(back.encode(), bytes);
+        // Through a sealed act too.
+        let a = sealed(&with);
+        assert_eq!(a.open(None).unwrap(), with);
+    }
+}
+
+/// The inside's map, with one more entry added at `key`.
+fn with_extra(key: u64, value: Value) -> Vec<u8> {
+    let Value::Map(mut m) = minimal_inside().to_value() else {
+        unreachable!()
+    };
+    m.push((Value::Uint(key), value));
+    cbor::encode(&Value::Map(m))
+}
+
+/// Key 11 holds a 32-byte byte string, and nothing else.
+#[test]
+fn inside_for_of_the_wrong_form_is_refused() {
+    for v in [
+        Value::Bytes(vec![9; 31]),
+        Value::Bytes(vec![9; 33]),
+        Value::Bytes(vec![]),
+        Value::Text("an agreement".into()),
+        Value::Array(vec![Value::Bytes(vec![9; 32])]),
+        Value::Uint(11),
+    ] {
+        assert_eq!(
+            Inside::decode(&with_extra(11, v.clone())),
+            Err(ActError::Shape("inside 11: for")),
+            "{v:?}"
+        );
+    }
+    assert!(Inside::decode(&with_extra(11, Value::Bytes(vec![9; 32]))).is_ok());
+}
+
+/// Keys above 11 stay unknown, and unknown keys make the inside invalid.
+#[test]
+fn inside_key_12_is_refused() {
+    for k in [12, 13, 23, 24] {
+        assert_eq!(
+            Inside::decode(&with_extra(k, Value::Bytes(vec![9; 32]))),
+            Err(ActError::Shape("inside: unknown or non-integer key"))
+        );
+    }
+}
+
+/// Key 11 written twice is refused, as any key written twice is.
+#[test]
+fn inside_for_twice_is_refused() {
+    let Value::Map(mut m) = minimal_inside().to_value() else {
+        unreachable!()
+    };
+    m.push((Value::Uint(11), Value::Bytes(vec![9; 32])));
+    m.push((Value::Uint(11), Value::Bytes(vec![9; 32])));
+    let mut bytes = vec![0xa6];
+    for (k, v) in &m {
+        bytes.extend(cbor::encode(k));
+        bytes.extend(cbor::encode(v));
+    }
+    assert_eq!(
+        Inside::decode(&bytes),
+        Err(ActError::Cbor(cbor::CborError::DuplicateMapKey))
+    );
+}
+
+/// `for` is inside the inside commitment, so it moves the act id.
+#[test]
+fn for_changes_the_act_id() {
+    let without = minimal_inside();
+    let with = Inside {
+        for_: Some(sha256(b"an agreement's root")),
+        ..without.clone()
+    };
+    let other = Inside {
+        for_: Some(sha256(b"another agreement's root")),
+        ..without.clone()
+    };
+    let ids = [sealed(&without).id(), sealed(&with).id(), sealed(&other).id()];
+    assert_ne!(ids[0], ids[1]);
+    assert_ne!(ids[1], ids[2]);
+    assert_ne!(ids[0], ids[2]);
 }

@@ -1,0 +1,99 @@
+{
+  "about": "The reference payloads of core/vectors/agreements-26/reference-payloads.json, as written at commit 2cff1a12, that the impact sheet on the form pass marks retired (part B, section 6.4): each copied whole, with the rule that retires it, quoted. Written once. TEST DATA.",
+  "from": "core/vectors/agreements-26/reference-payloads.json at commit 2cff1a12",
+  "payloads": [
+    {
+      "name": "X5",
+      "mark": "retired",
+      "retired_by": {
+        "rule": "draft 26, 5.5.1",
+        "says": [
+          "draft 26, 5.5.1 (draft 26 at df056f6d): \"Terms are never replaced. An agreement has one Terms act, and is dissolved or not dissolved (5.5.3).\""
+        ],
+        "ground": "an update of X1"
+      },
+      "payload": {
+        "about": "an update of X1, naming act test:terms-v1 as the version it replaces, otherwise as X1: agreement test:terms-v1 (X1 is the first Terms, the root); previous [test:terms-v1] (the author's next act within the agreement names the Terms act she made, E17)",
+        "name": "X5",
+        "notes": [
+          "the one socket is the body's (key 4: [words, [cmip, null]]): E8 asks every body for a socket, and X1 gives one socket only. Read as key 6 (in_force), as the cMIP's name suggests, X1 cannot be written: its body would lack its socket. The codemeister's reading of the example, to check",
+          "agreement and previous are not given by the example: read so, the codemeister's reading, to check (if Ana made another act within the agreement between them, previous names that one)"
+        ],
+        "payload": "a700582093a187d18862197d32ff250984369eca0f0019674be35a9d5aa10ad9d78d3b3d01582093a187d18862197d32ff250984369eca0f0019674be35a9d5aa10ad9d78d3b3d0281820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13203810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e50723558258208959f782a237b24f0c2318e271ee459c897491c383a898ac43b3283efff143dbf608815820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1381582093a187d18862197d32ff250984369eca0f0019674be35a9d5aa10ad9d78d3b3d",
+        "payload_sha256": "72fc3929e0249f2c45f04792a4d32a98a2e81888b62409a545659eb302d80062",
+        "reading": [
+          "taken by the codemeister, to check: encoding 3, section 11, item 5",
+          "taken by the codemeister, to check: encoding 3, section 11, item 6",
+          "taken by the codemeister, to check: encoding 3, section 11, item 7"
+        ],
+        "type": 0
+      }
+    },
+    {
+      "name": "X6 (an author's assent)",
+      "mark": "retired",
+      "retired_by": {
+        "rule": "draft 26, §4.3, An author's first act",
+        "says": [
+          "draft 26, §4.3, An author's first act (draft 26 at df056f6d): \"The act that publishes Terms is its signer's assent to them: it is the assent counted in that signer's name, and the signer does not assent to them again.\""
+        ],
+        "ground": "the author does not assent again; the payload passes the checker, but its story is gone (the codemeister's answer to part B's question 8: \"the author's second assent: retired as stories.\")"
+      },
+      "payload": {
+        "about": "a Statement assenting to Terms test:terms-v1, signed by their author: agreement test:terms-v1 (the root), previous [test:terms-v1]",
+        "name": "X6 (an author's assent)",
+        "notes": [
+          "the signer is not given by the example: written twice, by the Terms' author (previous names the Terms act) and by a party with no act in the agreement yet (previous [])"
+        ],
+        "payload": "a400582093a187d18862197d32ff250984369eca0f0019674be35a9d5aa10ad9d78d3b3d01582093a187d18862197d32ff250984369eca0f0019674be35a9d5aa10ad9d78d3b3d02000681582093a187d18862197d32ff250984369eca0f0019674be35a9d5aa10ad9d78d3b3d",
+        "payload_sha256": "097b40ddbbb01fd3bb1a12d274ef6402c9df726108467a3abd02a6c61927142c",
+        "reading": [],
+        "type": 1
+      }
+    },
+    {
+      "name": "X7",
+      "mark": "retired",
+      "retired_by": {
+        "rule": "encoding 3, \"The set of acts\"",
+        "says": [
+          "encoding 3, \"The set of acts\" (encoding 3 at df056f6d): \"*The set of acts* (draft 26 before the clean pass, §3.1) is retired, with the codemeister's earlier choices 1 to 3 (the MOR lead's answer 1 of 30 November, to check; C, section 3, row 19): draft 26 has no set of acts, and no field holds one.\""
+        ],
+        "ground": "the set of acts rests on no rule"
+      },
+      "payload": {
+        "about": "the set of the acts test:act-a and test:act-b, and the empty set: their values (no payload: a set's value is no field's, encoding 3, section 11, item 4)",
+        "name": "X7",
+        "notes": [],
+        "reading": [
+          "taken by the codemeister, to check: encoding 3, section 11, item 1",
+          "taken by the codemeister, to check: encoding 3, section 11, item 2",
+          "taken by the codemeister, to check: encoding 3, section 11, item 3",
+          "taken by the codemeister, to check: encoding 3, section 11, item 4"
+        ],
+        "set_ab": "50f2e61a39354776072b14c369ab2feb4d3e95b1512a72b2dac8bb601de77ca8",
+        "set_ab_preimage": "4a9bdede559a76c94491ed7ed98fe66960f464ec3d18f24471210fb22bcd5508fd3306414e40e85d223e78b2e257bf64837836015e86c640795d01e6fabf7cc8",
+        "set_empty": "1649e68b481ade00e03257c25d55115fe3e8838aa8de3498159ee4b378a36001",
+        "type": null
+      }
+    },
+    {
+      "name": "X4 (left out)",
+      "mark": "retired",
+      "retired_by": {
+        "rule": "encoding 3, E10",
+        "says": [
+          "encoding 3, E10 (encoding 3 at df056f6d): \"A role carries no label.\""
+        ],
+        "ground": "a role named `buyer`: a role carries no label, and its sort and `what` are its cMIP's"
+      },
+      "left_out": [
+        {
+          "about": "as X1, with a second party: a role named `buyer`",
+          "name": "X4",
+          "why": "encoding 3, E10, \"How a role is named\": \"by its position in `parties` (E13, E12). A role carries no label.\" A role has no name to write `buyer` in. Its sort, its `what` and its spot socket are not given either (E10), and Terms naming a role and no `in_force` are invalid (5.4.2)."
+        }
+      ]
+    }
+  ]
+}

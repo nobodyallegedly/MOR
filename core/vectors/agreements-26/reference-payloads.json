@@ -1,0 +1,509 @@
+{
+  "about": "Reference payloads, for comparing a stranger's encoder with this one: each payload's deterministic CBOR bytes, before signing, without the act around it, and their plain SHA-256; with the answer of a checker of encoding 3 (at 6c4d9125) handed the act that carries it alone, signed by `signed_by`, under draft 26's spec hash. X1, X2 (twice), X3, X6 and X8 are stage one's, kept; X4, X5, X6 (an author's assent) and X7 are retired (retired/reference-26-retired.json). Y1 to Y9: the codemeister's examples of 30 November. Z1 to Z7: the codemeister's examples after P18 and P19 (2 December), Z5 to Z7 written on Y5 as he corrected them, and written again on the MIR's Agreements part (4b21bc72): `for` is no longer in a payload but at the inside's key 11, so Z5 to Z7 give, beside the payload, `inside`: a reference inside around it (its fields listed there, labelled), its bytes, their plain SHA-256, and its commitment, `tagged_hash(\"MOR/inside\", inside)` (Envelopes, §3). Every fingerprint is the SHA-256 of the ASCII label given. TEST DATA.",
+  "labels": [
+    {
+      "label": "test:ana",
+      "sha256": "3d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e132"
+    },
+    {
+      "label": "test:ben",
+      "sha256": "fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a3"
+    },
+    {
+      "label": "test:words-1",
+      "sha256": "a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355"
+    },
+    {
+      "label": "test:cmip-in-force",
+      "sha256": "8959f782a237b24f0c2318e271ee459c897491c383a898ac43b3283efff143db"
+    },
+    {
+      "label": "test:keeper-1",
+      "sha256": "dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea"
+    },
+    {
+      "label": "test:keeper-2",
+      "sha256": "92ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a"
+    },
+    {
+      "label": "test:anchoring-1",
+      "sha256": "3435fa8e41924638bf3ebf73b1e88aa19000860e99170239fd1dc6b90452a930"
+    },
+    {
+      "label": "test:terms-v1",
+      "sha256": "93a187d18862197d32ff250984369eca0f0019674be35a9d5aa10ad9d78d3b3d"
+    },
+    {
+      "label": "test:payment-1",
+      "sha256": "6fb6ebacf4363433dfeb08160a0fc660556cdd7ab0bc0443a40a8d6055034e75"
+    },
+    {
+      "label": "test:cmip-k1",
+      "sha256": "b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47d"
+    },
+    {
+      "label": "test:cmip-k9",
+      "sha256": "2fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664a"
+    },
+    {
+      "label": "test:root-a",
+      "sha256": "ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1"
+    },
+    {
+      "label": "test:root-b",
+      "sha256": "875fe935d4c2ff44531166abf9d1eea848a54f6f21f1cfbba7aad634f66012d5"
+    },
+    {
+      "label": "test:unit-1",
+      "sha256": "01d6460e7ccbd92d683ea2b6aa8b5581785ea6ec317a10afa67f1382ea218787"
+    },
+    {
+      "label": "test:terms-1",
+      "sha256": "c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d5"
+    },
+    {
+      "label": "test:operator-1",
+      "sha256": "a0698a309e9a1e308f14ddceebe37e9348c4606dd072ed5287778345a2943ac6"
+    },
+    {
+      "label": "test:spec-other",
+      "sha256": "784245c017e50bcee5052fb004bb207d05c120c3ed4e67d9709e295e35a81ae6"
+    },
+    {
+      "label": "test:cmip-k3",
+      "sha256": "701da6721abb4f94db30d94d83b298cab1d62d1ff15b91053b70cdbf951a8da0"
+    },
+    {
+      "label": "test:cmip-k7",
+      "sha256": "2245a0d073c70fd3c0b3cfea520673ffde78ee123cb5a1eaf88be3ea69ab0f15"
+    },
+    {
+      "label": "test:salt-1",
+      "sha256": "9acaf8bdb471244a91c3e485949f295805626d9c82ab1406c147b89ed483bd28"
+    }
+  ],
+  "payloads": [
+    {
+      "about": "first Terms: one party, a signer, test:ana; its authors, that party; the words, act test:words-1; one socket naming cMIP test:cmip-in-force, no parameters (null); one keeper, test:keeper-1; previous []",
+      "answer_alone": {
+        "decides": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "name": "X1",
+      "notes": [
+        "the one socket is the body's (key 4: [words, [cmip, null]]), as stage one read X1; written again unchanged",
+        "kept (sheet 6.4)"
+      ],
+      "payload": "a50281820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13203810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e50723558258208959f782a237b24f0c2318e271ee459c897491c383a898ac43b3283efff143dbf608815820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380",
+      "payload_sha256": "298b492fe4cb1a213cc6edb12a43157733cff901b5bf6a2635c2a2db807ea269",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "as X1, with two keepers, test:keeper-2 then test:keeper-1 as the writer gives them: written sorted",
+      "answer_alone": {
+        "decides": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "name": "X2",
+      "notes": [
+        "the one socket is the body's (key 4: [words, [cmip, null]]), as stage one read X1; written again unchanged",
+        "kept (sheet 6.4)"
+      ],
+      "payload": "a50281820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13203810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e50723558258208959f782a237b24f0c2318e271ee459c897491c383a898ac43b3283efff143dbf60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380",
+      "payload_sha256": "abdc664db069d4d94a5ba5f6adb77a04074471174b5e90606c9c7ed29cfc3161",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "as X1, with two keepers given by the writer in the order test:keeper-1 then test:keeper-2: written sorted",
+      "answer_alone": {
+        "decides": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "name": "X2 (the writer's order unsorted)",
+      "notes": [
+        "the one socket is the body's (key 4: [words, [cmip, null]]), as stage one read X1; written again unchanged",
+        "kept (sheet 6.4, with X2)"
+      ],
+      "payload": "a50281820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13203810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e50723558258208959f782a237b24f0c2318e271ee459c897491c383a898ac43b3283efff143dbf60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380",
+      "payload_sha256": "abdc664db069d4d94a5ba5f6adb77a04074471174b5e90606c9c7ed29cfc3161",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "as X1, with an anchoring, test:anchoring-1 (key 9, 32 bytes)",
+      "answer_alone": {
+        "decides": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "name": "X3",
+      "notes": [
+        "the one socket is the body's (key 4: [words, [cmip, null]]), as stage one read X1; written again unchanged",
+        "kept (sheet 6.4)"
+      ],
+      "payload": "a60281820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13203810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e50723558258208959f782a237b24f0c2318e271ee459c897491c383a898ac43b3283efff143dbf608815820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea0958203435fa8e41924638bf3ebf73b1e88aa19000860e99170239fd1dc6b90452a9301380",
+      "payload_sha256": "23ad7b764f3ffbd74da7d7ef0087a952857c800316ac9ad070d1f3442f8cf2ce",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "a Statement assenting to Terms test:terms-v1, by a party with no act in the agreement yet: previous []; key 0 (`agreement`) no longer written (retired)",
+      "answer_alone": {
+        "decides": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "name": "X6 (a party's first act)",
+      "notes": [
+        "kept (sheet 6.4); its key 0 goes, as the sheet's row says (\"its key 0 goes when the codemeister retires it\")"
+      ],
+      "payload": "a301582093a187d18862197d32ff250984369eca0f0019674be35a9d5aa10ad9d78d3b3d02000680",
+      "payload_sha256": "c2985560064b3d5097e4f3177fe895e607ec314084738a67f7cb734dbc208f7e",
+      "signed_by": "a party of test:terms-v1 (not given)",
+      "type": 1
+    },
+    {
+      "about": "as X1, relying on act test:payment-1 (key 5)",
+      "answer_alone": {
+        "decides": [],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "name": "X8",
+      "notes": [
+        "the one socket is the body's (key 4: [words, [cmip, null]]), as stage one read X1; written again unchanged",
+        "kept (sheet 6.4)"
+      ],
+      "payload": "a60281820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13203810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e50723558258208959f782a237b24f0c2318e271ee459c897491c383a898ac43b3283efff143dbf6058158206fb6ebacf4363433dfeb08160a0fc660556cdd7ab0bc0443a40a8d6055034e7508815820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380",
+      "payload_sha256": "556e66b0bbfdde7ea6bb13776f7f0234596591fbf4a7acb1dbde3b01c78f97a5",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "a first Terms act: parties ana and ben, each a signer by identity hash test:ana, test:ben; authors: ana (position 0); body: the words test:words-1, read by cMIP test:cmip-k1, no parameters (null); keepers test:keeper-2 then test:keeper-1 as the writer lists them (written sorted); the keepers' socket: cMIP test:cmip-k9, no parameters (null); previous []",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, section 4, \"Key 8, the keeper field\": \"keeper = [+ hash]              ; one keeper is a list of one; sorted, each keeper once (E18)\"",
+          "encoding 3, section 4, \"Key 20, the keepers' socket\": \"It is a socket, as E7 writes one: `[cmip, params]`.\""
+        ],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "name": "Y1",
+      "notes": [
+        "key 8 written sorted, each keeper once (E18); key 20 beside it (section 4)"
+      ],
+      "payload": "a60282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "payload_sha256": "b72b8ad37125ca3fec9f86914c93519f59ac27fe0c1e762f5538ceb188d3f5d6",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "Y1 without the keepers (key 8 left out), the keepers' socket (key 20) still written",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, section 4, \"Key 20, the keepers' socket\": \"Key 20 without key 8 is **rejected** under E19\""
+        ],
+        "rule": "E19",
+        "verdict": "rejected"
+      },
+      "name": "Y2",
+      "notes": [
+        "read as written: Y1 less key 8 only. Key 20 is written only beside key 8; without it, rejected under E19. A writer that drops both writes Y1 less keys 8 and 20, which passes (a question in the build log)"
+      ],
+      "payload": "a50282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df61380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "payload_sha256": "32ca39d0ef1a7ee06d276aa04d6f1bb60e946256b3040052efbf72b3e2e8814f",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "Y1 without the keepers' socket (key 20), with a closing pointer naming the roots test:root-b then test:root-a as the writer lists them (written sorted)",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, section 4, \"Key 21, `closing_pointer`\": \"`[+ hash]`: the roots of the agreements these Terms attempt to dissolve, each the act id of that agreement's Terms act (E5), sorted, each once (E18).\""
+        ],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "name": "Y3",
+      "notes": [
+        "key 21 written sorted, each root once (E18)"
+      ],
+      "payload": "a60282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea138015825820875fe935d4c2ff44531166abf9d1eea848a54f6f21f1cfbba7aad634f66012d55820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+      "payload_sha256": "8cef155305ff0b636dd92e46975ade79b76143f5d4de32ecd3a9bc172826f8dd",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "Y1 without the keepers' socket (key 20), with a price: unit test:unit-1, value 1500",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, section 4, \"Key 22, `amount`\": \"Its form is Money draft 15's, `amount = [ unit: hash, value: uint ]`\""
+        ],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "name": "Y4",
+      "notes": [
+        "key 22: Money draft 15's form, `[unit, value]`"
+      ],
+      "payload": "a60282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea13801682582001d6460e7ccbd92d683ea2b6aa8b5581785ea6ec317a10afa67f1382ea2187871905dc",
+      "payload_sha256": "5e4e5d59464b116f62f1259bcbd37df60b6adbc9cac3eefff389d65ae85e640a",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "an assent by ben, within the Terms test:terms-1, filling the role at position 1; previous []",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, section 5, \"Key 12, `role`\": \"`? 12 => uint`: the role's position in the `parties` of the Terms its `terms` names, counted from 0, as E13 counts authors.\""
+        ],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "name": "Y5",
+      "notes": [
+        "handed alone, test:terms-1 not held: the checker reads nothing among acts held and gives no note (encoding 3, section 7: \"A checker handed several acts reads them as the acts a verifier holds.\"). Handed among other acts that do not hold test:terms-1, it passes with a note naming 5.2.4 (E27)"
+      ],
+      "payload": "a4015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d5020006800c01",
+      "payload_sha256": "7e615fbde2852e1552c108505df9dac0c6b7828c262a14174a946c3b34031313",
+      "signed_by": "test:ben",
+      "type": 1
+    },
+    {
+      "about": "Y5, a counter signature (kind 1) instead of an assent, `role` 1 still written",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, section 5, \"Key 12, `role`\": \"A Statement of any other kind that carries key 12 is **rejected** under E20\""
+        ],
+        "rule": "E20",
+        "verdict": "rejected"
+      },
+      "name": "Y6",
+      "notes": [],
+      "payload": "a4015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d5020106800c01",
+      "payload_sha256": "9f4cb01c3d349a62c1fa13b40df7bd9ec7b3bc2c13a6521266aeafd216d30e45",
+      "signed_by": "test:ben",
+      "type": 1
+    },
+    {
+      "about": "Y3, with relies_on naming test:root-a",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, section 4, \"Key 21, `closing_pointer`\": \"A root in key 21 and in `relies_on` (key 5) of the same Terms is **rejected** under E18\"",
+          "encoding 3, E18: \"One root in both `closing_pointer` (key 21) and `relies_on` (key 5) of the same Terms is rejected under this rule: the act says, in its own bytes, that the agreement is no longer valid and that it still stands\""
+        ],
+        "rule": "E18",
+        "verdict": "rejected"
+      },
+      "name": "Y7",
+      "notes": [
+        "test:root-a both in closing_pointer and in relies_on"
+      ],
+      "payload": "a70282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df605815820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e10882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea138015825820875fe935d4c2ff44531166abf9d1eea848a54f6f21f1cfbba7aad634f66012d55820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+      "payload_sha256": "a478eaa5c6b17b68b559ec2a9f7de1c8b57671c291c91a27874053036061c965",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "Y1 whose two keepers are two relays run by one operator, test:operator-1: each keeper written by its identifier, the operator's identity hash, so the same 32 bytes twice",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, E6: \"**Until their rewrites give it**, the 32 bytes are the identity hash of the relay's operator (the act id of the operator's genesis, as a signer is named, E5), **labelled a stand-in**: they name who operates the relay, not the relay.\"",
+          "encoding 3, E6: \"Both have the same 32 bytes, so Terms cannot name both as keepers (the same identifier twice is rejected under E18), and a K9 cMIP that counts keepers by these bytes counts them as one.\""
+        ],
+        "rule": "E18",
+        "verdict": "rejected"
+      },
+      "name": "Y8",
+      "notes": [
+        "the writer cannot name both relays with that identifier: written as the two keepers are, the list repeats an entry. Written as a set (each once), it names one keeper, which is not what the example says"
+      ],
+      "payload": "a60282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df608825820a0698a309e9a1e308f14ddceebe37e9348c4606dd072ed5287778345a2943ac65820a0698a309e9a1e308f14ddceebe37e9348c4606dd072ed5287778345a2943ac61380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "payload_sha256": "83218aede545e50caa26a2c7d58cc163125e3476cbc2d62796b68f81c0ff9db3",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "Y1 with a receiver, ben, written as encoding 3 wrote it before pull request 516: key 10, `[0, position]`, ben at position 1",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, section 2, \"Retired keys and values\": \"An act carrying a retired key is **rejected** (E4), where encoding 3 before 30 November passed it; a power of sort 4, a value and not a key, is rejected under E14, the rule that gives a power's form\"",
+          "encoding 3, E4: \"A key it does not list, or one that is not an unsigned integer, makes the act rejected.\""
+        ],
+        "rule": "E4",
+        "verdict": "rejected"
+      },
+      "name": "Y9",
+      "notes": [
+        "E12's form before pull request 516 was `[0, position]` or `[2, root]`: a signer is named by position in `parties`, not by identity hash; key 10 is retired"
+      ],
+      "payload": "a70282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea0a8200011380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "payload_sha256": "1f8b6f5e8b0d4152c5c1dae45926bd5c62b19e5ced37d32157a149f03797e6b6",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "Y1, with one power (key 7): its sort the pair naming the specification test:spec-other and the act type 7; its rule the cMIP test:cmip-k3, no parameters (null)",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, E14: \"layer-type = [ spec: hash, type: uint ]   ; exactly two items: that layer's specification; the act type, numbered within it\"",
+          "encoding 3, E14: \"The checker tells a sort's forms apart by its CBOR major type alone: an unsigned integer (major type 0) is one of the words, a byte string (major type 2) a K7 kind's cMIP, an array (major type 4) the pair.\"",
+          "draft 26, §4.2, `powers`: \"or an act type of another layer, named as a pair: that layer's specification, by its Text act id, and the act type (§4.1).\""
+        ],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "name": "Z1",
+      "notes": [
+        "the pair `[spec, type]`, an array of two items (E14); handed alone, the checker looks for no act its `spec` names (E28 reads acts held only when handed several)",
+        "test:spec-other stands for another layer's spec hash, as E28's stand-in has a writer put it"
+      ],
+      "payload": "a70282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df6078182825820784245c017e50bcee5052fb004bb207d05c120c3ed4e67d9709e295e35a81ae607825820701da6721abb4f94db30d94d83b298cab1d62d1ff15b91053b70cdbf951a8da0f60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "payload_sha256": "1760e58ae39cf803a35cecc105b852ac4ae8a700ea004f6411761e5ab81f8d94",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "Z1, the pair naming this text's own specification (SPEC_DRAFT_26, the 32 bytes encoding 3's E2 gives) in place of test:spec-other",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, E28: \"A pair whose `spec` is `SPEC_DRAFT_26` itself, the 32 bytes E2 gives, is **rejected**, under E28\""
+        ],
+        "rule": "E28",
+        "verdict": "rejected"
+      },
+      "name": "Z2",
+      "notes": [
+        "SPEC_DRAFT_26 is not a test label: it is E2's value at d6bc1337, given in `spec` of valid.json"
+      ],
+      "payload": "a70282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df60781828258207ddb3b1111b6beb6fc3ecc0c54a0ac291d7b7aa836670f67eb318d4cb5eb879a07825820701da6721abb4f94db30d94d83b298cab1d62d1ff15b91053b70cdbf951a8da0f60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "payload_sha256": "900a9855aee3566c06672fd3027782b3166cacb5c8ad3bbb6318f228c223f68d",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "Z1, the pair written with a third item, 0: `[spec, 7, 0]`",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, E14: \"**Rejected under E14**: a pair of any length but two; a pair whose first item is not a byte string of 32 bytes; a pair whose second item is not an unsigned integer.\""
+        ],
+        "rule": "E14",
+        "verdict": "rejected"
+      },
+      "name": "Z3",
+      "notes": [],
+      "payload": "a70282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df6078182835820784245c017e50bcee5052fb004bb207d05c120c3ed4e67d9709e295e35a81ae60700825820701da6721abb4f94db30d94d83b298cab1d62d1ff15b91053b70cdbf951a8da0f60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "payload_sha256": "b943eafdbfaafa715f1b66ac10e7104c6ff64f34804eff3b10529297dd213483",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "Y1, with one power: its sort the K7 kind test:cmip-k7 (a bare 32-byte fingerprint); its rule the cMIP test:cmip-k3, no parameters (null)",
+      "answer_alone": {
+        "decides": [
+          "encoding 3, E14: \"The checker tells a sort's forms apart by its CBOR major type alone: an unsigned integer (major type 0) is one of the words, a byte string (major type 2) a K7 kind's cMIP, an array (major type 4) the pair.\""
+        ],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "name": "Z4",
+      "notes": [
+        "a byte string is a K7 kind's cMIP, an array the pair (E14)"
+      ],
+      "payload": "a70282820058203d300919d311bae5a1e004bf3f372b510282a66189d429d57e25da77c540e13282005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a303810004825820a73c9fc38d0b7df75dbc6d786546fb3013845c1daaf6c16c635e4b16e5072355825820b0ca6576d110189908dd10c65786e3263fe708459163c550e6391bd9cc65b47df607818258202245a0d073c70fd3c0b3cfea520673ffde78ee123cb5a1eaf88be3ea69ab0f15825820701da6721abb4f94db30d94d83b298cab1d62d1ff15b91053b70cdbf951a8da0f60882582092ebad837b7f32a9340656a4e50ba9f99bffc66b3e9d8965783d5f75fb764f7a5820dddac84b6e1ab73233013f9d6a6f186e55f6f417de200ddc7574aab756293cea1380148258202fbc63901d5af04a630528a5344c740a45c1ae5e783211134b7c82f12bed664af6",
+      "payload_sha256": "c04a87fe51268384f6afbc1a68e08ca320e44a15a31dc8a37c9edcc9ad1464f8",
+      "signed_by": "test:ana",
+      "type": 0
+    },
+    {
+      "about": "Y5 (an assent by ben, within the Terms test:terms-1, filling the role at position 1; previous []), made for the agreement whose root is test:root-a: `for` at the inside's key 11, test:root-a; the payload is Y5's, byte for byte",
+      "answer_alone": {
+        "decides": [
+          "the MIR at 4b21bc72, Agreements, §3, \"`for` is one field\": \"Terms and Statements carry `for` as every act but an act of Identity does: the frame's common field (the frame, §4), at the inside's key 11 (Envelopes, §3; its key to check, Envelopes, §6), the root of the agreement the act is made for, by the act id of its Terms act.\"",
+          "the MIR at 4b21bc72, Agreements, §3, \"Presence, in a Statement\": \"an assent MAY carry `for`, which is how an agreement that is a party signs by each of its signers (5.1.2).\"",
+          "the MIR at 4b21bc72, Agreements, §3, \"Not an Agreements act, invalid, or not read\": \"a field the act does not carry, being what it is (`resolves` or `continues` on a Statement of another kind than `resolve`; `role` on a Statement of another kind than `assent`)\""
+        ],
+        "rule": null,
+        "verdict": "pass"
+      },
+      "inside": {
+        "about": "a reference inside around this payload, labelled: 0 spec SPEC_DRAFT_26; 1 the type; 2 prev []; 4 this payload, byte for byte; 5 position 1; 6 the running summary of an empty sequence; 10 salt, the first 16 bytes of the SHA-256 of test:salt-1; 11 `for`, where present. Not an act's: the act around it (outside, lock, signature) is not given. TEST DATA",
+        "bytes": "a80058207ddb3b1111b6beb6fc3ecc0c54a0ac291d7b7aa836670f67eb318d4cb5eb879a0101028004a4015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d5020006800c01050106582000000000000000000000000000000000000000000000000000000000000000000a509acaf8bdb471244a91c3e485949f29580b5820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+        "commitment": "e7ace8ab2504c08606432309916083e3bbbc21df94ad78d8b016b4c12579c7d2",
+        "for": "ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+        "sha256": "c643b3138e407cbf0380de8b59bc7de1e06a12082e06661df6d786f473b5089f"
+      },
+      "name": "Z5",
+      "notes": [
+        "written again on the MIR's Agreements part (4b21bc72): before, `for` was payload key 4, `[2, test:root-a]` (encoding 3, E11); now it is the inside's key 11, so the payload is Y5's and the inside carries 11: test:root-a",
+        "an assent may carry `for` (the part's \"Presence, in a Statement\"); §4.1's table names the fields a Statement of one kind does not carry (`resolves`, `continues`, `role`), not `for`",
+        "handed alone, test:terms-1 not held: no note (as Y5)"
+      ],
+      "payload": "a4015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d5020006800c01",
+      "payload_sha256": "7e615fbde2852e1552c108505df9dac0c6b7828c262a14174a946c3b34031313",
+      "signed_by": "test:ben",
+      "type": 1
+    },
+    {
+      "about": "Y5, carrying payload key 4 as encoding 3 wrote `for` before P18, naming the signer test:ben: `[0, test:ben]`; the inside carries no `for`",
+      "answer_alone": {
+        "decides": [
+          "the MIR at 4b21bc72, Agreements, §3, the Statement's CDDL: \"; retired, never given again under SPEC_DRAFT_26 (section 2): 0, 5, 7; and 4, `for`, moved to the inside's key 11 (below)\"",
+          "the MIR at 4b21bc72, Agreements, §3, \"Presence, in a Statement\" (E20): \"Any of these otherwise, and a retired key (0, 4, 5 or 7), is not an Agreements act (E4, E20).\"",
+          "the MIR at 4b21bc72, Agreements, §3, \"`for` is one field\": \"A Statement's own `for`, encoding 3's payload key 4 in the form `[2, root]` (E11), is retired, never given again.\""
+        ],
+        "rule": "E4",
+        "verdict": "rejected"
+      },
+      "inside": {
+        "about": "a reference inside around this payload, labelled: 0 spec SPEC_DRAFT_26; 1 the type; 2 prev []; 4 this payload, byte for byte; 5 position 1; 6 the running summary of an empty sequence; 10 salt, the first 16 bytes of the SHA-256 of test:salt-1; 11 `for`, where present. Not an act's: the act around it (outside, lock, signature) is not given. TEST DATA",
+        "bytes": "a70058207ddb3b1111b6beb6fc3ecc0c54a0ac291d7b7aa836670f67eb318d4cb5eb879a0101028004a5015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d502000482005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a306800c01050106582000000000000000000000000000000000000000000000000000000000000000000a509acaf8bdb471244a91c3e485949f2958",
+        "commitment": "5720544c463206af76aaf51b4b426de37af7347181d1d01f6564d213cbd34355",
+        "for": null,
+        "sha256": "2ea3b978a22a63c0a5669bd117a24b419946996d6e8c9a2936fb41058ee742dd"
+      },
+      "name": "Z6",
+      "notes": [
+        "written again on the MIR's Agreements part (4b21bc72): the payload is unchanged, byte for byte; the answer moves from rejected, E11 (encoding 3: `for` in another form than `[2, root]`) to rejected, E4 (payload key 4 retired, whatever it holds)",
+        "one fault only: a retired key"
+      ],
+      "payload": "a5015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d502000482005820fda93b89df34f7ac7ef674dcbb874f2af8149af6c318f9ff49c13d2ec0c275a306800c01",
+      "payload_sha256": "96e795af3209456aaa304d7c326bcedc5d6fb6e279024532260febaca00169ea",
+      "signed_by": "test:ben",
+      "type": 1
+    },
+    {
+      "about": "Z5, with key 5 (`under`) holding the bare hash test:terms-1, as encoding 3 wrote it before P18; `for` at the inside's key 11, test:root-a",
+      "answer_alone": {
+        "decides": [
+          "the MIR at 4b21bc72, Agreements, §3, the Statement's CDDL: \"; retired, never given again under SPEC_DRAFT_26 (section 2): 0, 5, 7; and 4, `for`, moved to the inside's key 11 (below)\"",
+          "the MIR at 4b21bc72, Agreements, §3, \"Presence, in a Statement\" (E20): \"Any of these otherwise, and a retired key (0, 4, 5 or 7), is not an Agreements act (E4, E20).\""
+        ],
+        "rule": "E4",
+        "verdict": "rejected"
+      },
+      "inside": {
+        "about": "a reference inside around this payload, labelled: 0 spec SPEC_DRAFT_26; 1 the type; 2 prev []; 4 this payload, byte for byte; 5 position 1; 6 the running summary of an empty sequence; 10 salt, the first 16 bytes of the SHA-256 of test:salt-1; 11 `for`, where present. Not an act's: the act around it (outside, lock, signature) is not given. TEST DATA",
+        "bytes": "a80058207ddb3b1111b6beb6fc3ecc0c54a0ac291d7b7aa836670f67eb318d4cb5eb879a0101028004a5015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d50200055820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d506800c01050106582000000000000000000000000000000000000000000000000000000000000000000a509acaf8bdb471244a91c3e485949f29580b5820ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+        "commitment": "8cf77b1f61485ca59db252b941a9c645a5012be306aeabd8caa22024747ffb8b",
+        "for": "ce4df0712b0b53a31628b699e5fa3fa15bb6aa1ba772cdcf453c60a09c0fd8e1",
+        "sha256": "b4a42d675a4523bad762fb64414ff7bebcdd944ff7e9bfb2465018392c52b7f1"
+      },
+      "name": "Z7",
+      "notes": [
+        "written again on the MIR's Agreements part (4b21bc72): `for` leaves the payload for the inside's key 11, so the payload is Y5's with key 5; the answer holds",
+        "one fault only: key 5, retired; `for` is at the inside's key 11, its one place"
+      ],
+      "payload": "a5015820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d50200055820c755396de85a8ce4eb3a8d7d5f783280321d681876855a8649b6bce5bd9b02d506800c01",
+      "payload_sha256": "7ed6d63419cc6d9a797d0c79ac76eb95e266845bd7b230308b4d9cd96e41e924",
+      "signed_by": "test:ben",
+      "type": 1
+    }
+  ]
+}

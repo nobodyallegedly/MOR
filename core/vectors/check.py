@@ -866,6 +866,18 @@ def main():
         n += 1
         judged += 1
 
+    # The new Agreements acts (agreements-new/), judged again from encoding-1.
+    import agreements_new_check
+    k = agreements_new_check.main()
+    n += k
+    judged += k
+
+    # The grammar verifier's answers (agreements-new/grammar.json), judged again from draft 24.
+    import agreements_new_grammar_check
+    k = agreements_new_grammar_check.main()
+    n += k
+    judged += k
+
     print(f"all {n} vectors agree ({judged} verdict vectors judged here)")
 
 

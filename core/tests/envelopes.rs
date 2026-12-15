@@ -63,6 +63,7 @@ fn inside(type_: u64, payload: Vec<(Value, Value)>, salt: &str) -> Inside {
         refs: None,
         hint: None,
         salt: h(salt)[..16].try_into().unwrap(),
+        for_: None,
     }
 }
 

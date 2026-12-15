@@ -1,0 +1,389 @@
+{
+  "about": "The checker's cases of core/vectors/agreements-26/valid.json and invalid.json, as written on draft 26 at b58e417 (commit 2cff1a12), that the impact sheet on the form pass marks retired: each copied whole, as it was, with the rule that retires it, quoted (checked against draft 26 and encoding 3 at df056f6d). Written once; no checker is tested against them. TEST DATA.",
+  "from": "core/vectors/agreements-26/valid.json and invalid.json at commit 2cff1a12",
+  "cases": [
+    {
+      "file": "valid.json",
+      "index": 0,
+      "name": "statement: an entry of relies_on holding a set's value (of the root and its words), nothing else held: read as an act id, which no act held has",
+      "mark": "retired",
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 6.1, v 0",
+        "quoted": "*P11: draft 26 no longer has the set of acts (the audit's items 15 and 81, deleted: no field holds one); its quotations below are of draft 26 as before the clean pass. This section rests on no rule of draft 26 now, and is kept, not removed, as open item 19.*"
+      },
+      "retired_by": {
+        "rule": "encoding 3, \"The set of acts\"",
+        "says": [
+          "encoding 3, \"The set of acts\" (encoding 3 at df056f6d): \"*The set of acts* (draft 26 before the clean pass, §3.1) is retired, with the codemeister's earlier choices 1 to 3 (the MOR lead's answer 1 of 30 November, to check; C, section 3, row 19): draft 26 has no set of acts, and no field holds one.\""
+        ],
+        "ground": "the set of acts rests on no rule; what is left is an unknown fingerprint in relies_on",
+        "note": "the sheet quoted encoding 3 as it stood at 6e9f0723; at df056f6d the section is retired, and its retirement is quoted"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258202f5735d0c1cc33991c1c13b72e2d4daf1e04ab32f865ae8e6af37c8a3bbb42e2035820cb2808f39e7ec069ed4ee4baadb95d0290db36cbf45205ebd846d179b59e0cac0458186187b6d241e2e3743ae1d3a007b313a34efaa80d6e116ea50558206ff91e884e5a090995bb0c5728e39855e9ef1bdc531cde8458c2906fe04dd5d4590123a0c69497144b6f0808dd6101c96cfc9af2a63398dce7e6e6fd69c7ecdcd537bc8a458e548344294967c8e83eb29a05f3c715a17e41f8f00e8320e5b833ac17f5d7af6187fb7801844f802a01ceb9c8efcf2a1da4f8d346cbe533465a8966f84491afe47ce152e0ba699472d21b03f02d58f759342d4f6518b7af64d7c3b63e259faee453de68b3d63eb0a5371affc4d1628cd77293c25b5e370a55f107a34a51f587d1d95cbb963c4e5ec81167e4b523fbeb8ff2f2116eebf5c50e5340b9cb6074dc0187a6160eca203ae3cba856c211787e2b49152b6fccb2c89aaca33c854ac66811fbe474b0434581758acb414cb7129506baa218f0543bcb28b0c3533cc59fbeeaea0537254c00ef31532d765cf605e3a811bc3d6b0cc505b619ae2fa69d6ae32783015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840ec52ce80a8232b189521abd63cdddde05e1ef94d35b271370c16164a04f3a878c2108f28eca9badb2c3ea9ed8f0285539415d10dde338d7ab96dcba9f29edad5",
+            "id": "fd7a35616af1fbea1e40411b9f3a5d85104f5600a929d2710648c774d5abf56e",
+            "key": null,
+            "label": "statement/a set in relies_on",
+            "payload": "a5005820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305015820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305020206815820c854f339f3c42c6fb210f90d8e5c178a4ad422609a3421c7aa8f3f9ff9c88b07088158208abee366ab0c51647b5ae02cf0c72c302671e58090eff5bd10ca7800ed9eaa99"
+          }
+        ],
+        "answer": {
+          "invalid": [],
+          "notes": [],
+          "rule": null,
+          "verdict": "pass"
+        },
+        "decides": [
+          "encoding 3, \"The set of acts\": \"The checker cannot tell a set's value from an act id by its bytes: where one stands in a field that holds act ids (an entry of `relies_on`, say), it is read as an act id, which no act held has.\"",
+          "encoding 3, section 7: \"A checker handed several acts reads them as the acts a verifier holds. It reads two things among them: what `previous` names (E23), and what `body` names (E25).\" One act is handed here, so neither is read."
+        ],
+        "line": "83",
+        "name": "statement: an entry of relies_on holding a set's value (of the root and its words), nothing else held: read as an act id, which no act held has",
+        "reading": [
+          "the lead's note of 27 November, row C36, C45, F14: \"No grammar field holds a set's value for now; a cMIP's parameters may.\" The lead's reading, resting on the ledger's \"One way to name a set of acts\"",
+          "the set's value computed as the builder computes it (items 1 to 3); the answer does not depend on its bytes",
+          "taken by the codemeister, to check: encoding 3, section 11, item 4"
+        ]
+      }
+    },
+    {
+      "file": "valid.json",
+      "index": 3,
+      "name": "terms: an update carrying in_force: its answer on coming into force left unread",
+      "mark": "retired",
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 6.1, v 3"
+      },
+      "retired_by": {
+        "rule": "draft 26, 5.5.1",
+        "says": [
+          "draft 26, 5.5.1 (draft 26 at df056f6d): \"Terms are never replaced. An agreement has one Terms act, and is dissolved or not dissolved (5.5.3).\""
+        ],
+        "ground": "an update, and the note on its `in_force` (5.2.3 no longer lists it)"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258205428a54f13ec669b7c25ab8a818db3deb80341bb612faa722c82811779793ce6035820d4a5256f9204f750e763bb7c916ad581661e45c10421d2d0f803067cd44874d20458185fc16038dd5736096a1841e4fb2e95564760d096abc97cd5055820796383e2beb0a54ebe41aaf6637206a112666700d09b8393fa8b3ec5b13988265901936a5f2fc337c1ad339cc42992fc5fe50e5c9398ca5b70bf8c38b9c4f4a8ecf0c667fcc442a4531efa11a1c5c1601ceacfab31d39a370df638dec036b50fad4d9cfe81e877a6435f6fd47de0f83a3b018de3a9203a165a0dc669ae69af4743e068ad1768ede00bb080ef1f7ad80526a42d77d67fc8b571dfa3fc58ba209978c5b41ca474ec5c500aad3dfa594d6a47082d341cd82375f02ccdbb8270c398e38a0b84087e9892aedc4ffc6417deebb38735e89f4787419c6a4ebae52f348201c025eb819b9a3f1c09d4571b80a59eba274c302718b81a0ce7cff0fc3ca73f7694519278523637533305a23e434d3e391341f441ebdae36c7822ef2f8df7c75eb30d260d942f5479784b548a9c889c8f418d2a0a4801f3c4dc67909231b080f406f296930a34a0fbaf723865c369c30fddd28000f7cd1fb2daaea85a9af8def88820489ccd9f7a152496c87e6ac0d1f9083adeddf6df6a25130fe661f3395051b450f2f794ed61c6bd3494c6565825c3e3f7fc02dee4cedb46a49dfa7f4d3a0a2057dfb253cc7163343627b88a703e63b51928521c83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584077aa2b6a7fb30ca377f85f8aba01a2a240f4fd9ccfa62282bf0f36fffa369f3cc62b973aad166b84c6f3c21086c151399e73337d113b04e763e8dd31139b929d",
+            "id": "e1262e28eed05803f3dbf3a65a45af82da324535ed39f2141ca0a9d57e3e4faf",
+            "key": null,
+            "label": "terms/update with in_force",
+            "payload": "a7005820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305015820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd60381000482582059d3517da2a76a20c44a2bea1ca3dc58672509e8ec8de6a9a255a95656ab22668258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f606825820e47337c07faf8267349fe5700b6d2695a4a690917c532dd6dcbe14a4c14230f1f613815820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305"
+          }
+        ],
+        "answer": {
+          "invalid": [],
+          "notes": [
+            "5.2.3"
+          ],
+          "rule": null,
+          "verdict": "pass"
+        },
+        "decides": [
+          "encoding 3, section 4, \"Notes the checker gives\": \"`in_force` in a Terms act that carries `replaces`, its answer on coming into force left unread, still read for who fills a role (5.2.3, 5.4.2)\"",
+          "draft 26, 5.2.3: \"and the answer of `in_force` on coming into force, in a Terms act that carries `replaces` (5.4.2, §5.5). A verifier says of each that it left it unread.\""
+        ],
+        "line": "87",
+        "name": "terms: an update carrying in_force: its answer on coming into force left unread",
+        "reading": [
+          "the text alone: no choice is needed",
+          "the note named 5.2.3, as encoding 3's list of notes cites it first; draft 26's 5.4.2 also points to 5.5.1, which the scribe's closing pass changes (a question in the build log)"
+        ]
+      }
+    },
+    {
+      "file": "valid.json",
+      "index": 8,
+      "name": "terms: a second version of the root, signed by B, a party named as a signer whom `authors` leaves out (verifier 2's V 12, rewritten)",
+      "mark": "retired",
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 7.1, valid 8"
+      },
+      "retired_by": {
+        "rule": "draft 26, 5.5.1",
+        "says": [
+          "draft 26, 5.5.1 (draft 26 at df056f6d): \"Terms are never replaced. An agreement has one Terms act, and is dissolved or not dissolved (5.5.3).\""
+        ],
+        "ground": "a second version of the root"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f02582033c7c738ad951fd03692bfcc9efe51f09d222ee2df7b6b7565e176581bb962060358206b2c71345ac182a80cfef5a3aac8c59086b30b13b3edb1ab030493f21fea82fc04581807246c63d7d13f5b14228829778cae552e84ee23a713516705582017fb2356f81fa4285ecbdd75f97ce76c9d50d7a3f8b5f43bf439a71cac055bd359019227b43bc0bfc25a95f130f2c017b29b1f3fa07c94f19e72dd07e02c15f8267e143271918b6a2b3ba794a9eb27158a6945d7fafe36b2752d4f637f125ec19c398986e608ef2e9cbb3076cc26c9a4f5b1c91271e2408e47912be59af37179a4e0ce41471e0e0b9170f0446909915c82c00b087e02680c6d33549501731ce79c25ab297ad4d56b659b8282a4976bf943da2e80530c676074cfc733d2e10ef72d27ab5e0797b76e100369150008bb0697bee5ed7bdcf2552c1fe2d1609e7432f4f74fcc749a0adb89eda9a8138001e4cf654d4f713351d30215d1c25bc32554cd5ac26ad0d1d51c9ce95cc1cdb52a6c557918eeb8cafc62338220700a74acc841961875908db0f7ef6c921ac1943c07d5d8b59bdde8ab739969cc4af55a1b094b8d82143619acf6ccffa63865b4a9b187f66d9c4f7a90255531216d15b9a7173adf2f8f4d2c48897b56ed5168172429104ad6b9ec1bbcf04cafad1b6ddd6d7c855205950c654d9ee80b573478f530b79de9d418b9c83fec6ced49da8db4cbe921021557966b0f8c73bd770a98f10010547b1a5ee983015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea58406c3b46fb4d8ca5e40bf0aaaa5844a88153cb86dc28e590a71189210e038841edf89202eceec60dfc8d2e08f933d017297e491bbb16de5a0a18b218d0c894b252",
+            "id": "e11442db076705bff9dc8d2f209202aabf3b39d4b2098f3e3927eb6e57842c6a",
+            "key": null,
+            "label": "terms/V 12, a second version by B",
+            "payload": "a6005820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305015820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35038100048258207d11dd9211b6912f37c0a61e5b4d35bb617e03c94d2bae5283749710ede508368258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f613815820c854f339f3c42c6fb210f90d8e5c178a4ad422609a3421c7aa8f3f9ff9c88b07"
+          }
+        ],
+        "answer": {
+          "invalid": [],
+          "notes": [],
+          "rule": null,
+          "verdict": "pass"
+        },
+        "decides": [
+          "draft 26, 5.3.1: \"The signer of a Terms act is its first author, whether or not `authors` names them: `authors` names the other authors, and MAY name the signer too. No Terms are invalid for leaving their signer out of `authors`.\"",
+          "draft 26, 5.3.1: \"Terms whose `authors` name a party named by role or as an agreement, or one who is not one of their parties, are **invalid**; so are Terms that carry `parties` and whose signer is not one of the parties they name as signers.\""
+        ],
+        "line": "V 12 (section 4.2)",
+        "name": "terms: a second version of the root, signed by B, a party named as a signer whom `authors` leaves out (verifier 2's V 12, rewritten)",
+        "reading": [
+          "the lead's note of 27 November (docs/lead/notes/2026-11-27-draft-26-readings.md), row C1, S: \"The signer is the first author whether or not listed; `authors` names the others; no Terms are invalid for leaving the signer out.\" The lead's reading, resting on the ledger's \"The signer of a Terms act is an author\" (27 November, 16:48–16:50) and its correction",
+          "the lead's reading for V 12 and V 43, in the prompt of this session: valid where the signer is a party named as a signer"
+        ]
+      }
+    },
+    {
+      "file": "valid.json",
+      "index": 9,
+      "name": "held: the root, B's assent, two versions replacing the root (the second signed by B, whom `authors` leaves out: V 12's act), and A's resolving update naming both: the resolving update passes (verifier 2's V 43, rewritten)",
+      "mark": "retired",
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 7.1, valid 9"
+      },
+      "retired_by": {
+        "rule": "draft 26, 5.5.1",
+        "says": [
+          "draft 26, 5.5.1 (draft 26 at df056f6d): \"Terms are never replaced. An agreement has one Terms act, and is dissolved or not dissolved (5.5.3).\""
+        ],
+        "ground": "two versions and a Terms resolving update"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258204dcacddd042914c4a7e10775301bfe01ece72ef1f325ed37e308c471280fcd7c0358203c3bd7a834e9044848a338a01bba5436c1120a6e9a708e36386a2edd157e196804581889b004359517d8c710a54582e3cab93468c03911746438a605582012de176f10d693378232446161b1d184a57c46c510889804eefa5be76870fd8a590106be1c454434f608dafaa97eb71ec95e87ddac5133ca0b5fa92a6c9552e657cce8cf1ca7024336d68b255f5dabf8d734328c7af4e386ca2eca1de1888fd679c3a4635931ab20bbc16ff77a4b465d73b998f9cc2c6d344ac42d36c8461c79ca91accd6dfc490d4ca5c80df060dc6874d39912d45d6e8409c1d0c3b0407a27e6f783903c37833c72d40b7be15ee593c95b79182a825bfd9388f4ff509e03c885e1491934ad6b12781995e1639f5dc93c51ad5d5f1ebe6556fa32d988a351844e8c74648eab96992c74c30ef8584b0aab25843c7af09b879c9e88ee91a8658c2b9020ca7cb78195b5eadec8f155e05b4dd08124610737fece71c187b14d2c8c3ed1b2fb25c16543cc83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584006dca630434bf79bffaa07c3aa76d7366ad5e6e47044f086ccbce720c6fd119f59681cee90a8f3253607f32f41b101e52716f1a00a63feb01a66b8dff5d2f865",
+            "id": "668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305",
+            "key": null,
+            "label": "terms/root",
+            "payload": "a4028182005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd60381000482582059d3517da2a76a20c44a2bea1ca3dc58672509e8ec8de6a9a255a95656ab22668258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f61380"
+          },
+          {
+            "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820606358aa43340c0f7d67c2e664ddb47bf8317a585c9cdab05d6159ff7145df7e035820263f38c74043a05e7560d0efa0ac89649ed5ef802994f8d6b37586caae3dfd300458184cffbcd334ac2fe8e3168b754f3127534e650f8bff2e9a0c055820f1d3d32b3f03ab26b2f174df486009996a121292ba2beb398251aff92b7b074258bb0bb8bec5265d954df3335668fbaffc6797ff12673c9bef055905fe5e9f021e0b3e0c9426f73006209fe22db6b881a5417da9be8f4f244a332d4d26733d9c6bbfdf7e69af3353c2320ed9c69b9199902c57c767bc1a517dac083eab1524807cb8e33662f31d750141a22a9ff6e62158c830052342e5383e1d1ab0349293d0ae2a622aabbda9a9c3e40275ce46fd91c66a30754bccc7c8fddb1e757abd48e94bb9c9c3b7ba47e9753a3376028e15cd517226907c5789279f5495648c83015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840295e8cb5608a066304e8514c0ec8725206cb314bc8a48b4a56ba7f99ed9872bab3dfd1dcc5b7b1011f5ce383317f889308a8ebf853b0cbe7cd64ba7ab5676c85",
+            "id": "c854f339f3c42c6fb210f90d8e5c178a4ad422609a3421c7aa8f3f9ff9c88b07",
+            "key": null,
+            "label": "statement/B's assent",
+            "payload": "a4005820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305015820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc8630502000680"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258206d361cac03913302012249689a05436e1a0d8e75ebae47daf47314bfd19cdadc035820d571e746224749692f131c092903e961e403b1d2b3e4c799f974fbb89027d80804581858114610c80aa06450cf19cad7e41d508b69c4ac041b69ed055820800093e64ce80491a753401947bc5f0f6c88558b66fd426b93275d65df0d5ec5590193678b89e169e8c279b715ee94944eefa0df4e3c13cfba8963a882c99bac633e986a290f1c6a87263b74d684edd15c66bfc60c374dcdd1994cb8bc13a828eb3a7e39517733c823e61b9f059fb58c73885fa9c8b305a2d8d0452eb279331715af54dc7806ee49f3182cc2cfdeec4147d572e5d90ac965692cbc69ba4d5d444c184e42f8860709d6be6ab0748dfdff8e9b90a42e1135e0108b8a0d57926ef034272e3ce1bf6ce39ca320d052bddd8e8e88b6aba917c8c1f3bdbeae96b3a947a8606f4d6b7204b873296458177c962850fd524c0f09f7cebfaae3c04ef3de1fae1849ec8b509fdeb60c9186d95ee7d6e3c59e91a8b17752ac930c7805f49063c76c6595b19d6dd79a7778c9f08f5272275332596ddb71ec0f5904b3814b4bab157759a50f1aadc4751b742a6bab1678cc307cb8d0612e6e55dd40cb2e8fa0a6c621053a58c4d554c2acba9af6334a44d90a88495fefd105902d8118286a9ccabb9564cbe7af8f866ea5f17ca4192bae7ddd675086d8d4a3aa672feb12683f098d30076d561dee0cfd651aff710ead7b87e4a1ebae3c83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584069cfe9e8f2e4338e9f021f81af17238c561dccecd35e40c2316f32c26ce19711f4d663db9be6b1fbb50dfa0ee8f73845abc4a3ffb624efb369cc0acfceb3b377",
+            "id": "32af746308ae49f4786c3642b2c11b5adfd243be1d772df873eaee1e501f1b7c",
+            "key": null,
+            "label": "terms/V 43, v2a by A",
+            "payload": "a6005820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305015820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350381000482582069dd71e0f69cffd52c9225132d11c66f303efa997352be22da854d7996d91fad8258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f613815820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305"
+          },
+          {
+            "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f02582033c7c738ad951fd03692bfcc9efe51f09d222ee2df7b6b7565e176581bb962060358206b2c71345ac182a80cfef5a3aac8c59086b30b13b3edb1ab030493f21fea82fc04581807246c63d7d13f5b14228829778cae552e84ee23a713516705582017fb2356f81fa4285ecbdd75f97ce76c9d50d7a3f8b5f43bf439a71cac055bd359019227b43bc0bfc25a95f130f2c017b29b1f3fa07c94f19e72dd07e02c15f8267e143271918b6a2b3ba794a9eb27158a6945d7fafe36b2752d4f637f125ec19c398986e608ef2e9cbb3076cc26c9a4f5b1c91271e2408e47912be59af37179a4e0ce41471e0e0b9170f0446909915c82c00b087e02680c6d33549501731ce79c25ab297ad4d56b659b8282a4976bf943da2e80530c676074cfc733d2e10ef72d27ab5e0797b76e100369150008bb0697bee5ed7bdcf2552c1fe2d1609e7432f4f74fcc749a0adb89eda9a8138001e4cf654d4f713351d30215d1c25bc32554cd5ac26ad0d1d51c9ce95cc1cdb52a6c557918eeb8cafc62338220700a74acc841961875908db0f7ef6c921ac1943c07d5d8b59bdde8ab739969cc4af55a1b094b8d82143619acf6ccffa63865b4a9b187f66d9c4f7a90255531216d15b9a7173adf2f8f4d2c48897b56ed5168172429104ad6b9ec1bbcf04cafad1b6ddd6d7c855205950c654d9ee80b573478f530b79de9d418b9c83fec6ced49da8db4cbe921021557966b0f8c73bd770a98f10010547b1a5ee983015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea58406c3b46fb4d8ca5e40bf0aaaa5844a88153cb86dc28e590a71189210e038841edf89202eceec60dfc8d2e08f933d017297e491bbb16de5a0a18b218d0c894b252",
+            "id": "e11442db076705bff9dc8d2f209202aabf3b39d4b2098f3e3927eb6e57842c6a",
+            "key": null,
+            "label": "terms/V 12, a second version by B",
+            "payload": "a6005820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305015820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35038100048258207d11dd9211b6912f37c0a61e5b4d35bb617e03c94d2bae5283749710ede508368258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f613815820c854f339f3c42c6fb210f90d8e5c178a4ad422609a3421c7aa8f3f9ff9c88b07"
+          },
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258205bfc3f655fbe3df14a80d72a3fe5eba8319ccb5d986ff272d699c2cd578a6b7b0358207141f9b84130133ac2611f87f51326d80fef41eb19550d9525ca28ffe95d695b0458181f6820f5eb49dc37c8863c5be0b87c425f52a32d2e5edcf70558203293541cff74477aa398f7c12a2d06c1254bb2648948671608f85159f90cf65f59016749303202d7155726007ee37fcf17f52053f08359007862d13e335797c4e58f69168a5adf3a4f69166d591e0a32f284989aa3f0c2077740d2e4a9aa6a42994684af93525b1d7ea6aacea8a1ab400349b7d5bb17885635ba0b89a42fa0a13ad3f24e2629873a4bdb454d179a6fa2d89f576b9ff2b20b225b9886713abb1b084cfd8d6bf6cd6d013ebc8471a80a93f8d03bd70d116585219af9ea8fd27ff2716df3d09cd73f19351e149cb9a0c4621949372b8b1ae1db832f7c1cf3406b1888c2d8a2b334b2c44fa21896c588f273352875ea7138eb722c48e0f1a1c5bedc52f229306a2aefa854c52f4a8263e1f927c26e37345a77e5212888ce62ec1bb2bdd1ee7c89b603a7461f0960d32b8eaa4d16bb899710a81678f2ec935b3551aa0b65b2fd99eaab370c7bbf1780c45c5948b4ea0fc3f9a8571a6c0f816a8c768dc4993dca1bf9176615b51dcf934e5501a4cbddaed23fce75e267029f7763f2ba59a2f418102983a9ef2b83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584013bcb923e159844e27fd167117890bda005d15f3c3324816ba0cfa3dbc018c68c92a2873aa4a7b9629a05f21f5a3132238892ff571e7ceeabda621e76d92f89c",
+            "id": "46399cd4dba6b58ba1be4f80de335d00aa67390070831b657758b6be93f0914d",
+            "key": null,
+            "label": "terms/V 43, the resolving update by A",
+            "payload": "a5005820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305015820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc863051182582032af746308ae49f4786c3642b2c11b5adfd243be1d772df873eaee1e501f1b7c5820e11442db076705bff9dc8d2f209202aabf3b39d4b2098f3e3927eb6e57842c6a12582032af746308ae49f4786c3642b2c11b5adfd243be1d772df873eaee1e501f1b7c13815820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305"
+          }
+        ],
+        "answer": {
+          "invalid": [],
+          "notes": [],
+          "rule": null,
+          "verdict": "pass"
+        },
+        "decides": [
+          "draft 26, 5.3.1: \"The signer of a Terms act is its first author, whether or not `authors` names them: `authors` names the other authors, and MAY name the signer too. No Terms are invalid for leaving their signer out of `authors`.\"",
+          "draft 26, §4.3, \"What a resolving update carries\": \"A Terms act written as a resolving update (with `resolves` and `continues`) carries `replaces`, `agreement`, `resolves`, `continues` and `previous`, and MAY carry `relies_on` (§5.13); it carries nothing else.\"",
+          "encoding 3, E17: \"a resolve, and a Terms act written as a resolving update, name **the shared act** both tips follow (5.12.4), not either tip\""
+        ],
+        "line": "V 43 (section 4.2)",
+        "name": "held: the root, B's assent, two versions replacing the root (the second signed by B, whom `authors` leaves out: V 12's act), and A's resolving update naming both: the resolving update passes (verifier 2's V 43, rewritten)",
+        "reading": [
+          "the lead's note of 27 November (docs/lead/notes/2026-11-27-draft-26-readings.md), row C1, S: \"The signer is the first author whether or not listed; `authors` names the others; no Terms are invalid for leaving the signer out.\" The lead's reading, resting on the ledger's \"The signer of a Terms act is an author\" (27 November, 16:48–16:50) and its correction",
+          "the lead's reading for V 12 and V 43, in the prompt of this session: valid where the signer is a party named as a signer",
+          "the answer is about the last act, the resolving update; the third act (V 12's) passes too, as V 12 says"
+        ]
+      }
+    },
+    {
+      "file": "invalid.json",
+      "index": 5,
+      "name": "terms: a resolving update carrying a keeper",
+      "mark": "retired",
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 6.2, i 5"
+      },
+      "retired_by": {
+        "rule": "draft 26, §4.3, `resolves`",
+        "says": [
+          "draft 26, §4.3, `resolves` (draft 26 at df056f6d): \"in a Statement of kind `resolve`, and in no other\""
+        ],
+        "ground": "a Terms resolving update"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582002ceeda460028a699d3f0c68d9e543a59c10e12e059a0d7c376d0ac55a68d0cc0358207604f3c6e5b54f7aec7e1e19d4abed2b7dbe77e879dd5a5cc10bea5e6ab1771a04581874b5de846e51f7f6623cb39a8df56c3de38eb2f35d10e42b055820365e6e17c02c6e666bffca1d6c08db162343e1df11782337a7ea4ba6f8a7075559018a49424022f4646d8e7d0e0d7fe327dac8f0ccabbdef225109615cde18964baf02b068962bcbcf52b2fa8bebc5f23ab3335838b0aa29b2046b9be3ed4a3ba048df5ed5dd52380f12dc8fb3197a405c32994604a4e6ca075992dae3bcfff7e62bdc960f20325b78d846cbe94cbdd0bac728ce0b9d3d87878e3c83a15883793a6068dab15e7a7cd1051cb5ebeff6e193947389d5764ad86cba5dd66778aa25bfd5626f93af5feae660c8b18cbb6f16494f1ac923c4053090dc24fa8a1960afc1fb1c0c3f253577474d2fc2533354d51ff5822c01932f4311738153917532ee78bbe2328f9ecd0af1a5f88a44cb9f4a8f6fdb14e341b8ee4f89e52dbb006d761f896943ea961795c0ddcb4fa331bc9dee4b51954683b83eb7a2e7e5979a0500e2ea38aa9a10bd99682c81d8ce8c8dbcbe2f588e2a1ab5a5d960688f9ccba06c6256a420fa6b6c6e1d4f46a3ec77ef8bb7f20c8f2c766f103675b7b08e1ee1bbbdc205dce42f7c95056d83a7435ef16eedc649861bfcc2a0ad832c4390ef3ac6b42e53d37d04289ea6359c054983015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958409a4094bda403e65edc9d75a5ed3597acaa36783335cdcba26f2dce9722633f08715ecc339dd4d0abf1a3ac268e9b8f63a7af5f907d78336a58b68d524bdc8a1b",
+            "id": "2629da7de8d22c4da506023786eb2d743cae3249fe8851816935399b4c8487bb",
+            "key": null,
+            "label": "terms/resolving with keeper",
+            "payload": "a6005820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305015820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc863050881582054bf12204ac8f622e0b28d5cbb7323a00e411d23b6cbe3cf16f2ae29a69a023711825820ae72f344be3f91c156119af12fe9504b8bdc6c0ebbe4f36219e63ca0c32ec0455820dc16b18d78a87c0f613b18955e73b757c1849218fd1d509288f3a9c56a3f22f6125820ae72f344be3f91c156119af12fe9504b8bdc6c0ebbe4f36219e63ca0c32ec04513815820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305"
+          }
+        ],
+        "answer": {
+          "invalid": [],
+          "notes": [],
+          "rule": "E19",
+          "verdict": "rejected"
+        },
+        "decides": [
+          "encoding 3, E19: \"One that lacks `replaces`, or carries any other field (`parties`, `authors`, `body`, `in_force`, `keeper`, `clock`, the receiver, a socket, anything), is rejected (§4.3: \"it carries nothing else\").\"",
+          "draft 26, §4.3, \"What a resolving update carries\": \"A Terms act written as a resolving update (with `resolves` and `continues`) carries `replaces`, `agreement`, `resolves`, `continues` and `previous`, and MAY carry `relies_on` (§5.13); it carries nothing else.\""
+        ],
+        "line": "86 (1 of 2)",
+        "name": "terms: a resolving update carrying a keeper",
+        "reading": [
+          "the text alone: no choice is needed",
+          "the keeper written as a list, so that the field's only fault is its presence",
+          "taken by the codemeister, to check: encoding 3, section 11, item 5"
+        ]
+      }
+    },
+    {
+      "file": "invalid.json",
+      "index": 6,
+      "name": "terms: a resolving update carrying a clock",
+      "mark": "retired",
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 6.2, i 6"
+      },
+      "retired_by": {
+        "rule": "draft 26, §4.3, `resolves`",
+        "says": [
+          "draft 26, §4.3, `resolves` (draft 26 at df056f6d): \"in a Statement of kind `resolve`, and in no other\""
+        ],
+        "ground": "a Terms resolving update"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582085e3e29a1ee4c2a62b30d5a4fbab24c09f8d28b890431829ae0de247e69c14a00358203d5197697e625558de1ba2d03a31a05542d38eaec32b1eda519c31755f5f66310458185dbc20bc01121ec766f6147535fc49c50e45e39f3f311f41055820267f6851907d2613436d0727baf5c9693a74d389376ca22fb6b89e613ca9637359018953b31c19d2b2a93c4a4bb12a01c010645c4c435b94e377686d32f8b120360c22846c8b329756655d3cab54dd49e66d68e947569f7bbfe79f158b8373a320c68aca0ffcc099e6850d533cf708abe4e284282a3f740b0534777809454e2d603d7413f87038375434e48720745440e26347c2236a91d49764ee173e44b7c24bea8b05b057a156b9fade19debda2edb863f9f74bc44f399b1384cf11f8dabe489e0892eeeaaeaee3d3dfe43c760bb9bd06376ce8a478b30a4118a027b67f772c7042e8e384a723a7dac24786107d543194ed0dfe43582f223a6769d75326773ef78b0db5869403657279915fe0e9b338790b44f19166df426caf228649d1a9afc9f0494fdcf92eca6e0f31166ffa90a389fcbdd2e38f8245927ef945959448aeca9add0b8a60dd1a04824fefc4b6e2c723ffa17d5f352c95c189eb22a23fe3c15de14853ae73fc818a67ffa918a34ac744ba7a04cab64c4e41c2a41beb736a34459bb152a81f24adcf75da2d9fccc5b2a56e6f37ec835ef5e2198c64dd9ffabcc48cf7d6da9780d2c6950883015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840fd14886a9001da0595fc65b3e8f4c57ef9fde96c5252b13b2cc195cda6f0ad614f0a31ec4ff7287731eb4722ed89dd67ed772560f0b212a293e12d22f361170e",
+            "id": "185419900912bb7ed02528df789cabc97f7ded28e3253e6076b37664a0539bf1",
+            "key": null,
+            "label": "terms/resolving with clock",
+            "payload": "a6005820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305015820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305095820ab9c585ccae9c5626da6d785016113b0f2434845644d0c1eff3be68fd60d25ce11825820ae72f344be3f91c156119af12fe9504b8bdc6c0ebbe4f36219e63ca0c32ec0455820dc16b18d78a87c0f613b18955e73b757c1849218fd1d509288f3a9c56a3f22f6125820ae72f344be3f91c156119af12fe9504b8bdc6c0ebbe4f36219e63ca0c32ec04513815820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305"
+          }
+        ],
+        "answer": {
+          "invalid": [],
+          "notes": [],
+          "rule": "E19",
+          "verdict": "rejected"
+        },
+        "decides": [
+          "encoding 3, E19: \"One that lacks `replaces`, or carries any other field (`parties`, `authors`, `body`, `in_force`, `keeper`, `clock`, the receiver, a socket, anything), is rejected (§4.3: \"it carries nothing else\").\"",
+          "draft 26, §4.3, \"What a resolving update carries\": \"A Terms act written as a resolving update (with `resolves` and `continues`) carries `replaces`, `agreement`, `resolves`, `continues` and `previous`, and MAY carry `relies_on` (§5.13); it carries nothing else.\""
+        ],
+        "line": "86 (2 of 2)",
+        "name": "terms: a resolving update carrying a clock",
+        "reading": [
+          "the text alone: no choice is needed",
+          "the clock written as 32 bytes",
+          "taken by the codemeister, to check: encoding 3, section 11, item 8"
+        ]
+      }
+    },
+    {
+      "file": "invalid.json",
+      "index": 7,
+      "name": "terms: an update naming a party by role and carrying no in_force",
+      "mark": "retired",
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 6.2, i 7"
+      },
+      "retired_by": {
+        "rule": "draft 26, §1, Numbering",
+        "says": [
+          "draft 26, §1, Numbering (draft 26 at df056f6d): \"The numbers no longer given are: §3.5; 5.4.2, 5.4.4, 5.5.2(b) and (f), 5.6.2, 5.10.4, 5.10.5, §5.11 and 5.12.8; case 4; K6 and K8.\""
+        ],
+        "ground": "5.4.2 is no longer given, and updates are gone"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258204e967e8a052dcdc0b111b5d3d36187901458a41cba62dd246f057443138c5aa9035820ef6f09c06e98291c7484e741f822329d6ce46e9060d59e539553f995e93fcb8004581879cd46efa820e053c9e5612a2945abd70e51d087161c332205582073f66db2eee2f9fedff463ce46314ed280480889148266dde2be822683c78e2c5901bb8b4a23cb7042179c8bf02fb773c6c7272b19ea430a365951a5eec72aa1281a6050059142cec197844061340dca71f135927aefe613d1fbeb2cc3929b0c4a3b84dbf9050e324d2bb55242c0ac9cce57835c3c5be4155f50f1653d07c848fd42de0c75ac5c7ec23ae08225edd352e02174fddc2e2f989d5875fa19f0497f328e7f0445c67a61f97a0916efd485d071a7a3dae5ff99ba911b66460752b5da241dac0b41fbf78ee9e26ead744975ec3e81825e13c29791666a09b81581f920783a90be347edeb58a82aab966f408625386f754d3dc69e9df6ee56ff01c6e74d61093a7c971d2a119a80c2893dab7f20a1a29ffa0dce9815584b349db40ad9dea1a09aa675375d198928ec4362beefb2c1660ea34312eb98a249086fe5995d11b592a1fa8f1587bcf58949ab4b2e92287ae7f5a522baa64d43be9f25b74885aa3960d4cad5547d0781c56d3713493509aba382c67a2bbca8fdd5b8f1ea20848cf20d36efff71473689092402cd19610525c1732999534dec5aeea34d18173b071a6e25b3f826550dcbdad7957ba0b218d1fb2a5337a0c120c7300f0347f8d8b2533eadb8ff7cb4a5bc33dcca605a9fb36bbf9ab7241d0739b2089b2f56483015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584033fb2df3c9e69b7217d3415205bf9056aea5ae70d1e8d47019d9ab648a9f10a67ced61979a82344123996b695650bdec9af7e9ced12c013ccace2aaa5cad7f20",
+            "id": "498abe2114882b4fe8c4b309de83f84fdb87896e356e380dc9fe110e461d7cf2",
+            "key": null,
+            "label": "terms/update with a role, no in_force",
+            "payload": "a6005820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305015820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd68201a30000015820de8cea0839f693bcc1c032d0bf65c15007b75da8f449b6bf1a4f30885c2f59470282582071ed528a72ea8c27b2fe356217feab02137a17ff038d265f56dc0990be90ab42f60381000482582059d3517da2a76a20c44a2bea1ca3dc58672509e8ec8de6a9a255a95656ab22668258205aaf85eec2c3bf367773f3e4f353e1f0a07cc7f589074e0c00e43913316f1160f613815820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305"
+          }
+        ],
+        "answer": {
+          "invalid": [
+            "5.4.2"
+          ],
+          "notes": [],
+          "rule": "5.4.2",
+          "verdict": "invalid"
+        },
+        "decides": [
+          "draft 26, 5.4.2: \"Terms that name a party by role MUST carry `in_force`, in every version: an update that names a party by role carries it too.\"",
+          "encoding 3, section 4, \"What Terms show by themselves\", 3: \"Case 4, 5.4.2: a party is named by role, and `in_force` is absent, in every Terms act that carries `parties`, an update included.\""
+        ],
+        "line": "88",
+        "name": "terms: an update naming a party by role and carrying no in_force",
+        "reading": [
+          "the text alone: no choice is needed"
+        ]
+      }
+    },
+    {
+      "file": "invalid.json",
+      "index": 20,
+      "name": "terms: a resolving update carrying the keepers' cMIP (key 20)",
+      "mark": "retired",
+      "sheet": {
+        "where": "docs/code/impact-form-pass.md on branch claude/agreements-impact-sheet-4czo79, part B, section 7.1, invalid 20"
+      },
+      "retired_by": {
+        "rule": "draft 26, §4.3, `resolves`",
+        "says": [
+          "draft 26, §4.3, `resolves` (draft 26 at df056f6d): \"in a Statement of kind `resolve`, and in no other\""
+        ],
+        "ground": "a Terms resolving update"
+      },
+      "case": {
+        "acts": [
+          {
+            "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258205bd05d7c02ce0d58968b3af4147149c7bf5582463816738102016ea1c894dd900358202d1358c8760ad3c4a03e91bfd7c42eeecb8bbdf2b923946366619eb21bb3282b045818e236567b842682b396d468d59c1f48f82868a743c7076e2c055820ecc7f927f6dd2279d7b9ef5171ea7d572c0f4394c8229d6f2489e797d02083dd59018ddf4e10e91cdbb2c9f6b181067f822205b636a638ed050b7d6a64fd86117d62b529ef8e67554766ed296188c72f5f71db921db9e94491db560ae68e132876b1de94145ee9c0c76e9ebb4292708ac48e282244965ea62889fea55aaffbb7c5178c60a0d261b27e217fe8cf537963b195bb26f9dfdfef0d4a8986b2535e1a25f991a63a0d1f0eb4e90fddcd4dae5e8b6afe136cddb61fe735d5c4e0a398673670d7c3357929b9927546535e898ede745acad0a9e2d8a3db067a733d51302c5193c4d1a7e8c135a0f124320a8213f021b7803e13b010cc8526344f2d8ad46a8a96eabb3ecf61a7b4935c9e16c55e457106e35dcb1aed5167b2ce3cebfb4bc627ad81d43069226665fd20b7eded08a30743b2f3fea9a461ce8eeb404b7b35c86adfc402ad374a27ed238d1277a7fdb76bf73d3246f8c1b94ce6c6995b06befcf233ae949cf99a8d4b7e82ce7780c13b277f44af21400afdd1ccfb4531811fedd2b5ac61c644555606e933b7c30452e3c230616a0082a8bcd92eea90270b40dff53902f11902f2c87dcdf92fd9e84d0983015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840c9f8f06cd2c84b6b1049af296d000090daed6bd68e4f655aa1ba24a8f60d0fcc968394d63d8a726415a587f55c4658ba86a3a1467c16e38d635cf642ae11fa32",
+            "id": "45cc412dd5f5f2cf8b6dfe241c60b89dd6ccd64006569e37470c1ae14443d5b3",
+            "key": null,
+            "label": "terms/resolving with key 20",
+            "payload": "a6005820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc86305015820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc8630511825820ae72f344be3f91c156119af12fe9504b8bdc6c0ebbe4f36219e63ca0c32ec0455820dc16b18d78a87c0f613b18955e73b757c1849218fd1d509288f3a9c56a3f22f6125820ae72f344be3f91c156119af12fe9504b8bdc6c0ebbe4f36219e63ca0c32ec04513815820668f465219eac3b1b5fd8f1fdc5bb92c42084fed40c775525fd05b207cc863051482582098a5229274ad4d7d34138598147a7a1c2380392cf64274bfa2d04e5f9caa7afb8101"
+          }
+        ],
+        "answer": {
+          "invalid": [],
+          "notes": [],
+          "rule": "E19",
+          "verdict": "rejected"
+        },
+        "decides": [
+          "draft 26, §4.3, \"What a resolving update carries\": \"A Terms act written as a resolving update (with `resolves` and `continues`) carries `replaces`, `agreement`, `resolves`, `continues` and `previous`, and MAY carry `relies_on` (§5.13); it carries nothing else.\"",
+          "encoding 3, E19: \"One that lacks `replaces`, or carries any other field (`parties`, `authors`, `body`, `in_force`, `keeper`, `clock`, the receiver, a socket, anything), is rejected (§4.3: \"it carries nothing else\").\""
+        ],
+        "line": "session 2: item 15 (3 of 5)",
+        "name": "terms: a resolving update carrying the keepers' cMIP (key 20)",
+        "reading": [
+          "the text alone: no choice is needed",
+          "key 20 is \"a socket\" among the fields a resolving update does not carry (E19's list); the codemeister's taking (item 15)",
+          "taken by the codemeister, to check: encoding 3, section 11, item 15"
+        ]
+      }
+    }
+  ]
+}

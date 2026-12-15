@@ -118,6 +118,10 @@ pub struct Inside {
     pub hint: Option<String>,
     /// 10: random salt.
     pub salt: Salt,
+    /// 11: `for`, the root of the agreement the act is made for (the frame,
+    /// §4; Envelopes, §3). Absent, the act is made in its signer's own name.
+    // "Never on an act of Identity" is checked by Identity's layer, not here (Identity, §1).
+    pub for_: Option<Hash>,
 }
 
 /// One entry of `objects`: the chain's root act, and the act in that chain this one follows.
@@ -347,6 +351,9 @@ impl Inside {
             put(&mut m, 9, Value::Text(h.clone()));
         }
         put(&mut m, 10, Value::Bytes(self.salt.to_vec()));
+        if let Some(f) = &self.for_ {
+            put(&mut m, 11, hash_v(f));
+        }
         Value::Map(m)
     }
 
@@ -485,7 +492,7 @@ impl Outside {
 
 impl Inside {
     pub fn from_value(v: &Value) -> R<Self> {
-        let m = int_map(v, 11, "inside: unknown or non-integer key")?;
+        let m = int_map(v, 12, "inside: unknown or non-integer key")?;
         let req = |k, what| field(&m, k).ok_or(ActError::Shape(what));
         let objects = field(&m, 3)
             .map(|x| {
@@ -565,6 +572,9 @@ impl Inside {
             refs,
             hint,
             salt: as_fixed(req(10, "inside 10: salt missing")?, "inside 10: salt")?,
+            for_: field(&m, 11)
+                .map(|x| as_hash(x, "inside 11: for"))
+                .transpose()?,
         })
     }
 

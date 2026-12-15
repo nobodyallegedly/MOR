@@ -367,6 +367,7 @@ fn keyless_genesis(name: &str, declarations: Option<Vec<mor_core::identity::Decl
         refs: None,
         hint: None,
         salt: sha256(name.as_bytes())[..16].try_into().unwrap(),
+        for_: None,
     };
     let (key, nonce) = content_key_for(&inside, None, None);
     let first = slh(&format!("{name}/genesis"), 0, 3);
