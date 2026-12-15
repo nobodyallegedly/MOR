@@ -219,6 +219,12 @@ The MOR lead set it beside the text as merged: the promise sentence and "it move
 - *Arrived at (to check):* bytes outside the shape of an act are answered "not an act".
 - *The lead's, to check:* that it is a new entry of the frame's closed list of answers; that "not an act of that layer" stays as it is; where exactly each of the two applies, as the mover writes it.
 
+**The move is closed: MOR's repository keeps the core** (15 December, 16:03–16:04). The codemeister prepared the closing pull request as a draft (pull request 653, at 75f22312): `clients/`, `cmips/`, `modules/`, `relay/` and `harness/` removed, 1,131 files, with their ten workflows; the WebAssembly crate trimmed to the core, five bindings more out of it (the on-chain key, the three that compute about an agreement, the grant's reader); the workspace now `core` and `wasm`. The MOR lead read it and checked for itself: no file in the leaving folders had changed in MOR since Dubsar copied them at 1b977624 (the difference is empty), so each exists there byte for byte; under `core/src` only comments change; no vector moves; the texts, the ledger and the README are not in it; its check green on the Rust tests, the WebAssembly build, the vectors regenerated with no difference and the Python check. Asked whether to merge it: "Yes pls."
+- *Arrived at (to check):* the move's closing pull request is merged (main at 15ea1af8). What is built on the core lives in Dubsar's repository.
+- *The lead's, to check:* the checks above; that the licence file and the README's licence line, which still name `cmips/` and `modules/`, are brought to him and not changed without his word.
+
+The same hour the scribe's session M7 came back and was merged (pull request 654): the shape of an act, and the encoding's conventions, moved from Envelopes' and Identity's chapters into the frame, with "not an act" among the answers (his, 14 December); `docs/mir/MIR.md` sha256 b58543924ad8c4eac84c258cbcb2c63a4d24ee3b77c60e603dd23b8e48411b99, recomputed by the lead; 178 rules and every count unchanged.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**
