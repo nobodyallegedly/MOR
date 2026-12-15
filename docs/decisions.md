@@ -225,6 +225,9 @@ The MOR lead set it beside the text as merged: the promise sentence and "it move
 
 The same hour the scribe's session M7 came back and was merged (pull request 654): the shape of an act, and the encoding's conventions, moved from Envelopes' and Identity's chapters into the frame, with "not an act" among the answers (his, 14 December); `docs/mir/MIR.md` sha256 b58543924ad8c4eac84c258cbcb2c63a4d24ee3b77c60e603dd23b8e48411b99, recomputed by the lead; 178 rules and every count unchanged.
 
+**The documents' licence lists the folders that are here** (15 December, 16:04–16:05). After the move's closing pull request, `LICENSE-DOCS` still read "the folders spec/, cmips/, modules/ and docs/", two of which are no longer in this repository. The MOR lead proposed "the folders spec/ and docs/", and the README's licence line the same way, nothing changing for the texts that moved, which keep the licence they were published under. He: "Yes pls"
+- *Arrived at (to check):* `LICENSE-DOCS` and the README's licence line name `spec/` and `docs/`. The licence itself, CC BY 4.0, is not changed.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**
