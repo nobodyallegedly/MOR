@@ -78,6 +78,6 @@ This repository holds the core: what it is, what proves it, and the record. It i
 
 The code is licensed under either of the [MIT license](LICENSE-MIT) or the [Apache License 2.0](LICENSE-APACHE), at your option. Unless you state otherwise, any contribution you submit is licensed the same way.
 
-The specifications and documents (`spec/`, `cmips/`, `modules/`, `docs/`) are licensed under [Creative Commons Attribution 4.0](LICENSE-DOCS) (CC BY 4.0): use, adapt and build on them freely, crediting Nobody, allegedly.
+The specifications and documents (`spec/`, `docs/`) are licensed under [Creative Commons Attribution 4.0](LICENSE-DOCS) (CC BY 4.0): use, adapt and build on them freely, crediting Nobody, allegedly.
 
 *Author: Nobody, allegedly.*
