@@ -41,6 +41,7 @@ Development is read by every layer, and gives no verdict on another layer's act:
 - **Public and private.** A **public act** carries the key that opens its inside; a **private act**'s key is delivered to chosen recipients only, and a private act counts only once opened (Envelopes, rules 7 and 10).
 - **The signer's line.** Every act other than an act of the signer's identity chain names in `prev` the signer's previous act in its sequence, or none where it starts one, and carries its position and running summary (Identity; rule 4).
 - **Knot**: an act naming another act by its act id, in one of its fields. An act that names another came after it, providing a trace of order; combined, these traces order acts across signers. Where no knot ties two acts, directly or through others, the acts show no order between them.
+- **Anchoring**: an act pointing to a record outside MOR, to state that the act existed at that point in time. Time is defined by that record, never by MOR.
 - **Fork**: two acts naming the same predecessor, neither replacing the other. A verifier holding both answers **fork** (§5). What a fork means for the acts of a layer, and what resolves it, is that layer's part.
 - **Hint**: a field that only helps a reader find or show something: where a home can be reached, where bytes can be fetched, a note for a client. A hint is never checked, and MUST NOT be used for any validity decision (Envelopes, rule 6).
 - **Held, or not held.** An act counts for a verifier only once the verifier holds it fully. An act a verifier does not hold, or only holds in part, decides nothing: it never becomes a yes, and never a no (§5).
@@ -221,7 +222,7 @@ A verifier answers questions; it does not decide disputes. Every answer of the c
 | 5 | Envelopes | Media interpretation |
 | 6 | Money | Payment |
 | 8, 9, 10 | | not given, and never reused |
-| 11 | Envelopes | Anchoring |
+| 11 | Envelopes | Anchoring (its one socket: Agreements' Terms, `anchoring`) |
 | 12, 13, 14, 15 | | not given, and never reused |
 | 16 | Money | Routing |
 | 17 | Money | Custody |
@@ -235,7 +236,7 @@ A verifier answers questions; it does not decide disputes. Every answer of the c
 
 Tasks 1, 3, 6 and 11 are asked another way than through a socket, each as its row says: task 1 of a claim, by the cMIP a reader adopts; task 3 of a link claim's proof, by the cMIP a reader adopts for the protocol the claim names; task 6 through the rail Module a receipt names, whose field 5 names the payment cMIP; task 11 through the anchoring an act names, whose Module names the anchoring cMIP in its field 5 (Identity, §5; Money, rule 6; Envelopes, §5; Development, rule 9).
 
-**Anchoring** is task 11, Envelopes'. An **anchoring** is named by its Module and that Module's parameters; the anchoring cMIP, which answers task 11, is the one that Module works under (Development, rule 9). An act that names an anchoring is **anchored**: placed against what that Module reads, as the Module's specification says, through that task; what an anchoring is, and what a Module under it accepts and produces, is Envelopes' part.
+**Anchoring** (§3) is task 11, Envelopes'; its one socket is Agreements' Terms, `anchoring` (Agreements, rule 5.8.5). An anchoring is named by its Module and that Module's parameters; the anchoring cMIP, which answers task 11, is the one that Module works under (Development, rule 9). An act that names an anchoring is **anchored**: placed against what that Module reads, as the Module's specification says, through that task; what a Module under it accepts and produces is Envelopes' part.
 
 ## 7. The header, and the three verbs
 
@@ -1239,7 +1240,7 @@ Rule 14 is not written: it is the frame's rule 5 (the frame, §3).
 
 **Rule 15. Forks.** Two valid acts naming the same predecessor in the same chain are a **fork**, provable from their signatures and insides (the frame, §3). Whether a fork is normal or a conflict, and what resolves it, is defined by the part that defines the object.
 
-**Rule 16. Order.** A chain's order records when acts were added to it, never when the things they refer to were created. Every "before" in the core is read inside one named chain, by reference to a specific act (the frame, §3).
+**Rule 16. Order.** A chain's order records when acts were added to it, never when the things they refer to were created. Inside a chain, "before" is read by reference to a specific act. Across chains, order is read from knots (the frame, §3).
 
 #### 4.6 References
 
@@ -1306,7 +1307,7 @@ Envelopes' tasks are 5 and 11 of the one numbering (the frame, §6). Task 5 is a
 | 5 | Media interpretation (Bake, field 0) | What do these bytes show or play? | a media object (bytes, or a manifest of parts), unlocked, and the bake that describes it | its interpretation for display or play; the cMIP defines segmentation, chunk fingerprints, streaming and live media for its type |
 | 11 | Anchoring (through the anchoring an act names: its Module's field 5) | Did this act exist by this point? | an act id; and what its Module reads, which the client hands to the Module's rule as its input | a proof that the act existed by a point, with the fingerprint of the Module it is anchored on |
 
-**Anchoring.** The anchoring cMIP fills task 11; what an act is anchored on is a Module under it, the anchoring Module. The cMIP says what an anchoring is, how two anchorings on one Module compare, and what a Module under it must accept and produce; each thing acts can be anchored on is a Module under it, as rails are Modules under the payment cMIP (Money, task 6), and an anchoring is named by its Module and that Module's parameters. Anyone may anchor any act, and an act may be anchored on any number of Modules. Two anchorings are compared only where their Module says they can be; anchorings on Modules that cannot be compared order nothing. What a point is, this part does not say: it is the Module's. A client that relies on an anchoring carries the anchoring cMIP its Module names, as it carries a rail or a media type (rule 30).
+**Anchoring.** The anchoring cMIP fills task 11; what an act is anchored on is a Module under it, the anchoring Module. What an anchoring is, the frame says (the frame, §3). The cMIP says how two anchorings on one Module compare, and what a Module under it must accept and produce; each thing acts can be anchored on is a Module under it, as rails are Modules under the payment cMIP (Money, task 6), and an anchoring is named by its Module and that Module's parameters. Anyone may anchor any act, and an act may be anchored on any number of Modules. Two anchorings are compared only where their Module says they can be; anchorings on Modules that cannot be compared order nothing. What a point is, this part does not say: it is the Module's. A client that relies on an anchoring carries the anchoring cMIP its Module names, as it carries a rail or a media type (rule 30).
 
 ### 6. Open technical parameters
 
@@ -1494,7 +1495,7 @@ An agreement holds a payee pointer only through acts made for it; it has no vaul
 
 A receipt that fails the first is **invalid**, naming this rule; one that fails the second or the third is **not valid**, naming this rule: either counts for nothing, whatever its rail's proof shows. A payer whose rail the payee does not accept cannot pay on it.
 
-"As the chain stood for that payment" is read from the acts held. Where they do not show the order of the payment against a later payee pointer for that payee, or against a rotation that changed the vault or left the pointer out, the second condition's answer is **not shown**, naming this rule, that order being its reason; the rail's proof, or an anchoring (task 11), where there is one, is what would show it.
+"As the chain stood for that payment" is read from the acts held. Where they do not show the order of the payment against a later payee pointer for that payee, or against a rotation that changed the vault or left the pointer out, the second condition's answer is **not shown**, naming this rule, that order being its reason; the rail's proof, or an anchoring (the frame, §3; task 11), where there is one, is what would show it.
 
 Where the payee's chain declares a custody cMIP, that cMIP answers which receipt counts after a change of the chain key, for a vault (task 17).
 
@@ -1576,7 +1577,7 @@ Money's tasks are 6, 16 and 17 of the one numbering (the frame, §6). The paymen
 | --- | --- | --- | --- | --- |
 | 6 | Payment (through the rail Module a receipt's `rail` names: its field 5, rule 6) | How is a payment on a rail carried and proven? | the invoice answered, if any; an amount; the entry paid | how rail Modules plug in, one per rail; how a payment on a rail carries what its receipt will say (who is paid, how much, for which invoice); how a receipt carries a rail's proof; how a verifier checks it, by the named rail Module's rule: valid, invalid, pending, unknown, and the trusted party it rests on |
 | 16 | Routing | Which entry does this payment land in? | the routing declaration's parameters, and the bytes the payer sees: the amount, its unit, the rail, the invoice and what it serves | one entry of the payee's pointer or vault; with no cMIP declared, the flow, by default |
-| 17 | Custody | Which receipt counts after a change of the chain key? | the custody declaration's parameters; a receipt; the payee's chain as the acts held show it, before the change and after; the rail's proof or an anchoring that orders the payment against the change, where there is one | which receipt counts after a change of the chain key, for a vault |
+| 17 | Custody | Which receipt counts after a change of the chain key? | the custody declaration's parameters; a receipt; the payee's chain as the acts held show it, before the change and after; the rail's proof or an anchoring (the frame, §3) that orders the payment against the change, where there is one | which receipt counts after a change of the chain key, for a vault |
 
 Each rail Module defines how a fresh receiving address is obtained from a source; its specification states its kind (field 11) and what its proof binds (field 13), and the payment cMIP reads both there. The evidence that a rail Module carried a payment is a receipt naming it in `rail`, signed by a party (the frame, §6).
 
@@ -2103,7 +2104,7 @@ Every specification carries header lines (the frame, §7). Development's own lin
 | D3 | `tasks` | the cMIP's specification, field 2 | statement | for each cMIP named | each task it declares, by its layer's name and the task's name in the frame's table (`Agreements, Ending condition`; `Money, Routing`), entries separated by `; `: every task it declares, not only the one it is named for; `none` where field 2 is absent |
 | D5 | `parameters` | the parameters the socket holds beside the cMIP | statement | wherever the socket holds parameters | `as` the cMIP's `mspec` `reads them:`, then the translation of those bytes that the cMIP's own specification gives; where it gives none, `no translation given`; never a translation of the header's own, and never a fingerprint of the parameters. The form in which a specification gives the translation is not given (§6) |
 
-D2's and D4's numbers are not used. A media type in a bake's field 0, a rail Module and the Module an anchoring names are each shown by their own layer's line (Envelopes, V1; Money, M2; Agreements, A4), with no D group.
+D2's and D4's numbers are not used. A media type in a bake's field 0, a rail Module and the Module an anchoring (the frame, §3) names are each shown by their own layer's line (Envelopes, V1; Money, M2; Agreements, A4), with no D group.
 
 **The route to a text** (the frame, §4, C4). A specification finds its text directly, by field 9. A specification whose field 9 names an act the verifier holds that is not a Text act is **not valid**; where that act is not held, **unchecked** (the frame, §4).
 

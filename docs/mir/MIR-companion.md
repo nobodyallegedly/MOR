@@ -2092,3 +2092,24 @@ Part three of the MOR lead's note, his words for it quoted from the ledger: "I w
 - Development, rule 4: "(the frame, §1 and §2)" became "(the frame, §1)", §1 still saying "Nothing in MOR is updated".
 - Development, rule 26: "an act's `spec` names its chapter (the frame, §2)" lost its citation: the rule now states it alone.
 - The frame, §9, "One root, seven names": "(§1, §2)" became "(§1)".
+
+## 15. S1: the sweep's first mover
+
+*The scribe's, session S1, 17 December 2026. A record of work, not a decision. It places the MOR lead's note `docs/lead/notes/2026-12-17-the-sweep-reconciled.md` (on main at f7ab4273), its section "S1": his two (the ledger, "Order inside a chain and across chains; the anchoring is defined in the frame", 17 December, 08:06–08:17), the eighth reading's moves 1 to 8 (`docs/mir/sweep/the-eighth-reading.md`, §2.1: A11, A7, A1, A2, A5, A4, A6, A3), the contested items C2, C5, C7, C8, C9, C10, C11, R1 and R2 as far as each changes a line, two flaws and three wordings. Every line placed is the lead's reading, to check, save his words, quoted from the ledger. What each change was, line by line, is in `report.md`; what left the MIR is here.*
+
+### 15.1 His two
+
+**Envelopes, rule 16, as he took the lead's rewording** ("Feels right", the ledger, 17 December). The rule as it stood:
+
+> **Rule 16. Order.** A chain's order records when acts were added to it, never when the things they refer to were created. Every "before" in the core is read inside one named chain, by reference to a specific act (the frame, §3).
+
+What the old rule said beyond his rewording, and no longer says: "Every "before" in the core is read inside one named chain". His words on it: "Sentence felt sort of right, « every before » is the wrong claim, as more can be found via chains interacting, knots." and "First… knots could find order between two chains that never interacted, if they have a common interaction with a third chain." Order across chains is now read from knots (the frame, §3, Knot). The heading "Order" is kept; the rule carried no obligation word before and carries none now.
+
+**The anchoring, defined in the frame** (§3, directly after Knot, the knot not said again), his words: "Agreed, the frame is the right place. Knots are already defined, no need to repeat. What anchoring does is simply point to something outside of MOR to state that the MOR act existed at that point in time, with time being defined by the external element." Lines that gave way to it:
+
+- The frame, §6, the sentence after the table: "what an anchoring is, and what a Module under it accepts and produces, is Envelopes' part" became "what a Module under it accepts and produces is Envelopes' part", and the bold **anchoring** there became plain, the word being defined in §3; the sentence now opens "**Anchoring** (§3) is task 11, Envelopes'; its one socket is Agreements' Terms, `anchoring` (Agreements, rule 5.8.5)".
+- The frame, §6, the table's row for task 11: "Anchoring" became "Anchoring (its one socket: Agreements' Terms, `anchoring`)".
+- Envelopes, §5, "Anchoring": "The cMIP says what an anchoring is, how two anchorings on one Module compare, …" became "What an anchoring is, the frame says (the frame, §3). The cMIP says how two anchorings on one Module compare, …".
+- Money, rule 5 and task 17's row, and Development, §3, "The header lines", gained "(the frame, §3)" beside "an anchoring".
+
+The other sentences that say what an anchoring is stay, listed for S2 in `report.md`, "Left for S2".
