@@ -69,10 +69,14 @@ A verifier MUST reject bytes that are not in this encoding. Tags and simple valu
 - `uint` is an unsigned integer (major type 0), from 0 to 2^64 − 1; a negative integer is never a `uint`. `bstr` is a byte string; `bstr .size n` one of exactly `n` bytes; `hash` is `bstr .size 32`. `tstr` is a text string, and every `tstr` is canonical text (Text, §4.1), address hints included. `true` is the value true alone. `any` is any data item the encoding allows.
 - A map written `{ * any => any }` (an act's payload in the envelope) takes any keys at the encoding's level; the format of the act's type closes it.
 - `[ a, b ]` is an array of exactly those items, in that order, a trailing `? c` being one item more or none; `[+ x]` is an array of one or more `x`; `[* x]` of zero or more.
+- The keys of a map a format defines are the small unsigned integers it lists; a key that is not an unsigned integer puts the bytes outside the format (§3, "Closed formats"). Duplicate keys never reach this point: the encoding refuses them.
+- A signature a format carries inside a payload signs what that format says.
 
 The core sets no length bound beyond these; homes and relays set their own.
 
-The frame's tags are `MOR/inside`, `MOR/mmr-leaf` and `MOR/mmr-node`.
+**Hashes.** Every hash is SHA-256, 32 bytes. A tagged hash is computed as in BIP-340: `tagged_hash(tag, x) = SHA-256(SHA-256(tag) || SHA-256(tag) || x)`, the tag hashed as its UTF-8 bytes. The frame and each part name their own tags. A tag is a fixed string, never a reference to a layer. A plain SHA-256, untagged, is used only where the frame or a part says so.
+
+The frame's tags are `MOR/act`, `MOR/inside`, `MOR/mmr-leaf` and `MOR/mmr-node`.
 
 ### Written for people
 
@@ -157,7 +161,7 @@ Inside key 7 is not written, and never reused (the companion, 7.2). The two arra
 
 **The summary of n acts.** `S(n)`, the summary of a sequence's first `n` acts, is the root of a Merkle mountain range over their act ids, in order:
 
-- a leaf is `tagged_hash("MOR/mmr-leaf", act id)` (`tagged_hash` as Identity, §3, defines it), and a node `node(left, right) = tagged_hash("MOR/mmr-node", left || right)`;
+- a leaf is `tagged_hash("MOR/mmr-leaf", act id)` (`tagged_hash` as §3, "Encoding and conventions", defines it), and a node `node(left, right) = tagged_hash("MOR/mmr-node", left || right)`;
 - the range is a list of perfect binary trees, its peaks, highest on the left, one per binary digit 1 of `n`: adding an act adds its leaf as a peak of height 0, then, while the peak to its left has the same height, the two become one, `node(left peak, new peak)`;
 - the peaks are bagged right to left into one root: start from the rightmost peak, and hash each peak to its left as `node(peak, bagged so far)`, so left stays left; a single peak is its own root, with no further hashing;
 - `S(0)`, the empty summary, is 32 zero bytes.
@@ -396,9 +400,9 @@ A word in bold is defined where it first appears, here or in the frame; no word 
 
 The encoding, the conventions of every format and the act id are the frame's (the frame, §3).
 
-- Every map a format defines is closed. Its keys are the small unsigned integers it lists. A key it does not list, a key that is not an unsigned integer, a required key missing, or a value of another type than the one written puts the act outside its format: it is **not an act of that layer** (the frame, §3 and §5). Duplicate keys never reach this point: the encoding refuses them.
+- Every map a format defines is closed. A key it does not list, a required key missing, or a value of another type than the one written puts the act outside its format: it is **not an act of that layer** (the frame, §3 and §5).
 
-**Hashes.** Every hash is SHA-256, 32 bytes. A tagged hash is computed as in BIP-340: `tagged_hash(tag, x) = SHA-256(SHA-256(tag) || SHA-256(tag) || x)`, the tag hashed as its UTF-8 bytes. Every tag the core uses begins with `MOR/` (the frame, §3); Identity's are `MOR/act` and `MOR/safety`; the frame and each other part name their own. A tag is a fixed string, never a reference to a layer. A plain SHA-256, untagged, is used only where a part says so: in Identity, the Merkle tree of a home's log (RFC 9162, below).
+**Hashes.** Identity's tag is `MOR/safety` (the recipe: the frame, §3, "Encoding and conventions"). A plain SHA-256, untagged, is used in Identity only in the Merkle tree of a home's log (RFC 9162, below).
 
 **Signature schemes.** A scheme is a founding number, or the fingerprint of a signature-scheme specification (Development, §3, "A signature scheme") that defines its key encoding, signature encoding and verification.
 
@@ -409,7 +413,7 @@ The encoding, the conventions of every format and the act id are the frame's (th
 | 3 | SLH-DSA-SHA2-128f (FIPS 205) | 32 bytes | 17,088 bytes | chain keys |
 | hash | as the specification defines | as defined | as defined | either, as the specification says |
 
-In a signature, a signing key or a chain-key commitment, the scheme is written as the unsigned integer 1, 2 or 3, or as a 32-byte fingerprint; any other value makes the act invalid. A key or a signature of a founding scheme whose length is not the one in the table makes the act invalid. An act's signature always signs the 32-byte act id; a signature a format carries inside a payload signs what that format says. SLH-DSA signatures are pure FIPS 205 signatures (no pre-hash) with the context string `MOR`, its three ASCII bytes. Both SLH-DSA variants are allowed; the owner's client chooses. A verifier that does not implement a scheme answers **unchecked** for the act, never valid (rule 9). A rotation's own validity never depends on the scheme of the signing key it installs.
+In a signature, a signing key or a chain-key commitment, the scheme is written as the unsigned integer 1, 2 or 3, or as a 32-byte fingerprint; any other value makes the act invalid. A key or a signature of a founding scheme whose length is not the one in the table makes the act invalid. An act's signature always signs the 32-byte act id (the frame, §3). SLH-DSA signatures are pure FIPS 205 signatures (no pre-hash) with the context string `MOR`, its three ASCII bytes. Both SLH-DSA variants are allowed; the owner's client chooses. A verifier that does not implement a scheme answers **unchecked** for the act, never valid (rule 9). A rotation's own validity never depends on the scheme of the signing key it installs.
 
 **Chain key commitment.** A chain key is committed as `tagged_hash("MOR/safety", scheme || key)`, where `scheme` is the one-byte number or the 32-byte fingerprint, and `key` the public key.
 
@@ -961,7 +965,7 @@ A word in bold is defined where it first appears, here, in the frame or in Ident
 
 ### 3. The data each act carries
 
-Encoding, formats and the envelope are written once, in the frame (the frame, §3); hashes and "Written for people", in Identity's part (Identity, §3); this part uses no tag of its own. Every act of Text names, inside, the specification that defines its type (the frame, §3), written here `TEXT`: this chapter's name, computed from its own text (Development, rule 26; the frame, §9); its value waits for the frozen text.
+Encoding, formats, the envelope, hashes and "Written for people" are written once, in the frame (the frame, §3); this part uses no tag of its own. Every act of Text names, inside, the specification that defines its type (the frame, §3), written here `TEXT`: this chapter's name, computed from its own text (Development, rule 26; the frame, §9); its value waits for the frozen text.
 
 #### Types defined by Text
 
@@ -1094,7 +1098,7 @@ What a client shows of a bake whose size does not match its media (rule 22), or 
 
 ### 3. The data each act carries
 
-Encoding and formats are written once, in the frame (the frame, §3); hashes and "Written for people", in Identity's part (Identity, §3). The tags of this part are `MOR/work` and `MOR/sealed/wrap`; every hash below is SHA-256 (Identity, §3). Every act of this part names, inside, the specification that defines its type (the frame, §3), written here `ENVELOPES`: this chapter's name, computed from its own text (Development, rule 26; the frame, §9); its value waits for the frozen text.
+Encoding, formats, hashes and "Written for people" are written once, in the frame (the frame, §3). The tags of this part are `MOR/work` and `MOR/sealed/wrap`; every hash below is SHA-256 (the frame, §3). Every act of this part names, inside, the specification that defines its type (the frame, §3), written here `ENVELOPES`: this chapter's name, computed from its own text (Development, rule 26; the frame, §9); its value waits for the frozen text.
 
 #### The act
 
@@ -1382,7 +1386,7 @@ The rail's four words, valid, invalid, pending and unknown, are a rail Module's 
 
 ### 3. The data each act carries
 
-Encoding and formats are written once, in the frame (the frame, §3); hashes and "Written for people", in Identity's part (Identity, §3). Every act of this part is an act in the frame's shape (the frame, §3) and names, inside, the specification that defines its type (the frame, §3), written here `MONEY`: this chapter's name, computed from its own text (Development, rule 26; the frame, §9); its value waits for the frozen text. Payee pointers are public; invoices, receipts and invoice ends are private by default, visible to whom their signer gives them (Envelopes, §4.2 and §4.3). Fields are named here by name; their keys, and the types' numbers, are the encoding's (§6). Every format of this part is closed (the frame, §3): bytes outside it are **not a Money act**.
+Encoding, formats, hashes and "Written for people" are written once, in the frame (the frame, §3). Every act of this part is an act in the frame's shape (the frame, §3) and names, inside, the specification that defines its type (the frame, §3), written here `MONEY`: this chapter's name, computed from its own text (Development, rule 26; the frame, §9); its value waits for the frozen text. Payee pointers are public; invoices, receipts and invoice ends are private by default, visible to whom their signer gives them (Envelopes, §4.2 and §4.3). Fields are named here by name; their keys, and the types' numbers, are the encoding's (§6). Every format of this part is closed (the frame, §3): bytes outside it are **not a Money act**.
 
 ```cddl
 amount = [ unit: hash, value: uint ]      ; unit: the act id of the unit's specification; value in its smallest part
@@ -2026,7 +2030,7 @@ A word in bold is defined where it first appears, here, in the frame or in the p
 
 ### 3. The data each act carries
 
-Encoding and formats are written once, in the frame (the frame, §3); hashes and "Written for people", in Identity's part (Identity, §3). This part's one tag is `MOR/spec`, used in the recipe that names this document and each of its chapters (below; rule 26); the recipe may be computed over any text, and a value so made over another text is a different protocol's name (rule 26). Every specification names, inside, the specification that defines its type (the frame, §3), written here `DEVELOPMENT`: this chapter's name, computed from its own text (rule 26); its value waits for the frozen text.
+Encoding, formats, hashes and "Written for people" are written once, in the frame (the frame, §3). This part's one tag is `MOR/spec`, used in the recipe that names this document and each of its chapters (below; rule 26); the recipe may be computed over any text, and a value so made over another text is a different protocol's name (rule 26). Every specification names, inside, the specification that defines its type (the frame, §3), written here `DEVELOPMENT`: this chapter's name, computed from its own text (rule 26); its value waits for the frozen text.
 
 #### Types defined by Development
 
