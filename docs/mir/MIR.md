@@ -1071,7 +1071,7 @@ A word in bold is defined where it first appears, here, in the frame or in the p
 
 - **Work**: what a media object holds, taken whole as plaintext, wherever it travels and however it is locked or cut. Its **work hash** is `tagged_hash("MOR/work", plaintext)`, over its complete plaintext; for a text work, over its canonical text.
 - **Media object**: bytes stored locked under a content key of their own, and described by a bake.
-- **Bake**: the act of this part (type 0) that locks and stores a media object and says one thing: that its signer lodged these bytes. Its signer is its uploader (the frame, §7). Anyone may bake the same bytes; each bake is its uploader's. A **bare bake** is a bake paid itself, named by the payment and not through an agreement (rule 23).
+- **Bake**: the act of this part (type 0) that locks and stores a media object and says one thing: that its signer lodged these bytes. Its signer is its uploader (the frame, §7). Anyone may bake the same bytes; each bake is its uploader's. A **bare bake** is a bake paid itself, named by the payment and not through an agreement (Money, rule 2).
 - **Media type**: the cMIP a bake names in its field 0, which answers task 5, what its bytes show or play: a cMIP, kind 0, whose field 2 declares task 5 (Development, §3); the code that plays them is a Module under it (the frame, §6).
 
 **Relays.** A relay, an uploader and the three verbs are the frame's (§7); a home and the routes, an inbox among them, are Identity's (§2); a keeper is a relay in a role Agreements' part gives (the frame, §5 and §7; Agreements, rule 5.8.1). A relay is named by its operator's identity, and has no identifier of its own (rule 26; Identity, §4.4).
