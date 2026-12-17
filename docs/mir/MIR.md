@@ -50,6 +50,8 @@ Development is read by every layer, and gives no verdict on another layer's act:
 
 Written here once, for every part.
 
+A word in bold is defined where it first appears; no word the frame or a part defines is defined again.
+
 **Encoding.** Every act, and every structure the core hashes or signs, is encoded in deterministic CBOR: RFC 8949's core deterministic encoding (section 4.2.1), which is:
 
 1. Every integer, length and tag number is in the shortest form that holds it.
@@ -338,7 +340,7 @@ Nothing is beneath Identity. It reads the frame for the shape of an act and for 
 
 ### 2. Definitions
 
-A word in bold is defined where it first appears, here or in the frame; no word the frame defines is defined again.
+The words in bold this part uses are defined here or in the frame (the frame, §3, "Encoding and conventions").
 
 **The identity and its keys.**
 
@@ -946,7 +948,7 @@ Text reads Identity for signers, and the frame for the encoding, the conventions
 
 ### 2. Definitions
 
-A word in bold is defined where it first appears, here, in the frame or in Identity's part; no word either defines is defined again.
+The words in bold this part uses are defined here, in the frame or in Identity's part (the frame, §3, "Encoding and conventions").
 
 - **Text field**: every CBOR text string anywhere in an act: on its outside, in its inside, in its payload, as a map key, inside an array or a tag, whatever specification defines the field, and whether or not the verifier implements it. Every text field of every act, of every part and of every cMIP, is canonical text (rule 1).
 - Canonical text is a text string that meets rules 7 to 12 (§4.1).
@@ -1057,7 +1059,7 @@ Envelopes reads the frame for the encoding and the conventions of every format (
 
 ### 2. Definitions
 
-A word in bold is defined where it first appears, here, in the frame or in the parts before; no word they define is defined again.
+The words in bold this part uses are defined here, in the frame or in the parts before (the frame, §3, "Encoding and conventions").
 
 **The act's two parts.** Every act has an outside, a locked inside and a signature (the frame, §3).
 
@@ -1344,7 +1346,7 @@ Money reads Identity for signers and their two keys (Identity, §2; rules 6 and 
 
 ### 2. Definitions
 
-A word in bold is defined where it first appears, here, in the frame or in the parts before; no word they define is defined again.
+The words in bold this part uses are defined here, in the frame or in the parts before (the frame, §3, "Encoding and conventions").
 
 **Rails and units.**
 
@@ -1620,7 +1622,7 @@ Agreements reads Identity for signers and their two keys, for what a rotation ke
 
 ### 2. Definitions
 
-A word in bold is defined where it first appears, here, in the frame or in the parts before; no word they define is defined again. An act, a signer, a fingerprint, an act id, a knot, a fork, a verifier, a client, an agreement's root, a mandate, `for`, a Text act, a task, a socket, a cMIP, a Module, an anchoring, an anchored act and the answers are the frame's (the frame, §3, §4, §5 and §6); a receipt, an amount and a unit are Money's (Money, §2); the bake and the relay are Envelopes' (Envelopes, §2; the frame, §7).
+The words in bold this part uses are defined here, in the frame or in the parts before (the frame, §3, "Encoding and conventions"). An act, a signer, a fingerprint, an act id, a knot, a fork, a verifier, a client, an agreement's root, a mandate, `for`, a Text act, a task, a socket, a cMIP, a Module, an anchoring, an anchored act and the answers are the frame's (the frame, §3, §4, §5 and §6); a receipt, an amount and a unit are Money's (Money, §2); the bake and the relay are Envelopes' (Envelopes, §2; the frame, §7).
 
 **The acts.**
 
@@ -2003,7 +2005,7 @@ Development reads the frame for the encoding, the conventions of every format an
 
 ### 2. Definitions
 
-A word in bold is defined where it first appears, here, in the frame or in the parts before; no word they define is defined again. A specification, a cMIP, a Module, a task, a socket, a client, a relay, an uploader, a fingerprint, an act id, a Text act, a reference, an anchoring and the answers are the frame's (the frame, §2, §3, §5, §6 and §7); a declaration and the declarations slot, a home and an operator are Identity's (Identity, §2); a media type and a bake are Envelopes' (Envelopes, §2 and §3); a rail Module, a payment cMIP, a unit and an amount are Money's (Money, §2); a keeper and a Statement are Agreements' (Agreements, §2).
+The words in bold this part uses are defined here, in the frame or in the parts before (the frame, §3, "Encoding and conventions"). A specification, a cMIP, a Module, a task, a socket, a client, a relay, an uploader, a fingerprint, an act id, a Text act, a reference, an anchoring and the answers are the frame's (the frame, §2, §3, §5, §6 and §7); a declaration and the declarations slot, a home and an operator are Identity's (Identity, §2); a media type and a bake are Envelopes' (Envelopes, §2 and §3); a rail Module, a payment cMIP, a unit and an amount are Money's (Money, §2); a keeper and a Statement are Agreements' (Agreements, §2).
 
 **Specifications.**
 
