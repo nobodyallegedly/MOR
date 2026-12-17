@@ -1264,13 +1264,11 @@ Whether a relay accepts deliveries, from whom, at what price and for how long, a
 
 A bake is a neutral carrier: it says only that its uploader lodged these bytes, and never claims the work. What binds a work to anyone, and how it is sold, is Agreements' (the frame, §4). After unlocking, a reader checks the plaintext against the work hash.
 
-**Rule 21. Check the media against the work hash.** A client MUST check unlocked media against the work hash before treating what it unlocked as the work, and before counting a delivery of it as made (Agreements).
+**Rule 21. Check the media against the work hash.** A client MUST check unlocked media against the work hash before treating what it unlocked as the work, and before counting a delivery of it as made, on which an agreement may rest (Agreements).
 
 **Rule 22. A size that does not match is shown.** A bake whose size (field 3) is not the size of the unlocked media is shown so by the client that unlocks it. It cannot be checked without the media's key, so it is no validity rule on the act, and no answer of a verifier changes by it.
 
-**Rule 23. Money sent to a bare bake is its uploader's.** Said through the fields Money has: money that lands on the uploader's own pointer or vault (Money, rule 5), where Money's routing gives the uploader's payments to land (Money, rule 3), and answers no invoice serving an agreement (Money, §3, the invoice's `serves`), is the uploader's, unsplit; a bake decides nothing of money. A payment made through an agreement goes as that agreement's Terms and cMIP say (Agreements).
-
-*Included commentary. Whoever uploads a bake, someone else's work included, receives the payments sent to that bake; what others hold over the work shows beside it only through Agreements.*
+Rule 23 is not written: Money, rule 2.
 
 **Parts, streams and live media.** Segmentation, chunk fingerprints, streaming and live media are defined by the media type the bake names (field 0, task 5); the fields of the bake then describe the whole, or a manifest of the parts. A live stream has no work hash until it ends; access to it is sold under an agreement (Agreements), never by a bake; everything else about it is its media type's.
 
@@ -1336,7 +1334,7 @@ Money also gives where a payment lands: the payee pointer and the vault, the two
 
 Money never defines a rail. A rail is used through a rail Module, whose rule checks the rail's proof. Money does no sums, holds no state between settled and not settled, and passes nothing to anyone new: what is paid to someone stays theirs, and anything that moves, moves through agreements.
 
-Money reads Identity for signers and their two keys (Identity, §2; rules 6 and 7), for the declarations slot (Identity, rule 31) and for what a rotation keeps (Identity, rules 33 and 34); the frame for the shape of an act and its chains (the frame, §3 and rule 5); Envelopes for forks (Envelopes, rule 15), for private acts (Envelopes, §4.2 and §4.3) and for money sent to a bare bake (Envelopes, rule 23); Text for the Text act to which a Money act links (Text, rule 14; the frame, §4); and Development for a rail Module's specification, its fields 5, 11 and 13, and for a unit, named by its specification's act id (Development, §3). An act of Money is checked by this part's rules, Envelopes', Text's and Identity's (the frame, §2); of what rests on an agreement it answers shown (rule 4). Every act of Money finds its text as §3 says.
+Money reads Identity for signers and their two keys (Identity, §2; rules 6 and 7), for the declarations slot (Identity, rule 31) and for what a rotation keeps (Identity, rules 33 and 34); the frame for the shape of an act and its chains (the frame, §3 and rule 5); Envelopes for forks (Envelopes, rule 15), for private acts (Envelopes, §4.2 and §4.3) and for the bake (Envelopes, §2); Text for the Text act to which a Money act links (Text, rule 14; the frame, §4); and Development for a rail Module's specification, its fields 5, 11 and 13, and for a unit, named by its specification's act id (Development, §3). An act of Money is checked by this part's rules, Envelopes', Text's and Identity's (the frame, §2); of what rests on an agreement it answers shown (rule 4). Every act of Money finds its text as §3 says.
 
 ### 2. Definitions
 
@@ -1345,7 +1343,7 @@ A word in bold is defined where it first appears, here, in the frame or in the p
 **Rails and units.**
 
 - **Rail**: a payment system outside MOR, used through a rail Module whose rule checks the rail's proof (rule 9).
-- **Rail Module**: a Module (the frame, §6) for one rail: its address and vault-source formats, its proof format and its verification rule. Its specification states the rail's kind, a **request rail** (0), on which the payee asks before it is paid (a pull rail), or a **push rail** (1), on which the payer pays with no request (Development, §3, field 11), and which of payee (0), purpose (1) and previous hop (2) its proof binds (Development, §3, field 13), the purpose being what the payment answers, its invoice; a verifier reads both there, never from the Module's code. A request rail's proof binds payee and purpose: a request rail Module whose field 13 lacks either is no specification. Its field 5 names the payment cMIP it implements (Development, §3, field 5).
+- **Rail Module**: a Module (the frame, §6) for one rail: its address and vault-source formats, its proof format and its verification rule. Its specification states the rail's kind, a **request rail**, on which the payee asks before it is paid (a pull rail), or a **push rail**, on which the payer pays with no request, and which of payee, purpose and previous hop its proof binds, the purpose being what the payment answers, its invoice; the codes of both are Development's (Development, §3, fields 11 and 13). The payment cMIP reads both there, on behalf of a verifier, never from the Module's code. A request rail's proof binds payee and purpose: a request rail Module whose field 13 lacks either is no specification. Its field 5 names the payment cMIP it implements (Development, §3, field 5).
 - **Payment cMIP**: the cMIP that fills the payment task (task 6): how rail Modules plug in, how a receipt carries a rail's proof, and how a verifier checks it. It is the one the rail Module of the rail paid names in its field 5 (rule 6).
 - **Unit**: what an amount is counted in, in its smallest indivisible part, named by the act id of its specification, the act of Development that publishes it (Development, §3, "A unit"). Two amounts are in one unit only where they name the same act id.
 - **Amount**: a value in a unit: the unit's act id, and the value in its smallest part.
@@ -1414,7 +1412,7 @@ On a list of acts an act of Money is written `Money, ` and its type's name as th
 
 #### Vault, routing declaration and custody declaration
 
-Each is declared in the declarations slot (Identity, rule 31), of the specification `MONEY`, so only the chain key changes it; a null value removes it.
+Each is declared in the declarations slot (Identity, rule 31), of the specification `MONEY`.
 
 | Declaration | What its value holds | Read by |
 | --- | --- | --- |
@@ -1478,11 +1476,13 @@ Every act of this part carries header lines (the frame, §7). Money's own lines,
 
 **Rule 1. The pointer that counts.** The payee pointer that counts is the latest of an unbroken chain from version 1, each naming the one before in `previous`, all signed for the same `payee`. Two pointers naming the same predecessor (or both naming none) are a **fork**: a client uses the last pointer before the fork, and shows the fork to the owner. Where the owner's later rotation keeps one side of a fork, that rotation decides it (Identity, rule 33).
 
-**Rule 2. The two pots change with different keys.** A payee pointer is changed with the signing key. The vault, the routing declaration and the custody declaration are changed only with the chain key, in genesis or a rotation that counts (Identity, rules 7 and 31). An identity that declares no vault has one pot, the flow. A bake has no pointer of its own: money sent to a bare bake lands where its uploader's payments land (rule 3; Envelopes, rule 23).
+**Rule 2. The two pots change with different keys.** A payee pointer is changed with the signing key. The vault, the routing declaration and the custody declaration are changed only with the chain key, in genesis or a rotation that counts (Identity, rules 7 and 31). An identity that declares no vault has one pot, the flow. A bake has no pointer of its own: money sent to a bare bake lands where its uploader's payments land (rule 3). Said through the fields Money has: money that lands on the uploader's own pointer or vault (rule 5), where Money's routing gives the uploader's payments to land (rule 3), and answers no invoice serving an agreement (§3, the invoice's `serves`), is the uploader's, unsplit; a bake decides nothing of money. A payment made through an agreement goes as that agreement's Terms and cMIP say (Agreements).
 
 *Stated cost:* a thief holding the signing key can point the flow elsewhere until the owner rotates, as with the inbox route (Identity, rule 13); a payment to a flow pointer its owner later disowned (Identity, rule 34) is a dispute for people to settle, of which Money states the facts (rule 5).
 
 *Included commentary. The protocol's way to keep money out of a compromised signing key's reach is not built beside the flow: it is the vault, which only the chain key changes, and the routing declaration that sends payments there, which only that key changes too (rule 3).*
+
+*Included commentary. Whoever uploads a bake, someone else's work included, receives the payments sent to that bake; what others hold over the work shows beside it only through Agreements.*
 
 **Rule 3. Which pot: the receiver's to say.** Where a payment lands is the receiver's to say. Where the payee's chain declares a routing cMIP, the entry to pay is that cMIP's answer (task 16), read from the bytes the payer sees; with none declared, the flow.
 
@@ -1584,7 +1584,7 @@ Money's tasks are 6, 16 and 17 of the one numbering (the frame, §6). The paymen
 | 16 | Routing | Which entry does this payment land in? | the routing declaration's parameters, and the bytes the payer sees: the amount, its unit, the rail, the invoice and what it serves | one entry of the payee's pointer or vault; with no cMIP declared, the flow, by default |
 | 17 | Custody | Which receipt counts after a change of the chain key? | the custody declaration's parameters; a receipt; the payee's chain as the acts held show it, before the change and after; the rail's proof or an anchoring (the frame, §3) that orders the payment against the change, where there is one | which receipt counts after a change of the chain key, for a vault |
 
-Each rail Module defines how a fresh receiving address is obtained from a source; its specification states its kind (field 11) and what its proof binds (field 13), and the payment cMIP reads both there. The evidence that a rail Module carried a payment is a receipt naming it in `rail`, signed by a party (the frame, §6).
+Each rail Module defines how a fresh receiving address is obtained from a source; its specification states its kind (field 11) and what its proof binds (field 13), and the payment cMIP reads both there, on behalf of a verifier (§2). The evidence that a rail Module carried a payment is a receipt naming it in `rail`, signed by a party (the frame, §6).
 
 ### 6. Open technical parameters
 
@@ -1735,8 +1735,8 @@ previous = [] / [hash]   ; [] for none: the signer's first act in this agreement
 | `powers` | no | a list of powers, each a sort and a socket (task 20). A power whose sort is a kind a cMIP defines is for every Statement whose kind names that cMIP, whatever parameters the kind carries; one whose sort is a pair is for every act of that type made for this agreement. Where these Terms give two or more powers of one sort, an act they are for counts where the cMIP in any one of their sockets answers valid (5.6). Of two acts of another layer, of one type, made for this agreement, which counts in its name is that cMIP's answer; where both count, both are shown, and no rule chooses. A power may name whether its holder may end it (header: D1) | 5.6, 5.12, 5.14 |
 | `keeper` | no | one keeper or several, each by its identifier (E6); not a task. Beside them, the keepers' socket (task 24): the cMIP that says at how many of them an act must be; empty means every keeper named (5.8.3) (header: A7) | 5.4, 5.5, 5.8 |
 | `anchoring` | no | the anchoring this agreement's acts are anchored to, by its identifier (E6; Envelopes, task 11) (header: A4) | 5.5, 5.8 |
-| `bake` | no | the act id of the bake these Terms are for (header: A5) | Envelopes (§4.8) |
-| `bake_at` | exactly when `bake` is present | the act of that bake's chain these Terms relied on (5.13). Terms that name the bake name it in both fields. What follows from the act it names is Envelopes' (header: C5) | Envelopes (§4.5) |
+| `bake` | no | the act id of the bake these Terms are for (header: A5) | a client; 5.13 (a knot to the bake: Envelopes, §4.8) |
+| `bake_at` | exactly when `bake` is present | the act of that bake's chain these Terms relied on (5.13). Terms that name the bake name it in both fields. What follows from the act it names is Envelopes' (header: C5) | a client; 5.13 (a knot to the bake's chain: Envelopes, §4.5) |
 | `condition` | no | a socket (task 21): the ending condition (5.5.2). Empty means the default, the signature of every known party (5.5.2(e)) (header: A3, D1) | 5.5, 5.6, 5.10, 5.12 |
 | `amount` | no | the price, in Money's form (Money, §2) (5.9.2) (header: A6) | 5.9 |
 | `previous` | yes | the signer's previous act in this agreement, or none: for a Terms act, none, since it is its signer's first act within it (5.7) | 5.7, 5.12 |
@@ -2086,7 +2086,7 @@ The payload is decoded strictly (the frame, §3, "Formats"): a closed map, every
 
 A field present on a kind that does not carry it, or absent where its kind carries it, puts the act outside its format: not a Development act. Field 2 cannot be required by bytes: no decoder can tell that a text fills a task; a cMIP without it fills none (rule 8).
 
-**A rail Module's kind and binding (fields 11 and 13).** A Module whose field 5 names a payment cMIP, a cMIP whose field 2 lists the payment task, 6 (Money, §2 and rule 6), carries field 11, the rail's kind, and field 13, what its proof binds, ascending and without repeats from 0 the payee, 1 the purpose and 2 the previous hop, empty where it binds none; where field 11 is 0, a request rail, field 13 holds 0 and 1. The payment cMIP reads both from the Module's specification, never from its code (Money, §2 and rule 9). A Module carrying one without the other, a field 11 other than 0 or 1, a field 13 out of order or outside 0 to 2, or a request rail whose field 13 lacks 0 or 1, is not a Development act. A Module lacking both whose field 5 names an act the verifier holds that is a payment cMIP is **invalid**: no act the verifier does not hold could make it a rail Module; where the verifier does not hold that act, whether the Module is a specification is **unchecked**, and so is every answer that rests on it. Where field 13 holds part of the set, Money reads it element by element (Money, rule 11); a proof binding the purpose binds the invoice the payment answers (Money, §2).
+**A rail Module's kind and binding (fields 11 and 13).** A Module whose field 5 names a payment cMIP, a cMIP whose field 2 lists the payment task, 6 (Money, §2 and rule 6), carries field 11, the rail's kind, and field 13, what its proof binds, ascending and without repeats from 0 the payee, 1 the purpose and 2 the previous hop, empty where it binds none; where field 11 is 0, a request rail, field 13 holds 0 and 1. The payment cMIP reads both from the Module's specification, on behalf of a verifier, never from its code (Money, §2 and rule 9). A Module carrying one without the other, a field 11 other than 0 or 1, a field 13 out of order or outside 0 to 2, or a request rail whose field 13 lacks 0 or 1, is not a Development act. A Module lacking both whose field 5 names an act the verifier holds that is a payment cMIP is **invalid**: no act the verifier does not hold could make it a rail Module; where the verifier does not hold that act, whether the Module is a specification is **unchecked**, and so is every answer that rests on it. Where field 13 holds part of the set, Money reads it element by element (Money, rule 11); a proof binding the purpose binds the invoice the payment answers (Money, §2).
 
 **A unit (kind 2).** A unit is a specification whose text MUST say: what one smallest, indivisible part of the unit is, which every amount naming it counts (Money, §2); how many smallest parts make the unit as people write it, and the symbol or code a client shows, for display only; and what makes it distinct from any other unit. A verifier reads nothing of a unit but its name, the act id of its specification, as every specification is named (rule 1): two amounts are in one unit only where they name the same specification, and no rule of the core converts between units (Money, §1). Money names a unit so (Money, §2).
 
