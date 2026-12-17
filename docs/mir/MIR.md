@@ -65,7 +65,7 @@ A verifier MUST reject bytes that are not in this encoding. Tags and simple valu
 
 **Formats.** Formats are written in CDDL (RFC 8610), with these conventions, which every part follows:
 
-- `? n => x` is optional: absent, the field is not given. It is never written as `null` unless the format writes `/ null`. Where a format says a value is written as absent (a route's kind 0), writing it puts the act outside the format.
+- `? n => x` is optional: absent, the field is not given. It is never written as `null` unless the format writes `/ null`. Where a format says a value is written as absent, writing it puts the act outside the format.
 - `uint` is an unsigned integer (major type 0), from 0 to 2^64 − 1; a negative integer is never a `uint`. `bstr` is a byte string; `bstr .size n` one of exactly `n` bytes; `hash` is `bstr .size 32`. `tstr` is a text string, and every `tstr` is canonical text (§3), address hints included. `true` is the value true alone. `any` is any data item the encoding allows.
 - A map written `{ * any => any }` (an act's payload in the envelope) takes any keys at the encoding's level; the format of the act's type closes it.
 - `[ a, b ]` is an array of exactly those items, in that order, a trailing `? c` being one item more or none; `[+ x]` is an array of one or more `x`; `[* x]` of zero or more.
@@ -138,7 +138,7 @@ Inside key 7 is not written, and never reused (the companion, 7.2). The two arra
 - the peaks are bagged right to left into one root: start from the rightmost peak, and hash each peak to its left as `node(peak, bagged so far)`, so left stays left; a single peak is its own root, with no further hashing;
 - `S(0)`, the empty summary, is 32 zero bytes.
 
-**Which summary an act carries.** The act at position `p` of a sequence carries `S(p − 1)`: the summary over every act before it, up to and including the previous one; the first act, at position 1, carries `S(0)`. A rotation records, in its kept tip for the act at position `p`, `S(p)`, the summary including that act: the one the act after it would carry (Identity, §3, "Rotation (type 1)"). Its test vectors, `S(0)` to `S(11)` and a three-act sequence among them, are given with Envelopes' conformance vectors (Envelopes, §6; §9), computed exactly as written here.
+**Which summary an act carries.** The act at position `p` of a sequence carries `S(p − 1)`: the summary over every act before it, up to and including the previous one; the first act, at position 1, carries `S(0)`. What a rotation records in its kept tip is Identity's (Identity, §3, "Rotation (type 1)"). Its test vectors, `S(0)` to `S(11)` and a three-act sequence among them, are given with Envelopes' conformance vectors (Envelopes, §6; §9), computed exactly as written here.
 
 ### Every act
 
@@ -154,7 +154,7 @@ A verifier checks the rules below in the order the bytes allow: the outside, the
 
 Every everyday act (Identity, §2) carries, inside, its position in the signer's sequence and the running summary of that sequence before it (§3, "The running summary").
 
-- **Single lines.** Within a sequence, every act names at most one predecessor in `prev`. Parallel devices keep separate sequences (Identity, §2).
+- **Single lines.** Within a sequence, every act names at most one predecessor in `prev`. How an identity splits its acts into sequences is Identity's (Identity, §2).
 - **Position.** The first act of a sequence (empty `prev`) has position 1; every later act has its predecessor's position plus one.
 
 **Rule 4. Position and summary.** An everyday act MUST carry a position and a running summary consistent with the line before it (the empty summary for the first act of a sequence), and `prev` (empty for the first act of a sequence), with at most one entry. An everyday act that carries no `prev` is **invalid**; one whose `prev` carries more than one entry is **invalid** too, act by act, as a missing `prev` is: the field's two bad shapes get one answer, which needs nothing but the act.
@@ -173,7 +173,7 @@ Position and summary are not checked act by act, and nor is their absence: an ev
 
 **`refs`.** **Rule 6. References.** An act names other acts, or web resources, in `refs` (§7), meaning only "look at this": a reference is no entry of any chain, and no part reads what it means beyond that. A web reference MAY carry the hash of what was there when it was referenced, so that a reader can check it has not changed.
 
-**A reference may name the act's signer.** A reference to an act MAY carry, beside the act id, the identity hash of the act's signer (§3, `ref`). A reader uses it only to know where to look: the signer's identity, its homes, its routes, then the act. It is never a validity rule: a reference that names no signer never makes an act invalid, and an act whose reference names a wrong signer stays valid; a wrong signer shows when the reference is followed, since the act fetched shows its own signer. The signer of a genesis is the identity it makes, whose hash is the genesis's own id.
+**A reference may name the act's signer.** A reference to an act MAY carry, beside the act id, the identity hash of the act's signer (§3, `ref`). A reader uses it only to know where to look: the signer's identity, its homes, its routes, then the act. It is never a validity rule: a reference that names no signer never makes an act invalid, and an act whose reference names a wrong signer stays valid; a wrong signer shows when the reference is followed, since the act fetched shows its own signer. A genesis's signer is as Identity says (Identity, §3, "Genesis (type 0)").
 
 *Client conformance.* When the act referenced is public, the client that writes the reference MUST hold that act and MUST name its signer. When the act referenced is private, naming its signer is the writer's choice. A web reference names no signer.
 
@@ -320,7 +320,7 @@ A word in bold is defined where it first appears, here or in the frame; no word 
 - **Chain key**: a key of a post-quantum scheme, committed in advance by its hash in the identity-chain act before, revealed and used once, to sign a rotation. *Included commentary. The chain key is single use, and has no place in a client.*
 - **Identity chain**: the genesis, then the identity's rotations, each naming the one before. Only the chain key adds to it. The genesis is at **position** 0 of the chain, the first rotation at 1, and so on.
 - **Rotation**: an act of the identity chain, signed with the chain key its predecessor committed, that installs a new signing key, commits the next chain key, and names the acts it keeps.
-- **Sequence**: a line of everyday acts of one identity, each naming the one before in `prev` (the frame, §3). An identity may keep one sequence or several; the split is the owner's choice.
+- **Sequence**: a line of everyday acts of one identity, each naming the one before in `prev` (the frame, §3). An identity may keep one sequence or several; the split is the owner's choice. Parallel devices keep separate sequences.
 - **Everyday act**: every act of an identity but an act of its identity chain. It is signed with the signing key, carries `signer`, `binding` and `prev`, and sits in a sequence.
 - **Binding**: the outside field of an everyday act naming the act of the signer's identity chain that set the key signing it.
 - **Kept tip**: an act a rotation names as the latest genuine act of a sequence, with its position in the sequence and the running summary of the sequence up to and including it (the frame, §3, "The running summary"). **Kept ancestry**: the kept tips and every act they descend from, so that anyone can show an act lies within it without opening a private act.
@@ -495,7 +495,7 @@ genesis-payload = {
 }
 ```
 
-Outside: no `signer` or `binding`. Inside: `spec`, `type` 0 and the payload, with no `prev` or `objects`. The signature is by the first signing key. The identity is the act id of the genesis.
+Outside: no `signer` or `binding`. Inside: `spec`, `type` 0 and the payload, with no `prev` or `objects`. The signature is by the first signing key. The identity is the act id of the genesis. The signer of a genesis is the identity it makes, whose hash is the genesis's own id.
 
 #### Rotation (type 1)
 
@@ -519,6 +519,8 @@ kept-tip = [ act: hash, position: uint, summary: hash ]   ; the tip's id, its po
 ```
 
 Outside: `signer`, no `binding`. Inside: `spec`, `type` 1 and the payload, with no `prev`. The signature is by the chain key committed in the previous identity-chain act; its public key is revealed in the signature itself. Field 1 is at least 1. A rotation carrying field 11 carries field 6; one that does not is invalid (rotation check 4). Fields 11 and 12 are written only as `true`, absent otherwise. Field 9 is not written, and never reused (the companion, 5.11).
+
+A rotation records, in its kept tip for the act at position `p`, `S(p)`, the summary including that act: the one the act after it would carry (the frame, §3, "The running summary").
 
 #### Home receipt (type 2)
 
@@ -547,7 +549,7 @@ route = [ scope: hash / null, hints: [+ tstr], ? kind: 0 / 1 ]
 ; kind 1: inbox, where others deliver acts of that scope addressed to this identity
 ```
 
-Version 0 is no version: a routes act carrying it is invalid, as is version 1 carrying field 1, or a later version without it. Routes acts form their own chain: each names the one before it, and its version is exactly one more. An identity MAY declare no inbox.
+A route's kind 0 is a value written as absent (the frame, §3, "Encoding and conventions"). Version 0 is no version: a routes act carrying it is invalid, as is version 1 carrying field 1, or a later version without it. Routes acts form their own chain: each names the one before it, and its version is exactly one more. An identity MAY declare no inbox.
 
 #### Name (type 4) and name withdrawal (type 5)
 
@@ -731,7 +733,7 @@ A self-hosted home signs no home receipts: the rotation the identity itself serv
 
 **Resolving an operator.** To check a home receipt, a verifier needs the operator's identity chain, which it obtains from the operator's own homes, like any identity's. A self-hosted identity is resolved from its own home, on its own signatures. When resolving operators leads back to an identity already being resolved, the verifier accepts that identity's chain on its own signatures, as for a self-hosted identity.
 
-**A home's address.** An address hint is where the home can be reached. It is not checked: the operator's identity is what counts, and the operator announces a new address through its own routes, so a home can move servers without any owner rotating. A home is named by its operator's identity; a relay has none of its own (the frame, §7, §9). A null operator means self-hosting: the identity runs its own home. Several null entries count as one operator, the identity itself; an identity naming its own act id as operator in a rotation is the same as a null entry.
+**A home's address.** An address hint is where the home can be reached. It is not checked: the operator's identity is what counts, and the operator announces a new address through its own routes, so a home can move servers without any owner rotating. A home is named by its operator's identity; a relay has none of its own (the frame, §7, §9). A null operator means self-hosting: the identity runs its own home. Several null entries count as one operator, the identity itself; an identity naming its own act id as operator in a rotation is the same as a null entry. The first hop from an identity to its home is not the core's: an identity is shared with a pointer to its home, in the where-it-lives form, whose hints decide nothing (§3, "Where an identity lives").
 
 #### 4.5 A rotation as it usually runs
 
@@ -1254,7 +1256,7 @@ An act that names a bake, or any other act, in `refs` is never a bake of its own
 
 Nothing forces propagation; delivery is the signer's interest (Identity, rule 12). Clients SHOULD deliver an act that concerns a counterparty to that counterparty's inbox route where one is declared (Identity, §2 and §3, "Routes (type 3)").
 
-Whether a relay accepts deliveries, from whom, at what price and for how long, and whether it passes acts on to other relays, is the relays' own business, not the core's; spam control, metadata privacy and gossip are cMIPs'. The first hop from an identity to its home is not the core's: an identity is shared with a pointer to its home, in Identity's where-it-lives form, whose hints decide nothing (Identity, §3, "Where an identity lives"). How a client finds the key deliveries and sealed containers addressed to it is transport's, which is not specified; how a relay program states what it does is Development's (the frame, §7; Development, §3, "A relay program").
+Whether a relay accepts deliveries, from whom, at what price and for how long, and whether it passes acts on to other relays, is the relays' own business, not the core's; spam control, metadata privacy and gossip are cMIPs'. The first hop from an identity to its home: Identity, §4.4. How a client finds the key deliveries and sealed containers addressed to it is transport's, which is not specified; how a relay program states what it does is Development's (the frame, §7; Development, §3, "A relay program").
 
 *Included commentary. Content is found per identity and per route: an identity's content of a scope is at the outbox routes it declares for that scope (Identity), and nothing in the core merges them; whatever gathers them for a reader is a relay's service or a cMIP's, above the core, which can leave acts out and never fake them.*
 
