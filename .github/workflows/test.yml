@@ -18,8 +18,6 @@ jobs:
   all:
     runs-on: ubuntu-latest
     timeout-minutes: 180
-    env:
-      MOR_CHROMIUM: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@master
