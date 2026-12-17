@@ -552,6 +552,7 @@ fn identity_inside(spec: Hash, type_: u64, payload: Vec<(Value, Value)>) -> Insi
         refs: None,
         hint: None,
         salt: salt(),
+        for_: None,
     }
 }
 
@@ -1007,6 +1008,7 @@ pub fn make_everyday(input: JsValue) -> R<JsValue> {
             .transpose()?,
         hint: e.hint,
         salt: salt(),
+        for_: None,
     };
     let content_key = random::<32>();
     let addr = Addressing {

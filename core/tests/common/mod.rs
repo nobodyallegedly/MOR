@@ -255,6 +255,7 @@ impl World {
             refs: None,
             hint: None,
             salt,
+            for_: None,
         }
     }
 
@@ -472,6 +473,7 @@ impl World {
             refs,
             hint: None,
             salt,
+            for_: None,
         };
         let sign = p.sign.clone();
         let a = self.seal(&inside, Some(p.id), Some(p.binding), |id| {
@@ -526,6 +528,7 @@ impl World {
             refs,
             hint: None,
             salt,
+            for_: None,
         };
         let (key, nonce) = content_key_for(&inside, Some(p.id), Some(p.binding));
         let sign = p.sign.clone();
