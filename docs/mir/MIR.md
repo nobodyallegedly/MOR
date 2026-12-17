@@ -192,14 +192,14 @@ A verifier answers questions; it does not decide disputes. Every answer of the c
 - Of an agreement, **dissolved** or **not dissolved**; of an obligation under one, **met** or **not met**: Agreements, rule 5.5.3. Of an invoice, **settled** or **not settled**: Money's part says when (Money, rule 15).
 - **Disputed**: of an act in an agreement that its maker disowned and another party relied on, and of what rests on it; and of whether an agreement is dissolved, where its ending condition is met and an open obligation under it is disputed. Every such answer names who disowned and who relied: Agreements, rules 5.12.10 and 5.5.3.
 - **Qualifiers.** **As shown**: as far as the acts this verifier holds show, naming what the answer rests on, and, where Terms name keepers (relays in a role Agreements' part gives, §7; Agreements, rule 5.8.1), how many of them and which. **As anchored**: given against the anchoring (task 11, §6) the Terms name, and **per anchoring**, with another anchoring named: Agreements, rule 5.8.5. **Relied on, set aside**: Agreements, rule 5.12.6.
-- **The rail's four words.** A **rail** is a payment system outside MOR, used through a rail Module whose rule checks the rail's proof (Money, §2 and rule 9). A rail Module's rule answers a proof **valid**, **invalid**, **pending** or **unknown**, with that Module's fingerprint and the trusted party it rests on (Money, rules 9 and 10). They are the Module's words about the proof, kept apart from the core's; what the core answers of the receipt that carries the proof is given in the core's words above.
+- **The rail's four words.** A rail Module's rule answers a rail's proof in four words of its own, valid, invalid, pending or unknown (Money, §2 and rule 9). They are the Module's words about the proof, kept apart from the core's; what the core answers of the receipt that carries the proof is given in the core's words above.
 - Development's part gives its answers in this list's words (Development, §2), and a verification rule's output keeps the words its specification gives it, the rail's four among them. Every part gives its answers in this list's words.
 
 **How any reader answers.** These rules hold for every layer.
 
 1. An answer about what is latest, what else exists, or whether anything came after is given **as shown**, naming what it rests on. A verifier MUST NOT give such an answer as latest or whole without saying what it stands on. No reader proves that nothing came after.
 2. For any answer about the world (a deed done, a thing's quality or quantity, an event, a person's presence or absence), a verifier MUST report who stated it.
-3. A verifier MUST NOT report value as moved on the strength of any act but a **receipt**, Money's act that brings into MOR a payment that happened on a rail, checked as Money's part says (Money, rules 5, 9 and 11).
+3. A verifier MUST NOT report value as moved on the strength of any act but a receipt (Money, §2), checked as Money's part says (Money, rules 5, 9 and 11).
 4. Where a verifier cannot apply a rule it needs, because it lacks a cMIP named by fingerprint, lacks an act named by fingerprint, or cannot get an answer from a relay a rule names, it MUST answer **unchecked** for every answer that depends on it.
 5. A verifier that stops before it has applied a rule answers **unchecked** for what lies beyond where it stopped, and says how far it followed. It MUST NOT answer **not shown** or **invalid** because it stopped.
 
@@ -331,7 +331,7 @@ A word in bold is defined where it first appears, here or in the frame; no word 
 - **Home**: a relay (the frame, §7) in the role of storing and serving identity chains. A relay is not an identity: it is operated by one, which signs everything the home states. A home is declared by its operator's identity and an **address hint**, a text that says where the home can be reached and is never checked. A home checks what it stores and signs home receipts for it, and never signs for the owner. "Home" names a role, not a size.
 - **Operator**: the identity that runs a home and signs its home receipts, log summaries and objections. Homes are counted per operator.
 - **Self-hosted home**: a home operated by the identity itself; a **self-hosted identity** is one that is its own home, trusted on its own signatures.
-- **Home receipt**: a home's signed act stating that it holds a given identity-chain act, at a given position of that chain, as the first valid act it accepted at that position, recorded at a given position of the home's own log. It counts only alongside the act it names. (The frame's "receipt" is Money's; Identity's is the home receipt, so named here.)
+- **Home receipt**: a home's signed act stating that it holds a given identity-chain act, at a given position of that chain, as the first valid act it accepted at that position, recorded at a given position of the home's own log. It counts only alongside the act it names. (Money's receipt is the receipt; Identity's is the home receipt, so named here.)
 - **Home rule**: the identity's declared rule for which homes count: one **authoritative** home, or a **threshold** of distinct operators.
 - **Log summary**: a home's signed act summarising its whole log of home receipts as a Merkle tree root.
 - **Auditor**: an identity the owner declares as such: it checks that a home's new log summary extends the one before, cosigns it, and signs absence statements. It need run no relay.
@@ -1336,10 +1336,11 @@ Money reads Identity for signers and their two keys (Identity, §2; rules 6 and 
 
 ### 2. Definitions
 
-A word in bold is defined where it first appears, here, in the frame or in the parts before; no word they define is defined again. A rail, a receipt, settled and not settled, and the rail's four words are the frame's (the frame, §5).
+A word in bold is defined where it first appears, here, in the frame or in the parts before; no word they define is defined again.
 
 **Rails and units.**
 
+- **Rail**: a payment system outside MOR, used through a rail Module whose rule checks the rail's proof (rule 9).
 - **Rail Module**: a Module (the frame, §6) for one rail: its address and vault-source formats, its proof format and its verification rule. Its specification states the rail's kind, a **request rail** (0), on which the payee asks before it is paid (a pull rail), or a **push rail** (1), on which the payer pays with no request (Development, §3, field 11), and which of payee (0), purpose (1) and previous hop (2) its proof binds (Development, §3, field 13), the purpose being what the payment answers, its invoice; a verifier reads both there, never from the Module's code. A request rail's proof binds payee and purpose: a request rail Module whose field 13 lacks either is no specification. Its field 5 names the payment cMIP it implements (Development, §3, field 5).
 - **Payment cMIP**: the cMIP that fills the payment task (task 6): how rail Modules plug in, how a receipt carries a rail's proof, and how a verifier checks it. It is the one the rail Module of the rail paid names in its field 5 (rule 6).
 - **Unit**: what an amount is counted in, in its smallest indivisible part, named by the act id of its specification, the act of Development that publishes it (Development, §3, "A unit"). Two amounts are in one unit only where they name the same act id.
@@ -1356,7 +1357,7 @@ A word in bold is defined where it first appears, here, in the frame or in the p
 **The three payment acts.**
 
 - **Invoice**: a MOR act that says "pay this": an amount, to a payee. An invoice alone binds nobody.
-- The receipt (the frame, §5): the confirmation of a transaction, translated from the rail back into MOR: a rail Module's proof that money reached a pointer entry, with its amount. It may answer an invoice, or stand alone.
+- **Receipt**: the act that brings into MOR a payment that happened on a rail; the confirmation of a transaction, translated from the rail back into MOR: a rail Module's proof that money reached a pointer entry, with its amount. It may answer an invoice, or stand alone.
 - **Invoice end**: the act that closes one invoice: naming the receipt that settled it, or naming none, a close without a transaction.
 - **Closed**: a fact about the acts held: an invoice end closes its invoice (rule 14). It is no third answer: an invoice is settled or not settled (rule 15).
 
@@ -1373,7 +1374,7 @@ A word in bold is defined where it first appears, here, in the frame or in the p
 - **Settled**, **not settled**: of an invoice (rule 15).
 - **Not a Money act**: bytes claiming a type of this part that fall outside its formats (§3; the frame, §3).
 
-The rail's four words, valid, invalid, pending and unknown, are a rail Module's words about a proof (rule 9), kept apart from these (the frame, §5).
+The rail's four words, valid, invalid, pending and unknown, are a rail Module's words about a proof: its rule answers a proof in them, with that Module's fingerprint and the trusted party it rests on (rules 9 and 10), kept apart from these (the frame, §5).
 
 ### 3. The data each act carries
 
@@ -1609,7 +1610,7 @@ Agreements reads Identity for signers and their two keys, for what a rotation ke
 
 ### 2. Definitions
 
-A word in bold is defined where it first appears, here, in the frame or in the parts before; no word they define is defined again. An act, a signer, a fingerprint, an act id, a knot, a fork, a verifier, a client, an agreement's root, a mandate, `for`, a Text act, a task, a socket, a cMIP, a Module, an anchoring, an anchored act and the answers are the frame's (the frame, §3, §4, §5 and §6); a receipt, an amount and a unit are Money's (the frame, §5; Money, §2); the bake and the relay are Envelopes' (Envelopes, §2; the frame, §7).
+A word in bold is defined where it first appears, here, in the frame or in the parts before; no word they define is defined again. An act, a signer, a fingerprint, an act id, a knot, a fork, a verifier, a client, an agreement's root, a mandate, `for`, a Text act, a task, a socket, a cMIP, a Module, an anchoring, an anchored act and the answers are the frame's (the frame, §3, §4, §5 and §6); a receipt, an amount and a unit are Money's (Money, §2); the bake and the relay are Envelopes' (Envelopes, §2; the frame, §7).
 
 **The acts.**
 
@@ -2015,7 +2016,7 @@ A word in bold is defined where it first appears, here, in the frame or in the p
 - **Shown**: of a specification that carries `for`, naming the agreement (the frame, §2 and §4).
 - **Fork**: none of this part's: a specification carries no `objects` and belongs to no chain this part defines (§3). Two specifications naming one `prev` are a matter of the signer's sequence, which Identity checks (Identity, §2 and §4.6).
 
-"Valid, invalid, pending or unknown", as a verification rule's output or a task's answer, are not this part's answers. A rule's output is in the words the specification that names it gives it: for a rail Module's rule, the rail's four words, the Module's about the proof (the frame, §5; Money, rule 9); for a cMIP in a socket, the words the part whose socket it is takes from it (the frame, §6).
+"Valid, invalid, pending or unknown", as a verification rule's output or a task's answer, are not this part's answers. A rule's output is in the words the specification that names it gives it: for a rail Module's rule, the rail's four words, the Module's about the proof (Money, §2 and rule 9); for a cMIP in a socket, the words the part whose socket it is takes from it (the frame, §6).
 
 ### 3. The data each act carries
 
