@@ -27,7 +27,7 @@ Every decision of the author is in one file, [docs/decisions.md](docs/decisions.
 
 ## Where to start reading
 
-1. [docs/07-MOR-in-one-page-v13.md](docs/07-MOR-in-one-page-v13.md): MOR in one page, in plain words.
+1. [docs/07-MOR-in-one-page-v16.md](docs/07-MOR-in-one-page-v16.md): MOR in one page, in plain words.
 2. [docs/mir/MIR.md](docs/mir/MIR.md): the rulebook, in final draft. Start with the frame.
 3. [docs/decisions.md](docs/decisions.md): what was decided, when, and in which words.
 4. [docs/findings/](docs/findings/): why each rule is the way it is.
