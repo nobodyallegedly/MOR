@@ -1015,7 +1015,7 @@ The checks:
 - `gen_vectors_26` run into the repository and again into a scratch directory: every file it writes the same bytes (`cmp`), and the files are those committed. `gen_vectors` then leaves every other vector file unchanged (`git diff --exit-code` on `core/vectors` but `agreements-26/grammar.json`).
 - `python3 core/vectors/check.py`: "all 569 vectors agree (391 verdict vectors judged here)" (its `.pyc` files restored and removed after).
 - `cargo build -p mor-wasm --target wasm32-unknown-unknown --locked`: passes.
-- A scan of the lines this work adds: no personal name, no "/Users/", no server or onion address, no port, no key; the only 64-hex strings outside the files' ids are the MIR's plain sha256, and every id is a test stand-in from a fixed label.
+- A scan of the lines this work adds (1,910): no personal name, no "/Users/", no server or onion address, no port (the one match is a time, 16:59), no key; the only 64-hex strings that are not ids in the files are four plain sha256 of texts (the MIR at b1c8382, at e330f50e and at 4b21bc72, and draft 26), on lines the builder rewrites; every id is a test stand-in from a fixed label.
 
 ### Questions, one batch, those that change an answer first
 
