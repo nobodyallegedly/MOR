@@ -15,7 +15,7 @@ Not given: the current Identity chapter (`docs/mir/MIR.md` lines 336 to 945); th
 
 ## The ledger, by heading, each read whole
 
-*His two rules for Identity:* "Delegation's two homes; don't mess with identity" ("Something tells me… don't mess with identity"); "Ready to truly write" (the bare minimum). Where they pull apart, the session stops and names it.
+*His rule for the chapter:* "Ready to truly write" (the bare minimum). "Delegation's two homes; don't mess with identity" is read as he said on 17 December, 21:32: a choice made in that exchange, where one of two layers had to adapt and it was the one that is not Identity; it is not a standing rule over this rewrite. What an Identity rule decides changes only where a decision in the ledger changes it; where the bare minimum would change what a rule decides with no such decision, the session stops and names it.
 
 *The stint of 10 to 14 December, Identity's part:* "The chain signature leaves Identity; the vault stands"; "Why two keys; a client is published; what a thief signed and another relied on"; "Specs, included commentary, additional commentary"; "Disowning stays in Identity; relying moves to Agreements"; ""Disputed" joins the answers; succession retires from Identity; leaving for another protocol is a transfer"; "The transfer is an end, one way; the pointer while alive is a link"; "Six layers; the collective is gone from Identity"; "Three traps on the way out are stated as costs, not fixed by rules"; "His reading of the nineteen sentences; the MIR is to be dry specs" (its Identity sentences, and the three kinds of sentence); "The payer is a MOR identity tied to the payment" (the pointer the invoice names, read from Identity).
 
@@ -39,4 +39,4 @@ Not given: the current Identity chapter (`docs/mir/MIR.md` lines 336 to 945); th
 
 ## Guards
 
-No byte moves; no rule number reused; nothing of the frame said again; nothing of another chapter written into Identity; no word of his paraphrased into the MIR; no "clock", no "time", no "MICS", no "MIP", no "collective", no "grant key", no "keeper's record" as a rule; no line ends in a space; nothing forbidden (keys, addresses, names). Where the bare minimum would change what an Identity rule decides, the session does not change it: it stops and names it.
+No byte moves; no rule number reused; nothing of the frame said again; nothing of another chapter written into Identity; no word of his paraphrased into the MIR; no "clock", no "time", no "MICS", no "MIP", no "collective", no "grant key", no "keeper's record" as a rule; no line ends in a space; nothing forbidden (keys, addresses, names). Where the bare minimum would change what an Identity rule decides and no decision in the ledger does, the session does not change it: it stops and names it.
