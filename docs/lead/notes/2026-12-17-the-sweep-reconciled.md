@@ -86,7 +86,9 @@ The listers' 63 questions are answered by the decisions above wherever they bear
 - **Development's rule 9** and kind text keep saying that an anchoring Module names the anchoring cMIP it works under; where they name the task's chapter, it is Agreements.
 - **Guards**: no byte moves; task numbers unchanged; no answer changes; every citation of "Envelopes, task 11" or "Envelopes, §5" for the anchoring follows, by content, each listed. For the codemeister, listed: every vector or test that cites task 11 as Envelopes'.
 
-## An anchoring is made by a Statement; it is defined in Agreements (his, 17 December, 15:17): one pass, replacing the section above
+## NOT TO RUN. The lead's proposal only: an anchoring made by a Statement (17 December, 15:17; withdrawn as a pass at 18:59)
+
+*He, 18:59: "Wait… you talk like I have decided this today. No. I tried to understand what was already decided". Nothing below is decided. The section before this one, "The anchoring is driven by Agreements", stands as the pass. Where the proof of an anchoring is held remains open, as the MIR lists it.*
 
 *The ledger, same entry, its "Then (15:07–15:17)": "Good. Chat was needed… we have confirmed that anchoring is defined in the agreement layer, as an Agreement layer act is always needed". The lead's reading of what follows, to check. The section above, "The anchoring is driven by Agreements", is replaced by this one where the two differ; its lines on Envelopes, Money, Development and the guards stand.*
 
