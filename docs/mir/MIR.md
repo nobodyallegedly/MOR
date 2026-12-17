@@ -171,7 +171,7 @@ Position and summary are not checked act by act, and nor is their absence: an ev
 
 **`text`: the link to a Text act.** A **Text act** is an act of Text, type 0, whose payload carries one canonical text, which any client can show (Text). Every act of Envelopes, Money, Agreements and Development MUST have a way to find its **text**, a Text act: directly, by a field naming it by act id, or through an act it names whose own route reaches one. Acts of Identity, which are universal on the protocol, and acts of Text, which are text, need none; nor does an encryption key (Envelopes, type 4), an act of Identity's kind (Envelopes, rule 8). The field by which each act type reaches its text is that layer's part: Money's acts by `text`, or through the act they serve, answer or close; Agreements' Terms by `body`, its Statements through `terms`; Envelopes' and Development's acts by a field their parts add (Envelopes, §3; Development, §3, field 9). An act whose route reaches no text is **not valid**, by the rule its part gives the route; where the route runs through an act the verifier does not hold, the answer is **unchecked** (§5).
 
-**`refs`.** **Rule 6. References.** An act names other acts, or web resources, in `refs` (§7), meaning only "look at this": a reference is no entry of any chain, and no part reads what it means beyond that. A web reference MAY carry the hash of what was there when it was referenced, so that a reader can check it has not changed. An act that names a bake, or any other act, in `refs` is never a bake of its own: it pays nobody by itself.
+**`refs`.** **Rule 6. References.** An act names other acts, or web resources, in `refs` (§7), meaning only "look at this": a reference is no entry of any chain, and no part reads what it means beyond that. A web reference MAY carry the hash of what was there when it was referenced, so that a reader can check it has not changed.
 
 **A reference may name the act's signer.** A reference to an act MAY carry, beside the act id, the identity hash of the act's signer (§3, `ref`). A reader uses it only to know where to look: the signer's identity, its homes, its routes, then the act. It is never a validity rule: a reference that names no signer never makes an act invalid, and an act whose reference names a wrong signer stays valid; a wrong signer shows when the reference is followed, since the act fetched shows its own signer. The signer of a genesis is the identity it makes, whose hash is the genesis's own id.
 
@@ -1247,6 +1247,8 @@ Rule 14 is not written: it is the frame's rule 5 (the frame, §3).
 Rules 17, 18 and 19 are not written (the companion, 7.2).
 
 Rule 20 is not written: it is the frame's rule 6 (the frame, §4).
+
+An act that names a bake, or any other act, in `refs` is never a bake of its own; where a payment lands is Money's (Money, rule 2).
 
 #### 4.7 How acts reach people
 
