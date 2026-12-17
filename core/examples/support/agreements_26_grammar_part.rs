@@ -137,36 +137,36 @@ fn pc(name: &str, tests: &'static str, decides: Vec<&'static str>, reading: &[&s
 }
 
 impl PC {
-    fn extra(mut self, k: &'static str, v: J) -> PC {
+    pub(super) fn extra(mut self, k: &'static str, v: J) -> PC {
         self.answer_extra.push((k, v));
         self
     }
-    fn also_extra(mut self, i: usize, k: &'static str, v: J) -> PC {
+    pub(super) fn also_extra(mut self, i: usize, k: &'static str, v: J) -> PC {
         self.also_extra[i].push((k, v));
         self
     }
 }
 
-fn idl(sc: &Sc, h: &Hash) -> J {
+pub(super) fn idl(sc: &Sc, h: &Hash) -> J {
     json!({ "id": v::hx(h), "label": sc.label(h) })
 }
 
 /// Both sides of a dispute (5.12.10): who disowned, with the act and the
 /// rotation; who relied, with the act that rests on it.
-fn sides(sc: &Sc, disowner: &Tid, disowned: &Hash, rotation: &Hash, relied: &[(&Tid, Hash)]) -> J {
+pub(super) fn sides(sc: &Sc, disowner: &Tid, disowned: &Hash, rotation: &Hash, relied: &[(&Tid, Hash)]) -> J {
     json!({
         "disowned": { "who": idl(sc, &disowner.id), "act": idl(sc, disowned), "rotation": idl(sc, rotation) },
         "relied": relied.iter().map(|(t, a)| json!({ "who": idl(sc, &t.id), "act": idl(sc, a) })).collect::<Vec<_>>(),
     })
 }
 
-fn cmip(name: &str) -> J {
+pub(super) fn cmip(name: &str) -> J {
     json!({ "cmip": v::hx(&stub(name)), "stub": name })
 }
 
 /// A rotation of `who`'s identity chain, a stand-in: what it leaves out and
 /// what it disowns (Identity, rules 33 and 34).
-fn rotation(s: &mut Sc, label: &str, who: &Tid, leaves_out: &[Hash], disowns: &[Hash]) -> Hash {
+pub(super) fn rotation(s: &mut Sc, label: &str, who: &Tid, leaves_out: &[Hash], disowns: &[Hash]) -> Hash {
     let id = g(&format!("{label} (stand-in)"));
     s.names.insert(id, format!("{label} (a rotation, stand-in)"));
     let row = json!({
@@ -181,7 +181,7 @@ fn rotation(s: &mut Sc, label: &str, who: &Tid, leaves_out: &[Hash], disowns: &[
 }
 
 /// An act of Money, a stand-in entry (never Money's bytes).
-fn money(s: &mut Sc, label: &str, type_: &str, signer: &Tid, fields: J, money_answers: &str) -> Hash {
+pub(super) fn money(s: &mut Sc, label: &str, type_: &str, signer: &Tid, fields: J, money_answers: &str) -> Hash {
     let id = g(&format!("money/{label}"));
     s.names.insert(id, format!("{label} (an act of Money, stand-in)"));
     s.money.push(json!({
@@ -192,21 +192,21 @@ fn money(s: &mut Sc, label: &str, type_: &str, signer: &Tid, fields: J, money_an
     id
 }
 
-fn anchorings(s: &mut Sc, anchoring: &Hash, rows: &[(Hash, u64)]) {
+pub(super) fn anchorings(s: &mut Sc, anchoring: &Hash, rows: &[(Hash, u64)]) {
     let rows: Vec<J> = rows.iter().map(|(h, t)| json!({ "act": v::hx(h), "label": s.label(h), "point": t })).collect();
     s.anchorings.push(json!({ "anchoring": v::hx(anchoring), "label": "anchoring T (test)", "stand_in": "an act's anchoring, labelled a stand-in: the point by which the Module named under the anchoring task places each act", "anchorings": rows }));
 }
 
-fn ab() -> (Tid, Tid) {
+pub(super) fn ab() -> (Tid, Tid) {
     (tid("A"), tid("B"))
 }
 
 /// A note: a Statement of the K7 stub's kind, made within `x`.
-fn note(x: &Hash, content: &str) -> P {
+pub(super) fn note(x: &Hash, content: &str) -> P {
     P::new().set(sk::TERMS, b(x)).set(sk::KIND, stub_socket(stub::K7, Value::Null)).set(sk::CONTENT, txt(content))
 }
 
-fn dissolve(s: &mut Sc, label: &str, who: &Tid, x: &Hash) -> Hash {
+pub(super) fn dissolve(s: &mut Sc, label: &str, who: &Tid, x: &Hash) -> Hash {
     s.st(label, who, P::new().set(sk::TERMS, b(x)).set(sk::KIND, stub_socket(stub::K7D, Value::Null)))
 }
 

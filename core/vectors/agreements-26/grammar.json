@@ -1,5 +1,5 @@
 {
-  "about": "The grammar verifier's answers under Agreements draft 26, in the bytes of encoding 3 (both at commit 6c4d9125, draft 26 as the scribe's session P20 left it), each case built from complete acts signed by test identities. Each case lists the acts held (label, id, complete bytes in hex, payload), acts named and not held, the stand-in tables of the layers beside (each keeper's fetch answer: holds, does not hold, cannot be reached; an anchoring's points; Money; an envelope's chain; other stand-ins, each labelled), the reader, the question, what each stub cMIP was asked and answered, and the expected answer: its word, the grammar rule named, its qualifier, the keepers it rests on and those that do not hold the act, who it names, the cMIP named, and the reason. `also` gives further answers. `form_pass` gives the case's marks on the impact sheet on the form pass (story and answer: kept, rewritten; or new) and where the answer differs from the sheet's prediction. Every answer is read from draft 26, quoted in `decides` (each sentence found word for word in draft 26 at 6c4d9125; the sentences of the cases that moved with `for`, in the MIR at 4b21bc72, `spec.agreements_part`; the sentences of the cases written for what the part answers (`form_pass.written_on`), and of lines 66 and 67's move (`moved`), in the MIR at e330f50e, docs/mir/MIR.md, plain sha256 657a564762e55be2cf2db22d10857fbc3ebbdba725d07899f93312fb6e4b7bf9, each naming that commit) and named in `reading`, never from code: no grammar verifier of draft 26 exists yet. TEST DATA: every identity, keeper, anchoring, key, cMIP and stand-in is derived from a fixed label.",
+  "about": "The grammar verifier's answers under Agreements draft 26, in the bytes of encoding 3 (both at commit 6c4d9125, draft 26 as the scribe's session P20 left it), each case built from complete acts signed by test identities. Each case lists the acts held (label, id, complete bytes in hex, payload), acts named and not held, the stand-in tables of the layers beside (each keeper's fetch answer: holds, does not hold, cannot be reached; an anchoring's points; Money; an envelope's chain; other stand-ins, each labelled), the reader, the question, what each stub cMIP was asked and answered, and the expected answer: its word, the grammar rule named, its qualifier, the keepers it rests on and those that do not hold the act, who it names, the cMIP named, and the reason. `also` gives further answers. `form_pass` gives the case's marks on the impact sheet on the form pass (story and answer: kept, rewritten; or new) and where the answer differs from the sheet's prediction. Every answer is read from draft 26, quoted in `decides` (each sentence found word for word in draft 26 at 6c4d9125; the sentences of the cases that moved with `for`, in the MIR at 4b21bc72, `spec.agreements_part`; the sentences of the cases written for what the part answers (`form_pass.written_on`), and of lines 66 and 67's move (`moved`), in the MIR at e330f50e, docs/mir/MIR.md, plain sha256 657a564762e55be2cf2db22d10857fbc3ebbdba725d07899f93312fb6e4b7bf9, each naming that commit; the sentences of the cases written for what the text gained (`form_pass.written_on`) and of the live cases moved on it (`moved`, old and new), in the MIR at b1c8382, plain sha256 b58543924ad8c4eac84c258cbcb2c63a4d24ee3b77c60e603dd23b8e48411b99, each naming that commit) and named in `reading`, never from code: no grammar verifier of draft 26 exists yet. TEST DATA: every identity, keeper, anchoring, key, cMIP and stand-in is derived from a fixed label.",
   "asks": [
     {
       "about": "args: [Terms act]. Whether those Terms are complete (5.4.1): `valid` (naming the K2 cMIP, or the default, \"by default\"), `not shown` with the reason, `unchecked`; `invalid` where the act is",
@@ -12385,14 +12385,14 @@
         ],
         "keepers_rested_on": [],
         "qualifier": "as shown",
-        "reason": "not at the where, by default (every keeper named): K does not hold B's note, so it is no act of the agreement",
+        "reason": "B's note is at none of the keepers named (K, the one keeper named, answers and does not hold it): an absence, never a no: not shown at the where, naming the keeper asked, K; it is no act of the agreement",
         "rule": "5.8.3",
         "who": null,
-        "word": "not valid"
+        "word": "not shown"
       },
       "decides": [
-        "draft 26, 5.8.2: \"Where the Terms name keepers, an act counts for the agreement where it is at the where they state, at as many of them as 5.8.3 asks. An act that is not there is no act of the agreement: it counts for no answer, and makes no fork (5.5.5, 5.7.2).\"",
-        "draft 26, 5.8.3: \"Whether an act is at enough of them is answered **valid** or **not valid**, naming that cMIP or the default (§3.6); where it is not valid, the act is no act of the agreement (5.8.2), and the verifier names the keepers that do not hold it.\""
+        "the MIR at b1c8382, Agreements, 5.8.3: \"**One keeper or several.** An act that is at none of the keepers named, one or several, is an absence, never a no: it is **not shown** at the where, naming the keepers asked; **not valid** is for an act at some of several keepers and not at as many as the socket asks.\"",
+        "the MIR at b1c8382, Agreements, 5.8.2: \"Where the Terms name keepers, an act counts for the agreement where it is at the where they state, at as many of them as 5.8.3 asks. An act that is not there is no act of the agreement: it counts for no answer, and makes no fork (5.5.5, 5.7.2).\""
       ],
       "form_pass": {
         "answer": "new",
@@ -12438,6 +12438,18 @@
         "stand_ins": []
       },
       "limits": null,
+      "moved": {
+        "by": "the MOR lead's note of 14 December, piece 3, to check (docs/lead/notes/2026-12-14-for-the-codemeister-after-the-merge.md): \"the one-keeper case, to not shown under 5.8.3\"",
+        "decides_before": [
+          "draft 26, 5.8.2: \"Where the Terms name keepers, an act counts for the agreement where it is at the where they state, at as many of them as 5.8.3 asks. An act that is not there is no act of the agreement: it counts for no answer, and makes no fork (5.5.5, 5.7.2).\"",
+          "draft 26, 5.8.3: \"Whether an act is at enough of them is answered **valid** or **not valid**, naming that cMIP or the default (§3.6); where it is not valid, the act is no act of the agreement (5.8.2), and the verifier names the keepers that do not hold it.\""
+        ],
+        "new": "not shown, 5.8.3, as shown",
+        "old": "not valid, 5.8.3, as shown",
+        "on": "the MIR at b1c8382 (docs/mir/MIR.md, plain sha256 b58543924ad8c4eac84c258cbcb2c63a4d24ee3b77c60e603dd23b8e48411b99): the vectors for what the text gained",
+        "reason_before": "not at the where, by default (every keeper named): K does not hold B's note, so it is no act of the agreement",
+        "why": "the MIR at b1c8382, 5.8.3, \"One keeper or several\": an act at none of the keepers named, one or several, is not shown at the where, naming the keepers asked; not valid is for an act at some of several keepers"
+      },
       "name": "5.8.2: an act not at the where: keeper K, the one keeper named, does not hold B's note: not valid, by default; it is no act of the agreement",
       "not_held": [],
       "part": "form pass",
@@ -18144,7 +18156,7 @@
         "keepers_not_holding": [],
         "keepers_rested_on": [],
         "layer": "Agreements",
-        "qualifier": "none",
+        "qualifier": "as shown",
         "reason": "A's note, made within X, is answered not valid by Identity because A's rotation disowns it, and B's note rests on it (it names it in `relies_on`): disputed. Who disowned: A, with A's note and the rotation; who relied: B, with B's note",
         "rule": "5.12.10",
         "sides": {
@@ -18179,12 +18191,12 @@
         "word": "disputed"
       },
       "decides": [
-        "the MIR at e330f50e, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or was made within or for an agreement of that act's branch), is **disputed**.\"",
-        "the MIR at e330f50e, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
-        "the MIR at e330f50e, Agreements, 5.12.10: \"Identity's answer, not valid, stands beside it, each answer marked as its layer's (the frame, §3).\"",
-        "the MIR at e330f50e, Identity, rule 34: \"**Rule 34. Acts left out or disowned are not valid.** If it lies outside the kept ancestry, or within it but disowned, it is **not valid**, every answer about it naming this rule and the rotation.\"",
-        "the MIR at e330f50e, the frame, §5: \"**Disputed**: of an act in an agreement that its maker disowned and another party relied on, and of what rests on it; and of whether an agreement is dissolved, where its ending condition is met and an open obligation under it is disputed. Every such answer names who disowned and who relied: Agreements, rules 5.12.10 and 5.5.3 (to check).\"",
-        "the MIR at e330f50e, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5 and 5.12.6 say.\""
+        "the MIR at b1c8382, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or, a receipt, in `paid` (Money, §3), or was made within or for an agreement of that act's branch), is **disputed**, **as shown**: the answer rests on the acts held, the rotation and the act relied on.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"Identity's answer, not valid, stands beside it, each answer marked as its layer's (the frame, §2).\"",
+        "the MIR at b1c8382, Identity, rule 34, \"Acts left out or disowned are not valid\": \"If it lies outside the kept ancestry, or within it but disowned, it is **not valid**, every answer about it naming this rule and the rotation.\"",
+        "the MIR at b1c8382, the frame, \"The answers\": \"**Disputed**: of an act in an agreement that its maker disowned and another party relied on, and of what rests on it; and of whether an agreement is dissolved, where its ending condition is met and an open obligation under it is disputed. Every such answer names who disowned and who relied: Agreements, rules 5.12.10 and 5.5.3.\"",
+        "the MIR at b1c8382, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5, 5.12.6 and 5.12.10 say.\""
       ],
       "form_pass": {
         "answer": "new",
@@ -18232,6 +18244,22 @@
         ]
       },
       "limits": null,
+      "moved": {
+        "by": "the MOR lead's note of 14 December, piece 3, to check (docs/lead/notes/2026-12-14-for-the-codemeister-after-the-merge.md): \"“disputed” qualified as shown\"",
+        "decides_before": [
+          "the MIR at e330f50e, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or was made within or for an agreement of that act's branch), is **disputed**.\"",
+          "the MIR at e330f50e, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
+          "the MIR at e330f50e, Agreements, 5.12.10: \"Identity's answer, not valid, stands beside it, each answer marked as its layer's (the frame, §3).\"",
+          "the MIR at e330f50e, Identity, rule 34: \"**Rule 34. Acts left out or disowned are not valid.** If it lies outside the kept ancestry, or within it but disowned, it is **not valid**, every answer about it naming this rule and the rotation.\"",
+          "the MIR at e330f50e, the frame, §5: \"**Disputed**: of an act in an agreement that its maker disowned and another party relied on, and of what rests on it; and of whether an agreement is dissolved, where its ending condition is met and an open obligation under it is disputed. Every such answer names who disowned and who relied: Agreements, rules 5.12.10 and 5.5.3 (to check).\"",
+          "the MIR at e330f50e, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5 and 5.12.6 say.\""
+        ],
+        "new": "disputed, 5.12.10, as shown",
+        "old": "disputed, 5.12.10, none",
+        "on": "the MIR at b1c8382 (docs/mir/MIR.md, plain sha256 b58543924ad8c4eac84c258cbcb2c63a4d24ee3b77c60e603dd23b8e48411b99): the vectors for what the text gained",
+        "reading_before": "the qualifier: the part gives the qualifiers only where 5.5.3, 5.8.5 and 5.12.6 say (§2), and 5.12.10 names none for **disputed**; written `none`, the codemeister's session's reading (a question in the build log)",
+        "why": "the MIR at b1c8382, 5.12.10: the act disowned and relied on \"is **disputed**, **as shown**: the answer rests on the acts held, the rotation and the act relied on\"; §2 gives the qualifiers \"where 5.5.3, 5.8.5, 5.12.6 and 5.12.10 say\""
+      },
       "name": "5.12.10: A's note within X, which A's rotation disowns, and on which B's note rests (it names it in `relies_on`): disputed, both sides named; Identity's not valid beside it",
       "not_held": [],
       "part": "the part",
@@ -18251,8 +18279,7 @@
       "reading": [
         "the MOR lead's A2, item 2, 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md): \"**Both names, always.** Every disputed answer names who disowned, with the rotation, and who relied, with the act; the text never says \"disputed by\".\"",
         "the MOR lead's answer 3 of A1's ten, 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md): \"**Identity's not valid beside Agreements' disputed:** both, each marked as its layer's.\"",
-        "the rotation is a stand-in table (layers.stand_ins, `identity: rotation`): only what it leaves out or disowns is given, labelled so; the identity chain is not held here, and Identity's answer is taken from that table (test data)",
-        "the qualifier: the part gives the qualifiers only where 5.5.3, 5.8.5 and 5.12.6 say (§2), and 5.12.10 names none for **disputed**; written `none`, the codemeister's session's reading (a question in the build log)"
+        "the rotation is a stand-in table (layers.stand_ins, `identity: rotation`): only what it leaves out or disowns is given, labelled so; the identity chain is not held here, and Identity's answer is taken from that table (test data)"
       ],
       "sheet_line": null,
       "status": "new",
@@ -18304,7 +18331,7 @@
         "keepers_not_holding": [],
         "keepers_rested_on": [],
         "layer": "Agreements",
-        "qualifier": "none",
+        "qualifier": "as shown",
         "reason": "B's note rests on A's note, which is disputed: what rests on a disputed act is disputed with it. Who disowned: A, with A's note and the rotation; who relied: B, with B's note",
         "rule": "5.12.10",
         "sides": {
@@ -18339,9 +18366,10 @@
         "word": "disputed"
       },
       "decides": [
-        "the MIR at e330f50e, Agreements, 5.12.10: \"What rests on a disputed act is disputed with it.\"",
-        "the MIR at e330f50e, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
-        "the MIR at e330f50e, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5 and 5.12.6 say.\""
+        "the MIR at b1c8382, Agreements, 5.12.10: \"What rests on a disputed act is disputed with it.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or, a receipt, in `paid` (Money, §3), or was made within or for an agreement of that act's branch), is **disputed**, **as shown**: the answer rests on the acts held, the rotation and the act relied on.\"",
+        "the MIR at b1c8382, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5, 5.12.6 and 5.12.10 say.\""
       ],
       "form_pass": {
         "answer": "new",
@@ -18389,6 +18417,19 @@
         ]
       },
       "limits": null,
+      "moved": {
+        "by": "the MOR lead's note of 14 December, piece 3, to check (docs/lead/notes/2026-12-14-for-the-codemeister-after-the-merge.md): \"“disputed” qualified as shown\"",
+        "decides_before": [
+          "the MIR at e330f50e, Agreements, 5.12.10: \"What rests on a disputed act is disputed with it.\"",
+          "the MIR at e330f50e, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
+          "the MIR at e330f50e, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5 and 5.12.6 say.\""
+        ],
+        "new": "disputed, 5.12.10, as shown",
+        "old": "disputed, 5.12.10, none",
+        "on": "the MIR at b1c8382 (docs/mir/MIR.md, plain sha256 b58543924ad8c4eac84c258cbcb2c63a4d24ee3b77c60e603dd23b8e48411b99): the vectors for what the text gained",
+        "reading_before": "the qualifier: the part gives the qualifiers only where 5.5.3, 5.8.5 and 5.12.6 say (§2), and 5.12.10 names none for **disputed**; written `none`, the codemeister's session's reading (a question in the build log)",
+        "why": "the MIR at b1c8382, 5.12.10: the act disowned and relied on \"is **disputed**, **as shown**: the answer rests on the acts held, the rotation and the act relied on\"; §2 gives the qualifiers \"where 5.5.3, 5.8.5, 5.12.6 and 5.12.10 say\""
+      },
       "name": "5.12.10: B's note, which rests on A's note that A's rotation disowns: disputed with it, both sides named",
       "not_held": [],
       "part": "the part",
@@ -18407,8 +18448,7 @@
       },
       "reading": [
         "the MOR lead's A2, item 2, 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md): \"**Both names, always.** Every disputed answer names who disowned, with the rotation, and who relied, with the act; the text never says \"disputed by\".\"",
-        "the rotation is a stand-in table (layers.stand_ins, `identity: rotation`): only what it leaves out or disowns is given, labelled so; the identity chain is not held here, and Identity's answer is taken from that table (test data)",
-        "the qualifier: the part gives the qualifiers only where 5.5.3, 5.8.5 and 5.12.6 say (§2), and 5.12.10 names none for **disputed**; written `none`, the codemeister's session's reading (a question in the build log)"
+        "the rotation is a stand-in table (layers.stand_ins, `identity: rotation`): only what it leaves out or disowns is given, labelled so; the identity chain is not held here, and Identity's answer is taken from that table (test data)"
       ],
       "sheet_line": null,
       "status": "new",
@@ -18471,7 +18511,7 @@
         "keepers_not_holding": [],
         "keepers_rested_on": [],
         "layer": "Agreements",
-        "qualifier": "none",
+        "qualifier": "as shown",
         "reason": "A's note, made within X, is answered not valid by Identity because A's rotation leaves out it, and B's note rests on it (it names it in `relies_on`): disputed. Who disowned: A, with A's note and the rotation; who relied: B, with B's note",
         "rule": "5.12.10",
         "sides": {
@@ -18506,12 +18546,12 @@
         "word": "disputed"
       },
       "decides": [
-        "the MIR at e330f50e, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or was made within or for an agreement of that act's branch), is **disputed**.\"",
-        "the MIR at e330f50e, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
-        "the MIR at e330f50e, Agreements, 5.12.10: \"Identity's answer, not valid, stands beside it, each answer marked as its layer's (the frame, §3).\"",
-        "the MIR at e330f50e, Identity, rule 34: \"**Rule 34. Acts left out or disowned are not valid.** If it lies outside the kept ancestry, or within it but disowned, it is **not valid**, every answer about it naming this rule and the rotation.\"",
-        "the MIR at e330f50e, the frame, §5: \"**Disputed**: of an act in an agreement that its maker disowned and another party relied on, and of what rests on it; and of whether an agreement is dissolved, where its ending condition is met and an open obligation under it is disputed. Every such answer names who disowned and who relied: Agreements, rules 5.12.10 and 5.5.3 (to check).\"",
-        "the MIR at e330f50e, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5 and 5.12.6 say.\""
+        "the MIR at b1c8382, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or, a receipt, in `paid` (Money, §3), or was made within or for an agreement of that act's branch), is **disputed**, **as shown**: the answer rests on the acts held, the rotation and the act relied on.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"Identity's answer, not valid, stands beside it, each answer marked as its layer's (the frame, §2).\"",
+        "the MIR at b1c8382, Identity, rule 34, \"Acts left out or disowned are not valid\": \"If it lies outside the kept ancestry, or within it but disowned, it is **not valid**, every answer about it naming this rule and the rotation.\"",
+        "the MIR at b1c8382, the frame, \"The answers\": \"**Disputed**: of an act in an agreement that its maker disowned and another party relied on, and of what rests on it; and of whether an agreement is dissolved, where its ending condition is met and an open obligation under it is disputed. Every such answer names who disowned and who relied: Agreements, rules 5.12.10 and 5.5.3.\"",
+        "the MIR at b1c8382, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5, 5.12.6 and 5.12.10 say.\""
       ],
       "form_pass": {
         "answer": "new",
@@ -18559,6 +18599,22 @@
         ]
       },
       "limits": null,
+      "moved": {
+        "by": "the MOR lead's note of 14 December, piece 3, to check (docs/lead/notes/2026-12-14-for-the-codemeister-after-the-merge.md): \"“disputed” qualified as shown\"",
+        "decides_before": [
+          "the MIR at e330f50e, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or was made within or for an agreement of that act's branch), is **disputed**.\"",
+          "the MIR at e330f50e, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
+          "the MIR at e330f50e, Agreements, 5.12.10: \"Identity's answer, not valid, stands beside it, each answer marked as its layer's (the frame, §3).\"",
+          "the MIR at e330f50e, Identity, rule 34: \"**Rule 34. Acts left out or disowned are not valid.** If it lies outside the kept ancestry, or within it but disowned, it is **not valid**, every answer about it naming this rule and the rotation.\"",
+          "the MIR at e330f50e, the frame, §5: \"**Disputed**: of an act in an agreement that its maker disowned and another party relied on, and of what rests on it; and of whether an agreement is dissolved, where its ending condition is met and an open obligation under it is disputed. Every such answer names who disowned and who relied: Agreements, rules 5.12.10 and 5.5.3 (to check).\"",
+          "the MIR at e330f50e, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5 and 5.12.6 say.\""
+        ],
+        "new": "disputed, 5.12.10, as shown",
+        "old": "disputed, 5.12.10, none",
+        "on": "the MIR at b1c8382 (docs/mir/MIR.md, plain sha256 b58543924ad8c4eac84c258cbcb2c63a4d24ee3b77c60e603dd23b8e48411b99): the vectors for what the text gained",
+        "reading_before": "the qualifier: the part gives the qualifiers only where 5.5.3, 5.8.5 and 5.12.6 say (§2), and 5.12.10 names none for **disputed**; written `none`, the codemeister's session's reading (a question in the build log)",
+        "why": "the MIR at b1c8382, 5.12.10: the act disowned and relied on \"is **disputed**, **as shown**: the answer rests on the acts held, the rotation and the act relied on\"; §2 gives the qualifiers \"where 5.5.3, 5.8.5, 5.12.6 and 5.12.10 say\""
+      },
       "name": "5.12.10: A's note within X, which A's rotation leaves out, and on which B's note rests (it names it in `relies_on`): disputed, both sides named; Identity's not valid beside it",
       "not_held": [],
       "part": "the part",
@@ -18578,8 +18634,7 @@
       "reading": [
         "the MOR lead's A2, item 2, 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md): \"**Both names, always.** Every disputed answer names who disowned, with the rotation, and who relied, with the act; the text never says \"disputed by\".\"",
         "the MOR lead's answer 3 of A1's ten, 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md): \"**Identity's not valid beside Agreements' disputed:** both, each marked as its layer's.\"",
-        "the rotation is a stand-in table (layers.stand_ins, `identity: rotation`): only what it leaves out or disowns is given, labelled so; the identity chain is not held here, and Identity's answer is taken from that table (test data)",
-        "the qualifier: the part gives the qualifiers only where 5.5.3, 5.8.5 and 5.12.6 say (§2), and 5.12.10 names none for **disputed**; written `none`, the codemeister's session's reading (a question in the build log)"
+        "the rotation is a stand-in table (layers.stand_ins, `identity: rotation`): only what it leaves out or disowns is given, labelled so; the identity chain is not held here, and Identity's answer is taken from that table (test data)"
       ],
       "sheet_line": null,
       "status": "new",
@@ -18862,7 +18917,7 @@
         "keepers_not_holding": [],
         "keepers_rested_on": [],
         "layer": "Agreements",
-        "qualifier": "none",
+        "qualifier": "as shown",
         "reason": "the payment for B's obligation, R, landed on P, a pointer its payee A disowned (A's rotation): the obligation is disputed, neither met nor not met, whatever the body's cMIP answers of R. Who disowned: A, with P and the rotation; who relied: B, with R",
         "rule": "5.12.10",
         "sides": {
@@ -18897,11 +18952,12 @@
         "word": "disputed"
       },
       "decides": [
-        "the MIR at e330f50e, Agreements, 5.12.10: \"An obligation whose payment landed on a pointer its payee disowned is disputed: neither met nor not met.\"",
-        "the MIR at e330f50e, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or was made within or for an agreement of that act's branch), is **disputed**.\"",
-        "the MIR at e330f50e, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
-        "the MIR at e330f50e, Money, rule 5: \"Whether an obligation the payment was made for is met, not met or disputed is Agreements' answer (Agreements, rules 5.5.3 and 5.12.10), **shown**, naming the agreement (rule 4).\"",
-        "the MIR at e330f50e, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5 and 5.12.6 say.\""
+        "the MIR at b1c8382, Agreements, 5.12.10: \"An obligation whose payment landed on a pointer its payee disowned is disputed: neither met nor not met.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or, a receipt, in `paid` (Money, §3), or was made within or for an agreement of that act's branch), is **disputed**, **as shown**: the answer rests on the acts held, the rotation and the act relied on.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
+        "the MIR at b1c8382, Money, rule 5, \"The payee accepts its rails\": \"Whether an obligation the payment was made for is met, not met or disputed is Agreements' answer (Agreements, rules 5.5.3 and 5.12.10), **shown**, naming the agreement (rule 4).\"",
+        "the MIR at b1c8382, the frame, \"The answers\": \"**As shown**: as far as the acts this verifier holds show, naming what the answer rests on\"",
+        "the MIR at b1c8382, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5, 5.12.6 and 5.12.10 say.\""
       ],
       "form_pass": {
         "answer": "new",
@@ -18984,6 +19040,21 @@
         ]
       },
       "limits": null,
+      "moved": {
+        "by": "the MOR lead's note of 14 December, piece 3, to check (docs/lead/notes/2026-12-14-for-the-codemeister-after-the-merge.md): \"“disputed” qualified as shown\"",
+        "decides_before": [
+          "the MIR at e330f50e, Agreements, 5.12.10: \"An obligation whose payment landed on a pointer its payee disowned is disputed: neither met nor not met.\"",
+          "the MIR at e330f50e, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or was made within or for an agreement of that act's branch), is **disputed**.\"",
+          "the MIR at e330f50e, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
+          "the MIR at e330f50e, Money, rule 5: \"Whether an obligation the payment was made for is met, not met or disputed is Agreements' answer (Agreements, rules 5.5.3 and 5.12.10), **shown**, naming the agreement (rule 4).\"",
+          "the MIR at e330f50e, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5 and 5.12.6 say.\""
+        ],
+        "new": "disputed, 5.12.10, as shown",
+        "old": "disputed, 5.12.10, none",
+        "on": "the MIR at b1c8382 (docs/mir/MIR.md, plain sha256 b58543924ad8c4eac84c258cbcb2c63a4d24ee3b77c60e603dd23b8e48411b99): the vectors for what the text gained",
+        "reading_before": "the qualifier: the part gives the qualifiers only where 5.5.3, 5.8.5 and 5.12.6 say (§2), and 5.12.10 names none for **disputed**; written `none`, the codemeister's session's reading (a question in the build log)",
+        "why": "the MIR at b1c8382, 5.12.10: the act disowned and relied on \"is **disputed**, **as shown**: the answer rests on the acts held, the rotation and the act relied on\"; §2 gives the qualifiers \"where 5.5.3, 5.8.5, 5.12.6 and 5.12.10 say\""
+      },
       "name": "5.12.10: B's payment toward X's obligation landed on A's payee pointer P, which A's rotation disowns: the obligation is disputed, neither met nor not met, both sides named",
       "not_held": [],
       "part": "the part",
@@ -19008,8 +19079,7 @@
         "the MOR lead's A2, item 2, 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md): \"**Both names, always.** Every disputed answer names who disowned, with the rotation, and who relied, with the act; the text never says \"disputed by\".\"",
         "the rotation is a stand-in table (layers.stand_ins, `identity: rotation`): only what it leaves out or disowns is given, labelled so; the identity chain is not held here, and Identity's answer is taken from that table (test data)",
         "Money's payee pointer and receipt are stand-in table entries (layers.money), never Money's bytes: their signer, their fields as Money's part names them, and Money's own answer, labelled so (test data)",
-        "the stubs of tasks 18, 22 and 23 are stand-ins, for tests only (grammar.json, `stubs`)",
-        "the qualifier: the part gives the qualifiers only where 5.5.3, 5.8.5 and 5.12.6 say (§2), and 5.12.10 names none for **disputed**; written `none`, the codemeister's session's reading (a question in the build log)"
+        "the stubs of tasks 18, 22 and 23 are stand-ins, for tests only (grammar.json, `stubs`)"
       ],
       "sheet_line": null,
       "status": "new",
@@ -19073,8 +19143,8 @@
         "keepers_not_holding": [],
         "keepers_rested_on": [],
         "layer": "Agreements",
-        "qualifier": "none",
-        "reason": "P, a payee pointer B's receipt paid for X, is answered not valid by Identity because A's rotation disowns it, and B's note rests on it (it names it in `relies_on`): disputed. Who disowned: A, with P and the rotation; who relied: B, with B's note",
+        "qualifier": "as shown",
+        "reason": "P, a payee pointer B's receipt R paid for X, is answered not valid by Identity because A's rotation disowns it, and B's note rests on it (it names it in `relies_on`), and so does R (a receipt, it names P in `paid`): disputed. Who disowned: A, with P and the rotation; who relied: B, with B's note, and B, with R",
         "rule": "5.12.10",
         "sides": {
           "disowned": {
@@ -19101,6 +19171,16 @@
                 "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
                 "label": "identity B (test)"
               }
+            },
+            {
+              "act": {
+                "id": "59ad231e0a7c24e1268c86dd8acf4e217803b089144c7f80bcf4c771942fb62d",
+                "label": "5.12.10/pointer/B's receipt R, paying P (an act of Money, stand-in)"
+              },
+              "who": {
+                "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+                "label": "identity B (test)"
+              }
             }
           ]
         },
@@ -19108,11 +19188,11 @@
         "word": "disputed"
       },
       "decides": [
-        "the MIR at e330f50e, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or was made within or for an agreement of that act's branch), is **disputed**.\"",
-        "the MIR at e330f50e, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
-        "the MIR at e330f50e, Agreements, 5.12.10: \"Identity's answer, not valid, stands beside it, each answer marked as its layer's (the frame, §3).\"",
-        "the MIR at e330f50e, Identity, rule 34: \"**Rule 34. Acts left out or disowned are not valid.** If it lies outside the kept ancestry, or within it but disowned, it is **not valid**, every answer about it naming this rule and the rotation.\"",
-        "the MIR at e330f50e, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5 and 5.12.6 say.\""
+        "the MIR at b1c8382, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or, a receipt, in `paid` (Money, §3), or was made within or for an agreement of that act's branch), is **disputed**, **as shown**: the answer rests on the acts held, the rotation and the act relied on.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"Identity's answer, not valid, stands beside it, each answer marked as its layer's (the frame, §2).\"",
+        "the MIR at b1c8382, Identity, rule 34, \"Acts left out or disowned are not valid\": \"If it lies outside the kept ancestry, or within it but disowned, it is **not valid**, every answer about it naming this rule and the rotation.\"",
+        "the MIR at b1c8382, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5, 5.12.6 and 5.12.10 say.\""
       ],
       "form_pass": {
         "answer": "new",
@@ -19195,6 +19275,39 @@
         ]
       },
       "limits": null,
+      "moved": {
+        "also_moved": {
+          "by": "the MOR lead's note of 14 December, piece 3, to check (docs/lead/notes/2026-12-14-for-the-codemeister-after-the-merge.md): \"a receipt resting on the pointer it paid (5.12.10's reading of `paid`)\"",
+          "reason_before": "P, a payee pointer B's receipt paid for X, is answered not valid by Identity because A's rotation disowns it, and B's note rests on it (it names it in `relies_on`): disputed. Who disowned: A, with P and the rotation; who relied: B, with B's note",
+          "relied_before": [
+            {
+              "act": {
+                "id": "06663db31a0946d0c7235dac2e996784ffe3b8fe769421914c6b4546982907eb",
+                "label": "5.12.10/pointer/B's note naming R in settlement, relying on P"
+              },
+              "who": {
+                "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+                "label": "identity B (test)"
+              }
+            }
+          ],
+          "what": "the side who relied: B's receipt R, held, names P in `paid`, and rests on P; it is named beside B's note",
+          "why": "the MIR at b1c8382, 5.12.10: \"(as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or, a receipt, in `paid` (Money, §3), ...)\"; \"who relied, the signer of the act that rests on it, with that act\""
+        },
+        "by": "the MOR lead's note of 14 December, piece 3, to check (docs/lead/notes/2026-12-14-for-the-codemeister-after-the-merge.md): \"“disputed” qualified as shown\"",
+        "decides_before": [
+          "the MIR at e330f50e, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or was made within or for an agreement of that act's branch), is **disputed**.\"",
+          "the MIR at e330f50e, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
+          "the MIR at e330f50e, Agreements, 5.12.10: \"Identity's answer, not valid, stands beside it, each answer marked as its layer's (the frame, §3).\"",
+          "the MIR at e330f50e, Identity, rule 34: \"**Rule 34. Acts left out or disowned are not valid.** If it lies outside the kept ancestry, or within it but disowned, it is **not valid**, every answer about it naming this rule and the rotation.\"",
+          "the MIR at e330f50e, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5 and 5.12.6 say.\""
+        ],
+        "new": "disputed, 5.12.10, as shown",
+        "old": "disputed, 5.12.10, none",
+        "on": "the MIR at b1c8382 (docs/mir/MIR.md, plain sha256 b58543924ad8c4eac84c258cbcb2c63a4d24ee3b77c60e603dd23b8e48411b99): the vectors for what the text gained",
+        "reading_before": "the qualifier: the part gives the qualifiers only where 5.5.3, 5.8.5 and 5.12.6 say (§2), and 5.12.10 names none for **disputed**; written `none`, the codemeister's session's reading (a question in the build log)",
+        "why": "the MIR at b1c8382, 5.12.10: the act disowned and relied on \"is **disputed**, **as shown**: the answer rests on the acts held, the rotation and the act relied on\"; §2 gives the qualifiers \"where 5.5.3, 5.8.5, 5.12.6 and 5.12.10 say\""
+      },
       "name": "5.12.10: A's payee pointer P, which A's rotation disowns, on which B's note within X rests (it names P in `relies_on`, and R in `settlement`): disputed, both sides named; Identity's not valid beside it",
       "not_held": [],
       "part": "the part",
@@ -19215,8 +19328,7 @@
         "the MOR lead's A2, item 2, 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md): \"**Both names, always.** Every disputed answer names who disowned, with the rotation, and who relied, with the act; the text never says \"disputed by\".\"",
         "the MOR lead's answer 3 of A1's ten, 12 December, to check (docs/lead/notes/2026-12-12-answers-agreements.md): \"**Identity's not valid beside Agreements' disputed:** both, each marked as its layer's.\"",
         "the rotation is a stand-in table (layers.stand_ins, `identity: rotation`): only what it leaves out or disowns is given, labelled so; the identity chain is not held here, and Identity's answer is taken from that table (test data)",
-        "Money's payee pointer and receipt are stand-in table entries (layers.money), never Money's bytes: their signer, their fields as Money's part names them, and Money's own answer, labelled so (test data)",
-        "the qualifier: the part gives the qualifiers only where 5.5.3, 5.8.5 and 5.12.6 say (§2), and 5.12.10 names none for **disputed**; written `none`, the codemeister's session's reading (a question in the build log)"
+        "Money's payee pointer and receipt are stand-in table entries (layers.money), never Money's bytes: their signer, their fields as Money's part names them, and Money's own answer, labelled so (test data)"
       ],
       "sheet_line": null,
       "status": "new",
@@ -19291,7 +19403,7 @@
           "keepers_not_holding": [],
           "keepers_rested_on": [],
           "layer": "Agreements",
-          "qualifier": "none",
+          "qualifier": "as shown",
           "reason": "B's obligation to pay A is disputed: its payment, R, landed on P, which A's rotation disowns; neither met nor not met. Who disowned: A, with P and the rotation; who relied: B, with R",
           "rule": "5.12.10",
           "sides": {
@@ -19365,12 +19477,13 @@
         "word": "disputed"
       },
       "decides": [
-        "the MIR at e330f50e, Agreements, 5.5.3: \"**Disputed.** An obligation that is disputed (5.12.10) is neither met nor not met. Where the ending condition answers valid and an open obligation under the agreement is disputed, a verifier states that the ending condition is met, and by which signatures (5.5.2(d)); states that the obligation is disputed, naming who disowned, with the rotation, and who relied, with the act (5.12.10); and answers **disputed** for whether the agreement is dissolved.\"",
-        "the MIR at e330f50e, Agreements, 5.5.2(e): \"**The default ending condition.** Where Terms name no ending condition, it is met where every known party has signed an act that would dissolve the agreement (5.5.4; (a)).\"",
-        "the MIR at e330f50e, Agreements, 5.5.2(d): \"Where the cMIP answers valid, the verifier answers **valid**, named and qualified in the same way, and the ending condition is met; whether the agreement is dissolved is 5.5.3's.\"",
-        "the MIR at e330f50e, Agreements, 5.12.10: \"An obligation whose payment landed on a pointer its payee disowned is disputed: neither met nor not met.\"",
-        "the MIR at e330f50e, the frame, §5: \"**Disputed**: of an act in an agreement that its maker disowned and another party relied on, and of what rests on it; and of whether an agreement is dissolved, where its ending condition is met and an open obligation under it is disputed. Every such answer names who disowned and who relied: Agreements, rules 5.12.10 and 5.5.3 (to check).\"",
-        "the MIR at e330f50e, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5 and 5.12.6 say.\""
+        "the MIR at b1c8382, Agreements, 5.5.3: \"**Disputed.** An obligation that is disputed (5.12.10) is neither met nor not met. Where the ending condition answers valid and an open obligation under the agreement is disputed, a verifier states that the ending condition is met, and by which signatures (5.5.2(d)); states that the obligation is disputed, naming who disowned, with the rotation, and who relied, with the act (5.12.10); and answers **disputed** for whether the agreement is dissolved.\"",
+        "the MIR at b1c8382, Agreements, 5.5.2(e): \"**The default ending condition.** Where Terms name no ending condition, it is met where every known party has signed an act that would dissolve the agreement (5.5.4; (a)).\"",
+        "the MIR at b1c8382, Agreements, 5.5.2(d): \"Where the cMIP answers valid, the verifier answers **valid**, named and qualified in the same way, and the ending condition is met; whether the agreement is dissolved is 5.5.3's.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"An obligation whose payment landed on a pointer its payee disowned is disputed: neither met nor not met.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or, a receipt, in `paid` (Money, §3), or was made within or for an agreement of that act's branch), is **disputed**, **as shown**: the answer rests on the acts held, the rotation and the act relied on.\"",
+        "the MIR at b1c8382, the frame, \"The answers\": \"**Disputed**: of an act in an agreement that its maker disowned and another party relied on, and of what rests on it; and of whether an agreement is dissolved, where its ending condition is met and an open obligation under it is disputed. Every such answer names who disowned and who relied: Agreements, rules 5.12.10 and 5.5.3.\"",
+        "the MIR at b1c8382, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5, 5.12.6 and 5.12.10 say.\""
       ],
       "form_pass": {
         "answer": "new",
@@ -19453,6 +19566,23 @@
         ]
       },
       "limits": null,
+      "moved": {
+        "by": "the MOR lead's note of 14 December, piece 3, to check (docs/lead/notes/2026-12-14-for-the-codemeister-after-the-merge.md): \"“disputed” qualified as shown\"",
+        "decides_before": [
+          "the MIR at e330f50e, Agreements, 5.5.3: \"**Disputed.** An obligation that is disputed (5.12.10) is neither met nor not met. Where the ending condition answers valid and an open obligation under the agreement is disputed, a verifier states that the ending condition is met, and by which signatures (5.5.2(d)); states that the obligation is disputed, naming who disowned, with the rotation, and who relied, with the act (5.12.10); and answers **disputed** for whether the agreement is dissolved.\"",
+          "the MIR at e330f50e, Agreements, 5.5.2(e): \"**The default ending condition.** Where Terms name no ending condition, it is met where every known party has signed an act that would dissolve the agreement (5.5.4; (a)).\"",
+          "the MIR at e330f50e, Agreements, 5.5.2(d): \"Where the cMIP answers valid, the verifier answers **valid**, named and qualified in the same way, and the ending condition is met; whether the agreement is dissolved is 5.5.3's.\"",
+          "the MIR at e330f50e, Agreements, 5.12.10: \"An obligation whose payment landed on a pointer its payee disowned is disputed: neither met nor not met.\"",
+          "the MIR at e330f50e, the frame, §5: \"**Disputed**: of an act in an agreement that its maker disowned and another party relied on, and of what rests on it; and of whether an agreement is dissolved, where its ending condition is met and an open obligation under it is disputed. Every such answer names who disowned and who relied: Agreements, rules 5.12.10 and 5.5.3 (to check).\"",
+          "the MIR at e330f50e, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5 and 5.12.6 say.\""
+        ],
+        "new": "also, the obligation: disputed, 5.12.10, as shown",
+        "not_moved": "the answer, whether X is dissolved: disputed, 5.5.3, none, kept: the text gives it no qualifier in so many words (a question in the build log)",
+        "old": "also, the obligation: disputed, 5.12.10, none",
+        "on": "the MIR at b1c8382 (docs/mir/MIR.md, plain sha256 b58543924ad8c4eac84c258cbcb2c63a4d24ee3b77c60e603dd23b8e48411b99): the vectors for what the text gained",
+        "reading_before": "the qualifier: the part gives the qualifiers only where 5.5.3, 5.8.5 and 5.12.6 say (§2), and 5.12.10 names none for **disputed**; written `none`, the codemeister's session's reading (a question in the build log)",
+        "why": "the MIR at b1c8382, 5.12.10: \"is **disputed**, **as shown**\", and of the obligation: \"An obligation whose payment landed on a pointer its payee disowned is disputed: neither met nor not met.\""
+      },
       "name": "5.5.3: X's ending condition met by default (A's and B's acts that would dissolve it); B's obligation disputed (its payment, R, landed on A's pointer P, which A's rotation disowns): whether X is dissolved is disputed",
       "not_held": [],
       "part": "the part",
@@ -19476,7 +19606,7 @@
         "Money's payee pointer and receipt are stand-in table entries (layers.money), never Money's bytes: their signer, their fields as Money's part names them, and Money's own answer, labelled so (test data)",
         "a kind that would dissolve the agreement is the K7 stub's (`K7 dissolve`), test data: the part names no such kind (5.5.2(e); task 23)",
         "the stubs of tasks 18, 22 and 23 are stand-ins, for tests only (grammar.json, `stubs`)",
-        "the qualifier: the part gives the qualifiers only where 5.5.3, 5.8.5 and 5.12.6 say (§2), and 5.12.10 names none for **disputed**; written `none`, the codemeister's session's reading (a question in the build log)"
+        "the qualifiers, on the MIR at b1c8382: 5.12.10 answers the act disowned and relied on **disputed**, **as shown**, and the obligation's answer, in `also`, is moved to it; the dissolution's **disputed** (5.5.3) keeps `none`: neither 5.5.3 nor 5.12.10 names a qualifier for it in so many words (a question in the build log, \"Vectors for what the text gained\")"
       ],
       "sheet_line": null,
       "status": "new",
@@ -21926,6 +22056,1040 @@
       "stubs_asked": [],
       "tests": "5.8.5",
       "verifier_2_case": null
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820fd28380094fc7659fb8b714483fbf9d0ed47aec92bb5af39306a2180f015bb31035820700974de9bd5c34ecde77a815308541a5568256aa735a9cd8eda2d2924521a2d0458189044c33ea199805ae25e270da32d5e76af8cf2eb18a1f21d0558204885a1f15b331e2eb000c849517e734b3e40832ac876352bf89485abc5a9f37158b2a88bd2408f5d48c8618028c80029788566a7de1ac76d523afe8ffa5a300560b34975a49f06bee27fc816653943b53fda58b775cd01b79ab8180107f5c6450f44350c60475835681f15e987a1052e5ca8370d5e167bb08ae77766e8dbdfea502dfe07f898e22af78d3f0874387509b53ed4cc61c582997ea78d74dd0e154a295141223e0037c5c078e6b33423488156c8ea9a75a22d645e7f5f6541e2a9b71ab590e5d58d571692972cce80ab5949980d06ba83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840214116c7cca1dfe2a2b5a44187747819b770bcdd417e7b9183ca91459974ed08ee6e9a9239c9446bdca3572589763ea7823150720b725f88891b1dd39f93e8da",
+          "id": "71334170a63e17ddb9d1621dbf21944bb07a5fea250edee4ee6a216405084061",
+          "key": null,
+          "label": "text/5.2.5/assent rests/X, by A (A and B)/its words",
+          "payload": "a100783e54686520776f726473206f6620746578742f352e322e352f617373656e742072657374732f582c206279204120284120616e64204229202874657374292e"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258200dee85e7af06b6806a695b905598805eb76ab6a0ca1f16648cc0e1eb308f590d0358209559e41e7913358bd6af6499653bd1a8ba8addeed8b78bf7a650e8571fff0c3f045818fb2eac6e15cad069289ad5ecc56051ef325a1c1d0696b3cd055820bb79cf283fe5821c163b021c385915f364d9342a4c35d76bd4c2a56756e2dabd59012a0eceb9b2cebe963d321943b2829b26b4a064e53cec6499a94e8c59f163ce19b14d368c682fb0effaa5c799b61c3aad9d06383244a1e13367d248355c3c6cca6b14b9fd9489911da40503eea1ee6863ebfe47d1035aca4e3254f02f90bd10850fb293fd6fa43beee3498c52e7aa7b82e78ef5ff823d00d8ecc53c8158bfe3b7fb1f1e376dfc5c36b47ac590016c247ce5be260616000dbcce91a5a0f418bdb38a99dfafa76837ef738e08b9bb7b5281f8d31c43b2d55c3c30302bbcd2cd0282b4bf2848ce2b171285c60ac3fe51c97b264e36317f76a39841187c65078dbdf06346bea44ecd77185045b625f1f6044c3b76d1ecd5842e83022141c736d43ef1b0af679e2ed49fe49c44c95c95dfc6c63003c7b862e23cdcf01495272f3598d805df101612a09ee404334d83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584036fdb59b0ff2e48412c8e27f266eeb634740b4d6c7100bc5813420f901fd252b760b00ee42822f6ba5ac7e4672680231d828d097751690e94d3c3335e75f61ca",
+          "id": "cee4e24597cc5e0a1e299d208de3c36c98893851a1ffe6f5787c20a00977639f",
+          "key": null,
+          "label": "text/5.2.5/assent rests/X, by A (A and B)",
+          "payload": "a4028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350381000482582071334170a63e17ddb9d1621dbf21944bb07a5fea250edee4ee6a216405084061825820b70902b640dc69f95e445e1c3c0db8c020f6987a05956cd086c0d951c6e59362f61380"
+        },
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258202c7fbf784f950a14756134b5787b797965145475c4ffebd27e9543c8bc748fca035820c04e42664446cb58a7c8c511e88fabc7e6ec44f555a9afaf46b4c9b65b4ba7a7045818e3405ceaa565fa72ce6098c37c3e12812fb47064f2da1b5c055820b0ce0f7e4c580cc74ee1099c649279a77203bf77ed4487f4817ee508132ffd5258984ad3d0361aa6be3404a73e7e8dff52f05d6dd05f785c2c82259ffca773ae69cc8f7b4d101827cb39f91361bd499039e4629ee71f2f303b6472dc4fec92f87b164daec6a0ed607ad783bc0050faf726a154452b47f892509de5865e25a060757cf3865d32cb162f56f67d09d5e486b39600b95be4c4ba4ddbf80ac100bfe4285aad495f2f22336a66e2718609995068524b394b9fe9bb41bd83015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840e35ef0e983c061361a7950ff447c2bb2469fb95f516ce698be437366551977b279728fe54cb1b500f9b4265a9d4f6e653084b92887a83d4e614dcd6099d64dfe",
+          "id": "6609c18a21b74fbe5e6bdf4182c6117f7464238cd64c38d2a985671d04c729f3",
+          "key": null,
+          "label": "text/5.2.5/assent rests/B's assent to X",
+          "payload": "a3015820cee4e24597cc5e0a1e299d208de3c36c98893851a1ffe6f5787c20a00977639f02000680"
+        }
+      ],
+      "against_sheet": null,
+      "also": [
+        {
+          "keepers_not_holding": [],
+          "keepers_rested_on": [],
+          "layer": "Identity",
+          "qualifier": "none",
+          "reason": "Identity's answer: A's rotation disowns X's words",
+          "rule": "Identity, rule 34",
+          "who": null,
+          "word": "not valid"
+        },
+        {
+          "keepers_not_holding": [],
+          "keepers_rested_on": [],
+          "layer": "Agreements",
+          "qualifier": "none",
+          "reason": "of X: the Terms stand; the act `body` names is one A's rotation disowned: whether they are invalid under 5.2.2 is unchecked, for that reason",
+          "rule": "5.2.5",
+          "who": null,
+          "word": "unchecked"
+        }
+      ],
+      "answer": {
+        "keepers_not_holding": [],
+        "keepers_rested_on": [],
+        "layer": "Agreements",
+        "qualifier": "as shown",
+        "reason": "X's words, a Text act, are answered not valid by Identity because A's rotation disowns them, and B's assent rests on them (it names X in `terms`, and X names the words in `body`): disputed, by 5.12.10's own terms. Who disowned: A, with X's words and the rotation; who relied: B, with B's assent",
+        "rule": "5.12.10",
+        "sides": {
+          "disowned": {
+            "act": {
+              "id": "71334170a63e17ddb9d1621dbf21944bb07a5fea250edee4ee6a216405084061",
+              "label": "text/5.2.5/assent rests/X, by A (A and B)/its words"
+            },
+            "rotation": {
+              "id": "8ae590eea93ca098774446e98b1fa138f75e4f5c808f0a5713b5f8f6a8cc4990",
+              "label": "text/5.2.5/assent rests/A's rotation, disowning X's words (a rotation, stand-in)"
+            },
+            "who": {
+              "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+              "label": "identity A (test)"
+            }
+          },
+          "relied": [
+            {
+              "act": {
+                "id": "6609c18a21b74fbe5e6bdf4182c6117f7464238cd64c38d2a985671d04c729f3",
+                "label": "text/5.2.5/assent rests/B's assent to X"
+              },
+              "who": {
+                "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+                "label": "identity B (test)"
+              }
+            }
+          ]
+        },
+        "who": null,
+        "word": "disputed"
+      },
+      "decides": [
+        "the MIR at b1c8382, Agreements, 5.2.5: \"Where that act is one its signer's rotation left out or disowned (Identity, rule 34), the Terms stand, and whether they are invalid under 5.2.2 is **unchecked**, with that reason; whether they are disputed is 5.12.10's, an answer of **disputed** naming both sides as 5.12.10 says: words whose signer's rotation left them out or disowned them, on which another party's assent rests (it names the Terms in `terms`, and the Terms name the words in `body`), are **disputed**, both sides named, by 5.12.10's own terms.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or, a receipt, in `paid` (Money, §3), or was made within or for an agreement of that act's branch), is **disputed**, **as shown**: the answer rests on the acts held, the rotation and the act relied on.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"Identity's answer, not valid, stands beside it, each answer marked as its layer's (the frame, §2).\"",
+        "the MIR at b1c8382, Identity, rule 34, \"Acts left out or disowned are not valid\": \"If it lies outside the kept ancestry, or within it but disowned, it is **not valid**, every answer about it naming this rule and the rotation.\"",
+        "the MIR at b1c8382, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5, 5.12.6 and 5.12.10 say.\""
+      ],
+      "form_pass": {
+        "answer": "new",
+        "case_on_2cff1a12": null,
+        "differs": null,
+        "sheet": null,
+        "story": "new",
+        "written_on": "the MIR at b1c8382: what the text gained since the part at e330f50e (docs/code/verifier-3-build.md, \"Vectors for what the text gained\")"
+      },
+      "identities": [
+        {
+          "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+          "label": "identity A (test)"
+        },
+        {
+          "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+          "label": "identity B (test)"
+        }
+      ],
+      "layers": {
+        "anchorings": [],
+        "envelope_chain": null,
+        "keepers": [],
+        "money": [],
+        "stand_ins": [
+          {
+            "rows": [
+              {
+                "disowns": [
+                  {
+                    "id": "71334170a63e17ddb9d1621dbf21944bb07a5fea250edee4ee6a216405084061",
+                    "label": "text/5.2.5/assent rests/X, by A (A and B)/its words"
+                  }
+                ],
+                "identity_answers": "not valid, naming Identity, rule 34, and this rotation, for each act it leaves out or disowns",
+                "label": "text/5.2.5/assent rests/A's rotation, disowning X's words (a rotation, stand-in)",
+                "leaves_out": [],
+                "rotation": "8ae590eea93ca098774446e98b1fa138f75e4f5c808f0a5713b5f8f6a8cc4990",
+                "signer": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+                "stand_in": "a rotation of the signer's identity chain, labelled a stand-in: only what it leaves out or disowns is given (Identity, rules 33 and 34); the chain is not held here"
+              }
+            ],
+            "table": "identity: rotation"
+          }
+        ]
+      },
+      "limits": null,
+      "name": "5.2.5, 5.12.10: X's words, a Text act, which A's rotation disowns, and on which B's assent rests (it names X in `terms`, and X names the words in `body`): the words disputed, as shown, both sides named; Identity's not valid beside it; the Terms unchecked as to 5.2.2",
+      "not_held": [],
+      "part": "the text at b1c8382",
+      "question": {
+        "args": [
+          {
+            "id": "71334170a63e17ddb9d1621dbf21944bb07a5fea250edee4ee6a216405084061",
+            "label": "text/5.2.5/assent rests/X, by A (A and B)/its words"
+          }
+        ],
+        "ask": "disputed"
+      },
+      "reader": {
+        "anchoring": null,
+        "on_behalf_of": null
+      },
+      "reading": [
+        "the MOR lead's note of 14 December, piece 3, to check (docs/lead/notes/2026-12-14-for-the-codemeister-after-the-merge.md), naming this story; the answer is the text's, quoted in `decides`",
+        "the rotation is a stand-in table (layers.stand_ins, `identity: rotation`): only what it leaves out or disowns is given, labelled so; the identity chain is not held here, and Identity's answer is taken from that table (test data)"
+      ],
+      "sheet_line": null,
+      "status": "new",
+      "stubs_asked": [],
+      "tests": "5.2.5",
+      "verifier_2_case": null
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820182997278d21ac72637b51dc7707eb95a888398c9a95a11e93c19a8052ea7d860358205ff122711fc52454121bf796589fdf302ed1c4e723cc7fef31d57db920909f1804581822ac65884b4b51b546c2b55581d65dcc036eceb1fdd302b3055820f9c6102edadc9484c0d0b203716244c7276365b513caa8f780614ec4bf100ebd58c3a3c4303686b4eba3c052df3b55ee3f299f0b6ca3ce287b236f6deb8e4ca86a544509d8cf3dfd5b614fe9c34459471c79a049b8f826b1870164723fce6db418dfc58a7ac59214165e50cc211eb428bfc79d4d7694b579eecb20177a13c75df25ef2abe0dd7598d772e368d81b102220ca17ed811edd111b9fbf045dc087f7d527498f7e21eb3e3f5d1ffec3d793b6a5ae1269dc539c89e20b0634d39e6ff43ba60865152480becde9ec867b818db950e8dc66f6fee1b68000e90627b595c6fe539cdeb283015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840f2ea1ddeb8d4086cf5e9b117b89633f0aacfa3bbdeec55bba4fd51b2efedbbacdb8db383dd305b5b5cabe50c114ba8dafa4dafc03697dfa4ba458a751dadf5ec",
+          "id": "be8906b0e3a79dc9c00e52fe3464a5e244959f76ccdfaa6c398db43a5437de88",
+          "key": null,
+          "label": "text/5.12.10/receipt rests/X, by A (A and B), B owes A 100/its words",
+          "payload": "a100784f54686520776f726473206f6620746578742f352e31322e31302f726563656970742072657374732f582c206279204120284120616e642042292c2042206f776573204120313030202874657374292e"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820d88f0a2db5cff35fe14eea786458f7d3c08ce292c98a362e1570f627195d9257035820f36679b116328868a565d17a9520e3b1a30790e85adfaf5c1f1b223c06c6289e0458188ba1fa5729440838812b02d7ec5818e0d3c546faa18d5591055820606ec21d3e70c532a91429ca809668692d32ca0c2ce6d0a2cb1d2ea28ea64c7759014ec74ffca3b715b3578125e0df867f74795ff37d0f93334550ecf46f0b77013fb433b05e90a5601e72ac1870b9766303a95052c821f02ef96c94e218ebcbf016e16607b4d1530465fc6ed0d9fd3737baf93f027ae8b22de041bb9b20cc197bcb39c02ffca21872ffc534a3c639a9c7041b946108d2fcaa8a733586f16387e258f8f8d2d92402512e3fddb588d6be714fbabc75a7d07fb349ef075f6e84dacedc42afa2a5df42eded80d53271ea2c5055c515e67e6b2a846eb86712fc0c930df833952ca90d822dd628f5bda1bf7653eea5b4f10a0265a434d1391b76fdad8593ed30eebc876994e24c0581c9448cc80ac88338be020cc2212a9b5b57941b56049d2ad6943473f769af4fec56bc11ef518dbe1e9364e6e67ffc82c8fbc0b217e41458b1ad5749a42a236f0aa250e87f4fae4eb1f4228c8e1821c94fff7b027f85d118ec2a44c209a13a2112bc63148883015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840ed96e34c1e246d2bdfc289617d2db04540e233bf3b7b69e7f25ad193d8bfa1ca87fa4fe17c233a153289cd13e5e80e3b1bd0250cbacd19ff79dc6f5935e105a7",
+          "id": "4458800561f3849cf06b08ba080d9deef512b8c05cfd1707342c1c2cb83de4d8",
+          "key": null,
+          "label": "text/5.12.10/receipt rests/X, by A (A and B), B owes A 100",
+          "payload": "a4028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e3503810004825820be8906b0e3a79dc9c00e52fe3464a5e244959f76ccdfaa6c398db43a5437de88825820d14d22a876a879a18d6087119fbf801fe4cffa9177298fd430c13e9de8f74904825820351a0cee76100e590fa2f0f80dbe93aaa148bec81a6079f68485d4d9d0e3940a18641380"
+        },
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820da17ffbbaa9a5bb9fcda12d4e84f5908032cf7c30582c7c49f91bad1b730e71a035820236150ce3e236f718121feacd515eade4008cdd78b4a10d7b82918d4d7f5a5ce0458184e13153fbbe9380fb657dac178b095862a1ecf657cf0a6b9055820b05946037fd53dd6912871705b8a4fb215a294c4f483b9c8cfe9b1fcf06b2707589829b71e459d7eb7d8d4adc405dc6a3befb2b903a3c4526e91daafbcf49218cb92acc7b41efd268b6338208bd4b697f8b6566365084b9f0ae092798d18d3dc1b840c802154761b827109a77306628824620354a26a757fe5d291236a71f722bb4db7121099c6b5aa6123c164bca5c6ed5222e7cbe4246bcf946894894d0765b5657537abe7e4aa8b1385590d6ecf6845e234e39eb6d6ab789d83015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840c91566480a48495fdc6df0d3c77ba22da00d907fa2bc3692fb9d019d5a6c6463efacd35c3f2dae2f645c6207522e135fed80e265eb27d2b413755ae2ec65d828",
+          "id": "956d0ea1885df14d9d878037ba754f606c65f4a78b22a4a43d702362c1385327",
+          "key": null,
+          "label": "text/5.12.10/receipt rests/B's assent to X",
+          "payload": "a30158204458800561f3849cf06b08ba080d9deef512b8c05cfd1707342c1c2cb83de4d802000680"
+        }
+      ],
+      "against_sheet": null,
+      "also": [
+        {
+          "keepers_not_holding": [],
+          "keepers_rested_on": [],
+          "layer": "Identity",
+          "qualifier": "none",
+          "reason": "Identity's answer: A's rotation disowns P",
+          "rule": "Identity, rule 34",
+          "who": null,
+          "word": "not valid"
+        }
+      ],
+      "answer": {
+        "keepers_not_holding": [],
+        "keepers_rested_on": [],
+        "layer": "Agreements",
+        "qualifier": "as shown",
+        "reason": "P, a payee pointer B's receipt R paid for X, is answered not valid by Identity because A's rotation disowns it, and R rests on it (a receipt, it names P in `paid`); no Statement names P: disputed through the receipt alone. Who disowned: A, with P and the rotation; who relied: B, with R",
+        "rule": "5.12.10",
+        "sides": {
+          "disowned": {
+            "act": {
+              "id": "915a0c799d4c7939f1ef3bc948206e77f9a98861944c9cb6a1256afa2fc698c2",
+              "label": "text/5.12.10/receipt rests/A's payee pointer P (an act of Money, stand-in)"
+            },
+            "rotation": {
+              "id": "c39df5315c771d6423fb52fb999c2b49619275f841346443fa3bd6b59e41e2bd",
+              "label": "text/5.12.10/receipt rests/A's rotation, disowning P (a rotation, stand-in)"
+            },
+            "who": {
+              "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+              "label": "identity A (test)"
+            }
+          },
+          "relied": [
+            {
+              "act": {
+                "id": "351a0cee76100e590fa2f0f80dbe93aaa148bec81a6079f68485d4d9d0e3940a",
+                "label": "text/5.12.10/receipt rests/B's receipt R, paying P (an act of Money, stand-in)"
+              },
+              "who": {
+                "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+                "label": "identity B (test)"
+              }
+            }
+          ]
+        },
+        "who": null,
+        "word": "disputed"
+      },
+      "decides": [
+        "the MIR at b1c8382, Agreements, 5.12.10: \"An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), that Identity answers **not valid** because its signer's rotation left it out or disowned it (Identity, rule 34), and on which another party's act rests (as 5.12.6 reads \"rests on\": it names it, in `terms`, `for` or `relies_on`, or, a receipt, in `paid` (Money, §3), or was made within or for an agreement of that act's branch), is **disputed**, **as shown**: the answer rests on the acts held, the rotation and the act relied on.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"**Both names, always.** Every answer of disputed, of that act and of all that rests on it, names both sides: who disowned, the disowned act's signer, with the act and the rotation that left it out or disowned it; and who relied, the signer of the act that rests on it, with that act. It is never worded as one side's alone.\"",
+        "the MIR at b1c8382, Agreements, 5.12.10: \"Identity's answer, not valid, stands beside it, each answer marked as its layer's (the frame, §2).\"",
+        "the MIR at b1c8382, Identity, rule 34, \"Acts left out or disowned are not valid\": \"If it lies outside the kept ancestry, or within it but disowned, it is **not valid**, every answer about it naming this rule and the rotation.\"",
+        "the MIR at b1c8382, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5, 5.12.6 and 5.12.10 say.\""
+      ],
+      "form_pass": {
+        "answer": "new",
+        "case_on_2cff1a12": null,
+        "differs": null,
+        "sheet": null,
+        "story": "new",
+        "written_on": "the MIR at b1c8382: what the text gained since the part at e330f50e (docs/code/verifier-3-build.md, \"Vectors for what the text gained\")"
+      },
+      "identities": [
+        {
+          "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+          "label": "identity A (test)"
+        },
+        {
+          "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+          "label": "identity B (test)"
+        }
+      ],
+      "layers": {
+        "anchorings": [],
+        "envelope_chain": null,
+        "keepers": [],
+        "money": [
+          {
+            "act": "915a0c799d4c7939f1ef3bc948206e77f9a98861944c9cb6a1256afa2fc698c2",
+            "fields": {
+              "payee": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+              "rails": [
+                "a rail (stand-in)"
+              ],
+              "version": 1
+            },
+            "held": true,
+            "label": "text/5.12.10/receipt rests/A's payee pointer P (an act of Money, stand-in)",
+            "money_answers": "Money shows P; A's rotation disowns it: Money states both and answers no more (Money, rule 5)",
+            "signer": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "stand_in": "an act of Money, labelled a stand-in: only its type, signer and the fields Money's part names (Money, §3) are given; its bytes are Money's, never written here",
+            "type": "payee pointer"
+          },
+          {
+            "act": "351a0cee76100e590fa2f0f80dbe93aaa148bec81a6079f68485d4d9d0e3940a",
+            "fields": {
+              "amount": [
+                "399a31e2f33ff49377b8942ed7569b8ea5740e2fec4ce8e2cb8ae718da4ce02f",
+                100
+              ],
+              "paid": "915a0c799d4c7939f1ef3bc948206e77f9a98861944c9cb6a1256afa2fc698c2",
+              "rail": "a rail (stand-in)",
+              "rail_module_answers": "valid"
+            },
+            "held": true,
+            "label": "text/5.12.10/receipt rests/B's receipt R, paying P (an act of Money, stand-in)",
+            "money_answers": "the receipt states, by its rail Module, that the payment happened; the entry it paid, P, is one its owner's rotation disowned: Money states both and answers no more, and leaves whether the obligation is met, not met or disputed to Agreements (Money, rule 5)",
+            "signer": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+            "stand_in": "an act of Money, labelled a stand-in: only its type, signer and the fields Money's part names (Money, §3) are given; its bytes are Money's, never written here",
+            "type": "receipt"
+          }
+        ],
+        "stand_ins": [
+          {
+            "rows": [
+              {
+                "disowns": [
+                  {
+                    "id": "915a0c799d4c7939f1ef3bc948206e77f9a98861944c9cb6a1256afa2fc698c2",
+                    "label": "text/5.12.10/receipt rests/A's payee pointer P (an act of Money, stand-in)"
+                  }
+                ],
+                "identity_answers": "not valid, naming Identity, rule 34, and this rotation, for each act it leaves out or disowns",
+                "label": "text/5.12.10/receipt rests/A's rotation, disowning P (a rotation, stand-in)",
+                "leaves_out": [],
+                "rotation": "c39df5315c771d6423fb52fb999c2b49619275f841346443fa3bd6b59e41e2bd",
+                "signer": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+                "stand_in": "a rotation of the signer's identity chain, labelled a stand-in: only what it leaves out or disowns is given (Identity, rules 33 and 34); the chain is not held here"
+              }
+            ],
+            "table": "identity: rotation"
+          }
+        ]
+      },
+      "limits": null,
+      "name": "5.12.10: A's payee pointer P, which A's rotation disowns, paid by B's receipt R toward B's obligation under X (R names P in `paid`), no Statement naming P: disputed through the receipt alone, as shown, both sides named; Identity's not valid beside it",
+      "not_held": [],
+      "part": "the text at b1c8382",
+      "question": {
+        "args": [
+          {
+            "id": "915a0c799d4c7939f1ef3bc948206e77f9a98861944c9cb6a1256afa2fc698c2",
+            "label": "text/5.12.10/receipt rests/A's payee pointer P (an act of Money, stand-in)"
+          }
+        ],
+        "ask": "disputed"
+      },
+      "reader": {
+        "anchoring": null,
+        "on_behalf_of": null
+      },
+      "reading": [
+        "the MOR lead's note of 14 December, piece 3, to check (docs/lead/notes/2026-12-14-for-the-codemeister-after-the-merge.md), naming this story; the answer is the text's, quoted in `decides`",
+        "the rotation is a stand-in table (layers.stand_ins, `identity: rotation`): only what it leaves out or disowns is given, labelled so; the identity chain is not held here, and Identity's answer is taken from that table (test data)",
+        "Money's acts (payee pointer, invoice, receipt) are stand-in table entries (layers.money), never Money's bytes: their signer, their fields as Money's part names them (Money, §3), and Money's own answer, labelled so (test data); Money's own vectors for rule 11 are not these"
+      ],
+      "sheet_line": null,
+      "status": "new",
+      "stubs_asked": [],
+      "tests": "5.12.10",
+      "verifier_2_case": null
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820b34446488a8a7fc4c5a2e601414e0b12ce28040555549a415fc7ca79b96199600358205e5d49f11e9b5cbe4d42acd22f56a6054db2d1ced4f022c2cff1a6094359d0b40458187b0b5ef4d66b1df24a98b84d5c37b1b8833176df22097175055820d43ea0666d23255c2666b51a6fb794f5ad5f65d13a4ccf4615c4eeecd3480e8c58bb8a29c0ea41a9dca8488c3eec0ebdc6bb780e19de95e506660050f7e99acd35d9117e611284976aa274c8a44ec9118b05f4f79121b026c96552d95aaa52e96daf97c8b4792e0ed40087c934931b65a95490cf844d0a779dc514b86700d5d917ba032f40488a2b71a464e6e041f406e6c72b49aaeff27fd455f1f326e003ecb34932adcc086de1c241732ccdce5ae4b4aaa71e67c12dfc4645eeae1f7f9e120ae5b83c6eec8adf8a3fb7eb2cd07370b99f5a9d4efa363ba142c49b5783015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840ed6bfcccff854af4a779211d4596818797e89d11dfdc6c2728f68dd7077083a1799e3bd6583da9d9ba71d31c28a328257ef30427d3326c727665a469637de15d",
+          "id": "b375adee6a88185164e62e76a77589573d42bd7522cef3dfc0422dd590c11a69",
+          "key": null,
+          "label": "text/two qualifiers/X, by A (A and B), anchoring T/its words",
+          "payload": "a100784754686520776f726473206f6620746578742f74776f207175616c6966696572732f582c206279204120284120616e642042292c20616e63686f72696e672054202874657374292e"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820dcb5057fc7c972f3a020865d5834c02b7df270c2331f2769c928fbd24fd6d3020358207db8f3e758a759c6b799c600ba6b47d92225f0dda2ceeb41f388696c6b0e35d3045818f73d7f022d86536ca642bf2573a9307588f7318e39acb1f1055820c686c4143031a0bd5e3b4c866469346b17afcf15c21b2360d6e951f864ebe46459014d21437b7b6ab171d8a460b8ccc0befbf2a389e54db7f8e071d582b182b915c4ee55e223b89c6672e3dd8b7f851bb894a8184a49dd3737878e09e702bed7fabaa1d4521f1b4ad0ac25ce0daec12b5461b428ed3204cd1bdf2597e4d4fd541dc002b4618c5612af70d66d3f3e7ec5cba160762b26954fbb1246ff98ffb58395728814348073e9e3513948e654f741962920a4cf24ca1ba85e105f504775543a0d741841b3f026672416e47495ef5a68c30c8656382ff8de400347e9c7870965bd1ab5656282b7cfc08b699c8354f98d1ec2e77c0db39aec75bcb0cbb8101420a41c603dd5cff6260cb2e3d1ca467f345a811f772aba9b3131166441cde34e00742cca859e6579908577fcd52071468d328fb2ec82c3634432a09c26ccd105f24ef21c7b1d8d62f86b4b584c4f37961b3dfda270b7728fe1012eb8c99f50b0c7a072d656440076e23d7ac01e05c50883015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840d859c019cbb911cd19499d408d9a983b923793514284b4035dead682ef536c700968ad54db273640aa62549471669d37a32f116f65a7c73051ecb6aa766996e1",
+          "id": "4e8c483188277e71ee977544396f3634f2e2a701952ad159860e9cb6ff789701",
+          "key": null,
+          "label": "text/two qualifiers/X, by A (A and B), anchoring T",
+          "payload": "a5028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e3503810004825820b375adee6a88185164e62e76a77589573d42bd7522cef3dfc0422dd590c11a69825820b70902b640dc69f95e445e1c3c0db8c020f6987a05956cd086c0d951c6e59362f6095820482adc15c5f87a966491641289f86c1afcf840e8382fa61d15144dd4dc1594a91380"
+        },
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258200b9b0f27d6e926485fd62349785ad7d0bdd33c9be2f6165b6eb491c7d8d215790358209f4be5ad768368be5de89bd8fdfee8b6954293f0c6d5c8c9383fe9611b11e020045818a703d5d17cca34eee29edfcfd23486bd15edb3057d39cc2a05582065f6b531b243010b173353647dc01af5bae267725f7febaa5faf4cb2f8261059589825bd6ccfe1ea6856b6004a2c52154895bed5b703d48e093c647d7c6c0921f812a44b9b0fe01e2b31a505162c5214dd20001c2d3d0f1bba540bb20c3fc9554e9d99eaac2ad2b0da8fe9164e12dac48d430dae8ba1db3e546ff70f884727844184207f1d8ef104abf4091f9ec5368e865be08c4de801c820a66d3bd142cb61a1e4b62d33f568c530f1b3ae2f585d32212e5b3d7ba4b713ba1883015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea58407337285803c20986a048660272514039d6f2f6605725acaeed0baf6947090105476b1dfecbea4ea6c8b63825ce74019c3ba758414d873efec9a104201bd35fda",
+          "id": "3b1d17ee7e369d43ffd09144176b4031114a8947f29f382f4bc335044d54a274",
+          "key": null,
+          "label": "text/two qualifiers/B's assent to X",
+          "payload": "a30158204e8c483188277e71ee977544396f3634f2e2a701952ad159860e9cb6ff78970102000680"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258204aa1b6b206dad2e32c0fa13def875a92f1cdc6622ec74128093fecec3a284e920358201eb8235b0b16c241ce77757f5d7a854316a28524cbdfa78f5a9e1d76ac20dd500458187d5f56b1de5dd0576d6220c6df1bf584dcb0613d4283f7c105582066b65b908347266e626c02e694f4b3efec197e4662be395ef8ddd33d54395256590110da4d2f579ea5ca8a9043922091d88d1fc105c729e23e5d7bbfc7552de00d0876779fee53ad4871574f1ad04643255fa9c16bd691cc4c77ef2a99e99faa68b6d14ca71ed49568dcae5a91d544dbf8456fddebc4301565436e448e6ee9292767033839f8aab1f4bb720932442d176f3c9f4e5941254f70ccb4c10f7148226b3802cea2f600c58e44842cb25031c4cbb9cd9fe472c5a67796a3ffee6b237f66e3563b93caa35383b541c1416b7bb3137511c02f251c08cdfd2edf778096e5b3fab8f38aee5e680049051494c52dbe15931881ffd80b31e2364b20b3ed774d5436e129c73c3263fb62a316388e927a6172994a79daf95ef66c785a143b54c92920b30478fca40e92a0f0df5f9a2733e2780383015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840033018361dbdb0604ec8abf7a11d3d8fba4e7d224d67b2c39af3704e2d73cd62ddf2e1561241ccde9ca2a0dd0e977f7d306d1f1d9b045bdc01da468884964c09",
+          "id": "86b0096f0b1a7c863ed04c86feb154c0228ef39ffa192c9efffcf3c36a205269",
+          "key": null,
+          "label": "text/two qualifiers/A's first note, naming X in previous",
+          "payload": "a40158204e8c483188277e71ee977544396f3634f2e2a701952ad159860e9cb6ff78970102825820a742a3b53ac2cc1f512e74357608e905c98ae061c645ec79f165cd1c2550bd19f6036f41277320776f726420287465737429068158204e8c483188277e71ee977544396f3634f2e2a701952ad159860e9cb6ff789701"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258201afe0e4e754badcea0671fbf8c6d8f8745a1d03c2cec1dfae4bbe2cfc46a2a1d03582090bd64e70cfe479edd6d7672a4970b852b07f332f6874a1aef850ec491691b83045818442697e961cda47ef60ac558cf91be9d390418a033d3cc9d0558203e6ce7a32171f5529ad36109aaf4e010daf9d377c2781596699f367bec9b2655590116fd2389f351292ef235274660e9b440ec7c3114ddd2d75ec4b4db91f0bfec34c0228165b5ca3900b1e29cb601e4e289beb0147949baaec7fa7b50a5e6df112241650980aea25c871bc9fbd5af6c62bb6d93af317c36453ec143f2ef71d2f2055055163f75158fdf7dc5f927926a57d439203a90a927a6683ebda5d74b03aefafaf7f496c420d956c37275c9335023f16da27019cf815453151cbc5d69f7a897a39bac79fa300dcdcea25cc0e617e393e4b604d449cbb1c739c2096a1349194c76df7512c375070c6b251c68ae43e11515e26410c1f22c258038b4b78212c972bf49b57baa8122da1497f309365463aff32fce3aecc74f923be4389d70515839100bc57d290bc2e9451e911b5f41312f52b291304a748983015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584052dd55662a07e93e81983b770d426150ed37f601b5fb04c4394a28f53450841d0bcb26acf24c897689ffc2c46a94a13e46a2767c72ba2053ee4ad1f38d3cf9eb",
+          "id": "17685ab7faa80f6d6bc38a5f274514976c744e5399d5e5aa752a76d9b69d8ca8",
+          "key": null,
+          "label": "text/two qualifiers/A's second note, naming X in previous",
+          "payload": "a40158204e8c483188277e71ee977544396f3634f2e2a701952ad159860e9cb6ff78970102825820a742a3b53ac2cc1f512e74357608e905c98ae061c645ec79f165cd1c2550bd19f60375412773206f7468657220776f726420287465737429068158204e8c483188277e71ee977544396f3634f2e2a701952ad159860e9cb6ff789701"
+        },
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820e43326a4e40cf6c567ad2f3977106ce5888551aa46cce57c3462593f01c0e776035820439a45e98ad82b1711d659bfdfa14b4215024d98990ffb08a4db7ab19d9ff9ab045818f6c0022fe392529dd72c29da7a2740bf959a45cdafa26e15055820a20370497442e16d257c73064c82ab72adbff4f6d8d65b9850194eaabd4fa6b259013425517ad610fa7a3553f0d33f6cdb9e52f7fcc9393ce2dda538b5567ac9fffc856cf44fb9b77b4b7d9201e4f9c3f89c91711b37b17184bf287fd604156ca49246b120a453078e5e4549b08379f03c5f5d1c476d9463f8297daee74e3df7b625c55e41c63e1797542fbbeb4ca7cfc192b259f6092f3a301504f1348ef6ff4a491da52f83f49264e5f7d4b117281bd0149c1f841d31a36bc00a9dcb7a5abe04f6359a8216fb1b594f172d9de2ed1a9c0ee6da68293fcbf37260e4b3019b72bd3d85713f5f19fff34c57d63f944c3a06f88425686a2617241dae2434556a862d92912b4a17b500daffa80ec138e89657b060e38d9b47cebe97aee266a4180dfc51c4edda28d3f3f3a62a6587c111db1e5f7a2246f676e5c9c43bd2b8c36c4c765d60297bd72ac29d46517c0f96bb87abbae7f6a4cb4783015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea58408b8c454977969931657e1bfbd1a778870dbd7485f10bca9fac94efdc2210bfd436b2046ed88d88ff1ba2f8752f9d95ff41a5a7ca72a349204a036346708ec5f6",
+          "id": "4cbd47b22cc173258a41cc092b2c78f65277313b61f633e5e504fa367eae9ce8",
+          "key": null,
+          "label": "text/two qualifiers/M, B's note, relying on A's second note",
+          "payload": "a50158204e8c483188277e71ee977544396f3634f2e2a701952ad159860e9cb6ff78970102825820a742a3b53ac2cc1f512e74357608e905c98ae061c645ec79f165cd1c2550bd19f6036f42277320776f726420287465737429068158203b1d17ee7e369d43ffd09144176b4031114a8947f29f382f4bc335044d54a2740881582017685ab7faa80f6d6bc38a5f274514976c744e5399d5e5aa752a76d9b69d8ca8"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c70258205cf78e89ef5e6233e54b8f92a493172b6b18de8c84fedf04de7e9b075a507353035820a9100aae6ab167756e647d6c726e51224faac37a3ed12668b1deb100d8f11d6e045818eb6e7502244c51ad41be8501cbbab7199960839a11d1d882055820f65f4b4e61b61caa8bdc214fd7603cd3e8627b3fa1690728f8264566db28ac53590145fea1de12d45fabefbc72ab1649724e9fee27d72e3a40db075c7cf403901c71701e83b404f69f5fb3158ac3d2a01203c9dc86d3835d8c03ac194dd2c338b6f6677aea0f2c74639e236c3fc687dfc43468a0ccd5984a8637dbf12a119aa733a0e22ba4173a3a8006603aa605671bf6c0bf9775b41d7ab3f2f19ea5119cbd15827485d1d04b91cc9133e985642a78197735a47c90e14e773cfd34d137b4793494963957417b94906fb5061af615fbb3500b0fff3100b5aaa487413be5db779fe78eaab1326c060d845321fda2b6b512043d27bc3fc7974b01d2cd5a953fc0093679d56b9fa74c397a8e337f998b93b016e84ee585ea57fc8448e560e68ae0b521845d71d71ee2e9ac692ab3b89c3d7e2bf9ea84278b62f11f425103974ae0cad09146b107597733d39dc6838e713d527ee0b1aca392b3070a60bb16bb7865cb3e4ddadba557d883015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958409b62507ab6b51484d774ed741ba87ccb1934e0432edf4980f5f259a448854d7c4b066d49928f2ce0bbed63eec8de53f84110ae85fbbdfe21158fc44b15d5582e",
+          "id": "c97b19022db42238be6cc77fdba85d563bdbbb96896c7ffebbee049865e94fe6",
+          "key": null,
+          "label": "text/two qualifiers/A's resolve: the first note continues",
+          "payload": "a50158204e8c483188277e71ee977544396f3634f2e2a701952ad159860e9cb6ff7897010203068158204e8c483188277e71ee977544396f3634f2e2a701952ad159860e9cb6ff7897010a82582017685ab7faa80f6d6bc38a5f274514976c744e5399d5e5aa752a76d9b69d8ca8582086b0096f0b1a7c863ed04c86feb154c0228ef39ffa192c9efffcf3c36a2052690b582086b0096f0b1a7c863ed04c86feb154c0228ef39ffa192c9efffcf3c36a205269"
+        }
+      ],
+      "against_sheet": null,
+      "also": [
+        {
+          "keepers_not_holding": [],
+          "keepers_rested_on": [],
+          "qualifier": "as anchored",
+          "reason": "the same answer, its second qualifier: X names anchoring T, so M counts under X only once anchored to it; M is anchored to T at 40 (X at 10)",
+          "rule": "5.12.6",
+          "who": null,
+          "word": "shown"
+        }
+      ],
+      "answer": {
+        "keepers_not_holding": [],
+        "keepers_rested_on": [],
+        "qualifier": "relied on, set aside",
+        "reason": "M rests on A's second note, a tip set aside by A's resolve; B signed none of that branch: M stands, with the effect these rules gave it had that tip stood alone",
+        "rule": "5.12.6",
+        "who": null,
+        "word": "shown"
+      },
+      "decides": [
+        "the MIR at b1c8382, Agreements, §2: \"Where one answer would carry two qualifiers, a second answer is given beside the first, each with its own.\"",
+        "the MIR at b1c8382, Agreements, 5.12.6: \"An act signed by someone who signed none of the acts of a branch whose tip is set aside, and that rests on an act of that branch (it names it, in `terms`, `for` or `relies_on`, or was made within or for an agreement of that branch), stands: it has the effect these rules gave it, or would have given it had that tip stood alone.\"",
+        "the MIR at b1c8382, Agreements, 5.12.6: \"A verifier MUST show that act, and every answer resting on it, as **relied on, set aside**.\"",
+        "the MIR at b1c8382, Agreements, 5.8.5: \"Where Terms name an anchoring, a verifier counts an act under them only once that act is anchored to it.\"",
+        "the MIR at b1c8382, Agreements, 5.8.5: \"Every verifier uses the anchoring the Terms name for that agreement's answers that turn on an anchoring, for every reader, whether a party to it or not, and qualifies them **as anchored**\"",
+        "the MIR at b1c8382, Agreements, 5.7.2: \"Two acts by one signer within one agreement that name the same `previous` (or that both name none) are a fork.\"",
+        "the MIR at b1c8382, Agreements, 5.12.4: \"Every other tip is set aside, and no act that follows it in the line counts\"",
+        "the MIR at b1c8382, Agreements, §2: \"and the qualifiers as shown, as anchored and per anchoring, and relied on, set aside, where 5.5.3, 5.8.5, 5.12.6 and 5.12.10 say.\""
+      ],
+      "form_pass": {
+        "answer": "new",
+        "case_on_2cff1a12": null,
+        "differs": null,
+        "sheet": null,
+        "story": "new",
+        "written_on": "the MIR at b1c8382: what the text gained since the part at e330f50e (docs/code/verifier-3-build.md, \"Vectors for what the text gained\")"
+      },
+      "identities": [
+        {
+          "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+          "label": "identity A (test)"
+        },
+        {
+          "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+          "label": "identity B (test)"
+        }
+      ],
+      "layers": {
+        "anchorings": [
+          {
+            "anchoring": "482adc15c5f87a966491641289f86c1afcf840e8382fa61d15144dd4dc1594a9",
+            "anchorings": [
+              {
+                "act": "4e8c483188277e71ee977544396f3634f2e2a701952ad159860e9cb6ff789701",
+                "label": "text/two qualifiers/X, by A (A and B), anchoring T",
+                "point": 10
+              },
+              {
+                "act": "3b1d17ee7e369d43ffd09144176b4031114a8947f29f382f4bc335044d54a274",
+                "label": "text/two qualifiers/B's assent to X",
+                "point": 20
+              },
+              {
+                "act": "86b0096f0b1a7c863ed04c86feb154c0228ef39ffa192c9efffcf3c36a205269",
+                "label": "text/two qualifiers/A's first note, naming X in previous",
+                "point": 30
+              },
+              {
+                "act": "17685ab7faa80f6d6bc38a5f274514976c744e5399d5e5aa752a76d9b69d8ca8",
+                "label": "text/two qualifiers/A's second note, naming X in previous",
+                "point": 31
+              },
+              {
+                "act": "4cbd47b22cc173258a41cc092b2c78f65277313b61f633e5e504fa367eae9ce8",
+                "label": "text/two qualifiers/M, B's note, relying on A's second note",
+                "point": 40
+              },
+              {
+                "act": "c97b19022db42238be6cc77fdba85d563bdbbb96896c7ffebbee049865e94fe6",
+                "label": "text/two qualifiers/A's resolve: the first note continues",
+                "point": 50
+              }
+            ],
+            "label": "anchoring T (test)",
+            "stand_in": "an act's anchoring, labelled a stand-in: the point by which the Module named under the anchoring task places each act"
+          }
+        ],
+        "envelope_chain": null,
+        "keepers": [],
+        "money": [],
+        "stand_ins": []
+      },
+      "limits": null,
+      "name": "5.12.6, 5.8.5, two qualifiers: X names anchoring T; A's line forks, B's note M rests on A's second note, which A's resolve sets aside; every act anchored: M stands, relied on, set aside, and, a second answer beside it, as anchored",
+      "not_held": [],
+      "part": "the text at b1c8382",
+      "question": {
+        "args": [
+          {
+            "id": "4cbd47b22cc173258a41cc092b2c78f65277313b61f633e5e504fa367eae9ce8",
+            "label": "text/two qualifiers/M, B's note, relying on A's second note"
+          }
+        ],
+        "ask": "act_stands"
+      },
+      "reader": {
+        "anchoring": null,
+        "on_behalf_of": null
+      },
+      "reading": [
+        "the second answer is in `also`, no new field: the vectors' form, not the text's (the MOR lead's answer 5 to the codemeister's six on PR 564, to check, docs/lead/notes/2026-11-30-answers-impact-sheet.md, as the build log's \"Vectors for what the part answers\", question 4, gives it)",
+        "the anchoring T is a stand-in (layers.anchorings, its `anchorings`: the point each act is anchored at), labelled so, until the anchoring task gives its form (Envelopes, task 11)"
+      ],
+      "sheet_line": null,
+      "status": "new",
+      "stubs_asked": [],
+      "tests": "5.12.6",
+      "verifier_2_case": null
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820a0a97302710c4a2aab80c409f340f5324a2ef6732b69891cb333cdf1d9f09b37035820fcbb769fd810861b580dd7f903650ec5754a6b788e2c4dc93fae070aa1cc2fc604581858dd4be96a94a7493b7e5ae0a06cf6fa3c0afe5f6033899d0558204a577880c7713a9c28bb2e1afb11e6567d47ff95783bb0422efb16adc920627a58bbe3c17b4120d0448b28944b0e009dd9bb07dcf148df41795a5db74c4c672af310d8df46d62428b6ead635dc634eaaad84169ce523fe03e44d550ae09a8f7fa8e1268cdf135f72be143bcc2a7aff981740f967035e2029d6e748d931ce0943086a44f8d1ea774a8a979f97709519d12ba826fa1b57d2b12881ec99a25194afa3d3161773f25b8a2329fc14dacffb72ef1ad0da0ff5e7212ab911f22a02d92097046302f34469cca50fbd860c187a642ee9f98912e43d1a1106a98afa83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958403ff57ed33559644d2ceddbb2ede80bc1ef17fd361c1e96382cde3e3a51da5ddc2a17d559587c3006db4d575c665cc128d904b642a5b2dfd6021336e4cd3fb8a2",
+          "id": "fbe5d0001229710a191c95613166045d0815293ddb282fba47d07dbd37d97295",
+          "key": null,
+          "label": "text/task 18/none/X, by A (A and B), no obligation/its words",
+          "payload": "a100784754686520776f726473206f6620746578742f7461736b2031382f6e6f6e652f582c206279204120284120616e642042292c206e6f206f626c69676174696f6e202874657374292e"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582083a5780ea68fc52789cd97eae68a7669b07cdc46599815d5365fbf13363bddde035820c5a4a4bd862ff5d57d20b2babda262b1f7bd65a473a69ce1de5f1596cab71d8504581810473cd18731d0f045d9fc914905a24f2d1610c7a04d24f8055820a647a52be3f0ec1949e89dbc2aff32d7758cfd501d5d7f81255c6e57251ff37e59012ab518478b8a15ef5acf6de9fcf4acbbd5396616e0bd9da1704916966fbaabeaed842cdf0b7580b5da398a019bf3dff1fb40d8ad06d2cee3d3a59292b288851e56b065a35c39067ad5950cd58e4f87d408867384b7c67b7968a0f1eee1d8d29b57e548f3d6c7839bd455afb3d134d84b1402fb52426f5ac5f2e5017664628d4f8cd052e8bc0cdfad9ab92222db6922bc41b2d1cdc6159e4860ac47673676a6d1c2eee1bb1994919361c2f595b5e1936a385b68364c7a32fd8eef30bcd12d1889cb008cb7515ac27654b2aac2d87333a13b0311954604c2e447da554673fc5dfef6d72942f91d2d1266ad2acbc318bcacace4ce331bc918a65b6367708592ebbb9eb9ac7ef37d51cb0dd9418591a783b0ab4f2272e324fd02459b8e8dcdd2d745c7b061ac700957a5c5c05e83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840079bd9cef71271793de7975437179f461781aa5db7175cd426f01d69c844f74132f4b5c7f4b3c95270e00646189f41f0e559c0d3516269180e8f97aa4ebd6fb1",
+          "id": "eb071fe2797954ce7678ab63f5d3bc9ea6e26296469d518ad92ffe2b82c370a5",
+          "key": null,
+          "label": "text/task 18/none/X, by A (A and B), no obligation",
+          "payload": "a4028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e3503810004825820fbe5d0001229710a191c95613166045d0815293ddb282fba47d07dbd37d97295825820ebac30b9d92ba0d337697002a4a22412bda178ba1fda86266b10434362134fb4f61380"
+        },
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820bbe82a7e14b31d9f7e50d1259d8adca26a4e3f8703c6efb247cece9ce4df80720358205de25d2dc7cb005b29c7ef3f8cd46385ad10ae2040b9392fb3cbabe918fc639804581858cd177dc9a7ab29dfb7bdecc8e8bb317ac4b9dd8f9b95ac0558203556a6d5e846a0d179a68f1ae6bd82117ba1f256871ff72e11f335efc7bf32ef58983e4558111f0351afe869cb90c780a1d69811ae5a9024043421118666dcfc6c1a5d032928b98651eee2999be28faff70d35813e0b40d187b2f56c8b5758cf1afbfe1f992bd49b9d56d6ee8251fa40150e0701182e67890f96334dee459cfb91d2cbd7789bb189a4de5050b3098e57840d00d3a1ccf566c6e7a7a24a5614d637161f50030d6a6779fa86b1b8a192cc54090a9cd51c3c41c29f83015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea58409c412200ec27c99edfbd60da109ddebfe698dbed0e24dbc1eaff6236f351b7599f2b8183c134420bf24c2b647efe4e1b87c6d9b2bc06aca9b9f0f27fc15aeb27",
+          "id": "5dede12e4139991c7c5198d64a809e982a02f94f65e1f697ccbc94b9f3d2f5d1",
+          "key": null,
+          "label": "text/task 18/none/B's assent to X",
+          "payload": "a3015820eb071fe2797954ce7678ab63f5d3bc9ea6e26296469d518ad92ffe2b82c370a502000680"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582011d4b7f8ac9d9f10a7562792f978128d809b4afe96775721243c7e2df457e2ad03582062b4339c640db249a77b73e7b2ff78ec92cba6fc2840ac2d1fa9a6901d94f86904581819b3befa8f141c4d671785e0c0b731b7d4db68722c368853055820a878d31b304107213da5e70215e650f9a686e766322634741dfc346dfdba1f6458ffdfb2ea5d707b6afca52d7774358ee7334c85c980d4b52d0887574afb1a96e07b22f78d2b93bef582b1289e510fd365142c8f25d9c450aa48b39dad4d23208cec02c1b873723ee58292842693e7571411a64c11961266f853e820874dea668c0da8647dce0bdc338f9c456225474c89cb46d97fa0d73c7592f907a9820ba6ed41d96c093aacf9a4fd4e8ccbb7f13ecb849d43ae7bd8068b2338275aaeeb2d3e5e31977d82b48914b5f8440d472c4b441aa988c541a9f8ca7e2751c0949f378eefc88792f2a05ec033c60868c8454f4eb2c6fec64f007f4083bdf46f83bdeeaab8d38d6a68922d0f358286ccd06a894879b47ad583fa4c52b85c8f32d36c220183015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c59584048cd9481eb3a391b85e5286e08c8077795ed6df44a5d8072f5c5b48d0915764c2c6c6d7507aa8e3e39840bd1daa42a198f9cf03a5901c83a3f962f00c3e2d32e",
+          "id": "01eed4a0949d8a003399a2dc4df1b6c15766b8766db66c8caec22f2855a0e68a",
+          "key": null,
+          "label": "text/task 18/none/A's act that would dissolve X",
+          "payload": "a3015820eb071fe2797954ce7678ab63f5d3bc9ea6e26296469d518ad92ffe2b82c370a502825820f472ac544da734a3a511d44a42ca02e9ebc52a8326e8772bf124267b67d9f255f606815820eb071fe2797954ce7678ab63f5d3bc9ea6e26296469d518ad92ffe2b82c370a5"
+        },
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f025820c9aea978c172e61a3fb823dfcaa7670e7bc49fc07772b9adba1025e22d9c30f30358204eb14656118423aeddbf3423465cf3217a0afb92929325562b88b662a7fd7b2c045818d0c7fa4b73c2b936147cf5f521fbd24cd59f98f27f8e18e3055820df9d49d4d1a14c3f5bf8dcec56b10aa02d1c6365e68f78c0d6b1c6748fc7bc3158ffd9c205e368e615183c7bd8ae9c590298095e551cb7c0f36b7c5421ebc0a16bf156a204030fc06fb26a7fa98837ed4b9e09682aa035072af28342b4a0bced66d72cabda9ce0b3b871c746952c9ed15f0f72b5a9e21f61cc4a535e535a3f2f432754c84e422f0516cf9d8d054222cd60dc7816abb2e2ec6c1bf0d2d725b3bae8aedab5554e785a01bf69ef5319edc0421e08923f884c11f4ea223a1981c6e7f175dde6f7472b08b0aa395003200f4e5b516b9ef14b033be0645dcaf3825522dff1726da7f327855f3f407d5ef306eff824287a28232d91685d8c22369b25082e963cdbbf1a3e4e54fe1cd659da3cd09abdd34b7d2e80da98317f52bf15f2371883015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840cb388e02824fa224fc844907f970139c147e73366df9e4c313a3abc405497a4498fa2701f721a67f501cbec6e9082d7b8b868a574387b8d018141e1b0c16039f",
+          "id": "56a468b677ffb85d296be883b86c37c922674107ffe1fa315aa1e4768de7dafd",
+          "key": null,
+          "label": "text/task 18/none/B's act that would dissolve X",
+          "payload": "a3015820eb071fe2797954ce7678ab63f5d3bc9ea6e26296469d518ad92ffe2b82c370a502825820f472ac544da734a3a511d44a42ca02e9ebc52a8326e8772bf124267b67d9f255f6068158205dede12e4139991c7c5198d64a809e982a02f94f65e1f697ccbc94b9f3d2f5d1"
+        }
+      ],
+      "against_sheet": null,
+      "also": [],
+      "answer": {
+        "keepers_not_holding": [],
+        "keepers_rested_on": [],
+        "named_cmip": {
+          "cmip": "ebac30b9d92ba0d337697002a4a22412bda178ba1fda86266b10434362134fb4",
+          "stub": "task 18 body, none: its part about obligations is \"none\": no obligation under these Terms"
+        },
+        "qualifier": "as shown",
+        "reason": "dissolved: its ending condition answers valid, by default (A and B signed acts that would dissolve X), and the body's cMIP, the task 18 stub, gives its part about obligations, \"none\": no open obligation under X is not met or disputed",
+        "rule": "5.5.3",
+        "who": null,
+        "word": "dissolved"
+      },
+      "decides": [
+        "the MIR at b1c8382, Agreements, 5.5.3: \"It is dissolved once its ending condition answers valid (5.5.2) and no open obligation under it is not met or disputed.\"",
+        "the MIR at b1c8382, Agreements, §5, task 18, Produces: \"among them, in every case, the part about obligations, which a body's cMIP MUST give, \"none\" being an answer\"",
+        "the MIR at b1c8382, Agreements, 5.5.3: \"where it gives no part about obligations, which task 18 asks of every body's cMIP, \"none\" being an answer, a verifier answers **not shown** for the dissolution, with the reason that the body gives no such part\"",
+        "the MIR at b1c8382, Agreements, 5.5.2(e): \"**The default ending condition.** Where Terms name no ending condition, it is met where every known party has signed an act that would dissolve the agreement (5.5.4; (a)).\"",
+        "the MIR at b1c8382, Agreements, 5.5.3: \"**Answers of absence.** That an agreement is not dissolved, that no act that would dissolve it exists, that no open obligation is not met: each is given as far as the acts held show, **as shown**, naming how many keepers it rests on, and never as a proof that nothing came after (the frame, §5).\""
+      ],
+      "form_pass": {
+        "answer": "new",
+        "case_on_2cff1a12": null,
+        "differs": null,
+        "sheet": null,
+        "story": "new",
+        "written_on": "the MIR at b1c8382: what the text gained since the part at e330f50e (docs/code/verifier-3-build.md, \"Vectors for what the text gained\")"
+      },
+      "identities": [
+        {
+          "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+          "label": "identity A (test)"
+        },
+        {
+          "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+          "label": "identity B (test)"
+        }
+      ],
+      "layers": {
+        "anchorings": [],
+        "envelope_chain": null,
+        "keepers": [],
+        "money": [],
+        "stand_ins": []
+      },
+      "limits": null,
+      "name": "task 18, 5.5.3: X's ending condition met by default (A's and B's acts that would dissolve it); the body's cMIP (the task 18 stub, none) answers its part about obligations \"none\": X dissolved",
+      "not_held": [],
+      "part": "the text at b1c8382",
+      "question": {
+        "args": [
+          {
+            "id": "eb071fe2797954ce7678ab63f5d3bc9ea6e26296469d518ad92ffe2b82c370a5",
+            "label": "text/task 18/none/X, by A (A and B), no obligation"
+          }
+        ],
+        "ask": "dissolved"
+      },
+      "reader": {
+        "anchoring": null,
+        "on_behalf_of": null
+      },
+      "reading": [
+        "the MOR lead's note of 14 December, piece 3, to check (docs/lead/notes/2026-12-14-for-the-codemeister-after-the-merge.md), naming this story; the answer is the text's, quoted in `decides`",
+        "a kind that would dissolve the agreement is the K7 stub's (`K7 dissolve`), test data: the text names no such kind (5.5.2(e); task 23)",
+        "the stubs of task 18 are stand-ins, for tests only (grammar.json, `stubs`)"
+      ],
+      "sheet_line": null,
+      "status": "new",
+      "stubs_asked": [
+        {
+          "answered": "none: no obligation under X",
+          "asked": "X's words: what is the part about obligations? (parameters null)",
+          "cmip": "ebac30b9d92ba0d337697002a4a22412bda178ba1fda86266b10434362134fb4",
+          "stub": "task 18 body, none: its part about obligations is \"none\": no obligation under these Terms",
+          "task": "18"
+        }
+      ],
+      "tests": "5.5.3",
+      "verifier_2_case": null
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c7025820b4fa2c8b9fe6975d53a6962cf12c7ccae44bb8eea749c8659768e43ed6dd8afe035820f3e41f304e40587522824934f968cf15cbec7b592547e54952063893f55391c8045818e05cdba4673a94f759490ad89ef0a8280b96b442f4f234ba0558204301986709af0b565282badf6aee693b6fafb562b82787d334ca3c7b574e707558c10c16df4deff0cfcfad12467f6597c0375b591452c0b2576977ab7af812d54c64984f106d2a3232d416b2faaa4b4729c1849b7fed0d6d20f5345c51097ddf1e61cbee6c0fa85a6a295254e9b1cabc2906c0f4557611694503bb97d2bdf105e4965adb0c9466472813a91ba14c0c793a9f641d162e0e762c3ebc040bbe8c2ccef58c9bbb2ed5153a70d71a7a42cd9f97119a5de92bc5b05b0e0166f2a9574b1c380ea3b2862b77e72130496edadb9b920b839b795f03ca764d32cbaf052723f8eab083015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958401e8b64bfd7259b571d7fa022d295a0dd181587d64c35a9814336ac0882777965e8e1a60d5713e81a9d2b6b8c735c775bdec4094295ff330db8e29b12e0f54a7f",
+          "id": "961d2800d45e62199f771bb8a65c036720fbbef69622d2c05c8b2a242496af6b",
+          "key": null,
+          "label": "text/task 18/payer named/X, by A (A and B), B owes A 100/its words",
+          "payload": "a100784d54686520776f726473206f6620746578742f7461736b2031382f7061796572206e616d65642f582c206279204120284120616e642042292c2042206f776573204120313030202874657374292e"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582069b7f8346199887f0a676d1e28f6063adfdea27c9c971f368441cf90559599b2035820424676df6bebfc990d33f5902f468e607ef7b7adb6c95556623c6bfcba74b827045818824218f681d3ee84d3fee089cbf005e201188a64c6deeb51055820df6e3ec615793109250ba4f326c784f4edcdd2bc4147278043a8f8972dc379dc59014ec0b64bfb5cb2e855e78fce1c7e815c23ff1f31f713908a9a47f68c419132a3272de579eddcf57eeee1e84c06b610eb7277192ea8ed0b66578772abf1be41957399f63fffb285fd86542d24700ec17a2b344745849b988d80b3d59d8ec459d6878354d22aa2efb16d9eae76faa7f8c2ddcfdc7f9ee7f209b1969ab6ffba49da412596eb0d087a6ecd423901f5289a9015f7d80be931a95105ee9c4cf8dae9df41c6befbbeae4e4412b0d606a2a3137304e62f9c236d972ef967b9f9a7a8ff61d9044545a003b399b463e5eb85b31917afd0ede92979e5e45782f485ea87303106c245ecf3d977096397a15d7570c7e9b761463708c6afaf9db4986f4ec87636cd8456d65009ad05eb03bde72059ac50f22a07a072a62ef9c236916405d452eda3f5b05bacf818e7e95837d781f54b9a06388e080ad095beaab4ec8940a2a05ee24e213038fbf8b3d1439a2f04f55c83015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c5958406eb76522c230fa910ff4c83d2b1a44c4e2424ce18bdcc7b41b0ba927584525b517cb132e060224ec88852c125fb6666336d6235dfed991ba9bf7852a758c0da6",
+          "id": "b3a3bfd14ae7b6b8924c2e0df40e704d07854d8790f43883e5c0f1d76bc5605d",
+          "key": null,
+          "label": "text/task 18/payer named/X, by A (A and B), B owes A 100",
+          "payload": "a4028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e3503810004825820961d2800d45e62199f771bb8a65c036720fbbef69622d2c05c8b2a242496af6b82582043c003515773fcfdc5b0f7e5925df323fb43aa558aa36375cbf78f5022d35b0f8258201fa283260d81d54e68aa65b1ab93dd44d02745c383b2ce857699989499bbb1c518641380"
+        },
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258207e59ce7f0b7b604472fb0d67beb0918d809e208ae172c42d00e296be7a04cb3a035820dbef72a504a752e7ec638ca530a3cf2fd036c2d37bafddb566730549e521cf93045818af05a3984a26e8fd1c7fc40b270df40301f39414fee1d0d80558201e8dd011bc10b35cf1664b7b20bdaa9b152f7b946bf407ce10e37c1af6bce7465898b348172d04755d2811db58951c46279a1d4bf75acada0ea127be7056cbd52b03aedb8d5691cff684d3944a2032f3b029bb22a61b64a7f53c892610f5567984908f3e4f510e14ded0ca45087a46d475cba86ee5d0e446cf6114683b9d55e07cd2db56e8a7ae8ea5800d43e720b060a4260dec5de54d6f282c107a6a8747da510e2e3ba8a22265678af4896973bfe898f6cb8f62fe47b05e6283015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea5840a2bc89052a71ab91397eddfc04200bfd2964167a5528209462a662896cb02054539241afbd41f1e2b4633c2412cfd3a9e3d6c4bea5fbc0f2fdbd539e6adbea00",
+          "id": "89e1fab131dfcd9f3b21c2d6aa9ec9c842a3625aeeb9537a483e54c6dac2eae0",
+          "key": null,
+          "label": "text/task 18/payer named/B's assent to X",
+          "payload": "a3015820b3a3bfd14ae7b6b8924c2e0df40e704d07854d8790f43883e5c0f1d76bc5605d02000680"
+        }
+      ],
+      "against_sheet": null,
+      "also": [],
+      "answer": {
+        "keepers_not_holding": [],
+        "keepers_rested_on": [],
+        "named_cmip": {
+          "cmip": "43c003515773fcfdc5b0f7e5925df323fb43aa558aa36375cbf78f5022d35b0f",
+          "stub": "task 18 body, by invoice: met where a valid receipt answering the invoice its parameters name meets the value; the payer is the identity that invoice names in `to`; where Money answers the purpose not shown, met is not shown from that receipt"
+        },
+        "qualifier": "as shown",
+        "reason": "met, as the body's cMIP, the task 18 stub by invoice, answers: R, a valid receipt answering I, meets 100; the payer is B, the identity I names in `to`; X names no anchoring (R: text/task 18/payer named/B's receipt R, answering I (an act of Money, stand-in))",
+        "rule": "5.5.3",
+        "who": null,
+        "word": "met"
+      },
+      "decides": [
+        "the MIR at b1c8382, Agreements, §5, task 18, Produces: \"there, the payer is the identity the invoice names in `to` (Money, rule 11), and where Money answers the purpose not shown, met is not shown from that receipt.\"",
+        "the MIR at b1c8382, Money, rule 11, \"Who brings a receipt in\": \"**The payer** is the MOR identity tied to the payment: the identity the invoice a receipt answers names in `to` (rule 8); a receipt the payer brings in is one that identity signs.\"",
+        "the MIR at b1c8382, Agreements, §5, task 18, Produces: \"met may be answered from a valid receipt that meets the amount, with no invoice end, and a cMIP that waits for the invoice end states that cost\"",
+        "the MIR at b1c8382, Agreements, 5.5.3: \"**Met or not met.** Obligations under it are met or not met, as the body's cMIP answers (task 18).\"",
+        "the MIR at b1c8382, Agreements, §2, *A task's output*: \"It is answered met or not met where it asks whether an obligation is met, dissolved or not dissolved of the agreement, and valid or not valid otherwise, naming the cMIP, or the default this part gives the socket, with the words \"by default\", and the ground the check gives; where it rests on the acts held, as shown; where the verifier lacks the cMIP, unchecked.\""
+      ],
+      "form_pass": {
+        "answer": "new",
+        "case_on_2cff1a12": null,
+        "differs": null,
+        "sheet": null,
+        "story": "new",
+        "written_on": "the MIR at b1c8382: what the text gained since the part at e330f50e (docs/code/verifier-3-build.md, \"Vectors for what the text gained\")"
+      },
+      "identities": [
+        {
+          "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+          "label": "identity A (test)"
+        },
+        {
+          "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+          "label": "identity B (test)"
+        }
+      ],
+      "layers": {
+        "anchorings": [],
+        "envelope_chain": null,
+        "keepers": [],
+        "money": [
+          {
+            "act": "994b7ca81013384fc6991e5242e6a8d3fc1fee40e0089f938c651a9e93f5138c",
+            "fields": {
+              "payee": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+              "rails": [
+                "a rail (stand-in)"
+              ],
+              "version": 1
+            },
+            "held": true,
+            "label": "text/task 18/payer named/A's payee pointer P (an act of Money, stand-in)",
+            "money_answers": "Money shows P",
+            "signer": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "stand_in": "an act of Money, labelled a stand-in: only its type, signer and the fields Money's part names (Money, §3) are given; its bytes are Money's, never written here",
+            "type": "payee pointer"
+          },
+          {
+            "act": "1fa283260d81d54e68aa65b1ab93dd44d02745c383b2ce857699989499bbb1c5",
+            "fields": {
+              "amount": [
+                "399a31e2f33ff49377b8942ed7569b8ea5740e2fec4ce8e2cb8ae718da4ce02f",
+                100
+              ],
+              "payee": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+              "serves": "b3a3bfd14ae7b6b8924c2e0df40e704d07854d8790f43883e5c0f1d76bc5605d",
+              "to": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35"
+            },
+            "held": true,
+            "label": "text/task 18/payer named/A's invoice I (an act of Money, stand-in)",
+            "money_answers": "Money shows I, addressed to B; an invoice alone binds nobody (Money, rule 8)",
+            "signer": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "stand_in": "an act of Money, labelled a stand-in: only its type, signer and the fields Money's part names (Money, §3) are given; its bytes are Money's, never written here",
+            "type": "invoice"
+          },
+          {
+            "act": "9fc8686044741c5c8aa5cb64ed1fc1ec52d696884b1c4dd61a11713a5e7afa4a",
+            "fields": {
+              "amount": [
+                "399a31e2f33ff49377b8942ed7569b8ea5740e2fec4ce8e2cb8ae718da4ce02f",
+                100
+              ],
+              "answers": "1fa283260d81d54e68aa65b1ab93dd44d02745c383b2ce857699989499bbb1c5",
+              "paid": "994b7ca81013384fc6991e5242e6a8d3fc1fee40e0089f938c651a9e93f5138c",
+              "rail": {
+                "about": "a stand-in: its proof binds the payee and not the purpose (Money, §2, Rail Module: field 13)",
+                "field_13_binds": [
+                  "payee"
+                ],
+                "module": "a rail Module (stand-in)"
+              },
+              "rail_module_answers": "valid"
+            },
+            "held": true,
+            "label": "text/task 18/payer named/B's receipt R, answering I (an act of Money, stand-in)",
+            "money_answers": "valid (Money, rules 5, 9 and 11): the payer is B, the identity I names in `to`, and R is B's; no other receipt of this payment is held",
+            "signer": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+            "stand_in": "an act of Money, labelled a stand-in: only its type, signer and the fields Money's part names (Money, §3) are given; its bytes are Money's, never written here",
+            "type": "receipt"
+          }
+        ],
+        "stand_ins": []
+      },
+      "limits": null,
+      "name": "task 18, Money's rule 11: B's obligation to pay A 100 under X; A's invoice I names B in `to`; B's receipt R answers I and meets 100: the payer is B: met",
+      "not_held": [],
+      "part": "the text at b1c8382",
+      "question": {
+        "args": [
+          {
+            "id": "b3a3bfd14ae7b6b8924c2e0df40e704d07854d8790f43883e5c0f1d76bc5605d",
+            "label": "text/task 18/payer named/X, by A (A and B), B owes A 100"
+          },
+          {
+            "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "label": "identity A (test)"
+          }
+        ],
+        "ask": "obligation_met"
+      },
+      "reader": {
+        "anchoring": null,
+        "on_behalf_of": null
+      },
+      "reading": [
+        "the MOR lead's note of 14 December, piece 3, to check (docs/lead/notes/2026-12-14-for-the-codemeister-after-the-merge.md), naming this story; the answer is the text's, quoted in `decides`",
+        "Money's acts (payee pointer, invoice, receipt) are stand-in table entries (layers.money), never Money's bytes: their signer, their fields as Money's part names them (Money, §3), and Money's own answer, labelled so (test data); Money's own vectors for rule 11 are not these",
+        "the stubs of task 18 are stand-ins, for tests only (grammar.json, `stubs`)"
+      ],
+      "sheet_line": null,
+      "status": "new",
+      "stubs_asked": [
+        {
+          "answered": "met: R answers I, Money answers it valid, it meets 100; the payer is B, the identity I names in `to`",
+          "asked": "X's words: is B's obligation to pay A 100 met? (parameters [I, 100])",
+          "cmip": "43c003515773fcfdc5b0f7e5925df323fb43aa558aa36375cbf78f5022d35b0f",
+          "stub": "task 18 body, by invoice: met where a valid receipt answering the invoice its parameters name meets the value; the payer is the identity that invoice names in `to`; where Money answers the purpose not shown, met is not shown from that receipt",
+          "task": "18"
+        }
+      ],
+      "tests": "5.5.3",
+      "verifier_2_case": null
+    },
+    {
+      "acts": [
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582084cee854841407d3ebe2ae3b59442b63763ec7e70648f795d1f93251f84c03eb03582034e02b307a41b3303175e7905260d4d5bbaaca1b0b8baefa54a168dcbc7ddab2045818345cfd49eb3bdf406b183199d0fee15b304a74d15ebca6670558206b484556940aac4f28928fc363d1c821203813e656d32932434aecac2d9f6b9f58c75802053161fd400ee482d961f01a5dad97f4624e59be318fe8437b9e0be0436b02ff59ce9bd1b04a8112c1b08e1c11f8394fd5cae225bacbfb58c1c7d3d4a97fda7db973c906c959e84f2ba4e5eef887bae7e6141644c17841254cece95f478f0624a8bedb636f7092174564a19632b51fbf38532aa57dd1680b22ab3412b811b98871d591404597fc28988f8dec32259d9299f8ae8ce83427cf59d19070208cf1d2db04d71badec82bf502e40e3396d637c1524025e45aa9d2d465b65b0b21645aacd520022e583015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840cdbb3cc9e1a398bd13eab6b8f727a9e3db7c679371d510a368ce86cf5740574787667269072d23acfd99c782bbf113b9b66d1b98ff41e7e39c0b16a721aa2321",
+          "id": "6d49e29da87fe9246dc4aa68b217b7021c97ba6aba0afa03a3b953ca0da03e08",
+          "key": null,
+          "label": "text/task 18/purpose not shown/X, by A (A and B), B owes A 100/its words",
+          "payload": "a100785354686520776f726473206f6620746578742f7461736b2031382f707572706f7365206e6f742073686f776e2f582c206279204120284120616e642042292c2042206f776573204120313030202874657374292e"
+        },
+        {
+          "bytes": "83a6005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6015820e663151e6eda315b5cf9d23068292ce0e5edbe88397129ac9f18a90613adc5c702582031c9fef584bd57b8bcedaf69532a115eafd4e831890e3d40f0149e0a52d061530358200f8bdacb31c9656760944e425d620a94c39d733d47256323fcb789e48eabbb16045818b2eb4259d1237fda75cc049bb6d9098cf3818883bc1172f0055820bddfd0d9254a7b1f24be9c0e2750b4e7fb0042a44fff56722d1ce0ff0cc28bb759014e5e24a4b58f6b511e1b70ce9bd1722e9891240843164883b75342324220e325763f2d5fb4d658eb687d1864e448d0ec745092b0a0599bbf559c31a260bbbce5a185161f204a46cc6621b578639c4c119ad1d991dbfc48e08387371e80b7a73d1ee9577f9e7d0d793a0ebed9ff3f8237b138f7123585ea064602511b23fe532838d73b216eaee121826e72570e4d8596ade68f5fbc3472519ee0cd75d0af3d61e3b5dfba29e05c13e19262d982b736ac9570b5ae80cd6824653dfe9b223819634a3ac6edd5fab85765232e3a01da68971ac65d93995c9417f12cb30df4f05f0a2eab98ba3f654282133a4c9b3c6e2a982bc40c38d93df176966a1e93df867a162cfa043a117d7c6837827f8ba812e39c888a3d20817528bf7a0587b8d78e4604d6c6906f8dd96fbc5d3d050b626ed576a315456b921e4ce737badabc1a542357426315892d4c4817dc1622fbdcddc183015820791f8bdf5d5c62bef3e864a302e45543ce8fcf23ae273ca43afde97ae9d62c595840fa37cf60448760df9c902a42dd2e236313dbd12d175149f9fa20380e256fc8c066f63d14ab4e6857ec0c151ee17009f639bf65499c11996510ab96d5b58563b1",
+          "id": "3f0835bda79171f47cf9f62f68fdbcc56302e80c6bde5562aface65e31735e39",
+          "key": null,
+          "label": "text/task 18/purpose not shown/X, by A (A and B), B owes A 100",
+          "payload": "a4028282005820978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6820058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35038100048258206d49e29da87fe9246dc4aa68b217b7021c97ba6aba0afa03a3b953ca0da03e0882582043c003515773fcfdc5b0f7e5925df323fb43aa558aa36375cbf78f5022d35b0f825820d909f0b1da6d9f0842acd167a072dcf95037f2a5ff7cb7b506df5baeb7b1628918641380"
+        },
+        {
+          "bytes": "83a60058204cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e350158201939a44f82c8515e1fd01d16d550d2b52c9da40a5adcee5e06baeb63aa664e0f0258205c79c0935c552580271118380f5716676d89ed7a6baceb3f95e7fda19abf59d60358203192f2bc8d93c75a55426481afd6183b3b4a627f6e3ae9473f2d46d0cc9a158f045818152d7818ae48462a43c24bd6d5c307d67e7022e9dc2acd4e055820e29080d8b36260902f0577af3905792d7aeb70e843fba32cde2a7cc26d44334c589817e49f648974ca2883640301ffbd30d41b512553b54bd13fa030bf39f165494f6f109136c70f334a2c02148582bb060d5ad7989e5ff37730677975f8d45fe992704f5b80a831791b886aa6d001406c27678d5efce9873f98e5b3a50e676613f4497d205a7c942531236631464e9437de7388ed2ccd87d674c1af887b03f8424b6b4161aaf864881b0c4f37c3cbd3e66a599a21fd5fc72b4383015820c225e13d5c2176491320fd393f85a1d1da1d5e68c962aac8cd23404737194cea584051382bb1adf0f277b50bb9caad4dcbea58aff8dd1ffb42bae7b842f7a027ac613138a1f2338e45a9e5ee63b749b68fe8929462759db4211096d2e9a935d0cd6e",
+          "id": "a6d967fb356d3dc7732efb6b85c07a6d972cdff80b3e71e2a8d0f8b9917f7263",
+          "key": null,
+          "label": "text/task 18/purpose not shown/B's assent to X",
+          "payload": "a30158203f0835bda79171f47cf9f62f68fdbcc56302e80c6bde5562aface65e31735e3902000680"
+        }
+      ],
+      "against_sheet": null,
+      "also": [],
+      "answer": {
+        "keepers_not_holding": [],
+        "keepers_rested_on": [],
+        "named_cmip": {
+          "cmip": "43c003515773fcfdc5b0f7e5925df323fb43aa558aa36375cbf78f5022d35b0f",
+          "stub": "task 18 body, by invoice: met where a valid receipt answering the invoice its parameters name meets the value; the payer is the identity that invoice names in `to`; where Money answers the purpose not shown, met is not shown from that receipt"
+        },
+        "qualifier": "as shown",
+        "reason": "Money answers the purpose of the payment R1 records not shown (rule 11: I names none in `to`, the rail's proof binds no purpose, and R2, of the same payment, answers I2): met is not shown from that receipt",
+        "rule": "5.5.3",
+        "who": null,
+        "word": "not shown"
+      },
+      "decides": [
+        "the MIR at b1c8382, Agreements, §5, task 18, Produces: \"there, the payer is the identity the invoice names in `to` (Money, rule 11), and where Money answers the purpose not shown, met is not shown from that receipt.\"",
+        "the MIR at b1c8382, Money, rule 11, \"Who brings a receipt in\": \"**Where two receipts of one payment disagree** in payee (read from `paid`, whose pointer or vault names it), in the invoice they answer, or in amount:\"",
+        "the MIR at b1c8382, Money, rule 11, \"Who brings a receipt in\": \"where the invoice names none in `to`, no receipt decides the purpose: the purpose is **not shown**, naming this rule, and no refund route counts (rule 16)\"",
+        "the MIR at b1c8382, Agreements, §2: \"Not shown is always given with its reason\"",
+        "the MIR at b1c8382, Agreements, §2, *A task's output*: \"It is answered met or not met where it asks whether an obligation is met, dissolved or not dissolved of the agreement, and valid or not valid otherwise, naming the cMIP, or the default this part gives the socket, with the words \"by default\", and the ground the check gives; where it rests on the acts held, as shown; where the verifier lacks the cMIP, unchecked.\""
+      ],
+      "form_pass": {
+        "answer": "new",
+        "case_on_2cff1a12": null,
+        "differs": null,
+        "sheet": null,
+        "story": "new",
+        "written_on": "the MIR at b1c8382: what the text gained since the part at e330f50e (docs/code/verifier-3-build.md, \"Vectors for what the text gained\")"
+      },
+      "identities": [
+        {
+          "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+          "label": "identity A (test)"
+        },
+        {
+          "id": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+          "label": "identity B (test)"
+        }
+      ],
+      "layers": {
+        "anchorings": [],
+        "envelope_chain": null,
+        "keepers": [],
+        "money": [
+          {
+            "act": "4ea9cd5a86a7577f84b9d599069541dbe3c730adba0e7ec1b3d6acbe6fced0dd",
+            "fields": {
+              "payee": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+              "rails": [
+                "a rail (stand-in)"
+              ],
+              "version": 1
+            },
+            "held": true,
+            "label": "text/task 18/purpose not shown/A's payee pointer P (an act of Money, stand-in)",
+            "money_answers": "Money shows P",
+            "signer": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "stand_in": "an act of Money, labelled a stand-in: only its type, signer and the fields Money's part names (Money, §3) are given; its bytes are Money's, never written here",
+            "type": "payee pointer"
+          },
+          {
+            "act": "d909f0b1da6d9f0842acd167a072dcf95037f2a5ff7cb7b506df5baeb7b16289",
+            "fields": {
+              "amount": [
+                "399a31e2f33ff49377b8942ed7569b8ea5740e2fec4ce8e2cb8ae718da4ce02f",
+                100
+              ],
+              "payee": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+              "serves": "3f0835bda79171f47cf9f62f68fdbcc56302e80c6bde5562aface65e31735e39"
+            },
+            "held": true,
+            "label": "text/task 18/purpose not shown/A's invoice I (an act of Money, stand-in)",
+            "money_answers": "Money shows I, addressed to no one (no `to`); an invoice alone binds nobody (Money, rule 8)",
+            "signer": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "stand_in": "an act of Money, labelled a stand-in: only its type, signer and the fields Money's part names (Money, §3) are given; its bytes are Money's, never written here",
+            "type": "invoice"
+          },
+          {
+            "act": "8d8622191c2b029511fab47d994b8db6ae64618b1be451375db8cb750217ae43",
+            "fields": {
+              "amount": [
+                "399a31e2f33ff49377b8942ed7569b8ea5740e2fec4ce8e2cb8ae718da4ce02f",
+                100
+              ],
+              "payee": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+              "text": "a Text act (stand-in)"
+            },
+            "held": true,
+            "label": "text/task 18/purpose not shown/A's invoice I2, another (an act of Money, stand-in)",
+            "money_answers": "Money shows I2, addressed to no one (no `to`)",
+            "signer": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "stand_in": "an act of Money, labelled a stand-in: only its type, signer and the fields Money's part names (Money, §3) are given; its bytes are Money's, never written here",
+            "type": "invoice"
+          },
+          {
+            "act": "34309d2e4fc3df5a03bb8a23ac1f6e7af4804e16f95bc1a6287070febbed0b7d",
+            "fields": {
+              "amount": [
+                "399a31e2f33ff49377b8942ed7569b8ea5740e2fec4ce8e2cb8ae718da4ce02f",
+                100
+              ],
+              "answers": "d909f0b1da6d9f0842acd167a072dcf95037f2a5ff7cb7b506df5baeb7b16289",
+              "paid": "4ea9cd5a86a7577f84b9d599069541dbe3c730adba0e7ec1b3d6acbe6fced0dd",
+              "payment": "one payment (stand-in): the rail Module's answer shows both receipts' proofs to be of the same payment, which reached P",
+              "rail": {
+                "about": "a stand-in: its proof binds the payee and not the purpose (Money, §2, Rail Module: field 13)",
+                "field_13_binds": [
+                  "payee"
+                ],
+                "module": "a rail Module (stand-in)"
+              },
+              "rail_module_answers": "valid"
+            },
+            "held": true,
+            "label": "text/task 18/purpose not shown/B's receipt R1, answering I (an act of Money, stand-in)",
+            "money_answers": "the two receipts of this payment disagree in the invoice they answer; the rail's proof binds no purpose (field 13), and the invoice names none in `to`: no receipt decides the purpose: the purpose is not shown, naming Money, rule 11, and no refund route counts",
+            "signer": "4cd756a80302279a8bd475ca921fae5a37fac30c5b6ae8e46f15e6f0efd90e35",
+            "stand_in": "an act of Money, labelled a stand-in: only its type, signer and the fields Money's part names (Money, §3) are given; its bytes are Money's, never written here",
+            "type": "receipt"
+          },
+          {
+            "act": "3578f648a484c400df2a43b0899feac3ce6ff18ef32f34aad2cc9543cbb2eb1e",
+            "fields": {
+              "amount": [
+                "399a31e2f33ff49377b8942ed7569b8ea5740e2fec4ce8e2cb8ae718da4ce02f",
+                100
+              ],
+              "answers": "8d8622191c2b029511fab47d994b8db6ae64618b1be451375db8cb750217ae43",
+              "paid": "4ea9cd5a86a7577f84b9d599069541dbe3c730adba0e7ec1b3d6acbe6fced0dd",
+              "payment": "one payment (stand-in): the rail Module's answer shows both receipts' proofs to be of the same payment, which reached P",
+              "rail": {
+                "about": "a stand-in: its proof binds the payee and not the purpose (Money, §2, Rail Module: field 13)",
+                "field_13_binds": [
+                  "payee"
+                ],
+                "module": "a rail Module (stand-in)"
+              },
+              "rail_module_answers": "valid"
+            },
+            "held": true,
+            "label": "text/task 18/purpose not shown/A's receipt R2, answering I2 (an act of Money, stand-in)",
+            "money_answers": "the two receipts of this payment disagree in the invoice they answer; the rail's proof binds no purpose (field 13), and the invoice names none in `to`: no receipt decides the purpose: the purpose is not shown, naming Money, rule 11, and no refund route counts",
+            "signer": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "stand_in": "an act of Money, labelled a stand-in: only its type, signer and the fields Money's part names (Money, §3) are given; its bytes are Money's, never written here",
+            "type": "receipt"
+          }
+        ],
+        "stand_ins": []
+      },
+      "limits": null,
+      "name": "task 18, Money's rule 11: B's obligation to pay A 100 under X; A's invoice I names none in `to`; two receipts of one payment, R1 answering I and R2 answering I2, on a rail whose proof binds no purpose: Money answers the purpose not shown: met not shown from that receipt",
+      "not_held": [],
+      "part": "the text at b1c8382",
+      "question": {
+        "args": [
+          {
+            "id": "3f0835bda79171f47cf9f62f68fdbcc56302e80c6bde5562aface65e31735e39",
+            "label": "text/task 18/purpose not shown/X, by A (A and B), B owes A 100"
+          },
+          {
+            "id": "978eda148c7103bb6d644ee999f30a64e5d65685929ae86276704b4acf8b1fd6",
+            "label": "identity A (test)"
+          }
+        ],
+        "ask": "obligation_met"
+      },
+      "reader": {
+        "anchoring": null,
+        "on_behalf_of": null
+      },
+      "reading": [
+        "the MOR lead's note of 14 December, piece 3, to check (docs/lead/notes/2026-12-14-for-the-codemeister-after-the-merge.md), naming this story; the answer is the text's, quoted in `decides`",
+        "Money's acts (payee pointer, invoice, receipt) are stand-in table entries (layers.money), never Money's bytes: their signer, their fields as Money's part names them (Money, §3), and Money's own answer, labelled so (test data); Money's own vectors for rule 11 are not these",
+        "the stubs of task 18 are stand-ins, for tests only (grammar.json, `stubs`)"
+      ],
+      "sheet_line": null,
+      "status": "new",
+      "stubs_asked": [
+        {
+          "answered": "not shown from R1: Money answers the purpose of its payment not shown (rule 11); I names no payer in `to`",
+          "asked": "X's words: is B's obligation to pay A 100 met? (parameters [I, 100])",
+          "cmip": "43c003515773fcfdc5b0f7e5925df323fb43aa558aa36375cbf78f5022d35b0f",
+          "stub": "task 18 body, by invoice: met where a valid receipt answering the invoice its parameters name meets the value; the payer is the identity that invoice names in `to`; where Money answers the purpose not shown, met is not shown from that receipt",
+          "task": "18"
+        }
+      ],
+      "tests": "5.5.3",
+      "verifier_2_case": null
     }
   ],
   "spec": {
@@ -22053,6 +23217,20 @@
       "parameters": "params: null; it declares a Statement of this kind a contest (the MIR at e330f50e, Agreements, §5, task 23: \"or whether it is a contest (5.14.1)\")",
       "stub": "task 23 kind, a contest: a Statement of this kind is a contest (5.14.1); its content is not read",
       "task": "23"
+    },
+    {
+      "cmip": "ebac30b9d92ba0d337697002a4a22412bda178ba1fda86266b10434362134fb4",
+      "for": "tests only: answers from its own parameters, as a table",
+      "parameters": "params: null; it gives the part about obligations, and that part is \"none\" (the MIR at b1c8382, Agreements, §5, task 18: \"the part about obligations, which a body's cMIP MUST give, \"none\" being an answer\")",
+      "stub": "task 18 body, none: its part about obligations is \"none\": no obligation under these Terms",
+      "task": "18"
+    },
+    {
+      "cmip": "43c003515773fcfdc5b0f7e5925df323fb43aa558aa36375cbf78f5022d35b0f",
+      "for": "tests only: answers from its own parameters, as a table",
+      "parameters": "params: `[invoice, value]`: the invoice's act id (a stand-in entry of `layers.money`) and the amount's value. Met where a receipt answering that invoice is held, Money answers it valid, and its amount meets the value; the payer is the identity the invoice names in `to` (Money, rule 11); where Money answers the purpose of that receipt's payment not shown, met is not shown from that receipt (the MIR at b1c8382, Agreements, §5, task 18). It waits for no invoice end, a cost it states",
+      "stub": "task 18 body, by invoice: met where a valid receipt answering the invoice its parameters name meets the value; the payer is the identity that invoice names in `to`; where Money answers the purpose not shown, met is not shown from that receipt",
+      "task": "18"
     }
   ],
   "words": "Answer words are draft 26's (§3.6): shown, not shown, unchecked, invalid; valid, not valid (every check under a socket, naming its cMIP or the default, \"by default\"); fork; dissolved, not dissolved (of an agreement, 5.5.3); met, not met (of an obligation, 5.5.3); and, in the cases written on the MIR at e330f50e, disputed (the frame, §5; Agreements, 5.12.10 and 5.5.3), both sides named in `sides`, and Identity's not valid beside it, each answer marked by `layer`. Qualifiers: as shown (naming the keepers it rests on), as anchored, per anchoring, relied on, set aside, none."

@@ -53,6 +53,8 @@ mod evening;
 pub mod form_pass;
 #[path = "agreements_26_grammar_part.rs"]
 pub mod part;
+#[path = "agreements_26_grammar_text.rs"]
+pub mod text;
 
 // ================================================================ identities, stubs
 
@@ -609,6 +611,12 @@ pub fn write(dir: &Path) {
     // What the MIR's Agreements part (at e330f50e) answers and no vector
     // covered: made last, each in sequences of its own.
     cases.extend(part::json_cases(&draft));
+    // What the MIR at b1c8382 gained since the part: the live cases it
+    // answers otherwise, moved in place (no act touched); then its new
+    // cases, made last, each in sequences of its own.
+    let mir = std::fs::read_to_string(v::repo_root().join("docs/mir/MIR.md")).unwrap();
+    text::apply_moves(&mut cases);
+    cases.extend(text::json_cases(&draft, &mir));
     let mut names: Vec<&str> = cases.iter().map(|c| c["name"].as_str().unwrap()).collect();
     names.sort();
     let n = names.len();
@@ -638,10 +646,10 @@ pub fn write(dir: &Path) {
         }
     }
     v::write_file(dir, "grammar.json", &json!({
-        "about": "The grammar verifier's answers under Agreements draft 26, in the bytes of encoding 3 (both at commit 6c4d9125, draft 26 as the scribe's session P20 left it), each case built from complete acts signed by test identities. Each case lists the acts held (label, id, complete bytes in hex, payload), acts named and not held, the stand-in tables of the layers beside (each keeper's fetch answer: holds, does not hold, cannot be reached; an anchoring's points; Money; an envelope's chain; other stand-ins, each labelled), the reader, the question, what each stub cMIP was asked and answered, and the expected answer: its word, the grammar rule named, its qualifier, the keepers it rests on and those that do not hold the act, who it names, the cMIP named, and the reason. `also` gives further answers. `form_pass` gives the case's marks on the impact sheet on the form pass (story and answer: kept, rewritten; or new) and where the answer differs from the sheet's prediction. Every answer is read from draft 26, quoted in `decides` (each sentence found word for word in draft 26 at 6c4d9125; the sentences of the cases that moved with `for`, in the MIR at 4b21bc72, `spec.agreements_part`; the sentences of the cases written for what the part answers (`form_pass.written_on`), and of lines 66 and 67's move (`moved`), in the MIR at e330f50e, docs/mir/MIR.md, plain sha256 657a564762e55be2cf2db22d10857fbc3ebbdba725d07899f93312fb6e4b7bf9, each naming that commit) and named in `reading`, never from code: no grammar verifier of draft 26 exists yet. TEST DATA: every identity, keeper, anchoring, key, cMIP and stand-in is derived from a fixed label.",
+        "about": "The grammar verifier's answers under Agreements draft 26, in the bytes of encoding 3 (both at commit 6c4d9125, draft 26 as the scribe's session P20 left it), each case built from complete acts signed by test identities. Each case lists the acts held (label, id, complete bytes in hex, payload), acts named and not held, the stand-in tables of the layers beside (each keeper's fetch answer: holds, does not hold, cannot be reached; an anchoring's points; Money; an envelope's chain; other stand-ins, each labelled), the reader, the question, what each stub cMIP was asked and answered, and the expected answer: its word, the grammar rule named, its qualifier, the keepers it rests on and those that do not hold the act, who it names, the cMIP named, and the reason. `also` gives further answers. `form_pass` gives the case's marks on the impact sheet on the form pass (story and answer: kept, rewritten; or new) and where the answer differs from the sheet's prediction. Every answer is read from draft 26, quoted in `decides` (each sentence found word for word in draft 26 at 6c4d9125; the sentences of the cases that moved with `for`, in the MIR at 4b21bc72, `spec.agreements_part`; the sentences of the cases written for what the part answers (`form_pass.written_on`), and of lines 66 and 67's move (`moved`), in the MIR at e330f50e, docs/mir/MIR.md, plain sha256 657a564762e55be2cf2db22d10857fbc3ebbdba725d07899f93312fb6e4b7bf9, each naming that commit; the sentences of the cases written for what the text gained (`form_pass.written_on`) and of the live cases moved on it (`moved`, old and new), in the MIR at b1c8382, plain sha256 b58543924ad8c4eac84c258cbcb2c63a4d24ee3b77c60e603dd23b8e48411b99, each naming that commit) and named in `reading`, never from code: no grammar verifier of draft 26 exists yet. TEST DATA: every identity, keeper, anchoring, key, cMIP and stand-in is derived from a fixed label.",
         "spec": v::spec_json(),
         "asks": ASKS.iter().map(|(a, d)| json!({ "ask": a, "about": d })).collect::<Vec<_>>(),
-        "stubs": stub::ALL.iter().chain(part::stub_part::ALL.iter()).map(|(t, n, p)| json!({ "task": t, "stub": n, "cmip": v::hx(&stub(n)), "parameters": p, "for": "tests only: answers from its own parameters, as a table" })).collect::<Vec<_>>(),
+        "stubs": stub::ALL.iter().chain(part::stub_part::ALL.iter()).chain(text::stub_text::ALL.iter()).map(|(t, n, p)| json!({ "task": t, "stub": n, "cmip": v::hx(&stub(n)), "parameters": p, "for": "tests only: answers from its own parameters, as a table" })).collect::<Vec<_>>(),
         "words": "Answer words are draft 26's (§3.6): shown, not shown, unchecked, invalid; valid, not valid (every check under a socket, naming its cMIP or the default, \"by default\"); fork; dissolved, not dissolved (of an agreement, 5.5.3); met, not met (of an obligation, 5.5.3); and, in the cases written on the MIR at e330f50e, disputed (the frame, §5; Agreements, 5.12.10 and 5.5.3), both sides named in `sides`, and Identity's not valid beside it, each answer marked by `layer`. Qualifiers: as shown (naming the keepers it rests on), as anchored, per anchoring, relied on, set aside, none.",
         "cases": cases,
     }));
