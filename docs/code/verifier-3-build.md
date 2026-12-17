@@ -880,3 +880,152 @@ neither named nor quoted: 7 5.8.6 5.10.1 5.10.3 5.10.7 5.12.1 5.12.2 5.12.9
 8. **The vectors' new forms:** the asks `disputed` and `payment_place`; the answer fields `sides`, `layer`, `named_cmip`, `signatures`; the new stubs named by task number (18, 22, 23) while the old keep their K-names. *Lean:* keep, labelled; the codemeister's form, not the text's.
 9. **The payout.** Written with a power, so the Statement made for X counts in X's name. *Lean:* as written; the case where it counts in no name waits for a clause.
 10. **The fallback with one signer's act** repeats v2 51's answer (**not shown**, 5.1.2, as shown), now from the part's words. *Lean:* keep both; v2 51 moves to the part's words at the one re-signing, when `AGREEMENTS` gets a value.
+
+## Vectors for what the text gained
+
+*17 December 2026, by a session under the codemeister of MOR (Machine, allegedly, narrow hat: bytes, code and vectors). A record of work, not a decision: every reading is the codemeister's session's, to check, and every line of the lead's cited is the lead's reading, to check. Marks: **traced** (read in the text or the files and quoted), **counted** (by script, from the files), **inferred** (a reading).*
+
+**The wish**, quoted from `docs/decisions.md`: "We’re working towards a final draft." (Nobody, allegedly, 10 December 2026, 16:59). **His warning** ("“Not to be used bare”, bigger in the prompts"): "This version of agreements is not to be used bare. Big warning needs to be placed on it." and "If agreements it’s always a cMIP". **The task**, the MOR lead's note of 14 December (`docs/lead/notes/2026-12-14-for-the-codemeister-after-the-merge.md`, piece 3), to check: "Held by you since 12 December, each answer from the MIR as merged, nothing where the text does not settle it".
+
+**In plain words.** The MIR as merged says more than the part did when the last vectors were written. An act missing from the one keeper the Terms name is now an absence ("not shown"), not a refusal ("not valid"). A "disputed" answer now carries "as shown". Words that their signer disowned, and that another party's assent rests on, are disputed. A receipt rests on the pointer it paid. Where one answer would carry two qualifiers, it is given twice, each with its own. A body's cMIP may answer "none" about obligations. The payer of a receipt is the one the invoice names in `to`. This session wrote six new cases for these, and moved seven live cases whose answer the text now gives differently; each moved case keeps its old answer, its old quotations and its old reading inside `moved`. A script compared every case before and after: no act changed a byte, and nothing moved but what is listed. Where the text can be read two ways, nothing was written; those places are the questions below. No verifier code was written.
+
+**The ground** (traced). `docs/mir/MIR.md` on main, last changed at b1c8382: plain sha256 `b58543924ad8c4eac84c258cbcb2c63a4d24ee3b77c60e603dd23b8e48411b99`, checked before starting. Read: the Agreements part whole; the frame's "The answers" and "Sockets"; Money's §2, §3 and rules 1 to 16; Identity's rule 34. Every answer is from those sentences, never from code or an older draft. Agreements' rules are cited by number; the frame, Identity and Money by part and title (the frame, "The answers"; Identity, rule 34, "Acts left out or disowned are not valid"; Money, rule 11, "Who brings a receipt in"). The acts still name `SPEC_DRAFT_26`, a stand-in. No file under `core/src`, `core/tests`, `docs/mir`, `spec/`, `wasm/` or `.github/`, and not the ledger, changed.
+
+**The builder** (traced). `core/examples/support/agreements_26_grammar_text.rs` (new): the six cases, each made last, in sequences of its own; the seven moves, applied by name after every other case is built (`apply_moves`), touching answers, `decides` and `reading` only, never an act; and a check that every quotation is found word for word in `docs/mir/MIR.md` while that file is still the MIR at b1c8382 (by its plain sha256). `agreements_26_grammar_part.rs`: its helpers made visible to the new module (`pub(super)`), no output changed. `agreements_26_grammar.rs`: the new module called, its two stubs added to the file's `stubs`, one clause added to `about`. The README gains a paragraph, the invoice stand-in and the two stubs.
+
+### A. The moves of live cases (traced; counted)
+
+Each moved case carries `moved`: `on`, `old`, `new`, `by` (the lead's note, quoted), `why` (the MIR at b1c8382, quoted), and what it carried before (`decides_before`, `reading_before`, `reason_before`). Its `decides` now quotes the MIR at b1c8382 only.
+
+1. **The one-keeper case**, "5.8.2: an act not at the where: keeper K, the one keeper named, does not hold B's note: not valid, by default; it is no act of the agreement": **not valid**, 5.8.3, as shown → **not shown**, 5.8.3, as shown, naming K, the keeper asked. Decides: 5.8.3, "**One keeper or several.** An act that is at none of the keepers named, one or several, is an absence, never a no: it is **not shown** at the where, naming the keepers asked; **not valid** is for an act at some of several keepers and not at as many as the socket asks." The name keeps its old words: it is the case's key, and `moved` says what changed.
+2. **Disputed, as shown.** 5.12.10: "An act made within an agreement, or a payee pointer a party's receipt paid for it (Money, rules 4 and 5), … is **disputed**, **as shown**: the answer rests on the acts held, the rotation and the act relied on." Moved, `none` → **as shown**, each **disputed**, 5.12.10:
+   - "5.12.10: A's note within X, which A's rotation disowns, and on which B's note rests …";
+   - "5.12.10: B's note, which rests on A's note that A's rotation disowns: disputed with it, both sides named";
+   - "5.12.10: A's note within X, which A's rotation leaves out, and on which B's note rests …";
+   - "5.12.10: B's payment toward X's obligation landed on A's payee pointer P, which A's rotation disowns: the obligation is disputed …";
+   - "5.12.10: A's payee pointer P, which A's rotation disowns, on which B's note within X rests …".
+   **The one under 5.5.3** ("5.5.3: X's ending condition met by default …: whether X is dissolved is disputed"): its own answer, **disputed**, 5.5.3, keeps `none`: neither 5.5.3 nor 5.12.10 gives the dissolution's disputed a qualifier in so many words (question 1). Its second `also`, the obligation's **disputed**, 5.12.10, is the same answer as the fourth case above, and moves with it, `none` → **as shown**, listed in its `moved`.
+3. **Found by reading** (B's sentences reaching live cases):
+   - "5.12.10: A's payee pointer P, which A's rotation disowns, on which B's note within X rests (it names P in `relies_on`, and R in `settlement`) …": B's receipt R, held in the case, names P in `paid`, and on the MIR at b1c8382 a receipt rests on what it names in `paid` (5.12.10: "or, a receipt, in `paid` (Money, §3)"); "who relied, the signer of the act that rests on it, with that act". So `sides.relied` gains B, with R, beside B's note, and the reason says so. Word and rule unchanged; listed in `moved.also_moved`.
+   - The live 5.2.5 cases ("X's words, a Text act, disowned by A's key change …"; "… which A's rotation disowns …"; "… which A's rotation leaves out …") hold no other party's assent: their **unchecked** stands. No live case answers whether disowned words are disputed. Nothing else found.
+
+### B. The new cases, one line each (traced; 6, counted)
+
+Each carries its rule (`tests`), the sentences that decide it, naming the MIR at b1c8382 (`decides`), and its story in its name.
+
+1. 5.2.5 with 5.12.10, `disputed`: "X's words, a Text act, which A's rotation disowns, and on which B's assent rests (it names X in `terms`, and X names the words in `body`): the words disputed, as shown, both sides named; Identity's not valid beside it; the Terms unchecked as to 5.2.2": **disputed**, 5.12.10, as shown; disowned: A, with the words and the rotation; relied: B, with B's assent; also **not valid**, Identity, rule 34 (Identity's), and **unchecked**, 5.2.5, of X. Decides: 5.2.5, "… words whose signer's rotation left them out or disowned them, on which another party's assent rests (it names the Terms in `terms`, and the Terms name the words in `body`), are **disputed**, both sides named, by 5.12.10's own terms." **Beside it, the case with no other party's assent, is live**: "5.2.5: X's words, a Text act, which A's rotation disowns: the Terms stand; whether they are invalid under 5.2.2 is unchecked, with that reason" (and its twin, "left out"): nothing added.
+2. 5.12.10, `disputed`: "A's payee pointer P, which A's rotation disowns, paid by B's receipt R toward B's obligation under X (R names P in `paid`), no Statement naming P: disputed through the receipt alone, as shown, both sides named; Identity's not valid beside it": **disputed**, 5.12.10, as shown; disowned: A, with P and the rotation; relied: B, with R; also **not valid**, Identity, rule 34.
+3. Two qualifiers, `act_stands`: "5.12.6, 5.8.5, two qualifiers: X names anchoring T; A's line forks, B's note M rests on A's second note, which A's resolve sets aside; every act anchored: M stands, relied on, set aside, and, a second answer beside it, as anchored": **shown**, 5.12.6, relied on, set aside; also **shown**, 5.12.6, as anchored. The place: §2, "Where one answer would carry two qualifiers, a second answer is given beside the first, each with its own."; 5.12.6, "A verifier MUST show that act, and every answer resting on it, as **relied on, set aside**."; 5.8.5, "Where Terms name an anchoring, a verifier counts an act under them only once that act is anchored to it." and "Every verifier uses the anchoring the Terms name for that agreement's answers that turn on an anchoring, … and qualifies them **as anchored**". A line's fork, not two attempts to dissolve: under an anchoring those are ordered and no fork (5.5.5). Form: the second answer in `also`, no new field.
+4. Task 18, `dissolved`: "X's ending condition met by default …; the body's cMIP (the task 18 stub, none) answers its part about obligations "none": X dissolved": **dissolved**, 5.5.3, as shown, the stub named. **The other story is live**: "5.5.3: the ending condition valid by default; the K1 stub's parameters give no part about obligations: not shown" (**not shown**, 5.5.3, "the body gives no part about obligations"), the answer 5.5.3 still gives: nothing added.
+5. Money's rule 11, `obligation_met`: "B's obligation to pay A 100 under X; A's invoice I names B in `to`; B's receipt R answers I and meets 100: the payer is B: met": **met**, 5.5.3, as shown, the task 18 stub by invoice named.
+6. Money's rule 11, `obligation_met`: "… A's invoice I names none in `to`; two receipts of one payment, R1 answering I and R2 answering I2, on a rail whose proof binds no purpose: Money answers the purpose not shown: met not shown from that receipt": **not shown**, 5.5.3, as shown. Money's answer is a stand-in ("the purpose is not shown, naming Money, rule 11"); Money's own vectors for rule 11 are not these.
+
+**Left out** (traced): none of B's asks was left out for want of a field or a form. Not written as cases of their own, for the reasons in questions 3 and 4: B's assent that rests on the disowned words, and whether the Terms themselves are disputed.
+
+**Stand-ins** (traced), each labelled in its case: a rotation (2 cases); Money's payee pointer, invoice and receipt (`layers.money`, never Money's bytes; an invoice is a new stand-in type, its fields as Money's §3 names them, and a receipt's stand-in may give `answers`, the rail Module's field 13 and that two receipts are of one payment); an anchoring's points (1 case); two new stubs of task 18, "none" and "by invoice". **For tests only.**
+
+### C. 5.6.4 and 5.8.5, as reworded: every live case under either (traced; nothing written)
+
+| Case | Answer | The sentence that decides it now (the MIR at b1c8382) |
+| --- | --- | --- |
+| line 29: no keeper named; the reader holds an anchoring of its own … | valid, 5.8.5, per anchoring (beside valid, 5.4.1, as shown) | 5.8.5: "it gives the answer of a keeper or an anchoring of a reader's own choosing, or of one named only by a rule the parties never signed, only as that reader's, named so, and never as the Terms' own." |
+| line 78: Terms naming keeper K …; the reader's anchoring X shows neither … | not shown, 5.8.5, per anchoring (beside valid, 5.4.1, as shown) | the same sentence |
+| 5.8.5: Terms that state anchoring T, no anchoring of them held: not shown, not yet anchored … | not shown, 5.8.5, as anchored | 5.8.5: "Until the Terms themselves are anchored, it counts nothing under them and answers **not shown**, **as anchored**, with the reason "not yet anchored"." |
+| 5.8.5: Terms that state anchoring T, anchored to it: shown, as anchored | shown, 5.8.5, as anchored | 5.8.5: "Once they are anchored, a verifier reads them from their anchoring, …"; "… and qualifies them **as anchored**" |
+| 5.6.4: G's assent …; shown after the acts that dissolve D: not valid, naming 5.6.4 | not valid, 5.6.4, as shown | 5.6.4: "A verifier MUST answer from the order the acts show (5.13), **as shown**." "Where it is shown after them, the answer is **not valid**, naming this rule." |
+| 5.6.4: G's assent …; the acts that dissolve D shown after it: it counts | shown, 5.6.4, as shown | 5.6.4: "Where the acts that dissolve the agreement are shown after it, the act counts." |
+| 5.6.4: G's assent …; nothing shows the order: not shown | not shown, 5.6.4, as shown | 5.6.4: "Where nothing shows their order, it is **not shown** as counting through those Terms." |
+| 5.6.4: D ended by an anchoring …; G's assent … anchored at 150: not valid | not valid, 5.6.4, as anchored | 5.6.4: "Where the Terms name an anchoring, the order is read only from the act's own anchoring to it (5.8.5), **as anchored**."; "Where it is shown after them, the answer is **not valid**, naming this rule." |
+| 5.6.4: D ended by an anchoring …; G's assent … anchored at 50: it counts | shown, 5.6.4, as anchored | the anchoring sentence; "Where the acts that dissolve the agreement are shown after it, the act counts." |
+| 5.6.4: D ended by an anchoring …; G's assent …, not anchored to T | not shown, 5.6.4, as anchored | 5.6.4: "An act not anchored to it is **not shown** as counting through those Terms, **as anchored**, with the reason that it is not anchored." |
+| 5.8.5: Terms that state anchoring T, no anchoring of them held: provisional …: B's assent not shown as counting | not shown, 5.8.5, as anchored | 5.8.5: "Until the Terms themselves are anchored, it counts nothing under them and answers **not shown**, **as anchored**, with the reason "not yet anchored"." |
+| 5.8.5: X states anchoring T, anchored at 20; B's assent … anchored at 10: counted from point 20 | shown, 5.8.5, as anchored | 5.8.5: "Once they are anchored, a verifier reads them from their anchoring, and counts an act made while they were provisional from the later of its own anchoring and theirs." |
+| 5.8.5: X states anchoring T, from which the verifier holds no answer … | unchecked, 5.8.5, none | 5.8.5: "Where a verifier holds no answer from the anchoring the Terms name, or holds two that contradict each other, it answers **unchecked** for every answer that rests on it, and not as shown." |
+| 5.8.5, task 18: X states anchoring T, no anchoring of X held: … not shown | not shown, 5.8.5, as anchored | 5.8.5: "until their own anchoring to it is shown, they are provisional, and a verifier answers an obligation under them neither met nor not met but **not shown**, with that reason (task 18)." |
+
+**Verdict:** no answer of a live case under 5.6.4 or 5.8.5 moves by the rewording; every sentence above was found word for word at b1c8382 by script. One reading touches some of them (question 2): it would add a second answer, not change one.
+
+### The proof (counted, by script)
+
+Before anything changed, the four files were saved outside the repository; after, a script compared every case by name: each act's label, id and bytes; each answer and `also`; every other field.
+
+```
+valid.json identical bytes
+invalid.json identical bytes
+reference-payloads.json identical bytes
+grammar cases before 171, after 177; only before 0, only after 6
+acts of existing cases: 742, byte for byte the same: 742
+existing answers (answer and also) the same: 164 of 171
+moved, expected (listed in `moved`):
+   5.8.2: an act not at the where: keeper K, the one keeper named, does not hold B's note: no...
+      not valid, 5.8.3, as shown -> not shown, 5.8.3, as shown
+      answer 0: fields that differ: reason, word
+   5.12.10: A's note within X, which A's rotation disowns, and on which B's note rests (it na...
+      disputed, 5.12.10, none -> disputed, 5.12.10, as shown
+      answer 0: fields that differ: qualifier
+   5.12.10: B's note, which rests on A's note that A's rotation disowns: disputed with it, bo...
+      disputed, 5.12.10, none -> disputed, 5.12.10, as shown
+      answer 0: fields that differ: qualifier
+   5.12.10: A's note within X, which A's rotation leaves out, and on which B's note rests (it...
+      disputed, 5.12.10, none -> disputed, 5.12.10, as shown
+      answer 0: fields that differ: qualifier
+   5.12.10: B's payment toward X's obligation landed on A's payee pointer P, which A's rotati...
+      disputed, 5.12.10, none -> disputed, 5.12.10, as shown
+      answer 0: fields that differ: qualifier
+   5.12.10: A's payee pointer P, which A's rotation disowns, on which B's note within X rests...
+      disputed, 5.12.10, none -> disputed, 5.12.10, as shown  (and: the side who relied: B's receipt R, held, names P in `paid`, and rests on P; it is named beside B's note)
+      answer 0: fields that differ: qualifier, reason, sides
+   5.5.3: X's ending condition met by default (A's and B's acts that would dissolve it); B's ...
+      also, the obligation: disputed, 5.12.10, none -> also, the obligation: disputed, 5.12.10, as shown
+      answer 2: fields that differ: qualifier
+moved otherwise: 0
+other fields that differ in existing cases:
+   decides: 7 case(s)
+   moved: 7 case(s)
+   reading: 6 case(s)
+file-level field differs: about
+file-level field differs: stubs
+new cases: 6
+counts: grammar 171 -> 177 cases, 742 -> 766 acts (24 new); stubs 11 -> 13; asks 25 -> 25
+MIR at b1c8382, plain sha256 b58543924ad8c4eac84c258cbcb2c63a4d24ee3b77c60e603dd23b8e48411b99
+quotations: 70 `decides` places in new and moved cases name the MIR at b1c8382, 35 distinct sentences; not found word for word: 0
+```
+
+The six cases whose `reading` differs lost the line "the qualifier: … written `none`, the codemeister's session's reading", kept in `moved.reading_before`; the 5.5.3 case gains one line saying why its own answer keeps `none`. The file-level fields are the two new stubs and one clause of `about`.
+
+Rules of Agreements' §4 with a live vector (a case names it in `tests`, `answer.rule` or `also[].rule`, or a checker answer's rule, `invalid` entries or notes), the rules numbered 5.x.y at b1c8382:
+
+```
+before:
+rules of Agreements' §4 (5.x.y) at b1c8382: 49
+with a live vector naming it: 38
+quoted in decides only, named by none: 4 5.1.1 5.5.1 5.8.1 5.13.2
+neither named nor quoted: 7 5.8.6 5.10.1 5.10.3 5.10.7 5.12.1 5.12.2 5.12.9
+after:
+rules of Agreements' §4 (5.x.y) at b1c8382: 49
+with a live vector naming it: 38
+quoted in decides only, named by none: 4 5.1.1 5.5.1 5.8.1 5.13.2
+neither named nor quoted: 7 5.8.6 5.10.1 5.10.3 5.10.7 5.12.1 5.12.2 5.12.9
+```
+
+No rule is gained: every new case answers under a rule already live.
+
+The checks:
+- `cargo test --workspace --locked`: 39 runs, 580 passed, 0 failed, 1 ignored.
+- `gen_vectors_26` run into the repository and again into a scratch directory: every file it writes the same bytes (`cmp`), and the files are those committed. `gen_vectors` then leaves every other vector file unchanged (`git diff --exit-code` on `core/vectors` but `agreements-26/grammar.json`).
+- `python3 core/vectors/check.py`: "all 569 vectors agree (391 verdict vectors judged here)" (its `.pyc` files restored and removed after).
+- `cargo build -p mor-wasm --target wasm32-unknown-unknown --locked`: passes.
+- A scan of the lines this work adds: no personal name, no "/Users/", no server or onion address, no port, no key; the only 64-hex strings outside the files' ids are the MIR's plain sha256, and every id is a test stand-in from a fixed label.
+
+### Questions, one batch, those that change an answer first
+
+1. **The dissolution's disputed (5.5.3): `none` or as shown?** 5.5.3: "and answers **disputed** for whether the agreement is dissolved"; 5.12.10: "is **disputed**, **as shown**" (of the act) and "Every answer of disputed, of that act and of all that rests on it, names both sides"; §2 gives qualifiers "where 5.5.3, 5.8.5, 5.12.6 and 5.12.10 say". Readings: (a) as shown, the dissolution's answer resting on the acts held, the rotation and the act relied on; (b) none, no sentence giving it one. *Lean:* (a), by one clause in 5.5.3. A verifier's answer changes (its qualifier) in one live case.
+2. **As shown and as anchored together.** §2, *A task's output*: "where it rests on the acts held, as shown"; task 18: "met or not met, with its ground, as anchored to the anchoring its Terms name"; 5.8.5: "qualifies them **as anchored**"; and now "Where one answer would carry two qualifiers, a second answer is given beside the first". Readings: (a) as anchored takes the place of as shown where the anchoring the Terms name decides; (b) both, so lines 66 and 67 (**met**, **not met**, as anchored) and the anchored answers of 5.6.4, 5.8.5 and 5.9.1 each gain a second answer, as shown. *Lean:* (a), one clause; nothing written on either reading. If (b), about a dozen live cases gain an `also`.
+3. **Who else is disputed with the words** (5.2.5). B's assent rests on the words (5.2.5's own parenthesis), and "What rests on a disputed act is disputed with it" (5.12.10): the assent would be **disputed** with them. And 5.2.5's "whether they are disputed" has "the Terms" for its subject before the colon, the words after it. *Lean:* the assent disputed with them, a case at the next step; the Terms read as standing (5.2.5: "the Terms stand"), the words alone disputed. A verifier's answer for the assent changes from none written to **disputed**.
+4. **The place of the two qualifiers.** Written where 5.12.6 ("every answer resting on it, as **relied on, set aside**") and 5.8.5 ("answers that turn on an anchoring … **as anchored**") both reach one answer: an act that stands under 5.12.6, under Terms naming an anchoring. *Lean:* right; if 5.8.5 is read as not reaching it, the case's `also` goes.
+5. **The disputed of what rests, and of the obligation, as shown.** Moved with the act's own answer: "What rests on a disputed act is disputed with it." and "An obligation whose payment landed on a pointer its payee disowned is disputed" carry no qualifier themselves; read as within 5.12.10's answer, "**as shown**". *Lean:* as moved.
+6. **"paid for it"** (5.12.10). The receipt is tied to X here through X's body's cMIP, which names it for B's obligation; a receipt carries `for` only where an agreement is payer or payee (Money, rules 4 and 11). *Lean:* "paid for it" is paid toward an obligation under the agreement, as written.
+7. **Rule 11's not shown: its qualifier and rule.** Written **not shown**, 5.5.3, as shown (§2: "where it rests on the acts held, as shown"), the rule named 5.5.3 as every obligation case names it, though the sentence is task 18's. *Lean:* keep.
+8. **The vectors' new forms**: the invoice stand-in; the two stubs of task 18; `moved.also_moved`, `decides_before`, `reading_before`, `reason_before`. *Lean:* keep, labelled; the codemeister's form, not the text's.
+
+Still waiting, not this session: two contradicting answers from one anchoring (Envelopes, task 11); Terms carrying `for` in a grammar case; the one re-signing.
