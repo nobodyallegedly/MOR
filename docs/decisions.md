@@ -236,6 +236,10 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - Then (08:17–08:20), the lead set his sentence as the frame sets its terms, with "something outside MOR". He: "Is « something » the right word?" The lead: no; what every such thing has in common is that it is a record, kept outside MOR, with its own time; it proposed "**Anchoring**: an act pointing to a record outside MOR, to state that the act existed at that point in time. Time is defined by that record, never by MOR." He: "Yes, much better"
 - *Arrived at (to check):* the definition of the anchoring is that line, in the frame, after the knot.
 
+**"Anchoring" is the pointing; what is pointed at is the record** (17 December, 10:56–10:59; from the sweep's second mover, pull request 681, the same commits as 677, opened again from a branch whose name the rule on names allows). The session set one thing apart for him: the word has two senses in the text, his definition's, "an act pointing to a record outside MOR", and, across Agreements, "the anchoring the Terms name", where it means the record. The MOR lead proposed keeping his definition and calling the other thing by the word the definition already gives it, the record. He: "Yes, that is correct. Anchoring is pointing an act via its anchoring socket to an external record."
+- *Arrived at (to check):* anchoring means the pointing only. What is pointed at is the record.
+- *The lead's, to check:* that the frame's definition of 17 December stands as written and does not gain "via its anchoring socket": the one socket named `anchoring` is in Agreements' Terms, where it names the record, and an act under those Terms is anchored to it through the anchoring cMIP and its Module, not through a socket of its own; that the field keeps its name; the wording of each sentence that changes, listed by the pass.
+
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
 **Stint from 26 November 2026: updating the core after the findings.**

@@ -64,3 +64,13 @@ The listers' 63 questions are answered by the decisions above wherever they bear
 1 to 10, 12, 14: kept, each as the session leans. 11: yes, "(§4.1)" inside Text. 13: Agreements' two notes of work (1669, 1721) go to the record with the repeats, in S3.
 
 **For S2, from S1's report**: the three things it left for S2; `MOR/act` in the frame's list of its tags, with A9; "mandate" in the frame, with C6; and whether "pending" and "unknown" are bold where Money now defines them. **For S3**: the eight repeats S1 lists by line, Money's rule 2 saying the bare bake's sentences twice among them, and the pair of C11.
+
+## S2 is in (17 December, 11:05): its eight questions, and one of his, for S3
+
+*S2 placed the moves into the frame (pull request 681, merged; `MIR.md` sha256 eb18dae5…b7b9, recomputed by the lead; 176 written rules; MUST 70, MUST NOT 35, SHOULD 22, MAY 61, each fall a repeat, listed by line). The lead's, to check. S3 runs on that document.*
+
+1 to 6 and 8: kept, each as the session leans. 7: "(§4.1)" inside Text goes to S3.
+
+**His, for S3** (the ledger, 17 December, ""Anchoring" is the pointing; what is pointed at is the record"): the word anchoring means the pointing only. Wherever the text uses it for what is pointed at ("the anchoring the Terms name", "an anchoring is named by its Module and that Module's parameters", "the answers of the anchoring", and the like), it says **the record**: the Terms name the record their acts are anchored to; a record is named by its Module and that Module's parameters; a cMIP reads the record the Terms name. The frame's definition is not touched. The field keeps its name, `anchoring`, and its bytes; the anchoring cMIP, the anchoring Module and task 11 keep theirs; "as anchored" and "anchored to it" stay. Each sentence changed is listed, before and after; where a sentence could mean either, S3 leaves it and lists it.
+
+**For S3, from S2's report**: its seven repeats by line.
