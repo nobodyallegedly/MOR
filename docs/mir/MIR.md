@@ -74,6 +74,30 @@ The core sets no length bound beyond these; homes and relays set their own.
 
 The frame's tags are `MOR/inside`, `MOR/mmr-leaf` and `MOR/mmr-node`.
 
+### Written for people
+
+**The form.** An object a person copies is written in bech32m (BIP-350), in small letters: its label, the separator `1`, its data in bech32's 32 characters, and a six-character checksum. A reader also accepts the same string written all in capitals (BIP-350; a QR code's), and refuses one mixing capitals and small letters.
+
+**The labels**, one per kind of thing hashed, never per meaning:
+
+| Label | What it names | Its data |
+| --- | --- | --- |
+| `mid` | an identity | its 32 bytes, the act id of its genesis |
+| `mact` | an act | its 32-byte act id |
+| `mkey` | a public key, signing or encryption | Identity's `[scheme, key]`, or for an encryption key Envelopes' `enc-key` (Envelopes, §3), in deterministic CBOR |
+| `mspec` | a specification | its 32-byte fingerprint |
+| `mwork` | a work: the hash of its complete plaintext (Envelopes, §3) | its 32-byte work hash |
+
+**A reader refuses, saying why:** a checksum that does not hold; mixed capitals and small letters; a label neither this section nor a specification the reader implements defines; data of the wrong length or shape for its label; and a string of another kind than the one asked, naming both.
+
+**No form for any secret.** No label writes a private key, a seed or a content key: nothing secret can look like something safe to paste.
+
+**Where an identity lives.** The where-it-lives form is the short form followed by `?r=` and an address hint (Identity, §2), percent-encoded where it must be (RFC 3986), repeated with `&r=` for each further hint. The hints lie outside the checksum: hints never decide (§3). A reader MAY look there first; what it finds counts only as the signed acts it gets back.
+
+**Bare hexadecimal stays accepted** for a 32-byte hash: 64 characters, 0 to 9 and a to f, read as the kind the reader asked for.
+
+**A kind a cMIP defines** MAY write its own objects in the same form under a label of its own, written in its text, never one of the five above.
+
 ### The act
 
 - **Locked bytes**: the inside, encoded and locked with a content key. The outside commits to them by their hash, the **locked hash**, and to the unlocked inside by the **inside commitment**, a tagged hash of the encoded inside (§3).
@@ -246,7 +270,7 @@ Tasks 1, 3, 6 and 11 are asked another way than through a socket, each as its ro
 
 **Which acts.** Every act of Envelopes, Money, Agreements and Development carries header lines; acts of Identity and of Text find no text, and carry none. Which layer an act is of, and so whether it carries lines, a tool reads from the act's inside, field 0, `spec`, the specification that defines its type, for every act. On a list of acts, an act of Identity or of Text is written by its layer's name and then its type's name, as its part names them, in C3's form; the header still gives it no lines.
 
-**One template.** The template is the one form of the header for every layer. An act's header is the lines the template gives the fields that act carries, and no others. The five common lines are below; each layer's own lines, and the fields of its acts that line C5 names, are in that layer's part. A **statement** is a line whose value is shown; a **pointer** is a line that shows a fingerprint, naming what the row says. A pointer is shown in the forms of "Written for people" (`mid`, `mact`, `mspec`, `mwork`: Identity). A value is shown in the core's names only: never a human word for what acts amount to. An amount is shown in Money's terms (Money, §2). Where a row says "wherever present", an act whose field is absent carries no such line; where a row says "always", the line is written even where the field is absent, with the value the row gives for its absence. In a form, a part in backquotes is written as it stands, and "and" between two parts means that one space separates them.
+**One template.** The template is the one form of the header for every layer. An act's header is the lines the template gives the fields that act carries, and no others. The five common lines are below; each layer's own lines, and the fields of its acts that line C5 names, are in that layer's part. A **statement** is a line whose value is shown; a **pointer** is a line that shows a fingerprint, naming what the row says. A pointer is shown in the forms of "Written for people" (`mid`, `mact`, `mspec`, `mwork`: §3). A value is shown in the core's names only: never a human word for what acts amount to. An amount is shown in Money's terms (Money, §2). Where a row says "wherever present", an act whose field is absent carries no such line; where a row says "always", the line is written even where the field is absent, with the value the row gives for its absence. In a form, a part in backquotes is written as it stands, and "and" between two parts means that one space separates them.
 
 **Positions.** A position in a list is counted from 0 in the bytes, as the encoding counts it, and MUST be shown to people counted from 1: the bytes' position 0 is written `1`.
 
@@ -391,29 +415,7 @@ In a signature, a signing key or a chain-key commitment, the scheme is written a
 
 **The specification an act names.** Every act names, inside, the specification that defines its type (the frame, §3). For the acts below it is written `IDENTITY`: this chapter's name, computed from its own text (Development, rule 26; the frame, §9); its value waits for the frozen text.
 
-#### Written for people
-
-**The form.** An object a person copies is written in bech32m (BIP-350), in small letters: its label, the separator `1`, its data in bech32's 32 characters, and a six-character checksum. A reader also accepts the same string written all in capitals (BIP-350; a QR code's), and refuses one mixing capitals and small letters.
-
-**The labels**, one per kind of thing hashed, never per meaning:
-
-| Label | What it names | Its data |
-| --- | --- | --- |
-| `mid` | an identity | its 32 bytes, the act id of its genesis |
-| `mact` | an act | its 32-byte act id |
-| `mkey` | a public key, signing or encryption | Identity's `[scheme, key]`, or for an encryption key Envelopes' `enc-key` (Envelopes, §3), in deterministic CBOR |
-| `mspec` | a specification | its 32-byte fingerprint |
-| `mwork` | a work: the hash of its complete plaintext (Envelopes, §3) | its 32-byte work hash |
-
-**A reader refuses, saying why:** a checksum that does not hold; mixed capitals and small letters; a label neither this section nor a specification the reader implements defines; data of the wrong length or shape for its label; and a string of another kind than the one asked, naming both.
-
-**No form for any secret.** No label writes a private key, a seed or a content key: nothing secret can look like something safe to paste.
-
-**Where an identity lives.** The where-it-lives form is the short form followed by `?r=` and an address hint, percent-encoded where it must be (RFC 3986), repeated with `&r=` for each further hint. The hints lie outside the checksum: hints never decide (the frame, §3). A reader MAY look there first; what it finds counts only as the signed acts it gets back.
-
-**Bare hexadecimal stays accepted** for a 32-byte hash: 64 characters, 0 to 9 and a to f, read as the kind the reader asked for.
-
-**A kind a cMIP defines** MAY write its own objects in the same form under a label of its own, written in its text, never one of the five above.
+The forms written for people are the frame's (the frame, §3, "Written for people").
 
 #### The envelope
 
@@ -733,7 +735,7 @@ A self-hosted home signs no home receipts: the rotation the identity itself serv
 
 **Resolving an operator.** To check a home receipt, a verifier needs the operator's identity chain, which it obtains from the operator's own homes, like any identity's. A self-hosted identity is resolved from its own home, on its own signatures. When resolving operators leads back to an identity already being resolved, the verifier accepts that identity's chain on its own signatures, as for a self-hosted identity.
 
-**A home's address.** An address hint is where the home can be reached. It is not checked: the operator's identity is what counts, and the operator announces a new address through its own routes, so a home can move servers without any owner rotating. A home is named by its operator's identity; a relay has none of its own (the frame, §7, §9). A null operator means self-hosting: the identity runs its own home. Several null entries count as one operator, the identity itself; an identity naming its own act id as operator in a rotation is the same as a null entry. The first hop from an identity to its home is not the core's: an identity is shared with a pointer to its home, in the where-it-lives form, whose hints decide nothing (§3, "Where an identity lives").
+**A home's address.** An address hint is where the home can be reached. It is not checked: the operator's identity is what counts, and the operator announces a new address through its own routes, so a home can move servers without any owner rotating. A home is named by its operator's identity; a relay has none of its own (the frame, §7, §9). A null operator means self-hosting: the identity runs its own home. Several null entries count as one operator, the identity itself; an identity naming its own act id as operator in a rotation is the same as a null entry. The first hop from an identity to its home is not the core's: an identity is shared with a pointer to its home, in the where-it-lives form, whose hints decide nothing (the frame, §3, "Written for people").
 
 #### 4.5 A rotation as it usually runs
 
