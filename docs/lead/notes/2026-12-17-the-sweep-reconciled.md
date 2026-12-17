@@ -51,7 +51,7 @@ Numbered rules, tasks, fields and kinds: none is renumbered and none reused. The
 Opus 5.5, each a session that did not list, each on the document the one before left, on one branch after another.
 
 - **S1, the moves out of the frame and between chapters**: the reading's moves 1 to 8 (A11, A7, A1, A2, A5, A4, A6, A3); his two; C2, C5, C7, C8, C9, C10, C11, R1, R2 as far as each changes a line; the two flaws; the three wordings.
-- **S2, the moves into the frame**: A10, A9, A8; C1, C3, C4, C6; the anchoring's other sentences cut to pointers.
+- **S2, the moves into the frame**: A10, A9, A8; C1, C3, C4, C6; the anchoring's other sentences cut to pointers. And one clause the codemeister's vectors asked for (17 December, 08:31): in Agreements' 5.5.3, the answer **disputed** for whether the agreement is dissolved carries the qualifier **as shown**, as 5.12.10 gives it to the disputed act and to what rests on it; the lead's reading, to check.
 - **S3, the repeats**: as above, certain ones cut, the rest listed.
 - **S4, the check**, Fable 5.1, moving nothing: every move's table read against the document; the seven cuts; every citation; the counts as the guard reads them; his wordings of 14 and 17 December word for word; and whether any definition now stands in two places.
 
