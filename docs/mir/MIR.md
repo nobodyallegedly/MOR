@@ -322,7 +322,7 @@ A field of the signer's own line (`prev`, §3, and any field a layer's part uses
 
 **No line.** The template never carries a line for any of these: whom an act is addressed to (`to`); a title, or any name of an act; a referral (to check: no chapter's field found: the MOR lead's); any act of Identity, or any of its fields; the nonce, the salt, the locked hash and the inside commitment, the content key (§3); what an act stands on, as a line of its own (each is an entry of C5); a cMIP's author, its text, or a name of it apart from its fingerprint; any answer of a verifier; what the words mean; a human word for what acts amount to (an offer, a sale, a subscription). What else takes no line in a layer's acts is that layer's part.
 
-**The three verbs.** A **relay** is a server operated by an identity, which relays acts; homes and keepers are relays in particular roles (Identity; Envelopes, rule 26). An **uploader** lodges an act at a relay; the relay relays it: it takes the act in, passes it on, reads nothing and vouches for nothing; a client fetches it. The core asks of a relay nothing more: accept the lodge, relay the act, let clients fetch it. A relay MAY do more, as a service; the core does not depend on it. Nothing a relay says is trusted unless it is signed (Envelopes, rule 25). Transport is not specified: how a relay program states what it does, in a language every client reads the same way, is Development's part (Development, §3, "A relay program").
+**The three verbs.** A **relay** is a server operated by an identity, which relays acts; homes and keepers are relays in particular roles (Identity; Envelopes, rule 26). An **uploader** lodges an act at a relay; the relay relays it: it takes the act in, passes it on, reads nothing and vouches for nothing; a client fetches it. The core asks of a relay nothing more: accept the lodge, relay the act, let clients fetch it. A relay MAY do more, as a service; the core does not depend on it. Nothing a relay says is trusted unless it is signed. Transport is not specified: how a relay program states what it does, in a language every client reads the same way, is Development's part (Development, §3, "A relay program").
 
 ## 9. Open technical parameters
 
@@ -1293,7 +1293,7 @@ Rule 23 is not written: Money, rule 2.
 
 #### 4.10 Relays
 
-**Rule 25. Untrusted by default.** A relay takes in the acts, media and sealed containers lodged with it, relays them and lets clients fetch them (the frame, §7). Nothing a relay says is trusted unless it is signed.
+Rule 25 is not written: the frame, §7.
 
 **Rule 26. Operated by identities.** A relay's statements are signed by its operator's identity; a relay is named by its operator's identity and has none of its own (Identity, §4.4). Homes and keepers are relays in particular roles (Identity; Agreements, rule 5.8.1), and the relay at an inbox route is a relay in another.
 
