@@ -56,3 +56,11 @@ Opus 5.5, each a session that did not list, each on the document the one before 
 - **S4, the check**, Fable 5.1, moving nothing: every move's table read against the document; the seven cuts; every citation; the counts as the guard reads them; his wordings of 14 and 17 December word for word; and whether any definition now stands in two places.
 
 The listers' 63 questions are answered by the decisions above wherever they bear on them; S1 to S3 list any that is not.
+
+## S1 is in (17 December, 10:20): its fourteen questions, answered
+
+*S1 placed the moves out of the frame and between chapters (pull request 673, merged; `MIR.md` sha256 39e1d9f9…81e6, recomputed by the lead; 177 written rules, Envelopes' rule 23 being "not written" for Money's rule 2; every obligation word's count unchanged). The lead's, to check. S2 runs on that document.*
+
+1 to 10, 12, 14: kept, each as the session leans. 11: yes, "(§4.1)" inside Text. 13: Agreements' two notes of work (1669, 1721) go to the record with the repeats, in S3.
+
+**For S2, from S1's report**: the three things it left for S2; `MOR/act` in the frame's list of its tags, with A9; "mandate" in the frame, with C6; and whether "pending" and "unknown" are bold where Money now defines them. **For S3**: the eight repeats S1 lists by line, Money's rule 2 saying the bare bake's sentences twice among them, and the pair of C11.
