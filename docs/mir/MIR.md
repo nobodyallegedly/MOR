@@ -922,7 +922,7 @@ Key storage, backup and recovery are Modules built on this vocabulary; they need
 The values these rules depend on and this part does not fix.
 
 - **The specification an act of Identity names** (`IDENTITY`, §3): this chapter's name, computed from its own text (Development, rule 26; the frame, §9); its value waits for the frozen text.
-- **A shorter proof that an act lies within a kept ancestry** than rebuilding the line (the running summary's peaks and a path): not in this draft, and to be written before the freeze: without it, a rotation makes earlier acts unchecked to a reader who cannot rebuild the line. A verifier that cannot rebuild a kept line answers unchecked, never not valid; such a proof can follow without changing any act (to check: the codemeister's to write, in a session of its own).
+- **A shorter proof that an act lies within a kept ancestry** than rebuilding the line (the running summary's peaks and a path): not in this draft, and to be written before the freeze: without it, a rotation makes earlier acts unchecked to a reader who cannot rebuild the line. A verifier that cannot rebuild a kept line answers unchecked, never not valid; such a proof can follow without changing any act (to check: the codemeister's to write).
 - **How a home is queried**: the requests and answers for an identity's chain, its home receipts, routes, names, public links, log summaries and proofs: transport's, which is not specified (the frame, §7; Development, §3, "A relay program"). The core fixes only what a verifier checks of what it is handed: the acts, and the proofs in the encoding §3 gives.
 - **Length bounds**: none beyond the formats'; homes and relays set their own.
 
@@ -1652,7 +1652,7 @@ A word in bold is defined where it first appears, here, in the frame or in the p
 
 Every format of this part is closed (the frame, §3): bytes outside it are not an Agreements act, answered under the rule of encoding 3 that gives the form at fault (case 1, below), and never reach §4. The acts are written as every act is (the frame, §3): the payload of a Terms act and of a Statement is a closed map with numbered fields, in deterministic CBOR, with the conventions of the frame (the frame, §3). Every field here is listed with the rules that read it; a field no rule reads is not here. Every socket holds a cMIP by fingerprint, with its parameters, which only that cMIP reads. An act of another layer, of a type a power's sort names, is read by this part for its `for` only: its other fields and its form are its own layer's; made for an agreement, it counts in the agreement's name where 5.6.1(b) says so, and is that layer's act, not one of the agreement's acts. A mark "(header: A1)" names the line of the header that translates the field for people (below); no rule reads the header.
 
-**The specification an act names, and its type** (E2). Terms are type 0, a Statement type 1. The specification is written `AGREEMENTS`: this chapter's name, computed from its own text (Development, rule 26; the frame, §9); its value waits for the frozen text. Encoding 3 computes it as the core computes this document's fingerprint (`Spec::mir_file_hash`; Development, rule 26 and §3), and gives draft 26's own, `SPEC_DRAFT_26` (`7ddb3b11…`), as the value its vectors rest on (§6). Under `AGREEMENTS`, a type other than 0 or 1 is not an Agreements act; an act that names another specification is no act of this part, and gets no answer here (the frame, §3).
+**The specification an act names, and its type** (E2). Terms are type 0, a Statement type 1. The specification is written `AGREEMENTS`: this chapter's name, computed from its own text (Development, rule 26; the frame, §9); its value waits for the frozen text. Encoding 3 computes it as the core computes this document's fingerprint (Development, rule 26 and §3). Under `AGREEMENTS`, a type other than 0 or 1 is not an Agreements act; an act that names another specification is no act of this part, and gets no answer here (the frame, §3).
 
 **The act around the payload** (E1, E3). A Terms act and a Statement are everyday acts: their outside names their signer and the binding of their signing key (Identity, §4.2), their inside carries `prev`, a position and a running summary, the next of all the signer's acts, a Text act included (the frame, rule 4), and they MAY be public or private. An act of this part MUST NOT carry `objects`: one that does is not an Agreements act (E3). It MAY carry `refs` and a hint (Envelopes, rule 6; the frame, rule 6); `prev` and `refs` are knots, read by 5.13 as a naming in the payload is.
 
@@ -1969,11 +1969,11 @@ Agreements' tasks are 18 to 24 of the one numbering (the frame, §6). Each is a 
 
 The values these rules depend on and this part does not fix.
 
-- **The specification an act of Agreements names** (`AGREEMENTS`, §3): this chapter's name, computed from its own text (Development, rule 26; the frame, §9); its value waits for the frozen text. The vectors on `claude/verifier-3` rest on draft 26's own, `SPEC_DRAFT_26` (encoding 3, E2), which this part does not reuse.
+- **The specification an act of Agreements names** (`AGREEMENTS`, §3): this chapter's name, computed from its own text (Development, rule 26; the frame, §9); its value waits for the frozen text.
 - **How Terms name their anchoring** (§3, `anchoring`; 5.8.5): how the 32 bytes of key 9 name an anchoring's Module and that Module's parameters (the frame, §6; Envelopes, §5): the anchoring task's.
 - **How an act is anchored** (5.8.5, 5.6.4): what the Module named gives, through the anchoring task (Envelopes, task 11), as an act's anchoring, and how a verifier holds it.
 - **How a cMIP declares what it needs** (5.8.4; §5, "The tasks handed to cMIPs"): field 14 of its specification (Development, §3 and §5); **how a cMIP names a part** (task 18): a cMIP that reads parts names them in its own parameters; the core gives no form (Development, §6).
-- **The pair's `spec`** (§3, E28): a fingerprint, a chapter's name or a specification's act id (Development, rules 1 and 26); the vectors' stand-ins are spec hashes of draft 12's form, labelled so, until the codemeister moves them.
+- **The pair's `spec`** (§3, E28): a fingerprint, a chapter's name or a specification's act id (Development, rules 1 and 26).
 
 ## Development
 

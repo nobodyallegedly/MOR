@@ -2113,3 +2113,16 @@ What the old rule said beyond his rewording, and no longer says: "Every "before"
 - Money, rule 5 and task 17's row, and Development, §3, "The header lines", gained "(the frame, §3)" beside "an anchoring".
 
 The other sentences that say what an anchoring is stay, listed for S2 in `report.md`, "Left for S2".
+
+### 15.2 Notes of work, out of the MIR (move 1, A11)
+
+Each left the MIR whole; it is recorded here, word for word, and the line it left keeps what is the protocol's.
+
+| Item (the reading's) | Where it stood | What left, word for word | What the line keeps |
+| --- | --- | --- | --- |
+| Identity 1.40 | Identity, §6, "A shorter proof that an act lies within a kept ancestry" | ", in a session of its own" | the mark "(to check: the codemeister's to write)": the shorter proof is still not written, and the mark stays until it is |
+| Agreements 30 | Agreements, §3, "The specification an act names, and its type" | "(`Spec::mir_file_hash`; …)" and ", and gives draft 26's own, `SPEC_DRAFT_26` (`7ddb3b11…`), as the value its vectors rest on (§6)" | "Encoding 3 computes it as the core computes this document's fingerprint (Development, rule 26 and §3)." |
+| Agreements 30 | Agreements, §6, "The specification an act of Agreements names" | "The vectors on `claude/verifier-3` rest on draft 26's own, `SPEC_DRAFT_26` (encoding 3, E2), which this part does not reuse." | the bullet's first sentence |
+| Agreements 30 | Agreements, §6, "The pair's `spec`" | "; the vectors' stand-ins are spec hashes of draft 12's form, labelled so, until the codemeister moves them" | "a fingerprint, a chapter's name or a specification's act id (Development, rules 1 and 26)." |
+
+Money 1-28 (Money, §3, the vault's `source`, "a descriptor or extended key, the key of a node that issues one, or a fixed address for rails with neither"): stays, an example and no note of work; the reading leaves it to the lead (its question 1).
