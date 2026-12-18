@@ -259,3 +259,364 @@ Most tasks are asked through a socket of an act of their layer; each layer's par
 - **The identifier of a relay** is the identity that operates it, and none of its own.
 - **The nesting depth** of an act is at most 128 levels below the outermost item (§3, Encoding and conventions).
 - **Test vectors** of the running summary over 0 to 11 acts are given with Envelopes' conformance vectors.
+
+# Identity
+
+## 1. Purpose
+
+Identity gives every act its signer. This part states which keys sign for an identity, how those keys change, where an identity's acts are kept and found, what of an identity's acts a change of keys keeps, how an identity is named and linked, and how an identity ends. An act of Identity is checked by this part and the frame, and by nothing else. No format of this part lists `for`, `text` or a route to a text (the frame, §4).
+
+## 2. Definitions
+
+- **Signing key**: the key that signs an identity's acts outside its identity chain. It is declared, with its scheme, by the chain act that binds it, and signs for the identity until the next rotation binds another. It never adds to the identity chain (rule 6).
+- **Chain key**: the key that signs an identity's rotations, and nothing else. It is committed before it is used: each chain act carries the commitment of the chain key that will sign the next rotation, and that rotation's signature reveals the key. A chain key signs once.
+  ***Included commentary.** There are two keys so that they can be kept apart, for safety. The chain key is used once, for one rotation; storing it in a client makes no sense.*
+- **Owner**: whoever holds an identity's current signing key and the chain key its chain last committed. *Stated cost:* whoever holds both keys is the owner: an identity taken with both keys can be ended, rotated or linked only by whoever took it, and the core has no act by which the one robbed says so.
+- **Identity chain**: the line of one identity's chain acts: its genesis, then its rotations, each naming the one before it by act id and carrying its **position**, 0 for the genesis and 1 for the first rotation. A **chain act** is a genesis or a rotation.
+- **Genesis**: the act that begins an identity (type 0). Its act id is the identity.
+- **Rotation**: a chain act (type 1), signed by the chain key, that binds a new signing key, commits the next chain key and records what of the identity's sequences is kept; it may also change the homes, the home rule, the declarations or the audit, disown acts, or carry the end.
+- **Everyday act**: every act of an identity but its chain acts. It is signed with the signing key, carries `signer`, `binding` and `prev`, and lies in one of the identity's sequences (the frame, §3, Sequences). Its `binding` names the chain act that bound the key that signs it. An identity keeps one sequence or several, as its owner chooses; devices working in parallel keep separate sequences.
+- **Kept tip**: an entry of a rotation naming, for one sequence of the identity, the last act the rotation keeps, with that act's position and the running summary over the sequence up to and including it. The **kept ancestry** of a rotation is its kept tips and every act they descend from through `prev`, so that anyone can show that an act lies within it without opening a private act.
+- **Disowned**: named by a rotation, by act id, as not the identity's own, though within its kept ancestry.
+- **Home**: a relay (the frame, §7) in the role this part gives it: it holds an identity's chain acts and the acts of its sequences, serves them to whoever asks, and signs a home receipt for each chain act it accepts. A home is declared by the identity of its **operator**, which signs the home's receipts, log summaries and objections, and by an **address hint**, a text saying where the home can be reached, never checked. A home is named by its operator's identity and by nothing of its own; it never signs for the owner; "home" names a role, not a size. Homes are counted per operator (rule 2). A home whose operator is the identity itself is **self-hosted**, and an identity that is its own home is a **self-hosted identity**.
+- **Home receipt**: an act (type 2) by a home's operator stating that the chain act it names is the first valid act the home accepted for that identity at that position, and at which position in the home's own log. It counts only alongside the act it names.
+- **Home rule**: what decides, among an identity's homes, which homes' receipts make a rotation count, and which of two competing rotations counts: one home **authoritative**, or a **threshold** of distinct operators; declared by the identity, or the default this part gives (rule 41).
+- **Counts**: of a chain act, that it is the chain's act at its position for every verifier; of a receipt, an objection, an absence statement or a cosignature, that it is read toward what it is evidence of.
+- **Log summary**: an act (type 9) by a home's operator stating the size of the home's log of receipts and its root, a Merkle tree hash over the log. An **auditor** is any identity the owner declares to check that each new log summary of a home extends the last, to cosign it, and to sign absence statements; an auditor need run no relay. A **cosignature** (type 10) is an auditor's act over a log summary; an **absence statement** (type 13) is an auditor's act naming a homeless rotation and a home it found not answering. An **audit** is a declaration by the identity that its homes' receipts count only under a log summary **cosigned** by at least a stated number of its auditors (rule 52).
+- **Route**: an entry of a routes act (type 3) stating where acts of one **scope** are found, the scope being a specification or everything else. An **outbox route** says where the identity's own acts of that scope are fetched; an **inbox route** says where others deliver acts of that scope addressed to it. Everything in a route is a hint.
+- **Name**: an act (type 4) by which an identity claims a text as its name under a naming cMIP (task 2); a **name withdrawal** (type 5) ends the claim.
+- **Link**: a two-sided tie between an identity and another identity, or an account on another protocol: a **link claim** (type 6) by one side and a **link confirmation** (type 7) by the other; a **link termination** (type 8) by either side ends it. Either side may start a link: an account on another protocol signs first, and the MOR identity publishes the claim carrying that signature as its proof. A link gives no authority.
+- **Declaration**: an entry of a genesis or a rotation stating, under a specification and a kind that specification defines, a value; the layers' parts and cMIPs' specifications define the kinds. The **declarations slot** is the field that carries them, which only the chain key changes (rule 31).
+- **End**: the declaration, of the kind this part defines under its own name, by which the identity ends on MOR. An end whose value points to an account on another protocol is the **transfer**: the identity ends here, one way, and points to where its holder continues.
+- **Homeless rotation**: a rotation marked homeless, by which an owner whose homes are **gone**, shown no longer to serve as rule 46 says, moves the identity to new homes under the new homes' receipts.
+- **Objection**: an act (type 12) by the operator of a home a homeless rotation leaves, naming the homeless rotation and showing the home alive after it was made.
+- **Closure**: a flag carried in an operator's own rotation stating that every home of that operator stops serving every identity (rule 50).
+- **Escape endorsement**: an act (type 14) signed with the owner's current signing key, naming a homeless rotation; with it the homeless rotation carries both keys, and is an **escape with both keys** (rule 53). It may name earlier rotations at the same position as **abandoned**: rotations the owner gives up, which never count afterwards.
+- **Final**: of a homeless rotation, that no objection can make it not valid any longer (rule 55); until then it is **provisional**.
+- **Succession** and **recovery**: Identity has no succession: no act of this part makes an identity another's, and no one acts in an identity's name. The recovery this part gives an owner is the escape with both keys; there is no other.
+
+## 3. The data each act carries
+
+### Identity's conventions
+
+- **The chain key commitment** is the tagged hash, tag `MOR/safety`, of the scheme's bytes followed by the key's bytes. The scheme's bytes are one byte holding the number of a founding scheme, or the 32 bytes of the fingerprint of a specification that defines a scheme. A verifier MUST compute it from the scheme and the key as the rotation's signature gives them; a signature whose scheme is not the one the commitment was computed over does not match it.
+- **The signature schemes.** The founding schemes and the lengths each sets:
+
+| scheme | name | public key | signature | used by |
+| --- | --- | --- | --- | --- |
+| 1 | Schnorr over secp256k1 (BIP-340) | 32 bytes, x-only | 64 bytes | signing keys |
+| 2 | SLH-DSA-SHA2-128s (FIPS 205) | 32 bytes | 7,856 bytes | chain keys |
+| 3 | SLH-DSA-SHA2-128f (FIPS 205) | 32 bytes | 17,088 bytes | chain keys |
+| a fingerprint | as the specification defines | as defined | as defined | either, as the specification says |
+
+  A signature under scheme 2 or 3 is made in FIPS 205's pure mode, with no pre-hash, over the 32 bytes of the act id, with the context string `MOR`. A key or a signature of a founding scheme whose length is not the table's makes the act invalid. No check turns on the column "used by": a rotation's validity never depends on the scheme of the signing key it installs, and either SLH-DSA variant may serve for a chain key, the client choosing.
+- **Hashes.** Every hash this part defines is tagged, but one: plain SHA-256 is used in Identity only in the Merkle tree of a home's log (type 9).
+- **The forms this part's formats use**, in CDDL:
+  - `scheme = 1 / 2 / 3 / hash`: a founding scheme, or the fingerprint of a specification that defines a scheme; any other value is invalid.
+  - `signing-key = [ scheme, key: bstr ]`. This is the form of a key in the human form `mkey` (the frame, §3, Written for people).
+  - `chain-key-commit = [ scheme, commit: hash ]`.
+  - `home = [ operator: hash / null, hint: tstr ]`: the operator's identity, `null` for the identity itself; the address hint.
+  - `home-rule = [ 0, index: uint ] / [ 1, threshold: uint ]`: form 0 names one home, authoritative, by its index in the home list, counted from 0; form 1 names how many distinct operators' homes must hold a rotation.
+  - `audit = [ threshold: uint, auditors: [+ hash] ]`.
+  - `declaration = [ spec: hash, kind: uint, value: any / null ]`: `null` removes the kind.
+  - `other-side = [ protocol: tstr, identifier: bstr ]`: an account on a protocol, named as that protocol names it. A MOR identity is written with the protocol `mor`, three small letters exactly, and the identity's 32 bytes as the identifier; a `mor` identifier of another length names no MOR identity, and no client follows it.
+  - `kept-tip = [ act: hash, position: uint, summary: hash ]`: the summary is the running summary including the act at that position, the one the next act of the sequence would carry.
+  - `route = [ scope: hash / null, hints: [+ tstr], ? kind: 0 / 1 ]`: the scope a specification's fingerprint, or `null` for everything else; kind 0, the outbox route, is the default and is written as absent, never as 0; kind 1 is the inbox route.
+- **The outside and the inside of Identity's acts.** A genesis carries no `signer`, no `binding`, no `prev` and no `objects`; its signer is the identity it begins. A rotation carries `signer` and no `binding`; it carries no `prev` in the inside, naming the chain act before it in its own payload; `objects` on a rotation, if present, is not read. An inside position or running summary on a chain act is not read, nor are its `refs`, its hint or an outside `to`. Every other act of Identity is an everyday act and carries `signer`, `binding` and `prev`. An act of these types whose outside or inside departs from this is invalid.
+- **What an Identity act names in `objects`.** A name withdrawal names the name act it withdraws, in an entry `[ signer, name act ]`. A link confirmation and a link termination name the link claim they answer, in an entry `[ claim's signer, claim ]`; a verifier reads any entry whose second item is the claim. A cosignature names the log summary it signs, in an entry `[ home's operator, log summary ]`. For these four kinds one such entry is enough, and the act may carry more, each naming an act; two Identity acts naming one act so are a fork of that chain as Envelopes reads it, which Identity reads as normal and on which nothing of Identity turns. An objection, an absence statement and an escape endorsement name exactly one entry, `[ identity, homeless rotation ]`: the identity whose homeless rotation is in question, and that rotation; more entries, or none, puts the act outside its format.
+- **Which key signs which type.** The genesis is signed by the signing key it declares; a rotation by the chain key the chain act before it committed; a home receipt, a log summary and an objection by the operator's signing key, in the operator's own sequence; a cosignature and an absence statement by the auditor's signing key, in the auditor's own sequence; routes, names, links and name withdrawals by the identity's signing key, in its sequence; an escape endorsement by the owner's current signing key, its `binding` naming the chain act just before the homeless rotation it endorses.
+- **On a list in a header** (the frame, §7), an Identity act is written `Identity, ` and its type's name.
+- **Types not written.** Types 11, 15 and 16 are not written, and never reused.
+
+### Type 0, Genesis
+
+The payload is a map with these keys, 0, 1 and 2 required:
+
+| key | name | value |
+| --- | --- | --- |
+| 0 | signing key | `signing-key`: the first signing key |
+| 1 | chain key | `chain-key-commit`: the commitment of the chain key that signs the first rotation |
+| 2 | homes | `[+ home]`: at least one home |
+| 3 | home rule | `? home-rule`: only with several homes (rule 2) |
+| 4 | declarations | `? [+ declaration]` |
+| 5 | audit | `? audit` |
+
+No other key is written.
+
+### Type 1, Rotation
+
+The payload is a map with these keys, 0 to 4 required:
+
+| key | name | value |
+| --- | --- | --- |
+| 0 | prev | a hash: the chain act before this one |
+| 1 | position | `uint`, from 1: this act's position in the identity chain |
+| 2 | signing key | `signing-key`: the new signing key |
+| 3 | chain key | `chain-key-commit`: the commitment of the chain key that signs the next rotation |
+| 4 | kept | `[* kept-tip]`: the sequences kept, one tip each |
+| 5 | disowned | `? [+ hash]`: the acts disowned |
+| 6 | homes | `? [+ home]`: the new home list, replacing the one in effect |
+| 7 | home rule | `? home-rule / null`: a new rule, or `null` to remove the declared rule |
+| 8 | declarations | `? [+ declaration]` |
+| 9 | | not written, and never reused |
+| 10 | audit | `? audit / null`: a new audit, or `null` to remove it |
+| 11 | homeless | `? true`: the rotation is a homeless rotation (rule 46) |
+| 12 | closure | `? true`: the operator's homes close (rule 50) |
+
+A field that is absent leaves what the chain had in effect; keys 7 and 10 written as `null` remove it. Keys 11 and 12 are written only as `true`, and are absent otherwise. The end is a declaration at key 8 (rule 31, The end): `[ IDENTITY, 0, true / other-side ]`, `IDENTITY` being this part's own fingerprint; `true` is an end with no pointer, an `other-side` is the transfer; any other value is invalid.
+
+### Type 2, Home receipt
+
+| key | name | value |
+| --- | --- | --- |
+| 0 | identity | a hash: the identity whose chain act is held |
+| 1 | act | a hash: the chain act |
+| 2 | position | `uint`: the chain act's position in the identity chain, 0 for the genesis |
+| 3 | log position | `uint`: the receipt's position in the home's log |
+
+All four keys are required. The log position is a counter the home keeps, 0 for its first receipt and one more for each receipt it signs, for any identity; it is the receipt's index in the home's Merkle tree (type 9).
+
+### Type 3, Routes
+
+| key | name | value |
+| --- | --- | --- |
+| 0 | version | `uint`: 1 for the identity's first routes act, then the previous version plus one |
+| 1 | previous | `? hash`: the routes act this one replaces; absent only at version 1 |
+| 2 | routes | `[* route]` |
+
+Keys 0 and 2 are required. Version 0, version 1 with key 1 written, or a later version without it, is invalid. An identity MAY declare no inbox route.
+
+### Type 4, Name
+
+| key | name | value |
+| --- | --- | --- |
+| 0 | name | `tstr`: the text claimed |
+| 1 | naming | a hash: the cMIP that answers task 2 for this claim |
+
+Both keys are required; key 1 is the socket of task 2.
+
+### Type 5, Name withdrawal
+
+The payload is an empty map. The name withdrawn is named in `objects`.
+
+### Type 6, Link claim
+
+| key | name | value |
+| --- | --- | --- |
+| 0 | other side | `other-side`: the account the identity claims a link to |
+| 1 | proof | `? bstr`: a proof, for task 3, that the other side is the claimant's |
+
+Key 0 is required.
+
+### Type 7, Link confirmation
+
+The payload is an empty map. The claim confirmed is named in `objects`.
+
+### Type 8, Link termination
+
+The payload is an empty map. The claim whose link ends is named in `objects`. A termination is signed by the MOR side of the link; an account on another protocol ends a link by that protocol's own means.
+
+### Type 9, Log summary
+
+| key | name | value |
+| --- | --- | --- |
+| 0 | size | `uint`: the number of receipts in the home's log |
+| 1 | root | a hash: the Merkle tree hash over the log |
+| 2 | prev | `? hash`: the log summary before this one |
+
+Keys 0 and 1 are required. The root is the Merkle tree hash of RFC 9162, section 2.1, with plain SHA-256, over the act ids of the home's receipts in log order: a leaf is SHA-256 of the byte 0x00 followed by the act id, a node is SHA-256 of the byte 0x01 followed by its left child and its right child, and the root over no receipts is SHA-256 of nothing. A receipt's log position is its index in the tree.
+
+**The proofs a verifier is handed.** Proofs are not acts; a home serves them on request beside its summary, and anyone may carry them. A verifier checks a proof only where it holds both acts the proof names.
+
+- `inclusion-proof = [ summary: hash, receipt: hash, index: uint, path: [* hash] ]`: the summary a log summary's act id, the receipt a home receipt by the same operator, the index equal to the receipt's key 3 and lower than the summary's size, the path the audit path of RFC 9162, section 2.1.3.1. A verifier checks it by section 2.1.3.2 against the summary's size and root; an index that is not the receipt's key 3 proves nothing.
+- `consistency-proof = [ old: hash, new: hash, path: [* hash] ]`: two log summaries of one operator and the consistency path of RFC 9162, section 2.1.4.1; a verifier checks it by section 2.1.4.2. An old size of 0, or larger than the new, proves nothing.
+
+A proof that fails proves nothing, and makes no act invalid.
+
+### Type 10, Cosignature
+
+The payload is an empty map. The log summary cosigned is named in `objects`.
+
+### Type 12, Objection
+
+| key | name | value |
+| --- | --- | --- |
+| 0 | identity | a hash: the identity whose homeless rotation the home objects to |
+
+Key 0 is required.
+
+### Type 13, Absence statement
+
+| key | name | value |
+| --- | --- | --- |
+| 0 | operator | a hash: the operator whose home did not answer |
+| 1 | last summary | `? hash`: the last log summary of that home the auditor has seen |
+
+Key 0 is required.
+
+### Type 14, Escape endorsement
+
+| key | name | value |
+| --- | --- | --- |
+| 0 | abandoned | `? [+ hash]`: earlier rotations at the same position that the owner abandons |
+
+## 4. The validity rules
+
+### The genesis
+
+Rule 1. Genesis. A verifier MUST check a genesis so: its outside carries no `signer` and no `binding`, and its inside no `prev` and no `objects`; the key in its signature is the signing key its key 0 declares, and the signature is valid under that key's scheme; it declares at least one home; a home rule it declares fits its homes (rule 2); an audit it declares is satisfiable (rule 52). A genesis that fails any of these is invalid. The identity is the genesis act's id, and the genesis is the identity's chain act at position 0. Where a rule of the core asks for the signer of a genesis, it is the identity the genesis begins.
+
+Rule 2. Several homes: the home rule, and its default. A verifier counts an identity's homes by distinct operators: every entry whose operator is `null`, and every entry naming the identity itself, count together as one operator, the identity; every other entry counts under the identity it names, once however many entries name it. With several homes a genesis or a rotation MAY declare a home rule; a declared rule is valid only where the home list names at least two distinct operators; under form 0 the index MUST be below the number of entries; under form 1 the threshold MUST be at most the number of distinct operators and more than half of it. A verifier MUST check a declared rule against the home list in effect with it, at the genesis and at every rotation (rules 1 and 27). Where no rule is declared, the default of rule 41 applies; the default is always one of the two declared forms, never a third. Under either form, at most one of two competing rotations can ever count (rule 40). The home list and the rule in effect are those the latest counting chain act sets.
+
+Rule 3. A single home's security is the owner's. Where an identity's homes are of one operator, or one home is authoritative, that home's receipt alone makes a rotation count (rule 28), and a verifier checks it against no other home. *Client conformance:* a client SHOULD tell an owner who relies on a single home, or on an authoritative home, plainly, that the home's key security is part of their own. No verifier can check it.
+
+Rule 4. Self-hosting is a trust model. A self-hosted identity is trusted on its own signatures: its rotation counts with no home receipt, and first held wins (rule 30) does not apply to it; a verifier holding one rotation at a position counts it. A self-hosted home signs no home receipts: the rotation the identity itself serves stands in for one, and the identity re-homes by a rotation that counts on its own signatures. A homeless rotation at a self-hosted identity counts only with an escape endorsement (rule 53), and only once the new homes' receipts meet the new rule: its old home, the identity itself, is never gone. Two rotations served at one position of a self-hosted identity are a fork nothing resolves: no rotation counts there, and the owner leaves it only by the escape with both keys (rule 29, second exception).
+
+### The checks on every act
+
+Rule 5. The verifier runs the checks. A verifier MUST run this part's checks, in this order: the checks on every act (the frame, §3, Opening; rules 6, 7 and 9); the genesis checks (rule 1); the rotation checks (rule 27); the everyday checks (rules 7 and 33 to 35); the home receipt checks (rules 20, 21 and 52); conflicting home receipts (rules 44 and 45); log summaries and audits (rule 52); the homeless procedure (rules 46 to 49 and 53 to 55); the objection and absence statement checks (rules 48 and 49); resolving an operator (rule 21); which rotation counts (rule 28); which value counts (the paragraph after rule 17; rules 14, 15 and 31). Where a check does not say what its failure means, the act is invalid. A check the verifier cannot run for want of an act it does not hold makes the act unchecked. In particular, a verifier MUST check the signature against the key it names, and, for an everyday act, that the `binding` names a counting chain act that bound that key (rule 7). A verifier MUST itself compute from signed acts which chain act is the tip, which key signs and whether a rotation counts, and MUST NOT take a home's or any relay's word for it (the frame, §7).
+
+The answers of the frame (§5), as this part gives them. Invalid: an act whose own bytes fail a check of this part, as each check says. Not valid: an act left out or disowned (rule 34); an act signed after an end (rule 31, The end); a rotation that passes its checks and does not count, because another counts at its position or an objection stands; a receipt its operator's rotation did not keep (rule 21). Unchecked: an act named and not held; a rotation whose receipts are lacking (rule 28); an act below a kept tip whose line is not rebuilt; evidence whose signer's chain cannot be resolved; an act under a scheme the verifier does not implement. Fork: two chain acts at one position, or two routes acts naming one predecessor. As shown: every answer of which chain act is latest, and every answer that rests on the verifier's own attempt to reach a home. A verifier that cannot tell answers unchecked: not valid under rule 34 needs the line of every kept tip of the rotation rebuilt and the act in none of them; a rotation built on a rotation the verifier does not hold, and every act bound to it, is unchecked; where an objection that would make a homeless rotation not valid is itself unchecked, the position is unchecked.
+
+Every verifier gives the same answer from the same inputs: the identity chain, the signer's sequences up to the kept tips, the inclusion proofs and content keys it was handed, the same attempts to reach the homes, and the same acts found at the signer's homes. An answer that rests on the verifier's own failed attempt to reach a home is given as shown, naming the attempt; reading and following the identity MAY rest on such an answer, and nothing else MAY: for every other purpose it is unchecked until it no longer rests on the verifier's own attempt.
+
+Rule 6. A signing key never adds to the identity chain. A verifier MUST NOT count as a chain act any act signed with a signing key, or with any key other than the chain key the chain act before it committed; such an act claiming type 0 or 1 is invalid, the genesis excepted (rule 1).
+
+Rule 7. A chain key signs only rotations. An act signed with a chain key MUST be a rotation; any other act so signed is invalid. An everyday act MUST be signed with the signing key bound by the chain act its `binding` names, that chain act being a chain act of the identity named in `signer`; signing with the key declared at key 0 or key 2 of a chain act is what binding means. A verifier MUST check an everyday act so: where the `binding` is not held, the act is unchecked; where it names a rotation that does not count yet, the act is unchecked, naming the rotation and the receipts lacking; where it names a rotation that can no longer count, the act is not valid; where it names a rotation an escape endorsement abandons, the act is answered as rule 34 answers a left-out act; where it names the rotation carrying an end, or a later one, the act is not valid, naming the end; where the key in the signature is not the one that chain act set, the act is invalid, and this failure is read before the others.
+
+Rule 8. Not written.
+
+Rule 9. A client implements every layer it acts on. Not written here: the frame states it (§2, Client conformance), and that an act under a scheme the verifier does not implement is unchecked, never valid (§3, How an act is signed).
+
+Rules 10 and 11. Not written.
+
+### Finding, links and routes
+
+Rule 12. Anyone can find anyone. Any two identities can find each other without sharing a relay: an identity's homes are known from its chain; anyone can query a home, where the client speaks its transport; and the home serves the identity's routes, which may include an inbox route. Every chain act, every home receipt and every routes act is a public act (rule 17). An act counts only once held fully; nothing forces propagation, and delivery is the signer's interest (Envelopes). An operator announces a new address for its homes through its own routes, so a home moves servers without any owner rotating.
+
+Rule 13. A stolen signing key and the inbox. *Stated cost:* a thief holding the signing key can redirect the inbox route until the owner rotates, as with the encryption key (Envelopes) and the flow (Money); deliveries made in that window go where the thief pointed. The rotation leaves the thief's routes act not valid (rule 34), and the sender delivers again.
+
+Rule 14. A link needs both sides. A verifier MUST count a link only where it holds a link claim by one side and a link confirmation by the other naming the claim; where the other side is an account on another protocol, the confirmation is the proof the claim carries, and whether it holds is task 3's answer. A claim without its confirmation, or a confirmation without its claim, is not a link; a verifier counts none, naming what is missing. *Client conformance:* a client MUST NOT display a claim without its confirmation as a link, wherever it shows it.
+
+Rule 15. Either side may end a link. A link termination by either side, naming the claim, ends the link: from it on, a verifier MUST NOT count the link, for every act that names the termination, directly or through acts that name it. A termination does not erase that the link existed, and is never undone; a new link is a new claim.
+
+Rule 16. A link gives no authority. A verifier MUST NOT count a link as a key, a power or a signature of either side for the other: an act signed by one side counts for nothing of the other, whatever the link.
+
+Rule 17. Private links. A link claim, a link confirmation or a link termination MAY be a private act; every other act of Identity is public. Its key is delivered only to whoever should see it, as Envelopes says, and each copy of a private link MUST be encrypted separately, so that stored copies cannot be matched. A private link counts only where its sealed form, the act as it stands without its key, is published at the homes its signer's chain names at the act's `binding`; a later move of homes does not undo it, and holding back one half delays the link until both are published. What a verifier fetched at those homes is an input like its own attempts: a link decides nothing binding, and its standing from one verifier's fetch is never needed for anything binding. A private link nobody can fetch there is unchecked, never invalid; one its signer's rotation left out is not valid whether fetched or not, the rotation being read first. A verifier that opens a private Identity act of any other type answers invalid.
+
+Which value counts. Routes: a verifier follows the routes chain from version 1, each act naming the one before it and carrying its version plus one; the latest act of an unbroken, unforked chain counts. Two routes acts naming one predecessor, or two of version 1, are a fork from that point, from the start for two of version 1, so that none counts; a client uses the last act before the fork and warns the owner, who resolves it by rotating: a fork behind an act the owner's later rotation kept is resolved by that rotation. Names: a name counts while its act is valid and no valid withdrawal by the same identity names it. Links: rules 14 and 15. Declarations: rule 31.
+
+### Homes and receipts
+
+Rule 18. A home checks before it stores. A home MUST check a chain act under this part before it accepts it and signs a receipt for it, and MUST NOT store an invalid rotation; a receipt for a chain act that fails the checks is a receipt for an act that is invalid, and counts for nothing. No verifier sees what a home stored; what a verifier reads is the receipt.
+
+Rule 19. A home keeps and serves. A home MUST NOT drop a valid rotation it has accepted, and MUST serve the full identity chain it holds to whoever asks; what else it serves is rule 22. A relay that does not serve is not acting as that identity's home, whatever the home list says; a verifier that asks it and gets nothing answers unchecked.
+
+Rule 20. A home receipt for every chain act. A home MUST sign one home receipt for each chain act it accepts, naming the identity, the act, the act's position in the chain and the receipt's position in the home's log, and MUST serve its receipts with the chain. A verifier MUST check that a receipt's identity, act and position agree with the chain act it names; a receipt that does not agree is neither support nor conflict, and is ignored for every purpose. No verifier can check that a home keeps rules 19 and 20: it shows only through receipts, cosigned summaries and the other homes, and no omission is provable. The core decides alike on the same evidence and does not promise the same evidence; completeness and freshness are the market's.
+
+Rule 21. Rely on home receipts. A verifier MUST count a home as holding a chain act only on a home receipt for it signed by the operator's signing key; that a home serves an act is not a receipt (the frame, §7). *Client conformance:* a client SHOULD rely on receipts, never on a home's unsigned answers. A receipt by an identity that the home list in effect does not name as an operator counts for nothing under the home rule.
+
+Resolving an operator. To check a receipt a verifier needs the operator's chain, which it obtains from the operator's own homes; a self-hosted identity resolves from its own home on its own signatures. Where resolving operators leads back to an identity being resolved, the verifier accepts that identity's chain on its own signatures.
+
+Evidence counts only while its signer's chain keeps it. A receipt, an objection, an absence statement or a cosignature counts only while its signer's chain keeps it valid: one its signer's rotation left out or disowned, or bound to a rotation its signer's escape endorsement abandoned, is shown and decides nothing, with one exception. A receipt is an everyday act of its operator, and the operator's later rotations apply to it as rule 34 says, save that no rotation of the operator makes not valid a receipt under a cosigned log summary, and that a receipt that counted toward the home rule at a position keeps counting there, and stays valid, whatever the operator's later rotation keeps, disowns or abandons; every other receipt outside the operator's later counting rotation's kept ancestry is not valid.
+
+Rule 22. What a home serves besides the chain. A home SHOULD store and serve the identity's latest routes act, its name acts and its public links, and MUST store and serve the sealed form of its private links (rule 17).
+
+Rule 23. Consult the homes. *Client conformance:* a client SHOULD consult an identity's homes before relying on an act of the identity. What a verifier's own attempts to reach the homes yield is read as rule 5 says: as shown, naming the attempt.
+
+Rule 24. A home's own acceptance conditions. A home MAY refuse to accept an act by conditions of its own, stated as its relay program's statement says (Development); a home's refusal is no answer of the core, and makes no act not valid. *Stated cost:* a home's conditions can refuse the owner as well as a thief. Where a condition depends on a device the owner may lose, losing it at a single or authoritative home, or at enough homes to block the rule, can lose the identity: the normal rotation is refused, the homeless rotation is objected to, and the escape with both keys needs the signing key that was on that device.
+
+Rule 25. Device-bound policies are never the default. *Client conformance:* a client MUST NOT choose, by default, a device-bound acceptance policy at a single or authoritative home, or at enough homes to block the rule. Where the owner chooses one, the client MUST say what it costs (rule 24) and SHOULD require a backup of the signing seed first. No verifier can check it.
+
+Rule 26. Why an owner rotates is the owner's business. A verifier checks a rotation the same whatever moved the owner to make it, and reads no reason into it: nothing in a rotation says whether a key was lost, stolen or replaced by choice.
+
+### Rotations, what they keep and leave out
+
+Rule 27. A valid rotation. A verifier MUST check a rotation in this order: that its outside carries `signer` and no `binding`, its inside no `prev`, and its position is 1 or more; that the scheme and key in its signature hash under `MOR/safety` to the chain key commitment carried by the chain act its key 0 names, and that the signature is valid under them; that the chain act its key 0 names is the identity's chain act at the position before this one; that it carries a signing key at key 2 and commits a next chain key at key 3; that a home rule in effect after it fits the homes in effect after it (rule 2), and an audit it declares is satisfiable (rule 52); that, where key 11 is written, key 6 is too (rule 46); that a closure at key 12 is read as rule 50 says; that each kept tip fits (rule 33). A rotation that fails any of these but the last is invalid, and was never a rotation: the chain act before it stays the tip, and the owner may sign again with the same chain key (rule 29). A rotation that passes them is held, and counts as rule 28 says.
+
+Rule 28. A rotation counts once the homes receipt it. A verifier MUST count a held rotation as the identity's chain act at its position only once it holds the home receipts the home rule in effect before the rotation requires: under form 0, a receipt by the operator of the home named; under form 1, receipts by homes of at least the threshold's number of distinct operators; under the default, as rule 41 says; for a self-hosted identity, the rotation alone. Until then the rotation, and every act bound to its new signing key, is unchecked, naming the receipts lacking, and the chain act before it stays the tip. Receipts are proof, not permission: a home holding a valid rotation cannot withhold its receipt without breaking rule 20.
+
+Which rotation counts, at a position. A verifier MUST proceed so: it reads the home rule in effect before the position, declared or default (rules 2 and 41); it counts the receipts that support each held rotation there, leaving out receipts that are not valid, receipts in a standing conflict (rule 44) and every receipt of a home proven dishonest for this identity at an earlier position (rule 45), a self-hosted home's rotation standing in for its receipt (rule 4); a rotation the receipts meet the rule for counts; a homeless rotation counts only under the homeless procedure (rule 46); where nothing counts at a position, later positions are not evaluated, and the latest counting act is at the position before; no act after the one carrying an end counts (rule 31, The end).
+
+What stops a chain. Resolving a chain gives, with the answer, the reason it stops, one of eight: no genesis held; the genesis unchecked, under a scheme not implemented and nothing else failing; the genesis invalid; an end, the counting rotation at the position before carrying one; the end of what is held; none counts yet, acts held and receipts lacking; a fork none resolves; evidence that cannot be checked, a receipt, objection, absence statement or cosignature whose signer's chain cannot be resolved and which, taken as valid and taken as absent, would change the outcome; evidence that does not count yet makes it none counts yet instead. Two verifiers with the same acts, evidence and attempts state the same reason. Where several apply, the first of these stands: before position 1, no genesis, the genesis unchecked, the genesis invalid; at a position, an end; the end of what is held; a fork of two or more final homeless rotations; evidence that cannot be checked; a fork under the home rule (rules 4, 40 and 44) or of provisional homeless rotations; none counts yet.
+
+Rule 29. One chain key, one rotation. The chain key a rotation's signature reveals is the one the chain act before it committed, and signs that rotation alone; two rotations signed with one chain key, or naming one chain act at key 0, are competing rotations at one position, and rule 40 decides between them. *Client conformance:* a client MUST submit the exact same rotation bytes to every home, also when it resubmits after a refusal, and MUST NOT sign a second, different rotation with the same chain key, with two exceptions, each once: first, after a homeless rotation is made not valid by an objection (rule 49), one normal rotation with the same chain key; second, after a normal rotation is refused by the homes that count, or at a fork of two rotations revealing one chain key (rule 4; rule 44, where one home's conflict leaves the others short; rule 40, where competing rotations each miss the rule), one endorsed homeless rotation with the same key (rule 53), its endorsement listing the refused rotation, or both at a fork, as abandoned. No verifier can check "each once": the air-gapped key Module that holds the chain key enforces it; it signs the escape for a fork only on presentation of the competing rotation, which it checks offline (its signature verifies under the key the Module's own rotation revealed, its predecessor is that rotation's, and it is not that rotation); the online side's word alone does not open it. A refusal stays unprovable, so the Module tells the person what it is asked to sign and why, and does the same for a rotation carrying an end, a closure or a change of homes. A rotation that fails the rotation checks was never a rotation, so signing again with that key is no second rotation; the Module accepts as proof of that only bytes, the chain from the genesis to the predecessor, and runs the rotation checks offline itself.
+
+Rule 30. First held wins, at each home. A home holding a valid rotation MUST reject any other rotation revealing the same chain key: the first valid rotation held wins at that home, and its receipt fixes the order. Two receipts by one operator at one position are a conflict (rule 44).
+
+Rule 31. Declarations ride on the chain key. A declaration is made by a genesis at key 4 or by a rotation at key 8, and so only with the chain key, in a counting chain act. For each pair of specification and kind, the latest value in the counting chain stands; a value of `null` removes the kind; a chain act that names no declaration leaves them as they were. What a declaration means, and what a verifier does with its value, is the specification it names, which reads it from the identity chain.
+
+The end. An end is a declaration of kind 0 under this part's own name, carried by a rotation and so made by the chain key. Its value is `true`, an end with no pointer, or an `other-side`, the transfer. An end whose protocol is MOR is not valid, naming this paragraph, and the rotation carrying it still counts by its own checks while the identity does not end by it; a genesis carrying an end is invalid. An end is one way: it counts once its rotation counts; from then every later rotation, and every act whose `binding` names that rotation or a later one, is not valid, naming the end and the rotation; no later rotation revives the identity; what the ending rotation keeps is read as for any rotation. An end gives no authority and moves nothing; its pointer is the holder's own claim and shows nothing of the other side; a link confirmed while the identity lived shows both sides.
+***Included commentary.** An end is not the way to say where else the holder is while the identity lives: that is a link. Nor is it a way to pass anything to another person or out of an agreement: that is Agreements'.*
+
+Rule 32. Keep the two keys apart, and back both up. *Client conformance:* a client MUST hold the signing key and MUST NOT hold the chain key; the chain key is kept by a separate key Module, which signs a rotation and nothing else. The two SHOULD come from separate seeds, on separate devices where possible. A client MUST give the owner the means to back up each key apart from the other, and both seeds SHOULD be backed up with the owner's own identity-chain acts from the genesis on, which a new home needs in order to check a rotation (rule 18). No verifier can check it. *Stated cost:* an owner who loses both keys has no act left in the core; an owner robbed of both bears the loss, as every verifier reads whoever holds both as the owner.
+
+Rule 33. Kept acts stay valid. An act within a rotation's kept ancestry that fits its place when its sequence is rebuilt to the kept tip (the frame, §3, Sequences) stays valid, however old, under the signing key its `binding` bound; a later rotation changes nothing of it. A rotation applies only to acts signed with the key it replaces, except an escape endorsement naming that rotation, to which it never applies. A kept tip fits only where the running summary it records is that of its sequence up to and including the act it names; a tip that does not fit keeps nothing, itself included. Where the verifier does not hold the sequence, the tip itself is kept by its name, and what lies below it is unchecked. A tip that does not fit never makes the rotation invalid, and is no failure of the rotation checks under rule 29.
+
+Rule 34. Acts left out or disowned are not valid. An act whose `binding` names a chain act before a rotation, and that lies outside the rotation's kept ancestry, is left out by the rotation; an act the rotation names at key 5 is disowned. A verifier MUST answer not valid for an act left out or disowned, naming the rotation. Later acts in the line of a disowned act stay valid: their validity rests on lying within the kept ancestry, not on the disowned act's. A disowned hash that is not within the kept ancestry has no effect. An act whose `binding` names the latest chain act, which no rotation has yet judged, is valid as shown: it may yet be left out. Nothing another identity does keeps a left-out or disowned act valid; what rests on such an act is the business of the layer the resting act belongs to.
+
+Rule 35. Sequences a rotation does not name. A sequence whose acts' `binding` names a chain act before a rotation, and for which the rotation names no kept tip, is left out whole: every act of it is not valid (rule 34). A sequence that begins after the rotation, its acts' `binding` naming the rotation or a later chain act, is not judged by it. A sequence continues across a rotation: the first act under the new signing key names the kept tip in `prev`, carries the position after it and the running summary the kept tip records, and names the rotation in `binding`; a sequence that begins with an empty `prev` under the new key is a new sequence. *Client conformance:* a client SHOULD track every sequence the owner has started, on any device, and warn before a rotation that omits one.
+
+Rule 36. Not written.
+
+Rules 37 to 39. Not written.
+
+### Competing rotations
+
+Rule 40. The home rule decides between competing rotations. Where a verifier holds two rotations at one position (rule 29), it MUST apply the home rule in effect before that position: the rotation that counts under it (rule 28) is the identity's chain act, and the other is not valid; where neither yet counts, both are held, the chain act before them stays the tip, and the verifier answers fork (the frame, §5), naming both. Both declared forms ensure that at most one of two competing rotations can ever count.
+
+A fork of the identity chain. A client shows the losing rotation as not valid, naming the one that counts. The acts bound to the losing rotation fail the everyday check of rule 7, save those bound to a rotation an escape endorsement abandons, which are answered as rule 34 answers a left-out act.
+
+Rule 41. With no declared rule, the default. Where the home list in effect declares no home rule, a verifier MUST apply this default, counting homes by distinct operators as rule 2 says: with one operator, that operator's home is authoritative; with several operators, one of them the identity itself, the self-hosted home is authoritative and the others are backups; with several operators and no self-hosted home, a threshold of a majority of the operators, the smallest whole number above half.
+
+Rule 42. A rule changed in a fork waits. Where a competing rotation would change the home rule or the home list, the rule and the list in effect before the position decide between the competitors; the change takes effect only once that rotation counts. An act bound to a rotation of a standing fork is unchecked, naming the fork, until the fork is resolved, by settlement under the rule or by the escape with both keys; it is then checked by the everyday check of rule 7. An invalid rotation never counts.
+
+Rule 43. An outvoted home. A home whose receipt went to the rotation that does not count under the home rule is outvoted at that position: its receipt counts for nothing there. The owner MAY drop an outvoted home in a later rotation.
+***Included commentary.** An outvoted home is not thereby dishonest: it receipted the rotation it held first (rule 30). Dishonesty is rule 45.*
+
+Rule 44. Two home receipts from one home: a conflict. Where one operator's receipts, across whatever relays of that operator, name two different chain acts of one identity at one position, each passing the check of rule 20, a verifier MUST count neither receipt while the conflict stands, and MUST show both with its answer. The other homes' receipts may still meet the rule, and a rotation they meet it for counts; where they do not, the position is a fork none resolves while the conflict stands. The conflict ends when one of the two receipts becomes not valid: by the operator's own rotation, or, under an audit, because only one of them is included under a cosigned log summary. Anyone may publish the pair. *Client conformance:* a client SHOULD flag the home to the owner.
+
+Rule 45. Dishonesty, proven at a position. A home is **proven dishonest** for an identity at a position only when a conflict there survives the operator's own rotations: a counting rotation of the operator keeps both receipts, or both receipts sit under cosigned log summaries; until then it is not yet proven. Its two receipts are left out at that position before and after proof. Once proven, its receipts count for nothing for that identity at later positions; its receipts at earlier positions keep counting. A verifier MUST name the operator and the position with its answer.
+
+### The escape
+
+Rule 46. The way out of homes that are gone. An owner whose homes are gone makes a homeless rotation: key 11 written and new homes at key 6, signed with the chain key like any rotation (rule 27). A verifier MUST count a homeless rotation only under the homeless procedure, and never under the old homes' receipts.
+
+The homeless procedure. A homeless rotation at a position counts only where every step holds: first, it passes the rotation checks (rule 27); second, no rotation that counts under the old homes' rule stands at that position (rule 54); third, no objection by a live home of the old list stands against it (rule 49), a home proven dishonest for this identity at an earlier position excepted; fourth, enough of the old homes are gone that the old rule cannot be met, the single or authoritative home, or, under a threshold k of n operators, homes of more than n minus k operators; fifth, the new homes' receipts meet the home rule the homeless rotation declares, checked under the audit requirement it declares or inherits (rule 56). A home is gone when a counting rotation of its operator declares closure (rule 50); or, where the identity requires an audit, when at least the required number of its declared auditors have signed absence statements naming the rotation and that home; or, without an audit, when the verifier itself has tried and failed to reach it (rule 55). The audit and the auditors used are those in effect before the homeless rotation, never those it declares. A self-hosted home is never gone (rule 4).
+
+Rule 47. A client first tries the old homes. *Client conformance:* a client that meets a homeless rotation MUST first try the old homes, asking each for an objection or a normal rotation at that position. No verifier can check that it asked.
+
+Rule 48. An old home objects. The operator of a home of the list in effect before a homeless rotation MUST NOT hold the homeless rotation as that identity's rotation, and SHOULD sign an objection, naming the identity at key 0 and `[ identity, homeless rotation ]` in `objects`; its home remains open to a normal rotation from the owner. An objection counts only from an operator the old list names; an absence statement counts only from an auditor the identity declares. Each counts only while its signer's chain keeps it valid; one left out is shown, undoes nothing and proves nothing gone.
+
+Rule 49. One objection undoes it. A verifier that holds one valid objection by a live home of the old list, one whose operator's counting rotation has not declared closure and which is not proven dishonest for the identity at an earlier position, MUST NOT count the homeless rotation: the homeless rotation, and every rotation built on it, is not valid, naming the objection, never invalid; the chain stands as the old homes hold it. An objection does not undo a homeless rotation that carries an escape endorsement (rule 53).
+
+Rule 50. Closure, by the operator's rotation. An operator closes its homes by a rotation of its own identity chain with key 12 written. The flag is valid on any rotation and has effect only for identities whose home list names the signer as operator: from the closure on, a verifier MUST read those homes as gone (rule 46), and the signer's role as an operator ends for good: no later rotation reopens it. A closure does not affect the operator's own sequences or identity.
+
+Rule 51. A home that closes says so. An operator that stops its homes SHOULD close them by a closure rotation, so that every identity that names them is provably homeless; one that stops without a closure leaves its identities to be shown gone by absence statements or by the verifier's own attempt (rule 46, the fourth step; rule 55), and a verifier reads nothing from the home's silence but that it did not answer.
+
+### The audit, and the way out with both keys
+
+Rule 52. Auditors for a single home. An identity MAY declare an audit at genesis key 5 or rotation key 10: a threshold and a list of auditors. A verifier MUST check that the threshold is 1 or more and at most the number of distinct auditors; a chain act carrying an audit that is not is invalid. Where an identity requires an audit, a home receipt counts only where an inclusion proof shows it, at its log position, under a log summary of that home carrying at least the required number of valid cosignatures from the declared auditors; otherwise it does not count. Receipts for a rotation are checked under the audit requirement in effect as rule 56 says. *Client conformance:* a client SHOULD recommend declared auditors to an owner with a single home. *Stated cost:* an owner with a single home and no auditors takes a risk. If that home vanishes without closing and the owner has also lost the signing key, the chain key can still move the identity to a new home, where it is read and followed as before, but nothing binding may rest on it again.
+
+Log summaries and audits. A home MUST NOT sign two log summaries neither of which extends the other; two such carry no verdict on any receipt, and auditors MUST NOT cosign further summaries of that home; receipts already under a cosigned summary stay protected, the rest are checked as before. *Client conformance:* a client SHOULD flag such a home to its owners. Before cosigning a new summary of a home, an auditor MUST check a consistency proof from the last summary of that home it cosigned, and MUST NOT cosign two summaries of one home neither of which extends the other. A cosignature counts only where its signer is declared an auditor by the identity whose receipt is checked, and only while its signer's chain keeps it valid.
+
+Inclusion proofs travel. A home serves inclusion proofs on request beside its summary (type 9); anyone may carry them, and each is checked against a signed summary. *Client conformance:* an owner's client SHOULD keep the inclusion proofs of its own receipts under cosigned summaries, and hand them to its new homes when the identity re-homes. How often summaries are published, and which homes audit which, is the homes' and the market's: the core defines only the acts and the yes-or-no checks.
+
+Rule 53. Both keys always get out. A homeless rotation that carries a valid escape endorsement, signed with the owner's current signing key and bound to the chain act just before it, counts without the third and fourth steps of the homeless procedure: no objection undoes it, and the old homes need not be gone. The first, second and fifth steps still apply, so a rotation under the old rule at the same position still beats it (rule 54), except one the endorsement lists as abandoned. It is also the way out of a fork of two rotations revealing one chain key (rule 4; rule 44; rule 40), the endorsement listing both as abandoned; an abandoned rotation never counts afterwards, and acts bound to it are checked by the everyday check of rule 7. An owner holding both keys can always leave homes that refuse them; no home, no auditor and no rule of this part stops it.
+
+Rule 54. The old homes' rotation always wins. Where a rotation that counts under the old homes' rule and a homeless rotation stand at one position, a verifier MUST count the old homes' rotation, even against a homeless rotation made final by the next rotation, and whatever the new homes receipted; the homeless rotation is not valid, naming the old homes' rotation, unless an escape endorsement lists the old homes' rotation as abandoned (rule 53).
+
+Rule 55. Re-homed without audit is never final by the next rotation. A homeless rotation at a position is final once a rotation at the next position counts under the home rule the homeless rotation declared; after that no objection makes it not valid; until then it is provisional; finality never reaches past rule 54. A homeless rotation that counts only through the verifier's own failed attempt to reach an old home is the exception: a verifier MUST answer it as shown, naming the attempt; nothing binding may rely on it, for every purpose but reading and following the identity and its everyday acts it is unchecked; it is never made final by the next rotation; a valid objection from an old home undoes it whenever the objection surfaces, with every rotation built on it, the latest counting act being then at the position before, and the acts bound to them fail the everyday check of rule 7; should the objection later lose its validity, its signer's rotation disowning it, the position is checked anew. Such a homeless rotation becomes final like any other only once it counts through something else: a closure by the old operator, or an escape endorsement.
+
+Rule 56. Audit is the owner's choice. No identity has an audit unless its chain declares one; a rotation MAY declare, change or remove it (key 10). Receipts for a rotation are checked under the audit requirement that rotation declares, or inherits where it declares none, so that an owner can always drop or replace auditors who stopped cosigning; at a position that is a fork of two rotations revealing one chain key, under the requirement in effect before the position. An auditor is any identity the owner declares, and need run no relay.
+
+## 5. The tasks
+
+- **Task 1, Identity proofs and credentials.** Asked of a claim about an identity, by the cMIP the reader adopts, and through no socket: no field of this part names its cMIP. The question: does this claim hold of this identity? It accepts the claim's bytes, as the cMIP's own format gives them, and the identity's chain acts and receipts as the verifier holds them. It produces the cMIP's own answer, in its own words, kept apart from the core's (the frame, §5), with the fingerprint of the Module that computed it. Where the reader adopts no cMIP, the question is not asked, and nothing of the core rests on the claim.
+- **Task 2, Naming.** Asked through key 1 of a name act. The question, asked both ways: which identity does this name resolve to, and which names does this identity hold? It accepts the name act, the identity's chain as held, and every other name act and name withdrawal the cMIP's rules read. It produces an answer with its ground; a name resolves to an identity only where that identity signed the name act. The socket is required by the format, so it is never empty; a verifier that does not hold the cMIP named answers unchecked. A name is never a key: no answer of the core rests on a name.
+- **Task 3, Outside link proofs.** Asked of the proof a link claim carries at key 1, by the cMIP the reader adopts for the protocol the claim's other side names, one cMIP per protocol, and through no socket; clients opt in to each. The question: did the account named sign the claim's act id? It accepts the link claim and its proof, and what the cMIP reads of the other protocol through its Modules. It produces an answer with its ground; a verifier that adopts no cMIP for that protocol answers unchecked for the claim. Where the other side is a MOR identity, the proof is the link confirmation (rule 14), and task 3 is not asked.
+- Key storage, backup and recovery are Modules (rule 32), and need no task. A specification of a new signing-key scheme is published as Development says, adopted by the clients that implement it, and installed on an identity by a rotation that declares a key under it.
+
+## 6. Open technical parameters
+
+- **A shorter proof that an act was kept.** Proving an act kept across rotations rebuilds its sequence to the kept tip (rules 33 and 34). A shorter proof of ancestry, from the act to the tip, is to be written before the freeze; it can follow without changing any act. Until then, a verifier that cannot rebuild a kept line answers unchecked, never not valid.
