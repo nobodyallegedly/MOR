@@ -55,7 +55,7 @@ Development is read by every layer, and gives no verdict on another layer's act:
 - **Absent fields.** An optional field that is absent is not written, and is never written as `null` unless its format says `/ null`. A value written where the format says the field is absent puts the bytes outside the format.
 - **Keys.** Every map the shape of an act defines has small unsigned integers as keys, numbered below. A map that carries a key the shape does not list, that lacks a key the shape requires, or whose value is of the wrong kind or length, is outside the shape: the bytes are not an act. A key that is not an unsigned integer puts the bytes outside the shape; a key that appears twice is refused by the encoding.
 - **Hashes in an act.** Every hash an act carries is a byte string of 32 bytes. A tagged hash, under a tag written as its UTF-8 bytes, is SHA-256 of the tag's SHA-256, twice, followed by the bytes hashed: SHA-256(SHA-256(tag) ‖ SHA-256(tag) ‖ x). A tag is a fixed string, never a reference to a layer or to anything else. Plain SHA-256, untagged, is used only where a text says so. The shape of an act uses four tags: `MOR/act`, `MOR/inside`, `MOR/mmr-leaf` and `MOR/mmr-node`. Each layer's part gives the tags of the hashes it defines.
-- **Text in an act.** Every text string in an act, a map's key included, MUST be canonical text, as Text defines it. An act that carries one that is not is not an act.
+- **Text in an act.** Every text string in an act, a map's key included, MUST be canonical text, as Text defines it. An act that carries one that is not is invalid (§5).
 - **A signature inside a payload** signs what its format says it signs, and nothing of the frame's.
 - **No length bound.** The core sets no bound on the length of an act. A home or a relay MAY set its own.
 
@@ -159,7 +159,7 @@ A **verifier's answer** is one word of this list, given with its ground: the rul
 
 - **valid**: the core can verify it. The act is held fully, and passes every check the core makes from bytes: the shape, the signature, its place in its sequence, what it names, the rules of its layer and of the layers below it, and the rules of the cMIP each of its sockets names, with the core's guarantees (§6) beneath them: one check, not two. In Agreements, valid is always given under the cMIPs the agreement names, and the answer names them.
 - **not valid**: the act is held fully and fails a check the core makes. Not valid is not invalid.
-- **invalid**: the act's own bytes show that it cannot count as what it claims to be: its locked bytes, key or commitment do not agree (§3, Opening), its `prev` is missing or has more than one entry (§3, Sequences), its signature's scheme is 3 or a hash (§3, The shape of an act), or a layer's part says so of one of its checks. An invalid act counts for nothing; it stays readable, and a verifier shows it, with the answer. An act is never invalid where an act the verifier does not hold could change the answer.
+- **invalid**: the act's own bytes show that it cannot count as what it claims to be: its locked bytes, key or commitment do not agree (§3, Opening), its `prev` is missing or has more than one entry (§3, Sequences), its signature's scheme is 3 or a hash (§3, The shape of an act), a text string of its inside is not canonical (§3, Text in an act), or a layer's part says so of one of its checks. An invalid act counts for nothing; it stays readable, and a verifier shows it, with the answer. An act is never invalid where an act the verifier does not hold could change the answer.
 - **not an act**: the bytes are outside the shape of an act (§3). It is said with no layer's name.
 - not an act of that layer: the bytes have the shape of an act and fall outside the format of the type they claim (§3, Closed formats). It is said with the layer's name, "not a Money act", or with the cMIP's where a cMIP's type was named; one wording, so that a client shows one thing.
 - **unchecked**: the verifier lacks something it would need to answer: an act it does not hold or holds in part, a cMIP or a Module it does not implement, a key it was not given, a relay a rule names that it could not reach. Unchecked is never a yes and never a no. An answer that depends on an unchecked answer is unchecked. A verifier that lacks a cMIP an act names MUST answer unchecked for every question that cMIP answers; it has no other way to the result.
@@ -618,3 +618,93 @@ Rule 56. Audit is the owner's choice. No identity has an audit unless its chain 
 ## 6. Open technical parameters
 
 - **A shorter proof that an act was kept.** Proving an act kept across rotations rebuilds its sequence to the kept tip (rules 33 and 34). A shorter proof of ancestry, from the act to the tip, is to be written before the freeze; it can follow without changing any act. Until then, a verifier that cannot rebuild a kept line answers unchecked, never not valid.
+
+# Text
+
+## 1. Purpose
+
+Text gives every act its words, and is the core's one native media. This part states what canonical text is, which the frame requires of every text string in an act; what a Text act carries, the human form the acts of the other layers point to, and a message every client reads whatever cMIPs the two clients use; what a client shows of a text, and what it shows a person before anything is signed; and the one task, how a text is shown under a format. An act of Text is checked by this part, by Identity's and by the frame, and by nothing else. No format of this part lists `text` or a route to a text (the frame, §4).
+
+## 2. Definitions
+
+- **Text field**: any text string an act carries, a map's key included, whatever specification defines it.
+- **Canonical text**: a text string that passes rules 7 to 12, read from its bytes alone under the pinned tables (rule 13); it is canonical for every verifier or for none. The empty string is canonical text.
+- **Text**: of a Text act, the one text string its payload carries at key 0. It is the human form of every act that reaches the Text act (the frame, §4, `text`); a verifier reads it as a field and never its content.
+- **Text format**: a cMIP that fills task 4, named by a Text act at key 1 of its payload: it says how a client shows that text beyond plain text, and may add rules of its own to the text under it. A Text act that names none has its text shown as plain text.
+- **Plain text**: a text shown as its bytes hold it: every character, each as itself, in order, a line ending at each U+000A, nothing hidden and nothing added.
+- **Bidirectional controls**: the characters U+202A to U+202E and U+2066 to U+2069.
+- **Warning**: a note a client shows beside a text, about characters that can mislead a reader. It is the client's: no rule of this part refuses a character for it, and no answer of the frame's §5 rests on it.
+
+## 3. The data each act carries
+
+### Text's conventions
+
+- **One type.** This part defines one type, the Text act (type 0). It is an everyday act of its signer (Identity, §2), signed with the signing key, and lies in one of the signer's sequences.
+- **No chain, no tag.** A Text act lies on no chain: it carries no `objects` (rule 14), and this part defines no chain, no hash and no tag of its own. Two Text acts naming one act in `prev` are a matter of the sequence, which Identity checks (the frame, §3, Sequences); this part answers fork of nothing.
+- **The header in a text.** Where a text is the human form of other acts, their header stands at its head, as the frame gives it (§7). The header is part of the text: canonical text like the rest, and read by no verifier.
+- In the kind line of a header (the frame, §7), a Text act is written `Text, Text act`.
+
+***Included commentary.** The core has no field for a language, a title or a mark a format needs: each is carried inside the text's own bytes, under the text format the act names, and a verifier reads none of them.*
+
+### Type 0, Text act
+
+Signed with the signing key; adds to the signer's sequence.
+
+The payload is a map with these keys, 0 required:
+
+| key | name | value |
+| --- | --- | --- |
+| 0 | text | `tstr`: the text |
+| 1 | format | `? hash`: the fingerprint of the text format; the socket of task 4 |
+
+No other key is written. The text MAY be empty.
+
+## 4. The validity rules
+
+### Every text string
+
+Rule 1. Every text field is canonical. A verifier MUST check, when it opens an act (the frame, §3, Opening), every text string of the inside against rules 7 to 12, a map's key and a tag's content included, in the order rule 13 gives and as the bytes stand; it MUST NOT normalize, trim or otherwise change a text string before checking it, nor instead of checking it. The answer for an act that carries a text string that is not canonical is the frame's (§3, Text in an act). The outside of an act carries no text string.
+
+Rule 2. The client normalizes for the user. *Client conformance:* a client SHOULD make every text string it writes into an act canonical text before the act is signed, by these steps: every line break to U+000A; the string to Normalization Form C under the pinned tables (rules 12 and 13); the space characters of rule 10 removed from the end of each line and of the string; a final U+000A removed; U+FEFF removed; each tab replaced by spaces; every other control character of rule 9 removed; the noncharacters of rule 11 removed. Where a step removed something a person could see, the client SHOULD tell them. No verifier can check it; a verifier never normalizes (rule 1).
+
+### What a client shows
+
+Rule 3. Plain text, always. *Client conformance:* every client MUST be able to show the text of every Text act as plain text, whatever text format the act names and whether or not the client implements it, and MUST show it so when asked. Showing a text accepts nothing: no act is signed, relied on or counted by its text having been shown. No verifier can check it.
+
+Rule 4. A text format the client lacks still shows its text. A text format a verifier does not hold is lacking for no rule of this part, and makes nothing unchecked: the verifier MUST check the Text act by rules 1 and 14 all the same, and answers for it by them as it would with the format held. No check of this part rests on the format's answer. *Client conformance:* a client that does not implement the text format a Text act names MUST show the text as plain text, and MUST NOT show the Text act as not valid, or as unchecked, for want of the format. No verifier can check it.
+
+Rule 5. Warnings, not rules. A verifier MUST refuse a text string under rules 7 to 12 and under no other rule about characters. *Client conformance:* a client SHOULD show a warning where a text carries the zero-width space, U+200B; one of the bidirectional marks U+061C, U+200E and U+200F; or any character that, in the pinned Unicode version, is of general category Cf or has the property Bidi_Control or Default_Ignorable_Code_Point; and where letters from different scripts look alike. It MUST NOT show one for the zero-width joiner, U+200D, or the zero-width non-joiner, U+200C, for their presence alone. A client MUST NOT treat a text as not valid for a warning. No verifier can check it.
+
+Rule 6. What you sign is what you saw. *Client conformance:* before a person signs a Text act, the client MUST be able to show them its whole text as plain text; before a person signs any other act, the client MUST be able to show them, as plain text, the whole text of the Text act that act reaches (the frame, §4, `text`), and SHOULD show it so by default where the act is of Agreements. Before a person signs or assents to Terms, the client MUST show every bidirectional control (§2) in the words the Terms reach, as a visible mark standing for it in the plain view. The text shown under this rule is the text string the Text act carries, as its bytes stand, and no other: a client MUST NOT change a text string between showing it and signing it, or signing what points to it. What a text format may hide of it, and what it never adds, is task 4's (§5). No verifier can check it.
+
+### The canonical form
+
+Rule 7. UTF-8. A text string is UTF-8, as the encoding gives it (the frame, §3), and carries no byte order mark: a verifier MUST refuse a text string in which U+FEFF appears, at its start or anywhere after.
+
+Rule 8. One line break. The line break of canonical text is U+000A alone. A verifier MUST refuse a text string in which U+000D, U+2028 or U+2029 appears.
+
+Rule 9. No control characters. A verifier MUST refuse a text string in which a character from U+0000 to U+001F other than U+000A appears, or one from U+007F to U+009F; the tab, U+0009, and the next line, U+0085, are among them. The ranges are fixed, read from no Unicode table.
+
+Rule 10. No trailing spaces or line break. The **space characters** of this rule are a fixed list, read from no Unicode table: U+0020, U+00A0, U+1680, U+2000 to U+200A, U+202F, U+205F and U+3000. A verifier MUST refuse a text string in which one of them stands immediately before U+000A or at the end of the string, and a text string that ends with U+000A. A character not on the list, U+200B among them, is not a space of this rule. A text string MAY begin with U+000A and MAY hold empty lines, several in a row among them; nothing of this rule bounds them.
+
+Rule 11. No noncharacters. A verifier MUST refuse a text string in which one of the 66 noncharacters appears: U+FDD0 to U+FDEF, and the last two code points of each of the 17 planes, U+FFFE and U+FFFF, U+1FFFE and U+1FFFF, and so on to U+10FFFE and U+10FFFF.
+
+Rule 12. NFC. A verifier MUST refuse a text string that is not in Unicode Normalization Form C under the pinned tables (rule 13). A text string is in that form when it equals, code point by code point, its own normalization to that form under those tables. A code point the pinned version does not assign has no decomposition in those tables and stands as it is.
+
+Rule 13. Exactly, with the pinned tables. The pinned Unicode version is 17.0.0. A verifier MUST read rule 12 by that version's normalization tables and by no other, whatever its system offers, and MUST read rules 7 to 11 by the code points they list, under no table. A verifier that names the rule a text string breaks MUST name the lowest-numbered of rules 7 to 12 that it breaks: the first found when the rules are checked in the order of their numbers, each over the whole string before the next. The answer for the string is the frame's whichever rule is named (rule 1).
+
+### The Text act
+
+Rule 14. What a Text act carries. A verifier MUST check a Text act so: its type is 0, and bytes that name this part with another type are not a Text act; its signature and its place in its signer's sequence are checked as the frame and Identity say (the frame, §3; Identity, rule 7); its payload carries at key 0 a text string, at key 1, where present, a hash, and no other key, and a payload that departs from this is not a Text act (the frame, §3, Closed formats); it carries no `objects`, and a Text act that carries `objects` is invalid (the frame, §5). Its text is canonical before this rule is reached (rule 1). A Text act that passes is valid; the text format it names, if any, is asked apart (task 4), and the Text act's answer does not rest on it (rule 4). A Text act carries `for`, `refs`, `hint` and `to` as the frame gives them, and this part reads nothing in them.
+
+## 5. The task
+
+- **Task 4, Text format.** Asked through key 1 of a Text act's payload. The question: how is this text shown to a person? It accepts the text at key 0, canonical text as its bytes stand, and nothing else of the act; a text format MUST accept every canonical text. It produces what a client shows for the text under the format, within the bound below. The format's own reading of the text is in the format's own words, kept apart from the core's (the frame, §5): no answer of this part rests on it, and a format a verifier lacks makes nothing unchecked (rule 4). Where key 1 is absent the socket is empty and asks nothing: the text is shown as plain text.
+- **What a format may hide.** A text format MAY hide, when the text is shown under it, only characters that are its own markup, and only those its specification declares, in the positions it declares; its specification says which of its hidden characters end a block. It MUST NOT add a character, a word or a line that the text's bytes do not hold. The characters it does not hide are shown in the order of the bytes. No styling a format applies, a colour, a size or a position among them, may make a shown character invisible or unreadable. Plain text stays available under every format (rule 3), and before anything is signed the plain text is always to hand (rule 6).
+- **The floor: what no format hides.** Whatever a format declares, these are never hidden: a letter, a digit or a combining mark, the general categories L, N and M; a currency sign, the category Sc; a mathematical sign, the category Sm, next to a digit; the percent, per-mille and per-ten-thousand signs, U+0025, U+066A, U+FE6A, U+FF05, U+2030, U+0609 and U+2031; any character between two digits; a plus or minus sign, U+002B, U+002D and U+2212, and the dash-like signs U+2010, U+2011, U+2012, U+2013, U+2796, U+FE63 and U+FF0D, directly before a digit or a currency sign or directly after a digit; any run of markup between two digits, a line break that ends a block excepted; emphasis or code markup between two digits; a full stop or a comma directly before a digit; a bracket directly around an amount; a space or an apostrophe between two letters; a question mark or an exclamation mark. Where the floor forbids hiding a character the format declared as markup, the format shows it as text; it does not refuse the text.
+- *Client conformance:* a client that implements a text format MUST check what the format shows against this bound. No verifier can check it.
+
+## 6. Open technical parameters
+
+- **The fingerprint of this part** is fixed at the freeze, by the frame's recipe (§9); an act of Text names it at key 0 of the inside.
+- **Length bounds.** This part sets no bound on the length of a text or on the number of its lines; the frame sets none on an act (§3, No length bound), and what a home or a relay sets is its own.

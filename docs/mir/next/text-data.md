@@ -28,7 +28,7 @@
 ## Tasks
 
 - 4 Text format: the one task of Text (the frame, §6); asked through the field of a Text act that names a cMIP by fingerprint.
-- Header: a Text act carries the common lines as the frame gives them (the frame, §7); its text is the human form other acts point to.
+- Header: acts of Text carry no header lines (the frame, §7); the text of a Text act is the human form other acts point to, its header part of that text. (Corrected by the lead after the session's question 7; the earlier line was the lead's error.)
 
 ## Pinned values
 
