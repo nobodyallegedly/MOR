@@ -151,7 +151,7 @@ A **common field** is a field of an act that the frame defines and that every la
   *Client conformance:* a client that writes a reference to a public act MUST hold that act and MUST name its signer; for a private act, naming the signer is the writer's choice; a reference to a web resource names no signer.
 - **`for`** names the **root of an agreement**: the act id of the Terms act that begins it, as Agreements' part defines it. Any act but an act of Identity MAY carry it; an act of Identity MUST NOT. An act that carries `for` is made in that agreement's name. Whether it counts there is Agreements' answer, valid or not valid (§5), by the power that agreement's own Terms give and by no other act. The layer the act belongs to answers only shown (§5), naming the agreement. An act that carries no `for` is made in its signer's name only, and MUST NOT later be counted as made for anyone. Only agreements are acted for: where the act `for` names is held and is not one that begins an agreement, the act is not valid; a person's acts are signed by that person's own keys, whatever any Terms say.
   *Stated cost:* a party cannot later hand their voice to another within an agreement they are in. A party that wants an agent is, from the start, a mandate: an agreement as a party, built by its cMIP.
-- **`text`** names, by act id, the **Text act** that carries the act's human form: an act of Text, type 0, whose payload carries one canonical text, which any client can show, with its header (§7). Every act of Envelopes, Money, Agreements and Development MUST reach such a Text act: directly, by `text` in its own format, or indirectly, through the acts it names. The route is each layer's: an act of Money by its own `text`, or through the act it serves, answers or closes; Terms by `body`; a Statement through the Terms it names; an act of Envelopes by the field its format gives; an act of Development by its field 9. The Text act comes first; the acts that need it are made after it and point to it. An act of those four layers whose fields reach no Text act is not valid; one whose route to it runs through an act the verifier does not hold is unchecked. Acts of Identity and of Text carry no `text` and need none; nor does the act that delivers an encryption key (Envelopes, type 4).
+- **`text`** names, by act id, the **Text act** that carries the act's human form: an act of Text, type 0, whose payload carries one canonical text, which any client can show, with its header (§7). Every act of Envelopes, Money, Agreements and Development MUST reach such a Text act: directly, by `text` in its own format, or indirectly, through the acts it names. The route is each layer's: an act of Money by its own `text`, or through the act it serves, answers or closes; Terms by `body`; a Statement through the Terms it names; an act of Envelopes by the field its format gives; an act of Development by its field 9. The Text act comes first; the acts that need it are made after it and point to it. An act of those four layers whose fields reach no Text act is not valid; one whose route to it runs through an act the verifier does not hold is unchecked. Acts of Identity and of Text carry no `text` and need none; nor does an encryption key (Envelopes, type 4), an act of Identity's kind (Envelopes, rule 8).
 
 ## 5. The answers
 
@@ -228,7 +228,7 @@ Most tasks are asked through a socket of an act of their layer; each layer's par
 
 ## 7. The header, and the three verbs
 
-- **Header**: lines at the head of a Text act that is the human form of one or more acts, each line the human translation of one field of one of those acts, written from the bytes. The header is the client's: no verifier reads it, and no answer of §5 rests on it. Acts of Envelopes, Money, Agreements and Development carry header lines; acts of Identity and of Text carry none, and where one is listed in a header it is written by its layer and type, in the kind line's form. A tool reads an act's layer from the inside's `spec`, for every act.
+- **Header**: lines at the head of a Text act that is the human form of one or more acts, each line the human translation of one field of one of those acts, written from the bytes. The header is the client's: no verifier reads it, and no answer of §5 rests on it. Acts of Envelopes, Money, Agreements and Development carry header lines, the encryption key (Envelopes, type 4) excepted; acts of Identity and of Text carry none, and where one is listed in a header it is written by its layer and type, in the kind line's form. A tool reads an act's layer from the inside's `spec`, for every act.
 - **Template**: the one list of lines a header may carry: the common lines below, then the lines each layer's part adds. A header uses only the lines the acts it serves need. A field earns a line only where a person needs to know it in order to decide; what no byte holds is never a line: a name for a thing, what the words mean, whether something is the latest, and every answer of §5, which a client shows beside the header, marked as the verifier's, and never in it.
 - A line is a **statement**, whose value is read from a field and written in the core's own names, or a **pointer**, whose value is a hash, written in a human form (§3, Written for people). An amount is written in Money's terms. A line marked *always* is carried by every act that has a header, with the value its row gives where the field is absent; one marked *wherever present*, by every act that carries its field. What stands in backquotes is written as it stands; "and" between two parts of a value is one space. A position that the bytes count from 0 MUST be shown counted from 1.
 - The Text act comes first (§4, `text`), and contains the lines of every act it is the human form of, whether an act names it directly or reaches it through the acts it names. The software prepares every act beneath what the person asks, then the text with their header, and publishes the text first. The header names no act that comes after it: it states the lines that act will carry. An act made before its text is named in the header by act id, as a value in a block's line; an act made after it points to it.
@@ -708,3 +708,193 @@ Rule 14. What a Text act carries. A verifier MUST check a Text act so: its type 
 
 - **The fingerprint of this part** is fixed at the freeze, by the frame's recipe (§9); an act of Text names it at key 0 of the inside.
 - **Length bounds.** This part sets no bound on the length of a text or on the number of its lines; the frame sets none on an act (§3, No length bound), and what a home or a relay sets is its own.
+
+# Envelopes
+
+## 1. Purpose
+
+Envelopes carries media over relays. This part states how bytes of any kind are made into an act, a bake, and how what the bake states of them is checked; how what is locked reaches chosen recipients, by a key delivery in a sealed container, and how an identity publishes the key those containers are locked to; what a relay checks and what it never decides; and the one task, how media is read under its type. An act of Envelopes is checked by this part, by Text's, by Identity's and by the frame, and by nothing else. Every act of this part but the encryption key reaches a Text act (the frame, §4).
+
+## 2. Definitions
+
+- **Envelope**: the bytes of any act, as the packet they are wherever they travel; a work's envelope is its bake. Envelopes is the layer, and bears the name.
+- **Media**: bytes of any kind, made into an act by a bake and read under a media type. **Media type**: the cMIP that fills task 5 for a bake's media, named at key 0 of the bake's payload; it says how the media is read and shown.
+- **Work**: the complete plaintext of a bake's media: the bytes as they are before they are locked. **Work hash**: the tagged hash, tag `MOR/work`, of the work, the complete plaintext wherever it travels and however it is locked or cut; for a text work, of its canonical text. It names the work: two bakes whose work hashes are equal carry one work.
+- **Bake**: the act (type 0) by which an identity makes media into an act. It names the media type and the work hash, states the hash of the media's locked bytes and the size of the work, and carries the nonce the media is locked with; where the media is public, it carries the media's content key. It states that its signer lodged those bytes, and nothing else: a bake takes no side and makes no claim to the work; binding a work to anyone, and selling it, are Agreements'. **Baker**: the signer of a bake, its uploader (the frame, §7). Anyone may bake the same bytes, each bake being its baker's. **Bare bake**: a bake paid for itself, named by the payment and not through an agreement (Money, rule 2).
+- **Locked media**: a work locked with its own content key and the bake's nonce, by the lock the frame gives (the frame, §3, The shape of an act; §9): the ciphertext followed by its 16-byte tag. The locked media is what a client fetches; it is not part of the bake, and no act carries it. Media is **public media** where the bake carries its content key at key 5; where it does not, the media's key is delivered apart (rule 11).
+- **Key delivery**: the act (type 1) by which an identity states the content key of an act, or of the media a bake describes. Made private, it is delivered in a sealed container; made public and addressed to no one, it makes what it names public.
+- **Encryption key**: the act (type 4) by which an identity publishes the key sealed containers for it are locked to, in a numbered chain, each act replacing the one before it; the key carried by the latest act of an unbroken, unforked chain is the identity's **counting encryption key** (rule 15). **Bare key**: a key of the same form handed out by a recipient without its identity; a container sealed to a bare key names no recipient.
+- **Sealed container**: the form in which a private act, or a key delivery, reaches its recipients: the act, and its content key where it is private, locked under a **container key** that is locked once more to each recipient's encryption key or to a bare key. A sealed container is not an act: it has no act id, no signer and no signature, and the core gives it no name; it shows a relay its recipients and its size, and never its sender. Its **address** is its list of recipients, readable by whoever holds it. **Capsule**: one recipient's part of a container, by which that recipient alone recovers the container key.
+- **Recipient**: of a sealed container, an identity its address names, or the holder of the bare key it is sealed to; of a private act, an identity named in the act's `to`.
+- **Storage and delivery policy**: what a relay holds, for how long, for whom, and what it refuses, chosen by the relay (rule 29). A home (Identity, §2) is a relay in a role: what this part says of a relay holds of a home, and Identity's part says what more a home does.
+
+## 3. The data each act carries
+
+### Envelopes' conventions
+
+- **Three types.** This part defines the bake (type 0), the key delivery (type 1) and the encryption key (type 4). Each is an everyday act of its signer (Identity, §2), signed with the signing key, carrying `signer`, `binding` and `prev`, and lying in one of the signer's sequences. Types 2, 3 and 5 are not defined, and no such number is reused; bytes that name this part with a type it does not define are not an Envelopes act (the frame, §3, Closed formats).
+- **Tags and hashes.** This part defines two tags: `MOR/work`, over the work; `MOR/sealed/wrap`, over the shared secret a capsule yields. The hash of the locked media, at key 2 of a bake, is plain SHA-256, untagged, of the locked media's bytes, as the locked hash of an act is (the frame, §3, The shape of an act).
+- **The forms used by this part's formats**, in CDDL:
+  - `enc-key = [ scheme: 4 / hash, key: bstr ]`: the form of an encryption key and of a bare key. Scheme 4 is X-Wing, pinned by `XWING`, the one key-exchange scheme this part gives (§6); under it the key is an X-Wing public key of 1216 bytes, and an act carrying one of another length is invalid. A hash names a key-exchange specification, of which Development gives no kind, that defines the scheme and the key's length; a verifier that does not implement it cannot seal to that key, and the key is used for nothing by it (rule 30). This is the form of an encryption key in the human form `mkey` (the frame, §3, Written for people).
+  - `sealed = [ to: [* hash], locked-act: bstr ]`: a sealed container. `to` is its address: the recipients' identities, in order, or empty for a bare key.
+  - `locked-act` is the encoding of `[ capsules: [+ capsule], nonce: bstr .size 24, locked: bstr ]`: one capsule per entry of `to`, in the same order, or exactly one where `to` is empty; the nonce; the contents, locked with the container key and that nonce.
+  - `capsule = [ ct: bstr .size 1120, wrapped: bstr .size 48 ]`: the X-Wing ciphertext made to the recipient's key, and the container key locked under the **wrap key**, the tagged hash, tag `MOR/sealed/wrap`, of the shared secret that ciphertext yields, with a nonce of 24 zero bytes.
+  - `contents = [ act: bstr, ? key: bstr .size 32 ]`: the inner act, encoded whole, and its content key where the inner act is private; absent where it is public.
+- **Sealing.** An act is sealed for its recipients so: the sender draws a container key; for each recipient, in the order of `to`, it encapsulates to that recipient's counting encryption key (rule 15), or to the bare key, with fresh randomness, and locks the container key under the wrap key the shared secret gives, with the zero nonce; it locks the encoded contents with the container key and a fresh nonce. A container is sealed either to one or more identities, listed in `to`, or to one bare key, with `to` empty, never to both. Nothing outside the contents is signed, and nothing of the core relies on it: who wrote what, and to whom, is proven inside, by the signed inner act. What anyone holding a container can do to its outside, dropping an entry of `to` with its capsule, amounts only to withholding the container from that recipient. What a verifier checks of a container is whether it opens (rule 12).
+- **Opening a container.** A recipient opens a container in this order: it finds its capsule, the one at its own position in `to`, or the one capsule where `to` is empty and it holds the bare key; it decapsulates the capsule's ciphertext with its private key; it computes the wrap key and unlocks the wrapped container key with it and the zero nonce; it unlocks the contents with the container key and the nonce; it decodes the contents, and the inner act, by their forms; it opens the inner act as the frame says (§3, Opening), with the key carried where the inner act is private, and with the act's own content key where it is public, a key carried for a public act being a failure; it checks the addressing: an inner act delivered to an identity names that identity in its own `to`, and an inner act delivered to a bare key carries no `to`. A step that fails ends the opening (rule 12). The inner act, once delivered, is checked as any act is, its signature and its place in its signer's sequence included.
+- **Which chain this part reads.** A bake, a key delivery and an encryption key carry `objects`, `refs`, `hint`, `for` and `to` as the frame gives them; this part defines no chain named in `objects`, and reads an entry of `objects` only for a fork (rule 15). The encryption key's chain is named by its own payload, each act naming the one it replaces at key 1. An act that names a bake, or any act, in `refs` is never a bake of its own; where a payment lands is Money's.
+- **In the kind line of a header** (the frame, §7), an act of this part is written `Envelopes, ` and its type's name: `Bake`, `Key delivery` or `Encryption key`. A bake reaches its Text act directly, by `text` at key 9 of its payload; a key delivery reaches it through the act it names at key 0, by that act's own route, and where that act is a Text act, that is the text reached; an encryption key reaches none, and needs none (the frame, §4). This part lists no stand-on field for the chain line.
+
+### Type 0, Bake
+
+Signed with the signing key; adds to the signer's sequence. A public act: it carries its content key at key 5 of the outside; its media may be locked.
+
+The payload is a map with these keys, 0 to 4 and 9 required:
+
+| key | name | value |
+| --- | --- | --- |
+| 0 | media type | a hash: the fingerprint of the media type; the socket of task 5 |
+| 1 | work | a hash: the work hash |
+| 2 | locked hash | a hash: SHA-256, untagged, of the locked media |
+| 3 | size | `uint`: the size of the work, in bytes |
+| 4 | nonce | `bstr .size 24`: the nonce the media is locked with |
+| 5 | content key | `? bstr .size 32`: the media's content key; present, the media is public |
+| 6 | where | `? [+ tstr]`: hints of where the locked media can be fetched |
+| 7, 8 | | not written, and never reused |
+| 9 | text | a hash: the Text act that is the bake's human form (the frame, §4) |
+
+No other key is written. The size at key 3 MAY be 0; a relay measures the locked bytes it holds for itself. A bake carries no work and no locked media; it states what they hash to. A bake carries no price and names no one it is made for.
+
+### Type 1, Key delivery
+
+Signed with the signing key; adds to the signer's sequence: an everyday act of its signer, who is anyone holding the key it delivers (rule 11).
+
+The payload is a map with these keys, 0 and 1 required:
+
+| key | name | value |
+| --- | --- | --- |
+| 0 | act | a hash: the act whose content key this is, or the bake whose media's key this is |
+| 1 | key | `bstr .size 32`: the content key |
+| 2 | media | `? true`: present, the key is the media's, and key 0 names a bake |
+
+No other key is written. Key 2 is written only as `true`, and is absent otherwise. A key delivery delivered privately is the inner act of a sealed container; one published as a public act, with no `to`, makes what it names public (rule 11).
+
+### Type 4, Encryption key
+
+Signed with the signing key; adds to the signer's sequence. A public act (rule 8); it carries no header lines.
+
+The payload is a map with these keys, 0 and 2 required:
+
+| key | name | value |
+| --- | --- | --- |
+| 0 | version | `uint`: 1 for the identity's first encryption key, then the previous version plus one |
+| 1 | previous | `? hash`: the encryption key act this one replaces; absent only at version 1 |
+| 2 | key | `enc-key`: the key containers for this identity are sealed to |
+
+No other key is written. Version 0, version 1 with key 1 written, or a later version without it, is invalid. Which encryption key counts is rule 15.
+
+### Header lines of Envelopes
+
+The lines this part adds to the template (the frame, §7), after the common lines, in this order:
+
+| line | name | translates | kind | carried | form |
+| --- | --- | --- | --- | --- | --- |
+| V1 | `media` | a bake's key 0, the media type | pointer | always, on a bake | `mspec` |
+| V2 | `work` | a bake's key 1, the work hash | pointer | always, on a bake | `mwork` |
+| V3 | `size once unlocked` | a bake's key 3 | statement | always, on a bake | a number of bytes |
+| V4 | `locked or public` | the presence of a bake's key 5 | statement | always, on a bake | `locked` where key 5 is absent, `public` where it is present |
+| V5 | `opens` | a key delivery's key 0, with key 2 | pointer | always, on a key delivery | the `mact` of the act named; where key 2 is present, `the media of` and the bake's `mact` |
+
+An encryption key carries no line of its own: where one is listed in a header, it is written by its kind line. No line translates a bake's locked hash, its nonce, its content key or its hints, nor a key delivery's key.
+
+## 4. The validity rules
+
+Rules 1, 2 and 3. Not written here: the frame states them (§3, Encoding and conventions; §3, The shape of an act, Opening; §9, The nesting depth).
+
+### Signing, text and hints
+
+Rule 4. The signature scheme. An act of this part is an everyday act of its signer: a verifier MUST check its signature as the frame and Identity say (the frame, §3, How an act is signed; Identity, rule 7), under founding scheme 1, the signing key's. The one key-exchange scheme of this part is scheme 4, X-Wing, pinned by `XWING` (§3, Envelopes' conventions; §6); it locks a container key to a recipient and signs nothing. No act of this part is signed under scheme 4, and no key of scheme 1, 2 or 3 is an encryption key.
+
+Rule 5. Canonical text. The text strings this part defines, the hints at key 6 of a bake, are canonical text, as every text string in an act is (the frame, §3, Text in an act; Text, rule 1), and a bake that carries one that is not is invalid, as the frame says. A work is not a text string of an act: a verifier applies no rule of Text to a work, whatever its media type, and reads nothing of it (the frame, §3, Order); what a text work is, as bytes, is its media type's, and its work hash is over its canonical text (§2).
+
+Rule 6. Hints never decide. The hints of this part are the entries at key 6 of a bake, and the inside's `hint` on any of its acts. A verifier MUST NOT rest any answer on a hint: where the locked media is said to be fetched from, whether that place answers, and what it serves decide nothing; bytes fetched from anywhere are the bake's media only where they pass rule 21. A client MAY look first where a hint says.
+
+Rule 7. Not written here: the frame states it (§3, Public and private).
+
+### Public and private
+
+Rule 8. Identity acts are public. Which acts of Identity are public, and which may be private, is Identity's (Identity, rule 17); this part adds nothing to it, and delivers the key of a private act of Identity as it delivers any key (rule 11). An encryption key (type 4) is a public act, and a private one is invalid. These acts go through the same lock as every act, their key carried at key 5 of the outside, so that every act has one shape (the frame, §3).
+
+Rule 9. A new key for every object. *Client conformance:* a client MUST draw a new content key and a new nonce for every work it locks, never the content key or the nonce of an act or of another work (the frame, §3, Fresh values); and a new container key, a new nonce and fresh randomness for every capsule for every sealed container it seals. No verifier can check it.
+
+Rule 10. Not written here: the frame states it (§3, Public and private; §3, Held, or not held).
+
+Rule 11. A private act reaches its recipients with its key. A private act reaches a recipient as the inner act of a sealed container, its content key beside it in the contents; the recipient holds the act only once the container has opened (rule 12). The key of locked media reaches a recipient as a key delivery naming the bake at key 0, with key 2 written; the key of a private act already held reaches a recipient as a key delivery naming the act at key 0, with key 2 absent; either key delivery is itself delivered in a sealed container, or is published as a public act, addressed to no one, which makes what it names public. A container is sealed to each recipient's counting encryption key (rule 15), or to a bare key the recipient handed out; how the bare key reached the sender is not the core's. A key delivery is valid as an act by its shape, its signature and its place in its sequence alone; its key is used only where it opens what the delivery names, and a key that does not is ignored, and shown so by the client: no answer on the key delivery rests on it. Where the act or the media named is not held, whether the key opens it is unchecked. A private key delivery is addressed, in its `to`, to the recipient whose encryption key its container is locked to; one sealed to a bare key carries no `to` (§3, Opening a container). Anyone holding a key MAY deliver it, and whoever holds a key MAY make what it opens public, by a public key delivery addressed to no one: one act turns a private act or locked media public, with no copy and no new fingerprint. Which recipients an act names is its signer's; where a container is lodged is the signer's choice, an inbox route (Identity, §2) a hint of where; delivery is transport (the frame, §7).
+*Stated cost:* a container's address is readable by whoever holds the container: who is addressed is not hidden, only what, and a container sealed to a bare key shows no recipient at all. A recipient may show what it got to anyone: a private inner act stays locked unless its key is shown, and a delivered key can be delivered on, or made public, by whoever holds it; nothing in the bytes stops it.
+***Included commentary.** No recipient can be added to a sealed container, and no capsule can be moved to another container. To give the act to one more recipient, its key is delivered by a key delivery or in a new container.*
+
+Rule 12. A container that fails delivers nothing. A recipient MUST open a container in the order of §3 (Opening a container), and a container at which any step fails delivers nothing: the recipient holds no act and no key from it, and answers nothing of the inner act from it. A step that fails is one of: no capsule at the recipient's position, or `to` not empty for a bare key; the wrapped container key not unlocking; the contents not unlocking; the contents or the inner act outside their forms; the inner act not opening with the key carried, or a key carried for a public act; the addressing not matching. A container is not an act, so a failed container makes no act invalid and no act not valid. A container that fails for one recipient MAY open for another. The core gives a container no name; a relay or a delivery service MAY name one by the hash of its bytes, for its own business, and nothing of the frame's §5 rests on that name.
+
+Rules 13 and 14. Not written here: the frame states them (§3, Sequences; §3, Chains).
+
+### Forks and order
+
+Rule 15. Forks. Encryption keys: a verifier follows an identity's encryption-key chain from version 1, each act naming the one before it and carrying its version plus one; the latest act of an unbroken, unforked chain counts, and the key it carries is the identity's counting encryption key (§2). Two encryption key acts naming one predecessor, or two of version 1, are a fork from that point, from the start for two of version 1, so that none counts from there; a client uses the last act before the fork and warns the owner, who resolves it by rotating: a fork behind an act the owner's later rotation kept is resolved by that rotation (Identity, rules 33 and 34). An encryption key act a rotation left out or disowned is not valid as Identity says (Identity, rule 34), and never counts. Bakes: two bakes carrying one work hash are two acts and no fork; a verifier MUST show that they carry one work, and MUST NOT pick between them; what a client makes of their order is read from knots (rule 16). Chains in `objects`: two acts, of whatever layer, naming in `objects` one chain with one predecessor, neither of which the other names, are a fork of that chain (the frame, §3, Chains); this part answers fork for it, and what the fork means for those acts is the part of the layer they belong to.
+*Stated cost:* a thief holding the signing key can publish an encryption key until the owner rotates (Identity, rule 13); a container sealed to it in that window opens for the thief and not for the owner. The rotation leaves the thief's act not valid (Identity, rule 34), and the sender seals again, to the key that then counts; what was delivered into that window is the business of the layer whose act it served.
+
+Rule 16. Order. Not written here: the frame states it (§3, Chains; §3, Order).
+
+Rules 17, 18 and 19. Not written, and never reused.
+
+Rule 20. Not written here: the frame states it (§4, `refs`).
+
+### The media
+
+Rule 21. Check the media against the work hash. *Client conformance:* a client that holds bytes said to be a bake's locked media checks them in this order: that SHA-256 of the bytes equals key 2; where it holds the media's content key, from key 5 or from a key delivery (rule 11), that the key and the nonce at key 4 open them; and that the tagged hash, tag `MOR/work`, of what they open to equals key 1. A client MUST check the unlocked media against the work hash before it treats the bytes as the work, and before it counts a delivery of the work as made, on which an agreement may rest. Bytes that fail are not the bake's media, wherever they were fetched from and whatever hint named the place. Media that passes is the bake's work, and is read under the media type (task 5). The media is not part of the bake: a bake is checked as an act without it, and no answer of a verifier on the bake rests on the media being held or matching. No verifier can check what a client did with the media.
+
+Rule 22. A size that does not match is shown. *Client conformance:* a client that unlocks media whose size is not key 3 bytes shows so, the size stated and the size found. It cannot be checked without the media's key, so it is no validity rule, and changes no verifier's answer on the bake; nor does what a client shows under rule 11 of a key that does not open. No verifier can check it.
+
+Rule 23. Not written: Money, rule 2.
+
+Rule 24. A bake is never withdrawn. No act of this part withdraws, replaces, corrects or ends a bake: type 3 is not defined, and no field of any type of this part names a bake as withdrawn. A bake stays what it is; a verifier MUST answer for it by this part and Identity's, whatever its signer publishes afterwards, and a later bake of the same work by the same signer or another is another bake (rule 15). Nothing of this part makes a bake stop counting; a bake its signer's rotation left out or disowned is not valid as Identity says (Identity, rule 34). That its baker lodged the bytes stays true whatever follows; each stop lives where its act lives (the frame, §2). What a relay no longer holds, and what a client no longer shows, is theirs (rule 29).
+
+Rule 25. Not written: the frame, §7.
+
+### Relays
+
+Rule 26. Operated by identities. *A relay's.* A relay is named by the identity that operates it and by nothing of its own (the frame, §7, §9); whatever a relay states, about what it holds, what it has seen, in which order, or when, counts only as the signed act of that identity, and this part defines no such act. A home is a relay in a role Identity names (Identity, §2), a keeper one Agreements names; the relay at an inbox route (Identity, §2) is a relay in another role. A relay program states what it does as Development says; a relay's conditions for accepting an act are its own, and its refusal is no answer of the frame's §5 (Identity, rule 24).
+
+Rule 27. What relays check. *A relay's.* A relay reads the outside of an act. It SHOULD check an act's signature, and that the locked bytes hash to the locked hash (the frame, §7); it cannot read a private act, and need not; it needs no key for these, and reads no inside. Where it holds a bake and bytes said to be its media, it MAY check the first step of rule 21. A relay MAY refuse what fails these checks, as its policy says (rule 29). Of two copies of one act id that differ in their signature (the frame, §3, The shape of an act), a relay holding a copy whose signature it could not verify SHOULD replace it with a copy of the same act id whose signature it can verify; a verifier keeps the one whose signature is valid, whichever a relay serves. A relay never decides: what a relay holds is no evidence that an act is valid, what it lacks is no evidence of anything, the order in which it holds acts is no order of the core, and nothing a relay does changes an answer of the frame's §5.
+
+Rule 28. Not written: a relay's statement of what it holds is no act of the core, and how a relay program states what it does is Development's (the frame, §7; Development, §3).
+
+Rule 29. Storage and delivery policy. *A relay's.* What a relay holds, for how long, for whom, at what price, whose deliveries it accepts, whether it passes acts on, and which acts and kinds of act it refuses, is its storage and delivery policy, stated as its relay program's statement says (the frame, §7; Development). No rule of this part requires a relay to hold any act, to deliver any act, or to hold media. Spam control, the privacy of what a container shows, and gossip between relays are cMIPs'; how a client finds what is addressed to it is transport's (§6). *Stated cost:* an act, a key or locked media that nobody holds is unchecked for everyone (the frame, §3, Held, or not held); delivery is the signer's interest, as Identity says of every act. *Client conformance:* a client SHOULD lodge an act, and the containers that carry it to its recipients, where its recipients fetch, an inbox route a hint of where, and SHOULD lodge the locked media where the bake's hints say. No verifier can check it.
+***Included commentary.** Content is found per identity and per route: at the outbox routes an identity declares, scope by scope (Identity, §2). The core merges nothing. Whatever gathers acts for a reader is a relay's service or a cMIP's, which can leave acts out and can never fake one.*
+
+### Specifications
+
+Rule 30. Nothing under a specification the client lacks. A verifier that does not implement a specification an act names, in its `spec` or in a socket, MUST answer unchecked for every question that specification answers, and for no other: it runs the checks it can run from the bytes first, and an act those checks find invalid is invalid, whatever it names. In this part: a media type the verifier does not implement makes the reading of the media unchecked and nothing else, the bake being checked by rules 21 and 22 all the same; a key under a key-exchange scheme the client does not implement is used for nothing, a container is not sealed to it by that client, and a capsule made to it does not open for that client (rule 12). An act that names as its specification an act that is no specification is unchecked to every verifier, naming that act. A later format is a new specification with a new name, as Development says; an act under it is unchecked to a client that has not adopted it, never invalid. A client that meets an act of a layer it does not implement does as the frame says (§2, Client conformance).
+
+Rule 31. Adopted by opt-in. A media type counts for a client only where the client has adopted it: a client reads media under the media types it implements, and under no other (rule 30). The media types a client adopts, and the key-exchange schemes published as specifications it adopts, are its own choice, and how a specification is adopted is Development's (Development, rules 10 and 11); this part requires of a client no media type and no key-exchange scheme but scheme 4: what it requires is its three types, scheme 4 and the lock. A relay program MAY refuse sealed containers or locked media, as it may refuse whole kinds of act, and says so in its statement (the frame, §7).
+
+Rule 32. Not written here: Text states it (Text, rules 3 and 4; the frame, §5, unchecked).
+
+No rule of this part is numbered 33 or higher.
+
+The answers of the frame (§5), as this part gives them. Invalid: an act whose own bytes fail a check of this part, as each check says; a hint that is not canonical (rule 5); a private encryption key (rule 8); an encryption key whose version departs from its format's rule (type 4); an X-Wing key of a length other than 1216 bytes (§3). Where a check of this part shows invalid, that is the answer whatever else the verifier cannot read (rule 30). Not valid: an act whose route reaches no Text act (the frame, §4); an encryption key act a rotation left out or disowned (rule 15); whatever Identity's rules 7 and 34 make not valid. Unchecked: a private act not opened; the act or the media a key delivery names, not held, for whether its key opens it (rule 11); the reading of media under a media type the verifier lacks (rule 30); an act naming as its specification an act that is no specification (rule 30); the inner act of a container that failed, which is not held through it (rule 12). Fork: two encryption key acts naming one predecessor, or two of version 1; two acts naming one predecessor of one chain in `objects` (rule 15). Shown: an act carrying `for`, naming the agreement (the frame, §4). As shown: every answer of which encryption key counts, and every answer of whether anything came after an act of this part.
+
+## 5. The task
+
+- **Task 5, Media interpretation.** Asked through key 0 of a bake. The question: how is this media read and shown to a person? It accepts the work, the bytes the locked media opens to once they pass rule 21, or a manifest of parts, and the bake's fields, and nothing else: no media type reads another bake, another act or anything outside the work. It produces what a client shows for the media under the media type, in that cMIP's own words, kept apart from the core's (the frame, §5): no answer of this part rests on it. Segmentation, the fingerprints of chunks, streaming and live media are the media type's: the bake's fields then describe the whole, or a manifest of parts; a live stream has no work hash until it ends, and access to it is sold under an agreement, never by a bake. A media type MAY name the Modules it leans on, the code that plays a kind of media among them (the frame, §6). The socket is required by the format, so it is never empty; a verifier that does not implement the media type answers unchecked for the reading of the media and for nothing else (rule 30). A media type counts only for a client that has adopted it (rule 31), and is given no media that has not passed rule 21.
+
+## 6. Open technical parameters
+
+- **This part's fingerprint** is fixed at the freeze, by the frame's recipe (§9); an act of Envelopes names it at key 0 of the inside.
+- **The key-exchange scheme.** Scheme 4 is X-Wing, the hybrid of ML-KEM-768 (FIPS 203) and X25519, as draft-connolly-cfrg-xwing-kem gives it at revision 11; `XWING`, the SHA-256 of that revision as released, is written in at the freeze. No other sealing scheme is specified. The lengths of its public key, 1216 bytes, of its ciphertext, 1120 bytes, and of its shared secret, 32 bytes, are that revision's. Scheme 4 is named in the number space Identity's schemes use, after scheme 3, which is named and not given.
+- **The lock for media** is the one lock of the core, XChaCha20-Poly1305, as for an act's inside and a container's contents (the frame, §9).
+- **The conformance vectors of this part** pin the lock, the sealed container and what its recipient opens, the opening of an act and the first check that fails, the running summary over 0 to 11 acts, `S(0)` to `S(11)`, and a three-act sequence (the frame, §3, Sequences).
+- **The key of `text` on a bake** is 9 in this part, as the bake's data names it; the core library on main has no such field, and refuses a bake that carries it (open: the lead).
+- **The baker's rights.** The baker is the bake's signer; a bake makes no claim to the work. Who holds the baker's rights is read by Agreements, through the chain of the work's own agreements that starts with the baker (Agreements); this part defines no act for a transfer, and none is needed.
+- **A key delivery for an act that reaches no Text act.** A key delivery reaches its Text act through the act it names; where that act is an act of Identity, a private link among them (Identity, rule 17), the route reaches none, and the frame's §4 answers not valid (open: the lead).
+- **How a client finds what is addressed to it**, and how a home or a relay is queried, is transport's, and is not specified: an inbox route is a hint, a relay's way of handing a container to its recipient is its program's, and the core names no container. The core fixes only what a client checks of what it finds: an act, a container and a key delivery, in their forms.
+- **Bounds.** This part sets no bound on the size of a work, on the length of locked media, or on the number of recipients of a container; the frame sets none on an act (§3, No length bound), and what a home or a relay sets is its own.
