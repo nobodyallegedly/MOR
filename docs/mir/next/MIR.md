@@ -898,3 +898,185 @@ The answers of the frame (§5), as this part gives them. Invalid: an act whose o
 - **A key delivery for an act that reaches no Text act.** A key delivery reaches its Text act through the act it names; where that act is an act of Identity, a private link among them (Identity, rule 17), the route reaches none, and the frame's §4 answers not valid (open: the lead).
 - **How a client finds what is addressed to it**, and how a home or a relay is queried, is transport's, and is not specified: an inbox route is a hint, a relay's way of handing a container to its recipient is its program's, and the core names no container. The core fixes only what a client checks of what it finds: an act, a container and a key delivery, in their forms.
 - **Bounds.** This part sets no bound on the size of a work, on the length of locked media, or on the number of recipients of a container; the frame sets none on an act (§3, No length bound), and what a home or a relay sets is its own.
+
+# Money
+
+## 1. Purpose
+
+Money gives the acts by which an identity or an agreement is paid: where a payee is to be paid, what it asks for, what came on a rail, and what closes the ask. No act of this part moves value: a rail does, outside MOR, and this part records what the rail's Module proves and ties it to the act of Agreements the ask serves. This part states who is paid and through which pointer; which of a payee's receiving entries change with which key; what an invoice, a receipt and an invoice end carry and who signs each; how a rail's proof is checked, by the rail Module a receipt names; when an invoice is settled; and the three tasks. An act of Money is checked by this part, by Envelopes', Text's and Identity's and by the frame, and by nothing else. Every act of this part reaches a Text act (the frame, §4).
+
+## 2. Definitions
+
+- **Payee**: whoever is to be paid: an identity, or an agreement (rule 4). An act of this part names its payee by the identity, or by the agreement's root (the frame, §4, `for`).
+- **Payer**: of a payment, the identity the invoice it answers names in `to`. A payment that answers an invoice naming none, or that answers no invoice, has no payer in MOR (rules 11 and 12).
+- **Rail**: a network outside MOR on which value moves. **Rail Module**: the Module (the frame, §6) that speaks for one rail: its specification states how a payment on that rail is carried and proven and which payment cMIP it works under, as Development says. A rail's **proof** is what a rail Module reads to state that a payment happened; its form is the rail Module's.
+- **Payment**: a transaction on a rail, as a rail Module proves it. A receipt states it in MOR; nothing else of this part does.
+- **Unit**: what an amount counts in, named by the act id of the Text act that is the unit's specification (Development); its smallest part is the one that specification gives. **Amount**: a value, counted in a unit's smallest parts, and the unit.
+- **Entry**: one place a payee can be paid: in a payee pointer, a rail with what is needed to pay to the payee on it; in a vault, a unit, a rail Module and a source.
+- **Payee pointer**: the act (§3) by which a payee states its entries that change with the signing key, in a numbered chain, each act replacing the one before it. The **flow** is the entries the counting payee pointer holds (rule 1).
+- **Vault**: an identity's entries declared in its identity chain (Identity, §2, Declaration), so changed only with the chain key, by a rotation. The flow and the vault are the **two pots** (rule 2).
+- **Routing declaration**: a declaration of an identity's chain naming the cMIP that fills task 16, with its parameters. **Custody declaration**: one naming the cMIP that fills task 17, with its parameters.
+- **Invoice**: the act by which a payee asks for a payment of an amount. It may name the payer it is addressed to and the act of Agreements that makes it due; by itself it binds nobody (rule 8).
+- **Receipt**: the act by which an identity states, with a rail's proof, that a payment happened: on which rail, how much, to which entry, and which invoice it answers, if any.
+- **Invoice end**: the act by which the payee **closes** an invoice, naming the receipt that settled it or closing it with no transaction (rule 14).
+- **Refund route**: a rail, named in a receipt the payer brings in, where money owed back on that payment is to be paid (rule 16).
+- **Trusted party**: what a rail's proof rests on outside MOR, as the payment cMIP and the rail Module name it (rule 10).
+- Settled and not settled are the frame's answers of an invoice (§5); rule 15 says when each is given.
+
+## 3. The data each act carries
+
+### Money's conventions
+
+- **Four types.** This part defines the payee pointer, the invoice, the receipt and the invoice end; their type numbers and the keys of their fields are the encoding's (§6). Each is an everyday act of its signer (Identity, §2), signed with the signing key, carrying `signer`, `binding` and `prev`, and lying in one of the signer's sequences. The payee pointer is a public act; the other three are private by default (rule 17). Bytes that name this part with a type it does not define are not a Money act (the frame, §3, Closed formats).
+- **Three declarations.** The vault, the routing declaration and the custody declaration are not acts of this part: each is a declaration (Identity, §3, `declaration`) carried by a genesis or a rotation, under this part's fingerprint `MONEY` and a kind the encoding gives (§6), so each is made and changed by the chain key alone (Identity, rule 31). A `null` value removes it.
+- **No tag.** This part defines no hash and no tag of its own.
+- **The forms of this part's fields**, in CDDL, their encoding the encoding's (§6):
+  - `amount = [ value: uint, unit: hash ]`: the value in the unit's smallest parts, and the unit's act id. Wherever a format of the core carries an amount, Terms among them (Agreements), it is this form, and a header writes it as M4 says.
+  - `rail = [ module: hash, address: any ]`: a rail Module, by fingerprint, and what that rail Module's specification says a payer needs in order to pay to the payee on that rail; the form of `address` is the rail Module's.
+  - `entry = [ unit: hash, module: hash, source: any ]`: a vault entry: the unit, by act id; the rail Module, by fingerprint; and the source, what the rail Module needs to obtain a fresh receiving address, a descriptor or an extended key, the key of a node that issues one, or a fixed address for a rail with neither; the form of `source` is the rail Module's.
+  - `paid = [ act: hash, ? position: uint ]`: the entry a payment landed in: a payee pointer act and the position of the rail in its `rails`, counted from 0; a chain act carrying a vault declaration and the position of the entry in it, counted from 0; or, for a payment to a refund route, the receipt refunded, with no position (rule 16).
+  - The vault's value: `[+ entry]`. The routing declaration's value and the custody declaration's value: `[ cmip: hash, parameters: any ]`, the cMIP by fingerprint and the parameters only that cMIP reads.
+- **The chain this part reads.** An act of this part carries `objects`, `refs`, `hint`, `for` and `to` as the frame gives them; this part defines no chain named in `objects` and reads an entry of `objects` only for a fork (rule 1). The payee pointer's chain is named by its own payload, each act naming the one it replaces. An invoice, a receipt and an invoice end name one another by the fields below, and those namings are knots (the frame, §3).
+- **The kind line** (the frame, §7): an act of this part is written `Money, ` and its type's name: `Payee pointer`, `Invoice`, `Receipt` or `Invoice end`.
+- **The route to a text** (the frame, §4). A payee pointer reaches its Text act directly, by `text`. An invoice reaches it directly, by `text`, or through the act its `serves` names, by that act's own route (Agreements). A receipt reaches it directly, by `text`, or through the invoice its `answers` names. An invoice end reaches it through the invoice its `closes` names. An act whose fields reach no Text act is not valid; one whose route runs through an act the verifier does not hold is unchecked, as the frame says.
+- **The chain line.** The fields of this part written in the common line `chain` (the frame, §7), each as the field's name, a space and the `mact`: `previous` on a payee pointer; `serves` on an invoice; `answers` on a receipt; `closes` and `settled by` on an invoice end. `paid` has its own line (M1) and is not written in the chain line.
+- **Matched lines** (the frame, §7). The lines of this part are compared as the frame says, with these exceptions: the comparison M1 adds, M3, and M4 on a receipt are shown and not compared, and are never written in a text's header.
+
+### Payee pointer
+
+Signed with the signing key; adds to the signer's sequence. A public act.
+
+| field | required | value |
+| --- | --- | --- |
+| `payee` | yes | a hash: the identity this pointer is for, its signer; or, made for an agreement (rule 4), that agreement's root |
+| `version` | yes | `uint`: 1 for the payee's first payee pointer, then the previous version plus one |
+| `previous` | from version 2 | a hash: the payee pointer this one replaces; absent only at version 1 |
+| `rails` | yes | `[+ rail]`: the entries, in order of preference |
+| `text` | yes | a hash: the Text act this pointer links to (the frame, §4) |
+
+No other field is written. Version 0, version 1 with `previous` written, or a later version without it, is invalid. Which payee pointer counts is rule 1.
+
+### Invoice
+
+Signed with the signing key; adds to the signer's sequence. Private by default.
+
+| field | required | value |
+| --- | --- | --- |
+| `payee` | yes | a hash: the identity to be paid, whose pointer and vault the payment lands in; or, made for an agreement (rule 4), that agreement's root |
+| `amount` | yes | an `amount` |
+| `to` | no | a hash: the payer it is addressed to, an identity |
+| `serves` | no | a hash: the act of Agreements that makes this invoice due |
+| `text` | where `serves` is absent; allowed beside it | a hash: the Text act this invoice links to (the frame, §4) |
+
+No other field is written. An invoice that carries neither `serves` nor `text` reaches no Text act (the frame, §4).
+
+### Receipt
+
+Signed with the signing key; adds to the signer's sequence. Private by default.
+
+| field | required | value |
+| --- | --- | --- |
+| `rail` | yes | a hash: the rail Module that carried the payment |
+| `proof` | yes | the rail's proof, in the form the payment cMIP and that rail Module define |
+| `amount` | yes | an `amount`: how much was received, its unit by act id, its value the one the rail Module's answer states (rule 9) |
+| `paid` | yes | a `paid`: the entry paid |
+| `answers` | no | a hash: the invoice this payment answers |
+| `text` | where `answers` is absent; allowed beside it | a hash: the Text act this receipt links to (the frame, §4) |
+| `refund route` | no | a `rail`: where money owed back on this payment is to be paid; counted only in a receipt the payer brings in (rule 16) |
+
+No other field is written.
+
+### Invoice end
+
+Signed with the signing key; adds to the signer's sequence. Private by default.
+
+| field | required | value |
+| --- | --- | --- |
+| `closes` | yes | a hash: the invoice it closes |
+| `settled by` | no | a hash: the receipt that settled it; absent, a close with no transaction |
+
+No other field is written.
+
+### Header lines of Money
+
+The lines this part adds to the template (the frame, §7), after the common lines, in this order:
+
+| line | name | translates | kind | carried | form |
+| --- | --- | --- | --- | --- | --- |
+| M1 | `receiver` | the field that names who is paid: a payee pointer's `payee`; an invoice's `payee`; a receipt's `paid`; an invoice end names none | pointer | wherever present | for `payee`, the identity's `mid`, or, where it names an agreement, `agreement` and its root, `mact`; for a receipt's `paid`, the `payee` of the payee pointer it names, or the identity whose vault declaration it names, written as for `payee`, then `, through` the act `paid` names, `mact`, and `rail` or `entry` and its position, counted from 1; where `paid` names a receipt, `refund of` and that receipt's `mact` |
+| M2 | `refund route` | a receipt's `refund route` | statement, with a pointer | wherever present | `exists, through` the rail Module's `mspec`; never that a refund will be made |
+| M3 | `your signature` | an invoice's `serves`, with the signer and the `for` of the act it names, against the reader's own acts | statement | on an invoice a client shows to its reader; never written in a text's header, which is written before any reader is known; shown, not compared | one of: `serves an act you signed`, where the act `serves` names is signed by the reader and carries no `for`; `serves Terms you assented to`, where it names Terms the reader did not sign and the reader signed an assent, carrying no `for`, that names those Terms (Agreements); `serves an act made for` and `agreement` and its root, `mact`, where the act `serves` names carries `for`, whoever signed it; `serves nothing you signed`, where none of these holds, or the invoice carries no `serves` |
+| M4 | `amount` | an invoice's `amount`; a receipt's `amount` | statement | wherever present | the value in the unit's smallest parts, a space, then the unit's `mact`; on a receipt, shown, not compared |
+
+**The comparison.** *Client conformance:* on an invoice whose `serves` names Terms, or an act made within Terms, read through to those Terms as the `text` line's route reads it, a client that shows the invoice writes after M1's value, from the bytes, `; ` and one of: `a signer the Terms name`, where `payee` names a party those Terms name as a signer; `the agreement's own pointer`, where `payee` names those Terms' own act id, the agreement's root (rule 4); or `neither`. It is shown, not compared, and is never written in a text's header. No verifier reads it.
+
+The words of M3 say what the bytes say, and never that the reader agreed to the invoice: `serves` is the invoice's signer's to write. Beside M3's third form a client shows the served act's two answers, this part's and Agreements' (the frame, §5). Whether a refund route counts (rule 16) and whether a receipt settles its invoice (rule 15) are this part's answers, which a client MAY show beside M2 and M4 and never writes in a header. An invoice's `to` takes no line (the frame, §7). No line translates a receipt's `rail` or `proof`, a payee pointer's `rails`, or a vault entry.
+
+## 4. The validity rules
+
+### Who is paid
+
+Rule 1. The pointer that counts. A verifier follows a payee's payee pointer chain from version 1, each act naming the one before it in `previous` and carrying its version plus one; the latest act of an unbroken, unforked chain counts, and its `rails` are the flow. Two payee pointer acts naming one `previous`, or two of version 1, are a fork from that point, from the start for two of version 1, so that none counts from there: a client uses the last act before the fork and warns the payee, who resolves it by rotating; a fork behind an act the payee's later rotation kept is resolved by that rotation (Identity, rules 33 and 34). A payee pointer act a rotation left out or disowned is not valid as Identity says (Identity, rule 34), and never counts. A verifier MUST check that a payee pointer's `payee` is its signer, or, where it names an agreement's root, that the pointer carries `for` naming that agreement (rule 4); a pointer whose `payee` is neither is not valid. Which pointer counts is answered as shown.
+
+Rule 2. The two pots change with different keys. The flow is written with the signing key: a payee pointer act. The vault is written with the chain key alone: a vault declaration in a genesis or a rotation (Identity, rule 31). A verifier MUST read the vault from the payee's counting identity chain and from nothing else, the vault in effect being the latest vault declaration that chain holds, and MUST NOT count as an entry of the vault anything a payee pointer, a receipt or any act outside the identity chain states; it MUST NOT count as an entry of the flow anything but the counting payee pointer's `rails`. No cMIP's answer moves an entry from one pot to the other, or has the one key write the other's pot (the frame, §6, What no cMIP may break).
+*Stated cost:* a thief holding the signing key can publish a payee pointer until the owner rotates (Identity, rule 13): a payment made to its entries in that window went where the thief pointed. The rotation leaves the thief's pointer not valid (Identity, rule 34); what a receipt to it shows is read as rule 5 says. The vault is beyond the reach of the signing key.
+
+Rule 3. Which pot: the receiver's to say. Where a payment is to land, among the payee's entries, is the payee's to say: its routing declaration names the cMIP that answers task 16 and its parameters, which that cMIP alone reads. A verifier MUST take the routing answer as task 16 gives it (§5), one entry of the payee's pointer or vault, from the bytes the payer sees; where the payee's chain holds no routing declaration, the socket is empty and the answer is the flow, by default: the counting payee pointer's `rails`, in their order of preference. Of a receipt, a verifier answers shown where `paid` names the entry the routing answer names for that payment, and not shown where it names another entry of the payee's, naming both; neither answer settles the invoice (rule 15) (open: the lead). *Client conformance:* a payer's client MUST pay to the entry the routing answer names, and MUST NOT choose among the payee's entries by itself. No verifier can check where a client meant to pay; it reads the receipt. For an agreement, rule 4.
+
+Rule 4. For an agreement. A payee pointer and an invoice MAY be made for an agreement: the act carries `for` naming the agreement, and its `payee` is that agreement's root; who may sign it is the power that agreement's own Terms give, which Agreements answers (the frame, §4), and this part answers shown of it, naming the agreement. An invoice end that closes such an invoice, and a receipt the payee agreement brings in, carry `for` naming the agreement in the same way (rules 11 and 14). The three declarations are an identity's (§2); what stands in their place for an agreement is its Terms'. Where a payment to an agreement lands is set by the rules that agreement designs, through its Terms and the cMIPs they name: this part specifies no single way.
+
+Rule 5. The payee accepts its rails. A payee is paid only on a rail it declared: the rail Module an entry of its pointer or its vault names. A verifier MUST check that a receipt's `rail` is the rail Module of the entry its `paid` names, and that the entry is the payee's: a payee pointer whose `payee` is the invoice's `payee`, or a vault declaration in that identity's chain; a receipt whose `rail` is not the entry's rail Module is not valid; a receipt whose `paid` names an entry of another payee than the invoice its `answers` names does not answer that invoice, and a verifier MUST NOT count it toward it (rule 15), and shows both. Where `paid` names an act the verifier does not hold, the receipt is unchecked. Where `paid` names a payee pointer act that does not count, having been left out or disowned (Identity, rule 34) or replaced, the receipt states two facts, the payment the rail Module proves and the standing of the pointer as Identity gives it, and this part decides nothing between them: the receipt is checked by its own rules, the invoice it answers stays not settled without the payee's invoice end (rule 15), what rests on it under an agreement is Agreements', and the order between the payment and the rotation is no answer of this part. Where `paid` names a vault declaration the counting chain has since replaced, which receipt counts is task 17's answer, through the custody declaration (§5); where the chain holds none, the socket asks nothing, and this part states both facts (open: the lead).
+
+### The payment
+
+Rule 6. The payment cMIP is the rail Module's. Task 6 is asked through no socket of an act of this part: a verifier MUST ask it through the rail Module a receipt's `rail` names, under the payment cMIP that rail Module's specification names (the frame, §6; Development). A verifier that does not implement the rail Module, or the payment cMIP it names, MUST answer unchecked for the receipt's proof and for everything that rests on it.
+
+Rule 7. Who signs an invoice. The signer of an invoice is its payee: a verifier MUST check that the invoice's `payee` is its signer, or, where `payee` names an agreement's root, that the invoice carries `for` naming that agreement (rule 4); an invoice whose `payee` is neither is not valid. Nobody signs an invoice in a person's name (the frame, §4, `for`).
+
+Rule 8. An invoice binds nobody. A verifier MUST NOT read an invoice as owed by anyone: not by the identity its `to` names, nor by any other. What makes an invoice due is the act of Agreements its `serves` names, and whether anything is owed under it is Agreements' answer; this part answers shown of `serves`, naming the act, and unchecked where that act is not held. An invoice without `serves` serves nothing this part reads. `to` names the payer the invoice is addressed to (rules 11 and 12), and nothing else of this part rests on it; an invoice with no `to` is addressed to no one.
+
+Rule 9. Checked by the rail Module's rule. A verifier MUST check a receipt's `proof` by the rule of the rail Module its `rail` names, under its payment cMIP (rule 6), and MUST take the Module's answer in the Module's own words, kept apart from the frame's (the frame, §5): where the Module answers that the payment is valid, the proof holds, and the receipt's `amount` MUST be the value the Module's answer states for that proof, in the unit the receipt names; a receipt whose `amount` is not that value is not valid; where the Module answers invalid, the receipt is not valid; where it answers pending or unknown, the receipt is unchecked, naming the Module's word (open: the lead). A verifier MUST NOT report that value moved except on a receipt whose proof holds, and then only as what the Module's answer states (the frame, §5).
+
+Rule 10. A trusted party, named. A rail's proof holds only as far as what it rests on outside MOR: a verifier MUST name, with every answer that rests on a proof, the rail Module and the trusted party the proof rests on, as the payment cMIP names it. What a receipt proves is what that party states, and no more.
+
+Rule 11. Who brings a receipt in. Anyone holding a rail's proof MAY sign a receipt for it. A receipt is the payee's where its signer is the payee of the invoice it answers, or it is made for the payee agreement (rule 4); it is the payer's where its signer is the identity that invoice names in `to`. Where a verifier holds two receipts whose proofs the rail Module reads as one payment, and they disagree on the invoice the payment answers, it MUST proceed so: where the proof binds the payment's purpose, as the payment cMIP has the rail carry it (§6), the proof decides, and a receipt that states another is not valid; where the proof binds none, the payer's receipt decides; where no receipt is the payer's, because the invoices named name no `to`, or name another than the signers, the purpose is not shown, and no refund route counts (rule 16).
+*Stated cost:* a payment to an invoice addressed to no one, on a rail whose proof binds no purpose, shows that money arrived and not what it was for.
+
+Rule 12. What a receipt carries of the payer. A receipt carries no field naming the payer, and a rail's proof names no MOR identity. A verifier MUST read the payer of a payment from the `to` of the invoice its receipt answers (§2), and from nothing in the receipt or the proof; which receipt is the payer's is told by its signer (rule 11). Where that invoice names no `to`, or the receipt answers none, the payment has no payer in MOR, and no rule of this part that reads the payer applies (rules 11 and 16).
+
+Rule 13. A payment names what it answers. A receipt answers an invoice only where its `answers` names it: a verifier MUST NOT count a receipt toward an invoice it does not name, and MUST NOT read a receipt as answering an invoice from its amount, its payee or its order. A receipt whose `answers` names a held act that is no invoice is not valid; one whose invoice is not held is unchecked for everything that rests on the invoice. A receipt without `answers` states a payment and answers nothing. The tie between this part and Agreements is two knots and no cMIP's answer: the receipt names the invoice in `answers`, and the invoice names the act of Agreements in `serves`.
+
+### The close
+
+Rule 14. Who closes an invoice. An invoice is closed by its payee: a verifier MUST check that an invoice end's signer is the payee of the invoice its `closes` names, or that the invoice end is made for the payee agreement (rule 4); an invoice end by anyone else is not valid. An invoice end whose `closes` names a held act that is no invoice is not valid; one whose invoice is not held is unchecked. No receipt closes an invoice, and no act of another layer does.
+
+Rule 15. Settled or not settled. A verifier MUST answer settled of an invoice where it holds an invoice end, valid under rule 14, that closes it and names in `settled by` a receipt, valid under rules 5 and 9 to 13, that answers that invoice (rule 13) and whose amount meets the invoice's: the same unit, and a value not below the invoice's (open: the lead). Otherwise it MUST answer not settled, as shown, naming what is lacking: no invoice end held, an invoice end that names no receipt, or a receipt that does not answer the invoice or does not meet it. An amount in one unit meets no amount in another. Where the invoice end names a receipt the verifier does not hold, or one whose proof is unchecked (rules 6 and 9), the answer is unchecked. An invoice end without `settled by` closes the invoice with no transaction; the invoice is not settled by it. This part adds nothing up: a payment that does not meet its invoice settles nothing of it, whatever else it answers, and two payments meet no invoice together. Where a verifier holds two invoice ends by the payee closing one invoice, the invoice is settled where either settles it under this rule, and the other is shown (open: the lead). No act carries settled or not settled: every verifier computes it from the invoice, the receipt and the invoice end it holds, and answers alike.
+
+Rule 16. The refund route. A receipt MAY name a refund route. A verifier MUST count a refund route only in a receipt the payer brings in (rule 11), and in no other: a refund route in the payee's receipt, or in anyone else's, counts for nothing, and where the payment has no payer in MOR (rule 12) none counts. Whether money is owed back is never this part's answer: it is Agreements', through the act the invoice serves. A payment to a refund route is stated by a receipt whose `paid` names the receipt refunded and whose `rail` is the refund route's rail Module (rule 5); it MAY answer an invoice whose `serves` names the act of Agreements that makes the refund due. A refund route is read from no declaration of the payer's chain, and the routing answer of rule 3 does not bound it; whether anything bounds it is task 16's.
+
+### The client
+
+Rule 17. Client conformance. *Client conformance:* a client MUST show a person the text an act of this part reaches, with its header, before they sign it (Text, rule 6); a payer's client MUST show, before it pays, the lines M1 with its comparison, M3 and M4 of the invoice, and MUST pay to the entry the routing answer names (rule 3); a client MUST show this part's answers, settled or not settled and whether a refund route counts, beside the lines M4 and M2 and marked as the verifier's, and MUST NOT write either in a header; a client MUST NOT pay on a rail whose rail Module it does not implement, nor sign a receipt for a proof it did not check under rule 9 (the frame, §2); a client SHOULD make an invoice, a receipt and an invoice end private acts unless the signer chooses otherwise, and MUST make a payee pointer public. No verifier can check any of these.
+
+The answers of the frame (§5), as this part gives them. Invalid: an act whose own bytes fail a check of this part, as each check says; a payee pointer whose version departs from its format's rule. Not valid: an act whose route reaches no Text act (the frame, §4); a payee pointer, an invoice or an invoice end whose signer is not the payee, or that lacks `for` where `payee` names an agreement's root (rules 1, 7 and 14); a receipt whose `rail` is not its entry's rail Module (rule 5), whose `amount` is not the value the rail Module states, or whose proof the rail Module answers invalid (rule 9), or that states a purpose the proof denies (rule 11); a receipt or an invoice end naming as an invoice a held act that is none (rules 13 and 14); a payee pointer act a rotation left out or disowned (rule 1); whatever Identity's rules 7 and 34 make not valid. Unchecked: a private act not opened; the rail Module or the payment cMIP not implemented (rule 6); the Module's pending or unknown (rule 9); the invoice, the receipt, the pointer act or the chain act an act of this part names, not held (rules 5, 13, 14 and 15); the act of Agreements an invoice serves, not held (rule 8); whatever rests on any of these. Not shown: a payment's purpose where two receipts disagree and none is the payer's (rule 11); the entry paid against the routing answer (rule 3). Shown: `for` and `serves`, naming the agreement or the act (the frame, §4; rule 8); the entry paid against the routing answer (rule 3); two receipts of one payment (rule 11); a receipt to a pointer that no longer counts (rule 5). Fork: two payee pointer acts naming one `previous`, or two of version 1 (rule 1). Settled and not settled: of an invoice, as rule 15 says. As shown: every answer of which payee pointer counts, and every answer of not settled.
+
+## 5. The tasks
+
+- **Task 6, Payment.** Asked through the rail Module a receipt's `rail` names, which names in its specification the payment cMIP it works under (the frame, §6; Development), and through no socket of an act of this part. The question: how is a payment on a rail carried and proven? It accepts the invoice answered, if any, with its `payee` and `amount`; the receipt's `amount`; the entry paid, as `paid` names it; and the receipt's `proof`. It produces how rail Modules plug in, one per rail; how a payment on a rail carries what its receipt will say, who is paid, how much and for which invoice, the payment commitment among them (§6); how a receipt carries a rail's proof; and the check of the proof by the named rail Module's rule, in that Module's own words, valid, invalid, pending or unknown, with the trusted party it rests on (rule 10), kept apart from the frame's words (the frame, §5) and translated into them by rule 9. A verifier that lacks the rail Module or its payment cMIP answers unchecked (rule 6).
+- **Task 16, Routing.** Asked through the routing declaration of the payee's identity chain. The question: which entry does this payment land in? It accepts the declaration's parameters and the bytes the payer sees: the amount and its unit, the rail, the invoice and what it serves; nothing a payer cannot see. It produces one entry of the payee's pointer or vault. Where the chain holds no routing declaration, the socket is empty and the answer is the flow, by default (rule 3). A verifier that does not hold the cMIP named answers unchecked for the entry.
+- **Task 17, Custody.** Asked through the custody declaration of the payee's identity chain. The question: which receipt counts after a change of the chain key, for a vault? It accepts the declaration's parameters; a receipt; the payee's chain as the acts held show it, before the change and after; and the rail's proof, where it orders the payment against the change. It produces which receipt counts after a change of the chain key, for a vault (rule 5). Where the chain holds no custody declaration, the socket asks nothing (rule 5, open: the lead). A verifier that does not hold the cMIP named answers unchecked for the receipt.
+
+## 6. Open technical parameters
+
+- **The fingerprint `MONEY`** is fixed at the freeze, by the frame's recipe (§9); an act of Money names it at key 0 of the inside, and a declaration of this part names it as its specification.
+- **The type numbers** of the four types, **the keys** of their fields, `text` among them (the frame, §9), and **the kinds** of the vault, the routing declaration and the custody declaration in the declarations slot: the encoding's, fixed with the chapter.
+- **The forms** `amount`, `rail`, `entry` and `paid`, and the declarations' values: written above as this part reads them; their encoding is the encoding's.
+- **The payment commitment**: whether a payment on a rail carries one hash over the payee, the amount, the invoice answered and the entry paid, and how: the payment cMIP's and its rail Modules', as is how a payment on a rail carries what its receipt will say (task 6).
+- **Rail proof formats and vault-source formats**: each rail Module's.
+- **The unit's name**: the act id of the unit's specification (§2; M4; Development). What a unit's text says is Development's.
+- **Where the chain holds no custody declaration**, what a verifier answers of a receipt to a vault entry the chain has since replaced: this part states both facts and decides nothing (rule 5; open: the lead).
+- **The Module's words pending and unknown**: translated as unchecked (rule 9; open: the lead).
+- **"Meets"**: the same unit, and a value not below the invoice's (rule 15; open: the lead).
+- **Two invoice ends by the payee closing one invoice**: settled where either settles it (rule 15; open: the lead).
+- **The entry paid against the routing answer**: shown or not shown, settling nothing (rule 3; open: the lead).
+- **No bound.** This part sets no bound on an amount's value beyond `uint`, on the number of a pointer's rails or a vault's entries, or on the length of a proof; the frame sets none on an act (§3, No length bound), and what a rail Module or a relay sets is its own.
