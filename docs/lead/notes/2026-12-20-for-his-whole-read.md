@@ -22,3 +22,7 @@
 - `enc-key`'s hash branch (`4 / hash`) beside the frame's one lock: stays for a future specification, or goes, by the same universality argument as the identity's keys.
 - Rules 26, 27 and 29 carry the label *A relay's*, a kind of sentence the frame does not name: keep, or fold into client conformance.
 - Rule 23 "Money, rule 2" and the term "bare bake": Money's rewrite.
+
+## The cross-reading pass, once all six chapters are in (his, 20 December, 23:18: "We might have missed some cross cleaning.")
+- One fresh session, the whole new text and the ledger, reading the seams only: every citation from one chapter into another checked to land on the rule meant; every term a chapter borrows from another checked to still exist there. Envelopes into Money and Agreements first, then Identity into every later chapter, the two having been drafted before Money's and Agreements' redrafts.
+- Already found: Envelopes' "bare bake" and its rule 23 ("Money, rule 2") point at old Money's rule, before the debt; today's Money rule 2 is the two pots. Money's rewrite says what the case is now.
