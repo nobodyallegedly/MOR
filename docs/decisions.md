@@ -272,6 +272,8 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - Then (20 December, 11:32), on the one point left open: "Scheme 1, signing key. Scheme 2, chain key. I don’t see why we need more"
 - *Arrived at (to check):* two founding schemes, each tied to one key: scheme 1 (Schnorr over secp256k1, BIP-340) for the signing key; scheme 2 (SLH-DSA-SHA2-128s, FIPS 205) for the chain key. Scheme 3 is named and not given, its number never reused. Nothing of 18 December's exploration remains open.
 - *The lead's, to check:* the stated cost that goes with scheme 3's departure, said once in the companion: a rotation signed on a small microcontroller takes about 46 seconds under scheme 2 (the research of 3 December); on a phone or a laptop, under a second. The code drops scheme 3 and checks the pairing; the vectors on 128f are regenerated; the air-gapped Module's "both variants" is Dubsar's to align.
+- Then (11:34–11:35), asked what "microcontroller class" meant (the lead: the chips inside hardware wallets and smart cards, a Cortex-M4 in the research's measure; a phone or a laptop signs scheme 2 in under a second): "Under a minute feels fine. Plus, I wouldn’t put it there if I was them. Signing key, ok."
+- *Arrived at (to check):* the cost stands as stated and is accepted; a hardware wallet is a place for the signing key, in his view, not the chain key.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 
