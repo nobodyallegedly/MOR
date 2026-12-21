@@ -1557,8 +1557,9 @@ A payment cMIP is a cMIP whose field 2 names task 6 (Money, §2). Whether a Modu
 A relay program states what it does in its specification act (kind 9) and the Text act it names: field 16 names the layers whose acts it implements, and its words say what it does and, where possible, how (the frame, §7). The statement of a relay program says, for each relay question, whether the program answers it, and which kinds of act, sealed containers and locked media among them, it refuses (Envelopes, rule 29); a question or a kind its statement does not name, the program is not stated to answer or to refuse, and no verifier reads more into it. The relay questions, by name (open: the lead):
 
 - `lodge`: lodge this act, with the sealed containers and the locked media that go with it.
-- `fetch`: give me the act with this act id.
+- `fetch`: give me the act with this fingerprint.
 - `fetch naming`: give me the public acts that name this fingerprint in a field.
+- `keep`: what do you keep: which kinds of act, on which layers (field 16), which of these questions it answers, and what it refuses.
 - `end of list`: where a program answers a question with a list, its statement says whether the list ends in one of two words, `more follow`, or `that is all I hold that matches`, the second given as shown (the frame, §5).
 
 A client states what it does in its specification act (kind 10) and the Text act it names: field 16 names the layers whose acts it implements, every layer it acts on among them (Identity, rule 9). Nothing obliges a relay program or a client to name the cMIPs and Modules it implements; where one does, it names them in field 4. A relay's claim to run a program is its operator's signed word, in no act of this part (the frame, §7); the questions themselves travel in the transport the program defines, which the core does not (the frame, §7).
