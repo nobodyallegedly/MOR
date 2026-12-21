@@ -32,3 +32,13 @@
 - Rule 2's two included commentaries: stay in a dry MIR, or go to the companion.
 - "Closes nothing" for an invoice end by a stranger to the invoice: enough, or one of the frame's answer words.
 - No custody declaration: both facts stated, nothing decided (the session's reading, the lead's lean); his word if he wants another.
+
+## From Agreements
+- The fourteen sentences the session wrote "for the first time, as form", each listed with its rule number in the companion's §8.5: 5.1.2, 5.4.1, 5.5.4, 5.6.4, 5.7.2, 5.8.3's stated cost, 5.8.5, 5.9.1, 5.10.2, 5.10.7, 5.12.4, 5.13.3, 5.13.4, and the closing list of answers. None is a decision of his; each is to be read as new.
+- The warning at the head, in the MIR's voice as decided (14 and 17 December); kept here only in case his read of the whole changes it.
+- "One fault, one rule", the fixed order of invalid faults: stays in a dry MIR, or goes to the companion.
+- Five places answer "invalid" for a fault read from another act (5.2.2, 5.2.6, 5.7.1, 5.8.4, 5.8.6), as the current chapter did and as the frame allows a layer's check to; the frame's own word would be "not valid".
+- Disputed (5.12.10) beside Identity's "not valid" (rule 34): each layer's answer stands; one clause in Identity, or none.
+- The frame's "by no other act" under `for`, read with the completion, the dissolution and the anchoring deciding too: one clause in the frame at the cross-reading pass.
+- Terms whose `previous` is not empty: invalid, the session's word where the current chapter gave none.
+- Field 14 of a cMIP's specification, and Development's "not Agreements' invalid": Development's rewrite.
