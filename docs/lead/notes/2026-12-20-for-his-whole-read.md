@@ -42,3 +42,13 @@
 - The frame's "by no other act" under `for`, read with the completion, the dissolution and the anchoring deciding too: one clause in the frame at the cross-reading pass.
 - Terms whose `previous` is not empty: invalid, the session's word where the current chapter gave none.
 - Field 14 of a cMIP's specification, and Development's "not Agreements' invalid": Development's rewrite.
+
+## From Development
+- Rule 10 answers unchecked for every question a specification answers, not for every act under it: the frame's words, followed.
+- Rule 22 "MAY publish" for a rule anyone can run: the same choice, written as a permission.
+- The relay questions' names and the two end-of-list phrases: written from the 29 November entry's words and marked open; the relays' to fix.
+- A specification is two acts, the specification act and the Text act it names: his words of 12 December ("the publishing itself is signed") over 27 November's "a Text act, named by its id".
+
+## The whole, for his read (21 December)
+- Lines 1,686 against 2,233; words 62,316 against 59,052; lines carrying a MUST 164 against 81. Identity and Agreements shorter; the frame, Text, Envelopes, Money and Development longer, Development by a third. The method conserved every check of the approved text and made the implicit explicit; the cut to the bare minimum needs his decisions.
+- Three clauses the compares want in other chapters, for the cross-reading pass: Envelopes' rule 29 (a relay's policy: what it refuses as its program's statement says, the rest in its operator's acts and Terms); Agreements' A3 (drop the clause expecting a header line that shows an answer); the frame's §5 (a line tying "not held", "not implemented" and "not adopted"), with Money's three clauses already listed above.
