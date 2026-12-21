@@ -25,4 +25,10 @@
 
 ## The cross-reading pass, once all six chapters are in (his, 20 December, 23:18: "We might have missed some cross cleaning.")
 - One fresh session, the whole new text and the ledger, reading the seams only: every citation from one chapter into another checked to land on the rule meant; every term a chapter borrows from another checked to still exist there. Envelopes into Money and Agreements first, then Identity into every later chapter, the two having been drafted before Money's and Agreements' redrafts.
-- Already found: Envelopes' "bare bake" and its rule 23 ("Money, rule 2") point at old Money's rule, before the debt; today's Money rule 2 is the two pots. Money's rewrite says what the case is now.
+- The lead's first finding here was wrong and is withdrawn: Envelopes' "bare bake" and rule 23 do land on today's Money rule 2, which says a bake has no pointer of its own and money sent to a bare bake lands where its uploader's payments land. The pass is still worth running; it starts with no finding.
+- Three clauses from Money's session, to place at this pass: rule 16, that for a refund the payer stands as payee of the refund; rule 5, that a rail's proof is the rail Module's answer under task 6 and not an anchoring; rule 9, the Module's "invalid" making the receipt not valid, shown with the Module's word.
+
+## From Money
+- Rule 2's two included commentaries: stay in a dry MIR, or go to the companion.
+- "Closes nothing" for an invoice end by a stranger to the invoice: enough, or one of the frame's answer words.
+- No custody declaration: both facts stated, nothing decided (the session's reading, the lead's lean); his word if he wants another.
