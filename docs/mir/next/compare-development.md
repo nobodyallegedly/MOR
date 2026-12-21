@@ -1,3 +1,7 @@
+# The first compare: Development, fresh draft against the current chapter
+
+*A fresh session's read of the current chapter (docs/mir/MIR.md, lines 2004 to 2233) against the first draft of the new one, before the restore. A record of work, no decision. The restore was written from its descriptions.*
+
 REPORT: Development, the CURRENT chapter (docs/mir/MIR.md lines 2004–2233) compared with the NEW one (docs/mir/next/MIR.md lines 1455–1678). I changed no file. Line numbers marked "cur" are in /home/user/MOR/docs/mir/MIR.md and those marked "new" are in /home/user/MOR/docs/mir/next/MIR.md.
 
 The two CDDL blocks are word for word the same, comments included. All the differences are in the prose, the tables, the verdicts and the rules.
