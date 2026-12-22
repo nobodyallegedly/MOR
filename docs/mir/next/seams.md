@@ -28,6 +28,7 @@
 | 154 | the frame | Envelopes, type 4 | type 4 "Encryption key" | holds |
 | 154 | the frame | Envelopes, rule 8 | rule 8 "Identity acts are public" | rule 8 groups the encryption key with Identity's acts as public |
 | 154 | the frame | Text, type 0 | type 0 "Text act" | holds |
+| 165 | the frame | Development, §2 (the pointer fix 9 placed) | §2 Definitions, "Adoption"; rule 1 "Named by its act" | "does not implement … has not adopted" is §2's; "does not hold … cannot have adopted" is rule 1's ("not held, and every question the specification answers is unchecked"). **Holds in part: repointed to §2 and rule 1 (fix 15, after the review).** |
 | 197 | the frame | Development | the part by name | holds |
 | 200 | the frame | Development | the part by name | holds |
 | 202 | the frame | Development | the part by name | holds |
@@ -110,7 +111,7 @@
 | 867 | Envelopes | the frame, §5 | §5 The answers | holds |
 | 869 | Envelopes | Development, §3 | §3 The data each act carries | holds |
 | 869 | Envelopes | the frame, §7 | §7 The header, and the three verbs | holds |
-| 871 | Envelopes | Development | the part by name | Development's statement "says nothing of a running relay: not its price, not how long it keeps, not whom it serves"; rule 29 has the whole policy "stated as its relay program's statement says". **Holds in part: reworded (fix 5, the clause the running list asks for).** |
+| 871 | Envelopes | Development | the part by name | Development's statement "says nothing of a running relay: not its price, not how long it keeps, not whom it serves"; rule 29 has the whole policy "stated as its relay program's statement says". **Holds in part: reworded (fix 5, the clause the running list asks for; refined by fix 13 after the review: the statement also says what kinds it keeps and which verbs it answers).** |
 | 871 | Envelopes | the frame, §7 | §7 The header, and the three verbs | holds |
 | 871 | Envelopes | the frame, §3, Held, or not held | §3 The act, "Held, or not held" | holds |
 | 872 | Envelopes | Identity, §2 | §2 Definitions | holds |
@@ -127,6 +128,7 @@
 | 895 | Envelopes | the frame, §3, Sequences | §3 The act, "Sequences" | holds |
 | 898 | Envelopes | Identity, rule 17 | rule 17 "Private links" | holds |
 | 898 | Envelopes | the frame, §4 | §4 The common fields | holds |
+| 906 | Money | Identity: which key signs what (rules 7 and 13) | rule 7 "A chain key signs only rotations"; rule 13 "A stolen signing key and the inbox" | rule 13 is the stolen key's reach, which Money reads at rule 2, not which key signs. **Does not hold: reworded (fix 3).** |
 | 906 | Money | Development: fields 5, 11 and 13 | fields 5, 11 and 13 | the specification act's fields 5, 11 and 13 (Development, §3). Holds. |
 | 906 | Money | Envelopes: §2 (the bare bake); rule 11 (sealing) | §2 (the bare bake); rule 11 (sealing) | holds |
 | 906 | Money | Identity: §2 and rule 31 (the declarations) | §2 and rule 31 (the declarations) | rule 31 "Declarations ride on the chain key"; §2 Declaration. Holds. |
@@ -249,7 +251,7 @@
 | 1363 | Agreements | the frame, §3 | §3 The act | holds |
 | 1370 | Agreements | Money, §2 | §2 Definitions | holds |
 | 1370 | Agreements | Money, rule 15 | rule 15 "Settled or not settled" | holds |
-| 1370 | Agreements | Money, rule 13 | rule 13 "A payment names what it answers" | holds |
+| 1370 | Agreements | Money, rule 13 | rule 13 "A payment names what it answers"; rule 14 "Who closes an invoice" | "the invoice a receipt answers" is rule 13's; "the invoice end that closes it" is rule 14's. **Holds in part: repointed to rules 13 and 14 (fix 16, after the review).** |
 | 1372 | Agreements | Money, §5 | §5 The tasks | holds |
 | 1372 | Agreements | Money, rule 8 | rule 8 "An invoice binds nobody" | holds |
 | 1404 | Agreements | the frame, §5 | §5 The answers | holds |
@@ -270,7 +272,7 @@
 | 1432 | Agreements | the frame, §6 | §6 Sockets | holds |
 | 1432 | Agreements | the frame, §6 | §6 Sockets | holds |
 | 1436 | Agreements | the frame, §6 | §6 Sockets | holds |
-| 1437 | Agreements | Money, rule 11 | rule 11 "Who brings a receipt in" | holds |
+| 1437 | Agreements | Money, rule 11 | rule 11 "Who brings a receipt in"; §2 Payer; rule 12 "What a receipt carries of the payer" | rule 11 says whose receipt is the payer's; the payer as the invoice's `to` is §2's and rule 12's. **Holds in part: repointed to §2 and rule 12 (fix 17, after the review).** |
 | 1437 | Agreements | Money, rule 13 | rule 13 "A payment names what it answers" | holds |
 | 1448 | Agreements | the frame, §9 | §9 Open technical parameters | holds |
 | 1450 | Agreements | the frame, §9 | §9 Open technical parameters | holds |
@@ -316,6 +318,8 @@
 | 1530 | Development | Money, rule 11 | rule 11 "Who brings a receipt in" | holds |
 | 1530 | Development | Money, §2 | §2 Definitions | holds |
 | 1530 | Development | Money, §2 | §2 Definitions | holds |
+| 1529 | Development | Money, rule 9 (read by) | rule 9 "Checked by the rail Module's rule" | rule 9 runs the Module's rule and reads its answer; the rail's kind is read in §2 and nowhere else in Money. **Holds in part: repointed to §2 (fix 18, after the review).** |
+| 1530 | Development | Money, rule 9 (read by) | rule 9 "Checked by the rail Module's rule" | rule 9 runs the Module's rule and reads its answer; what the proof binds is §2's and rule 11's. **Holds in part: repointed to §2 and rule 11 (fix 18, after the review).** |
 | 1531 | Development | Agreements, 5.8.4 | 5.8.4 "What a cMIP needs" | holds |
 | 1531 | Development | Agreements, 5.8.4 | 5.8.4 "What a cMIP needs" | holds |
 | 1531 | Development | Agreements, 5.8.4 | 5.8.4 "What a cMIP needs" | holds |
@@ -390,7 +394,7 @@
 | 1637 | Development | Money | the part by name | holds |
 | 1639 | Development | the frame, §3 | §3 The act | holds |
 | 1639 | Development | the frame, §5 | §5 The answers | holds |
-| 1643 | Development | Agreements, §3 | §3 The data each act carries | rule 19's "Terms have no field for a specification outside them" against Agreements' 5.2.3, where `relies_on` names "a specification published as an act", and this part's own rule 15, which reads `relies_on` as evidence. **Does not hold: reworded (fix 4).** |
+| 1643 | Development | Agreements, §3 | §3 The data each act carries | rule 19's "Terms have no field for a specification outside them" against Agreements' 5.2.3, where `relies_on` names "a specification published as an act", and this part's own rule 15, which reads `relies_on` as evidence. **Does not hold: reworded (fix 4).** The first half, "in its sockets and nowhere else": Agreements' §3 has a power's sort be a kind's cMIP, by its act id, which is no socket (`power = [ sort: 0 / 1 / 2 / 3 / hash / layer-type, rule: socket ]`). **Does not hold: reworded (fix 19, after the review).** |
 | 1643 | Development | the frame, §2, Client conformance | §2 The six layers, and the direction, "Client conformance" | holds |
 | 1645 | Development | the frame, §6 | §6 Sockets | holds |
 | 1649 | Development | Envelopes, rule 21 | rule 21 "Check the media against the work hash" | holds |
@@ -426,7 +430,7 @@
 | 1682 | Development | Envelopes, §3 | §3 The data each act carries | holds |
 | 1686 | Development | the frame, §3, No length bound | §3 The act, "No length bound" | holds |
 
-Of 411 rows, 405 hold (two of them in part, noted: lines 871 and 1482) and 6 do not: the frame's two leftover pointers (lines 41 and 42), Money's "(rules 7 and 13)" (line 906), Agreements' A3 clause (line 1270), Development's rule 19 (line 1643), and Agreements' "the bake's chain" (lines 1215 and 1422, one seam). Five are fixed; the sixth needs a choice (S1). Every number cited exists in the chapter cited, save the frame's two old pointers.
+Of 412 rows (411 before the review; the row for Money's "(rules 7 and 13)" at line 906 was added after it, having stood only in this paragraph), 399 hold whole, 6 hold in part (lines 871 and 1482; after the review, 165, 1370, 1437, and the two rule 9 citations at 1529 and 1530) and 7 do not: the frame's two leftover pointers (lines 41 and 42), Money's "(rules 7 and 13)" (line 906), Agreements' A3 clause (line 1270), Development's rule 19 (line 1643, both halves), and Agreements' "the bake's chain" (lines 1215 and 1422, one seam). All but the bake's chain are fixed; it needs a choice (S1). Every number cited exists in the chapter cited, save the frame's two old pointers. The clauses the running list asks for (Money's rules 5, 9 and 16; Envelopes' rule 29; Agreements' A3; the frame's §4 `for` and §5) are not seams of this table but placings; they are fixes 5 to 11 of `report-seams.md`, and the review's refinements of three of them fixes 12 to 14.
 
 ## The terms
 
@@ -439,7 +443,7 @@ Every term set in bold in one chapter and used in another. "Matches" means the u
 | fingerprint, act id | the frame, §3 | every part | matches |
 | format, closed formats, specification, type | the frame, §3 | Text (rule 14), Envelopes (§3), Money (§3), Agreements (§3), Development (rules 1, 2) | matches: each part answers "not an X act" for bytes outside its formats, as Closed formats says |
 | public act, private act, content key | the frame, §3 | Envelopes (§2, §3, rules 8, 11), Money (§3), Agreements (§3), Development (§3) | matches |
-| knot, anchoring, fork, hint, held | the frame, §3 | every part | matches; Agreements' 5.13.1 and 5.13.3 read "shown after" as the frame's; Envelopes' rule 6 and the frame's hint agree |
+| knot, anchoring, fork, hint, held | the frame, §3 | every part | matches, but fork: the frame defines it as two acts naming the same predecessor (§3; §5); Agreements' 5.12.2 (two acts that would each dissolve the agreement with no order shown; two acts of one signer each carrying `[]`, "a fork with no shared act") and Money's rule 14 ("Two invoice ends closing one invoice are a fork") use the word wider: S5, after the review. Agreements' 5.13.1 and 5.13.3 read "shown after" as the frame's; Envelopes' rule 6 and the frame's hint agree |
 | anchored | the frame, §6: "An act that names an anchoring is **anchored**" | Agreements, 5.8.5: "Anchored to a record, in this part, means that the anchoring task answers that the act is in that record, at a point of it; an act that names an anchoring (the frame, §3) is not anchored to the record until the task so answers of it" | **does not match**: the frame's bold word is the pointing; Agreements' is the task's answer that the act is in the record, and says so. Correcting the use to the frame's definition would change what 5.8.5 decides. **Needs a choice (S2).** |
 | sequence, running summary, empty summary, chain, root, predecessor, shown after | the frame, §3 | Identity (§2, rules 33 to 35), Text (§3), Envelopes (§3, rule 15), Agreements (5.13) | matches |
 | common field, reference, root of an agreement, Text act | the frame, §4 | Money (§3), Agreements (§2), Development (§3) | matches |
@@ -491,21 +495,22 @@ Where one chapter hands an answer to another, or gives an answer of another's th
 Two chapters decide differently, and no ledger entry settles which. Both texts, and the entry that bears, if any. Nothing changed.
 
 - **S1. The bake's chain.** Agreements, `bake_at` (§3, Terms): "the act of that bake's chain these Terms relied on (rule 5.13.4). Terms that name the bake itself name it in both fields. What follows from the act it names is Envelopes'." and 5.13.4: "Terms that name a bake name in `bake_at` the act of that bake's chain they relied on (Envelopes): a knot to the bake's chain … where `bake_at` names an act of the bake's chain that earlier Terms, holding from the baker, name in turn, followed back act by act to the bake". Envelopes, §3: "this part defines no chain named in `objects`"; rule 24: "a later bake of the same work by the same signer or another is another bake"; §6, Holding from the baker: "Whether an agreement about a work holds from its baker is read by Agreements; this part defines no act for it." No chapter defines a chain that begins at a bake. Bears: the Envelopes report's question 13, set apart for him, no lean ("Whether the chain is written into Envelopes as an act, kept as a sentence Agreements reads, or moved"); the ledger's "The same work, baked again" (his: "a client can chose to rank based on knots even if anchoring is absent").
-- **S2. "Anchored".** The frame, §6: "An act that names an anchoring is **anchored**; how an act is anchored, and how a verifier holds the proof, is the anchoring cMIP's (Agreements, task 11)." Agreements, 5.8.5: "Anchored to a record, in this part, means that the anchoring task answers that the act is in that record, at a point of it; an act that names an anchoring (the frame, §3) is not anchored to the record until the task so answers of it." The frame's bold word is the act's pointing; Agreements' is the task's answer on the record, and Agreements says it defines it so "in this part". Bears: the ledger of 17 December ("Anchoring is pointing an act via its anchoring socket to an external record."; "any act can be anchored (common frame) but only agreements reads it"); his reading of 14 December, items 16 and 17 (an act under Terms that name an anchoring counts "only once that act is anchored to it"); the frame's own §9 and Agreements' §6, both open on how an act is anchored and how the proof is held.
-- **S3. Development's rule 8 against the frame's direction.** The frame, §2: "Development is read by every layer, and gives no verdict on another layer's act"; §6: "A verifier MUST count a cMIP only for the tasks it declares, and MUST ignore any answer or act it gives for a task it did not declare." Development, rule 8: "A cMIP named in a socket of a task it does not declare fills that socket with nothing, and a verifier MUST ignore any answer it gives for it (the frame, §6): where the verifier holds the cMIP, the act that so names it is invalid, naming the cMIP and the task, since no act the verifier does not hold could make the cMIP declare it (the frame, §5); where it does not hold the cMIP, unchecked." and its answers: "Invalid: … an act naming in a socket a held cMIP that does not declare the socket's task (rule 8)". The act so named is an act of another layer; the frame has Development give it no verdict and has the verifier ignore the answer. Bears: no entry found; the frame's report says task declaration is Development's and the frame carries its half.
+- **S2. "Anchored".** The frame, §6: "An act that names an anchoring is **anchored**; how an act is anchored, and how a verifier holds the proof, is the anchoring cMIP's (Agreements, task 11)." Agreements, 5.8.5: "Anchored to a record, in this part, means that the anchoring task answers that the act is in that record, at a point of it; an act that names an anchoring (the frame, §3) is not anchored to the record until the task so answers of it." The frame's bold word is the act's pointing; Agreements' is the task's answer on the record, and Agreements says it defines it so "in this part". Bears: the ledger of 17 December ("Anchoring is pointing an act via its anchoring socket to an external record."; "any act can be anchored (common frame) but only agreements reads it"); his reading of 14 December, items 16 and 17 (an act under Terms that name an anchoring counts "only once that act is anchored to it"); the frame's own §9 and Agreements' §6, both open on how an act is anchored and how the proof is held. The frame's own §5, not shown, reads "an act not yet anchored" in Agreements' sense (noted by the review).
+- **S3. Development's rule 8 against the frame's direction.** The frame, §2: "Development is read by every layer, and gives no verdict on another layer's act"; §6: "A verifier MUST count a cMIP only for the tasks it declares, and MUST ignore any answer or act it gives for a task it did not declare." Development, rule 8: "A cMIP named in a socket of a task it does not declare fills that socket with nothing, and a verifier MUST ignore any answer it gives for it (the frame, §6): where the verifier holds the cMIP, the act that so names it is invalid, naming the cMIP and the task, since no act the verifier does not hold could make the cMIP declare it (the frame, §5); where it does not hold the cMIP, unchecked." and its answers: "Invalid: … an act naming in a socket a held cMIP that does not declare the socket's task (rule 8)". The act so named is an act of another layer; the frame has Development give it no verdict and has the verifier ignore the answer. Development's own §1 says the same direction ("Development gives no verdict on another layer's act, and every layer reads it (the frame, §2)"), so the part is at odds with its own rule 8 (noted by the review). Bears: no entry found; the frame's report says task declaration is Development's and the frame carries its half.
 - **S4. A lacked text format.** The frame, §5, unchecked: "A verifier that lacks a cMIP an act names MUST answer unchecked for every question that cMIP answers; it has no other way to the result." Text, rule 4: "A text format a verifier does not hold is lacking for no rule of this part, and makes nothing unchecked", and task 4: "a format a verifier lacks makes nothing unchecked (rule 4)". Text's ground: task 4's question, how the text is shown, is answered by no verifier, and the Text act's answer does not rest on it. Envelopes' rule 32 cites the two as one. Bears: the Text report's question 2, the lead's lean ("read together, task 4 asks nothing a verifier answers, so a lacked format leaves nothing unchecked; one clause saying so belongs in whichever text the lead chooses"), not placed by any pass.
+- **S5. "Fork" (after the review).** The frame, §3: "**Fork**: two acts naming the same predecessor, neither replacing the other"; §5: "fork: two held acts of one chain name the same predecessor (§3, Fork)". Agreements, 5.12.2: "two acts of one signer within one agreement that each carry `[]` are a fork with no shared act" and, of the dissolution, "two acts that would each dissolve the agreement, between which no order is shown, or each of which is shown after the other"; Money, rule 14: "Two invoice ends closing one invoice are a fork". Neither shares a predecessor. Correcting the use to the frame's definition would change what 5.12.2 and rule 14 decide; the frame says "What a fork means for the acts of a layer, and what resolves it, is that layer's part", which leaves the meaning to the layer but not the word. Bears: no entry found.
 
 ## Counts
 
 | | |
 | --- | --- |
-| citations checked | 411 |
-| landing, subject held | 405 (2 in part) |
-| not landing or not holding | 6 (one seam counted twice: lines 1215 and 1422) |
-| repointed | 2 (the frame's lines 41 and 42) |
-| reworded | 4 (Money, §1; Envelopes, rule 29; Agreements, A3; Development, rule 19) |
+| citations checked | 412 (411 before the review) |
+| landing, subject held | 405 (6 in part, after the review) |
+| not landing or not holding | 7 rows, 6 seams (lines 1215 and 1422 are one) |
+| repointed | 7 (the frame's lines 41, 42 and 165; Agreements' 1370 and 1437; Development's 1529 and 1530) |
+| reworded | 4 places (Money, §1; Envelopes, rule 29; Agreements, A3; Development, rule 19, both halves) |
 | terms checked | 26 groups, about 120 terms |
-| terms corrected | 0 (one needs a choice, S2; one has no definition, S1) |
+| terms corrected | 0 (two need a choice, S2 and S5; one has no definition, S1) |
 | answer words checked | 23 |
 | the same | 20; 3 need a choice (S2 counted under terms, S3, S4) |
 | clauses placed, as the running list asks | 6: Money's rules 5, 9 and 16; the frame's §4 `for`; the frame's §5; Agreements' A3 (the drop); and Envelopes' rule 29 (the reword): 7 with it |
