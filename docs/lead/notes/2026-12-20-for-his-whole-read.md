@@ -1,63 +1,73 @@
-# For his whole read of the rewritten MIR (the lead's running list, from 20 December)
+# For his whole read of the rewritten MIR (the lead's list, reshaped 22 December)
 
-*The lead's. Questions the rewrite sessions set apart for Nobody, allegedly, that are standing text he approved on 14 December or earlier, or wording with no decision behind it. None blocks a chapter; each waits for his read of the whole. He said (20 December, 21:55): "Let’s move on and we’ll get back to it after my reads". Nothing here is decided.*
+*The lead's. How to read it (his question of 22 December, 09:10): every item below is a place where the rewritten text kept the approved rule, or wrote the least where no rule existed. Each gives **what stands** and **the alternative**. Silence keeps what stands; a line from him changes it. Only the items marked **no default** need a word: there the chapters decide differently, or a session set the point apart for him alone. The text is `docs/mir/next/MIR.md` (sha256 2a6d3bd5…); the sessions' reasons are in the reports beside it. Nothing here is decided.*
 
-## From the frame
-- "Written for people" (the human forms of a hash) and the header's least form: restored as client conformance; whether they stay in the core or go to Dubsar.
-- The two leftover rule pointers in his §3 ("rules 7 and 8"; "rule 4") that name the old frame's numbers.
+## The measure of the whole (information, no choice asked)
 
-## From Identity
-- An end gives no authority and moves nothing; a self-hosted identity's fork is resolved only by the escape with both keys: both standing text.
+Lines 1,686 against the current 2,233; words 62,316 against 59,052; lines carrying a MUST 164 against 81. Identity and Agreements shorter; the frame, Text, Envelopes, Money and Development longer, Development by a third. The method conserved every check of the approved text and wrote the implicit as explicit rules. The cut to the bare minimum, if he wants one, is made by his lines at this read.
 
-## From Text
-- The floor: the long list of characters a format never hides. In the core, or a cMIP's, the core keeping "a format hides its own markup and adds nothing"?
-- The width of the warning list (every character of category Cf and the default-ignorables, as the text has it, or F22's narrower list).
-- The review's optional rule, at most one empty line in a row, which F22 left to him and the text does not have.
-- The visible mark for a bidirectional control before Terms are signed; "assents to Terms" as Agreements' word.
-- The floor's "between two digits" and "an amount".
+## The frame
 
-## From Envelopes
-- A key delivery for a private link of Identity reaches no Text act and is not valid under the frame's §4 as written: excuse the key delivery as the encryption key is excused, or another road for Identity's private links.
-- A bake with no content key at key 5 of the outside (a bake made private): the frame's "invalid" for a public act whose key does not open it, or a sentence.
-- `enc-key`'s hash branch (`4 / hash`) beside the frame's one lock: stays for a future specification, or goes, by the same universality argument as the identity's keys.
-- Rules 26, 27 and 29 carry the label *A relay's*, a kind of sentence the frame does not name: keep, or fold into client conformance.
-- Rule 23 "Money, rule 2" and the term "bare bake": Money's rewrite.
+1. **Written for people** (the human forms of a hash) and **the header's least form**: *stands* in the frame as client conformance. *Alternative*: to Dubsar, the core keeping one sentence that a form exists.
+2. **His §3 pointers**: *stands* repointed by the seams pass ("§3, Public and private"; "Identity; §3, Sequences"), his words otherwise untouched. *Alternative*: his own rewording.
+3. **The table of tasks has no row for 7**, named above it as not given: *stands*. *Alternative*: a row "7, not given".
+4. **§7 "in a form a cMIP gives"** against §3's `?r=`: *stands*, both. *Alternative*: one of the two.
+5. **"Read alike"** (not held, not implemented, not adopted) holds for unchecked only; elsewhere held and not held differ: *stands*, the line says "here". *Alternative*: say so in the line.
 
-## The cross-reading pass, once all six chapters are in (his, 20 December, 23:18: "We might have missed some cross cleaning.")
-- One fresh session, the whole new text and the ledger, reading the seams only: every citation from one chapter into another checked to land on the rule meant; every term a chapter borrows from another checked to still exist there. Envelopes into Money and Agreements first, then Identity into every later chapter, the two having been drafted before Money's and Agreements' redrafts.
-- The lead's first finding here was wrong and is withdrawn: Envelopes' "bare bake" and rule 23 do land on today's Money rule 2, which says a bake has no pointer of its own and money sent to a bare bake lands where its uploader's payments land. The pass is still worth running; it starts with no finding.
-- Three clauses from Money's session, to place at this pass: rule 16, that for a refund the payer stands as payee of the refund; rule 5, that a rail's proof is the rail Module's answer under task 6 and not an anchoring; rule 9, the Module's "invalid" making the receipt not valid, shown with the Module's word.
+## Identity
 
-## From Money
-- Rule 2's two included commentaries: stay in a dry MIR, or go to the companion.
-- "Closes nothing" for an invoice end by a stranger to the invoice: enough, or one of the frame's answer words.
-- No custody declaration: both facts stated, nothing decided (the session's reading, the lead's lean); his word if he wants another.
+6. **An end gives no authority and moves nothing**; **a self-hosted identity's fork is resolved only by the escape with both keys**: *stands*, approved text. *Alternative*: his.
+7. **Identity's rule 12 and Envelopes' rule 29** each attribute "delivery is the signer's interest" to the other: *stands*, said twice. *Alternative*: said once, in Identity.
 
-## From Agreements
-- The fourteen sentences the session wrote "for the first time, as form", each listed with its rule number in the companion's §8.5: 5.1.2, 5.4.1, 5.5.4, 5.6.4, 5.7.2, 5.8.3's stated cost, 5.8.5, 5.9.1, 5.10.2, 5.10.7, 5.12.4, 5.13.3, 5.13.4, and the closing list of answers. None is a decision of his; each is to be read as new.
-- The warning at the head, in the MIR's voice as decided (14 and 17 December); kept here only in case his read of the whole changes it.
-- "One fault, one rule", the fixed order of invalid faults: stays in a dry MIR, or goes to the companion.
-- Five places answer "invalid" for a fault read from another act (5.2.2, 5.2.6, 5.7.1, 5.8.4, 5.8.6), as the current chapter did and as the frame allows a layer's check to; the frame's own word would be "not valid".
-- Disputed (5.12.10) beside Identity's "not valid" (rule 34): each layer's answer stands; one clause in Identity, or none.
-- The frame's "by no other act" under `for`, read with the completion, the dissolution and the anchoring deciding too: one clause in the frame at the cross-reading pass.
-- Terms whose `previous` is not empty: invalid, the session's word where the current chapter gave none.
-- Field 14 of a cMIP's specification, and Development's "not Agreements' invalid": Development's rewrite.
+## Text
 
-## From Development
-- Rule 10 answers unchecked for every question a specification answers, not for every act under it: the frame's words, followed.
-- Rule 22 "MAY publish" for a rule anyone can run: the same choice, written as a permission.
-- The relay questions' names and the two end-of-list phrases: written from the 29 November entry's words and marked open; the relays' to fix.
-- A specification is two acts, the specification act and the Text act it names: his words of 12 December ("the publishing itself is signed") over 27 November's "a Text act, named by its id".
+8. **The floor**, the list of characters a format never hides: *stands* in the core. *Alternative*: a cMIP's, the core keeping "a format hides its own markup and adds nothing".
+9. **The warning list** (every character of category Cf and the default-ignorables): *stands* as the text has it. *Alternative*: F22's narrower list.
+10. **At most one empty line in a row** (F22's optional rule): *not in the text*. *Alternative*: add it.
+11. **The visible mark for a bidirectional control before Terms are signed**, and "assents to Terms" as Agreements' word in Text's rule 6: *stands*. *Alternative*: his wording.
+12. **"Between two digits" and "an amount"** in the floor: *stands*. *Alternative*: his wording.
+13. **A lacked text format makes nothing unchecked** (Text, rule 4) beside the frame's "a lacked cMIP's questions are unchecked" (seam S4): *stands*, task 4 asking nothing a verifier answers. *Alternative*: one clause in Text saying so where a reader stumbles.
 
-## The whole, for his read (21 December)
-- Lines 1,686 against 2,233; words 62,316 against 59,052; lines carrying a MUST 164 against 81. Identity and Agreements shorter; the frame, Text, Envelopes, Money and Development longer, Development by a third. The method conserved every check of the approved text and made the implicit explicit; the cut to the bare minimum needs his decisions.
-- Three clauses the compares want in other chapters, for the cross-reading pass: Envelopes' rule 29 (a relay's policy: what it refuses as its program's statement says, the rest in its operator's acts and Terms); Agreements' A3 (drop the clause expecting a header line that shows an answer); the frame's §5 (a line tying "not held", "not implemented" and "not adopted"), with Money's three clauses already listed above.
+## Envelopes
 
-## From the seams pass (22 December; `docs/mir/next/report-seams.md`, "Seams that need a choice" and "For his read")
-- S1 "the bake's chain": Agreements names it (`bake_at`, 5.13.4); Envelopes defines no chain of a bake. With Envelopes' question above.
-- S2 "anchored": the frame's bold word is the pointing; Agreements' 5.8.5 reads it as being in the record, "in this part". His decision of 17 December split anchoring from the record; the text has one word for two things.
-- S3 Development's rule 8: an act naming a cMIP in a socket for a task it does not declare is invalid (Development), where the frame has Development give no verdict on another layer's act and the verifier ignore the answer. Both approved text.
-- S4 a lacked text format: Text's rule 4 makes nothing unchecked; the frame's §5 makes a lacked cMIP's questions unchecked. The lead's reading: no contradiction, task 4 asking nothing a verifier answers; one clause may be wanted where a reader stumbles.
-- S5 "fork": the frame defines two acts naming one predecessor; Agreements' 5.12.2 and Money's rule 14 use it wider. The word, not the rules.
-- Identity's rule 12 and Envelopes' rule 29 each attribute "delivery is the signer's interest" to the other.
-- The frame's §6 table has no row for the number 7; §7's "in a form a cMIP gives" against §3's `?r=`; Money's rule 5 reading order from a rail Module's answer that states no when (task 17 alone speaks of a proof that orders); "read alike" in §5 holds for unchecked only.
+14. **A key delivery for a private link of Identity** reaches no Text act and is not valid under the frame's §4 as written: *stands*, unresolved in the text. **No default**: excuse the key delivery as the encryption key is excused, or another road for Identity's private links.
+15. **A bake made private** (no content key at key 5 of the outside): *stands*, the frame's "invalid" for a public act whose key does not open it. *Alternative*: a sentence in Envelopes.
+16. **`enc-key`'s hash branch** (`4 / hash`) beside the frame's one lock: *stands*. *Alternative*: goes, by the universality argument of the identity's keys.
+17. **Rules 26, 27 and 29 labelled *A relay's***, a kind of sentence the frame does not name: *stands*. *Alternative*: folded into client conformance.
+18. **Rule 29's policy split** (what it refuses, which verbs, what it keeps: the program's statement; for whom, how long, at what price: the operator's acts and Terms): *stands*, placed by the seams pass. *Alternative*: his.
+19. **"The bake's chain"** (Agreements' `bake_at` and 5.13.4 name it; Envelopes defines no chain of a bake; seam S1): **no default**. Either Envelopes says what the bake's chain is, or Agreements names what it means without the word.
+
+## Money
+
+20. **Rule 2's two included commentaries**: *stands* in the MIR. *Alternative*: to the companion.
+21. **"Closes nothing"** for an invoice end by a stranger to the invoice: *stands*. *Alternative*: one of the frame's answer words.
+22. **No custody declaration**: both facts stated, nothing decided: *stands*. *Alternative*: his.
+23. **Rule 5 reads the order of a payment against a later pointer from the rail Module's answer under task 6** (placed by the seams pass), where rule 9 has that answer state the amount and the entry and never when: *stands*. *Alternative*: name task 17's proof, or say the order is not shown where the Module's answer gives none.
+24. **Rule 9: a proof the Module answers invalid makes the receipt not valid**, shown with the Module's word, and it counts for nothing: *stands*, placed. *Alternative*: his.
+25. **Rule 16: the payer stands, for the refund, as payee of the refund**: *stands*, placed. *Alternative*: his.
+
+## Agreements
+
+26. **The warning at the head, in the MIR's voice**: *stands*, his decision of 14 and 17 December. *Alternative*: none offered; here only in case his read of the whole changes it.
+27. **"One fault, one rule"**, the fixed order of invalid faults: *stands* in the MIR. *Alternative*: to the companion with the reasons.
+28. **Five places answer "invalid" for a fault read from another act** (5.2.2, 5.2.6, 5.7.1, 5.8.4, 5.8.6): *stands*, as the current chapter did and as the frame lets a layer's check do. *Alternative*: "not valid", the frame's own word.
+29. **Disputed (5.12.10) beside Identity's "not valid" (rule 34)**: *stands*, each layer's answer. *Alternative*: one clause in Identity's rule 34.
+30. **The frame's `for` clause** ("the completion, the dissolution and the anchoring of those Terms deciding too"): *stands*, placed by the seams pass. *Alternative*: his.
+31. **Terms whose `previous` is not empty: invalid**, the session's word where the current chapter gave none: *stands*. *Alternative*: not valid, or no word.
+32. **The fourteen sentences written "for the first time, as form"** (the companion's §8.5: 5.1.2, 5.4.1, 5.5.4, 5.6.4, 5.7.2, 5.8.3's stated cost, 5.8.5, 5.9.1, 5.10.2, 5.10.7, 5.12.4, 5.13.3, 5.13.4, the closing list of answers): *stand*, each following from a decided rule. *Alternative*: any of them cut or reworded; each is to be read as new.
+33. **"Anchored"** (the frame's bold word is the pointing; Agreements' 5.8.5 reads it as being in the record; seam S2): **no default**. One word for two things, since his decision of 17 December split them: either Agreements gets its own word for "in the record", or the frame's definition widens.
+34. **"Fork"** (the frame: two acts naming one predecessor; Agreements' 5.12.2 and Money's rule 14 use it wider; seam S5): **no default**. Either the frame's definition says each layer may name what a fork is for its acts, or Agreements and Money use another word for theirs.
+
+## Development
+
+35. **Rule 10**: unchecked for every question a specification answers, not for every act under it: *stands*, the frame's words. *Alternative*: his.
+36. **Rule 22 "MAY publish"** for a rule anyone can run: *stands*. *Alternative*: the obligation, if the old wording meant one.
+37. **The relay questions' names and the two end-of-list phrases**: *stand* as written from the 29 November entry and marked open. *Alternative*: his to fix, or the relays' (the lead's lean).
+38. **A specification is two acts** (the specification act and the Text act it names): *stands*, his words of 12 December. *Alternative*: none; here because a session asked.
+39. **Rule 8 makes an act of any layer invalid where it names a held cMIP in a socket for a task the cMIP does not declare**, where the frame has Development give no verdict on another layer's act and the verifier ignore the answer (seam S3): **no default**. Either Development's rule 8 yields (the act is not valid under its own layer, the cMIP's answer ignored), or the frame's sentence gains an exception.
+40. **Development's `chain` line entry** may be a chapter's fingerprint (an `mspec`) where the frame's §7 writes `mact`: *stands*. *Alternative*: the frame's §7 says a chapter's fingerprint may stand there.
+41. **Field 14 and "not Agreements' invalid"**: *stands*, settled Agreements' way (5.8.4) by Development's rewrite. *Alternative*: his.
+
+## After his read
+
+The cross-reading pass is done (22 December). What his lines change, the scribe places in one pass per chapter; then the one merge that replaces `docs/mir/MIR.md`, on his word; then `spec/README.md`, the codemeister's Identity and Money byte sessions, the vectors, the freeze test suite.
