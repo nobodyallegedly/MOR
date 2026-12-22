@@ -52,3 +52,12 @@
 ## The whole, for his read (21 December)
 - Lines 1,686 against 2,233; words 62,316 against 59,052; lines carrying a MUST 164 against 81. Identity and Agreements shorter; the frame, Text, Envelopes, Money and Development longer, Development by a third. The method conserved every check of the approved text and made the implicit explicit; the cut to the bare minimum needs his decisions.
 - Three clauses the compares want in other chapters, for the cross-reading pass: Envelopes' rule 29 (a relay's policy: what it refuses as its program's statement says, the rest in its operator's acts and Terms); Agreements' A3 (drop the clause expecting a header line that shows an answer); the frame's §5 (a line tying "not held", "not implemented" and "not adopted"), with Money's three clauses already listed above.
+
+## From the seams pass (22 December; `docs/mir/next/report-seams.md`, "Seams that need a choice" and "For his read")
+- S1 "the bake's chain": Agreements names it (`bake_at`, 5.13.4); Envelopes defines no chain of a bake. With Envelopes' question above.
+- S2 "anchored": the frame's bold word is the pointing; Agreements' 5.8.5 reads it as being in the record, "in this part". His decision of 17 December split anchoring from the record; the text has one word for two things.
+- S3 Development's rule 8: an act naming a cMIP in a socket for a task it does not declare is invalid (Development), where the frame has Development give no verdict on another layer's act and the verifier ignore the answer. Both approved text.
+- S4 a lacked text format: Text's rule 4 makes nothing unchecked; the frame's §5 makes a lacked cMIP's questions unchecked. The lead's reading: no contradiction, task 4 asking nothing a verifier answers; one clause may be wanted where a reader stumbles.
+- S5 "fork": the frame defines two acts naming one predecessor; Agreements' 5.12.2 and Money's rule 14 use it wider. The word, not the rules.
+- Identity's rule 12 and Envelopes' rule 29 each attribute "delivery is the signer's interest" to the other.
+- The frame's §6 table has no row for the number 7; §7's "in a form a cMIP gives" against §3's `?r=`; Money's rule 5 reading order from a rail Module's answer that states no when (task 17 alone speaks of a proof that orders); "read alike" in §5 holds for unchecked only.
