@@ -57,8 +57,8 @@ The rewrite exists (`docs/mir/next/MIR.md`, sha256 `2a6d3bd5…`). His order: th
 
 | pass | what | state |
 | --- | --- | --- |
-| S1 structure | one skeleton per chapter; the frame's §3 split; a preface; two appendices; Identity's and Agreements' rules regrouped, numbers kept; a verbatim-moves guard | prompt `docs/lead/prompts/2026-12-27-scribe-S1-structure.md`; running since 27 December, 23:42 |
-| S2 terms | every term defined once and before use; "field N"; the answer words reserved, clients "display"; a glossary | after S1 |
+| S1 structure | one skeleton per chapter; the frame's §3 split; a preface; two appendices; Identity's and Agreements' rules regrouped, numbers kept; a verbatim-moves guard | done: pull request 737, merged as 738 on 28 December (sha256 81b67b4f…, 1,784 lines); its leftovers routed in `docs/lead/notes/2026-12-28-after-s1.md` |
+| S2 terms | every term defined once and before use (*stated cost* among them); "field N"; the answer words reserved, clients "display"; a glossary; the bare-§N convention stated | next: the prompt to write |
 | S3 deduplication and tables | the numbered line once; the everyday act by pointer; scheme 3 once; the answer paragraphs and check orders as tables; one form per type (Money after its encoding) | after S2 |
 | S4 the window's text fixes | 2.1, 2.4, 2.5, 2.7, 2.9, 2.11, 3.15 of `docs/lead/notes/2026-12-27-the-review-windows-two-notes.md` | after S3 |
 | S5 mechanics | pointers, dependencies, headers, positions, the glossary check; the renumbering with a concordance in the companion; the companion repointed; a fresh compare against `2a6d3bd5…` | last |
