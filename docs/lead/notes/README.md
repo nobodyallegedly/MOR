@@ -4,6 +4,7 @@
 
 ## Live
 
+- `2026-12-28-after-s1.md`: what pass S1 left, routed to S2 to S5; read before writing each of those prompts.
 - `2026-12-27-the-review-windows-two-notes.md`: the incognito window's two notes on the rewrite, checked against the ground; the source of passes S4's text fixes and of the proposals that wait for his word.
 - `2026-12-20-for-his-whole-read.md`: the running list of what the rewrite kept and what the alternative is; silence keeps what stands; five items with no default (14, 19, 33, 34, 39). Its head says how it is read since 27 December.
 - `2026-12-14-for-the-codemeister-after-the-merge.md`: what the code owes the text; read with the state file's "The code" before the codemeister's sessions.
