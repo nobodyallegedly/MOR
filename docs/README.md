@@ -2,7 +2,7 @@
 
 **Before anything else:** [Thank You For the Shower](thank-you-for-the-shower.md), written in 2014, the essence MOR serves.
 
-**Start here:** [MOR in one page](07-MOR-in-one-page-v6.md) (version 6, the last approved; the latest draft is [version 11](07-MOR-in-one-page-v11.md)).
+**Start here:** [MOR in one page](07-MOR-in-one-page-v16.md) (version 16, 17 December 2026, the latest; version 6 was the last he approved before the redraft). Then [the state of MOR, now](state-of-mor.md) and the MIR itself ([mir/MIR.md](mir/MIR.md)), with [decisions.md](decisions.md) for what Nobody, allegedly, decided, in his words.
 
 ## Plan and record
 
