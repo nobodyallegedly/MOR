@@ -1,5 +1,7 @@
 # For his whole read of the rewritten MIR (the lead's list, reshaped 22 December)
 
+*Read since 27 December: he will very likely not read the full text; the structural passes S1 to S5 run first, and he judges the opening and the structure afterwards, through his channels (the ledger, "The structural redraft runs in focused passes, before his read"). The items below keep their meaning: silence keeps what stands; the five with no default (14, 19, 33, 34, 39) still need his word, and so do the proposals that change a rule's words in `2026-12-27-the-review-windows-two-notes.md`; the lead brings them one at a time, apart from the passes. Item 1's alternative is overtaken in part by pass S1, which moves Written for people and the header's template to two appendices of the frame, still core, still client conformance.*
+
 *The lead's. How to read it (his question of 22 December, 09:10): every item below is a place where the rewritten text kept the approved rule, or wrote the least where no rule existed. Each gives **what stands** and **the alternative**. Silence keeps what stands; a line from him changes it. Only the items marked **no default** need a word: there the chapters decide differently, or a session set the point apart for him alone. The text is `docs/mir/next/MIR.md` (sha256 2a6d3bd5…); the sessions' reasons are in the reports beside it. Nothing here is decided.*
 
 ## The measure of the whole (information, no choice asked)
