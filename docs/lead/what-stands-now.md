@@ -1,12 +1,25 @@
 # What stands now
 
-*Kept by the MOR lead (Machine, allegedly), 29 November 2026, 16:00. One line per decision, in its current form, with the ledger heading it rests on (`docs/decisions.md`, where his words are quoted whole). No history and no withdrawn readings: those stay in the ledger. The gathering is the lead's, to check; where a line and the ledger differ, the ledger stands. Read with `docs/lead/principles.md`. *To write* marks what no text holds yet.*
+*Kept by the MOR lead (Machine, allegedly), begun 29 November 2026, brought up to date 27 December 2026. One line per decision, in its current form, with the ledger heading it rests on (`docs/decisions.md`, where his words are quoted whole). No history and no withdrawn readings: those stay in the ledger. The gathering is the lead's, to check; where a line and the ledger differ, the ledger stands. Read with `docs/lead/principles.md`.*
 
 **The wish, from 10 December 2026:** "We’re working towards a final draft." Everything from the stints before it carries over (the ledger, "Current wish").
 
+## The rewrite, and after it (17 to 27 December)
+
+- **The MIR is rewritten from the frame, not edited.** Each chapter written fresh by a session that never opens the current chapter or the old drafts, from the frame, the ledger and the byte formats; compared twice against the approved text of 14 December, which stands unless a decision dropped it; one stranger; a script check; frame first, then Identity, Text, Envelopes, Money, Agreements, Development. The current `docs/mir/MIR.md` stays until the new text replaces it whole, on his word. ("The MIR is rewritten from the frame, not edited; the lead's seat leaves Fable 5.2".)
+- **The lead's seat does not run on Fable 5.2.** ("If the model does not follow instructions I rather not use it."; the same entry.) The whole rewrite was executed by Fable 5.1 on high; compares and strangers on fresh Opus 5.5. (The same entry, 22 December.)
+- **The warnings stand at Agreements' head only,** in the MIR's own voice; the frame carries none; every prompt still opens with them. (The same entry.)
+- **Some of his recorded sentences are him working out a word, not rules:** "a task is a socket", "agreement" for Terms; "don't mess with identity" was said of one exchange and is no standing rule over Identity. A session treats a line of his as a rule only where the exchange shows a proposal and his agreement, or his instruction. (The same entry.)
+- **Identity was written fresh, as everything else;** what it needed was the removal of what remained from when it housed collectives. (The same entry.)
+- **Anchoring is defined in the frame:** an act pointing to a record outside MOR, to state that the act existed at that point in time; time is the record's, never MOR's. Any act can be anchored; only Agreements reads an anchoring, through task 11 and the Terms' `anchoring`, which names the record; how an act is anchored and how the proof is held is the anchoring cMIP's. Nothing of "a Statement anchors" was decided. ("Order inside a chain and across chains; the anchoring is defined in the frame"; "“Anchoring” is the pointing; what is pointed at is the record".)
+- **The identity's keys are fully specified:** scheme 1 (Schnorr over secp256k1, BIP-340) for the signing key; scheme 2 (SLH-DSA-SHA2-128s, FIPS 205) for the chain key; scheme 3 named and not given, never reused; no scheme by fingerprint for an identity's keys; a post-quantum signing scheme is MOR2's, identities moving to it by transfer ("MOR2 it is. I mean, the true objective is MOR3"); universal identity outweighs the door of F54, which closes for identity keys; the cost accepted: about 46 seconds to sign a rotation on a microcontroller, under a second on a phone. ("The chain key is post-quantum: a decision made, written in the paper, and lost on the way to the text".)
+- **"The baker's rights" is the wrong word:** the core gives a trace, not a right; "holds from the baker" where a text needs it; no act confers a right and none is added. ("“The baker's rights” is the wrong word: the core gives a trace, not a right".)
+- **The frame's §2 sentence on stops is reworded** ("What ends an act of a layer, where anything does, is that layer's part: no layer above ends an act below it."); Anthropic's cryptography notes of 22 December are open research and nothing more. ("His whole read begins: “each stop lives where its act lives” is reworded".)
+- **The structural redraft runs in focused passes, before his read.** He will very likely never read the full text: he tests it through channels and judges the opening and the structure after the passes; the lead's and the scribe's windows run at max. ("The structural redraft runs in focused passes, before his read; he judges the opening and the structure, through channels".)
+
 ## Agreements
 
-Text: draft 26 at commit 3d887056 (pull request 292; sha256 44af221f…), after P20: no clock, anchoring; `for` alone, no act made for a person, the power whose sort may name another layer's act type.
+Text: the Agreements chapter of the MIR (`docs/mir/MIR.md`; the rewrite in `docs/mir/next/`). Draft 26 (pull request 292) was its last separate draft, in November.
 
 - **A language, not a rule book;** every answer about what an agreement does is a cMIP's; never used bare. ("Who am I to decide?"; "Remove what humanizing added"; his 15:41, "ingrdients for cMIPs that is it", in "Obligations end, agreements dissolve"; "DubLaw's six, wave four".)
 - **No versions, no updates.** Any change is a new agreement whose first act may carry a closing pointer: the old one is no longer valid, and it once existed. ("Nothing is updated: new acts"; "No versions: the chain guards the end and forces knots"; "The closing pointer: no longer valid, and it once existed".)
@@ -30,7 +43,7 @@ Waiting: the codemeister's re-signing on 3d887056 and its small session; one wor
 
 ## The header
 
-Text: draft 2 at e60cc942 after its fourth pass (pull request 433; sha256 28ce0c21…), under review; draft 1 at 96bd525e.
+Text: the frame's §7 and each chapter's header lines in the MIR; in the rewrite's structure pass, the template moves to an appendix of the frame. The separate header drafts (pull request 433) were November's.
 
 - **The client's, never the verifier's;** "cannot lie on these". ("The header is the client's".)
 - **Text first;** every act points to it, "find my human form here"; the text holds the elements of every act it is used for. ("The header: text first".)
@@ -40,7 +53,7 @@ Text: draft 2 at e60cc942 after its fourth pass (pull request 433; sha256 28ce0c
 
 ## Money
 
-Text: draft 14 (LATEST); draft 15, "invoices and receipts", at 6fda2ee4 after its fifth pass (pull request 509; sha256 e144c8d8…), under review.
+Text: the Money chapter of the MIR (`docs/mir/MIR.md`; the rewrite in `docs/mir/next/`), descended from draft 15 (pull request 509). Its byte format is the codemeister's, after the merge.
 
 - **What defines Money:** a debt is created with the debtor's signature; ended by a rail's proof, the creditor's cancellation, or a meeting of debts. ("What defines Money".)
 - **Recentred on the debt;** everything money used to do is built on that mechanism, above the core. ("Money, recentred on the debt".)
@@ -52,7 +65,7 @@ Text: draft 14 (LATEST); draft 15, "invoices and receipts", at 6fda2ee4 after it
 
 ## Development
 
-Not yet under review.
+Text: the Development chapter of the MIR (`docs/mir/MIR.md`; the rewrite in `docs/mir/next/`).
 
 - **A specification is a Text act,** named by its id. ("A specification is a Text act, named by its id".)
 - **A cMIP's header lines:** its fingerprint, which is its MOR name, and every task it uses; its fee. ("The header's lines, one by one".)
@@ -75,21 +88,21 @@ Not yet under review.
 - **The bare minimum:** only the sockets matter, and all that goes with them in answers and format, with room for what he might have forgotten; how the blocks are used is for Dubsar's documents. (The same entry.)
 - **Six layers by count,** 0 to 5. Identity is the ground, judged alone; the direction holds among the four that stack (Text, Envelopes, Money, Agreements); Development is read by all and judges no other layer's act. ("The frame's first draft: the report block leaves; the ground, the four and the free electron".)
 - **The report block leaves the core;** a cMIP's, on Dubsar's list. "Knot", "pointer", "statement", "root" stay. (The same entry.)
-- **The MIR, final draft, on main** (`docs/mir/MIR.md`; sha256 b5854392…1b99 on 15 December; 58,833 words, 178 rules). Since its merge: his read of the frame's first sections placed (pull request 643); the shape of an act and the encoding's conventions moved into the frame, "not an act" among the answers (654). **The move is closed** (pull request 653, 15 December, on his "Yes pls."): MOR's repository keeps the core. Next: the sweep, seven agents each in its own chapter and an eighth reader (`docs/lead/notes/2026-12-14-the-sweep.md`); the codemeister brings `claude/verifier-3` onto main; then Money's bytes, the shorter proof, the freeze test suite for the MIR, adversarial review, the case studies and the paper. To bring him: the licence's list of folders; CLAUDE.md's lines that still speak of relays, homes and clients here; the project instructions.
+- **The MIR, final draft, on main** (`docs/mir/MIR.md`; sha256 eb18dae5… since the sweep's S2; 2,233 lines, 59,052 words), the text the one merge replaces. The rewrite stands beside it in `docs/mir/next/` (sha256 2a6d3bd5… at 22 December), under the structural passes. ("The MIR's final draft is merged: it is the draft the work goes on from"; and above.)
 - **Six layers,** Identity layer 0, Development the last. **The collective is gone from Identity,** replaced by an agreement as a party. ("Six layers; the collective is gone from Identity".)
 - **Words:** "the delegate" and "delegating", not "agent" or "hand their voice"; a cMIP "checks", "judge" being kept for humans; "mandate", "verdict", "pair", "act type", "the keepers' socket", "relied on, set aside", `anchoring` and "as anchored" stay. ("The core's words: the delegate, delegating, checks".)
 - **No time:** "time" leaves the texts with "clock"; the core keeps three guarantees about the anchoring; what a moment is, is the cMIP's. ("Time is the cMIPs' business".)
 - **Not a town square:** the first hop is not the core's; transport is not specified, only how to specify it. ("Not a town square: the first hop is not the core's".)
 - **Money, small:** an invoice's `serves` names the act of Agreements that makes it due; a rail that splits is Module business. ("The invoice's `serves` is widened; a rail that splits is Module business".)
 
-## Envelopes, Identity, Text, the MICS
+## Envelopes, Identity, Text, the frame
 
-Not yet under review.
+Text: the chapters and the frame of the MIR (`docs/mir/MIR.md`; the rewrite in `docs/mir/next/`); "MICS" retired on 10 December.
 
 - **Envelopes:** the envelope follows its text and points to it (a new field); the vow leaves. ("The envelope follows its text"; "The header's lines, one by one".)
 - **The MICS:** the header's form; the three verbs, lodge, relay, fetch; the direction of the relationship: `for` on any act, naming an agreement (only agreements are acted for; a mandate is an agreement), and a layer judging only by its own rules and those below it, answering "shown" of what rests above. (To write.) No one acts in a person's name: a person's acts are signed by their own keys. ("The direction of the relationship"; "Only agreements are acted for; one field, `for`"; "No one acts in a person's name".)
-- **Identity:** don't mess with identity. Delegation has two homes: Identity, over the identity itself (succession, recovery), judged there alone; Agreements, for acting in another's name everywhere else. ("Delegation's two homes; don't mess with identity".) ("The header's form is the MICS's".)
-- **Cryptography:** MOR stays as it is, an experimental framework; no post-quantum door is specified now. His mind is not made up: the MOR2 case study is where what is missing is researched and understood, and that research may change it. ("The post-quantum door: not specified yet; the MOR2 case study is where it is looked at", which sets aside "The post-quantum door: specified, not crossed yet".)
+- **Identity:** delegation has two homes: Identity, over the identity itself, judged there alone; Agreements, for acting in another's name everywhere else. ("Delegation's two homes; don't mess with identity".) "Don't mess with identity" itself was said of that one exchange and is no standing rule (17 December, above).
+- **Cryptography:** superseded on 18 to 20 December by the fully specified keys (above): the chain key is post-quantum now; the post-quantum signing scheme is MOR2's, looked at in the MOR2 case study.
 - **The MOR2 case study:** draft 5 is written once the redraft of the MICS and the MIRs is done. The rehearsal of the door is Dubsar's, to inform MOR, when the work reaches it. ("The door's rehearsal is Dubsar's, to inform MOR; the case study's draft 5 waits for the redraft".)
 
 ## How the work runs
@@ -97,6 +110,6 @@ Not yet under review.
 - **Questions:** windows to the lead in batches; to him one at a time, only what his principles cannot answer. ("Questions in batches; one at a time is for him".)
 - **Research, audits included,** go through the research window. ("An audit is research".)
 - **His warning** opens every prompt that touches Agreements. ("“Not to be used bare”, bigger in the prompts".)
-- **Models:** Fable dreams and verifies; Opus does the work. Opus 5.5 runs windows and sessions by default and writes every pass that places answers already given; Fable 5.2 is summoned for a named design question, its output a specification Opus can execute without improvising; Fable 5.1 attacks, researches, drafts a first draft or a real rewrite, and gives the last stranger's read before a pin or the freeze; other strangers are a fresh Opus. Every prompt names its model. ("The model selection guide"; "Fable dreams and verifies; Opus does the work".)
+- **Models:** superseded on 17 and 27 December (above): the lead's seat does not run on Fable 5.2; writing sessions on Fable 5.1, compares and strangers on fresh Opus 5.5; the lead's and the scribe's windows at max.
 - **Pace (the lead's proposal, to check):** one pass per text per day, answers gathered in between; reports and questions reach the lead, not acknowledgements.
 - **Dubsar** explores cMIP frameworks. ("Dubsar for cMIP frameworks".)
