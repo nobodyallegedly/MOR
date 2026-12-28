@@ -337,6 +337,8 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - *Arrived at (to check):* a key delivery for an act that needs no Text act needs none; the frame's §4 and Envelopes' route sentence say so; the marker's bullet goes. Made (sha256 ac9a608d…), listed in `decided-edits.md`.
 - Then (16:09): the second marker, a socket naming a held specification that is no cMIP, which Development's rule 8 settled only for a cMIP that does not declare the task. The lead proposed the same answer by the same logic, "that expects one" keeping a receipt's `rail` outside it. He: "Could you give me a practical example pls?"; the lead gave the Terms whose completion socket names a rail Module. He: "Understood and agreed".
 - *Arrived at (to check):* a held specification that is no cMIP, named in a socket that expects one, fills it with nothing: the act is invalid, naming the specification and the task; one not held is unchecked. Made (sha256 ca6d217b…), listed in `decided-edits.md`.
+- Then (17:26): the last two markers, a number the frame does not give in Development's field 2 (tasks) or field 16 (layers). The lead proposed Development's own precedent for a value a field cannot take: not a Development act; against ignoring the entry. He: "Yes".
+- *Arrived at (to check):* an entry of field 2 or 16 naming a number the frame does not give is a value outside the format, and the bytes are not a Development act; rule 6 and the answers table say so; the two bullets go, and no marker "(open: the lead)" remains in the text. Made (sha256 1ccea741…), listed in `decided-edits.md`.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"

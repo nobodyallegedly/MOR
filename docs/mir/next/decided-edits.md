@@ -134,3 +134,13 @@ His words: "Could you give me a practical example pls?"; "Understood and agreed"
 2. **Development, §6.** The bullet "A socket naming a specification that is no cMIP (rules 8 and 9): what a verifier answers is not said (open: the lead)." removed.
 
 Result sha256 `ca6d217b3ef8c57b8a4615134d84fac49fcbcc6d719a64d7803fa055f6725715`, 1,906 lines.
+
+## 28 December, a number the frame does not give, in Development's field 2 or 16 (the ledger: the Then line of 17:26 in "Socket is the channel of a task …")
+
+His word: "Yes". The last two markers; none remains in the text.
+
+1. **Development, rule 6.** Old: "What a verifier does with an entry that names a number the table does not give is not said (§6)." New: "An entry naming a number the table does not give is a value outside the format: the bytes are not a Development act (§3)."
+2. **Development, §7, the answers table.** Added after the field 11/13 row: "| not a Development act | field 2 or field 16 with a number the frame does not give | this part's §3; rule 6 |".
+3. **Development, §6.** The two bullets "A number in field 2 that the frame's table does not give" and "A number in field 16 that the frame does not count" removed.
+
+Result sha256 `1ccea741188b9b79d3c976359cefc316abf0f446ec3b27e56c0c4a851f491fb2`, 1,905 lines.
