@@ -152,3 +152,13 @@ His word: "Sounds good to me". Item 2.6 of the review windows' note; a MUST that
 1. **Identity, rule 56.** Old: "Its key is delivered only to whoever should see it, as Envelopes says, and each copy of a private link MUST be encrypted separately, so that stored copies cannot be matched." New: "Its key is delivered only to whoever should see it, as Envelopes says. A claim and its confirmation are two acts, each sealed under its own key (Envelopes, rule 4), the confirmation naming the claim inside its lock: nothing in their outsides pairs them but timing and address."
 
 Result sha256 `cfe5af43ce9bcd6d6940802a8e86db47f5a1980a57e2e413c9f68a15790dae4a`, 1,905 lines.
+
+## 28 December, bare hexadecimal narrowed to the machine side (the ledger: the Then lines of 18:02–18:04 in "Socket is the channel of a task …")
+
+His words: "What can be made to help the client differentiate"; "It could come from a note the client reads and not the user no?"; "Narrow it I think it’s best, don’t you think?". Supersedes the decision of 18 October (F349, "Bare hex stays accepted") in its scope, not in its acceptance: bare hex stays accepted, from programs and the client's own files.
+
+1. **The frame, Appendix A.** Old: "A bare string of 64 hexadecimal characters, `0` to `9` and `a` to `f`, is accepted wherever a 32-byte hash is read, and is read as the kind asked for." New: "A bare string of 64 hexadecimal characters, `0` to `9` and `a` to `f`, is read as a hash only where it comes from a program the client calls or is called by, or from a file the client wrote itself, and is read as the kind asked for. From a person, or from any text a person may have written, a client accepts the human form only."
+
+The lead's, mechanical, with this edit: Appendix B's kind line, "with the kind the layer's part adds, a statement, always" becomes "a value line, always", a leftover of the rename of 15:05.
+
+Result sha256 `aa4617ee94745e361dec5e4efa30324192c7a958712c5f8ead34c998c4348fc8`, 1,905 lines.
