@@ -162,3 +162,11 @@ His words: "What can be made to help the client differentiate"; "It could come f
 The lead's, mechanical, with this edit: Appendix B's kind line, "with the kind the layer's part adds, a statement, always" becomes "a value line, always", a leftover of the rename of 15:05.
 
 Result sha256 `aa4617ee94745e361dec5e4efa30324192c7a958712c5f8ead34c998c4348fc8`, 1,905 lines.
+
+## 28 December, the forward-secrecy cost stated (the ledger: the Then line of 18:10 in "Socket is the channel of a task …")
+
+His words: "Correct. It’s a matter of contacting relays to have the data deleted sadly". Item 3.8 of the review windows' note; the paper's draft said it, the MIR did not.
+
+1. **Envelopes, rule 8, after the encryption-key passage.** Added: "*Stated cost*: replacing an encryption key protects nothing sealed before it; whoever holds a replaced key opens everything that was sealed to it, for as long as those bytes exist, and whether a relay deletes them is its policy (rule 14)." The last clause is his remark, pointed at the rule that holds it.
+
+Result sha256 `8369907eee08dfaee015e0b3a0e84ecf5e19085bce38cd2b499bcf0e46d1fbb5`, 1,905 lines.
