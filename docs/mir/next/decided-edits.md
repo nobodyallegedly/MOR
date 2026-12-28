@@ -144,3 +144,11 @@ His word: "Yes". The last two markers; none remains in the text.
 3. **Development, §6.** The two bullets "A number in field 2 that the frame's table does not give" and "A number in field 16 that the frame does not count" removed.
 
 Result sha256 `1ccea741188b9b79d3c976359cefc316abf0f446ec3b27e56c0c4a851f491fb2`, 1,905 lines.
+
+## 28 December, Identity's rule 56: the "encrypted separately" sentence replaced (the ledger: the Then line of 17:56 in "Socket is the channel of a task …")
+
+His word: "Sounds good to me". Item 2.6 of the review windows' note; a MUST that could not be honoured (one act has no copies to encrypt separately) replaced by the statement of the protection the shape gives.
+
+1. **Identity, rule 56.** Old: "Its key is delivered only to whoever should see it, as Envelopes says, and each copy of a private link MUST be encrypted separately, so that stored copies cannot be matched." New: "Its key is delivered only to whoever should see it, as Envelopes says. A claim and its confirmation are two acts, each sealed under its own key (Envelopes, rule 4), the confirmation naming the claim inside its lock: nothing in their outsides pairs them but timing and address."
+
+Result sha256 `cfe5af43ce9bcd6d6940802a8e86db47f5a1980a57e2e413c9f68a15790dae4a`, 1,905 lines.
