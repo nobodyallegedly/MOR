@@ -87,3 +87,13 @@ His word: "Agreed". Of the three senses of "statement" (Agreements' Statement, t
 2. **The §8 tables of Envelopes (V3, V4), Money (M3, M4), Agreements (A8) and Development (D3, D5)**, the "kind" column: seven cells "statement" become "value".
 
 Result sha256 `960d5b56dfa6f2d10eadadc3157b7896ca260b50b9f29dbecd8b0c592cb1ff0f`, 1,907 lines.
+
+## 28 December, "counts" defined once, in his §3 (the ledger: the Then line of 15:54 in "Socket is the channel of a task …")
+
+His word: "Yes, better above than lost in the text".
+
+1. **The frame, §3, his definitions, a new entry before How an act is signed.** Added: "- **Counts**: an act, a value or a key counts where every verifier, from the bytes it holds, reckons it as holding: as the one in effect at its place, as valid toward what a rule reads it for, or as made in the name it claims. The **counting** act or value is the one that counts."
+2. **The frame, §3, How an act is signed.** The pointer placed at 12:56 comes out: "by an act that counts (Identity, §2)." is again "by an act that counts.", the definition now standing above.
+3. **Identity, §2.** Old: "**Counts**: of a chain act, …". New: "Counts, in this part (the frame, §3): of a chain act, …" (the part's own case of the general word, no longer the definition).
+
+Result sha256 `fb913d1da295e954d6f542d1187365470ec4f6d14120ecb238c132216bd0529c`, 1,908 lines.
