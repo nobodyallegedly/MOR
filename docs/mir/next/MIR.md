@@ -36,7 +36,7 @@ Words a reader meets before their definition, each with where it is defined:
 - Sequence: the line of one signer's acts outside its identity chain, each naming in `prev` the act before it (§3, Sequences).
 - Chain: a line of acts that begins at one act, its root, and is named by the root's act id (§3, Chains).
 - Knot: an act naming another act by its act id, in one of its fields; a trace of order (§3).
-- Anchoring: an act pointing to a record outside MOR, to state that the act existed at that point in time (§3).
+- Anchoring: the entry of an act, by its act id, in a record outside MOR, which shows that the act existed by that point of the record (§3).
 - Home: a relay in the role Identity's part gives it; it holds an identity's chain acts and the acts of its sequences, and serves them (Identity, §2).
 - Relay: a server running a relay program, operated by an identity (§7).
 - Keeper: a relay in the role Terms give it; the relay an agreement's acts are fetched from (Agreements, §2).
