@@ -70,3 +70,11 @@ His words: "So there is no way to solve it a such?"; to the choice between a sta
 3. **Money, rule 4, the last sentence.** Old: "Who writes an agreement's first payee pointer, and what resolves a fork of its pointers where no rotation applies, are Agreements'; this part shows such pointers and decides nothing." New: "Who writes an agreement's first payee pointer, and which of its pointers count in its name, is the power's answer (Agreements, 5.5.1); a fork among pointers that so count is the agreement's to resolve, by a resolve made for it (Agreements, 5.7.2 and 5.7.4): the pointer the resolve continues counts from the resolve on, the other tips are set aside, and with no resolve no pointer counts from the fork (rule 1). This part shows such pointers and takes Agreements' answer."
 
 Result sha256 `2365e50b58c192e0954085e48e66c3fea0849c16e936138e609511819da52831`, 1,907 lines.
+
+## 28 December, the three tasks that change no answer of the core (the ledger: the Then lines of 14:19–14:21 in "Socket is the channel of a task …")
+
+His words: "Not sure I understand the wording of the second half"; to the plainer clause, "Yes, better. Thanks".
+
+1. **The frame, §6.** After "A cMIP checks an act and gives its answer in the words of §5, with its ground." added: "Three tasks change no answer of the core: Identity's task 1, Text's task 4 and Envelopes' task 5; there the cMIP answers in its own words, which are never the core's." The three tasks' own sentences stand as they were.
+
+Result sha256 `27510462878a6821a71a33de6bdb04d40264d1838245bd164b3e3f0371a83626`, 1,907 lines.
