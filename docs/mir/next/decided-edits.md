@@ -42,3 +42,13 @@ His word: "Understood and agreed". The step's old citation, "rule 21", covered b
 1. **Identity, rule 5, and row 5 of its check-order table.** Old: "the home receipt checks (rules 21, 22 and 37)" and "| 5 | the home receipt checks | rules 21, 22 and 37 |". New: "(rules 21, 22, 24 and 37)" in both.
 
 Result sha256 `2c8a39f8aec2bf1cb5ab9553974661fc4d7e5bc986fad5a463f21ec1591063b5`, 1,906 lines.
+
+## 28 December, "line" and "predecessor" defined once, before Fork; the forks pointed line by line (the ledger: the Then lines of 13:46–13:55 in "Socket is the channel of a task …")
+
+His words: "Yes i is cleaner"; "I’d define the line first, then get in the complexity of the five. Then I’d define fork as a separate entry"; "If the definition already exists why repeat it for fork. Why are they so much farther apart?"; "Or… we could define fork, refer to each section to see how they are solved line by line."; "Shouldn’t lines be defined before forks"; "Yes". Three places; the first two are in his §3 definitions, on his word.
+
+1. **The frame, §3, his definitions, a new entry before Fork.** Added: "- **Line**: acts that follow one another, each naming the act before it, its **predecessor**, in the field its line gives; the first names none. The core has five kinds of line: a signer's sequence, by `prev` (§3, Sequences); the identity chain, by field 0, the chain act a rotation follows (Identity); a numbered line, by its own field (§3, Numbered lines); a chain in `objects`, by its entry (§3, Chains); a signer's line within an agreement, by `previous` (Agreements, 5.6)."
+2. **The frame, §3, his Fork definition, the last sentence.** Old: "What a fork means for the acts of a layer, and what resolves it, is that layer's part." New: "What a fork means for the acts of a layer, and what resolves it, is that layer's part: for a sequence, Identity (rule 17); for the identity chain, Identity (rules 12 and 30); for a numbered line, §3, Numbered lines; for a chain in `objects`, §3, Chains; within an agreement, Agreements (5.7)."
+3. **The frame, §3, Chains.** Old: "the chain and its **predecessor**: the act of that chain it follows." New: "the chain and its predecessor: the act of that chain it follows." (the word now defined once, above).
+
+Result sha256 `3e4d887b5f1938c464bf7ca593b9319aea1c349f1d5b8b62df7e4f33ea217c3c`, 1,907 lines.
