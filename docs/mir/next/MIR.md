@@ -517,7 +517,7 @@ Rule 4. Self-hosting is a trust model. A self-hosted identity is trusted on its 
 
 ### The checks on every act
 
-Rule 5. The verifier runs the checks. A verifier MUST run this part's checks, in this order: the checks on every act (the frame, §3, Opening; rules 6 and 7); the genesis checks (rule 1); the rotation checks (rule 8); the everyday checks (rules 7 and 16 to 18); the home receipt checks (rules 21, 22 and 37); conflicting home receipts (rules 35 and 36); log summaries and audits (rules 37 to 39); the homeless procedure (rules 41 to 45 and 48 to 50); the objection and absence statement checks (rules 44 and 45); resolving an operator (rule 23); which rotation counts (rules 9 and 10); which value counts (rule 57; rules 53, 54 and 14). Where a check does not say what its failure means, the act is invalid. A check the verifier cannot run for want of an act it does not hold makes the act unchecked. In particular, a verifier MUST check the signature against the key it names, and, for an everyday act, that the `binding` names a counting chain act that bound that key (rule 7). A verifier MUST itself compute from signed acts which chain act is the tip, which key signs and whether a rotation counts, and MUST NOT take a home's or any relay's word for it (the frame, §7).
+Rule 5. The verifier runs the checks. A verifier MUST run this part's checks, in this order: the checks on every act (the frame, §3, Opening; rules 6 and 7); the genesis checks (rule 1); the rotation checks (rule 8); the everyday checks (rules 7 and 16 to 18); the home receipt checks (rules 21, 22, 24 and 37); conflicting home receipts (rules 35 and 36); log summaries and audits (rules 37 to 39); the homeless procedure (rules 41 to 45 and 48 to 50); the objection and absence statement checks (rules 44 and 45); resolving an operator (rule 23); which rotation counts (rules 9 and 10); which value counts (rule 57; rules 53, 54 and 14). Where a check does not say what its failure means, the act is invalid. A check the verifier cannot run for want of an act it does not hold makes the act unchecked. In particular, a verifier MUST check the signature against the key it names, and, for an everyday act, that the `binding` names a counting chain act that bound that key (rule 7). A verifier MUST itself compute from signed acts which chain act is the tip, which key signs and whether a rotation counts, and MUST NOT take a home's or any relay's word for it (the frame, §7).
 
 | step | check | rules |
 | --- | --- | --- |
@@ -525,7 +525,7 @@ Rule 5. The verifier runs the checks. A verifier MUST run this part's checks, in
 | 2 | the genesis checks | rule 1 |
 | 3 | the rotation checks | rule 8 |
 | 4 | the everyday checks | rules 7 and 16 to 18 |
-| 5 | the home receipt checks | rules 21, 22 and 37 |
+| 5 | the home receipt checks | rules 21, 22, 24 and 37 |
 | 6 | conflicting home receipts | rules 35 and 36 |
 | 7 | log summaries and audits | rules 37 to 39 |
 | 8 | the homeless procedure | rules 41 to 45 and 48 to 50 |
