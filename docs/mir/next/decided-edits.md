@@ -26,3 +26,11 @@ Two places. His word: "Yes, fine".
 2. **Identity, §7, the answers table.** Old: "| unchecked | evidence whose signer's chain cannot be resolved | none cited |". New: "| unchecked | evidence whose signer's chain cannot be resolved | rule 11; the frame, §5, unchecked |".
 
 Result sha256 `357c8172bef2de2b0384a84f17333765975eff8decbf62377c3a5c47ffebb672`, 1,906 lines.
+
+## 28 December, one pointer in his §3, How an act is signed (the ledger: the Then line of 12:56 in "Socket is the channel of a task …")
+
+His word: "Agreed". Of the five first uses S5 flagged in his sections, the lead read three as plain English (rests on, kinds, recipients) and one as already pointed (text field, "(Text)"); one is the term.
+
+1. **The frame, §3, How an act is signed.** Old: "by an act that counts." New: "by an act that counts (Identity, §2)."
+
+Result sha256 `74dc8b7bb5f30c05f2588bd2570966688bf4690258906a96dd3f34b590402823`, 1,906 lines.
