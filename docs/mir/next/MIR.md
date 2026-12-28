@@ -8,7 +8,7 @@ This document is read by three kinds of reader: someone implementing a verifier 
 
 The answers a verifier gives are a closed list (§5): one of those words, given with its ground, and no other. The words of that list are reserved for the verifier's answers: what a Module computes in its own words is kept apart from them (§5); a cMIP answers in those words, with its ground, and what else it says is its own (§6).
 
-Three markings stand in the text. *Client conformance* marks a rule that only the signer's own client can honour: no verifier can check it, and the text says so (§2). *Stated cost* marks a consequence a rule has that the core accepts and does not mend, written beside the rule so that nobody builds as if it were not there (§2). *Included commentary* marks a passage that makes no rule and that no verifier reads, kept so that the core is used properly (§1).
+Three markings stand in the text. *Client conformance* marks a rule that only a client can honour, the signer's or a reader's: no verifier can check it, and the text says so (§2). *Stated cost* marks a consequence a rule has that the core accepts and does not mend, written beside the rule so that nobody builds as if it were not there (§2). *Included commentary* marks a passage that makes no rule and that no verifier reads, kept so that the core is used properly (§1).
 
 Five conventions hold throughout:
 
@@ -63,7 +63,7 @@ Identity is the ground: everything rests on it, and nothing works without it. An
 
 Development is read by every layer, and gives no verdict on another layer's act: a layer may read what Development's part defines, and waits on no verdict of Development's.
 
-**Client conformance.** A **client** is software that holds, shows, signs and sends acts for a person. Every client implements Identity, Text and Envelopes. A client MUST implement every layer that defines an act it acts on, whole; a client that meets an act of a layer it does not implement MUST NOT treat it as valid, and a client that reads a layer and not the layers above it is a complete client of that layer: it shows an act that rests on a layer above as shown, naming what it rests on. A client MUST NOT sign, pay or accept anything whose specification it does not implement. A rule that only the signer's (§3) own client can honour is marked *client conformance*: no verifier can check it, and the text says so. Such a rule holds only in a client that is not compromised; the bytes cannot tell.
+**Client conformance.** A **client** is software that holds, shows, signs and sends acts for a person. Every client implements Identity, Text and Envelopes. A client MUST implement every layer that defines an act it acts on, whole; a client that meets an act of a layer it does not implement MUST NOT treat it as valid, and a client that reads a layer and not the layers above it is a complete client of that layer: it shows an act that rests on a layer above as shown, naming what it rests on. A client MUST NOT sign, pay or accept anything whose specification it does not implement. A rule that only a client can honour, the signer's (§3) or a reader's, is marked *client conformance*: no verifier can check it, and the text says so. Such a rule holds only in a client that is not compromised; the bytes cannot tell.
 
 **Stated cost.** A consequence a rule has that the core accepts and does not mend is marked *stated cost*, written beside the rule so that nobody builds as if it were not there.
 
