@@ -13,3 +13,29 @@
 - **Old** (the preface's primer, the line for Anchoring): "- Anchoring: an act pointing to a record outside MOR, to state that the act existed at that point in time (§3)."
 - **New**: "- Anchoring: the entry of an act, by its act id, in a record outside MOR, which shows that the act existed by that point of the record (§3)."
 - **Reason**: the primer repeats the definition's words; S4 changed the definition on his word (the ledger, 28 December) and the brief had not listed the primer's line, which the session reported. Result sha256 below in the merge's pull request.
+
+## 28 December, merging S5 (pull request 757, head 0bb8b0da)
+
+Seven lines, each a mechanical consequence of the pass's own items that the pass did not carry through, or a marker whose item stands. Rule numbers below are the new ones. The guard `check-mechanics.py` holds on the head commit; on the merged tree its checks 2, 2b, 3 and 6b show these seven lines and nothing else (checked by the lead, 28 December).
+
+- **Old** (Identity, rule 5, and the check-order table's row 12): "which value counts (the paragraph after rule 56; rules 53, 54 and 14)" and "| 12 | which value counts | the paragraph after rule 56; rules 53, 54 and 14 |".
+- **New**: "which value counts (rule 57; rules 53, 54 and 14)" and "| 12 | which value counts | rule 57; rules 53, 54 and 14 |".
+- **Reason**: the paragraph "Which value counts" became rule 57 under part B.1 of the brief; the pass mapped the number inside the pointer ("rule 17" to "rule 56") and left the pointer's form, so it named the rule by its position and not by its number. A citation ambiguous after mapping was the brief's to report; this one was not reported. The rule's text is otherwise unchanged.
+
+- **Old** (Money, rule 5): "and this part states both facts (open: the lead); a verifier that does not hold" and (Money, §5, task 17): "the socket asks nothing (rule 5, open: the lead)."
+- **New**: "and this part states both facts; a verifier that does not hold" and "the socket asks nothing (rule 5)."
+- **Reason**: the brief's A.12 removed the marker at Money's §6 sentence on the same question (item 22 of the lead's note of 20 December, "No custody declaration: both facts stated, nothing decided: stands", a default standing by his silence) and did not list these two, which the session reported (report, part 6, item 1). The three markers were one item.
+
+- **Old** (Development, §8, Development's chain line): "(the frame, Appendix A; the word is the scribe's, §6)".
+- **New**: "(the frame, Appendix A; the word, §6)".
+- **Reason**: A.12 reworded the §6 bullet the pointer names, "The word of the chain line's entry: `implements`, as Appendix B's chain line writes it"; the pointer's reason was stale, which the session reported (report, part 6, item 2). The pointer still names the §6 bullet.
+
+- **Old** (the frame, §7, the Header bullet): "it is written by its layer and type, in the kind line's form."
+- **New**: "it is written by its layer and type, in the kind line's form (Appendix B)."
+- **Reason**: A.5 puts a pointer at the first use of a term the frame uses before its definition; "kind line" is first used here and defined in Appendix B, which the brief's list (drawn from S2's inventory of terms defined in the parts) did not hold; the session reported it (report, part 6, item 3; S1's report, item 4).
+
+- **Old** (Agreements, §4, the lead-in): "Every guarantee below is numbered 5.x.y, under thirteen subsections; a number not written is named where it falls and is never given again. Every answer a verifier gives"
+- **New**: "Every guarantee below is numbered 5.x.y, under thirteen subsections. Every answer a verifier gives"
+- **Reason**: the clause described the part's rule-number tombstones, all removed under B.1, as E88 removed Development's sentence on its own; what holds from the freeze is the preface's bullet "Numbers are stable from the freeze" (A.3). The session reported the clause as left without an instance (report, part 6, item 7).
+
+Result sha256 `1dd926dee1d51c17c5b9e0861ef2b2b2a9bb8e0cfb30db49ba72ff09e5679710`, 1,906 lines; the companion unchanged from the head commit, sha256 `253ee1889f1142caf6943991809f7172a6020efebb3dd919d6c0f6514e4c9fd6`.
