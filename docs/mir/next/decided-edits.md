@@ -97,3 +97,12 @@ His word: "Yes, better above than lost in the text".
 3. **Identity, §2.** Old: "**Counts**: of a chain act, …". New: "Counts, in this part (the frame, §3): of a chain act, …" (the part's own case of the general word, no longer the definition).
 
 Result sha256 `fb913d1da295e954d6f542d1187365470ec4f6d14120ecb238c132216bd0529c`, 1,908 lines.
+
+## 28 December, the client's verb in the two leftovers (the ledger: the Then line of 16:03 in "Socket is the channel of a task …")
+
+His word: "Agreed". S2's rule: the verifier shows (its answer word), a client displays.
+
+1. **The marking "shown, not compared"** (Appendix B, Matching; Money's §8, M3 and M4 and the `your signature` paragraph; Agreements' §8, A-line on the amount): five places become "displayed, not compared"; the Matching sentence "its common lines are shown and not compared" becomes "are displayed and not compared".
+2. **Envelopes, rule 6.** Old: "a key that does not is ignored, and shown so by the client". New: "and displayed so by the client" (rule 10 already said "what a client displays under rule 6").
+
+Result sha256 `94f778cc75cbc497de26ef4256e029ccc0c7eaa1f92d8f0a8db804fea29affc6`, 1,908 lines.
