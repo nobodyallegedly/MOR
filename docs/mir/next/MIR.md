@@ -176,7 +176,7 @@ The signature is an array of three items: `[ scheme, key, sig ]`. The scheme is 
 
 ## 4. The common fields
 
-A **common field** is a field of an act that the frame defines and that every layer reads the same way. There are five: `prev` (inside field 2), `objects` (field 3), `refs` (field 8), `for` (field 11), and `text`, a field of the payload whose field each format gives. Every one of them that names an act names it by its act id.
+A **common field** is a field of an act that the frame defines and that every layer reads the same way. There are five: `prev` (inside field 2), `objects` (field 3), `refs` (field 8), `for` (field 11), and `text`, a field of the payload whose number each format gives. Every one of them that names an act names it by its act id.
 
 - **`prev`** is read as Sequences says (§3). The field is an array so that the first act of a sequence carries it empty; it never holds more than one entry (§3, Sequences).
 - **`objects`** is read as Chains says (§3).
@@ -340,7 +340,7 @@ Identity gives every act its signer. This part states which keys sign for an ide
 - **Link**: a two-sided tie between an identity and another identity, or an account on another protocol: a **link claim** (type 6) by one side and a **link confirmation** (type 7) by the other; a **link termination** (type 8) by either side ends it. Either side may start a link: an account on another protocol signs first, and the MOR identity publishes the claim carrying that signature as its proof. A link gives no authority.
 - **Declaration**: an entry of a genesis or a rotation stating, under a specification and a kind that specification defines, a value; the layers' parts and cMIPs' specifications define the kinds. The **declarations slot** is the field that carries them, which only the chain key changes (rule 14).
 - **End**: the declaration, of the kind this part defines under its own name, by which the identity ends on MOR. An end whose value points to an account on another protocol is the **transfer**: the identity ends here, one way, and points to where its holder continues.
-- **Homeless rotation**: a rotation marked homeless, by which an owner whose homes are **gone**, shown no longer to serve as rule 41 says, moves the identity to new homes under the new homes' receipts.
+- **Homeless rotation**: a rotation marked homeless, by which an owner whose homes are **gone**, shown no longer to serve as rule 42 says, moves the identity to new homes under the new homes' receipts.
 - **Objection**: an act (type 12) by the operator of a home a homeless rotation leaves, naming the homeless rotation and showing the home alive after it was made.
 - **Closure**: a flag carried in an operator's own rotation stating that every home of that operator stops serving every identity (rule 46).
 - **Escape endorsement**: an act (type 14) signed with the owner's current signing key, naming a homeless rotation; with it the homeless rotation carries both keys, and is an **escape with both keys** (rule 48). It may name earlier rotations at the same position as **abandoned**: rotations the owner gives up, which never count afterwards.
@@ -517,7 +517,7 @@ Rule 4. Self-hosting is a trust model. A self-hosted identity is trusted on its 
 
 ### The checks on every act
 
-Rule 5. The verifier runs the checks. A verifier MUST run this part's checks, in this order: the checks on every act (the frame, §3, Opening; rules 6 and 7); the genesis checks (rule 1); the rotation checks (rule 8); the everyday checks (rules 7 and 16 to 18); the home receipt checks (rules 21, 22 and 37); conflicting home receipts (rules 35 and 36); log summaries and audits (rule 37); the homeless procedure (rules 41, 43, 44, 45 and 48 to 50); the objection and absence statement checks (rules 44 and 45); resolving an operator (rule 22); which rotation counts (rule 9); which value counts (rule 57; rules 53, 54 and 14). Where a check does not say what its failure means, the act is invalid. A check the verifier cannot run for want of an act it does not hold makes the act unchecked. In particular, a verifier MUST check the signature against the key it names, and, for an everyday act, that the `binding` names a counting chain act that bound that key (rule 7). A verifier MUST itself compute from signed acts which chain act is the tip, which key signs and whether a rotation counts, and MUST NOT take a home's or any relay's word for it (the frame, §7).
+Rule 5. The verifier runs the checks. A verifier MUST run this part's checks, in this order: the checks on every act (the frame, §3, Opening; rules 6 and 7); the genesis checks (rule 1); the rotation checks (rule 8); the everyday checks (rules 7 and 16 to 18); the home receipt checks (rules 21, 22 and 37); conflicting home receipts (rules 35 and 36); log summaries and audits (rules 37 to 39); the homeless procedure (rules 41 to 45 and 48 to 50); the objection and absence statement checks (rules 44 and 45); resolving an operator (rule 23); which rotation counts (rules 9 and 10); which value counts (rule 57; rules 53, 54 and 14). Where a check does not say what its failure means, the act is invalid. A check the verifier cannot run for want of an act it does not hold makes the act unchecked. In particular, a verifier MUST check the signature against the key it names, and, for an everyday act, that the `binding` names a counting chain act that bound that key (rule 7). A verifier MUST itself compute from signed acts which chain act is the tip, which key signs and whether a rotation counts, and MUST NOT take a home's or any relay's word for it (the frame, §7).
 
 | step | check | rules |
 | --- | --- | --- |
@@ -527,11 +527,11 @@ Rule 5. The verifier runs the checks. A verifier MUST run this part's checks, in
 | 4 | the everyday checks | rules 7 and 16 to 18 |
 | 5 | the home receipt checks | rules 21, 22 and 37 |
 | 6 | conflicting home receipts | rules 35 and 36 |
-| 7 | log summaries and audits | rule 37 |
-| 8 | the homeless procedure | rules 41, 43, 44, 45 and 48 to 50 |
+| 7 | log summaries and audits | rules 37 to 39 |
+| 8 | the homeless procedure | rules 41 to 45 and 48 to 50 |
 | 9 | the objection and absence statement checks | rules 44 and 45 |
-| 10 | resolving an operator | rule 22 |
-| 11 | which rotation counts | rule 9 |
+| 10 | resolving an operator | rule 23 |
+| 11 | which rotation counts | rules 9 and 10 |
 | 12 | which value counts | rule 57; rules 53, 54 and 14 |
 
 Rule 6. A signing key never adds to the identity chain. A verifier MUST NOT count as a chain act any act signed with a signing key, or with any key other than the chain key the chain act before it committed; such an act claiming type 0 or 1 is invalid, the genesis excepted (rule 1).
@@ -544,7 +544,7 @@ Rule 8. A valid rotation. A verifier MUST check a rotation in this order: that i
 
 Rule 9. A rotation counts once the homes receipt it. A verifier MUST count a held rotation as the identity's chain act at its position only once it holds the home receipts the home rule in effect before the rotation requires: under form 0, a receipt by the operator of the home named; under form 1, receipts by homes of at least the threshold's number of distinct operators; under the default, as rule 32 says; for a self-hosted identity, the rotation alone. Until then the rotation, and every act bound to its new signing key, is unchecked, naming the receipts lacking, and the chain act before it stays the tip. Receipts are proof, not permission: a home holding a valid rotation cannot withhold its receipt without breaking rule 21.
 
-Rule 10. Which rotation counts, at a position. A verifier MUST proceed so: it reads the home rule in effect before the position, declared or default (rules 2 and 32); it counts the receipts that support each held rotation there, leaving out receipts that are not valid, receipts in a standing conflict (rule 35) and every receipt of a home proven dishonest for this identity at an earlier position (rule 36), a self-hosted home's rotation standing in for its receipt (rule 4); a rotation the receipts meet the rule for counts; a homeless rotation counts only under the homeless procedure (rule 41); where nothing counts at a position, later positions are not evaluated, and the latest counting act is at the position before; no act after the one carrying an end counts (rule 14, The end).
+Rule 10. Which rotation counts, at a position. A verifier MUST proceed so: it reads the home rule in effect before the position, declared or default (rules 2 and 32); it counts the receipts that support each held rotation there, leaving out receipts that are not valid, receipts in a standing conflict (rule 35) and every receipt of a home proven dishonest for this identity at an earlier position (rule 36), a self-hosted home's rotation standing in for its receipt (rule 4); a rotation the receipts meet the rule for counts; a homeless rotation counts only under the homeless procedure (rules 41 and 42); where nothing counts at a position, later positions are not evaluated, and the latest counting act is at the position before; no act after the one carrying an end counts (rule 14, The end).
 
 Rule 11. What stops a chain. Resolving a chain gives, with the answer, the reason it stops, one of seven: no genesis held; the genesis invalid; an end, the counting rotation at the position before carrying one; the end of what is held; none counts yet, acts held and receipts lacking; a fork none resolves; evidence that cannot be checked, a receipt, objection, absence statement or cosignature whose signer's chain cannot be resolved and which, taken as valid and taken as absent, would change the outcome; evidence that does not count yet makes it none counts yet instead. Two verifiers with the same acts, evidence and attempts state the same reason. Where several apply, the first of these stands: before position 1, no genesis, the genesis invalid; at a position, an end; the end of what is held; a fork of two or more final homeless rotations; evidence that cannot be checked; a fork under the home rule (rules 4, 30 and 35) or of provisional homeless rotations; none counts yet.
 
@@ -630,9 +630,9 @@ Rule 44. An old home objects. The operator of a home of the list in effect befor
 
 Rule 45. One objection undoes it. A verifier that holds one valid objection by a live home of the old list, one whose operator's counting rotation has not declared closure and which is not proven dishonest for the identity at an earlier position, MUST NOT count the homeless rotation: the homeless rotation, and every rotation built on it, is not valid, naming the objection, never invalid; the chain stands as the old homes hold it. An objection does not undo a homeless rotation that carries an escape endorsement (rule 48).
 
-Rule 46. Closure, by the operator's rotation. An operator closes its homes by a rotation of its own identity chain with field 12 written. The flag is valid on any rotation and has effect only for identities whose home list names the signer as operator: from the closure on, a verifier MUST read those homes as gone (rule 41), and the signer's role as an operator ends for good: no later rotation reopens it. A closure does not affect the operator's own sequences or identity.
+Rule 46. Closure, by the operator's rotation. An operator closes its homes by a rotation of its own identity chain with field 12 written. The flag is valid on any rotation and has effect only for identities whose home list names the signer as operator: from the closure on, a verifier MUST read those homes as gone (rule 42), and the signer's role as an operator ends for good: no later rotation reopens it. A closure does not affect the operator's own sequences or identity.
 
-Rule 47. A home that closes says so. An operator that stops its homes SHOULD close them by a closure rotation, so that every identity that names them is provably homeless; one that stops without a closure leaves its identities to be shown gone by absence statements or by the verifier's own attempt (rule 41, the fourth step; rule 50), and a verifier reads nothing from the home's silence but that it did not answer.
+Rule 47. A home that closes says so. An operator that stops its homes SHOULD close them by a closure rotation, so that every identity that names them is provably homeless; one that stops without a closure leaves its identities to be shown gone by absence statements or by the verifier's own attempt (rule 42, the fourth step; rule 50), and a verifier reads nothing from the home's silence but that it did not answer.
 
 Rule 48. Both keys always get out. A homeless rotation that carries a valid escape endorsement, signed with the owner's current signing key and bound to the chain act just before it, counts without the third and fourth steps of the homeless procedure: no objection undoes it, and the old homes need not be gone. The first, second and fifth steps still apply, so a rotation under the old rule at the same position still beats it (rule 49), except one the endorsement lists as abandoned. It is also the way out of a fork of two rotations revealing one chain key (rule 4; rule 35; rule 30), the endorsement listing both as abandoned; an abandoned rotation never counts afterwards, and acts bound to it are checked by the everyday check of rule 7. An owner holding both keys can always leave homes that refuse them; no home, no auditor and no rule of this part stops it.
 
@@ -679,7 +679,7 @@ Where a verifier cannot tell, it answers unchecked (the frame, §5); the rows be
 | not valid | an act left out or disowned | rule 17 |
 | not valid | an act signed after an end | rule 14, The end |
 | not valid | a rotation that passes its checks and does not count, because another counts at its position or an objection stands | rules 30 and 45 |
-| not valid | a receipt its operator's rotation did not keep | rule 22 |
+| not valid | a receipt its operator's rotation did not keep | rule 24 |
 | unchecked | an act named and not held | the frame, §5, unchecked |
 | unchecked | a rotation whose receipts are lacking | rule 9 |
 | unchecked | an act below a kept tip whose line is not rebuilt | rule 16 |
@@ -1725,7 +1725,7 @@ rule-ref = [ bytes-hash: hash, machine: hash ]   ; the rule's binary, by its wor
 | 9, text | yes | `hash`: the Text act that carries the specification's words (the frame, §4) | the route to a text |
 | 11, rail kind | on a Module whose field 5 names a payment cMIP (Kinds, below) | `uint`: 0, a request rail; 1, a push rail (Money, §2); any other value is outside the format | Money, §2 |
 | 13, binds | with field 11 | `[* uint]`: what the rail's proof binds: 0 the payee, 1 the purpose, 2 the previous hop; ascending, without repeats, no other value; empty, none. Where field 11 is 0, it holds 0 and 1, or the act is outside the format (Money, §2). Where it holds part of the set, Money reads it entry by entry (Money, rule 11); a proof that binds the purpose binds the invoice the payment answers (Money, §2) | Money, §2 and rule 11 |
-| 14, needs | no | `[+ uint]`: the keys that an act naming this cMIP in a socket must carry for it, in every case, by their keys in the format of the layer whose socket it fills, ascending, without repeats, so that Terms that lack one are invalid as Agreements says (Agreements, 5.9.4). A need that depends on the socket's parameters is not in field 14; whether the act supplies it is read where the socket is (Agreements, 5.9.4) | Agreements, 5.9.4 |
+| 14, needs | no | `[+ uint]`: the fields that an act naming this cMIP in a socket must carry for it, in every case, by their numbers in the format of the layer whose socket it fills, ascending, without repeats, so that Terms that lack one are invalid as Agreements says (Agreements, 5.9.4). A need that depends on the socket's parameters is not in field 14; whether the act supplies it is read where the socket is (Agreements, 5.9.4) | Agreements, 5.9.4 |
 | 15, declaration kinds | no | `[+ kind-def]`: the declaration kinds it defines, for discovery (§5); what a kind means, a verifier reads from the words (Identity, rule 14) | §5 |
 | 16, layers | no; on a relay program or a client only | `[+ uint]`: the layers whose acts it implements, numbered as the frame counts them (the frame, §2), ascending, without repeats | the statement of a relay program |
 
