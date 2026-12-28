@@ -52,3 +52,11 @@ His words: "Yes i is cleaner"; "I’d define the line first, then get in the com
 3. **The frame, §3, Chains.** Old: "the chain and its **predecessor**: the act of that chain it follows." New: "the chain and its predecessor: the act of that chain it follows." (the word now defined once, above).
 
 Result sha256 `3e4d887b5f1938c464bf7ca593b9319aea1c349f1d5b8b62df7e4f33ea217c3c`, 1,907 lines.
+
+## 28 December, Money's rule 1 redrafted: the pointer that counts (the ledger: the Then lines of 14:01–14:10 in "Socket is the channel of a task …")
+
+His words on the old rule: "The double payee is not needed / It reads unnecessarily complex. / I assume pointer is defined earlier in the text. / We begin by stating that they are chained and this is confusing. What is the rule trying to achieve? Define the pointer that counts. / I think there are false assumptions too… rotating is not needed to change the flow, only the vault. / Let’s slow down and redefine together"; to the redraft, "Much better yes".
+
+1. **Money, rule 1.** Old: "A payee's payee pointer acts are a numbered line (the frame, §3, Numbered lines), each naming the one before it in `previous`, all signed for one `payee`; the `rails` of the act that counts are the flow. A client displays a fork of the line to the payee, who resolves it by rotating. A payee pointer act a rotation left out or disowned never counts, its standing being Identity's (Identity, rule 17); a receipt to it is read by rule 5. Which pointer counts is answered as shown." New: "A payee's pointers form one numbered line, each naming the one before it in `previous` (the frame, §3, Numbered lines). The pointer that counts is the latest act of that line while it is unbroken and unforked; its `rails` are the flow. A pointer a rotation left out or disowned never counts (Identity, rule 17); a receipt to it is read by rule 5. A client displays a fork of the line to the payee; the payee's rotation resolves it, as the frame says. Which pointer counts is answered as shown." The rule's title and its normative content are unchanged: the rotation is the fork's remedy, never the flow's, as the lead told him.
+
+Result sha256 `dc2bf4ab05fc26f135581a74365add431e644974910e997382647524710fea97`, 1,907 lines.
