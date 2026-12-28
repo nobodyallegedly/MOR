@@ -170,3 +170,75 @@ His words: "Correct. It’s a matter of contacting relays to have the data delet
 1. **Envelopes, rule 8, after the encryption-key passage.** Added: "*Stated cost*: replacing an encryption key protects nothing sealed before it; whoever holds a replaced key opens everything that was sealed to it, for as long as those bytes exist, and whether a relay deletes them is its policy (rule 14)." The last clause is his remark, pointed at the rule that holds it.
 
 Result sha256 `8369907eee08dfaee015e0b3a0e84ecf5e19085bce38cd2b499bcf0e46d1fbb5`, 1,905 lines.
+
+## 28 December, the counter signature goes: an assent is never taken back (the ledger: "The counter signature goes: an assent is never taken back by its signer")
+
+His words: "Drop it. Signing a contract cannot be back tracked only the contract clauses can free the signer from any pending obligations". Agreements' part changes under his two warnings. Twenty-one places; rule 5.3.3 removed whole, 5.3 ending at 5.3.2 (no renumbering); kind 1 and the power's sort 1 not written, and never reused. The principle his words state is written into 5.3.2: "An assent is never taken back by its signer: whether it still counts toward a completion not yet reached is the completion cMIP's (task 19); once Terms are complete, a party leaves them only as their ending condition, or a spot's cMIP for a filling, allows." (the lead's wording of his decision, with 5.3.3's last sentence kept inside it).
+
+OLD: - **Statement**: the act (type 1) made within Terms: an assent, a counter signature, a contest, a resolve, or a Statement of a kind a cMIP defines.
+NEW: - **Statement**: the act (type 1) made within Terms: an assent, a contest, a resolve, or a Statement of a kind a cMIP defines.
+
+OLD:  **Counter signature**: a Statement of kind `counter_signature`, by which a signer cancels an assent of its own, or one made in the same party's name, before the Terms are complete (rule 5.3.3).
+NEW: (removed)
+
+OLD: **The four words** are `assent`, `counter_signature`, `contest` and `resolve`, numbered 0 to 3; as a power's sort, 3 reads `resolves`.
+NEW: **The three words** are `assent`, `contest` and `resolve`, numbered 0, 2 and 3; 1 is not written, and never reused; as a power's sort, 3 reads `resolves`.
+
+OLD: an unsigned integer is one of the four words;
+NEW: an unsigned integer is one of the three words;
+
+OLD: **A kind** is one of the four words or a socket whose cMIP is a hash in the bytes.
+NEW: **A kind** is one of the three words or a socket whose cMIP is a hash in the bytes.
+
+OLD: power = [ sort: 0 / 1 / 2 / 3 / hash / layer-type, rule: socket ]
+NEW: power = [ sort: 0 / 2 / 3 / hash / layer-type, rule: socket ]
+
+OLD: ; 0 assent, 1 counter_signature, 2 contest, 3 resolves;
+NEW: ; 0 assent, 2 contest, 3 resolves;
+
+OLD: ; sort 4 is not written, and never reused
+NEW: ; sorts 1 and 4 are not written, and never reused
+
+OLD: kind = 0 / 1 / 2 / 3 / [ cmip: hash, params: any ]   ; assent, counter_signature, contest, resolve, or a socket (task 23) whose cMIP the bytes require as a hash
+NEW: kind = 0 / 2 / 3 / [ cmip: hash, params: any ]   ; assent, contest, resolve, or a socket (task 23) whose cMIP the bytes require as a hash; kind 1 is not written, and never reused
+
+OLD: | `kind` | yes | `kind`: `assent`, `counter_signature`, `contest`, `resolve`, or a socket (task 23) |
+NEW: | `kind` | yes | `kind`: `assent`, `contest`, `resolve`, or a socket (task 23) |
+
+OLD: left out for an assent, a counter signature and a resolve, and optional, any value, for a contest
+NEW: left out for an assent and a resolve, and optional, any value, for a contest
+
+OLD: `content` on an assent, a counter signature or a resolve;
+NEW: `content` on an assent or a resolve;
+
+OLD: for every question under them but the completion itself and a counter signature (rule 5.3.3): no obligation is met
+NEW: for every question under them but the completion itself: no obligation is met
+
+OLD: an identity that signed as a party is a known party, bound as the known parties are, whatever the words call it.
+
+NEW: an identity that signed as a party is a known party, bound as the known parties are, whatever the words call it. An assent is never taken back by its signer: whether it still counts toward a completion not yet reached is the completion cMIP's (task 19); once Terms are complete, a party leaves them only as their ending condition, or a spot's cMIP for a filling, allows.
+
+
+OLD: 5.3.3. What a counter signature cancels. A Statement of kind `counter_signature` cancels one assent, and no one else's: the latest assent to the Terms its `terms` names that lies before it in its signer's own line within the agreement (rule 5.6.1), or, where it carries `for`, the latest assent made in that same agreement's name (rule 5.5.1). It cancels only where it is not shown after the assents that complete the Terms (rule 5.8.3); where no order is shown between it and them, it cancels, and the Terms are not shown as complete. A counter signature shown after the completion cancels nothing and is shown so: once Terms are complete, a party leaves them only as their ending condition, or a spot's cMIP for a filling, allows.
+NEW: (removed)
+
+OLD: , a counter signature's standing among them, is unchecked.
+NEW:  is unchecked.
+
+OLD: A counter signature against a completing assent is no fork: it cancels or it does not (rule 5.3.3); two fillings of one spot
+NEW: Two fillings of one spot
+
+OLD: whether a counter signature is shown after the assents that complete the Terms (rule 5.3.3); whether an act made for the agreement
+NEW: whether an act made for the agreement
+
+OLD: | not shown | Terms not complete, naming the assents lacking, and a counter signature with no order shown against the completing assents | rules 5.3.1 and 5.3.3 |
+NEW: | not shown | Terms not complete, naming the assents lacking | rule 5.3.1 |
+
+OLD: | shown | a counter signature after the completion | rule 5.3.3 |
+
+NEW: (removed)
+
+OLD: `assent`, `counter_signature`, `contest`, `resolve`, or the `mspec` of the kind's cMIP
+NEW: `assent`, `contest`, `resolve`, or the `mspec` of the kind's cMIP
+
+Result sha256 `4baf8aaae9afe18ce9bfe1144a98a27ed1b1f0526d688acaaa34245c14ce74a3`, 1,902 lines. The companion (`MIR-companion.md`), `glossary.md` and `terms-inventory.md` still describe the counter signature; the companion's revision follows the one merge.
