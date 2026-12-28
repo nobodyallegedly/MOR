@@ -78,3 +78,12 @@ His words: "Not sure I understand the wording of the second half"; to the plaine
 1. **The frame, §6.** After "A cMIP checks an act and gives its answer in the words of §5, with its ground." added: "Three tasks change no answer of the core: Identity's task 1, Text's task 4 and Envelopes' task 5; there the cMIP answers in its own words, which are never the core's." The three tasks' own sentences stand as they were.
 
 Result sha256 `27510462878a6821a71a33de6bdb04d40264d1838245bd164b3e3f0371a83626`, 1,907 lines.
+
+## 28 December, Appendix B's "statement" line becomes the "value line" (the ledger: the Then line of 15:05 in "Socket is the channel of a task …")
+
+His word: "Agreed". Of the three senses of "statement" (Agreements' Statement, the act; Appendix B's header line; the relay program's statement, Development), the header line is renamed; the act's word is decided and stays; the relay program's, lowercase and defined where it stands, stays.
+
+1. **The frame, Appendix B.** Old: "A line is a **statement**, whose value is read from a field and written in the core's own names, or a **pointer**, …". New: "A line is a **value line**, whose value …, or a **pointer**, …".
+2. **The §8 tables of Envelopes (V3, V4), Money (M3, M4), Agreements (A8) and Development (D3, D5)**, the "kind" column: seven cells "statement" become "value".
+
+Result sha256 `960d5b56dfa6f2d10eadadc3157b7896ca260b50b9f29dbecd8b0c592cb1ff0f`, 1,907 lines.
