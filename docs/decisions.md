@@ -298,6 +298,8 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - *The lead's, to check:* the sentence is placed by the scribe in pass S4 with his other lines, his sections being otherwise untouched by the passes; "community rules" is read as the cMIPs, the community specifications of §1.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
+- Then (01:01): "… and sharing common implementations where they wish"
+- *Arrived at (to check):* the sentence's tail is "each working with its own set of community rules and sharing common implementations where they wish"; the sentence stands as above with that tail.
 
 **Stint from 26 November 2026: updating the core after the findings.**
 
