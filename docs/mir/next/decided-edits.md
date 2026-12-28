@@ -106,3 +106,12 @@ His word: "Agreed". S2's rule: the verifier shows (its answer word), a client di
 2. **Envelopes, rule 6.** Old: "a key that does not is ignored, and shown so by the client". New: "and displayed so by the client" (rule 10 already said "what a client displays under rule 6").
 
 Result sha256 `94f778cc75cbc497de26ef4256e029ccc0c7eaa1f92d8f0a8db804fea29affc6`, 1,908 lines.
+
+## 28 December, *client conformance* widened to the reader's client (the ledger: the Then line of 16:05 in "Socket is the channel of a task …")
+
+His word: "Yes to widen". The marking stood on 37 rules, many of them the reader's client's; the definition named the signer's client only.
+
+1. **The frame, §2, his Client conformance paragraph.** Old: "A rule that only the signer's (§3) own client can honour is marked *client conformance*: no verifier can check it, and the text says so." New: "A rule that only a client can honour, the signer's (§3) or a reader's, is marked *client conformance*: no verifier can check it, and the text says so."
+2. **The preface, the markings.** Old: "*Client conformance* marks a rule that only the signer's own client can honour: no verifier can check it, and the text says so (§2)." New: "*Client conformance* marks a rule that only a client can honour, the signer's or a reader's: no verifier can check it, and the text says so (§2)."
+
+Result sha256 `9626e96285b604e6a9e5041601a71e4e968c11871d9c7b3f2da482a677bd42d1`, 1,908 lines.
