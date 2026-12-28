@@ -59,7 +59,7 @@ The rewrite exists (`docs/mir/next/MIR.md`, sha256 `2a6d3bd5…`). His order: th
 | --- | --- | --- |
 | S1 structure | one skeleton per chapter; the frame's §3 split; a preface; two appendices; Identity's and Agreements' rules regrouped, numbers kept; a verbatim-moves guard | done: pull request 737, merged as 738 on 28 December (sha256 81b67b4f…, 1,784 lines); its leftovers routed in `docs/lead/notes/2026-12-28-after-s1.md` |
 | S2 terms | every term defined once and before use; "field N"; the answer words reserved, clients "display"; a glossary; the bare-§N convention stated | done: pull request 743, merged as 744 on 28 December with one lead's edit (sha256 abb30be2…, 1,787 lines); leftovers in `docs/lead/notes/2026-12-28-after-s2.md` |
-| S3 deduplication and tables | the numbered line once; the everyday act by pointer; scheme 3 once; the answer paragraphs and check orders as tables; one form per type (Money after its encoding) | after S2 |
+| S3 deduplication and tables | the numbered line once; the everyday act by pointer; the answer paragraphs and check orders as tables; one form per type (Money after its encoding) | done: pull request 747, merged as 748 on 28 December (sha256 5f80cd14…, 1,986 lines); leftovers in `docs/lead/notes/2026-12-28-after-s3.md` |
 | S4 the window's text fixes | 2.1, 2.4, 2.5, 2.7, 2.9, 2.11, 3.15 of `docs/lead/notes/2026-12-27-the-review-windows-two-notes.md` | after S3 |
 | S5 mechanics | pointers, dependencies, headers, positions, the glossary check; the renumbering with a concordance in the companion; the companion repointed; a fresh compare against `2a6d3bd5…` | last |
 

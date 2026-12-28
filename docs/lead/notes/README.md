@@ -4,6 +4,7 @@
 
 ## Live
 
+- `2026-12-28-after-s3.md`: what pass S3 left, routed to S4 and S5.
 - `2026-12-28-after-s2.md`: what pass S2 left, routed to S5 and to his word after the passes.
 - `2026-12-28-after-s1.md`: what pass S1 left, routed to S2 to S5; read before writing each of those prompts.
 - `2026-12-27-the-review-windows-two-notes.md`: the incognito window's two notes on the rewrite, checked against the ground; the source of passes S4's text fixes and of the proposals that wait for his word.
