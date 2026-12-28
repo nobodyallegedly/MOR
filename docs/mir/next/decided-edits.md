@@ -34,3 +34,11 @@ His word: "Agreed". Of the five first uses S5 flagged in his sections, the lead 
 1. **The frame, §3, How an act is signed.** Old: "by an act that counts." New: "by an act that counts (Identity, §2)."
 
 Result sha256 `74dc8b7bb5f30c05f2588bd2570966688bf4690258906a96dd3f34b590402823`, 1,906 lines.
+
+## 28 December, rule 5's step "the home receipt checks" reaches rule 24 (the ledger: the Then line of 13:02 in "Socket is the channel of a task …")
+
+His word: "Understood and agreed". The step's old citation, "rule 21", covered by position the paragraph now numbered 24 ("Evidence counts only while its signer's chain keeps it"); after S5 no step of rule 5 reached it.
+
+1. **Identity, rule 5, and row 5 of its check-order table.** Old: "the home receipt checks (rules 21, 22 and 37)" and "| 5 | the home receipt checks | rules 21, 22 and 37 |". New: "(rules 21, 22, 24 and 37)" in both.
+
+Result sha256 `2c8a39f8aec2bf1cb5ab9553974661fc4d7e5bc986fad5a463f21ec1591063b5`, 1,906 lines.
