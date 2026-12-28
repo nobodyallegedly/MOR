@@ -1789,7 +1789,7 @@ Rule 5. Data formats outlive Modules. Every act made under a cMIP or a Module is
 
 ### Tasks
 
-Rule 6. One numbering. Every task has one number, in the frame's table (the frame, §6, The one numbering), and a number is never reused: a cMIP declares each task it fills by that number, in field 2, and a verifier MUST read each entry as the task of that number. A successor protocol may add tasks with new numbers; this document's never change (rule 22). What a verifier does with an entry that names a number the table does not give is not said (§6).
+Rule 6. One numbering. Every task has one number, in the frame's table (the frame, §6, The one numbering), and a number is never reused: a cMIP declares each task it fills by that number, in field 2, and a verifier MUST read each entry as the task of that number. A successor protocol may add tasks with new numbers; this document's never change (rule 22). An entry naming a number the table does not give is a value outside the format: the bytes are not a Development act (§3).
 
 Rule 7. What a task asks. Each task's question, what it accepts and what it produces, is stated in its layer's part (the frame, §6), and a cMIP changes none of it. A cMIP that fills a task MUST accept everything the task requires and produce only what it allows; what it produces is taken by the layer whose socket it is, in that part's words. A verifier MUST put to a cMIP the question that part states, with what it says the task accepts, and MUST take as the task's answer only what it says the task produces, given in the frame's words with its ground (the frame, §6). What a cMIP's words say it answers changes nothing of what the core puts to it, and a cMIP's answer to a question the core did not put is no answer of the core.
 
@@ -1854,8 +1854,6 @@ Rule 22. A successor changes the prefix. Every tag this document uses begins wit
 - **How a specification's words state, for people, what its fields declare**: its header (the frame, §7) and its words; no further form is given.
 - **The names of the relay questions, and the two words that end a list** (§3): as written, open.
 - **A key-exchange specification for sealing** (Envelopes, §3): no kind of this part gives one; where one is looked at is the MOR2 case study.
-- **A number in field 2 that the frame's table does not give** (rule 6): what a verifier does with the entry is not said (open: the lead).
-- **A number in field 16 that the frame does not count**: what a verifier does with the entry is not said (open: the lead).
 - **No bounds on a specification.** This part sets no bound on the length of a specification's words, on the number of entries of any of its lists, or on the size of a verification rule's bytes; the frame sets none on an act (the frame, §3, No length bound), and what a machine or a relay sets is its own.
 
 ## 7. The answers of this part
@@ -1877,6 +1875,7 @@ The answers of the frame (the frame, §5), as this part gives them.
 | not a Development act | field 11 other than 0 or 1 | this part's §3 |
 | not a Development act | field 13 with a value outside 0 to 2, or lacking 0 or 1 where field 11 is 0 | this part's §3 |
 | not a Development act | field 11 without 13, or 13 without 11 | this part's §3 |
+| not a Development act | field 2 or field 16 with a number the frame does not give | this part's §3; rule 6 |
 | not valid | a specification act whose field 9 names a held act that is no Text act | the frame, §4 |
 | not valid | a specification act its creator's rotation left out or disowned, as its creator's | rule 3; Identity, rule 17 |
 | unchecked | a private specification act not opened | the frame, §3 |
