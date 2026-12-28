@@ -125,3 +125,12 @@ His word: "Excuse it". Item 14 of `docs/lead/notes/2026-12-20-for-his-whole-read
 3. **Envelopes, §6.** The bullet "A key delivery for an act that reaches no Text act … (open: the lead)" removed.
 
 Result sha256 `ac9a608d3c1ec1f7d47395ee75050baf5a72b5d2024f4fc704fb57a77922541b`, 1,907 lines.
+
+## 28 December, a socket naming a held specification that is no cMIP (the ledger: the Then line of 16:09 in "Socket is the channel of a task …")
+
+His words: "Could you give me a practical example pls?"; "Understood and agreed". The second of the four markers.
+
+1. **Development, rule 8.** Added after "where it does not hold the cMIP, unchecked.": "A held specification that is no cMIP, named in a socket that expects one, fills it with nothing likewise: the act is invalid, naming the specification and the task; one not held is unchecked (rule 10)."
+2. **Development, §6.** The bullet "A socket naming a specification that is no cMIP (rules 8 and 9): what a verifier answers is not said (open: the lead)." removed.
+
+Result sha256 `ca6d217b3ef8c57b8a4615134d84fac49fcbcc6d719a64d7803fa055f6725715`, 1,906 lines.
