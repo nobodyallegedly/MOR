@@ -1,5 +1,7 @@
 # The rewrite: the seams. The seam table
 
+Rule numbers in this file are those of the text of 22 December, sha256 2a6d3bd5…; the concordance is `concordance.md`.
+
 *The cross-reading session's. Read on `docs/mir/next/MIR.md` as main holds it at 13dbc004 (1,686 lines; sha256 e033cc65f12f3c0426632e0136a40f094cb8f7c659219577ff4635b277f49de8, checked), before any change of this pass. Seven chapters, each written by a session that saw only the chapters before it; this table reads only where one chapter cites, borrows from or leans on another. Nothing here is a decision: a fix is the least change that makes a seam hold, and where a seam cannot hold without a choice, both texts are listed and neither is changed. The fixes themselves, with before and after, are in `report-seams.md`.*
 
 ## How the table was made
