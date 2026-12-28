@@ -115,3 +115,13 @@ His word: "Yes to widen". The marking stood on 37 rules, many of them the reader
 2. **The preface, the markings.** Old: "*Client conformance* marks a rule that only the signer's own client can honour: no verifier can check it, and the text says so (§2)." New: "*Client conformance* marks a rule that only a client can honour, the signer's or a reader's: no verifier can check it, and the text says so (§2)."
 
 Result sha256 `9626e96285b604e6a9e5041601a71e4e968c11871d9c7b3f2da482a677bd42d1`, 1,908 lines.
+
+## 28 December, a key delivery for an act that needs no text needs none (the ledger: the Then line of 16:07 in "Socket is the channel of a task …")
+
+His word: "Excuse it". Item 14 of `docs/lead/notes/2026-12-20-for-his-whole-read.md` and 2.12 of the review windows' note; the first of the four markers.
+
+1. **The frame, §4, `text`.** Old: "…nor does an encryption key (Envelopes, type 4), an act of Identity's kind (Envelopes, rule 4)." New: "…nor does an encryption key (Envelopes, type 4), an act of Identity's kind (Envelopes, rule 4), nor a key delivery for an act that needs none (Envelopes, §3)."
+2. **Envelopes, §3, The route to a text.** Added after "that is the text reached;": "where the act it names needs none, an act of Identity, the delivery needs none;".
+3. **Envelopes, §6.** The bullet "A key delivery for an act that reaches no Text act … (open: the lead)" removed.
+
+Result sha256 `ac9a608d3c1ec1f7d47395ee75050baf5a72b5d2024f4fc704fb57a77922541b`, 1,907 lines.
