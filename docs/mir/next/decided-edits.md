@@ -17,3 +17,12 @@ Seven places. His words: "To me a task is an action, a socket is a “channel”
 Left as they are, by the lead's reading, told to him: Identity's §5, tasks 1 and 3, "through no socket" (asked of a claim, the cMIP the reader adopts answering; no field of an act carries their channel); Development's rule 8, "A socket names at most one cMIP"; Development's §6 open parameter "A socket naming a specification that is no cMIP" (still open, queue item A.10). Working documents that still carry the old definition: `glossary.md`, `terms-inventory.md` (records of S2, not revised).
 
 Result sha256 `70e01ec8b4fb38b0a0ea1093eceba1b53f432b7efe645ee33b55998987dabe10`, 1,906 lines, 64,822 words.
+
+## 28 December, the answer behind Identity's row "evidence whose signer's chain cannot be resolved" (the ledger: the Then line of 12:54 in "Socket is the channel of a task …")
+
+Two places. His word: "Yes, fine".
+
+1. **Identity, rule 11.** Added after "evidence that does not count yet makes it none counts yet instead.": "Stopped by evidence that cannot be checked, the chain is unchecked from that position (the frame, §5)."
+2. **Identity, §7, the answers table.** Old: "| unchecked | evidence whose signer's chain cannot be resolved | none cited |". New: "| unchecked | evidence whose signer's chain cannot be resolved | rule 11; the frame, §5, unchecked |".
+
+Result sha256 `357c8172bef2de2b0384a84f17333765975eff8decbf62377c3a5c47ffebb672`, 1,906 lines.
