@@ -40,6 +40,32 @@
 
 **The lead's reading.** Real, a consequence of the widening of 28 December (his word, "Yes to widen"). **Proposed wording (the lead's):** "a client that signs holds the signing key, and no client holds the chain key; the chain key is kept by a separate key Module, which signs a rotation and nothing else." The rest of the rule stands. His yes.
 
+## From DubLaw (relayed 17:39)
+
+### L1. 5.4.2(e), the default, against the way out
+
+**The finding, as relayed.** The default is met "where every known party has signed, among the acts of (a), an act of its own that names this agreement". An assent to new Terms whose `closing_pointer` names the old agreement names the new Terms in its `terms`, not the old agreement's root; read strictly, the default is not met by the way out of 5.4.4, which is the thing that must be right. The final draft's (e) named the closing-pointer attempt. DubLaw's lean: "an act of its own among the acts of (a): a Statement that would dissolve it, or its assent to Terms whose closing pointer names it".
+
+**The ground.** 5.4.2(e) (line 1439): "the condition is met where every known party has signed, among the acts of (a), an act of its own that names this agreement, each party by its own key or, for a party that is an agreement, by an act counting in its name". (a) gives the attempts: Statements that would dissolve it, "and the Terms of another agreement whose `closing_pointer` names this agreement's root, with the assents to those Terms (rule 5.4.4)". 5.4.4: the new Terms' signers "for the named agreement's ending, are the parties the new Terms name as signers or as agreements"; "a verifier MUST then put those Terms, with the assents to them, to the named agreement's ending condition (rule 5.4.2(a))". The final draft (`docs/mir/MIR.md`, line 1909): "met where every known party has signed an act that would dissolve the agreement (5.5.4; (a))", the closing-pointer rule cited.
+
+**The lead's reading.** Real. The words "that names this agreement" were added in the rewrite to say which act of a party counts toward the default; an assent to the new Terms names those Terms, and only the Terms name the old root, so by the letter the way out never meets the default, while (a) and 5.4.4 both intend it to. A strict reader (DubLaw is one) is right to stop. **Proposed wording (the lead's):** "(e) Where the socket is empty, the default: the condition is met where every known party has signed, among the acts of (a), an act of its own: a Statement that would dissolve this agreement, or its assent to Terms whose `closing_pointer` names it (rule 5.4.4); each party by its own key or, for a party that is an agreement, by an act counting in its name (rules 5.12.2 and 5.5.1); …". DubLaw's lean, in the rule's own words. Agreements, under the warnings, and the way out: his word.
+
+### L2. 5.13.1 against 5.7.7 and the frame's §5
+
+**The finding, as relayed.** Standing for a filling's holder needs its own obligations "answered met"; a holder whose payment the payee's rotation disowned has a disputed obligation (5.7.7), so no standing, while the frame says of a dispute that a contest may follow, and his line of 29 November ("fulfilled its end") covers the holder. DubLaw's lean: standing where none of the holder's own obligations is answered not met, so that disputed does not bar it.
+
+**The ground.** 5.13.1 (line 1540): standing for "a filling's holder whose filling counts and whose own obligations under it the body's cMIP answers met (task 18)". 5.7.7 (line 1477): "An obligation whose payment landed on a pointer its payee disowned is disputed: neither met nor not met." The frame's §5, disputed: "The core settles nothing of a dispute: it stays disputed until …" (a contest among what may follow). His word of 29 November ("Who may contest"): "an unknown party that has signed and fulfilled its end can, a partner can, but a nobody cannot."
+
+**The lead's reading.** Real, and the case is exactly the one a contest is for: the holder paid, the payee's own rotation disowned the pointer the payment landed on, the obligation is disputed by 5.7.7, and by 5.13.1's letter the holder, who did what it owed, cannot contest. His "fulfilled its end" is the holder's doing, which the holder did; "answers met" measures the payee's standing of the pointer as much as the holder's act. DubLaw's lean keeps his line and lets disputed through: standing where none of the holder's own obligations is answered not met. **Proposed wording (the lead's):** "or a filling's holder whose filling counts and none of whose own obligations under it the body's cMIP answers not met (task 18)". Agreements, under the warnings; it widens who counts: his word.
+
+### LQ. A holder with no obligation of its own, or none yet (a question of the letter)
+
+**The question, as relayed.** A filling's holder with no obligation of its own, or none yet: has it standing under 5.13.1, and is its tie at an end under 5.11.5 from the start? DubLaw's lean: standing from the filling; the tie ends only where there was at least one obligation and all are met.
+
+**The ground.** 5.11.5 (line 1526): "once every obligation to and from a filling is met, the filling's tie to the agreement is at an end: it counts for nothing new, and its holder's standing to contest ends with it (rule 5.13.1)." With no obligation at all, "every obligation … is met" is vacuously true by the letter, and the tie would be at an end from the filling's first moment, which cannot be the intent: a filling that owes nothing yet (the Terms owe it first, say) would be severed before anything happened. 5.13.1 under L2's wording gives such a holder standing (none of its obligations is answered not met).
+
+**The lead's reading.** The letter is silent on the empty case and DubLaw's lean is the only reading under which 5.11.5 does not sever a filling at birth; the text should say it rather than leave a reader to the vacuous truth. **Proposed wording (the lead's):** in 5.11.5, "once there has been at least one obligation to or from a filling and every one of them is met, the filling's tie to the agreement is at an end". Agreements, under the warnings; his word, since it is a rule about the way a filling ends.
+
 ## Still to come
 
-Reads from the other Dubs (DubLaw and the rest) are expected; each is added here as it arrives, checked the same way. The conversation on all of them follows the gathering, as he said.
+Reads from the other Dubs are expected; each is added here as it arrives, checked the same way. The conversation on all of them follows the gathering, as he said.
