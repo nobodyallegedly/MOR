@@ -11,7 +11,7 @@ use super::{err, from_js, hx, to_js, unhex, Verifier, R};
 use mor_core::cbor::{self, Value};
 use mor_core::hash::Hash;
 use mor_core::identity::Payload as Id;
-use mor_core::money::{self, Amount, Claim, Obligation, PayeePointer, Payload, Rail, Receipt, Referral, VaultEntry};
+use mor_core::agreements::old_money::{self as money, Amount, Claim, Obligation, PayeePointer, Payload, Rail, Receipt, Referral, VaultEntry};
 use serde::{Deserialize, Serialize};
 use serde_bytes::ByteBuf;
 use wasm_bindgen::prelude::*;

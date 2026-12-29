@@ -113,7 +113,7 @@ pub struct AgreementsView<'a> {
     /// rail's answer, a fact the caller states: the core reads no rail. A
     /// receipt or claim not listed has no rail answer, and pays nothing
     /// toward a debt ([`Self::paid_toward`]).
-    pub rail_valid: BTreeMap<Hash, crate::money::PaidAt>,
+    pub rail_valid: BTreeMap<Hash, crate::agreements::old_money::PaidAt>,
     /// Claims whose rail proof the caller checked under the payment cMIP
     /// and found pending with a payment shown (on-chain: a transaction
     /// paying the commitment's address, not yet confirmed): the rail's
@@ -871,7 +871,7 @@ impl<'a> AgreementsView<'a> {
                 if self.status(&g.id) != Status::Valid {
                     return false;
                 }
-                let money = h.inside.spec == self.mirs.money && (h.inside.type_ == crate::money::types::RECEIPT || h.inside.type_ == crate::money::types::CLAIM);
+                let money = h.inside.spec == self.mirs.money && (h.inside.type_ == crate::agreements::old_money::types::RECEIPT || h.inside.type_ == crate::agreements::old_money::types::CLAIM);
                 !money || self.person_grant_reaches(&grant, &h.inside.spec, h.inside.type_)
             }
             _ => false,
@@ -1049,7 +1049,7 @@ impl<'a> AgreementsView<'a> {
     /// logs a verifier states), or a later version cloning it (rule 45),
     /// each valid under Identity. "What others relied on stands."
     fn deal_version_relied(&self, act: &Hash) -> bool {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let Some(h) = self.v.get(act) else { return false };
         if !self.is_agreements(h, types::TERMS) || Terms::decode(&h.inside.payload).map_or(true, |t| t.is_collective()) {
             return false;
@@ -4515,7 +4515,7 @@ impl<'a> AgreementsView<'a> {
     /// proof, which the payment cMIP reads (`paid-to`); Agreements check only that
     /// the collective ever accepted the rail Module.*
     fn rail_not_accepted(&self, col: &Col, c: &Hash, x: &Held, b: usize) -> R<Option<Hash>> {
-        use crate::money::{self as fin, Payload as Fin};
+        use crate::agreements::old_money::{self as fin, Payload as Fin};
         let money = self.mirs.money;
         if x.inside.spec != money {
             return Ok(None);
@@ -5358,7 +5358,7 @@ impl<'a> AgreementsView<'a> {
             .copied()
             .filter(|a| {
                 a.inside.spec == self.mirs.money
-                    && matches!(crate::money::Payload::decode(a.inside.type_, &a.inside.payload), Ok(crate::money::Payload::Claim(x)) if &x.fulfils == act)
+                    && matches!(crate::agreements::old_money::Payload::decode(a.inside.type_, &a.inside.payload), Ok(crate::agreements::old_money::Payload::Claim(x)) if &x.fulfils == act)
             })
             .collect();
         let acked = |before: &dyn Fn(&Held) -> bool| -> R<bool> {
@@ -5546,7 +5546,7 @@ impl<'a> AgreementsView<'a> {
     /// act and what that act names, a split's agreement, a release's
     /// stakes).
     fn concerns(&self, y: &Held, named: &[Hash]) -> R<bool> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let mut set: BTreeSet<Hash> = named.iter().copied().collect();
         for x in self.v.held_acts() {
             if self.is_agreements(x, types::TERMS) {
@@ -6118,7 +6118,7 @@ impl<'a> AgreementsView<'a> {
     /// rail or entry a payment went to is in the rail's proof, which the
     /// payment cMIP reads.*
     pub fn accepts_rail(&self, payee: &Hash, rail: &Hash) -> R<bool> {
-        use crate::money::{self as fin, Payload as Fin};
+        use crate::agreements::old_money::{self as fin, Payload as Fin};
         let money = self.mirs.money;
         let res = self.v.resolve(payee);
         for (l, state) in res.links.iter().zip(&res.states) {
@@ -6181,7 +6181,7 @@ impl<'a> AgreementsView<'a> {
     /// *Paying for usage invites faking usage: the confirming signature
     /// comes from the other side of the deal, as for a referral (F75).*
     fn payer_acknowledged(&self, evidence: &Hash, payment: &Hash) -> bool {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let Some(p) = self.v.get(payment) else { return false };
         if p.inside.spec != self.mirs.money {
             return false;
@@ -6204,8 +6204,8 @@ impl<'a> AgreementsView<'a> {
             paid_for.extend(self.pub_media(&fulfils));
             if let Some((_, t)) = self.tag_of(&fulfils) {
                 match t.priced {
-                    crate::money::Priced::Bake(b) => paid_for.extend(self.bake_field(&b, 2)),
-                    crate::money::Priced::Publication(p) => paid_for.extend(self.pub_media(&p)),
+                    crate::agreements::old_money::Priced::Bake(b) => paid_for.extend(self.bake_field(&b, 2)),
+                    crate::agreements::old_money::Priced::Publication(p) => paid_for.extend(self.pub_media(&p)),
                 }
             }
             if !object.is_some_and(|o| paid_for.contains(&o)) {
@@ -6257,7 +6257,7 @@ impl<'a> AgreementsView<'a> {
     /// signed it, the split service included, provided the payee's own
     /// pointer or vault names that Module (F115).
     pub fn role_evidence(&self, evidence: &Hash, role: &Role, service: &Hash, payee: &Hash) -> R<bool> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let x = self.held(evidence)?;
         if !self.valid(evidence) {
             return Ok(false);
@@ -6350,7 +6350,7 @@ pub struct ClosingEval {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct DebtReleaseEval {
     pub id: Hash,
-    pub release: crate::money::Release,
+    pub release: crate::agreements::old_money::Release,
     /// It ends the obligation: signed by the creditor the obligation names,
     /// a collective creditor's consent counting by its own rules, a Money
     /// act reached by its Money lane (F126, E2).
@@ -6409,8 +6409,8 @@ pub enum PointerCheck {
     /// bypassing the split service, never as an ordinary pointer.
     Bypasses {
         pointer: Hash,
-        missing: Vec<crate::money::Rail>,
-        vault_missing: Vec<crate::money::VaultEntry>,
+        missing: Vec<crate::agreements::old_money::Rail>,
+        vault_missing: Vec<crate::agreements::old_money::VaultEntry>,
     },
     /// What the check needs is not held, or a pointer chain is contested.
     Undetermined { reason: String },
@@ -6650,7 +6650,7 @@ pub struct Unsplit {
     pub receiver: Hash,
     /// The agreement the money came in under.
     pub agreement: Hash,
-    pub amount: crate::money::Amount,
+    pub amount: crate::agreements::old_money::Amount,
 }
 
 /// A payout of a split with no receipt of its receiver naming the split
@@ -6747,8 +6747,8 @@ pub enum Disagreement {
     Differs {
         claim: Hash,
         receipt: Hash,
-        claimed: crate::money::Amount,
-        receipted: crate::money::Amount,
+        claimed: crate::agreements::old_money::Amount,
+        receipted: crate::agreements::old_money::Amount,
         payee: bool,
         fulfils: bool,
         previous: bool,
@@ -6799,7 +6799,7 @@ pub enum Payment {
 pub struct PurchaseEval {
     pub id: Hash,
     /// The claim it names, if any.
-    pub purchase: Option<crate::money::Purchase>,
+    pub purchase: Option<crate::agreements::old_money::Purchase>,
     pub verdict: PurchaseVerdict,
     /// Who a refund would be owed to: the payer the payment names (Money
     /// rule 17), none for a payment naming no payer, a gift, on which no
@@ -6919,7 +6919,7 @@ pub struct OwedBack {
     /// Who it is owed back to: the payer the payment names (Money rule 17).
     pub to: Hash,
     /// Its amount.
-    pub amount: crate::money::Amount,
+    pub amount: crate::agreements::old_money::Amount,
     /// Whether the collective is still broken (no rollback yet).
     pub still_broken: bool,
     /// Whether it rests on whether two records whose payment is not stated
@@ -7106,7 +7106,7 @@ impl<'a> AgreementsView<'a> {
     /// is the creditor's choice and protection. `None` where the act is not
     /// an obligation.
     pub fn obligation_binds(&self, id: &Hash) -> R<Option<bool>> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let x = self.held(id)?;
         if x.inside.spec != self.mirs.money {
             return Ok(None);
@@ -7232,7 +7232,7 @@ impl<'a> AgreementsView<'a> {
     /// assigned to it, where its own signature act on that fork lies in
     /// that history (F125 reading 4, as adjusted in F126).
     fn to_hand_out(&self, col: &Col, t: &Terms, line: &[Hash]) -> R<Vec<Hash>> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let mut out = vec![];
         for x in self.col_acts(col) {
             if x.inside.spec != self.mirs.money || !self.valid(&x.id) {
@@ -7788,7 +7788,7 @@ impl<'a> AgreementsView<'a> {
     /// and none of their acts the verifier holds is a payee pointer. A payer
     /// whose chain this verifier cannot resolve: unknown for the closing.
     fn gave_no_address(&self, payer: &Hash, of: &[Hash]) -> R<bool> {
-        use crate::money::{self as fin, Payload as Fin};
+        use crate::agreements::old_money::{self as fin, Payload as Fin};
         let res = self.v.resolve(payer);
         if res.states.is_empty() {
             return Err(AgreementsError::Missing(*payer));
@@ -7827,7 +7827,7 @@ impl<'a> AgreementsView<'a> {
     /// judged there and left out. Unknown while whether one is a purchase
     /// rests on a rail's answer.
     fn refunds_owed_to_payers(&self, col: &Col, line: &[Hash], owed_back: &[OwedBack], open: &[crate::agreements::OpenOwed]) -> R<Vec<Hash>> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let collective = &col.id;
         let mut seen: Vec<Hash> = owed_back.iter().map(|o| o.payment).collect();
         for o in owed_back {
@@ -8176,7 +8176,7 @@ impl<'a> AgreementsView<'a> {
     /// later fork closed passes it on the same way (F125 reading 4, as
     /// adjusted in F126). `None` where its debtor is not closed by a fork.
     pub fn debtors(&self, obligation: &Hash) -> R<Option<Vec<Hash>>> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let x = self.held(obligation)?;
         if x.inside.spec != self.mirs.money {
             return Ok(None);
@@ -8258,13 +8258,13 @@ impl<'a> AgreementsView<'a> {
     /// (F302), shown as a dispute.
     fn paid_toward_if(&self, obligation: &Hash, relied: &dyn Fn(&Held) -> bool, placed: bool) -> u64 {
         let standing = |r: &Held| self.money_counts(r) || (placed && matches!(self.status(&r.id), Status::Void | Status::Disputed));
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let o = match self.v.get(obligation).map(|o| (o, Fin::decode(o.inside.type_, &o.inside.payload))) {
             Some((x, Ok(Fin::Obligation(o)))) if x.inside.spec == self.mirs.money => o,
             _ => return 0,
         };
         let creditor = o.creditor;
-        let counts = |id: &Hash, amount: &crate::money::Amount, proof: &[u8]| {
+        let counts = |id: &Hash, amount: &crate::agreements::old_money::Amount, proof: &[u8]| {
             amount.unit == o.amount.unit
                 && self
                     .rail_valid
@@ -8323,7 +8323,7 @@ impl<'a> AgreementsView<'a> {
     /// naming this purpose and payee. Whether two records are one payment
     /// is the rail's answer ([`Self::same_payment_of`]).
     fn shared_unresolved(&self, id: &Hash, rail: &Hash, proof: &[u8], payee: &Hash, fulfils: &Hash, batch: Option<&Hash>) -> bool {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         // (record, its payment proof, a receipt by its payee, same purpose and payee, overruled, batch)
         let mut records: Vec<(Hash, Vec<u8>, bool, bool, bool, Option<Hash>)> = vec![];
         for h in self.v.held_acts() {
@@ -8420,7 +8420,7 @@ impl<'a> AgreementsView<'a> {
     ///   that followed the chain as published immediately before it no
     ///   longer follows it. Where none affects it, the payment counts if it
     ///   follows the chain now.
-    /// - **Rule 15** ([`crate::money::rule_15`]): where lock changes
+    /// - **Rule 15** ([`crate::agreements::old_money::rule_15`]): where lock changes
     ///   affect it, it counts where each that is anchored (its home quorum
     ///   anchored on the clock declared before it, [`Self::anchored`]) is
     ///   answered by the payee's own receipt, valid now, or by a payer's
@@ -8435,7 +8435,7 @@ impl<'a> AgreementsView<'a> {
     ///
     /// `None` (unknown) only where it depends on whether two records whose
     /// payment is not stated are one payment (Money rule 12; [`Self::judged`]).
-    pub fn payment_counts(&self, payee: &Hash, at: &crate::money::PaidAt, amount: &crate::money::Amount, proof: &[u8], fulfils: &Hash) -> Option<bool> {
+    pub fn payment_counts(&self, payee: &Hash, at: &crate::agreements::old_money::PaidAt, amount: &crate::agreements::old_money::Amount, proof: &[u8], fulfils: &Hash) -> Option<bool> {
         self.judged(|| self.payment_counts_rec(payee, at, amount, (None, proof), fulfils))
     }
 
@@ -8444,8 +8444,8 @@ impl<'a> AgreementsView<'a> {
     /// it is always its own payment, whatever the rail's answer states; and
     /// counting only where the rail Module that record names is named where
     /// it was paid (Money rule 4, [`Self::rail_named_at`]).
-    pub(super) fn payment_counts_rec(&self, payee: &Hash, at: &crate::money::PaidAt, amount: &crate::money::Amount, rec: (Option<&Hash>, &[u8]), fulfils: &Hash) -> bool {
-        use crate::money as fin;
+    pub(super) fn payment_counts_rec(&self, payee: &Hash, at: &crate::agreements::old_money::PaidAt, amount: &crate::agreements::old_money::Amount, rec: (Option<&Hash>, &[u8]), fulfils: &Hash) -> bool {
+        use crate::agreements::old_money as fin;
         let proof = rec.1;
         if rec.0.is_some_and(|id| !self.rail_named_at(id, at)) {
             return false;
@@ -8503,8 +8503,8 @@ impl<'a> AgreementsView<'a> {
     /// naming that Module is all the view can check (the payment cMIP
     /// checks the very rail, `paid-to`).* Where `at` names no act the view
     /// can read so, the other conditions decide.
-    fn rail_named_at(&self, id: &Hash, at: &crate::money::PaidAt) -> bool {
-        use crate::money::{self as fin, PaidAt, Payload as Fin};
+    fn rail_named_at(&self, id: &Hash, at: &crate::agreements::old_money::PaidAt) -> bool {
+        use crate::agreements::old_money::{self as fin, PaidAt, Payload as Fin};
         let rail = match self.v.get(id).map(|h| Fin::decode(h.inside.type_, &h.inside.payload)) {
             Some(Ok(Fin::Receipt(r))) => r.rail,
             Some(Ok(Fin::Claim(c))) => c.rail,
@@ -8548,7 +8548,7 @@ impl<'a> AgreementsView<'a> {
     /// rail's proof shows. Where any held act names the Module, the rail's
     /// answer decides ([`Self::rail_named_at`]).
     pub(super) fn rail_never_listed(&self, id: &Hash) -> bool {
-        use crate::money::{self as fin, Payload as Fin};
+        use crate::agreements::old_money::{self as fin, Payload as Fin};
         let Some(x) = self.v.get(id).filter(|h| h.inside.spec == self.mirs.money) else { return false };
         let (rail, payee) = match Fin::decode(x.inside.type_, &x.inside.payload) {
             Ok(Fin::Receipt(r)) => (r.rail, r.payee),
@@ -8590,7 +8590,7 @@ impl<'a> AgreementsView<'a> {
     /// has not answered it valid, or where the answer rests on whether two
     /// records whose payment is not stated are one payment (Money rule 12).
     pub fn record_counts(&self, id: &Hash) -> Option<bool> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let x = self.v.get(id)?;
         if x.inside.spec != self.mirs.money {
             return None;
@@ -8608,7 +8608,7 @@ impl<'a> AgreementsView<'a> {
     /// F181): each rotation of the payee's chain after which the payment
     /// that followed the chain as published immediately before it no longer
     /// follows it. For a client showing why a payment needs an anchor.
-    pub fn lock_changes(&self, payee: &Hash, at: &crate::money::PaidAt, amount: &crate::money::Amount, fulfils: &Hash) -> Vec<Hash> {
+    pub fn lock_changes(&self, payee: &Hash, at: &crate::agreements::old_money::PaidAt, amount: &crate::agreements::old_money::Amount, fulfils: &Hash) -> Vec<Hash> {
         let res = self.v.resolve(payee);
         let n = res.links.iter().take_while(|l| !self.refuses(&l.act)).count();
         let follows: Vec<bool> = (0..n).map(|j| self.follows_at(payee, at, amount, fulfils, j)).collect();
@@ -8618,8 +8618,8 @@ impl<'a> AgreementsView<'a> {
     /// Whether a payment follows the payee's chain as published at its link
     /// `j` (Money rule 15: "the chain as published"): rules 12, 14 and 14a
     /// read on the payee's acts as they stood there ([`Self::stood_at`]).
-    fn follows_at(&self, payee: &Hash, at: &crate::money::PaidAt, amount: &crate::money::Amount, fulfils: &Hash, j: usize) -> bool {
-        use crate::money::{self as fin, PaidAt, Payload as Fin};
+    fn follows_at(&self, payee: &Hash, at: &crate::agreements::old_money::PaidAt, amount: &crate::agreements::old_money::Amount, fulfils: &Hash, j: usize) -> bool {
+        use crate::agreements::old_money::{self as fin, PaidAt, Payload as Fin};
         let vault = self.vault_at(payee, j);
         let vault = (!vault.is_empty()).then_some(vault.as_slice());
         let same = |a: &fin::VaultEntry, b: &fin::VaultEntry| a.unit == b.unit && a.rail_module == b.rail_module && a.source == b.source;
@@ -8698,8 +8698,8 @@ impl<'a> AgreementsView<'a> {
     /// judged against the chain the payer could see: a pointer the owner
     /// published after a rotation, of the same version as a thief's, is no
     /// fork of it before that rotation.*
-    fn pointers_at(&self, payee: &Hash, j: usize) -> Vec<(Hash, crate::money::PayeePointer)> {
-        use crate::money::{self as fin, Payload as Fin};
+    fn pointers_at(&self, payee: &Hash, j: usize) -> Vec<(Hash, crate::agreements::old_money::PayeePointer)> {
+        use crate::agreements::old_money::{self as fin, Payload as Fin};
         let res = self.v.resolve(payee);
         let mut out = vec![];
         for h in self.payees_acts(payee) {
@@ -8731,11 +8731,11 @@ impl<'a> AgreementsView<'a> {
     /// payee has several, what any of them holds counts (the latest is
     /// taken). What an act holds is what its citations reach through the
     /// payee's own acts only, never through an act another identity signed
-    /// (F157, [`crate::money::holds_own`]), and never a hash in a
+    /// (F157, [`crate::agreements::old_money::holds_own`]), and never a hash in a
     /// payload. `None` where `fulfils` is none of these, or an obligation
     /// owed to another. *The vault is not here: it applies as the payee's
     /// chain declares it (rule 14a; F160 withdrawn, F164, F169).*
-    pub fn pointer_holding(&self, fulfils: &Hash, payee: &Hash) -> Option<crate::money::Holding> {
+    pub fn pointer_holding(&self, fulfils: &Hash, payee: &Hash) -> Option<crate::agreements::old_money::Holding> {
         self.pointer_holding_at(fulfils, payee, None)
     }
 
@@ -8743,8 +8743,8 @@ impl<'a> AgreementsView<'a> {
     /// chain's link `j` where given ([`Self::stood_at`]): for a payment that
     /// followed the chain as published there, those a later rotation voided
     /// included (rule 15, F178).
-    fn pointer_holding_at(&self, fulfils: &Hash, payee: &Hash, j: Option<usize>) -> Option<crate::money::Holding> {
-        use crate::money::{self as fin, Payload as Fin};
+    fn pointer_holding_at(&self, fulfils: &Hash, payee: &Hash, j: Option<usize>) -> Option<crate::agreements::old_money::Holding> {
+        use crate::agreements::old_money::{self as fin, Payload as Fin};
         let res = self.v.resolve(payee);
         let ok = |a: &Hash| match j {
             None => self.valid(a),
@@ -8844,8 +8844,8 @@ impl<'a> AgreementsView<'a> {
 
     /// The payee pointers the payee's own acts `acts` hold (Money rule 17),
     /// through the payee's own acts only.
-    fn holding_through(&self, acts: &[Hash], payee: &Hash, mut complete: bool) -> crate::money::Holding {
-        use crate::money::{self as fin, Payload as Fin};
+    fn holding_through(&self, acts: &[Hash], payee: &Hash, mut complete: bool) -> crate::agreements::old_money::Holding {
+        use crate::agreements::old_money::{self as fin, Payload as Fin};
         let mut pointers = vec![];
         for a in acts {
             let Some(h) = self.v.get(a) else { continue };
@@ -8891,14 +8891,14 @@ impl<'a> AgreementsView<'a> {
 
     /// The clock the payee's chain declared at its link `k` (Money, "The
     /// clock", F176): the one in force there, `None` where none is.
-    fn clock_at(&self, who: &Hash, k: usize) -> Option<crate::money::Clock> {
+    fn clock_at(&self, who: &Hash, k: usize) -> Option<crate::agreements::old_money::Clock> {
         let res = self.v.resolve(who);
         let mut out = None;
         for (l, st) in res.links.iter().zip(&res.states).take(k.saturating_add(1)) {
             if self.refuses(&l.act) {
                 break;
             }
-            match crate::money::clock_in(&self.mirs.money, &st.declarations) {
+            match crate::agreements::old_money::clock_in(&self.mirs.money, &st.declarations) {
                 Ok(Some(c)) => out = c,
                 _ => {}
             }
@@ -9047,7 +9047,7 @@ impl<'a> AgreementsView<'a> {
         }
         // Only a receipt or claim has a verification answer (Money rule 8):
         // only those count toward Fable's bound.
-        if self.v.get(id).is_some_and(|h| h.inside.spec == self.mirs.money && (h.inside.type_ == crate::money::types::RECEIPT || h.inside.type_ == crate::money::types::CLAIM)) {
+        if self.v.get(id).is_some_and(|h| h.inside.spec == self.mirs.money && (h.inside.type_ == crate::agreements::old_money::types::RECEIPT || h.inside.type_ == crate::agreements::old_money::types::CLAIM)) {
             self.unanswered_read.borrow_mut().insert(*id);
         }
         self.as_if_answered.get()
@@ -9148,7 +9148,7 @@ impl<'a> AgreementsView<'a> {
     }
 
     fn claims_of_payment(&self, rec: (Option<&Hash>, &[u8]), answered: impl Fn(&Hash) -> bool) -> Vec<Hash> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         self.v
             .held_acts()
             .filter(|h| h.inside.spec == self.mirs.money && self.payers_claim(h) && answered(&h.id))
@@ -9159,7 +9159,7 @@ impl<'a> AgreementsView<'a> {
 
     /// The rail Module a held receipt or claim carrying `proof` names.
     fn rail_of_proof(&self, proof: &[u8]) -> Option<Hash> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         self.v.held_acts().filter(|h| h.inside.spec == self.mirs.money).find_map(|h| match Fin::decode(h.inside.type_, &h.inside.payload) {
             Ok(Fin::Receipt(r)) if r.proof == proof => Some(r.rail),
             Ok(Fin::Claim(c)) if c.proof == proof => Some(c.rail),
@@ -9170,7 +9170,7 @@ impl<'a> AgreementsView<'a> {
     /// Whether `h` is a payer's claim that stands: valid under Identity,
     /// signed by its payer.
     fn payers_claim(&self, h: &Held) -> bool {
-        use crate::money::{self as fin, Payload as Fin};
+        use crate::agreements::old_money::{self as fin, Payload as Fin};
         let Ok(p @ Fin::Claim(_)) = Fin::decode(h.inside.type_, &h.inside.payload) else { return false };
         h.inside.spec == self.mirs.money
             && self.money_counts(h)
@@ -9181,7 +9181,7 @@ impl<'a> AgreementsView<'a> {
     /// the signer of a payer's claim of it to the same payee (the smallest
     /// act id among them); none, a payment naming no payer, a gift.
     pub(super) fn payment_payer(&self, id: &Hash) -> Option<Hash> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let h = self.v.get(id)?;
         match Fin::decode(h.inside.type_, &h.inside.payload) {
             Ok(Fin::Claim(_)) => h.act.outside.signer,
@@ -9204,14 +9204,14 @@ impl<'a> AgreementsView<'a> {
 
     /// The receipts held naming a rail proof, each valid under Identity and
     /// signed by its payee.
-    fn receipts_for_proof(&self, proof: &[u8]) -> Vec<(Hash, crate::money::Receipt)> {
+    fn receipts_for_proof(&self, proof: &[u8]) -> Vec<(Hash, crate::agreements::old_money::Receipt)> {
         self.receipts_for((None, proof))
     }
 
     /// The receipts held of the payment `rec` is (a held record, or a bare
     /// proof), each valid under Identity and signed by its payee.
-    fn receipts_for(&self, rec: (Option<&Hash>, &[u8])) -> Vec<(Hash, crate::money::Receipt)> {
-        use crate::money::{self as fin, Payload as Fin};
+    fn receipts_for(&self, rec: (Option<&Hash>, &[u8])) -> Vec<(Hash, crate::agreements::old_money::Receipt)> {
+        use crate::agreements::old_money::{self as fin, Payload as Fin};
         self.v
             .held_acts()
             .filter(|r| r.inside.spec == self.mirs.money)
@@ -9238,7 +9238,7 @@ impl<'a> AgreementsView<'a> {
     /// binding both, the commitment decides: a contrary receipt the rail
     /// refuses, or has not answered for, does not; one the rail also
     /// answered valid for contradicts it, and neither counts.
-    fn claim_overruled(&self, c: &crate::money::Claim) -> bool {
+    fn claim_overruled(&self, c: &crate::agreements::old_money::Claim) -> bool {
         use crate::development::Bound;
         // Element by element (F328, Q4): where the proof binds an element,
         // the commitment decides it, and a contrary receipt the rail also
@@ -9274,8 +9274,8 @@ impl<'a> AgreementsView<'a> {
     /// or purpose, the payer's claim decides, and the receipt stays shown
     /// as a dispute on the receiver ([`Self::disagreements`]); on a rail
     /// binding both, the two contradict each other, and neither counts.
-    fn receipt_overruled(&self, rc: &crate::money::Receipt) -> bool {
-        use crate::money::Payload as Fin;
+    fn receipt_overruled(&self, rc: &crate::agreements::old_money::Receipt) -> bool {
+        use crate::agreements::old_money::Payload as Fin;
         self.v.held_acts().any(|h| {
             h.inside.spec == self.mirs.money
                 && self.rail_valid.contains_key(&h.id)
@@ -9301,7 +9301,7 @@ impl<'a> AgreementsView<'a> {
     }
 
     fn disagreements_shown(&self, receiver: &Hash) -> Vec<Disagreement> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let mut out = vec![];
         for h in self.v.held_acts() {
             if h.inside.spec != self.mirs.money || !self.rail_valid.contains_key(&h.id) || !self.payers_claim(h) {
@@ -9312,7 +9312,7 @@ impl<'a> AgreementsView<'a> {
                 continue;
             }
             let rs = self.receipts_for_proof(&c.proof);
-            let same = |r: &crate::money::Receipt| r.amount == c.amount && r.payee == c.payee && r.fulfils == c.fulfils && r.previous == c.previous;
+            let same = |r: &crate::agreements::old_money::Receipt| r.amount == c.amount && r.payee == c.payee && r.fulfils == c.fulfils && r.previous == c.previous;
             if rs.iter().any(|(_, r)| same(r)) {
                 continue;
             }
@@ -9348,7 +9348,7 @@ impl<'a> AgreementsView<'a> {
     /// whatever its signer's later rotation disowned (F302), its status
     /// under Identity shown as a dispute.
     fn debt_release_as(&self, id: &Hash, placed: bool) -> R<DebtReleaseEval> {
-        use crate::money::{self as fin, Payload as Fin};
+        use crate::agreements::old_money::{self as fin, Payload as Fin};
         let h = self.held(id)?;
         let r = match Fin::decode(h.inside.type_, &h.inside.payload) {
             Ok(Fin::Release(r)) if h.inside.spec == self.mirs.money && h.inside.type_ == fin::types::RELEASE => r,
@@ -9382,7 +9382,7 @@ impl<'a> AgreementsView<'a> {
 
     /// The creditor's release that ended an obligation, if one held counts.
     pub fn debt_released(&self, obligation: &Hash) -> R<Option<Hash>> {
-        use crate::money::{self as fin, Payload as Fin};
+        use crate::agreements::old_money::{self as fin, Payload as Fin};
         for x in self.v.held_acts() {
             if x.inside.spec != self.mirs.money || x.inside.type_ != fin::types::RELEASE {
                 continue;
@@ -9423,7 +9423,7 @@ impl<'a> AgreementsView<'a> {
         if paid >= amount {
             return Ok(false);
         }
-        use crate::money::{self as fin, Payload as Fin};
+        use crate::agreements::old_money::{self as fin, Payload as Fin};
         let mut released = false;
         for x in self.v.held_acts() {
             if x.inside.spec != self.mirs.money || x.inside.type_ != fin::types::RELEASE {
@@ -9463,7 +9463,7 @@ impl<'a> AgreementsView<'a> {
     /// binds a collective a fork closed which it owes as a successor; each
     /// still owed.
     fn open_debts(&self, col: &Col, line: Option<&[Hash]>) -> R<Vec<Hash>> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let mut out = vec![];
         for x in self.v.held_acts() {
             if x.inside.spec != self.mirs.money {
@@ -9991,7 +9991,7 @@ impl<'a> AgreementsView<'a> {
     /// version they share, to show both branches and point to settling the
     /// fork.
     pub fn fork_alarm(&self, payment: &Hash, held: &Hash) -> R<Option<ForkAlarm>> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let x = self.held(payment)?;
         if x.inside.spec != self.mirs.money {
             return Ok(None);
@@ -10120,7 +10120,7 @@ impl<'a> AgreementsView<'a> {
     }
 
     fn owed_back_unjudged(&self, collective: &Hash) -> R<Vec<OwedBack>> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let col = self.col(collective);
         let still_broken = self.broken(collective)?.is_some();
         let mut out = vec![];
@@ -10170,14 +10170,14 @@ impl<'a> AgreementsView<'a> {
     /// collective is a party of, which does not count, the collective's own
     /// signature on it (its drafting, or its signature act) of the stretch.
     fn stretch_sale(&self, col: &Col, h: &Held) -> R<bool> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let fulfils = match Fin::decode(h.inside.type_, &h.inside.payload) {
             Ok(Fin::Receipt(r)) => r.fulfils,
             Ok(Fin::Claim(c)) => c.fulfils,
             _ => return Ok(false),
         };
         let Some((tag, t)) = self.tag_of(&fulfils) else { return Ok(false) };
-        let crate::money::Priced::Publication(first) = t.priced else { return Ok(false) };
+        let crate::agreements::old_money::Priced::Publication(first) = t.priced else { return Ok(false) };
         let pe = self.publication(&self.pub_version_for(&first, &tag.id))?;
         if pe.counts || !pe.parties.contains(&col.id) {
             return Ok(false);
@@ -10221,8 +10221,8 @@ impl<'a> AgreementsView<'a> {
     /// follows, field 7, F215), and the caller states the payment past
     /// their point on the time reference ([`Self::refunds_past_terms`]).
     /// Without refund terms nothing lapses (rule 32: the core sets none).
-    fn refund_ended(&self, names: &[Hash], purchase: Option<&crate::money::Purchase>) -> bool {
-        use crate::money::Payload as Fin;
+    fn refund_ended(&self, names: &[Hash], purchase: Option<&crate::agreements::old_money::Purchase>) -> bool {
+        use crate::agreements::old_money::Payload as Fin;
         if !names.iter().any(|n| self.refunds_past_terms.contains(n)) {
             return false;
         }
@@ -10239,7 +10239,7 @@ impl<'a> AgreementsView<'a> {
             // The publication whose tag the payment follows carries refund
             // terms (its field 8).
             match self.tag_of(&fulfils).map(|(_, t)| t.priced) {
-                Some(crate::money::Priced::Publication(p)) => self.publication(&self.pub_version_for(&p, &h.id)).is_ok_and(|e| e.publication.refund.is_some()),
+                Some(crate::agreements::old_money::Priced::Publication(p)) => self.publication(&self.pub_version_for(&p, &h.id)).is_ok_and(|e| e.publication.refund.is_some()),
                 _ => false,
             }
         });
@@ -10275,7 +10275,7 @@ impl<'a> AgreementsView<'a> {
     /// [`Self::repaid`], counting only the receipts and claims `relied`
     /// keeps (for a closing: those its line relies on).
     fn repaid_if(&self, owed: &[Hash], to: &Hash, unit: &Hash, relied: &dyn Fn(&Held) -> bool) -> u64 {
-        use crate::money::{PaidAt, Payload as Fin};
+        use crate::agreements::old_money::{PaidAt, Payload as Fin};
         let who = *to;
         // The payer's own claims on the payment naming a refund rail.
         let refund_rails: Vec<Hash> = owed
@@ -10296,7 +10296,7 @@ impl<'a> AgreementsView<'a> {
         // to it as to any payment, so the vault is read as the payer's
         // chain stood for it, a lowered limit a lock change (rule 29;
         // [`Self::follows_at`]).
-        let counts = |id: &Hash, at: &PaidAt, amount: &crate::money::Amount, proof: &[u8]| match at {
+        let counts = |id: &Hash, at: &PaidAt, amount: &crate::agreements::old_money::Amount, proof: &[u8]| match at {
             PaidAt::VaultEntry(..) => self.payment_counts_rec(&who, at, amount, (Some(id), proof), &owed[0]),
             PaidAt::Flow(c) if !refund_rails.is_empty() => refund_rails.contains(c) && self.payment_counts_rec(&who, at, amount, (Some(id), proof), &owed[0]),
             PaidAt::Flow(_) => self.payment_counts_rec(&who, at, amount, (Some(id), proof), &owed[0]),
@@ -10337,8 +10337,8 @@ impl<'a> AgreementsView<'a> {
     /// The other receipts and claims of the same rail payment as `id` (one
     /// rail proof, one payment), valid and not shown wrong by their rail,
     /// with the claim each names (F131, IT3).
-    fn same_payment(&self, id: &Hash) -> Vec<(Hash, Option<crate::money::Purchase>)> {
-        use crate::money::Payload as Fin;
+    fn same_payment(&self, id: &Hash) -> Vec<(Hash, Option<crate::agreements::old_money::Purchase>)> {
+        use crate::agreements::old_money::Payload as Fin;
         let of = |h: &Held| match Fin::decode(h.inside.type_, &h.inside.payload) {
             Ok(Fin::Receipt(r)) if h.inside.spec == self.mirs.money => Some(((r.rail, self.record_payment(&h.id, &r.proof)), r.purchase)),
             Ok(Fin::Claim(r)) if h.inside.spec == self.mirs.money => Some(((r.rail, self.record_payment(&h.id, &r.proof)), r.purchase)),
@@ -10368,7 +10368,7 @@ impl<'a> AgreementsView<'a> {
     /// same rail proof), that stand: a push rail's one payment to several
     /// holders (W4, F128).
     fn holder_receipts(&self, id: &Hash, holder: &Hash) -> Vec<&'a Held> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let proof = |h: &Held| match Fin::decode(h.inside.type_, &h.inside.payload) {
             Ok(Fin::Receipt(r)) if h.inside.spec == self.mirs.money => Some((r.rail, self.record_payment(&h.id, &r.proof))),
             Ok(Fin::Claim(r)) if h.inside.spec == self.mirs.money => Some((r.rail, self.record_payment(&h.id, &r.proof))),
@@ -10380,7 +10380,7 @@ impl<'a> AgreementsView<'a> {
             .signed_by(holder)
             .filter(|h| {
                 h.inside.spec == self.mirs.money
-                    && h.inside.type_ == crate::money::types::RECEIPT
+                    && h.inside.type_ == crate::agreements::old_money::types::RECEIPT
                     && self.valid(&h.id)
                     && self.rail_counts(&h.id)
                     && (h.id == *id || mine.as_ref().is_some_and(|m| proof(h).is_some_and(|x| self.same_on_rail(m, &x))))
@@ -10430,14 +10430,14 @@ impl<'a> AgreementsView<'a> {
     /// type 0 (F353), counting where that area's holders and threshold are
     /// met; the error says why none counts. A Money-only client shows a
     /// pointer signed with a member key as unknown.
-    pub fn payee_pointer(&self, who: &Hash) -> R<Result<(Hash, crate::money::PayeePointer), String>> {
+    pub fn payee_pointer(&self, who: &Hash) -> R<Result<(Hash, crate::agreements::old_money::PayeePointer), String>> {
         self.pointer_in_force(who)
     }
 
     /// The latest valid payee pointer of an identity that counts: for a
     /// collective, one its Money lane's consent carries.
-    fn pointer_in_force(&self, who: &Hash) -> R<Result<(Hash, crate::money::PayeePointer), String>> {
-        use crate::money as fin;
+    fn pointer_in_force(&self, who: &Hash) -> R<Result<(Hash, crate::agreements::old_money::PayeePointer), String>> {
+        use crate::agreements::old_money as fin;
         let held = self.pointers_held(who)?;
         let l = fin::latest_pointer(&held);
         if l.contested {
@@ -10451,8 +10451,8 @@ impl<'a> AgreementsView<'a> {
 
     /// Every valid payee pointer of an identity held: for a collective,
     /// those its Money lane's consent carries.
-    fn pointers_held(&self, who: &Hash) -> R<Vec<(Hash, crate::money::PayeePointer)>> {
-        use crate::money::{self as fin, Payload as Fin};
+    fn pointers_held(&self, who: &Hash) -> R<Vec<(Hash, crate::agreements::old_money::PayeePointer)>> {
+        use crate::agreements::old_money::{self as fin, Payload as Fin};
         let mut held = vec![];
         for h in self.payees_acts(who) {
             if h.inside.spec != self.mirs.money || h.inside.type_ != fin::types::PAYEE_POINTER {
@@ -10470,13 +10470,13 @@ impl<'a> AgreementsView<'a> {
 
     /// The vault an identity's chain declares in force (Money rule 14a):
     /// its entries, none where it declares no vault.
-    fn vault_in_force(&self, who: &Hash) -> Vec<crate::money::VaultEntry> {
+    fn vault_in_force(&self, who: &Hash) -> Vec<crate::agreements::old_money::VaultEntry> {
         self.vault_at(who, usize::MAX)
     }
 
     /// The vault an identity's chain declares in force at its link `k`
     /// (Money rules 14a and 15: the chain as published there).
-    fn vault_at(&self, who: &Hash, k: usize) -> Vec<crate::money::VaultEntry> {
+    fn vault_at(&self, who: &Hash, k: usize) -> Vec<crate::agreements::old_money::VaultEntry> {
         let res = self.v.resolve(who);
         let mut out = vec![];
         // F153: not past a link counting only through own attempts.
@@ -10484,7 +10484,7 @@ impl<'a> AgreementsView<'a> {
             if self.refuses(&l.act) {
                 break;
             }
-            match crate::money::vault_in(&self.mirs.money, &st.declarations) {
+            match crate::agreements::old_money::vault_in(&self.mirs.money, &st.declarations) {
                 Ok(Some(Some(e))) => out = e,
                 Ok(Some(None)) => out = vec![],
                 _ => {}
@@ -10593,7 +10593,7 @@ impl<'a> AgreementsView<'a> {
     /// claim shows (rule 21), summed wide. `None` where the receipt is not
     /// held.
     fn split_sums(&self, s: &Split) -> Option<bool> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let total: u128 = s.payouts.iter().map(|p| p.amount as u128).sum();
         self.v.get(&s.receipt).and_then(|r| match Fin::decode(r.inside.type_, &r.inside.payload) {
             Ok(Fin::Receipt(x)) => Some(x.amount.value as u128 == total),
@@ -10606,7 +10606,7 @@ impl<'a> AgreementsView<'a> {
     /// under: the version a tag the payment follows was read under, or, for
     /// a payment following no tag, the version the receipt's history holds.
     fn split_pub_version(&self, s: &Split) -> Hash {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let fulfils = self.v.get(&s.receipt).and_then(|r| match Fin::decode(r.inside.type_, &r.inside.payload) {
             Ok(Fin::Receipt(x)) => Some(x.fulfils),
             Ok(Fin::Claim(x)) => Some(x.fulfils),
@@ -10622,7 +10622,7 @@ impl<'a> AgreementsView<'a> {
     /// line (rule 12): read by reference from the receipt's field 9 where it
     /// names one, the version in force otherwise.
     fn split_owners_version(&self, s: &Split, owners: &Hash) -> R<Hash> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let named = self.v.get(&s.receipt).and_then(|r| match Fin::decode(r.inside.type_, &r.inside.payload) {
             Ok(Fin::Receipt(x)) => x.purchase,
             Ok(Fin::Claim(x)) => x.purchase,
@@ -10638,7 +10638,7 @@ impl<'a> AgreementsView<'a> {
     }
 
     fn split_unjudged(&self, id: &Hash) -> R<SplitEval> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let h = self.held(id)?;
         if !self.is_agreements(h, types::SPLIT) {
             return Err(AgreementsError::Check("not a split"));
@@ -10671,7 +10671,7 @@ impl<'a> AgreementsView<'a> {
             breaks: vec![],
             count_unknown: vec![],
             numbering: None,
-            cites: crate::money::Citations::of(&h.inside).acts(),
+            cites: crate::agreements::old_money::Citations::of(&h.inside).acts(),
             unequal_roles: vec![],
             fees_skipped: vec![],
             metric_problems: vec![],
@@ -10887,7 +10887,7 @@ impl<'a> AgreementsView<'a> {
                     }
                     let Ok(Fin::Receipt(x)) = Fin::decode(r.inside.type_, &r.inside.payload) else { continue };
                     let names = x.fulfils == *id || r.inside.objects.iter().flatten().any(|o| o.chain == *id || o.predecessor == *id);
-                    if names && x.payee == c && self.rail_valid.get(&r.id).is_some_and(|at| !matches!(at, crate::money::PaidAt::VaultEntry(v, _) if *v == c)) {
+                    if names && x.payee == c && self.rail_valid.get(&r.id).is_some_and(|at| !matches!(at, crate::agreements::old_money::PaidAt::VaultEntry(v, _) if *v == c)) {
                         e.own_not_to_vault.push(r.id);
                     }
                 }
@@ -10952,7 +10952,7 @@ impl<'a> AgreementsView<'a> {
         let Some(ids) = ids else { return Ok(()) };
         let pot64 = u64::try_from(pot).unwrap_or(u64::MAX);
         let rounded = round_stake(pot64, &ids);
-        let by_receipt = self.v.get(&s.receipt).is_some_and(|r| r.inside.spec == self.mirs.money && r.inside.type_ == crate::money::types::RECEIPT);
+        let by_receipt = self.v.get(&s.receipt).is_some_and(|r| r.inside.spec == self.mirs.money && r.inside.type_ == crate::agreements::old_money::types::RECEIPT);
         let before = match (depth, h.act.outside.signer) {
             (0, Some(service)) => self.tally_check(h, s, &service, owners, &ids, pot64, &paid_on, &mut e.breaks, &mut e.count_unknown)?,
             _ => None,
@@ -11036,7 +11036,7 @@ impl<'a> AgreementsView<'a> {
     /// previous split its envelope cites.
     fn prior(&self, h: &Held, service: &Hash, owners: &Hash) -> R<Prior> {
         let mut found = vec![];
-        for c in crate::money::Citations::of(&h.inside).acts() {
+        for c in crate::agreements::old_money::Citations::of(&h.inside).acts() {
             let Some(x) = self.v.get(&c) else { return Ok(Prior::Unknown) };
             if self.tally_member(x, service, owners)?.is_some() && !found.contains(&c) {
                 found.push(c);
@@ -11085,7 +11085,7 @@ impl<'a> AgreementsView<'a> {
                     }
                 }
                 Prior::After(p) => {
-                    if crate::money::Citations::of(&y.inside).acts().contains(p) {
+                    if crate::agreements::old_money::Citations::of(&y.inside).acts().contains(p) {
                         same_previous.push(y.id);
                     }
                 }
@@ -11161,7 +11161,7 @@ impl<'a> AgreementsView<'a> {
     /// paying a collective whose split agreement names `service`; that
     /// split agreement's first version. `None` otherwise.
     fn layer_share(&self, y: &Held, service: &Hash) -> Option<Hash> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         if y.inside.spec != self.mirs.money {
             return None;
         }
@@ -11207,7 +11207,7 @@ impl<'a> AgreementsView<'a> {
     }
 
     fn service_account_unjudged(&self, service: &Hash) -> R<ServiceAccount> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let splits = self.splits_of(service);
         let split_names = |payment: &Hash| splits.iter().any(|(_, s)| &s.receipt == payment && self.split_sums(s) != Some(false));
         let served = self.served_by(service);
@@ -11216,7 +11216,7 @@ impl<'a> AgreementsView<'a> {
         // collective's share another split paid it (its split agreement).
         let under = |fulfils: &Hash| -> Option<Hash> {
             if let Some((_, t)) = self.tag_of(fulfils) {
-                if let crate::money::Priced::Publication(p) = t.priced {
+                if let crate::agreements::old_money::Priced::Publication(p) = t.priced {
                     return served.contains(&p).then_some(p);
                 }
                 return None;
@@ -11342,7 +11342,7 @@ impl<'a> AgreementsView<'a> {
     }
 
     fn cut_walk(&self, payment: &Hash, me: &Hash, depth: usize, seen: &mut BTreeSet<Hash>, out: &mut CutCheck) -> R<()> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         if depth >= NESTING_BOUND || !seen.insert(*payment) {
             return Ok(());
         }
@@ -11379,8 +11379,8 @@ impl<'a> AgreementsView<'a> {
         };
         let first = match self.tag_of(&fulfils) {
             Some((_, t)) => match t.priced {
-                crate::money::Priced::Publication(f) => Some(f),
-                crate::money::Priced::Bake(_) => None,
+                crate::agreements::old_money::Priced::Publication(f) => Some(f),
+                crate::agreements::old_money::Priced::Bake(_) => None,
             },
             None => self.pub_act(&fulfils).map(|(_, a)| a.follows.map(|(f, _)| f).unwrap_or(fulfils)),
         };
@@ -11446,14 +11446,14 @@ impl<'a> AgreementsView<'a> {
     /// Whether the rail's answer places a payment at `me`'s flow address or
     /// vault (F250's "my flow address (or vault if needed)"): a payee
     /// pointer of `me`'s own on the chain of its pointers that counts (Money
-    /// rule 12, [`crate::money::pointer_counts`]), the amount within what
+    /// rule 12, [`crate::agreements::old_money::pointer_counts`]), the amount within what
     /// the vault in force leaves to the flow (rule 14a); or an entry of a
     /// vault `me`'s chain declared that its vault in force still carries.
     /// *Reading, the build's:* which version a debt counts toward (rule 14)
     /// is the payer's question, not the participant's: any version of its
     /// chain that counts is its flow address.
-    fn at_mine(&self, me: &Hash, at: &crate::money::PaidAt, amount: &crate::money::Amount) -> bool {
-        use crate::money::{self as fin, PaidAt};
+    fn at_mine(&self, me: &Hash, at: &crate::agreements::old_money::PaidAt, amount: &crate::agreements::old_money::Amount) -> bool {
+        use crate::agreements::old_money::{self as fin, PaidAt};
         let vault = self.vault_in_force(me);
         match at {
             PaidAt::Flow(p) => {
@@ -11471,7 +11471,7 @@ impl<'a> AgreementsView<'a> {
 
     /// The rail proof a receipt or claim carries, empty otherwise.
     fn proof_of(&self, id: &Hash) -> Vec<u8> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         match self.v.get(id).map(|h| Fin::decode(h.inside.type_, &h.inside.payload)) {
             Some(Ok(Fin::Receipt(r))) => r.proof,
             Some(Ok(Fin::Claim(c))) => c.proof,
@@ -11482,8 +11482,8 @@ impl<'a> AgreementsView<'a> {
     /// `me`'s own receipts that `names` picks, up to `due`: each valid,
     /// signed with its own key, counting by its consent, with the rail's
     /// answer placing the payment where its pointer or vault leads.
-    fn cut_arrived(&self, me: &Hash, due: u64, names: impl Fn(&Held, &crate::money::Receipt) -> bool, out: &mut CutCheck) {
-        use crate::money::Payload as Fin;
+    fn cut_arrived(&self, me: &Hash, due: u64, names: impl Fn(&Held, &crate::agreements::old_money::Receipt) -> bool, out: &mut CutCheck) {
+        use crate::agreements::old_money::Payload as Fin;
         let mut got: u64 = 0;
         for r in self.payees_acts(me) {
             if r.inside.spec != self.mirs.money || self.key_grant(r).is_some() || !self.valid(&r.id) || out.receipts.contains(&r.id) || out.elsewhere.contains(&r.id) {

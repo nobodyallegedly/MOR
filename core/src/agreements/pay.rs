@@ -27,7 +27,7 @@ use super::open_formats::{Fee, Metric, ShareRule, SplitPlan, Unfilled};
 use super::publication::Publication;
 use crate::cbor::Value;
 use crate::hash::Hash;
-use crate::money::Amount;
+use crate::agreements::old_money::Amount;
 
 /// Why a version pays a stake less (F274's list, and F270's fees).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]

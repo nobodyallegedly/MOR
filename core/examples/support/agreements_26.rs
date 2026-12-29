@@ -44,7 +44,7 @@ use mor_core::agreements_new as an;
 use mor_core::cbor::{self, Value};
 use mor_core::development::Spec;
 use mor_core::hash::{sha256, tagged_hash_parts, Hash};
-use mor_core::money;
+use mor_core::agreements::old_money as money;
 use mor_core::sig::SchnorrKey;
 use serde_json::{json, Value as J};
 use std::cell::RefCell;

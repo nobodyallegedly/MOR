@@ -290,7 +290,7 @@ impl<'a> AgreementsView<'a> {
     /// The payments for a transfer (F224): Money receipts and claims
     /// fulfilling it, and those its field 4 names.
     fn transfer_payments(&self, id: &Hash, t: &StakeTransfer) -> Vec<Hash> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let mut out: Vec<Hash> = vec![];
         for h in self.v.held_acts() {
             if h.inside.spec != self.mirs.money {
@@ -494,7 +494,7 @@ impl<'a> AgreementsView<'a> {
     /// split, and the part of it owed to the buyer (the share sold, of the
     /// seller's holding in the version the transfer names).
     pub(super) fn wrong_payout_receipt(&self, r: &Held) -> Option<(Hash, Hash, Hash, usize, u64)> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         if r.inside.spec != self.mirs.money || self.key_grant(r).is_some() || !self.valid(&r.id) {
             return None;
         }

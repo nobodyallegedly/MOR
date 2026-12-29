@@ -283,11 +283,11 @@ impl<'a> AgreementsView<'a> {
             }
             // Paid: each payment of a tag under the publication that is a
             // purchase.
-            let tagged = |f: &Hash| self.tag_of(f).is_some_and(|(_, t)| t.priced == crate::money::Priced::Publication(oe.first));
+            let tagged = |f: &Hash| self.tag_of(f).is_some_and(|(_, t)| t.priced == crate::agreements::old_money::Priced::Publication(oe.first));
             for x in self.v.held_acts().filter(|x| x.inside.spec == self.mirs.money) {
-                let (fulfils, proof) = match crate::money::Payload::decode(x.inside.type_, &x.inside.payload) {
-                    Ok(crate::money::Payload::Receipt(r)) => (r.fulfils, r.proof),
-                    Ok(crate::money::Payload::Claim(c)) => (c.fulfils, c.proof),
+                let (fulfils, proof) = match crate::agreements::old_money::Payload::decode(x.inside.type_, &x.inside.payload) {
+                    Ok(crate::agreements::old_money::Payload::Receipt(r)) => (r.fulfils, r.proof),
+                    Ok(crate::agreements::old_money::Payload::Claim(c)) => (c.fulfils, c.proof),
                     _ => continue,
                 };
                 if !tagged(&fulfils) {
@@ -372,7 +372,7 @@ impl<'a> AgreementsView<'a> {
     /// (rule 13: a publication with no price tag is signed onto for free).
     fn priced(&self, first: &Hash) -> bool {
         self.v.held_acts().any(|h| {
-            self.tag_of(&h.id).is_some_and(|(_, t)| t.priced == crate::money::Priced::Publication(*first) && !t.withdrawn())
+            self.tag_of(&h.id).is_some_and(|(_, t)| t.priced == crate::agreements::old_money::Priced::Publication(*first) && !t.withdrawn())
                 && matches!(self.tag_under(&h.id), Ok(TagUnder::Counts { withdrawn: false, .. }))
         })
     }
@@ -386,7 +386,7 @@ impl<'a> AgreementsView<'a> {
     /// other than the offer's own side, the buyer being its signer (rule
     /// 13's sign-on). `None` for anything else.
     fn purchase_buyer(&self, act: &Hash) -> R<Option<Hash>> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let Some(h) = self.v.get(act) else { return Ok(None) };
         let Some(signer) = h.act.outside.signer else { return Ok(None) };
         if !self.valid(act) {
@@ -463,7 +463,7 @@ impl<'a> AgreementsView<'a> {
     /// claim. `None` where no such claim is held, or the payer committed
     /// only a bare key.
     fn committed_buyer(&self, record: &Hash, proof: &[u8]) -> Option<(Hash, Hash)> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         let mut claims = self.claims_of_payment((Some(record), proof), |id| self.rail_counts(id));
         // A claim with the rail's answer, valid, names the sale first, so
         // that a claim whose answer is not held moves only the sale's state.
@@ -520,7 +520,7 @@ impl<'a> AgreementsView<'a> {
     /// buyer's own claims of it is named); for a free sale, the buyer's
     /// signature act on the offer.
     fn sale_acts(&self, buyer: &Hash, sale: &Hash, proof: Option<(&Hash, &[u8])>) -> Vec<Hash> {
-        use crate::money::Payload as Fin;
+        use crate::agreements::old_money::Payload as Fin;
         match proof {
             Some((record, proof)) => self
                 .claims_of_payment((Some(record), proof), |id| self.rail_counts(id))

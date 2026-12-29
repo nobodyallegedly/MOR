@@ -19,7 +19,7 @@ use mor_core::agreements::{self, AgreementsView, Mirs, SaleState};
 use mor_core::cbor::Value;
 use mor_core::envelopes::vow::Vow;
 use mor_core::hash::{sha256, Hash};
-use mor_core::money::{Amount, Claim, PaidAt, Payload as Fin, Purchase, Receipt};
+use mor_core::agreements::old_money::{Amount, Claim, PaidAt, Payload as Fin, Purchase, Receipt};
 
 fn mirs() -> Mirs {
     let t = |s: &str| sha256(format!("{s}, test value until the freeze").as_bytes());
@@ -77,7 +77,7 @@ fn vow(w: &mut World, p: &mut Person, words: &str) -> Hash {
 fn lone_offer(w: &mut World, p: &mut Person, name: Hash, words: &str) -> Hash {
     let pubn = common::lone_publication(w, p, &mirs(), vec![agreements::Sold::Vow(name)], Some(words));
     let id = p.id;
-    common::price_tag(w, p, mirs().money, mor_core::money::Priced::Publication(pubn), 300, spec("a unit"), id)
+    common::price_tag(w, p, mirs().money, mor_core::agreements::old_money::Priced::Publication(pubn), 300, spec("a unit"), id)
 }
 
 /// The publication a tag prices.

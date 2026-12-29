@@ -29,7 +29,7 @@
 //! runs back hop by hop (rule 28, [`AgreementsView::refund_along`]).
 
 use super::*;
-use crate::money::{Amount, Claim, Forward, Payload as Fin, Receipt};
+use crate::agreements::old_money::{Amount, Claim, Forward, Payload as Fin, Receipt};
 
 /// One hop's record, as a route reads it: a receipt signed by the hop's
 /// receiver, or the paying hop's claim.

@@ -13,7 +13,7 @@ use mor_core::agreements;
 use mor_core::cbor::Value;
 use mor_core::chain::Status;
 use mor_core::hash::{sha256, Hash};
-use mor_core::money::Amount;
+use mor_core::agreements::old_money::Amount;
 
 fn h(s: &str) -> Hash {
     sha256(s.as_bytes())

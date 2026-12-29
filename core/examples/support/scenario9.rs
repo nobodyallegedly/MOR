@@ -6,7 +6,7 @@
 
 use super::*;
 use mor_core::agreements::{Area, Partner, Payout, Publication, Split, StakeTransfer};
-use mor_core::money::Purchase;
+use mor_core::agreements::old_money::Purchase;
 
 const UNIT: &str = "a test unit (regtest satoshi)";
 

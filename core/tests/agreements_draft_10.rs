@@ -12,7 +12,7 @@ use common::{own_home, Person, World};
 use mor_core::act::Object;
 use mor_core::cbor::Value;
 use mor_core::chain::Status;
-use mor_core::money::{self as fin, Amount, Rail, Receipt, VaultEntry};
+use mor_core::agreements::old_money::{self as fin, Amount, Rail, Receipt, VaultEntry};
 use mor_core::hash::{sha256, Hash};
 use mor_core::agreements::{types, AgreementsView, Mirs, NegotiationMessage, Role};
 

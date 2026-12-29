@@ -229,20 +229,20 @@ impl<'a> AgreementsView<'a> {
         }
         // Through the act it answers.
         if x.inside.spec == self.mirs.money {
-            match crate::money::Payload::decode(x.inside.type_, &x.inside.payload) {
-                Ok(crate::money::Payload::Receipt(r)) => {
+            match crate::agreements::old_money::Payload::decode(x.inside.type_, &x.inside.payload) {
+                Ok(crate::agreements::old_money::Payload::Receipt(r)) => {
                     if let Some(p) = &r.purchase {
                         follow(&p.agreement, out);
                     }
                     follow(&r.fulfils, out);
                 }
-                Ok(crate::money::Payload::Claim(c)) => {
+                Ok(crate::agreements::old_money::Payload::Claim(c)) => {
                     if let Some(p) = &c.purchase {
                         follow(&p.agreement, out);
                     }
                     follow(&c.fulfils, out);
                 }
-                Ok(crate::money::Payload::Obligation(o)) => {
+                Ok(crate::agreements::old_money::Payload::Obligation(o)) => {
                     if let Some(a) = &o.agreement {
                         follow(a, out);
                     }
@@ -258,7 +258,7 @@ impl<'a> AgreementsView<'a> {
             }
         } else if let Some((_, t)) = self.tag_of(act) {
             // A price tag belongs through its publication.
-            if let crate::money::Priced::Publication(p) = t.priced {
+            if let crate::agreements::old_money::Priced::Publication(p) = t.priced {
                 follow(&p, out);
             }
         }

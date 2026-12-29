@@ -25,7 +25,7 @@ mod common;
 use common::{own_home, Person, World};
 use mor_core::act::{Object, Ref};
 use mor_core::chain::Status;
-use mor_core::money::{self as fin, Amount, Claim, Obligation, PaidAt, PayeePointer, Payload, Rail, Receipt};
+use mor_core::agreements::old_money::{self as fin, Amount, Claim, Obligation, PaidAt, PayeePointer, Payload, Rail, Receipt};
 use mor_core::hash::{sha256, Hash};
 use mor_core::agreements::{self, Disagreement, AgreementsView, Mirs};
 use std::collections::{BTreeMap, BTreeSet};

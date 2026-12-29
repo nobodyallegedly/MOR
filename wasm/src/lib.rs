@@ -27,7 +27,7 @@ use mor_core::hash::Hash;
 use mor_core::identity::{
     self, Genesis, Home, HomeRule, KeptTip, Payload, Rotation, ChainKeyCommit, SigningKey,
 };
-use mor_core::money;
+use mor_core::agreements::old_money as money;
 use mor_core::agreements;
 use mor_core::mmr;
 use mor_core::sig::{self, SchnorrKey, SlhKey};

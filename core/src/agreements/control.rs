@@ -138,7 +138,7 @@ pub struct OfferRead {
     pub period: Value,
     /// The price of the whole issuance, each holder taking up paying its
     /// proportion; absent, none.
-    pub price: Option<crate::money::Amount>,
+    pub price: Option<crate::agreements::old_money::Amount>,
 }
 
 /// A proxy as the core reads it, from the model's reading of its payload.
