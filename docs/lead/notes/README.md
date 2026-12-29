@@ -4,6 +4,7 @@
 
 ## Live
 
+- `2026-12-30-money-findings-for-the-morning.md`: the codemeister's twenty Money findings (pull request 797, merged as 803), each with the text's words before the question, the options and the lead's lean, in the order they are brought to him; the encoding enters the text after them.
 - `2026-12-29-dubsar-reads-of-the-rewrite.md`: the Dubs' findings on the rewrite, relayed by the Dubsar lead, each checked against the ground with the lead's reading and a proposed wording; gathered for the conversation after the reads.
 - `2026-12-28-after-the-passes.md`: the queue after S1 to S5 and the compare, consolidated: for his word in order, the lead's own, settled.
 - `2026-12-28-after-s3.md`: what pass S3 left, routed to S4 and S5.
