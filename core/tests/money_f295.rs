@@ -13,7 +13,7 @@ use common::{identity_spec, money_spec, own_home, World};
 use mor_core::cbor::Value;
 use mor_core::chain::Status;
 use mor_core::hash::sha256;
-use mor_core::money::{types, Amount, Obligation, PayeePointer, Payload, Rail};
+use mor_core::agreements::old_money::{types, Amount, Obligation, PayeePointer, Payload, Rail};
 
 fn rail() -> Rail {
     Rail {

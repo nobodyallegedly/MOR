@@ -40,7 +40,7 @@ use crate::identity::{
 use crate::lock::ContentKey;
 use crate::merkle;
 use crate::mmr;
-use crate::money;
+use crate::agreements::old_money as money;
 use crate::sig::{self, Verdict};
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};

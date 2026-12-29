@@ -345,7 +345,9 @@ def inside_shape_ok(i):
     if not isinstance(i, out_map):
         return False
     ks = i.keys()
-    if not all(isinstance(k, int) and not isinstance(k, bool) and 0 <= k <= 10 for k in ks):
+    if not all(isinstance(k, int) and not isinstance(k, bool) and 0 <= k <= 11 for k in ks):
+        return False
+    if 11 in ks and not is_hash(i.get(11)):  # `for`, the agreement an act is made for
         return False
     if not (is_hash(i.get(0)) and isinstance(i.get(1), int) and isinstance(i.get(4), out_map)):
         return False
@@ -875,6 +877,12 @@ def main():
     # The grammar verifier's answers (agreements-new/grammar.json), judged again from draft 24.
     import agreements_new_grammar_check
     k = agreements_new_grammar_check.main()
+    n += k
+    judged += k
+
+    # Money's formats (money.json), judged again from docs/mir/next/money-encoding.md.
+    import money_check
+    k = money_check.main()
     n += k
     judged += k
 

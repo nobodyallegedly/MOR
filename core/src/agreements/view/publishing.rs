@@ -6,7 +6,7 @@
 use super::*;
 use crate::agreements::open_formats::Sold;
 use crate::agreements::publication::{Publication, PublicationAct};
-use crate::money::{self as fin, Payload as Fin, Priced};
+use crate::agreements::old_money::{self as fin, Payload as Fin, Priced};
 use crate::cbor::Value;
 
 /// What a client pays against ([`AgreementsView::publication_tip`]): the
@@ -742,7 +742,7 @@ impl<'a> AgreementsView<'a> {
             if t.previous.is_none() {
                 h.id
             } else {
-                t.follows(&crate::money::Citations::of(&h.inside)).map(|(f, _)| f).unwrap_or(h.id)
+                t.follows(&crate::agreements::old_money::Citations::of(&h.inside)).map(|(f, _)| f).unwrap_or(h.id)
             }
         };
         let first = first_of(tag_h, tag);
@@ -918,7 +918,7 @@ impl<'a> AgreementsView<'a> {
                         let mut acts = vec![*id];
                         acts.extend(self.same_payment(id).into_iter().map(|(h, _)| h));
                         acts.iter().filter_map(|a| self.v.get(a)).any(|r| {
-                            r.inside.type_ == crate::money::types::RECEIPT && self.author(r).as_ref() == Some(c) && self.consent(&r.id).is_ok_and(|k| k.counts())
+                            r.inside.type_ == crate::agreements::old_money::types::RECEIPT && self.author(r).as_ref() == Some(c) && self.consent(&r.id).is_ok_and(|k| k.counts())
                         })
                     });
                     if !anew {

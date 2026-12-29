@@ -619,6 +619,7 @@ fn main() {
     write(&dir, "textual-forms.json", &textual_forms());
     write(&dir, "signatures.json", &signatures());
     write(&dir, "verdicts.json", &verdict_vectors());
+    write(&dir, "money.json", &verdicts::money_formats::money_formats());
     agreements_new::write(&dir);
     agreements_new_grammar::write(&dir);
 }

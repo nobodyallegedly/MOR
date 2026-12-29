@@ -10,7 +10,7 @@ use mor_core::act::Object;
 use mor_core::cbor::Value;
 use mor_core::chain::{Status, TagCount};
 use mor_core::hash::{sha256, Hash};
-use mor_core::money::{self, Amount, Payload, PriceTag, Priced};
+use mor_core::agreements::old_money::{self as money, Amount, Payload, PriceTag, Priced};
 
 fn sat(n: u64) -> Amount {
     Amount { unit: sha256(b"mor test data: the sat unit"), value: n }

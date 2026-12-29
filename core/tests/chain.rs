@@ -529,11 +529,11 @@ fn only_identity_money_and_agreements_acts_acknowledge_f110() {
     // A buyer's claim acknowledging the publication it paid for.
     // A claim in Money's format: one outside it is invalid (F295), and an
     // invalid act acknowledges nothing (F297).
-    let claim_payload = mor_core::money::Payload::Claim(mor_core::money::Claim {
+    let claim_payload = mor_core::agreements::old_money::Payload::Claim(mor_core::agreements::old_money::Claim {
         rail: sha256(b"a rail"),
         proof: b"a payment".to_vec(),
         payee: j.id,
-        amount: mor_core::money::Amount { unit: sha256(b"a unit"), value: 1000 },
+        amount: mor_core::agreements::old_money::Amount { unit: sha256(b"a unit"), value: 1000 },
         fulfils: sold,
         disagrees: None,
         referral: None,

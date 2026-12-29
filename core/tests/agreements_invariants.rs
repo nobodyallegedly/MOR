@@ -30,7 +30,7 @@ use common::{own_home, publication, Person, World};
 use mor_core::act::{Act, Object};
 use mor_core::cbor::Value;
 use mor_core::chain::{Status, Verifier};
-use mor_core::money::{self as fin, Amount, Payload as Fin, Purchase, Receipt};
+use mor_core::agreements::old_money::{self as fin, Amount, Payload as Fin, Purchase, Receipt};
 use mor_core::hash::{sha256, Hash};
 use mor_core::agreements::{
     self, outcomes, Abandonment, Area, Authority, Backing, Field4, Grant, Holding, KeyGrammar, Kind,
@@ -737,7 +737,7 @@ impl ColWorld {
     fn view(&self) -> AgreementsView<'_> {
         let mut lv = common::stand_in_payments(AgreementsView::new(&self.w.v, mirs()).with_control(mor_control::held()));
         for (x, payee) in &self.paid {
-            lv.rail_valid.insert(*x, mor_core::money::PaidAt::VaultEntry(*payee, 0));
+            lv.rail_valid.insert(*x, mor_core::agreements::old_money::PaidAt::VaultEntry(*payee, 0));
         }
         lv
     }
@@ -879,11 +879,11 @@ impl ColWorld {
     /// by a price tag (rules 11, 12); and its payee pointer.
     fn setup_sales(&mut self) {
         let mut svc = self.w.genesis("the split service", vec![own_home()], None, None);
-        let ptr = mor_core::money::Payload::PayeePointer(mor_core::money::PayeePointer {
+        let ptr = mor_core::agreements::old_money::Payload::PayeePointer(mor_core::agreements::old_money::PayeePointer {
             payee: self.col,
             version: 1,
             previous: None,
-            rails: vec![mor_core::money::Rail { module: rail(), address: b"an address".to_vec() }],
+            rails: vec![mor_core::agreements::old_money::Rail { module: rail(), address: b"an address".to_vec() }],
         });
         let x = self.act_on(Who2::Dev(0), mirs().money, 0, ptr.to_map(), vec![], &[], true, Seal::Public, None, &[]);
         self.lane_sign(&x);
@@ -2732,8 +2732,8 @@ impl DealWorld {
                     || v.held_acts().any(|x| {
                         x.inside.spec == mirs().money
                             && v.status(&x.id) == Status::Valid
-                            && match mor_core::money::Payload::decode(x.inside.type_, &x.inside.payload) {
-                                Ok(mor_core::money::Payload::Receipt(r)) => x.act.outside.signer == Some(r.payee) && r.purchase.is_some_and(|p| &p.agreement == k || &p.line == k),
+                            && match mor_core::agreements::old_money::Payload::decode(x.inside.type_, &x.inside.payload) {
+                                Ok(mor_core::agreements::old_money::Payload::Receipt(r)) => x.act.outside.signer == Some(r.payee) && r.purchase.is_some_and(|p| &p.agreement == k || &p.line == k),
                                 _ => false,
                             }
                     })

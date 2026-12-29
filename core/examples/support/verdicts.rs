@@ -22,7 +22,7 @@ use mor_core::development::{kinds, Judged, Spec};
 use mor_core::envelopes::anchoring::{Anchor, Reference};
 use mor_core::hash::{sha256, Hash};
 use mor_core::identity::{Audit, Home, KeptTip, Successor};
-use mor_core::money::{self, Amount, Claim, Payload as Fin, Receipt};
+use mor_core::agreements::old_money::{self as money, Amount, Claim, Payload as Fin, Receipt};
 use serde_json::{json, Value as J};
 use std::collections::BTreeMap;
 
@@ -50,6 +50,11 @@ mod s7j_identity;
 mod s7k;
 mod s7l;
 mod s7r;
+
+/// Money's formats, in a file of their own (`money.json`): the Money cases
+/// below are an older draft's.
+#[path = "money_formats.rs"]
+pub mod money_formats;
 
 pub fn mirs() -> Mirs {
     let t = |s: &str| sha256(format!("{s}, test value until the freeze").as_bytes());
@@ -1430,7 +1435,7 @@ fn reseal(w: &mut World, p: &Person, inside: &mor_core::act::Inside) -> mor_core
 pub fn money(out: &mut Out) {
     // Rule 18: the price tag (type 5), on a bare bake and under a publication.
     {
-        use mor_core::money::{PriceTag, Priced};
+        use mor_core::agreements::old_money::{PriceTag, Priced};
         let mut w = World::new();
         let mut up = w.genesis("an uploader", vec![own_home()], None, None);
         let mut fan = w.genesis("a fan who re-tags", vec![own_home()], None, None);

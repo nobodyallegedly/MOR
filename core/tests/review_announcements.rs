@@ -44,7 +44,7 @@ use mor_core::envelopes::vow::Vow;
 use mor_core::hash::{sha256, Hash};
 use mor_core::identity::KeptTip;
 use mor_core::mmr::Mmr;
-use mor_core::money::{Amount, Claim, PaidAt, Payload as Fin, Purchase, Receipt};
+use mor_core::agreements::old_money::{Amount, Claim, PaidAt, Payload as Fin, Purchase, Receipt};
 
 fn mirs() -> Mirs {
     let t = |s: &str| sha256(format!("{s}, test value until the freeze").as_bytes());
@@ -128,7 +128,7 @@ fn claim_alone(w: &mut World, p: &mut Person, work: Hash) -> Hash {
 fn lone_offer(w: &mut World, p: &mut Person, name: Hash, words: &str) -> Hash {
     let pubn = common::lone_publication(w, p, &mirs(), vec![agreements::Sold::Vow(name)], Some(words));
     let id = p.id;
-    common::price_tag(w, p, mirs().money, mor_core::money::Priced::Publication(pubn), 300, spec("a unit"), id)
+    common::price_tag(w, p, mirs().money, mor_core::agreements::old_money::Priced::Publication(pubn), 300, spec("a unit"), id)
 }
 
 /// The publication a tag prices.
@@ -382,7 +382,7 @@ fn an_offer_naming_a_vow_under_a_second_agreement_is_shown_outside_the_first() {
     assert!(e.counts && e.unsigned.is_empty(), "valid, and it counts under the sponsor's ownership agreement: {:?}", e.problems);
     assert_eq!(e.outside_claims, vec![with_club], "shown outside the club's ownership agreement, which claims the vow (rule 14)");
     let did = dario.id;
-    let offer = common::price_tag(&mut w, &mut dario, mirs().money, mor_core::money::Priced::Publication(pubn), 300, spec("a unit"), did);
+    let offer = common::price_tag(&mut w, &mut dario, mirs().money, mor_core::agreements::old_money::Priced::Publication(pubn), 300, spec("a unit"), did);
     // A lone seller's publication of the vow is outside both.
     let alone = common::lone_publication(&mut w, &mut dario, &mirs(), vec![agreements::Sold::Vow(stream)], Some("The cup final, sold alone."));
     assert_eq!(view(&w).publication(&alone).unwrap().outside_claims, both, "under no claiming ownership agreement: outside both");

@@ -189,8 +189,8 @@ impl<'a> AgreementsView<'a> {
     /// payee's rules let it count; a claim beside a receipt of the same
     /// payment counts only above it (Money rule 10).
     pub(super) fn paid_to_for(&self, payee: &Hash, fulfils: &Hash, unit: &Hash) -> u64 {
-        use crate::money::Payload as Fin;
-        let counts = |id: &Hash, amount: &crate::money::Amount, proof: &[u8]| {
+        use crate::agreements::old_money::Payload as Fin;
+        let counts = |id: &Hash, amount: &crate::agreements::old_money::Amount, proof: &[u8]| {
             &amount.unit == unit && self.rail_valid.get(id).is_some_and(|at| self.payment_counts_rec(payee, at, amount, (Some(id), proof), fulfils))
         };
         let mut receipts: Vec<((Hash, Payment), u64)> = vec![];

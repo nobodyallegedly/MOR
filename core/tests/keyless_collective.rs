@@ -90,11 +90,11 @@ fn band() -> Band {
 }
 
 fn pointer(payee: Hash) -> Vec<(Value, Value)> {
-    mor_core::money::Payload::PayeePointer(mor_core::money::PayeePointer {
+    mor_core::agreements::old_money::Payload::PayeePointer(mor_core::agreements::old_money::PayeePointer {
         payee,
         version: 1,
         previous: None,
-        rails: vec![mor_core::money::Rail { module: spec("a rail Module"), address: b"the band's address".to_vec() }],
+        rails: vec![mor_core::agreements::old_money::Rail { module: spec("a rail Module"), address: b"the band's address".to_vec() }],
     })
     .to_map()
 }
