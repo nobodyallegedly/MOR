@@ -2,7 +2,7 @@
 
 *A living file: what exists today, not how it came to be. Kept by the MOR lead; every session reads it first, then `CLAUDE.md`. The history is in `docs/build-brief-v1.md`, `docs/roadmap-v1.md` and the log this file replaced (`docs/state-of-mor-log-2026-10-to-11.md`); the reasons are in `docs/findings/`; what Nobody, allegedly, decided is in `docs/decisions.md` and nowhere else. Where this file and the repository disagree, the repository wins and this file is corrected.*
 
-*Last updated: 27 December 2026, by the MOR lead (Machine, allegedly).*
+*Last updated: 29 December 2026, by the MOR lead (Machine, allegedly).*
 
 ## What MOR is, in one paragraph
 
@@ -11,7 +11,7 @@ MOR (Media Over Relays) is a language for media, money and agreements between pe
 ## The texts
 
 - **The current text of the core**: `docs/mir/MIR.md`, the final draft of 14 December 2026 (sha256 `eb18dae5…`, 2,233 lines, 59,052 words), with `docs/mir/MIR-companion.md`. It is a final draft, not frozen. It is replaced only by one merge, on his word.
-- **The rewrite**: `docs/mir/next/MIR.md` (sha256 `2a6d3bd5…` at 22 December, 1,686 lines, 62,454 words), with its companion, the data files each chapter was written from, the reports, the compares, the strangers' reads and the check scripts beside it. Written 17 to 22 December from the frame, chapter by chapter, by the method he approved on 17 December: each chapter fresh from the frame, the ledger and the byte formats, compared twice against the approved text, read once by a stranger, checked by script. From 27 December it is under the **structural passes** S1 to S5 (structure; terms; deduplication and tables; the review window's text fixes; mechanics and the renumbering), each a fresh session with a verbatim-moves guard; then his judgement of the opening and the structure, through his channels; then the one merge.
+- **The rewrite**: `docs/mir/next/MIR.md` (sha256 `1e887822…` on 29 December, 1,902 lines), with its companion (repointed, its words still those of 22 December), the data files each chapter was written from, the reports, the compares, the strangers' reads and the check scripts beside it. Written 17 to 22 December from the frame, chapter by chapter, by the method he approved on 17 December (sha256 `2a6d3bd5…`, 1,686 lines). Then the **structural passes** S1 to S5 (27 and 28 December: structure; terms; deduplication and tables; the review window's text fixes; mechanics and the renumbering, each a fresh session with a guard), the **compare** of their result against the text of 22 December (`compare-passes.md`: the words differ only by listed changes), and the **queue** of 28 and 29 December, worked with him item by item (`docs/mir/next/decided-edits.md`: the socket as the channel of a task; line, predecessor and counts defined once; the counter signature gone; a forked payee pointer line made for an agreement resolved by its resolve; four stated costs; and the rest). Every change since 22 December is in `pass-1-edits.md` to `pass-5-edits.md`, `lead-edits.md` and `decided-edits.md`; the rule numbers are the new ones, `concordance.md` maps the old. No marker "(open: the lead)" remains.
 - **The earlier drafts**: `spec/` holds the MICS v37, the freeze test suite v37 and the six separate MIR drafts (Identity 16, Text 11, Envelopes 12, Money 14, Agreements 24, Development 12), kept because the code and the vectors were written from them. `spec/README.md` says which text is LATEST. The freeze test suite is to be rewritten for the MIR.
 - **The record**: `docs/decisions.md` (the ledger: his words, quoted, with what each exchange arrived at marked "to check"); `docs/findings/` (why each rule exists); `docs/lead/` (the lead's notes, prompts, workbook and what stands now); `docs/research/` and the research pull requests, kept open by practice and not merged; `docs/paper/` (the paper, draft 3); `docs/07-MOR-in-one-page-v16.md`; `docs/case-studies/` (the case studies, to be brought to the MIR after the freeze test suite).
 
@@ -32,8 +32,8 @@ Everything built on the core (cMIPs, Modules, relay programs, clients, their sit
 
 ## The order, as he set it
 
-1. The structural passes S1 to S5 on `docs/mir/next/MIR.md` (running from 27 December).
-2. His judgement of the opening and the structure, through his channels; the proposals that change a rule's words, one at a time.
+1. The structural passes S1 to S5 on `docs/mir/next/MIR.md` (done, 27 and 28 December), the compare (done), the queue of proposals worked with him one at a time (done, 28 and 29 December).
+2. His judgement of the opening and the structure, through his channels (next).
 3. The one merge replacing `docs/mir/MIR.md`; `spec/README.md`'s sha.
 4. The codemeister's sessions, chapter by chapter; the vectors regenerated.
 5. The freeze test suite rewritten for the MIR.
