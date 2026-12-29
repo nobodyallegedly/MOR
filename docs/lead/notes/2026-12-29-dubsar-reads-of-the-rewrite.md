@@ -66,6 +66,24 @@
 
 **The lead's reading.** The letter is silent on the empty case and DubLaw's lean is the only reading under which 5.11.5 does not sever a filling at birth; the text should say it rather than leave a reader to the vacuous truth. **Proposed wording (the lead's):** in 5.11.5, "once there has been at least one obligation to or from a filling and every one of them is met, the filling's tie to the agreement is at an end". Agreements, under the warnings; his word, since it is a rule about the way a filling ends.
 
+## From the Dubsar lead's own read (relayed 17:47)
+
+### D1. A leftover of the counter signature, wording
+
+**The finding, as relayed.** The Statement's CDDL comment reads "content: never for kind 0, 1 or 3", and the "Not an Agreements act" paragraph "content with kind 0, 1 or 3", while the kind's own line says "kind 1 is not written, and never reused". Harmless, since a kind-1 Statement is no Agreements act either way; two "1"s to drop.
+
+**The ground.** Line 1364 (the CDDL): "content: never for kind 0, 1 or 3"; line 1387: "`content` with kind 0, 1 or 3, or `role` with a kind other than 0, is not an Agreements act."
+
+**The lead's reading.** Right: two leftovers of the removal of 28 December, missed by the lead's own check ("counter" was searched, the bare digit was not). Mechanical; the lead's to fix after the conversation, no word of his needed: "kind 0 or 3" in both places. Listed here so the record of the removal is complete.
+
+### D2. For the codemeister: Identity's answer and Agreements' answers apart on one act (code, not text)
+
+**The finding, as relayed.** When its scope allows, that the checker give Identity's answer and Agreements' answers apart on one act. Under Identity rule 7 an act whose binding is not held is unchecked for Identity; Kišib checks a draft before it is signed with the identity's key, and can only do so if Agreements' rules are still run and reported when Identity's answer is unchecked. If the checker folds the two into one verdict, Kišib signs blind or signs twice. No change to the text; a line in the checker's contract, or a no.
+
+**The ground.** The frame's §5 (line 193): a verifier's answer is one word "given with its ground: the rule it is given under, and the acts it rests on"; (line 223) "a verifier that stops before it has followed every act an answer rests on answers unchecked, and says how far it followed." 5.7.7 (line 1477) already has two answers side by side on one act: "Identity's answer, not valid, stands beside it, as Identity's." Identity's rule 7 (line 541): "where the `binding` is not held, the act is unchecked".
+
+**The lead's reading.** The text already answers it in principle: every answer names the rule it is given under, so a verifier's output is answers per rule, each with its ground, and 5.7.7 shows the parts' answers standing beside one another on one act rather than folded. What Dubsar asks is that the code keep that shape: Identity's unchecked on the binding beside Agreements' answers on the Statement's own rules, never one merged verdict. That is the codemeister's, a line in the core library's contract, and it costs nothing in the text. Not the Money session's (its scope is Money's formats); the lead carries it into the first post-merge session's brief and the state file's code notes, and tells the Dubsar lead so. No word of his needed, unless he wants a sentence in the frame's §5 saying that answers are per part and never folded, which the lead would not add unasked: the ground above already says it.
+
 ## Still to come
 
 Reads from the other Dubs are expected; each is added here as it arrives, checked the same way. The conversation on all of them follows the gathering, as he said.
