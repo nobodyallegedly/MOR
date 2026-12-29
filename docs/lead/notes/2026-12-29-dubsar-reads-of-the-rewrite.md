@@ -84,6 +84,40 @@
 
 **The lead's reading.** The text already answers it in principle: every answer names the rule it is given under, so a verifier's output is answers per rule, each with its ground, and 5.7.7 shows the parts' answers standing beside one another on one act rather than folded. What Dubsar asks is that the code keep that shape: Identity's unchecked on the binding beside Agreements' answers on the Statement's own rules, never one merged verdict. That is the codemeister's, a line in the core library's contract, and it costs nothing in the text. Not the Money session's (its scope is Money's formats); the lead carries it into the first post-merge session's brief and the state file's code notes, and tells the Dubsar lead so. No word of his needed, unless he wants a sentence in the frame's §5 saying that answers are per part and never folded, which the lead would not add unasked: the ground above already says it.
 
+## From DubLaw's wave-1 session B (relayed 19:01; Dubsar pull request 96, `reports/dublaw/wave-1/B/report.md`, §9; read on the text at f9875d9f, sha256 b863dcd4…)
+
+*Gathered after the pow wow of 17:49–18:18, under his rule of 17:39; to be brought at the next one. Agreements, under the two warnings. The Dubsar lead: "the framing is mine"; two of the session's readings (F9, F10) DubLaw takes as the letter gives them and sent nothing.*
+
+### B1. 5.4.2(c) ends "as shown" where 5.4.3 says "as shown, or as anchored"
+
+**The finding, as relayed.** 5.4.2(c) ends "the agreement is not dissolved, as shown", with no "as anchored", while 5.4.3 gives every answer of absence under it as shown or as anchored where the Terms name a record, and the frame says as anchored takes the place of as shown where an answer rests on the record. One word.
+
+**The ground.** 5.4.2(c) (line 1439): "Not valid: the acts given do not meet the condition; a verifier MUST answer not valid, with the cMIP's ground, and MUST name the condition's cMIP; the agreement is not dissolved, as shown." 5.4.3 (line 1442): "Every answer of absence under this rule, not dissolved among them, is given as shown, naming the acts it rests on and, where the Terms name keepers, how many and which (rule 5.9.3), or as anchored where the Terms name a record (rule 5.9.5)." The frame, §5 (line 211): "Where an answer rests on the anchoring the Terms name, as anchored takes the place of as shown." 5.9.5 (line 1505): "an answer that rests on the record is given as anchored, in place of as shown (the frame, §5)."
+
+**The lead's reading.** Right, and small. The frame's sentence already covers (c): where the Terms name a record, the acts given to the condition are the anchored ones (5.4.2(a) leaves the unanchored out), so the answer rests on the record and is as anchored by the frame's general rule. But 5.4.3, beside it, restates the rule for its own answers, so a reader of (c) alone answers "as shown" where the record governs. One phrase makes the two rules read alike.
+
+**Proposed wording (the lead's):** 5.4.2(c) ends "the agreement is not dissolved, as shown, or as anchored where the Terms name a record (rule 5.4.3)." No rule moves.
+
+### B2. 5.3.2: a signer named in `parties` who also fills a spot
+
+**The finding, as relayed.** 5.3.2 says both that an assent filling a spot makes its signer no known party and that an identity that signed as a party is a known party whatever the words call it; a signer named in `parties` who also fills a spot is then a known party in one clause and a holder in the other. DubLaw reads it as counted once, as known; the letter could say so.
+
+**The ground.** 5.3.2 (line 1433): "The known parties of Terms are the parties `parties` names as signers or as agreements, the signer of the Terms among them, and no one else: an assent that fills a spot makes its signer no known party, whatever the words say, and is read as rule 5.11 says; an identity that signed as a party is a known party, bound as the known parties are, whatever the words call it." 5.11.3 (line 1522): "Each signer or agreement that fills a spot is a party in it from then on, the unknown party, and filling it counts in no other party's name: the holder is no known party (rule 5.3.2) … The two are two classes … and nothing turns one into the other but a new agreement." 5.11.2: a spot is filled "where the spot's cMIP names a signer, or an agreement by its root, as filling it"; nothing in the text bars a known party from being named.
+
+**The lead's reading.** The letter's fault is one verb. "Makes its signer no known party" was written to say that filling a spot does not confer the standing of a known party; read strictly, it unmakes a standing the signer already has by its own party assent. The two classes of 5.11.3 are classes of acts and standings, not of identities: an identity named as a signer is a known party once, by its party assent, and where the spot's cMIP admits it, its filling is a filling, with the filling's obligations (5.11.5) and nothing of the known party's powers (5.11.4). Whether a spot's cMIP admits a known party is the cMIP's (task 22), and the text need not decide it. DubLaw's "counted once, as known" is right for every count of known parties (5.4.2(e), 5.5.1); if it also means that such an identity's filling is no filling, that is a reading the text does not give and the lead would not propose.
+
+**Proposed wording (the lead's), two changes in one sentence of 5.3.2:** "an assent that fills a spot does not, by itself, make its signer a known party, whatever the words say, and is read as rule 5.11 says; an identity that signed as a party is a known party, bound as the known parties are, whatever the words call it, and is counted once as such where it also fills a spot." Agreements, under the warnings: his word, since it says a known party may hold a filling.
+
+### B3. For the suite's rewrite: v38's scenario 3.9am
+
+**The note, as relayed.** v38's 3.9am, an agreement whose only party is "we are" and whose Terms "we use", cannot be signed under 5.2.1 (the signer must be among the parties named as signers, or the Terms carry `for`); DubLaw's vectors write it with `for` under 5.12.1.
+
+**The ground.** 5.2.1 (line 1427): "Terms carrying no `for` whose signer is not one of the parties they name as signers are invalid … Where Terms carry `for`, their author is the agreement they are made for (rule 5.12.1)". 5.12.1 (line 1530): "it authors Terms, by Terms that carry `for` naming it. An agreement signs nothing: every act of an agreement is an act made for it".
+
+**The lead's reading.** No finding on the text: the rule is as intended (no Terms are nobody's, and an agreement acts only through acts made for it). It is a line for the freeze test suite's rewrite: the scenario is written with `for`, as DubLaw's vectors write it, or it is not a scenario of this text. Noted for the suite; nothing to bring to him beyond the information, unless he wants the scenario itself reconsidered.
+
 ## Settled
 
 *29 December, 17:49–18:18, the conversation ("Let’s pow wow"): every item above was brought to him and settled on his word, in the order L1, L2, LQ, P1, then P2, W1, W2 and D1 together; the edits are in `docs/mir/next/decided-edits.md` and the exchanges in the ledger ("Dubsar's reads of the rewrite are gathered first, the conversation after", its Then lines). On P1 he took the exclusion alone, without the lead's second half. D2 is the codemeister's, noted in `docs/state-of-mor.md`. Reads from other Dubs, if any come, are added below and brought the same way.*
+
+*19:01: three more from DubLaw's wave-1 session B (B1 to B3 above), gathered and checked; to be brought at the next pow wow, after the morning's Money items or when he says. B3 is a note for the suite's rewrite, not a change to the text.*
