@@ -621,7 +621,7 @@ fn with_facts<'a>(v: &'a mor_core::chain::Verifier, mirs: &mor_core::agreements:
         av.anchored.add(&Anchor { act: h(&a["act"]), reference: r, point: a["point"].as_u64().unwrap() });
     }
     for r in facts["rail_valid"].as_array().into_iter().flatten() {
-        av.rail_valid.insert(h(&r["act"]), mor_core::money::PaidAt::Flow(h(&r["paid_to_flow"])));
+        av.rail_valid.insert(h(&r["act"]), mor_core::agreements::old_money::PaidAt::Flow(h(&r["paid_to_flow"])));
     }
     for r in facts["rail_payments"].as_array().into_iter().flatten() {
         av.payments.insert(b(&r["proof"]), b(&r["payment"]));
@@ -683,4 +683,89 @@ fn route_json(r: &mor_core::agreements::RouteVerdict) -> J {
         V::Broken { hops, at, agreement, .. } => json!({ "route": "broken", "hops": hs(hops), "at": hex::encode(at), "agreement": agreement.map(hex::encode) }),
         V::Unknown { at, .. } => json!({ "route": "unknown", "at": hex::encode(at) }),
     }
+}
+
+#[path = "common/money_reads.rs"]
+mod money_reads;
+
+/// Money's formats (`money.json`): every act, declaration and form read back
+/// from the published bytes: the verdict, where the fault lies, what the
+/// fields read, and, within a format, the same bytes produced again.
+#[test]
+fn money_format_vectors() {
+    use mor_core::act::Act;
+    use mor_core::cbor;
+    use mor_core::identity::Payload as Id;
+    use mor_core::money::{self, Amount, At, NotInForm, NotMoney, Paid, Rail, VaultEntry};
+    use serde_json::json;
+    let f = load("money.json");
+    let spec = h(&f["money"]);
+    let at = |e: &NotMoney| match e.at {
+        At::Type(_) => json!("type"),
+        At::Kind(_) => json!("kind"),
+        At::Key => json!("key"),
+        At::Field(n) => json!(n),
+        At::Value => json!("value"),
+    };
+    let same = |c: &J, got: Result<J, J>| {
+        let want = match c["verdict"].as_str().unwrap() {
+            "within its format" => Ok(c["reads"].clone()),
+            "not a Money act" => Err(c["at"].clone()),
+            v => panic!("{v}"),
+        };
+        assert_eq!(got, want, "{}", c["name"]);
+    };
+
+    let mut n = 0;
+    for c in f["acts"]["cases"].as_array().unwrap() {
+        n += 1;
+        let act = Act::decode(&b(&c["act"])).unwrap();
+        assert_eq!(act.id(), h(&c["id"]), "{}", c["name"]);
+        let inside = match act.open(None) {
+            Ok(i) => i,
+            Err(e) => {
+                assert_eq!(c["verdict"], "not an act", "{}: {e}", c["name"]);
+                continue;
+            }
+        };
+        assert_eq!(money::read_act(&[0; 32], &inside), None, "an act of another part claims nothing of Money");
+        let got = money::read_act(&spec, &inside).unwrap();
+        if let Ok(p) = &got {
+            assert_eq!(p.to_map().unwrap(), inside.payload, "{}", c["name"]);
+        }
+        same(c, got.as_ref().map(money_reads::payload).map_err(at));
+    }
+    for c in f["declarations"].as_array().unwrap() {
+        n += 1;
+        let act = Act::decode(&b(&c["act"])).unwrap();
+        assert_eq!(act.id(), h(&c["id"]), "{}", c["name"]);
+        let inside = act.open(None).unwrap();
+        let Ok(Id::Genesis(g)) = Id::decode(inside.type_, &inside.payload) else { panic!("{}", c["name"]) };
+        let d = &g.declarations.unwrap()[0];
+        assert_eq!(money::read_declaration(&[0; 32], d), None);
+        let got = money::read_declaration(&spec, d).unwrap();
+        if let Ok(Some(x)) = &got {
+            assert_eq!(&x.to_declaration(&spec).unwrap(), d, "{}", c["name"]);
+        }
+        same(c, got.as_ref().map(|x| x.as_ref().map_or(json!("removes the kind"), money_reads::declared)).map_err(at));
+    }
+    for c in f["forms"].as_array().unwrap() {
+        n += 1;
+        let v = cbor::decode(&b(&c["bytes"])).unwrap();
+        let got: Result<_, NotInForm> = match c["form"].as_str().unwrap() {
+            "amount" => Amount::decode(&v).map(|x| (money_reads::amount(&x), x.to_value())),
+            "rail" => Rail::decode(&v).map(|x| (money_reads::rail(&x), x.to_value())),
+            "vault-entry" => VaultEntry::decode(&v).map(|x| (money_reads::vault_entry(&x), x.to_value())),
+            "paid" => Paid::decode(&v).map(|x| (money_reads::paid(&x), x.to_value())),
+            x => panic!("{x}"),
+        };
+        match got {
+            Ok((reads, again)) => {
+                assert_eq!((&c["verdict"], &c["reads"]), (&json!("within the form"), &reads), "{}", c["name"]);
+                assert_eq!(again, v);
+            }
+            Err(e) => assert_eq!(c["verdict"], "outside the form", "{}: {e}", c["name"]),
+        }
+    }
+    assert_eq!(n, 163);
 }

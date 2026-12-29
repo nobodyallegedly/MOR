@@ -536,11 +536,11 @@ pub fn cases(out: &mut Out) {
         let mut s = Sc::new();
         s.who(&buyer, "U");
         let (t, v2) = base(&mut s, "line 35");
-        let claim = mor_core::money::Payload::Claim(mor_core::money::Claim {
+        let claim = mor_core::agreements::old_money::Payload::Claim(mor_core::agreements::old_money::Claim {
             rail: g("a rail Module (stand-in)"),
             proof: g("a rail's proof (stand-in)").to_vec(),
             payee: a.id,
-            amount: mor_core::money::Amount { unit: g("a unit (stand-in)"), value: 10 },
+            amount: mor_core::agreements::old_money::Amount { unit: g("a unit (stand-in)"), value: 10 },
             fulfils: v2,
             disagrees: None,
             referral: None,

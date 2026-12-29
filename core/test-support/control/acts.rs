@@ -15,7 +15,7 @@ use mor_core::agreements::control::{ActKind, OfferRead, ProxyRead};
 use mor_core::agreements::{check_objects_self, hash, nonempty, tuple, uint, AgreementsError, MILLION};
 use mor_core::cbor::Value;
 use mor_core::hash::Hash;
-use mor_core::money::Amount;
+use mor_core::agreements::old_money::Amount;
 
 type R<T> = Result<T, AgreementsError>;
 

@@ -24,11 +24,14 @@
 //! - [`chain`]: which identity-chain act counts, and the standing of every
 //!   other act (Identity, "Verification procedures", "Validity rules").
 //!
-//! Money (roadmap step 12):
+//! Money (the MIR's Money part; its encoding as proposed in
+//! `docs/mir/next/money-encoding.md`):
 //!
-//! - [`money`]: the Money MIR's exact formats (payee pointers, the vault,
-//!   obligations, receipts, claims), which pointer counts, and where a
-//!   payment may go under the vault (rules 12 to 14a, 16).
+//! - [`money`]: the formats of the four types (payee pointer, invoice,
+//!   receipt, invoice end) and of the three declarations (vault, routing,
+//!   custody), and the answer "not a Money act". No rule of Money's §4 is
+//!   there yet. An older draft's Money, which the older Agreements module
+//!   rests on, is [`agreements::old_money`].
 //!
 //! Agreements (roadmap step 5a, reworked to Agreements draft 7):
 //!

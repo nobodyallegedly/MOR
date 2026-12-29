@@ -710,7 +710,7 @@ pub fn publication(mut fields: Vec<(Value, Value)>) -> Vec<(Value, Value)> {
 /// (Money rule 12; F380): this states the stand-in rails' answer for every
 /// receipt and claim `v`'s verifier holds, beside any answer already stated.
 pub fn stand_in_payments(mut v: mor_core::agreements::AgreementsView<'_>) -> mor_core::agreements::AgreementsView<'_> {
-    use mor_core::money::Payload;
+    use mor_core::agreements::old_money::Payload;
     let money = v.mirs.money;
     for h in v.v.held_acts() {
         if h.inside.spec != money {
@@ -734,7 +734,7 @@ pub fn stand_in_payments(mut v: mor_core::agreements::AgreementsView<'_>) -> mor
 /// answer, and one pending or not held leaves it unknown (Agreements rule
 /// 12). Where it was paid is not said: these tests read no debt by it.
 pub fn stand_in_answers(mut v: mor_core::agreements::AgreementsView<'_>) -> mor_core::agreements::AgreementsView<'_> {
-    use mor_core::money::{PaidAt, Payload};
+    use mor_core::agreements::old_money::{PaidAt, Payload};
     let money = v.mirs.money;
     let ids: Vec<Hash> = v
         .v
@@ -796,15 +796,15 @@ pub fn layers_all(rule: mor_core::agreements::Rule) -> Vec<(u64, mor_core::agree
 /// A first price tag (Money type 5) signed by `signer`, pricing the
 /// publication `first` (or, with `bake`, a bare bake) at `price` of `unit`,
 /// payable to `payee`. Held; its id.
-pub fn price_tag(w: &mut World, signer: &mut Person, money: Hash, priced: mor_core::money::Priced, price: u64, unit: Hash, payee: Hash) -> Hash {
-    let t = mor_core::money::Payload::PriceTag(mor_core::money::PriceTag {
+pub fn price_tag(w: &mut World, signer: &mut Person, money: Hash, priced: mor_core::agreements::old_money::Priced, price: u64, unit: Hash, payee: Hash) -> Hash {
+    let t = mor_core::agreements::old_money::Payload::PriceTag(mor_core::agreements::old_money::PriceTag {
         priced,
         version: 1,
         previous: None,
-        price: Some(mor_core::money::Amount { unit, value: price }),
+        price: Some(mor_core::agreements::old_money::Amount { unit, value: price }),
         payee,
     });
-    let a = w.everyday_act(signer, money, mor_core::money::types::PRICE_TAG, t.to_map(), None, None);
+    let a = w.everyday_act(signer, money, mor_core::agreements::old_money::types::PRICE_TAG, t.to_map(), None, None);
     w.add(&a)
 }
 

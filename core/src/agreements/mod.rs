@@ -21,6 +21,9 @@ pub mod open_formats;
 /// The publication (Agreements type 6): the offer, with its partners, split
 /// service and split plan.
 pub mod publication;
+/// Money as an older draft had it, kept beside this module, which rests on
+/// it; the Money of the text is [`crate::money`].
+pub mod old_money;
 /// What a version pays a stake less (Agreements draft 12, rule 48: F270,
 /// F274, F279, F280).
 pub mod pay;

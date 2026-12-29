@@ -81,7 +81,7 @@ struct Lab {
     keeper_logs: Vec<(Hash, Vec<Hash>)>,
     /// The rail's answer for the receipts paying debts (Money rule 4), as
     /// a verifier states it after the payment cMIP: valid, and where paid.
-    rail_valid: Vec<(Hash, mor_core::money::PaidAt)>,
+    rail_valid: Vec<(Hash, mor_core::agreements::old_money::PaidAt)>,
     /// The absence-proof cMIP's answer (rule 51, F172), as a verifier
     /// states it: each `(declaration, act using it)` it accepted.
     accepted: Vec<(Hash, Hash)>,
@@ -151,7 +151,7 @@ fn label_terms(ids: &[Hash], authority: Hash, keeper: Hash, f: &dyn Fn(&mut Term
                 holders: vec![ids[BEN]],
                 threshold: 1,
                 kinds: Some(
-                    (0..=mor_core::money::types::PRICE_TAG)
+                    (0..=mor_core::agreements::old_money::types::PRICE_TAG)
                         .map(|type_| Kind::Type { spec: m.money, type_ })
                         .chain([Kind::Type { spec: pay(), type_: 0 }])
                         .collect(),
@@ -263,7 +263,7 @@ impl Lab {
             Some({
                 let mut d = vec![agreements::founding_declaration(&mirs().agreements, &founding)];
                 if vault {
-                    d.push(mor_core::money::vault_declaration(&mirs().money, &[vault_entry(b"the label's vault")]));
+                    d.push(mor_core::agreements::old_money::vault_declaration(&mirs().money, &[vault_entry(b"the label's vault")]));
                 }
                 d
             }),
@@ -418,13 +418,13 @@ impl Lab {
     /// The label's payee pointer (Money type 0), on device `d`, naming
     /// these rail Modules: the rails it accepts (F115).
     fn pointer(&mut self, d: usize, version: u64, previous: Option<Hash>, rails: &[Hash]) -> Hash {
-        let p = mor_core::money::Payload::PayeePointer(mor_core::money::PayeePointer {
+        let p = mor_core::agreements::old_money::Payload::PayeePointer(mor_core::agreements::old_money::PayeePointer {
             payee: self.col.id,
             version,
             previous,
             rails: rails
                 .iter()
-                .map(|m| mor_core::money::Rail {
+                .map(|m| mor_core::agreements::old_money::Rail {
                     module: *m,
                     address: b"an address".to_vec(),
                 })
@@ -437,12 +437,12 @@ impl Lab {
     /// A settlement receipt the label signs as payee (Money type 2), on
     /// device `d`, for a payment on the rail Module `rail`.
     fn money_receipt(&mut self, d: usize, rail: Hash) -> Hash {
-        let r = mor_core::money::Payload::Receipt(mor_core::money::Receipt {
+        let r = mor_core::agreements::old_money::Payload::Receipt(mor_core::agreements::old_money::Receipt {
             rail,
             proof: vec![],
             payer: Some(spec("a fan")),
             payee: self.col.id,
-            amount: mor_core::money::Amount {
+            amount: mor_core::agreements::old_money::Amount {
                 unit: spec("a unit"),
                 value: 10,
             },
@@ -1625,7 +1625,7 @@ fn a_revocation_ends_the_grant_key() {
 /// the collective's own adoption still binds (rule 40).
 #[test]
 fn a_grant_reaches_only_its_scope_and_its_limits_answer_unknown() {
-    use mor_core::money::{Amount, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Purchase, Receipt};
     let mut lab = Lab::new(&|_| {});
     let label = lab.col.id;
     let env = mirs().envelopes;
@@ -1643,7 +1643,7 @@ fn a_grant_reaches_only_its_scope_and_its_limits_answer_unknown() {
         scope: 1,
         agreements: Some(vec![deal1]),
         area: Some(2),
-        kinds: Some(vec![Kind::Type { spec: mirs().money, type_: mor_core::money::types::RECEIPT }]),
+        kinds: Some(vec![Kind::Type { spec: mirs().money, type_: mor_core::agreements::old_money::types::RECEIPT }]),
         ..plain_grant(manager.id)
     });
     lab.sign(BEN, &gm);
@@ -3876,10 +3876,10 @@ fn the_development_lane_adopts_extensions() {
 // ---------------------------------------------------------------- F121 to F124: endings, money, the pointer
 
 fn obligation(lab: &mut Lab, creditor: &str, value: u64) -> Hash {
-    let o = mor_core::money::Payload::Obligation(mor_core::money::Obligation {
+    let o = mor_core::agreements::old_money::Payload::Obligation(mor_core::agreements::old_money::Obligation {
         debtor: lab.col.id,
         creditor: spec(creditor),
-        amount: mor_core::money::Amount { unit: spec("a unit"), value },
+        amount: mor_core::agreements::old_money::Amount { unit: spec("a unit"), value },
         pointer: spec("its pointer"),
         agreement: None,
     });
@@ -3894,10 +3894,10 @@ fn obligation(lab: &mut Lab, creditor: &str, value: u64) -> Hash {
 /// A debt of the label to a creditor that is an identity, so that it can
 /// sign a release (F125).
 fn obligation_to(lab: &mut Lab, creditor: Hash, value: u64) -> Hash {
-    let o = mor_core::money::Payload::Obligation(mor_core::money::Obligation {
+    let o = mor_core::agreements::old_money::Payload::Obligation(mor_core::agreements::old_money::Obligation {
         debtor: lab.col.id,
         creditor,
-        amount: mor_core::money::Amount { unit: spec("a unit"), value },
+        amount: mor_core::agreements::old_money::Amount { unit: spec("a unit"), value },
         pointer: spec("its pointer"),
         agreement: None,
     });
@@ -3912,7 +3912,7 @@ fn obligation_to(lab: &mut Lab, creditor: Hash, value: u64) -> Hash {
 /// (Money rules 4 and 14).
 fn receipt(lab: &mut Lab, payee: &mut Person, payer: Hash, obligation: Hash, value: u64) -> Hash {
     let r = receipt_unanswered(&mut lab.w, payee, payer, obligation, value);
-    lab.rail_valid.push((r, mor_core::money::PaidAt::VaultEntry(payee_of(payee), 0)));
+    lab.rail_valid.push((r, mor_core::agreements::old_money::PaidAt::VaultEntry(payee_of(payee), 0)));
     r
 }
 
@@ -3925,12 +3925,12 @@ fn payee_of(p: &Person) -> Hash {
 }
 
 fn receipt_unanswered(w: &mut World, payee: &mut Person, payer: Hash, obligation: Hash, value: u64) -> Hash {
-    let rc = mor_core::money::Payload::Receipt(mor_core::money::Receipt {
+    let rc = mor_core::agreements::old_money::Payload::Receipt(mor_core::agreements::old_money::Receipt {
         rail: spec("a rail Module"),
         proof: vec![],
         payer: Some(payer),
         payee: payee_of(payee),
-        amount: mor_core::money::Amount { unit: spec("a unit"), value },
+        amount: mor_core::agreements::old_money::Amount { unit: spec("a unit"), value },
         fulfils: obligation,
         previous: None,
         forward: None,
@@ -3944,8 +3944,8 @@ fn receipt_unanswered(w: &mut World, payee: &mut Person, payer: Hash, obligation
 /// A creditor's release (Money type 4, F126; Agreements type 21 under F125),
 /// signed by `by`.
 fn debt_release(w: &mut World, by: &mut Person, obligation: Hash, against: Vec<Hash>) -> Hash {
-    let r = mor_core::money::Payload::Release(mor_core::money::Release { obligation, against });
-    let a = w.everyday_act(by, mirs().money, mor_core::money::types::RELEASE, r.to_map(), None, None);
+    let r = mor_core::agreements::old_money::Payload::Release(mor_core::agreements::old_money::Release { obligation, against });
+    let a = w.everyday_act(by, mirs().money, mor_core::agreements::old_money::types::RELEASE, r.to_map(), None, None);
     w.add(&a)
 }
 
@@ -3967,21 +3967,21 @@ fn stakes(mut v: Vec<agreements::Stake>) -> Option<Vec<agreements::Stake>> {
 fn pointer_of(w: &mut World, who: &mut Person, version: u64, previous: Option<Hash>, addresses: &[&[u8]]) -> Hash {
     // A member's device acting for a collective names the collective.
     let payee = who.cite.as_ref().map(|c| c.0).unwrap_or(who.id);
-    let p = mor_core::money::Payload::PayeePointer(mor_core::money::PayeePointer {
+    let p = mor_core::agreements::old_money::Payload::PayeePointer(mor_core::agreements::old_money::PayeePointer {
         payee,
         version,
         previous,
         rails: addresses
             .iter()
-            .map(|a| mor_core::money::Rail { module: spec("a rail Module"), address: a.to_vec() })
+            .map(|a| mor_core::agreements::old_money::Rail { module: spec("a rail Module"), address: a.to_vec() })
             .collect(),
     });
     let a = w.everyday_act(who, mirs().money, 0, p.to_map(), None, None);
     w.add(&a)
 }
 
-fn vault_entry(source: &[u8]) -> mor_core::money::VaultEntry {
-    mor_core::money::VaultEntry { unit: spec("a unit"), rail_module: spec("a rail Module"), source: source.to_vec(), limit: 1000 }
+fn vault_entry(source: &[u8]) -> mor_core::agreements::old_money::VaultEntry {
+    mor_core::agreements::old_money::VaultEntry { unit: spec("a unit"), rail_module: spec("a rail Module"), source: source.to_vec(), limit: 1000 }
 }
 
 /// The grant key a grantee made for `plain_grant` (F128).
@@ -4230,12 +4230,12 @@ fn every_payout_matches_its_stake() {
     let f = lab.founding;
     let fee_module = spec("a split service's fee Module");
     let receipt = |lab: &mut Lab, svc: &mut Person, value: u64| {
-        let r = mor_core::money::Payload::Receipt(mor_core::money::Receipt {
+        let r = mor_core::agreements::old_money::Payload::Receipt(mor_core::agreements::old_money::Receipt {
             rail: spec("a rail Module"),
             proof: vec![],
             payer: Some(spec("a fan")),
             payee: svc.id,
-            amount: mor_core::money::Amount { unit: spec("a unit"), value },
+            amount: mor_core::agreements::old_money::Amount { unit: spec("a unit"), value },
             fulfils: spec("an offer"),
             previous: None,
             forward: None,
@@ -4336,12 +4336,12 @@ fn duo() -> (Lab, Person, Hash, Hash, Hash, Hash) {
 
 /// A one-unit receipt of the duo's service, with its own salt.
 fn unit_receipt(lab: &mut Lab, svc: &mut Person) -> Hash {
-    let r = mor_core::money::Payload::Receipt(mor_core::money::Receipt {
+    let r = mor_core::agreements::old_money::Payload::Receipt(mor_core::agreements::old_money::Receipt {
         rail: spec("a rail Module"),
         proof: vec![],
         payer: Some(spec("a listener")),
         payee: svc.id,
-        amount: mor_core::money::Amount { unit: spec("a unit"), value: 1 },
+        amount: mor_core::agreements::old_money::Amount { unit: spec("a unit"), value: 1 },
         fulfils: spec("a stream"),
         previous: None,
         forward: None,
@@ -4554,7 +4554,7 @@ fn two_splits_citing_the_same_previous_fork_the_chain_a_deviation() {
 /// does not state is shown, never passed.
 #[test]
 fn a_split_is_the_named_services_act_under_the_version_in_force() {
-    use mor_core::money::{Amount, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Purchase, Receipt};
     let mut lab = Lab::new(&|t| {
         let p = t.parties.clone();
         t.stakes = stakes(vec![own(vec![(p[ANA], 400_000), (p[BEN], 300_000), (p[CY], 300_000)])]);
@@ -4653,21 +4653,21 @@ fn a_split_is_the_named_services_act_under_the_version_in_force() {
     assert_eq!(with(&mut lab, &mut svc, role(fan.id, 100, Some(own_word))).unevidenced, vec![fan.id]);
     assert_eq!(with(&mut lab, &mut svc, role(fan.id, 100, Some(post))).unevidenced, vec![fan.id], "the referrer's own post alone is its own word");
     let mut buyer = lab.w.genesis("the buyer", vec![own_home()], None, None);
-    let claim = Fin::Claim(mor_core::money::Claim {
+    let claim = Fin::Claim(mor_core::agreements::old_money::Claim {
         rail,
         proof: b"a later payment".to_vec(),
         payee: svc.id,
         amount: Amount { unit: spec("a unit"), value: 1000 },
         fulfils: sa,
         disagrees: None,
-        referral: Some(mor_core::money::Referral { identity: fan.id, evidence: post }),
+        referral: Some(mor_core::agreements::old_money::Referral { identity: fan.id, evidence: post }),
         refund: None,
         purchase: Some(Purchase { agreement: f, line: k2 }),
         previous: None,
     });
     let c = lab.w.everyday_act(&mut buyer, mirs().money, 3, claim.to_map(), None, None);
     let c = lab.w.add(&c);
-    lab.rail_valid.push((c, mor_core::money::PaidAt::Flow(ptr)));
+    lab.rail_valid.push((c, mor_core::agreements::old_money::PaidAt::Flow(ptr)));
     assert!(with(&mut lab, &mut svc, role(fan.id, 100, Some(post))).unevidenced.is_empty(), "the buyer's claim names the referral");
     // The service, payee of the receipt, names the rail in its own pointer.
     pointer_of(&mut lab.w, &mut svc, 1, None, &[b"the service's node"]);
@@ -4688,7 +4688,7 @@ fn a_split_is_the_named_services_act_under_the_version_in_force() {
 /// the founding stake.
 #[test]
 fn a_collectives_owners_line_is_read_from_the_version_its_receipt_names() {
-    use mor_core::money::{Amount, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Purchase, Receipt};
     let mut lab = Lab::new(&|t| {
         let p = t.parties.clone();
         t.stakes = stakes(vec![own(vec![(p[ANA], 400_000), (p[BEN], 300_000), (p[CY], 300_000)])]);
@@ -4736,7 +4736,7 @@ fn a_collectives_owners_line_is_read_from_the_version_its_receipt_names() {
 /// What makes theft provable (rule 31).
 #[test]
 fn a_split_service_is_held_to_account() {
-    use mor_core::money::{Amount, PaidAt, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, PaidAt, Payload as Fin, Purchase, Receipt};
     use mor_core::agreements::{Unpaid, Unsplit};
     let mut lab = Lab::new(&|t| {
         let p = t.parties.clone();
@@ -4863,7 +4863,7 @@ fn a_split_service_is_held_to_account() {
 /// silently.
 #[test]
 fn f262_f265_an_absentees_share_follows_the_collectives_rules_and_the_closing_counts() {
-    use mor_core::money::{Amount, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Purchase, Receipt};
     let absentee = spec("an absent holder");
     let mut lab = Lab::new(&|t| {
         let p = t.parties.clone();
@@ -4934,7 +4934,7 @@ fn the_pointer_check() {
         vec![own_home()],
         None,
         None,
-        Some(vec![mor_core::money::vault_declaration(&mirs().money, &[vault_entry(b"the service's vault")])]),
+        Some(vec![mor_core::agreements::old_money::vault_declaration(&mirs().money, &[vault_entry(b"the service's vault")])]),
         3,
     );
     let mut svc2 = lab.w.genesis("a second split service", vec![own_home()], None, None);
@@ -4968,7 +4968,7 @@ fn the_pointer_check() {
     // P2: the label's vault takes payments above its limit to an address
     // of the treasurer's own: the vault bypasses the service, shown so.
     lab.rotate_with(
-        Some(vec![mor_core::money::vault_declaration(&mirs().money, &[vault_entry(b"the treasurer's own vault")])]),
+        Some(vec![mor_core::agreements::old_money::vault_declaration(&mirs().money, &[vault_entry(b"the treasurer's own vault")])]),
         &[0],
     );
     match lab.view().pointer_check(&label, &k).unwrap() {
@@ -4980,7 +4980,7 @@ fn the_pointer_check() {
     }
     // The vault the service's own vault carries: ordinary again.
     lab.rotate_with(
-        Some(vec![mor_core::money::vault_declaration(&mirs().money, &[vault_entry(b"the service's vault")])]),
+        Some(vec![mor_core::agreements::old_money::vault_declaration(&mirs().money, &[vault_entry(b"the service's vault")])]),
         &[0],
     );
     assert_eq!(lab.view().pointer_check(&label, &k).unwrap(), agreements::PointerCheck::Ordinary { pointer: p3, service: svc.id });
@@ -5115,7 +5115,7 @@ fn a_collective_forks() {
         x
     };
     assert!(lab.view().publication(&offer).unwrap().counts, "{:?}", lab.view().publication(&offer).unwrap().problems);
-    let tag = common::price_tag(&mut lab.w, &mut svc, mirs().money, mor_core::money::Priced::Publication(offer), 300, spec("a unit"), sid);
+    let tag = common::price_tag(&mut lab.w, &mut svc, mirs().money, mor_core::agreements::old_money::Priced::Publication(offer), 300, spec("a unit"), sid);
     let mut agent = lab.w.genesis("an agent", vec![own_home()], None, None);
     // Acting for the label (scope 2): its "deals" here are acts of a test
     // cMIP, not Agreements terms, which scope 0 is for (rule 38).
@@ -5223,13 +5223,13 @@ fn a_collective_forks() {
     // from the fork's line. A wallet that does not read Agreements pays its
     // price tag, naming no version; the old split service receives it. No
     // purchase: owed back to the payer.
-    let pay = |lab: &mut Lab, svc: &mut Person, purchase: Option<mor_core::money::Purchase>| {
-        let r = mor_core::money::Payload::Receipt(mor_core::money::Receipt {
+    let pay = |lab: &mut Lab, svc: &mut Person, purchase: Option<mor_core::agreements::old_money::Purchase>| {
+        let r = mor_core::agreements::old_money::Payload::Receipt(mor_core::agreements::old_money::Receipt {
             rail: spec("a rail Module"),
             proof: vec![],
             payer: Some(spec("a fan")),
             payee: svc.id,
-            amount: mor_core::money::Amount { unit: spec("a unit"), value: 300 },
+            amount: mor_core::agreements::old_money::Amount { unit: spec("a unit"), value: 300 },
             fulfils: tag,
             previous: None,
             forward: None,
@@ -5244,15 +5244,15 @@ fn a_collective_forks() {
     assert!(matches!(got.verdict, agreements::PurchaseVerdict::NoPurchase { .. }), "{got:?}");
     assert_eq!(got.refund_to, Some(spec("a fan")));
     // The same, naming the version before the fork: no purchase, owed back.
-    let stale = pay(&mut lab, &mut svc, Some(mor_core::money::Purchase { agreement: f, line: k }));
+    let stale = pay(&mut lab, &mut svc, Some(mor_core::agreements::old_money::Purchase { agreement: f, line: k }));
     let got = common::stand_in_answers(lab.view()).purchase(&stale).unwrap().unwrap();
     assert!(matches!(got.verdict, agreements::PurchaseVerdict::NoPurchase { ref why } if why.contains("closed collective")), "{got:?}");
     // Naming the fork: no purchase either; nothing keeps the old
     // publication alive past the fork's line.
-    let current = pay(&mut lab, &mut svc, Some(mor_core::money::Purchase { agreement: f, line: fa }));
+    let current = pay(&mut lab, &mut svc, Some(mor_core::agreements::old_money::Purchase { agreement: f, line: fa }));
     assert!(matches!(common::stand_in_answers(lab.view()).purchase(&current).unwrap().unwrap().verdict, agreements::PurchaseVerdict::NoPurchase { .. }));
     // Naming a line that is none of the agreement's versions: no purchase.
-    let wrong = pay(&mut lab, &mut svc, Some(mor_core::money::Purchase { agreement: f, line: d1 }));
+    let wrong = pay(&mut lab, &mut svc, Some(mor_core::agreements::old_money::Purchase { agreement: f, line: d1 }));
     assert!(matches!(common::stand_in_answers(lab.view()).purchase(&wrong).unwrap().unwrap().verdict, agreements::PurchaseVerdict::NoPurchase { .. }));
     // 3.9g (F127): d3 surfaces, published by its creditor after the fork.
     // It was handed out, so the fork stands as it was, and side A owes it.
@@ -5325,10 +5325,10 @@ fn a_fork_hands_out_its_whole_history() {
     // Two debts on device 1: d4 no act of device 0 ever cites; d5 device
     // 0's next act joins, as the head it saw.
     let debt_on = |lab: &mut Lab, d: usize, creditor: &str| {
-        let o = mor_core::money::Payload::Obligation(mor_core::money::Obligation {
+        let o = mor_core::agreements::old_money::Payload::Obligation(mor_core::agreements::old_money::Obligation {
             debtor: label,
             creditor: spec(creditor),
-            amount: mor_core::money::Amount { unit: spec("a unit"), value: 10 },
+            amount: mor_core::agreements::old_money::Amount { unit: spec("a unit"), value: 10 },
             pointer: spec("its pointer"),
             agreement: None,
         });
@@ -5887,7 +5887,7 @@ fn a_deals_fork_is_settled_by_a_version_naming_both_branches() {
 /// gives both lines from the last version they share.
 #[test]
 fn a_payment_naming_another_branch_raises_the_alarm() {
-    use mor_core::money::{Amount, Claim, Payload as Fin, Purchase};
+    use mor_core::agreements::old_money::{Amount, Claim, Payload as Fin, Purchase};
     let mut w = World::new();
     let mut ana = w.genesis("ana", vec![own_home()], None, None);
     let mut ben = w.genesis("ben", vec![own_home()], None, None);
@@ -6223,7 +6223,7 @@ fn the_clause_in_force_judges_a_party_removed_before_a_judicial_change() {
 /// was released against. Agreements type 21 is retired.
 #[test]
 fn a_creditors_release_has_one_format() {
-    use mor_core::money::{self as fin, Payload as Fin};
+    use mor_core::agreements::old_money::{self as fin, Payload as Fin};
     let o = spec("an obligation");
     let r = fin::Release { obligation: o, against: vec![spec("a receipt"), spec("a clone")] };
     let mut w = World::new();
@@ -6258,7 +6258,7 @@ fn a_creditors_release_has_one_format() {
 /// the same.
 #[test]
 fn an_act_in_the_collectives_name_is_done_once_sealed_wherever_held() {
-    use mor_core::money::{Amount, Obligation, Payload as Fin};
+    use mor_core::agreements::old_money::{Amount, Obligation, Payload as Fin};
     let mut lab = Lab::new(&|_| {});
     let ids = lab.ids();
     let label = lab.col.id;
@@ -6337,7 +6337,7 @@ fn terms_field_25_is_withdrawn() {
 /// Money decides; nobody else's signature is needed.
 #[test]
 fn a_collective_releases_a_debt_by_its_money_lane() {
-    use mor_core::money::{Amount, Obligation, Payload as Fin};
+    use mor_core::agreements::old_money::{Amount, Obligation, Payload as Fin};
     let mut lab = Lab::new(&|_| {});
     let label = lab.col.id;
     let mut debtor = lab.w.genesis("a debtor", vec![own_home()], None, None);
@@ -6351,8 +6351,8 @@ fn a_collective_releases_a_debt_by_its_money_lane() {
     let a = lab.w.everyday_act(&mut debtor, mirs().money, 1, o.to_map(), None, None);
     let d = lab.w.add(&a);
     let rel = {
-        let r = Fin::Release(mor_core::money::Release { obligation: d, against: vec![] });
-        let a = lab.w.everyday_act(&mut lab.c[0], mirs().money, mor_core::money::types::RELEASE, r.to_map(), None, None);
+        let r = Fin::Release(mor_core::agreements::old_money::Release { obligation: d, against: vec![] });
+        let a = lab.w.everyday_act(&mut lab.c[0], mirs().money, mor_core::agreements::old_money::types::RELEASE, r.to_map(), None, None);
         lab.w.add(&a)
     };
     let e = lab.view().debt_release(&rel).unwrap();
@@ -6483,10 +6483,10 @@ fn the_ending_wins() {
     let p = lab.publish(0);
     lab.sign(ANA, &p);
     // A public debt on device 1, which no act of device 0 cites.
-    let o = mor_core::money::Payload::Obligation(mor_core::money::Obligation {
+    let o = mor_core::agreements::old_money::Payload::Obligation(mor_core::agreements::old_money::Obligation {
         debtor: label,
         creditor: spec("a printer"),
-        amount: mor_core::money::Amount { unit: spec("a unit"), value: 300 },
+        amount: mor_core::agreements::old_money::Amount { unit: spec("a unit"), value: 300 },
         pointer: spec("its pointer"),
         agreement: None,
     });
@@ -6510,10 +6510,10 @@ fn the_ending_wins() {
     let mut lab2 = Lab::new(&|_| {});
     let f2 = lab2.founding;
     let label2 = lab2.col.id;
-    let o = mor_core::money::Payload::Obligation(mor_core::money::Obligation {
+    let o = mor_core::agreements::old_money::Payload::Obligation(mor_core::agreements::old_money::Obligation {
         debtor: label2,
         creditor: spec("a printer"),
-        amount: mor_core::money::Amount { unit: spec("a unit"), value: 300 },
+        amount: mor_core::agreements::old_money::Amount { unit: spec("a unit"), value: 300 },
         pointer: spec("its pointer"),
         agreement: None,
     });
@@ -6540,7 +6540,7 @@ fn the_ending_wins() {
 /// purchase, owed back by the service from what it holds.
 #[test]
 fn a_payment_racing_a_publications_ending_is_settled_by_the_split_service() {
-    use mor_core::money::{Amount, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Purchase, Receipt};
     let mut w = World::new();
     let mut ana = w.genesis("ana", vec![own_home()], None, None);
     let mut ben = w.genesis("ben", vec![own_home()], None, None);
@@ -6548,7 +6548,7 @@ fn a_payment_racing_a_publications_ending_is_settled_by_the_split_service() {
     let sid = svc.id;
     let deal = owners_of(&mut w, &mut ana, &mut ben, spec("their song, W4"));
     let pb = publish_under(&mut w, &mut ana, deal, sid, &mut [&mut ben, &mut svc], &|_| {});
-    let tag = common::price_tag(&mut w, &mut svc, mirs().money, mor_core::money::Priced::Publication(pb), 5, spec("a unit"), sid);
+    let tag = common::price_tag(&mut w, &mut svc, mirs().money, mor_core::agreements::old_money::Priced::Publication(pb), 5, spec("a unit"), sid);
     let push = spec("a push rail");
     let receipt = |w: &mut World, svc: &mut Person, rail: Hash, proof: &[u8]| {
         let r = Fin::Receipt(Receipt { rail, proof: proof.to_vec(), payer: Some(spec("a fan")), payee: svc.id, amount: Amount { unit: spec("a unit"), value: 5 }, fulfils: tag, previous: None, forward: None, batch: None, purchase: Some(Purchase { agreement: deal, line: deal }) });
@@ -6846,7 +6846,7 @@ fn a_publications_backups_are_its_fields_11_and_12() {
 /// is, the split stands, and the check follows it to Ana's payout.
 #[test]
 fn f260_a_direct_buyer_tries_the_services_in_order() {
-    use mor_core::money::{Amount, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Purchase, Receipt};
     let mut w = World::new();
     let mut ana = w.genesis("ana", vec![own_home()], None, None);
     let mut ben = w.genesis("ben", vec![own_home()], None, None);
@@ -6905,7 +6905,7 @@ fn payment(
     value: u64,
     proof: &[u8],
 ) -> Hash {
-    use mor_core::money::{Amount, Claim, Payload, Receipt};
+    use mor_core::agreements::old_money::{Amount, Claim, Payload, Receipt};
     let amount = Amount { unit, value };
     let (t, p) = if claim {
         (3, Payload::Claim(Claim {
@@ -6945,7 +6945,7 @@ fn payment(
 /// collective still owes, and cannot close.
 #[test]
 fn a_receipt_pays_a_debt_only_with_the_rails_answer_and_in_its_unit() {
-    use mor_core::money::PaidAt;
+    use mor_core::agreements::old_money::PaidAt;
     let mut lab = Lab::new(&|_| {});
     let label = lab.col.id;
     let mut printer = lab.w.genesis("the printer", vec![own_home()], None, None);
@@ -6982,7 +6982,7 @@ fn a_receipt_pays_a_debt_only_with_the_rails_answer_and_in_its_unit() {
 /// named counted on that flow without any act of the printer's.*
 #[test]
 fn a_debt_is_paid_only_where_the_creditors_rules_let_it_count() {
-    use mor_core::money::{vault_declaration, Amount, Obligation, PaidAt, PayeePointer, Payload, Rail, VaultEntry};
+    use mor_core::agreements::old_money::{vault_declaration, Amount, Obligation, PaidAt, PayeePointer, Payload, Rail, VaultEntry};
     let mut lab = Lab::new(&|_| {});
     let fin = mirs().money;
     let vault = VaultEntry { unit: spec("a unit"), rail_module: spec("a rail Module"), source: b"the printer's vault".to_vec(), limit: 50 };
@@ -7067,7 +7067,7 @@ fn a_debt_is_paid_only_where_the_creditors_rules_let_it_count() {
 #[test]
 fn a_debt_paid_through_a_readers_own_attempt_is_unknown() {
     use common::home;
-    use mor_core::money::{Amount, Obligation, PaidAt, PayeePointer, Payload, Rail};
+    use mor_core::agreements::old_money::{Amount, Obligation, PaidAt, PayeePointer, Payload, Rail};
     let mut lab = Lab::new(&|_| {});
     let fin = mirs().money;
     let old = lab.w.operator("the printer's old home");
@@ -7124,7 +7124,7 @@ fn a_debt_paid_through_a_readers_own_attempt_is_unknown() {
 /// A claim without the rail's answer counts for nothing and is not shown.
 #[test]
 fn a_payers_claim_counts_and_shows_what_the_receiver_hides() {
-    use mor_core::money::{Amount, PaidAt};
+    use mor_core::agreements::old_money::{Amount, PaidAt};
     use mor_core::agreements::Disagreement;
     let mut lab = Lab::new(&|_| {});
     let label = lab.col.id;
@@ -7492,8 +7492,8 @@ fn self_sale(lab: &mut Lab, d: usize, sold: Vec<agreements::Sold>, price: u64) -
     objects.extend(o);
     let a = lab.w.everyday_act(&mut lab.c[d], mirs().agreements, agreements::types::PUBLICATION, p.to_map(), Some(objects), None);
     let pb = lab.own(d, &a);
-    let t = mor_core::money::Payload::PriceTag(mor_core::money::PriceTag { priced: mor_core::money::Priced::Publication(pb), version: 1, previous: None, price: Some(mor_core::money::Amount { unit: spec("a unit"), value: price }), payee: label });
-    let a = lab.w.everyday_act(&mut lab.c[d], mirs().money, mor_core::money::types::PRICE_TAG, t.to_map(), None, None);
+    let t = mor_core::agreements::old_money::Payload::PriceTag(mor_core::agreements::old_money::PriceTag { priced: mor_core::agreements::old_money::Priced::Publication(pb), version: 1, previous: None, price: Some(mor_core::agreements::old_money::Amount { unit: spec("a unit"), value: price }), payee: label });
+    let a = lab.w.everyday_act(&mut lab.c[d], mirs().money, mor_core::agreements::old_money::types::PRICE_TAG, t.to_map(), None, None);
     let tag = lab.own(d, &a);
     lab.sign(BEN, &tag);
     (pb, tag)
@@ -7504,7 +7504,7 @@ fn self_sale(lab: &mut Lab, d: usize, sold: Vec<agreements::Sold>, price: u64) -
 /// `f` at `line` (field 9); Ben signs it under the Money area.
 #[allow(clippy::too_many_arguments)]
 fn stretch_receipt(lab: &mut Lab, d: usize, rail: Hash, fan: Hash, proof: &[u8], tag: Hash, line: Hash, value: u64) -> Hash {
-    use mor_core::money::{Amount, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Purchase, Receipt};
     let label = lab.col.id;
     let f = lab.founding;
     let r = Fin::Receipt(Receipt { rail, proof: proof.to_vec(), payer: Some(fan), payee: label, amount: Amount { unit: spec("a unit"), value }, fulfils: tag, previous: None, forward: None, batch: None, purchase: Some(Purchase { agreement: f, line }) });
@@ -7792,7 +7792,7 @@ fn rb1_a_grant_is_quarantined_during_the_broken_stretch() {
 /// payment, never an acknowledgement adopting the stretch's.
 #[test]
 fn rb2_bq2_bq3_what_a_broken_collective_keeps_is_judged_by_the_publication_named() {
-    use mor_core::money::{Amount, Claim, Payload as Fin, Purchase};
+    use mor_core::agreements::old_money::{Amount, Claim, Payload as Fin, Purchase};
     let mut lab = Lab::new(&|_| {});
     let f = lab.founding;
     let label = lab.col.id;
@@ -7907,11 +7907,11 @@ fn rb6_a_broken_collective_cannot_close_before_the_rollback() {
 /// field 9: the receipt and the verifier's verdict on it, the rail's
 /// answers stated.
 fn push_sale(w: &mut World, ana: &mut Person, ben: &mut Person, owners: Hash, line: Hash, proof: &[u8]) -> agreements::PurchaseVerdict {
-    use mor_core::money::{Amount, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Purchase, Receipt};
     let mut svc = w.genesis(&format!("a split service {proof:?}"), vec![own_home()], None, None);
     let sid = svc.id;
     let pb = publish_under(w, ana, owners, sid, &mut [ben, &mut svc], &|_| {});
-    let tag = common::price_tag(w, &mut svc, mirs().money, mor_core::money::Priced::Publication(pb), 5, spec("a unit"), sid);
+    let tag = common::price_tag(w, &mut svc, mirs().money, mor_core::agreements::old_money::Priced::Publication(pb), 5, spec("a unit"), sid);
     let push = spec("a push rail");
     let r = Fin::Receipt(Receipt { rail: push, proof: proof.to_vec(), payer: Some(spec("a fan")), payee: sid, amount: Amount { unit: spec("a unit"), value: 5 }, fulfils: tag, previous: None, forward: None, batch: None, purchase: Some(Purchase { agreement: owners, line }) });
     let a = w.everyday_act(&mut svc, mirs().money, 2, r.to_map(), None, None);
@@ -7987,7 +7987,7 @@ fn published_resignations_and_declarations_naming_a_party() {
 /// to the collective itself as its own split service, is owed back too.
 #[test]
 fn rb2_a_payment_to_the_collective_itself_during_the_stretch_is_owed_back() {
-    use mor_core::money::{Amount, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Purchase, Receipt};
     let mut lab = Lab::new(&|_| {});
     let f = lab.founding;
     let label = lab.col.id;
@@ -8392,7 +8392,7 @@ fn f188_dq5_the_parties_of_both_branches_sign_the_settlement() {
 /// a plain notice; the alarm is kept for forks.
 #[test]
 fn f189_3_a_payment_naming_a_version_the_seller_does_not_hold_raises_the_alarm() {
-    use mor_core::money::{Amount, Claim, Payload as Fin, Purchase};
+    use mor_core::agreements::old_money::{Amount, Claim, Payload as Fin, Purchase};
     let mut l = DealLab::new();
     let d = l.d;
     let mut fan = l.w.genesis("a fan", vec![own_home()], None, None);
@@ -8462,7 +8462,7 @@ fn f189_7_no_closing_counts_while_broken_whatever_its_line() {
 /// payers are settled.
 #[test]
 fn f189_7_money_owed_back_from_the_stretch_is_a_debt_before_closing() {
-    use mor_core::money::{Amount, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Purchase, Receipt};
     let mut lab = Lab::new(&|_| {});
     let label = lab.col.id;
     let bake = lab.publish(0);
@@ -9019,7 +9019,7 @@ fn f190_qf4_a_missing_or_repeated_number_breaks_the_plan() {
 /// a closing (F189, 7).
 #[test]
 fn f190_qf5_money_owed_back_is_repaid_by_a_payment_naming_it() {
-    use mor_core::money::{Amount, PaidAt, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, PaidAt, Payload as Fin, Purchase, Receipt};
     let mut lab = Lab::new(&|_| {});
     let label = lab.col.id;
     let mut patron = lab.w.genesis("a patron", vec![own_home()], None, None);
@@ -9126,7 +9126,7 @@ fn f190_qf6_an_old_stepping_down_is_spent_once_the_member_holds_the_area_again()
 /// evidence of nothing: paying for usage invites faking usage.
 #[test]
 fn f184_a_delivery_record_counts_only_when_the_payers_claim_acknowledges_it() {
-    use mor_core::money::{Amount, Claim, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Claim, Payload as Fin, Purchase, Receipt};
     let mut lab = Lab::new(&|t| {
         let p = t.parties.clone();
         t.stakes = stakes(vec![own(vec![(p[ANA], 400_000), (p[BEN], 300_000), (p[CY], 300_000)])]);
@@ -9213,7 +9213,7 @@ fn f184_a_delivery_record_counts_only_when_the_payers_claim_acknowledges_it() {
     // as payer (F193).
     let a = lab.w.everyday_act(&mut fan, mirs().money, 3, claim, None, Some(sorted(vec![served, other, served2])));
     let a = lab.w.add(&a);
-    lab.rail_valid.push((a, mor_core::money::PaidAt::Flow(ptr)));
+    lab.rail_valid.push((a, mor_core::agreements::old_money::PaidAt::Flow(ptr)));
     assert!(read(&mut lab, &mut svc, served).is_empty(), "acknowledged by the payer's claim: it counts");
     assert!(read(&mut lab, &mut svc, served2).is_empty(), "one claim acknowledges several relays' records");
     assert_eq!(read(&mut lab, &mut svc, other), vec![relay_id], "a record of another object than the one paid for counts for nothing");
@@ -9323,7 +9323,7 @@ fn review_f190_2_the_judge_speaks_once_and_no_plain_version_decides() {
 /// the commitment (the rail refuses it), and acknowledges nothing.
 #[test]
 fn review_f190_5_the_payer_the_service_names_acknowledges_nothing() {
-    use mor_core::money::{Amount, Claim, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Claim, Payload as Fin, Purchase, Receipt};
     let mut lab = Lab::new(&|t| {
         let p = t.parties.clone();
         t.stakes = stakes(vec![own(vec![(p[ANA], 400_000), (p[BEN], 300_000), (p[CY], 300_000)])]);
@@ -9400,7 +9400,7 @@ fn review_f190_5_the_payer_the_service_names_acknowledges_nothing() {
     let mut v = lab.view();
     v.delivery_records.insert(transport);
     let puppet_claim = lab.w.v.signed_by(&puppet.id).find(|h| h.inside.spec == mirs().money).unwrap().id;
-    v.rail_valid.insert(puppet_claim, mor_core::money::PaidAt::Flow(ptr));
+    v.rail_valid.insert(puppet_claim, mor_core::agreements::old_money::PaidAt::Flow(ptr));
     assert!(v.split(&x).unwrap().unevidenced.is_empty());
 }
 
@@ -9468,7 +9468,7 @@ fn review_f190_7_a_complete_version_naming_a_tip_nobody_holds_is_a_plain_version
 /// buyer's claim, fills the relay's role.
 #[test]
 fn review_f190_5b_a_delivery_record_counts_on_a_purchase_naming_the_tag_of_the_publication_that_sells_it() {
-    use mor_core::money::{Amount, Claim, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Claim, Payload as Fin, Purchase, Receipt};
     let mut lab = Lab::new(&|t| {
         let p = t.parties.clone();
         t.stakes = stakes(vec![own(vec![(p[ANA], 400_000), (p[BEN], 300_000), (p[CY], 300_000)])]);
@@ -9494,7 +9494,7 @@ fn review_f190_5b_a_delivery_record_counts_on_a_purchase_naming_the_tag_of_the_p
         p.sold = Some(vec![agreements::Sold::Bake(song)]);
         p.plan = role_plan("relay", 100_000);
     });
-    let offer = common::price_tag(&mut lab.w, &mut svc, mirs().money, mor_core::money::Priced::Publication(sa), 1000, spec("a unit"), svc_id);
+    let offer = common::price_tag(&mut lab.w, &mut svc, mirs().money, mor_core::agreements::old_money::Priced::Publication(sa), 1000, spec("a unit"), svc_id);
     let proof = b"the fan's payment under the offer".to_vec();
     let incoming = {
         let r = Fin::Receipt(Receipt {
@@ -9534,7 +9534,7 @@ fn review_f190_5b_a_delivery_record_counts_on_a_purchase_naming_the_tag_of_the_p
     let a = lab.w.everyday_act(&mut fan, mirs().money, 3, claim.to_map(), None, Some(vec![served]));
     let a = lab.w.add(&a);
     // The fan is the payer the payment committed to (F193).
-    lab.rail_valid.push((a, mor_core::money::PaidAt::Flow(ptr)));
+    lab.rail_valid.push((a, mor_core::agreements::old_money::PaidAt::Flow(ptr)));
     let payouts = vec![
         line_payout(ids[ANA], 360, k1),
         line_payout(ids[BEN], 270, k1),
@@ -9890,7 +9890,7 @@ struct RoleLab {
 impl RoleLab {
     /// `names_fan`: the receipt the service signs names the fan as payer.
     fn new(names_fan: bool) -> RoleLab {
-        use mor_core::money::{Amount, Payload as Fin, Purchase, Receipt};
+        use mor_core::agreements::old_money::{Amount, Payload as Fin, Purchase, Receipt};
         let mut lab = Lab::new(&|t| {
             let p = t.parties.clone();
             t.stakes = stakes(vec![own(vec![(p[ANA], 400_000), (p[BEN], 300_000), (p[CY], 300_000)])]);
@@ -9925,7 +9925,7 @@ impl RoleLab {
             lab.w.add(&a)
         };
         // The service's receipt carries the rail's valid answer.
-        lab.rail_valid.push((incoming, mor_core::money::PaidAt::Flow(ptr)));
+        lab.rail_valid.push((incoming, mor_core::agreements::old_money::PaidAt::Flow(ptr)));
         RoleLab { lab, svc, fan, incoming, k1, song, ptr, rail, proof, sa }
     }
 
@@ -9934,7 +9934,7 @@ impl RoleLab {
     /// its signer as payer, matches), as the caller states it; otherwise
     /// the rail refused it, or was not asked.
     fn claim(&mut self, who: Option<&mut Person>, acks: Vec<Hash>, valid: bool) -> Hash {
-        use mor_core::money::{Amount, Claim, Payload as Fin, Purchase};
+        use mor_core::agreements::old_money::{Amount, Claim, Payload as Fin, Purchase};
         let c = Fin::Claim(Claim {
             rail: self.rail,
             proof: self.proof.clone(),
@@ -9954,7 +9954,7 @@ impl RoleLab {
         let a = self.lab.w.everyday_act(who, mirs().money, 3, c.to_map(), None, Some(sorted(acks)));
         let id = self.lab.w.add(&a);
         if valid {
-            self.lab.rail_valid.push((id, mor_core::money::PaidAt::Flow(self.ptr)));
+            self.lab.rail_valid.push((id, mor_core::agreements::old_money::PaidAt::Flow(self.ptr)));
         }
         id
     }
@@ -10093,7 +10093,7 @@ fn owed_back_lab_with(make: impl FnOnce(&mut Lab) -> (Option<Hash>, Option<Perso
 
 /// [`owed_back_lab_with`], the founding terms shaped by `f`.
 fn owed_back_lab_terms(f: &dyn Fn(&mut Terms), make: impl FnOnce(&mut Lab) -> (Option<Hash>, Option<Person>), proof: &[u8]) -> (Lab, Hash, Hash, Hash, Hash, Option<Person>) {
-    use mor_core::money::{Amount, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Purchase, Receipt};
     let mut lab = Lab::new(f);
     let (payer, person) = make(&mut lab);
     let named = payer.is_some();
@@ -10131,7 +10131,7 @@ fn patron_pays(lab: &mut Lab) -> (Option<Hash>, Option<Person>) {
 /// The payer's own claim on the payment owed back (Money type 3), naming
 /// a refund rail (key 7) where given, citing `cites`.
 fn payers_claim_on(lab: &mut Lab, payer: &mut Person, label: Hash, owed_proof: &[u8], k1: Hash, refund: Option<&[u8]>, cites: Option<Vec<Object>>) -> Hash {
-    use mor_core::money::{Amount, Claim, Payload as Fin, Purchase, Rail};
+    use mor_core::agreements::old_money::{Amount, Claim, Payload as Fin, Purchase, Rail};
     let c = Fin::Claim(Claim {
         rail: spec("a rail Module"),
         proof: owed_proof.to_vec(),
@@ -10156,7 +10156,7 @@ fn payers_claim_on(lab: &mut Lab, payer: &mut Person, label: Hash, owed_proof: &
 /// payer's own receipt counts wherever the money went.
 #[test]
 fn qg2_money_owed_back_follows_the_debt_rule() {
-    use mor_core::money::PaidAt;
+    use mor_core::agreements::old_money::PaidAt;
     let unit = spec("a unit");
     // The payer's claim names a refund rail: only a repayment there counts.
     let (mut lab, label, owed, k1, _, patron) = owed_back_lab_with(patron_pays, b"gift");
@@ -10184,7 +10184,7 @@ fn qg2_money_owed_back_follows_the_debt_rule() {
 /// of 10, the refund rail repays it, as before F255.
 #[test]
 fn f255_the_vault_limit_protects_a_refund_to_the_refund_rail() {
-    use mor_core::money::{vault_declaration, PaidAt, VaultEntry};
+    use mor_core::agreements::old_money::{vault_declaration, PaidAt, VaultEntry};
     let unit = spec("a unit");
     for (limit, rail_repays) in [(5u64, false), (10, true)] {
         let with_vault = |lab: &mut Lab| {
@@ -10216,7 +10216,7 @@ fn f255_the_vault_limit_protects_a_refund_to_the_refund_rail() {
 /// newer one); with no act of theirs on it, the pointer in force.
 #[test]
 fn qg2_the_pointer_the_payers_own_acts_hold() {
-    use mor_core::money::PaidAt;
+    use mor_core::agreements::old_money::PaidAt;
     let unit = spec("a unit");
     let (mut lab, label, owed, k1, _, patron) = owed_back_lab_with(patron_pays, b"gift");
     let mut patron = patron.unwrap();
@@ -10241,7 +10241,7 @@ fn qg2_the_pointer_the_payers_own_acts_hold() {
 /// names (key 7).
 #[test]
 fn a_refund_to_a_fresh_identity_is_repaid_at_the_refund_rail_its_claim_names() {
-    use mor_core::money::{Amount, Claim, PaidAt, Payload as Fin, Purchase, Rail};
+    use mor_core::agreements::old_money::{Amount, Claim, PaidAt, Payload as Fin, Purchase, Rail};
     let (mut lab, label, owed, k1, _, once) = owed_back_lab_with(
         |lab| {
             let p = lab.w.genesis("a fresh identity hosted by its own wallet", vec![own_home()], None, None);
@@ -10368,7 +10368,7 @@ fn f197_a_notice_with_a_deadline_then_the_collective_may_close() {
     // lapsed notice leaves nothing open, and the debt blocks.
     let (mut lab, label, owed, _, rot1, carla_p) = owed_back_lab_with(patron_pays, b"a penny");
     let mut carla_p = carla_p.expect("a payer with a chain");
-    let ptr = mor_core::money::Payload::PayeePointer(mor_core::money::PayeePointer { payee: carla_p.id, version: 1, previous: None, rails: vec![mor_core::money::Rail { module: spec("a rail Module"), address: b"carla's wallet".to_vec() }] });
+    let ptr = mor_core::agreements::old_money::Payload::PayeePointer(mor_core::agreements::old_money::PayeePointer { payee: carla_p.id, version: 1, previous: None, rails: vec![mor_core::agreements::old_money::Rail { module: spec("a rail Module"), address: b"carla's wallet".to_vec() }] });
     let a = lab.w.everyday_act(&mut carla_p, mirs().money, 0, ptr.to_map(), None, None);
     lab.w.add(&a);
     let n = notice(&mut lab, owed, vec![carla_p.id]);
@@ -10666,7 +10666,7 @@ impl ServiceDeal {
     /// `by`, following `fulfils` and naming in field 9 the ownership
     /// agreement `purchase` at its founding version.
     fn receipt(w: &mut World, by: &mut Person, payee: Hash, payer: Hash, fulfils: Hash, purchase: Option<Hash>, proof: &[u8]) -> Hash {
-        use mor_core::money::{Amount, Payload as Fin, Purchase, Receipt};
+        use mor_core::agreements::old_money::{Amount, Payload as Fin, Purchase, Receipt};
         let r = Fin::Receipt(Receipt {
             rail: spec("a rail Module"),
             proof: proof.to_vec(),
@@ -10753,14 +10753,14 @@ fn f215_a_lone_sellers_publication_is_the_agreement_with_the_buyer() {
     let (bid, fid, deal, sid) = (l.ben.id, l.fan.id, l.deal, l.svc.id);
     let song = l.song;
     let lone = common::lone_publication(&mut l.w, &mut l.ben, &mirs(), vec![agreements::Sold::Bake(song)], None);
-    let tag = common::price_tag(&mut l.w, &mut l.ben, mirs().money, mor_core::money::Priced::Publication(lone), 1000, spec("a unit"), bid);
+    let tag = common::price_tag(&mut l.w, &mut l.ben, mirs().money, mor_core::agreements::old_money::Priced::Publication(lone), 1000, spec("a unit"), bid);
     let mut ben = l.ben.clone();
     let paid = ServiceDeal::receipt(&mut l.w, &mut ben, bid, fid, tag, None, b"a lone sale");
     let e = common::stand_in_answers(view(&l.w)).purchase(&paid).unwrap().unwrap();
     assert_eq!(e.verdict, agreements::PurchaseVerdict::Purchase, "accepted under the publication's terms");
     // A publication the owners' side did not sign sells nothing.
     let alone = publish_under(&mut l.w, &mut l.ana, deal, sid, &mut [&mut l.svc], &|_| {});
-    let tag = common::price_tag(&mut l.w, &mut l.svc, mirs().money, mor_core::money::Priced::Publication(alone), 1000, spec("a unit"), sid);
+    let tag = common::price_tag(&mut l.w, &mut l.svc, mirs().money, mor_core::agreements::old_money::Priced::Publication(alone), 1000, spec("a unit"), sid);
     let mut svc = l.svc.clone();
     let x = ServiceDeal::receipt(&mut l.w, &mut svc, sid, fid, tag, Some(deal), b"outside");
     assert!(matches!(common::stand_in_answers(view(&l.w)).purchase(&x).unwrap().unwrap().verdict, agreements::PurchaseVerdict::NoPurchase { why } if why.contains("does not count")));
@@ -10790,7 +10790,7 @@ fn t1_a_purchase_under_either_agreement_holding_a_stake_in_the_work() {
     let p_own = publish_under(&mut w, &mut ana, own, aid, &mut [], &|_| {});
     let p_shared = publish_under(&mut w, &mut ana, shared, aid, &mut [&mut ben], &|_| {});
     for (p, owners, proof) in [(p_own, own, b"under her own".as_slice()), (p_shared, shared, b"under the shared deal".as_slice())] {
-        let tag = common::price_tag(&mut w, &mut ana, mirs().money, mor_core::money::Priced::Publication(p), 1000, spec("a unit"), aid);
+        let tag = common::price_tag(&mut w, &mut ana, mirs().money, mor_core::agreements::old_money::Priced::Publication(p), 1000, spec("a unit"), aid);
         let paid = ServiceDeal::receipt(&mut w, &mut ana, aid, fan.id, tag, Some(owners), proof);
         assert_eq!(common::stand_in_answers(view(&w)).purchase(&paid).unwrap().unwrap().verdict, agreements::PurchaseVerdict::Purchase, "a purchase under the publication its tag names");
     }
@@ -10812,7 +10812,7 @@ impl ServiceDeal {
     /// receipted by its split service, with the fan's claim acknowledging `acks`, its rail proof valid: the
     /// payer the payment commits to is the fan (F193).
     fn sale(&mut self, proof: &[u8], acks: Vec<Hash>) -> (Hash, Hash) {
-        use mor_core::money::{Amount, Claim, Payload as Fin, Purchase};
+        use mor_core::agreements::old_money::{Amount, Claim, Payload as Fin, Purchase};
         let (sid, fid, deal, song) = (self.svc.id, self.fan.id, self.deal, self.publication);
         let mut svc = self.svc.clone();
         let r = ServiceDeal::receipt(&mut self.w, &mut svc, sid, fid, song, Some(deal), proof);
@@ -10868,7 +10868,7 @@ fn review_7_2_a_role_share_is_named_by_its_role() {
     ps.push(agreements::Payout { role: Some("relay".into()), evidence: Some(e2), ..payout(r2.id, 100) });
     let x = l.split(receipt, ps.clone(), vec![]);
     let mut v = view(&l.w);
-    v.rail_valid.insert(claim, mor_core::money::PaidAt::Flow(spec("a pointer")));
+    v.rail_valid.insert(claim, mor_core::agreements::old_money::PaidAt::Flow(spec("a pointer")));
     let e = v.split(&x).unwrap();
     assert!(e.unevidenced.is_empty() && e.unplanned.is_empty() && e.unequal_roles.is_empty(), "{e:?}");
     // Unequal: 150 and 50.
@@ -10876,13 +10876,13 @@ fn review_7_2_a_role_share_is_named_by_its_role() {
     ps[3].amount = 50;
     let x = l.split(receipt, ps.clone(), vec![]);
     let mut v = view(&l.w);
-    v.rail_valid.insert(claim, mor_core::money::PaidAt::Flow(spec("a pointer")));
+    v.rail_valid.insert(claim, mor_core::agreements::old_money::PaidAt::Flow(spec("a pointer")));
     assert_eq!(v.split(&x).unwrap().unequal_roles, vec!["relay".to_string()]);
     // A role the plan does not name.
     ps[3].role = Some("mastering".into());
     let x = l.split(receipt, ps, vec![]);
     let mut v = view(&l.w);
-    v.rail_valid.insert(claim, mor_core::money::PaidAt::Flow(spec("a pointer")));
+    v.rail_valid.insert(claim, mor_core::agreements::old_money::PaidAt::Flow(spec("a pointer")));
     assert_eq!(v.split(&x).unwrap().unplanned, vec![r2.id]);
 }
 
@@ -10987,7 +10987,7 @@ fn f210_one_record_is_spent_for_its_payers_other_claims() {
     let x2 = split_for(&mut l, r2);
     let mut v = view(&l.w);
     for c in [c1, c2] {
-        v.rail_valid.insert(c, mor_core::money::PaidAt::Flow(spec("a pointer")));
+        v.rail_valid.insert(c, mor_core::agreements::old_money::PaidAt::Flow(spec("a pointer")));
     }
     assert!(v.split(&x1).unwrap().unevidenced.is_empty(), "the first claim acknowledging it");
     assert_eq!(v.split(&x2).unwrap().unevidenced, vec![relay.id], "spent for the payer's other claim");
@@ -11102,7 +11102,7 @@ fn f218_the_default_holder_is_the_creator_who_opened_the_claim() {
 /// conformance); the window before the service follows is a stated cost.
 #[test]
 fn f217_a_stakes_sale_takes_effect_on_the_sellers_own_line() {
-    use mor_core::money::{Amount, Payload as Fin, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Receipt};
     let mut l = ServiceDeal::new();
     let (bid, deal) = (l.ben.id, l.deal);
     let mut carla = l.w.genesis("carla, who buys", vec![own_home()], None, None);
@@ -11156,7 +11156,7 @@ fn f217_a_stakes_sale_takes_effect_on_the_sellers_own_line() {
 /// share off the top, and the owners' line by the WE's stake.
 #[test]
 fn f216_a_publication_carries_two_agreements() {
-    use mor_core::money::{Amount, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Purchase, Receipt};
     let mut w = World::new();
     let mut ana = w.genesis("ana", vec![own_home()], None, None);
     let mut ben = w.genesis("ben", vec![own_home()], None, None);
@@ -11746,7 +11746,7 @@ fn ben_sells(l: &mut ServiceDeal, buyer: &mut Person, share: u64, record: Vec<Ha
 /// edge, the seller's next rotation.
 #[test]
 fn f223_from_the_services_first_split_citing_the_transfer_the_buyer_is_owed() {
-    use mor_core::money::{Amount, Payload as Fin, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Receipt};
     let mut l = ServiceDeal::new();
     let bid = l.ben.id;
     let mut carla = l.w.genesis("carla, who buys", vec![own_home()], None, None);
@@ -11805,7 +11805,7 @@ fn f223_from_the_services_first_split_citing_the_transfer_the_buyer_is_owed() {
 /// the chain signatures', never the order the transfers were written in.
 #[test]
 fn f224_a_stake_sold_twice_is_settled_on_the_sellers_own_line() {
-    use mor_core::money::{Amount, Claim, Payload as Fin};
+    use mor_core::agreements::old_money::{Amount, Claim, Payload as Fin};
     let mut l = ServiceDeal::new();
     let bid = l.ben.id;
     let mut carla = l.w.genesis("carla", vec![own_home()], None, None);
@@ -11892,7 +11892,7 @@ fn owned_by(w: &mut World, by: &mut Person, work: Hash, holders: &[(Hash, u64)],
 /// A split of a 1000- (or `value`-) unit receipt `svc` signs for the
 /// publication `pb`, naming `owners` in field 9, with these payouts.
 fn split_through(w: &mut World, svc: &mut Person, pb: Hash, owners: Hash, value: u64, payouts: Vec<agreements::Payout>, to: Vec<Hash>, proof: &[u8]) -> Hash {
-    use mor_core::money::{Amount, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Purchase, Receipt};
     let r = Fin::Receipt(Receipt { rail: spec("a rail Module"), proof: proof.to_vec(), payer: Some(spec("a fan")), payee: svc.id, amount: Amount { unit: spec("a unit"), value }, fulfils: pb, previous: None, forward: None, batch: None, purchase: Some(Purchase { agreement: owners, line: owners }) });
     let a = w.everyday_act(svc, mirs().money, 2, r.to_map(), None, None);
     let receipt = w.add(&a);
@@ -13346,7 +13346,7 @@ fn an_issuance_3_7ac() {
         size: 200_000,
         new_holders: vec![(ivy.id, 1_000_000)],
         period: Value::Uint(10),
-        price: Some(mor_core::money::Amount { unit, value: 10_000 }),
+        price: Some(mor_core::agreements::old_money::Amount { unit, value: 10_000 }),
         words: Some("A fifth, for the studio.".into()),
         more: None,
     };
@@ -13581,17 +13581,17 @@ fn the_collectives_own_reserve_3_7ai() {
         let ids = lab.ids();
         let mut svc = lab.w.genesis("a split service", vec![own_home()], None, None);
         let sa = lab.split_agreement_with(&mut svc, &|p| p.partners = vec![agreements::Partner { identity: label, share: 100_000, label: None }]);
-        let r = mor_core::money::Payload::Receipt(mor_core::money::Receipt {
+        let r = mor_core::agreements::old_money::Payload::Receipt(mor_core::agreements::old_money::Receipt {
             rail: spec("a rail Module"),
             proof: vec![],
             payer: Some(spec("a fan")),
             payee: svc.id,
-            amount: mor_core::money::Amount { unit: spec("a unit"), value: 1000 },
+            amount: mor_core::agreements::old_money::Amount { unit: spec("a unit"), value: 1000 },
             fulfils: sa,
             previous: None,
             forward: None,
             batch: None,
-            purchase: Some(mor_core::money::Purchase { agreement: f, line: f }),
+            purchase: Some(mor_core::agreements::old_money::Purchase { agreement: f, line: f }),
         });
         let a = lab.w.everyday_act(&mut svc, mirs().money, 2, r.to_map(), None, None);
         let r1 = lab.w.add(&a);
@@ -13613,13 +13613,13 @@ fn the_collectives_own_reserve_3_7ai() {
     assert!(e.problems.is_empty() && e.mismatched.is_empty() && e.partners_mismatched.is_empty() && e.unplanned.is_empty(), "{e:?}");
     assert!(e.own_not_to_vault.is_empty());
     // The label's receipts for its part: one paid to its vault, one to its flow.
-    let own_receipt = |lab: &mut Lab, at: mor_core::money::PaidAt| {
-        let rc = mor_core::money::Payload::Receipt(mor_core::money::Receipt {
+    let own_receipt = |lab: &mut Lab, at: mor_core::agreements::old_money::PaidAt| {
+        let rc = mor_core::agreements::old_money::Payload::Receipt(mor_core::agreements::old_money::Receipt {
             rail: spec("a rail Module"),
             proof: vec![],
             payer: Some(svc.id),
             payee: label,
-            amount: mor_core::money::Amount { unit: spec("a unit"), value: 100 },
+            amount: mor_core::agreements::old_money::Amount { unit: spec("a unit"), value: 100 },
             fulfils: x,
             previous: None,
             forward: None,
@@ -13631,9 +13631,9 @@ fn the_collectives_own_reserve_3_7ai() {
         lab.rail_valid.push((id, at));
         id
     };
-    own_receipt(&mut lab, mor_core::money::PaidAt::VaultEntry(label, 0));
+    own_receipt(&mut lab, mor_core::agreements::old_money::PaidAt::VaultEntry(label, 0));
     assert!(lab.view().split(&x).unwrap().own_not_to_vault.is_empty(), "paid to the vault");
-    let flow = own_receipt(&mut lab, mor_core::money::PaidAt::Flow(spec("the label's pointer")));
+    let flow = own_receipt(&mut lab, mor_core::agreements::old_money::PaidAt::Flow(spec("the label's pointer")));
     assert_eq!(lab.view().split(&x).unwrap().own_not_to_vault, vec![flow], "paid to the flow, split again");
 }
 
@@ -13761,7 +13761,7 @@ fn a_departed_holder_vanishes_3_7ag() {
 /// deal's pointer alone, or to its parties, it binds no one.
 #[test]
 fn owners_see_the_money_3_7af() {
-    use mor_core::money::{Amount, Obligation, Payload as Fin};
+    use mor_core::agreements::old_money::{Amount, Obligation, Payload as Fin};
     let (mut lab, mut dana, k) = owned_label(100_000);
     let ids = lab.ids();
     let label = lab.col.id;
@@ -14388,7 +14388,7 @@ fn a_grants_limits_take_a_clients_verdict_f345() {
 /// does not reach receipts backs no receipt, and its receipt pays nothing.
 #[test]
 fn a_persons_lane_signs_its_receipts_and_claims_f350() {
-    use mor_core::money::{types as money_types, Amount, Claim, Obligation, Payload as Fin, PaidAt, Receipt};
+    use mor_core::agreements::old_money::{types as money_types, Amount, Claim, Obligation, Payload as Fin, PaidAt, Receipt};
     let mut w = World::new();
     let mut p = w.genesis("a payer", vec![own_home()], None, None);
     let mut q = w.genesis("a payee", vec![own_home()], None, None);
@@ -14529,11 +14529,11 @@ fn a_persons_lane_signs_its_receipts_and_claims_f350() {
 /// drawn by `by` for it and signed by `cosigners`.
 fn label_pointer(lab: &mut Lab, by: usize, cosigners: &[usize]) -> Hash {
     let label = lab.col.id;
-    let p = mor_core::money::Payload::PayeePointer(mor_core::money::PayeePointer {
+    let p = mor_core::agreements::old_money::Payload::PayeePointer(mor_core::agreements::old_money::PayeePointer {
         payee: label,
         version: 1,
         previous: None,
-        rails: vec![mor_core::money::Rail { module: spec("a rail Module"), address: b"an address".to_vec() }],
+        rails: vec![mor_core::agreements::old_money::Rail { module: spec("a rail Module"), address: b"an address".to_vec() }],
     });
     let mut d = lab.m[by].acting_for(label, vec![label]);
     let x = lab.w.everyday_act(&mut d, mirs().money, 0, p.to_map(), None, None);
@@ -14546,12 +14546,12 @@ fn label_pointer(lab: &mut Lab, by: usize, cosigners: &[usize]) -> Hash {
 
 /// A receipt the label is paid by (Money type 2), payee the label.
 fn label_receipt(label: Hash, value: u64) -> Vec<(Value, Value)> {
-    mor_core::money::Payload::Receipt(mor_core::money::Receipt {
+    mor_core::agreements::old_money::Payload::Receipt(mor_core::agreements::old_money::Receipt {
         rail: spec("a rail Module"),
         proof: vec![],
         payer: Some(spec("a fan")),
         payee: label,
-        amount: mor_core::money::Amount { unit: spec("a unit"), value },
+        amount: mor_core::agreements::old_money::Amount { unit: spec("a unit"), value },
         fulfils: spec("an offer"),
         previous: None,
         forward: None,
@@ -14628,11 +14628,11 @@ fn a_collectives_pointer_signed_by_its_money_area_f358() {
     });
     let label = lab.col.id;
     let pointer = |lab: &mut Lab, st: &mut Person, version: u64, previous: Option<Hash>, address: &[u8]| -> Hash {
-        let p = mor_core::money::Payload::PayeePointer(mor_core::money::PayeePointer {
+        let p = mor_core::agreements::old_money::Payload::PayeePointer(mor_core::agreements::old_money::PayeePointer {
             payee: label,
             version,
             previous,
-            rails: vec![mor_core::money::Rail { module: spec("a rail"), address: address.to_vec() }],
+            rails: vec![mor_core::agreements::old_money::Rail { module: spec("a rail"), address: address.to_vec() }],
         });
         let x = lab.w.everyday_act(st, mirs().money, 0, p.to_map(), None, None);
         lab.w.add(&x)
@@ -14927,7 +14927,7 @@ fn a_member_keys_text_names_its_version_text_rule_14() {
 /// area; Cy, holding no Money area, signs none that counts.
 #[test]
 fn a_member_key_signs_every_money_act_of_its_area_money_rule_7() {
-    use mor_core::money::{Amount, Obligation, Payload as Fin, Receipt};
+    use mor_core::agreements::old_money::{Amount, Obligation, Payload as Fin, Receipt};
     let mut lab = Lab::new(&|_| {});
     let label = lab.col.id;
     let mut b = lab.m[BEN].acting_for(label, vec![label]);
@@ -15001,7 +15001,7 @@ fn a_keepers_later_rotation_never_undoes_what_its_records_placed_rule_42() {
 /// pays under; an act naming nothing of the deal belongs to none.
 #[test]
 fn a_receipt_belongs_to_a_deal_through_what_it_fulfils() {
-    use mor_core::money::{Amount, Obligation, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Obligation, Payload as Fin, Purchase, Receipt};
     let mut w = World::new();
     let mut ana = w.genesis("ana", vec![own_home()], None, None);
     let mut ben = w.genesis("ben", vec![own_home()], None, None);
@@ -15025,7 +15025,7 @@ fn a_receipt_belongs_to_a_deal_through_what_it_fulfils() {
 
 /// A payout receipt `by` signs in its own name for `value`, naming `split`.
 fn s7g_payout_receipt(w: &mut World, by: &mut Person, split: Hash, value: u64, proof: &[u8]) -> Hash {
-    use mor_core::money::{Amount, Payload as Fin, Receipt};
+    use mor_core::agreements::old_money::{Amount, Payload as Fin, Receipt};
     let r = Fin::Receipt(Receipt { rail: spec("a rail Module"), proof: proof.to_vec(), payer: Some(spec("the service")), payee: by.id, amount: Amount { unit: spec("a unit"), value }, fulfils: split, previous: None, forward: None, batch: None, purchase: None });
     let a = w.everyday_act(by, mirs().money, 2, r.to_map(), None, None);
     w.add(&a)
@@ -15118,7 +15118,7 @@ fn s7g_a_split_that_does_not_sum_matches_no_receipt() {
 /// and the first payer's acknowledgement then fills no role share.
 #[test]
 fn s7j_a_referral_through_a_route_is_the_first_payers() {
-    use mor_core::money::{Amount, Claim, Forward, Payload as Fin, Purchase, Receipt};
+    use mor_core::agreements::old_money::{Amount, Claim, Forward, Payload as Fin, Purchase, Receipt};
     for cites in [true, false] {
         let mut l = ServiceDeal::with(&|p| p.plan = role_plan("relay", 200_000));
         let mut r1 = l.w.genesis("a relay, routes", vec![own_home()], None, None);
@@ -15151,7 +15151,7 @@ fn s7j_a_referral_through_a_route_is_the_first_payers() {
         let x = l.split(last, ps, vec![]);
         let mut v = common::stand_in_payments(view(&l.w));
         for id in [first, claim, last] {
-            v.rail_valid.insert(id, mor_core::money::PaidAt::Flow(spec("a pointer")));
+            v.rail_valid.insert(id, mor_core::agreements::old_money::PaidAt::Flow(spec("a pointer")));
         }
         assert_eq!(v.route_buyer(&last), if cites { agreements::RouteBuyer::FirstPayer { payer: fid, claim } } else { agreements::RouteBuyer::OwnAccount { service: Some(swid), astray: vec![] } });
         let e = v.split(&x).unwrap();
@@ -15289,7 +15289,7 @@ mod second_model {
                 Value::Bytes(b) => Hash::try_from(&b[..]).map_err(|_| AgreementsError::Shape("treasury: a treasurer")),
                 _ => Err(AgreementsError::Shape("treasury: a treasurer")),
             }).collect::<Result<Vec<Hash>, _>>()?;
-            let kinds = (0..=mor_core::money::types::PRICE_TAG).map(|type_| Kind::Type { spec: mirs().money, type_ }).collect();
+            let kinds = (0..=mor_core::agreements::old_money::types::PRICE_TAG).map(|type_| Kind::Type { spec: mirs().money, type_ }).collect();
             Ok(Answers {
                 areas: Some(vec![Area { name: "Treasury".into(), holders, threshold: *n, kinds: Some(kinds), fields: Some(vec![FieldRef::Task(6), FieldRef::Task(7)]), id: 0, limits: None }]),
                 ..Answers::default()
@@ -15379,7 +15379,7 @@ mod second_model {
         // 2. A payee pointer Ana drafts and Ben signs, Cy not: the area takes
         // it out of Money's rule of any two; it does not count.
         let mut ana = lab.m[ANA].acting_for(lab.col.id, lab.decisions());
-        let p = mor_core::money::Payload::PayeePointer(mor_core::money::PayeePointer { payee: lab.col.id, version: 1, previous: None, rails: vec![mor_core::money::Rail { module: spec("a rail Module"), address: b"an address".to_vec() }] });
+        let p = mor_core::agreements::old_money::Payload::PayeePointer(mor_core::agreements::old_money::PayeePointer { payee: lab.col.id, version: 1, previous: None, rails: vec![mor_core::agreements::old_money::Rail { module: spec("a rail Module"), address: b"an address".to_vec() }] });
         let a = lab.w.everyday_act(&mut ana, mirs().money, 0, p.to_map(), None, None);
         let p2 = lab.w.add(&a);
         lab.sign(BEN, &p2);
@@ -15467,7 +15467,7 @@ mod second_model_by_share {
         }
 
         fn act_answer(&self, t: &Terms, inside: &mor_core::act::Inside) -> Option<Value> {
-            if inside.spec != mirs().money || inside.type_ > mor_core::money::types::PRICE_TAG {
+            if inside.spec != mirs().money || inside.type_ > mor_core::agreements::old_money::types::PRICE_TAG {
                 return Some(Value::Array(vec![Value::Uint(0), Value::Array(vec![Value::Uint(0)])]));
             }
             Some(Value::Array(vec![Value::Uint(0), Value::Array(vec![Value::Uint(2), counted(t)])]))
@@ -15476,7 +15476,7 @@ mod second_model_by_share {
         // Its query answer lists each Money act type's power by share (key 2,
         // Agreements draft 20): its answer for each such act is that power.
         fn powers_by_share(&self, t: &Terms) -> Vec<((Hash, u64), Value)> {
-            (0..=mor_core::money::types::PRICE_TAG).map(|ty| ((mirs().money, ty), counted(t))).collect()
+            (0..=mor_core::agreements::old_money::types::PRICE_TAG).map(|ty| ((mirs().money, ty), counted(t))).collect()
         }
 
         fn clone_powers(&self, _: &Terms, _: &Terms, ops: &[Change], ext: &dyn Fn(&Hash) -> Result<Vec<u64>, AgreementsError>) -> Result<Vec<Power>, AgreementsError> {
@@ -15519,7 +15519,7 @@ mod second_model_by_share {
     /// A payee pointer drafted by `by`, signed by `signers`.
     fn pointer(lab: &mut Lab, by: usize, signers: &[usize]) -> Hash {
         let mut d = lab.m[by].acting_for(lab.col.id, lab.decisions());
-        let p = mor_core::money::Payload::PayeePointer(mor_core::money::PayeePointer { payee: lab.col.id, version: 1, previous: None, rails: vec![mor_core::money::Rail { module: spec("a rail Module"), address: b"an address".to_vec() }] });
+        let p = mor_core::agreements::old_money::Payload::PayeePointer(mor_core::agreements::old_money::PayeePointer { payee: lab.col.id, version: 1, previous: None, rails: vec![mor_core::agreements::old_money::Rail { module: spec("a rail Module"), address: b"an address".to_vec() }] });
         let a = lab.w.everyday_act(&mut d, mirs().money, 0, p.to_map(), None, None);
         let x = lab.w.add(&a);
         for s in signers {

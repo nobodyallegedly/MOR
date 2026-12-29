@@ -5,7 +5,7 @@
 
 use mor_core::act::Scheme;
 use mor_core::cbor::{self, Value};
-use mor_core::money::*;
+use mor_core::agreements::old_money::*;
 use mor_core::hash::{sha256, Hash};
 use mor_core::identity::SigningKey;
 use mor_core::sig::SchnorrKey;

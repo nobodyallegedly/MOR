@@ -18,7 +18,7 @@ use super::formats::{
 };
 use crate::act::Inside;
 use crate::cbor::{self, Value};
-use crate::money::Amount;
+use crate::agreements::old_money::Amount;
 use crate::hash::Hash;
 
 /// Agreements act types this set adds (numbers are technical choices, as field

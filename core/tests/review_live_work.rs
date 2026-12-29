@@ -35,7 +35,7 @@ mod common;
 use common::{own_home, Person, World};
 use mor_core::act::Object;
 use mor_core::cbor::Value;
-use mor_core::money::{Amount, Claim, PaidAt, Payload as Fin, Purchase, Receipt};
+use mor_core::agreements::old_money::{Amount, Claim, PaidAt, Payload as Fin, Purchase, Receipt};
 use mor_core::hash::{sha256, Hash};
 use mor_core::agreements::{self, AgreementsView, Mirs, PurchaseVerdict, SaleState, Terms};
 use mor_core::envelopes::vow::Vow;
@@ -102,7 +102,7 @@ fn publication(w: &mut World, p: &mut Person, work: Hash, locked: Hash) -> Hash 
 fn lone_offer(w: &mut World, p: &mut Person, sold: agreements::Sold, words: Option<&str>) -> Hash {
     let pubn = common::lone_publication(w, p, &mirs(), vec![sold], words);
     let id = p.id;
-    common::price_tag(w, p, mirs().money, mor_core::money::Priced::Publication(pubn), 300, spec("a unit"), id)
+    common::price_tag(w, p, mirs().money, mor_core::agreements::old_money::Priced::Publication(pubn), 300, spec("a unit"), id)
 }
 
 /// A receipt in `payee`'s name for `payer`'s payment following `fulfils`,
@@ -300,7 +300,7 @@ fn today_a_publication_under_any_name_is_sold_under_the_agreement_claiming_that_
     sign(&mut w, &mut club, &pid);
     assert!(view(&w).publication(&pid).unwrap().counts);
     let did = dario.id;
-    let offer = common::price_tag(&mut w, &mut dario, mirs().money, mor_core::money::Priced::Publication(pid), 300, spec("a unit"), did);
+    let offer = common::price_tag(&mut w, &mut dario, mirs().money, mor_core::agreements::old_money::Priced::Publication(pid), 300, spec("a unit"), did);
     let r = receipt(&mut w, &mut dario, fan.id, offer, Some(d), b"the fan paid the owners");
     let p = common::stand_in_answers(view(&w)).purchase(&r).unwrap().expect("judged");
     assert_eq!(p.verdict, PurchaseVerdict::Purchase, "a purchase under the claiming agreement, the name being any hash");

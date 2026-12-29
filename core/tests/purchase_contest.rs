@@ -20,7 +20,7 @@ use mor_core::agreements::{self, AgreementsView, Mirs, PurchaseVerdict, SaleStat
 use mor_core::cbor::Value;
 use mor_core::envelopes::vow::Vow;
 use mor_core::hash::{sha256, Hash};
-use mor_core::money::{Amount, Claim, PaidAt, Payload as Fin, Receipt};
+use mor_core::agreements::old_money::{Amount, Claim, PaidAt, Payload as Fin, Receipt};
 
 fn mirs() -> Mirs {
     let t = |s: &str| sha256(format!("{s}, test value until the freeze").as_bytes());
@@ -66,7 +66,7 @@ fn offer(w: &mut World, p: &mut Person, sold: agreements::Sold, price: u64, word
         return pubn;
     }
     let id = p.id;
-    common::price_tag(w, p, mirs().money, mor_core::money::Priced::Publication(pubn), price, spec("a unit"), id)
+    common::price_tag(w, p, mirs().money, mor_core::agreements::old_money::Priced::Publication(pubn), price, spec("a unit"), id)
 }
 
 /// A proven offer: access to the recording, under an access cMIP's terms.
