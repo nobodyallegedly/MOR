@@ -275,3 +275,11 @@ His words: "I think it works. New terms point to the old one, so the chain is th
 1. **Agreements, 5.4.2(e).** Old: "the condition is met where every known party has signed, among the acts of (a), an act of its own that names this agreement, each party by its own key …". New: "the condition is met where every known party has signed, among the acts of (a), an act of its own: a Statement that would dissolve this agreement, or its assent to Terms whose `closing_pointer` names it (rule 5.4.4); each party by its own key …". Who must sign, and how many, is unchanged.
 
 Result sha256 `d839f2ff172f6d603133b654344e823fff828279cc4fd31842cf69ea68d31b62`, 1,902 lines.
+
+## 29 December, a holder's standing to contest: barred only by an obligation answered not met (the ledger: "Dubsar's reads of the rewrite …", the Then lines of 18:01–18:07)
+
+His words: "Wait… again, no rotation is needed to change the pointer. Unless Ana was paying from her vault. Maybe we found lack of elegance here. The pointer should not matter anymore, the receipt should."; "But the pointer has a chain, and following the chain one should find the matching pointer from the receipt, valid at some point in the past. / If Ana truly did not want the right to contest she would have asked a refund. So, because it’s a si ole technicality we can find a simple solution"; on the sentence, "It needs to be in a language that makes sense and that leaves no room to multiple interpretations, it is bound to sound a bit legalese. / I don’t have the Mor definition of filling in mind, so I don’t understand the sentence."; after the definitions were set beside it, "Yes, thanking for digging out the context". DubLaw's finding L2; Agreements under his two warnings.
+
+1. **Agreements, 5.13.1.** Old: "or a filling's holder whose filling counts and whose own obligations under it the body's cMIP answers met (task 18);". New: "or a filling's holder whose filling counts and none of whose own obligations under it the body's cMIP answers not met (task 18);". A disputed obligation (rule 5.7.7) and one not yet answered no longer bar the holder; one answered not met does.
+
+Result sha256 `1ce6d3e53af612279e6d348d4b8a21a15c4aa843c7f7d0b1357ac79788c48bb8`, 1,902 lines.
