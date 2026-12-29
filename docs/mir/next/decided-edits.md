@@ -242,3 +242,11 @@ OLD: `assent`, `counter_signature`, `contest`, `resolve`, or the `mspec` of the 
 NEW: `assent`, `contest`, `resolve`, or the `mspec` of the kind's cMIP
 
 Result sha256 `4baf8aaae9afe18ce9bfe1144a98a27ed1b1f0526d688acaaa34245c14ce74a3`, 1,902 lines. The companion (`MIR-companion.md`), `glossary.md` and `terms-inventory.md` still describe the counter signature; the companion's revision follows the one merge.
+
+## 29 December, the vault source's cost stated (the ledger: the Then line of 16:19 in "The counter signature goes …")
+
+His words: "Yes, I mean, these are for telling the world “pay me here”, being public is fine". Item 3.13 of the review windows' note.
+
+1. **Money, §3, the vault entry.** Added after "the source's form is the rail Module's, the entry's the encoding's (§6).": "*Stated cost*: a source published in a chain act is readable by all, and what it reveals of the payee's receipts on that rail is the rail Module's to state."
+
+Result sha256 `cb8b9a20ccef04f392a89b877ffa46c431466b9e5fb1457d3e1e1a425a33275a`, 1,902 lines.
