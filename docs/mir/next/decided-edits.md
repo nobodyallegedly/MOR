@@ -283,3 +283,11 @@ His words: "Wait… again, no rotation is needed to change the pointer. Unless A
 1. **Agreements, 5.13.1.** Old: "or a filling's holder whose filling counts and whose own obligations under it the body's cMIP answers met (task 18);". New: "or a filling's holder whose filling counts and none of whose own obligations under it the body's cMIP answers not met (task 18);". A disputed obligation (rule 5.7.7) and one not yet answered no longer bar the holder; one answered not met does.
 
 Result sha256 `1ce6d3e53af612279e6d348d4b8a21a15c4aa843c7f7d0b1357ac79788c48bb8`, 1,902 lines.
+
+## 29 December, a filling's tie ends only once there has been an obligation and all are met (the ledger: "Dubsar's reads of the rewrite …", the Then lines of 18:08–18:13)
+
+His words: "A filling that owes nothing yet…. Example please"; to the workshop example, "Right… she holds an option… and she has an obligation to act or not act on that option by the payment deadline. So, it isn’t quite true that she has no obligation. In this scenario, her silence can settle it."; "Right, there is a deadline. Therefore there is an anchoring. Her true assent is payment before deadline. / Agreed on the change". DubLaw's question LQ; Agreements under his two warnings.
+
+1. **Agreements, 5.11.5.** Old: "once every obligation to and from a filling is met, the filling's tie to the agreement is at an end". New: "once there has been at least one obligation to or from a filling and every one of them is met, the filling's tie to the agreement is at an end". The empty case (a filling that owes nothing and is owed nothing at all) no longer severs the filling at birth; an obligation not yet due is an obligation, pending the body's cMIP's answer, as his reading says.
+
+Result sha256 `5c7f17fdd343e65de0159841d28871e5d849fa81d44ab55b2547612107d6a398`, 1,902 lines.
