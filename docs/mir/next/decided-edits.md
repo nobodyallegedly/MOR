@@ -250,3 +250,11 @@ His words: "Yes, I mean, these are for telling the world “pay me here”, bein
 1. **Money, §3, the vault entry.** Added after "the source's form is the rail Module's, the entry's the encoding's (§6).": "*Stated cost*: a source published in a chain act is readable by all, and what it reveals of the payee's receipts on that rail is the rail Module's to state."
 
 Result sha256 `cb8b9a20ccef04f392a89b877ffa46c431466b9e5fb1457d3e1e1a425a33275a`, 1,902 lines.
+
+## 29 December, the operators' cost stated at Identity's rule 2 (the ledger: the Then line of 16:23 in "The counter signature goes …")
+
+His word: "Fine". Item 3.16 of the review windows' note.
+
+1. **Identity, rule 2, at the end.** Added: "*Stated cost*: distinct operators are distinct identities, and the core cannot tell whether one party stands behind several; the choice of homes is part of the owner's own security, as rule 3 says of a single home."
+
+Result sha256 `2b684fa2c22ca6b522ab56bcef9467b4420b7a332fd9c4ae010c45d7939eeda4`, 1,902 lines.
