@@ -54,3 +54,15 @@ Twelve lines, on the compare's findings; rule numbers are the new ones. Ten are 
 - **Old** (the frame, §4, `text`): "a field of the payload whose field each format gives". **New**: "whose number each format gives". **Reason**: S5's E43 followed the lead's brief, which wrote "field" for the key's number and garbled the sentence; the meaning, the number each format gives the field, is the one the text of 22 December had ("whose key each format gives"). The compare's part 6, second note.
 
 Result sha256 `07628dd8cb53906f83bd7eaf1d8945eaf2d5aed96c5ffe9ee2f95fadd919f8c0`, 1,906 lines.
+
+## 29 December, after the queue (the lead's housekeeping items of `docs/lead/notes/2026-12-28-after-the-passes.md`, part B)
+
+Six lines, structural or mechanical, no word of his needed, told to him.
+
+- **Money, §1.** The checked-by list gains "Agreements'"; the frame's range becomes "(the frame, §3 to §7, and Appendix B)"; added "of Agreements, which of an agreement's pointers count in its name and how a fork of them is resolved (rule 4), and the act an invoice serves and whether anything is owed under it (rule 8; task 18)". **Reason**: Money's text reads Agreements in those places (rule 4 since 28 December takes Agreements' answer; rule 8 and task 18 hand the invoice's standing to Agreements), and the header's forms are Appendix B's. S1's report, item 3; S5's report, A.13; the compare, 9.6, problem 7.
+- **Agreements, §1.** The frame's range becomes "(the frame, §3 to §7, and Appendix B)". Same reason.
+- **Development, §1.** "and Money for the form of an amount (Money, §2): a reading, and no verdict." becomes "Money for the form of an amount (Money, §2); and Agreements for the words of a power's sort, which a header line writes (§8): a reading, and no verdict." **Reason**: D1 writes a power's sort "as Agreements' part names it" (§8); the sentence "no rule here needs an act of Money or of Agreements" stays true. S5's report, A.13. Identity's and Envelopes' "checked by this part and the frame, and by nothing else" stand: what they cite of other layers are pointers to where those layers read them, not readings.
+- **The frame, Appendix B, No line.** "the nonce, the salt, the hashes and the content key" becomes "the nonce, the salt, a bake's locked hash and the content key". **Reason**: the work hash has a line, V2 (`mwork`); "the hashes" read as excluding it. S5's report, A.14 (b); the compare, part 8.
+- **Envelopes, §3** "Types 2, 3 and 5 are not defined, and no such number is reused" and **Development, §3** "Kinds 3, 6 and 8 are not given, and never reused" become "not written, and never reused". **Reason**: one wording for a retired number, the one the preface names ("Not written"); the compare, part 8. Scheme 3's "named and not given" is not a retirement and stays.
+
+Result sha256 `1e88782223d10abd959672de3a66c630c82c47b8a02e897257577105aaa6f2dd`, 1,902 lines.
