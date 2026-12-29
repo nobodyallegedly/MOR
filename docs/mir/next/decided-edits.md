@@ -299,3 +299,15 @@ His words: "Agreed. Exclusion is enough". DubPay's finding P1; Agreements under 
 1. **Agreements, 5.9.5.** Added before its last sentence: "A Statement that carries an act's anchoring is read by the anchoring task (task 11) and is not an act this rule counts."
 
 Result sha256 `dc5bcf7f395ba86e4fba86b342b034e1d4852dd5f6c89b4af6d0f90cad497315`, 1,902 lines.
+
+## 29 December, four wordings from Dubsar's reads (the ledger: "Dubsar's reads of the rewrite …", the Then line of 18:18)
+
+His word: "All approved". P2 (DubPay), W1 and W2 (DubWeb), D1 (the Dubsar lead); none changes a rule.
+
+1. **Money, §5, task 17 (P2).** Old: "and the rail's proof, where it orders the payment against the change." New: "and the rail's proof, where it orders the payment against the change, or nothing where it does not."
+2. **Development, §3, field 16, the table cell (W1).** Old: "the layers whose acts it implements, numbered as the frame counts them (the frame, §2), ascending, without repeats". New: "for a client, the layers whose acts it implements; for a relay program, the layers whose rules it checks beyond an act's outside, Envelopes' being every relay's; numbered as the frame counts them (the frame, §2), ascending, without repeats".
+3. **Development, §3, the CDDL comment on field 16 (W1).** Old: "layers: for a relay program or a client, the layers whose acts it implements,". New: "layers: for a client, the layers whose acts it implements; for a relay program, the layers whose rules it checks beyond an act's outside,".
+4. **Identity, rule 15 (W2).** Old: "a client MUST hold the signing key and MUST NOT hold the chain key;". New: "a client that signs holds the signing key, and no client holds the chain key;". The rule keeps its MUST on the backup means; the first clause, a client-conformance statement no verifier checks, drops the MUST verbs with the behaviour unchanged.
+5. **Agreements, §3, the CDDL comment and the not-an-act paragraph (D1).** "kind 0, 1 or 3" becomes "kind 0 or 3" in both: leftovers of the counter signature's removal of 28 December.
+
+Result sha256 `b863dcd44e0caad240139f3459d5739c9e9fd5dcc69c0e406f1e174a38371a82`, 1,902 lines.
