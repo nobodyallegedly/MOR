@@ -84,6 +84,6 @@
 
 **The lead's reading.** The text already answers it in principle: every answer names the rule it is given under, so a verifier's output is answers per rule, each with its ground, and 5.7.7 shows the parts' answers standing beside one another on one act rather than folded. What Dubsar asks is that the code keep that shape: Identity's unchecked on the binding beside Agreements' answers on the Statement's own rules, never one merged verdict. That is the codemeister's, a line in the core library's contract, and it costs nothing in the text. Not the Money session's (its scope is Money's formats); the lead carries it into the first post-merge session's brief and the state file's code notes, and tells the Dubsar lead so. No word of his needed, unless he wants a sentence in the frame's §5 saying that answers are per part and never folded, which the lead would not add unasked: the ground above already says it.
 
-## Still to come
+## Settled
 
-Reads from the other Dubs are expected; each is added here as it arrives, checked the same way. The conversation on all of them follows the gathering, as he said.
+*29 December, 17:49–18:18, the conversation ("Let’s pow wow"): every item above was brought to him and settled on his word, in the order L1, L2, LQ, P1, then P2, W1, W2 and D1 together; the edits are in `docs/mir/next/decided-edits.md` and the exchanges in the ledger ("Dubsar's reads of the rewrite are gathered first, the conversation after", its Then lines). On P1 he took the exclusion alone, without the lead's second half. D2 is the codemeister's, noted in `docs/state-of-mor.md`. Reads from other Dubs, if any come, are added below and brought the same way.*
