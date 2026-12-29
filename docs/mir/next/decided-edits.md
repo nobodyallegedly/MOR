@@ -267,3 +267,11 @@ His words: "I’m confused about the second one."; after the lead's example of a
 2. **Agreements, 5.8.4.** Old: "Terms that name a bake name in `bake_at` the act of that bake's chain they relied on (Envelopes): a knot to the bake's chain. A verifier MUST answer whether the Terms hold from the baker, as shown: shown where the bake's signer is a known party of the Terms, or where `bake_at` names an act of the bake's chain that earlier Terms, holding from the baker, name in turn, followed back act by act to the bake; otherwise not shown, naming where the trace stops." New: "Terms that name a bake name in `bake_at` the earlier Terms about that bake they relied on: a knot. A verifier MUST answer whether the Terms hold from the baker, as shown: shown where the bake's signer is a known party of the Terms, or where `bake_at` names earlier Terms that hold from the baker, followed back Terms by Terms to ones the baker is a party to; otherwise not shown, naming where the trace stops."
 
 Result sha256 `66b6a072275e47c319f54e8375ee66e736028ef4a9a46adc1aa95625d65db1b7`, 1,902 lines.
+
+## 29 December, the default ending condition counts a party's assent to the closing Terms (the ledger: "Dubsar's reads of the rewrite …", the Then line of 17:57)
+
+His words: "I think it works. New terms point to the old one, so the chain is there. What matters is that the new terms answer the conditions of the old one regarding signatures". DubLaw's finding L1 (`docs/lead/notes/2026-12-29-dubsar-reads-of-the-rewrite.md`); Agreements under his two warnings; the wording DubLaw's lean in the rule's words.
+
+1. **Agreements, 5.4.2(e).** Old: "the condition is met where every known party has signed, among the acts of (a), an act of its own that names this agreement, each party by its own key …". New: "the condition is met where every known party has signed, among the acts of (a), an act of its own: a Statement that would dissolve this agreement, or its assent to Terms whose `closing_pointer` names it (rule 5.4.4); each party by its own key …". Who must sign, and how many, is unchanged.
+
+Result sha256 `d839f2ff172f6d603133b654344e823fff828279cc4fd31842cf69ea68d31b62`, 1,902 lines.
