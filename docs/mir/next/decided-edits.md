@@ -291,3 +291,11 @@ His words: "A filling that owes nothing yet…. Example please"; to the workshop
 1. **Agreements, 5.11.5.** Old: "once every obligation to and from a filling is met, the filling's tie to the agreement is at an end". New: "once there has been at least one obligation to or from a filling and every one of them is met, the filling's tie to the agreement is at an end". The empty case (a filling that owes nothing and is owed nothing at all) no longer severs the filling at birth; an obligation not yet due is an obligation, pending the body's cMIP's answer, as his reading says.
 
 Result sha256 `5c7f17fdd343e65de0159841d28871e5d849fa81d44ab55b2547612107d6a398`, 1,902 lines.
+
+## 29 December, the Statement that carries an anchoring is read by the task, not counted by 5.9.5 (the ledger: "Dubsar's reads of the rewrite …", the Then line of 18:15)
+
+His words: "Agreed. Exclusion is enough". DubPay's finding P1; Agreements under his two warnings. The lead had proposed a second half ("it is at the keepers as rule 5.9.2 says, or it is nothing"); on his word the exclusion alone enters, 5.9.2 applying to the carrier as to any act within the agreement without being restated.
+
+1. **Agreements, 5.9.5.** Added before its last sentence: "A Statement that carries an act's anchoring is read by the anchoring task (task 11) and is not an act this rule counts."
+
+Result sha256 `dc5bcf7f395ba86e4fba86b342b034e1d4852dd5f6c89b4af6d0f90cad497315`, 1,902 lines.
