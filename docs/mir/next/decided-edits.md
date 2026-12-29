@@ -258,3 +258,12 @@ His word: "Fine". Item 3.16 of the review windows' note.
 1. **Identity, rule 2, at the end.** Added: "*Stated cost*: distinct operators are distinct identities, and the core cannot tell whether one party stands behind several; the choice of homes is part of the owner's own security, as rule 3 says of a single home."
 
 Result sha256 `2b684fa2c22ca6b522ab56bcef9467b4420b7a332fd9c4ae010c45d7939eeda4`, 1,902 lines.
+
+## 29 December, "the bake's chain" named for what it is: earlier Terms about the bake (the ledger: the Then line of 17:12 in "The counter signature goes …")
+
+His words: "I’m confused about the second one."; after the lead's example of a lease of a lease traced back to the baker, "Ah, so it’s someone leasing a lease because their agreement allows it."; "Yes pls". Item 19 of the whole-read note; Agreements under his two warnings.
+
+1. **Agreements, §3, field 20 `bake_at`.** Old: "a hash: the act of that bake's chain these Terms relied on (rule 5.8.4)". New: "a hash: the earlier Terms about that bake these Terms relied on (rule 5.8.4)".
+2. **Agreements, 5.8.4.** Old: "Terms that name a bake name in `bake_at` the act of that bake's chain they relied on (Envelopes): a knot to the bake's chain. A verifier MUST answer whether the Terms hold from the baker, as shown: shown where the bake's signer is a known party of the Terms, or where `bake_at` names an act of the bake's chain that earlier Terms, holding from the baker, name in turn, followed back act by act to the bake; otherwise not shown, naming where the trace stops." New: "Terms that name a bake name in `bake_at` the earlier Terms about that bake they relied on: a knot. A verifier MUST answer whether the Terms hold from the baker, as shown: shown where the bake's signer is a known party of the Terms, or where `bake_at` names earlier Terms that hold from the baker, followed back Terms by Terms to ones the baker is a party to; otherwise not shown, naming where the trace stops."
+
+Result sha256 `66b6a072275e47c319f54e8375ee66e736028ef4a9a46adc1aa95625d65db1b7`, 1,902 lines.
