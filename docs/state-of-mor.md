@@ -23,7 +23,7 @@ MOR (Media Over Relays) is a language for media, money and agreements between pe
 - **Text** (`text.rs`): to be checked against the chapter; no known gap recorded.
 - **Envelopes** (`envelopes.rs`, `envelopes/`): the bake's `text` field (key 9) is refused by the code and required by the text; the impact sheet is pull request 680.
 - **Money** (`money.rs`): of an older draft; Money's byte format (type numbers, keys, the vault entry, `paid`) does not exist yet and is fixed by the codemeister's Money session.
-- **Agreements** (`agreements_new/`): at draft 25; the MIR's chapter was written after draft 26 and the form pass, so the code's paths are to be redone from the chapter.
+- **Agreements** (`agreements_new/`): at draft 25; the MIR's chapter was written after draft 26 and the form pass, so the code's paths are to be redone from the chapter. The checker is to report each part's answers apart on one act (Identity's unchecked on a binding not held beside Agreements' answers on the Statement's own rules), never one folded verdict, so that a client can check a draft before it is signed (Dubsar's request of 29 December; the frame's §5 and rule 5.7.7 give the shape).
 - **Development** (`development.rs`): lacks fields 14 to 16 and kinds 9 and 10, and still has kinds 6 and 8.
 
 ## Dubsar
