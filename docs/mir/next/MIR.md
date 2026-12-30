@@ -370,7 +370,7 @@ Identity gives every act its signer. This part states which keys sign for an ide
   - `home = [ operator: hash / null, hint: tstr ]`: the operator's identity, `null` for the identity itself; the address hint.
   - `home-rule = [ 0, index: uint ] / [ 1, threshold: uint ]`: form 0 names one home, authoritative, by its index in the home list, counted from 0; form 1 names how many distinct operators' homes must hold a rotation.
   - `audit = [ threshold: uint, auditors: [+ hash] ]`.
-  - `declaration = [ spec: hash, kind: uint, value: any / null ]`: `null` removes the kind.
+  - `declaration = [ spec: hash, kind: uint, value: any / null ]`: `null` removes the kind. Within one chain act, each pair of specification and kind appears once; a chain act whose list carries a pair twice is outside the format, not an Identity act.
   - `other-side = [ protocol: tstr, identifier: bstr ]`: an account on a protocol, named as that protocol names it. A MOR identity is written with the protocol `mor`, three small letters exactly, and the identity's 32 bytes as the identifier; a `mor` identifier of another length names no MOR identity, and no client follows it.
   - `kept-tip = [ act: hash, position: uint, summary: hash ]`: the summary is the running summary including the act at that position, the one the next act of the sequence would carry.
   - `route = [ scope: hash / null, hints: [+ tstr], ? kind: 0 / 1 ]`: the scope a specification's fingerprint, or `null` for everything else; kind 0, the outbox route, is the default and is written as absent, never as 0; kind 1 is the inbox route.
@@ -677,6 +677,7 @@ Where a verifier cannot tell, it answers unchecked (the frame, §5); the rows be
 
 | answer | of what | rule |
 | --- | --- | --- |
+| not an Identity act | a chain act whose declarations carry one pair of specification and kind twice | §3, The forms |
 | invalid | an act whose own bytes fail a check of this part, as each check says | this part's §4 |
 | not valid | an act left out or disowned | rule 17 |
 | not valid | an act signed after an end | rule 14, The end |

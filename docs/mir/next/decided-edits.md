@@ -361,3 +361,14 @@ His words: "I lean money’s own sentence, what is the argument to go the other 
 For the code: `read_declaration` already answers "outside the form"; its reading as none is the rules' session's. No vector changes. A note for Development, the lead's, not today's: whether a specification that defines declaration kinds states what it does with a value outside their form.
 
 Result sha256 `fc306eb246e19d24fdbb021ffaca1dbed03bcc1bc3870017814d1ff2590e837b`, 1,902 lines.
+
+## 30 December, a chain act that carries one pair of specification and kind twice is not an Identity act (the ledger: "Money's encoding: the twenty findings, one at a time", the Then lines of 11:01–11:02)
+
+His words: "I did not consider it finished, I considered it fragile. Hence my not mess with it. Fragile because everything stands on it. If the same shape is refused elsewhere"; then "Yes pls". Item 3 of the codemeister's report: two vaults in one chain act, which Identity's `declarations` list allowed and Agreements' sets and Development's lists refuse. Identity's format refuses it, as the lead leaned; the lenient tie-break in rule 14 and a Money-only answer were put beside it. The wording is the lead's.
+
+1. **Identity, §3, The forms, the `declaration` line.** Added: "Within one chain act, each pair of specification and kind appears once; a chain act whose list carries a pair twice is outside the format, not an Identity act."
+2. **Identity, §7, the answers table.** Added the row: "not an Identity act | a chain act whose declarations carry one pair of specification and kind twice | §3, The forms".
+
+For the code and the vectors: Identity's, in Identity's own session after the merge (the chain verifier's reading of `declarations`), with its other lags; Money's code, nothing. The table has its first "not an Identity act" row; the frame's Closed formats gave the word already.
+
+Result sha256 `ebb0e531ece634b8b75d3dd664e09219314a712c4eae55b936c1b1a8b105f0a8`, 1,903 lines.
