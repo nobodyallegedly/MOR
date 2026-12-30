@@ -448,3 +448,14 @@ His words: "Agreed with refusal. Shape it right or it won’t work". Item 9 of t
 For the code and the vectors: a check in the formats module (`Payload::decode` for `rails`; `read_declaration` for the vault's entries); two vectors.
 
 Result sha256 `c7237c9551278238eb00d0663719db3cf317ef77cd0bc8ecc2c2845e4f00e6d7`, 1,907 lines.
+
+## 30 December, rule 5's three conditions all answer not valid (the ledger: "Money's encoding: the twenty findings, one at a time", the Then line of 11:23)
+
+His word: "Agreed". Item 12 of the codemeister's report: condition (a) is read from the pointer act and the Module's answer, not from the receipt's own bytes, so the frame's invalid (§5, "never invalid where an act the verifier does not hold could change the answer") did not fit it, and a receipt whose `rail` names no rail Module was invalid by rule 5 and not valid by rule 9. The wording is the lead's.
+
+1. **Money, rule 5.** Old: "A verifier MUST answer invalid of a receipt that fails (a), and not valid of one that fails (b) or (c); either counts for nothing." New: "A verifier MUST answer not valid of a receipt that fails any of the three, since each is read from acts beyond the receipt's own bytes (the frame, §5); it counts for nothing."
+2. **Money, §7, the answers table.** The row "invalid | a receipt whose `rail` is not the rail Module of the entry its `paid` names, or whose entry is not the one the Module's answer states | rule 5" is removed, and its words open the not valid row of rule 5: "not valid | a receipt whose `rail` is not the rail Module of the entry its `paid` names, or whose entry is not the one the Module's answer states; a receipt to an entry that is not the payee's own, or did not count as the chain stood for that payment, or is not the one rule 3 gives | rule 5".
+
+Money's invalid now stands for what the act's own bytes show: the broken version, the private pointer, the wrong signer, the two payees (items 4 to 7), and canonical text as the frame has it. No bytes change; the rules' session answers not valid where the older code answered invalid.
+
+Result sha256 `9b7030dec94260060cfcd632710e37423a69536693f2c6978197763bcc5e0efc`, 1,906 lines.
