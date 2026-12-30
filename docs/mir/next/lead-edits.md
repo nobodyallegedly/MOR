@@ -74,3 +74,11 @@ One line, mechanical, a consequence of the rename he decided at 12:03 (`decided-
 - **Agreements, §5, task 18's row.** "the payer is the identity the invoice names in `to` (Money, §2 and rule 12)" becomes "the payer is the identity, or the agreement by its root, that the invoice names in `payer` (Money, §2 and rule 12)". **Reason**: the invoice's field is named `payer` since 12:03 and may name an agreement's root since 12:00; the row outside Money was missed by the rename, which searched Money's lines.
 
 Result sha256 `bbe0b7d5e0afb12ad5195c98d0087fd4e771a0dcdc60f9a42060c12ef15b4c08`, 1,946 lines.
+
+## 30 December, evening (item C-7 of `docs/mir/next/report-money-rules-1.md`)
+
+One line, the lead's own slip of the morning's item 9, told to him.
+
+- **Money, §3, the `rail` form.** "A list of `rails`, or of a vault's entries, with an entry twice is outside the format: not a Money act." becomes "A list of `rails` with an entry twice is outside the format: not a Money act; of a vault's entries, Outside a declaration's form, above." **Reason**: a declaration is no act, and the vault's case is answered as read as none in the declaration bullet; the `rail` bullet gave it a second word.
+
+Result sha256 `7767f9b8a01409ae55ce37b8baf699ad4bdaa34bdd3b0d62a62765a4cb01574a`, 1,946 lines.
