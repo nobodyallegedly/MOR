@@ -505,3 +505,16 @@ His words, whole: "Agreement as a party means “agreement as an identity not go
 4. **Money, rule 12.** Old: "which receipt is the payer's is told by its signer (rule 11)." New: "which receipt is the payer's is told by its signer, or by its `for` where the payer is an agreement (rule 11)."
 
 Result sha256 `5a200ea77f967a257246f473aae2c4e99f728d7b5641f91663dc5c3a38283366`, 1,906 lines.
+
+## 30 December, four wordings of Money and Development: the route to a text, `payer`, `rail module`, `needs` for a declaration socket (the ledger: "Money's encoding: the twenty findings, one at a time", the Then line of 12:03)
+
+His words: "Agreed on all". Items 15 to 18 of the codemeister's report, put together. No bytes change: field numbers stay (the invoice's field 2, the receipt's field 0); names are the text's. The wording is the lead's.
+
+1. **Money, §3, The route to a text (item 15).** Old: "An invoice reaches it through the act its `serves` names, by that act's own route (Agreements), and otherwise by `text`. A receipt reaches it through the invoice its `answers` names, and otherwise by `text`." New: "An invoice reaches it by `text` where it carries one, and otherwise through the act its `serves` names, by that act's own route (Agreements). A receipt reaches it by `text` where it carries one, and otherwise through the invoice its `answers` names."
+2. **Money, the invoice's `to` becomes `payer` (item 16),** in ten places: the invoice's table; §2, Payer; §4's "name one in `payer`"; rule 8's sentence on the field; rule 11 (three); rule 12 (two); §8's "an invoice's `payer` takes none". The outside's `to` (the frame's field 6) is untouched.
+3. **Money, the receipt's `rail` becomes `rail module` (item 17),** in the receipt's table, rule 5(a), rule 6 (two), rule 9 (two), task 6's paragraph, two §7 rows, §8's "no line translates a receipt's `rail module` or `proof`", and Development's two mentions ("as a receipt's `rail module` does", "a receipt's `rail module` (Money)"). The form `rail = [ module, address ]`, the refund route "a `rail`", the concept in §2, and M1's "`rail` or `entry`" keep the word.
+4. **Development, §3, field 14's cell (item 18).** Added: "A cMIP whose socket is a declaration (Money, tasks 16 and 17) does not carry field 14: a declaration has no numbered fields, and what such a cMIP needs is in its parameters, in its own form".
+
+For the code: the proposal's field names follow (`payer` for the invoice's field 2, `rail module` for the receipt's field 0) when the encoding enters; the Rust names and `money_check.py`'s labels in the codemeister's session. Items 19 and 20 enter with the encoding.
+
+Result sha256 `0b908486c5ae14b8b5154e361a505cb502cd93387ea0a20d6b3eb18aa713999b`, 1,906 lines.
