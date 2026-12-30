@@ -351,3 +351,13 @@ His words: "I am going to need a lil bit more context pls"; then "So not valid i
 For the code and the vectors (the codemeister's, after the answers): the two cases leave `Payload::decode` and become a rule's check; two vectors change their expected answer from "not a Money act" to "within the format". The proposal's two cells (part B, the invoice's field 4 and the receipt's field 12) read as the text now reads when the encoding enters.
 
 Result sha256 `f01a99a285cd18b6ea3b46b491a99a76213ca014ee24b2af0c8b71e7ad3840c3`, 1,902 lines.
+
+## 30 December, a declaration of Money whose value is outside its form is read as none (the ledger: "Money's encoding: the twenty findings, one at a time", the Then lines of 10:54–10:57)
+
+His words: "I lean money’s own sentence, what is the argument to go the other way?"; the lead gave it (reach: every specification's declaration kinds meet the same fault; against it, that Identity's rule 14 is built on Identity not reading values, so a sentence there would be a rule its verifier cannot check); then "Let’s use money’s own sentence pls". Item 2 of the codemeister's report. The wording is the lead's.
+
+1. **Money, §3, Three declarations.** Added after "A declaration carries no `for` (Identity, §3).": "A declaration of this part whose value is outside its form is read as none: from that chain act on, the payee has no vault, no routing declaration or no custody declaration, as the kind says, until a later chain act declares one; the chain act that carries it is Identity's to judge, and this part faults nothing in it. *Client conformance:* a client displays such a declaration to the owner."
+
+For the code: `read_declaration` already answers "outside the form"; its reading as none is the rules' session's. No vector changes. A note for Development, the lead's, not today's: whether a specification that defines declaration kinds states what it does with a value outside their form.
+
+Result sha256 `fc306eb246e19d24fdbb021ffaca1dbed03bcc1bc3870017814d1ff2590e837b`, 1,902 lines.
