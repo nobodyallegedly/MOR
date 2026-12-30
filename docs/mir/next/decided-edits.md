@@ -438,3 +438,13 @@ His words: "No need for more bytes if less can do. Agreed with your lean". Item 
 For the code and the vectors: the format already has the case; the check is the rules' session's; one vector of acts.
 
 Result sha256 `92403f4090dbd2cc403d86714ca07beaa70fd331ab4835c686c0331f0a9b618d`, 1,907 lines.
+
+## 30 December, an entry twice in `rails` or in a vault is not a Money act (the ledger: "Money's encoding: the twenty findings, one at a time", the Then line of 11:18)
+
+His words: "Agreed with refusal. Shape it right or it won’t work". Item 9 of the codemeister's report. Development's refusal of a list with an entry twice is the model. The wording is the lead's.
+
+1. **Money, §3, The forms, the `rail` line.** Added: "A list of `rails`, or of a vault's entries, with an entry twice is outside the format: not a Money act."
+
+For the code and the vectors: a check in the formats module (`Payload::decode` for `rails`; `read_declaration` for the vault's entries); two vectors.
+
+Result sha256 `c7237c9551278238eb00d0663719db3cf317ef77cd0bc8ecc2c2845e4f00e6d7`, 1,907 lines.
