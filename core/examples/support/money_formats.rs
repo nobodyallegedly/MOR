@@ -1,33 +1,42 @@
-//! The vectors of Money's formats (`core/vectors/money.json`): the four
-//! types, the three declarations, and the forms they are made of, as
-//! `docs/mir/next/money-encoding.md` gives them.
+//! The vectors of Money (`core/vectors/money.json`), from the text
+//! (`docs/mir/next/MIR.md`): the formats of its §3, that is the four types,
+//! the three declarations and the forms they are made of; and the rules an
+//! act's own bytes, its outside and the Text act its route names decide.
 //!
-//! Every case states, here, the answer it must get and where the fault lies;
-//! it is written only once the library gives that answer. Each case outside
-//! a format has one fault. A case within its format is not said to be valid:
-//! no rule of Money's §4 is judged here.
+//! Every case states, here, the answer it must get and, of a format, where
+//! the fault lies; it is written only once the library gives that answer.
+//! Each case outside a format has one fault. A case within its format is not
+//! said to be valid; the rules' cases are apart, each with every answer those
+//! rules give of it.
 //!
-//! The acts are complete and signed, in one test identity's one sequence;
-//! each declaration rides on the genesis of a test identity of its own.
+//! The acts are complete and signed. Those of the formats are in one test
+//! identity's one sequence, those of the rules in two others'; each
+//! declaration rides on the genesis of a test identity of its own.
 
 #[path = "../../tests/common/money_reads.rs"]
 mod reads;
 
-use crate::common::{commit, content_key_for, own_home, schnorr, signing_key, slh, Person, World};
-use mor_core::act::{self, Act, Addressing, Inside};
+use crate::common::{
+    commit, content_key_for, own_home, schnorr, signing_key, slh, text_spec, Person, World,
+};
+use mor_core::act::{self, Act, ActError, Addressing, Inside};
 use mor_core::cbor::{self, Value};
 use mor_core::hash::{sha256, Hash};
 use mor_core::identity::{Declaration, Genesis, Payload as Id};
+use mor_core::lock::ContentKey;
 use mor_core::mmr::Mmr;
+use mor_core::money::rules::{self, Holds, Parts, Word};
 use mor_core::money::{
     kinds, read_act, read_declaration, types, Amount, At, Declared, Invoice, InvoiceEnd, Named,
     NotInForm, Paid, PayeePointer, Payload, Rail, Receipt, VaultEntry,
 };
+use mor_core::text::TEXT_ACT;
 use serde_json::{json, Value as J};
 
 const WITHIN: &str = "within its format";
 const NOT_MONEY: &str = "not a Money act";
 const NOT_AN_ACT: &str = "not an act";
+const READ_AS_NONE: &str = "read as none";
 
 /// `MONEY`'s stand-in. Its own label: the older verdict vectors hold acts of
 /// an older draft's Money under another.
@@ -50,10 +59,8 @@ fn short() -> Value {
 fn at_json(at: At) -> J {
     match at {
         At::Type(_) => json!("type"),
-        At::Kind(_) => json!("kind"),
         At::Key => json!("key"),
         At::Field(n) => json!(n),
-        At::Value => json!("value"),
     }
 }
 
@@ -73,50 +80,59 @@ fn without(m: &Map, k: u64) -> Map {
         .collect()
 }
 
+/// The inside of an everyday act, at the next place of `p`'s sequence.
+fn inside(
+    p: &Person,
+    name: &str,
+    spec: Hash,
+    type_: u64,
+    payload: Map,
+    for_: Option<Hash>,
+) -> Inside {
+    Inside {
+        spec,
+        type_,
+        prev: Some(p.seq.last().copied().into_iter().collect()),
+        objects: None,
+        payload,
+        position: Some(p.seq.len() as u64 + 1),
+        summary: Some(Mmr::from_ids(&p.seq).root()),
+        acks: None,
+        refs: None,
+        hint: None,
+        salt: stand_in(&format!("salt, {name}"))[..16].try_into().unwrap(),
+        for_,
+    }
+}
+
+/// An act of `p`, sealed over `encoded`, and the key that opens it, which a
+/// public act carries.
+fn seal(p: &Person, inside: &Inside, encoded: &[u8], public: bool) -> (Act, ContentKey) {
+    let (key, nonce) = content_key_for(inside, Some(p.id), Some(p.binding));
+    let addr = Addressing {
+        signer: Some(p.id),
+        binding: Some(p.binding),
+        public,
+        to: None,
+    };
+    let (outside, locked) = act::seal_encoded(encoded, &key, &nonce, &addr);
+    let signature = p.sign.sign(&outside.act_id(), &[0; 32]);
+    let a = Act {
+        outside,
+        locked,
+        signature,
+    };
+    (a, key)
+}
+
+/// The cases of the formats: every act public, so that anyone can read the
+/// vector, though three of the types are private by default.
 struct Acts {
     signer: Person,
     out: Vec<J>,
 }
 
 impl Acts {
-    fn inside(&self, name: &str, type_: u64, payload: Map, for_: Option<Hash>) -> Inside {
-        let seq = &self.signer.seq;
-        Inside {
-            spec: money(),
-            type_,
-            prev: Some(seq.last().copied().into_iter().collect()),
-            objects: None,
-            payload,
-            position: Some(seq.len() as u64 + 1),
-            summary: Some(Mmr::from_ids(seq).root()),
-            acks: None,
-            refs: None,
-            hint: None,
-            salt: stand_in(&format!("salt, {name}"))[..16].try_into().unwrap(),
-            for_,
-        }
-    }
-
-    /// Sealed as a public act, so that anyone can read the vector, though
-    /// three of the types are private by default.
-    fn seal(&self, inside: &Inside, encoded: &[u8]) -> Act {
-        let p = &self.signer;
-        let (key, nonce) = content_key_for(inside, Some(p.id), Some(p.binding));
-        let addr = Addressing {
-            signer: Some(p.id),
-            binding: Some(p.binding),
-            public: true,
-            to: None,
-        };
-        let (outside, locked) = act::seal_encoded(encoded, &key, &nonce, &addr);
-        let signature = p.sign.sign(&outside.act_id(), &[0; 32]);
-        Act {
-            outside,
-            locked,
-            signature,
-        }
-    }
-
     fn push(
         &mut self,
         name: &str,
@@ -125,8 +141,8 @@ impl Acts {
         for_: Option<Hash>,
         want: Option<At>,
     ) -> Hash {
-        let inside = self.inside(name, type_, payload, for_);
-        let a = self.seal(&inside, &inside.encode());
+        let inside = inside(&self.signer, name, money(), type_, payload, for_);
+        let (a, _) = seal(&self.signer, &inside, &inside.encode(), true);
         assert_eq!(
             a.open(None).as_ref(),
             Ok(&Inside {
@@ -310,7 +326,7 @@ fn acts(w: &mut World) -> J {
     );
     let t = types::PAYEE_POINTER;
     let (m1, m2) = (
-        Payload::PayeePointer(v1).to_map().unwrap(),
+        Payload::PayeePointer(v1.clone()).to_map().unwrap(),
         Payload::PayeePointer(v2).to_map().unwrap(),
     );
     let fields = [
@@ -328,24 +344,18 @@ fn acts(w: &mut World) -> J {
         &[],
         &[],
     );
-    a.outside(
-        "payee pointer: version 0",
-        t,
-        with(&m1, 1, Value::Uint(0)),
-        At::Field(1),
-    );
-    a.outside(
-        "payee pointer: version 1 with `previous`",
-        t,
-        with(&m1, 2, h(&first)),
-        At::Field(2),
-    );
-    a.outside(
-        "payee pointer: version 2 without `previous`",
-        t,
-        without(&m2, 2),
-        At::Field(2),
-    );
+    for (name, version, previous) in [
+        ("payee pointer: version 0", 0, None),
+        ("payee pointer: version 1 with `previous`", 1, Some(first)),
+        ("payee pointer: version 2 without `previous`", 2, None),
+    ] {
+        let p = PayeePointer {
+            version,
+            previous,
+            ..v1.clone()
+        };
+        a.within(name, Payload::PayeePointer(p), None);
+    }
     a.outside(
         "payee pointer: `rails` empty",
         t,
@@ -360,11 +370,19 @@ fn acts(w: &mut World) -> J {
         At::Field(3),
     );
 
+    let twice = Value::Array([1, 2, 1].map(|n| rail(n).to_value()).to_vec());
+    a.outside(
+        "payee pointer: an entry twice in `rails`",
+        t,
+        with(&m1, 3, twice),
+        At::Field(3),
+    );
+
     // ---- invoice
     let i = Invoice {
         payee,
         amount,
-        to: Some(payer),
+        payer: Some(payer),
         serves: Some(terms),
         text: None,
     };
@@ -376,7 +394,7 @@ fn acts(w: &mut World) -> J {
     a.within(
         "invoice: `text` alone",
         Payload::Invoice(Invoice {
-            to: None,
+            payer: None,
             serves: None,
             text: Some(text),
             ..i
@@ -409,21 +427,20 @@ fn acts(w: &mut World) -> J {
     let fields = [
         (0, "payee", Kind::Hash),
         (1, "amount", Kind::Form),
-        (2, "to", Kind::Hash),
+        (2, "payer", Kind::Hash),
         (3, "serves", Kind::Hash),
         (4, "text", Kind::Hash),
     ];
     a.closed("invoice", t, &m, &fields, &[0, 1], &[5]);
-    a.outside(
+    a.within(
         "invoice: neither `serves` nor `text`",
-        t,
-        without(&without(&m, 3), 4),
-        At::Field(4),
+        Payload::Invoice(Invoice { serves: None, ..i }),
+        None,
     );
 
     // ---- receipt
     let r = Receipt {
-        rail: module,
+        rail_module: module,
         proof: b"a rail's proof, test bytes".to_vec(),
         amount,
         paid: Paid::Pointer {
@@ -475,7 +492,7 @@ fn acts(w: &mut World) -> J {
     let t = types::RECEIPT;
     let m = Payload::Receipt(full).to_map().unwrap();
     let fields = [
-        (0, "rail", Kind::Hash),
+        (0, "rail module", Kind::Hash),
         (1, "proof", Kind::Bytes),
         (4, "amount", Kind::Form),
         (10, "paid", Kind::Form),
@@ -491,11 +508,10 @@ fn acts(w: &mut World) -> J {
         &[0, 1, 4, 10],
         &[2, 3, 5, 6, 7, 8, 9, 14],
     );
-    a.outside(
+    a.within(
         "receipt: neither `answers` nor `text`",
-        t,
-        without(&without(&m, 11), 12),
-        At::Field(12),
+        Payload::Receipt(Receipt { answers: None, ..r }),
+        None,
     );
     a.outside(
         "receipt: `paid` of a fourth case",
@@ -545,12 +561,12 @@ fn acts(w: &mut World) -> J {
 
     // ---- a key twice: refused by the encoding, before any format is read
     let name = "invoice end: field 0 written twice";
-    let inside = a.inside(name, t, m.clone(), None);
+    let inside = inside(&a.signer, name, money(), t, m.clone(), None);
     let mut bytes = inside.encode();
     let end = [&[0x01, 0x58, 0x20][..], &receipt[..]].concat();
     let at = bytes.windows(end.len()).position(|x| x == end).unwrap();
     bytes[at] = 0;
-    let twice = a.seal(&inside, &bytes);
+    let (twice, _) = seal(&a.signer, &inside, &bytes, true);
     assert_eq!(
         twice.open(None),
         Err(act::ActError::Cbor(cbor::CborError::DuplicateMapKey))
@@ -598,26 +614,26 @@ fn genesis(name: &str, d: Declaration) -> Act {
 
 fn declarations() -> J {
     let mut out: Vec<J> = vec![];
-    let mut push = |name: &str, kind: u64, value: Option<Value>, want: Option<At>| {
+    let mut push = |name: &str, kind: u64, value: Option<Value>, within: bool| {
         let d = Declaration {
             spec: money(),
             kind,
             value,
         };
         let got = read_declaration(&money(), &d).unwrap();
-        assert_eq!(got.as_ref().err().map(|e| e.at), want, "{name}: {got:?}");
+        assert_eq!(got.is_ok(), within, "{name}: {got:?}");
         let a = genesis(name, d);
         let mut case = json!({
             "name": name,
             "kind": kind,
             "act": hex::encode(a.encode()),
             "id": hex::encode(a.id()),
-            "verdict": if want.is_none() { WITHIN } else { NOT_MONEY },
+            "verdict": if within { WITHIN } else { READ_AS_NONE },
         });
-        match (want, got) {
-            (Some(at), _) => case["at"] = at_json(at),
-            (None, Ok(Some(d))) => case["reads"] = reads::declared(&d),
-            (None, _) => case["reads"] = json!("removes the kind"),
+        match got {
+            Ok(Some(d)) => case["reads"] = reads::declared(&d),
+            Ok(None) => case["reads"] = json!("removes the kind"),
+            Err(e) => assert_eq!(e.kind, kind),
         }
         out.push(case);
     };
@@ -629,22 +645,27 @@ fn declarations() -> J {
     let value = |d: Declared| d.to_declaration(&money()).unwrap().value;
     let list = |v: Vec<Value>| Some(Value::Array(v));
     let cmip = h(&stand_in("a cMIP"));
-    let bad = Some(At::Value);
 
     push(
         "vault: one entry",
         kinds::VAULT,
         value(Declared::Vault(vec![entry(1)])),
-        None,
+        true,
     );
     push(
         "vault: two entries of one unit, on two rails",
         kinds::VAULT,
         value(Declared::Vault(vec![entry(1), entry(2)])),
-        None,
+        true,
     );
-    push("vault: null, which removes it", kinds::VAULT, None, None);
-    push("vault: no entry", kinds::VAULT, list(vec![]), bad);
+    push("vault: null, which removes it", kinds::VAULT, None, true);
+    push("vault: no entry", kinds::VAULT, list(vec![]), false);
+    push(
+        "vault: an entry twice",
+        kinds::VAULT,
+        list([1, 2, 1].map(|n| entry(n).to_value()).to_vec()),
+        false,
+    );
     push(
         "vault: a map, not a list",
         kinds::VAULT,
@@ -652,13 +673,13 @@ fn declarations() -> J {
             Value::Uint(0),
             Value::Array(vec![entry(1).to_value()]),
         )])),
-        bad,
+        false,
     );
     push(
         "vault: one entry, not in a list",
         kinds::VAULT,
         Some(entry(1).to_value()),
-        bad,
+        false,
     );
     let mut four = vec![
         h(&entry(1).unit),
@@ -670,7 +691,7 @@ fn declarations() -> J {
         "vault: its second entry of four items, an older draft's",
         kinds::VAULT,
         list(vec![entry(1).to_value(), Value::Array(four)]),
-        bad,
+        false,
     );
     for (what, kind) in [
         ("routing declaration", kinds::ROUTING),
@@ -691,7 +712,7 @@ fn declarations() -> J {
             &format!("{what}: a cMIP that takes no parameters"),
             kind,
             of(Value::Null),
-            None,
+            true,
         );
         push(
             &format!("{what}: a cMIP and its parameters"),
@@ -700,38 +721,38 @@ fn declarations() -> J {
                 Value::Text("limit".into()),
                 Value::Uint(1000),
             )])),
-            None,
+            true,
         );
-        push(&format!("{what}: null, which removes it"), kind, None, None);
+        push(&format!("{what}: null, which removes it"), kind, None, true);
         push(
             &format!("{what}: the parameters left out"),
             kind,
             list(vec![cmip.clone()]),
-            bad,
+            false,
         );
         push(
             &format!("{what}: three items"),
             kind,
             list(vec![cmip.clone(), Value::Null, Value::Null]),
-            bad,
+            false,
         );
         push(
             &format!("{what}: a cMIP named by 31 bytes"),
             kind,
             list(vec![short(), Value::Null]),
-            bad,
+            false,
         );
         push(
             &format!("{what}: a cMIP named by a text string"),
             kind,
             list(vec![Value::Text("a cMIP".into()), Value::Null]),
-            bad,
+            false,
         );
         push(
             &format!("{what}: a bare fingerprint"),
             kind,
             Some(cmip.clone()),
-            bad,
+            false,
         );
     }
     for k in [1, 4] {
@@ -739,13 +760,13 @@ fn declarations() -> J {
             &format!("kind {k}, which Money does not define"),
             k,
             list(vec![entry(1).to_value()]),
-            Some(At::Kind(k)),
+            false,
         );
         push(
             &format!("kind {k}, which Money does not define, null"),
             k,
             None,
-            Some(At::Kind(k)),
+            false,
         );
     }
     J::Array(out)
@@ -986,15 +1007,542 @@ fn forms() -> J {
     J::Array(out)
 }
 
+/// An answer the rules must give: the word, the rule, and the act it names.
+type Want = (Word, &'static str, Option<Hash>);
+
+/// An act a verifier holds beside the one under check, with its key where it
+/// is private and opened.
+#[derive(Clone)]
+struct Beside {
+    act: Act,
+    key: Option<ContentKey>,
+}
+
+/// How a rules' case is made; each case states what departs from the usual.
+#[derive(Clone, Copy)]
+struct How<'a> {
+    by_another: bool,
+    for_: Option<Hash>,
+    public: bool,
+    beside: Option<&'a Beside>,
+}
+
+struct Rules {
+    parts: Parts,
+    payee: Person,
+    another: Person,
+    beside: Vec<J>,
+    out: Vec<J>,
+}
+
+impl Rules {
+    /// An act of the payee's for the cases to hold.
+    fn beside(&mut self, name: &str, spec: Hash, type_: u64, payload: Map, public: bool) -> Beside {
+        let x = inside(&self.payee, name, spec, type_, payload, None);
+        let (act, key) = seal(&self.payee, &x, &x.encode(), public);
+        self.payee.seq.push(act.id());
+        let key = (!public).then_some(key);
+        let mut one = json!({
+            "name": name,
+            "act": hex::encode(act.encode()),
+            "id": hex::encode(act.id()),
+        });
+        if let Some(key) = key {
+            one["key"] = json!(hex::encode(key));
+        }
+        self.beside.push(one);
+        Beside { act, key }
+    }
+
+    fn case(&mut self, name: &str, p: Payload, how: How, want: &[Want]) {
+        let signer = if how.by_another {
+            &mut self.another
+        } else {
+            &mut self.payee
+        };
+        let map = p.to_map().unwrap();
+        let x = inside(signer, name, money(), p.type_(), map, how.for_);
+        let (a, key) = seal(signer, &x, &x.encode(), how.public);
+        signer.seq.push(a.id());
+
+        let beside = how.beside.map(|b| (b.act.id(), b.act.open(b.key.as_ref())));
+        let holds = |id: &Hash| match &beside {
+            Some((held, Ok(x))) if held == id => Holds::Opened(x),
+            Some((held, Err(ActError::NoKey))) if held == id => Holds::Unopened,
+            _ => Holds::No,
+        };
+        let opened = a.open(Some(&key)).unwrap();
+        let got = rules::check(&self.parts, &a.outside, &opened, holds);
+        let got: Vec<Want> = got
+            .unwrap()
+            .unwrap()
+            .iter()
+            .map(|a| (a.word, a.rule, a.names))
+            .collect();
+        assert_eq!(got, want, "{name}");
+
+        let mut case = json!({
+            "name": name,
+            "type": p.type_(),
+            "act": hex::encode(a.encode()),
+            "id": hex::encode(a.id()),
+            "answers": [],
+        });
+        if !how.public {
+            case["key"] = json!(hex::encode(key));
+        }
+        if let Some((id, x)) = &beside {
+            case["holds"] = json!({ "id": hex::encode(id), "opened": x.is_ok() });
+        }
+        for (word, rule, names) in want {
+            let mut answer = json!({ "word": word.as_str(), "rule": rule });
+            if let Some(id) = names {
+                answer["names"] = json!(hex::encode(id));
+            }
+            case["answers"].as_array_mut().unwrap().push(answer);
+        }
+        self.out.push(case);
+    }
+}
+
+fn rules() -> J {
+    let mut w = World::new();
+    let [payee, another] = ["the payee", "another"].map(|who| {
+        w.genesis_with(
+            &format!("money vectors, the rules: {who}"),
+            vec![own_home()],
+            None,
+            None,
+            None,
+            2,
+        )
+    });
+    let geneses: Vec<J> = w
+        .log
+        .iter()
+        .map(|(g, _)| json!(hex::encode(g.encode())))
+        .collect();
+    let id = payee.id;
+    let parts = Parts {
+        money: money(),
+        text: text_spec(),
+    };
+    let mut c = Rules {
+        parts,
+        payee,
+        another,
+        beside: vec![],
+        out: vec![],
+    };
+
+    let words = |s: &str| (Value::Uint(0), Value::Text(s.into()));
+    let text = c.beside(
+        "a Text act",
+        parts.text,
+        TEXT_ACT,
+        vec![words("Where I am paid.")],
+        true,
+    );
+    let private = c.beside(
+        "a private Text act",
+        parts.text,
+        TEXT_ACT,
+        vec![words("What this is for.")],
+        false,
+    );
+    let unopened = Beside {
+        key: None,
+        ..private.clone()
+    };
+    let not_texts = [
+        c.beside(
+            "an act of another specification, its payload a Text act's",
+            stand_in("another specification"),
+            TEXT_ACT,
+            vec![words("Where I am paid.")],
+            true,
+        ),
+        c.beside(
+            "an act of Text of type 1, which Text does not define",
+            parts.text,
+            1,
+            vec![words("Where I am paid.")],
+            true,
+        ),
+        c.beside(
+            "an act of Text with a field its format does not list",
+            parts.text,
+            TEXT_ACT,
+            vec![words("Where I am paid."), (Value::Uint(2), Value::Uint(0))],
+            true,
+        ),
+    ];
+    let no_text = &not_texts[0];
+
+    const FRAME_4: &str = "the frame, §4";
+    let invalid = |rule| (Word::Invalid, rule, None);
+    let unchecked = |id| (Word::Unchecked, FRAME_4, Some(id));
+    let not_valid = |id| (Word::NotValid, FRAME_4, id);
+
+    let root = stand_in("an agreement's root");
+    let not_held = stand_in("a Text act not held");
+    let unit = stand_in("a unit's specification");
+    let module = stand_in("a rail Module");
+    let amount = Amount { unit, value: 1500 };
+
+    // ---- payee pointer: public, its Text act held
+    let how = How {
+        by_another: false,
+        for_: None,
+        public: true,
+        beside: Some(&text),
+    };
+    let base = PayeePointer {
+        payee: id,
+        version: 1,
+        previous: None,
+        rails: vec![Rail {
+            module,
+            address: vec![0xa1; 4],
+        }],
+        text: text.act.id(),
+    };
+    let pointer = Payload::PayeePointer(base.clone());
+    let version = |version, previous| {
+        Payload::PayeePointer(PayeePointer {
+            version,
+            previous,
+            ..base.clone()
+        })
+    };
+    let reaching = |text| {
+        Payload::PayeePointer(PayeePointer {
+            text,
+            ..base.clone()
+        })
+    };
+    let paying = |payee| {
+        Payload::PayeePointer(PayeePointer {
+            payee,
+            ..base.clone()
+        })
+    };
+    let previous = stand_in("the payee pointer replaced");
+    c.case(
+        "payee pointer: version 1, signed by its payee, its Text act held",
+        pointer.clone(),
+        how,
+        &[],
+    );
+    c.case(
+        "payee pointer: version 2, naming the one it replaces",
+        version(2, Some(previous)),
+        how,
+        &[],
+    );
+    c.case(
+        "payee pointer: version 0",
+        version(0, None),
+        how,
+        &[invalid("type 0")],
+    );
+    c.case(
+        "payee pointer: version 1 with `previous`",
+        version(1, Some(previous)),
+        how,
+        &[invalid("type 0")],
+    );
+    c.case(
+        "payee pointer: version 2 without `previous`",
+        version(2, None),
+        how,
+        &[invalid("type 0")],
+    );
+    c.case(
+        "payee pointer: private",
+        pointer.clone(),
+        How {
+            public: false,
+            ..how
+        },
+        &[invalid("type 0")],
+    );
+    c.case(
+        "payee pointer: signed by another",
+        pointer.clone(),
+        How {
+            by_another: true,
+            ..how
+        },
+        &[invalid("rule 1")],
+    );
+    let for_ = Some(root);
+    c.case(
+        "payee pointer: made for the agreement its `payee` names",
+        paying(root),
+        How { for_, ..how },
+        &[(Word::Shown, "rule 4", for_)],
+    );
+    c.case(
+        "payee pointer: made for an agreement, its `payee` the signer",
+        pointer.clone(),
+        How { for_, ..how },
+        &[invalid("rule 4")],
+    );
+    c.case(
+        "payee pointer: made for an agreement, its `payee` neither the signer nor that agreement",
+        pointer.clone(),
+        How {
+            for_,
+            by_another: true,
+            ..how
+        },
+        &[invalid("rule 1"), invalid("rule 4")],
+    );
+    c.case(
+        "payee pointer: its Text act not held",
+        reaching(not_held),
+        How {
+            beside: None,
+            ..how
+        },
+        &[unchecked(not_held)],
+    );
+    c.case(
+        "payee pointer: its Text act held and not opened",
+        reaching(private.act.id()),
+        How {
+            beside: Some(&unopened),
+            ..how
+        },
+        &[(Word::Unchecked, "§3", Some(private.act.id()))],
+    );
+    c.case(
+        "payee pointer: its Text act private, and opened",
+        reaching(private.act.id()),
+        How {
+            beside: Some(&private),
+            ..how
+        },
+        &[],
+    );
+    for (what, x) in [
+        "an act of another specification, its payload a Text act's",
+        "an act of Text of a type Text does not define",
+        "an act of Text outside its format",
+    ]
+    .iter()
+    .zip(&not_texts)
+    {
+        c.case(
+            &format!("payee pointer: `text` names {what}"),
+            reaching(x.act.id()),
+            How {
+                beside: Some(x),
+                ..how
+            },
+            &[not_valid(Some(x.act.id()))],
+        );
+    }
+    c.case(
+        "payee pointer: five faults, five answers",
+        Payload::PayeePointer(PayeePointer {
+            version: 0,
+            text: not_held,
+            ..base.clone()
+        }),
+        How {
+            by_another: true,
+            for_,
+            public: false,
+            beside: None,
+        },
+        &[
+            invalid("type 0"),
+            invalid("type 0"),
+            invalid("rule 1"),
+            invalid("rule 4"),
+            unchecked(not_held),
+        ],
+    );
+
+    // ---- invoice: private, as it is by default, and opened
+    let how = How {
+        public: false,
+        ..how
+    };
+    let served = stand_in("the act of Agreements an invoice serves");
+    let base = Invoice {
+        payee: id,
+        amount,
+        payer: None,
+        serves: None,
+        text: Some(text.act.id()),
+    };
+    let invoice = Payload::Invoice(base);
+    let reaching = |serves, text| {
+        Payload::Invoice(Invoice {
+            serves,
+            text,
+            ..base
+        })
+    };
+    c.case(
+        "invoice: signed by its payee, its Text act held",
+        invoice.clone(),
+        how,
+        &[],
+    );
+    c.case(
+        "invoice: signed by another",
+        invoice.clone(),
+        How {
+            by_another: true,
+            ..how
+        },
+        &[invalid("rule 7")],
+    );
+    c.case(
+        "invoice: made for the agreement its `payee` names, by another signer",
+        Payload::Invoice(Invoice {
+            payee: root,
+            ..base
+        }),
+        How {
+            by_another: true,
+            for_,
+            ..how
+        },
+        &[(Word::Shown, "rules 4 and 7", for_)],
+    );
+    c.case(
+        "invoice: made for an agreement, its `payee` the signer",
+        invoice.clone(),
+        How { for_, ..how },
+        &[invalid("rule 4")],
+    );
+    c.case(
+        "invoice: made for an agreement, its `payee` neither the signer nor that agreement",
+        invoice,
+        How {
+            by_another: true,
+            for_,
+            ..how
+        },
+        &[invalid("rule 7"), invalid("rule 4")],
+    );
+    let nothing = How {
+        beside: None,
+        ..how
+    };
+    c.case(
+        "invoice: neither `serves` nor `text`",
+        reaching(None, None),
+        nothing,
+        &[not_valid(None)],
+    );
+    c.case(
+        "invoice: `serves` alone, the act it names not held",
+        reaching(Some(served), None),
+        nothing,
+        &[unchecked(served)],
+    );
+    c.case(
+        "invoice: `text` beside `serves`, its Text act held",
+        reaching(Some(served), base.text),
+        how,
+        &[],
+    );
+    c.case(
+        "invoice: `text` beside `serves`, its Text act not held",
+        reaching(Some(served), Some(not_held)),
+        nothing,
+        &[unchecked(not_held)],
+    );
+    c.case(
+        "invoice: `text` beside `serves`, and naming no Text act",
+        reaching(Some(served), Some(no_text.act.id())),
+        How {
+            beside: Some(no_text),
+            ..how
+        },
+        &[not_valid(Some(no_text.act.id()))],
+    );
+
+    // ---- receipt: private, as it is by default, and opened
+    let answered = stand_in("the invoice a receipt answers");
+    let reaching = |answers, text| {
+        Payload::Receipt(Receipt {
+            rail_module: module,
+            proof: b"a rail's proof, test bytes".to_vec(),
+            amount,
+            paid: Paid::Pointer {
+                pointer: stand_in("the payee pointer paid"),
+                rail: 0,
+            },
+            answers,
+            text,
+            refund_route: None,
+        })
+    };
+    c.case(
+        "receipt: `text` alone, its Text act held",
+        reaching(None, Some(text.act.id())),
+        how,
+        &[],
+    );
+    c.case(
+        "receipt: neither `answers` nor `text`",
+        reaching(None, None),
+        nothing,
+        &[not_valid(None)],
+    );
+    c.case(
+        "receipt: `answers` alone, the invoice not held",
+        reaching(Some(answered), None),
+        nothing,
+        &[unchecked(answered)],
+    );
+    c.case(
+        "receipt: `text` beside `answers`, its Text act held",
+        reaching(Some(answered), Some(text.act.id())),
+        how,
+        &[],
+    );
+    c.case(
+        "receipt: `text` beside `answers`, its Text act not held",
+        reaching(Some(answered), Some(not_held)),
+        nothing,
+        &[unchecked(not_held)],
+    );
+    c.case(
+        "receipt: `text` beside `answers`, and naming no Text act",
+        reaching(Some(answered), Some(no_text.act.id())),
+        How {
+            beside: Some(no_text),
+            ..how
+        },
+        &[not_valid(Some(no_text.act.id()))],
+    );
+
+    json!({
+        "text": hex::encode(parts.text),
+        "geneses": geneses,
+        "beside": c.beside,
+        "cases": c.out,
+    })
+}
+
 pub fn money_formats() -> J {
     let mut w = World::new();
     let acts = acts(&mut w);
     json!({
-        "about": "Money's formats, as docs/mir/next/money-encoding.md proposes them: the encoding is a proposal, and no rule of Money's section 4 is judged here. `acts`: complete signed acts, every one public so that it can be read, in the one sequence of the identity whose genesis is `signer_genesis`; the last, refused by the encoding, lies on no sequence. `verdict` is `within its format`, which says nothing of validity; `not a Money act`; or `not an act`. `declarations`: each one the only declaration of a genesis, which is Identity's to judge; the verdict is on the declaration under its kind. `at` is where the one fault lies: a field's number (missing, not listed, written where the format says it is absent, or of the wrong kind), `type`, `kind`, `key` (a key that is no unsigned integer) or `value` (a declaration's). `forms`: amount, rail, vault-entry and paid on their own, each the bytes of one value. `reads` is what the bytes say, by the names the text gives; an absent field is not written; positions count from 0; `params` is the CBOR of the parameters. `money` and `identity` are stand-ins, SHA-256 of a label, until the freeze; every act and specification named that is not in this file is SHA-256 of a label, and every key is test data derived from a name.",
+        "about": "Money, from docs/mir/next/MIR.md: the formats of its section 3, and the rules an act's own bytes, its outside and the Text act its route names decide. `acts`: complete signed acts, every one public so that it can be read, in the one sequence of the identity whose genesis is `signer_genesis`; the last, refused by the encoding, lies on no sequence. `verdict` is `within its format`, which says nothing of validity; `not a Money act`; or `not an act`. `at` is where the one fault lies: a field's number (missing, not listed, or holding what the format does not admit), `type`, or `key` (a key that is no unsigned integer). `declarations`: each one the only declaration of a genesis, which is Identity's to judge; the verdict is on the declaration, under its kind: `within its format`, or `read as none`. `forms`: amount, rail, vault-entry and paid on their own, each the bytes of one value. `reads` is what the bytes say, by the names the text gives; an absent field is not written; positions count from 0; `params` is the CBOR of the parameters. `rules`: acts within their formats, in the sequences of the two identities whose geneses are `geneses`, the acts of `beside` first; `answers` is every answer of these rules on the act, and of no other rule: type 0's sentences on a private payee pointer and on its version, rule 1's first sentence, rule 4, rule 7, and the route to a text. Each answer is one word of the frame's, the rule it is given under and, in `names`, the act it names; their order says nothing, and an empty list is not `valid`, which these rules never say. `key` opens a private act. `holds` is the one act held beside the act under check, one of `beside`, and whether it is opened; where it is absent, the act the route names is not held. `money`, `identity` and `text` are stand-ins, SHA-256 of a label, until the freeze; every act and specification named that is not in this file is SHA-256 of a label, and every key is test data derived from a name.",
         "money": hex::encode(money()),
         "identity": hex::encode(crate::common::identity_spec()),
         "acts": acts,
         "declarations": declarations(),
         "forms": forms(),
+        "rules": rules(),
     })
 }

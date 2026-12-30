@@ -273,8 +273,14 @@ pub fn check_act(inside: &crate::act::Inside, signer: Option<&crate::hash::Hash>
             ));
         }
     }
+    payload_in_format(&inside.payload)
+}
+
+/// A Text act's payload in its format (Text, §3, type 0): field 0 a text
+/// string, field 1, where present, a 32-byte hash, and no other field.
+pub(crate) fn payload_in_format(payload: &[(Value, Value)]) -> Result<(), NotATextAct> {
     let mut text = false;
-    for (k, v) in &inside.payload {
+    for (k, v) in payload {
         match (k, v) {
             (Value::Uint(0), Value::Text(_)) => text = true,
             (Value::Uint(0), _) => return Err(NotATextAct("field 0, the text, is a text string")),

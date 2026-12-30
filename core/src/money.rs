@@ -1,25 +1,37 @@
 //! Money's formats (the MIR, Money, §3): the four types, the three
-//! declarations and the forms they are made of, parsed and produced.
-//!
-//! The numbers and the forms are those of `docs/mir/next/money-encoding.md`,
-//! a proposal until it enters the text.
+//! declarations and the forms they are made of, parsed and produced, as the
+//! text gives them (`docs/mir/next/MIR.md`).
 //!
 //! **What is here.** Whether bytes are within a format, and nothing else: the
 //! check a verifier makes before any rule of Money's §4 (the frame, §3,
 //! Closed formats). Every map is closed: a key the format does not list, a
 //! required key missing, or a value of the wrong kind or length is outside
-//! it, and so is a value where the format says there is none. The answer is
-//! then "not a Money act" ([`NotMoney`]).
+//! it; so is a value where the format says there is none, and a list of
+//! `rails` with an entry twice. The answer is then "not a Money act"
+//! ([`NotMoney`]).
 //!
-//! **What is not here, and is no decision.** No rule of §4 is implemented:
-//! not which payee pointer counts, nor whether `payee` is the signer, nor
-//! the two pots, nor whether a receipt counts, what it answers, whether an
-//! invoice is settled or a refund route counts. An act this module accepts
-//! is within its format; whether it is valid is not said. Nothing here reads
-//! an act's outside, so that a payee pointer is public is not checked; nor
-//! whether an act named is held, or is of the kind its field asks for. The
-//! chain verifier ([`crate::chain`]) does not call this module yet: it still
-//! judges an older draft's Money ([`crate::agreements::old_money`]).
+//! A declaration is no act of this part. One whose value is outside its form,
+//! a vault with an entry twice among them, or whose kind this part does not
+//! define, is read as none, under its kind ([`ReadAsNone`]); the chain act
+//! that carries it is Identity's to judge, and nothing here faults it.
+//!
+//! **Within its format is not valid.** What a format admits a rule may
+//! refuse. Version 0, version 1 with `previous` written or a later version
+//! without it; an invoice with neither `serves` nor `text`; a receipt with
+//! neither `answers` nor `text`: each is within its format, and the rules
+//! beside this one answer for it.
+//!
+//! **What is beside it.** [`rules`]: the rules of Money that the act's own
+//! bytes, its outside and the Text act its route names decide. The chain
+//! verifier ([`crate::chain`]) reads the acts of Money it holds with both.
+//!
+//! **What is implemented nowhere yet, and is no decision**: every rule that
+//! reads an act other than the one under check, that Text act apart, or a
+//! rail Module's answer. Which payee pointer counts (the rest of rule 1), the
+//! two pots and which of them (rules 2 and 3), whether a receipt counts and
+//! what it answers (rules 5, 6 and 9 to 13), what `serves` names (rule 8),
+//! what an invoice end closes (rule 14), settled and not settled (rule 15),
+//! and refund routes (rule 16).
 //!
 //! The encoding's own rules (deterministic CBOR, a key twice among them) are
 //! [`crate::cbor`]'s, and canonical text in every text string, a cMIP's
@@ -28,10 +40,13 @@
 //! `MONEY`, this part's fingerprint, is fixed at the freeze: the caller gives
 //! it.
 
+pub mod rules;
+
 use crate::act::Inside;
 use crate::cbor::Value;
 use crate::hash::Hash;
 use crate::identity::Declaration;
+use std::collections::BTreeSet;
 use std::fmt;
 
 /// The four types. 1, 3, 4 and 5 are not written, and never reused.
@@ -52,25 +67,20 @@ pub mod kinds {
 
 // ---------------------------------------------------------------- the answer
 
-/// Where bytes fall outside a format.
+/// Where an act's bytes fall outside a format.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum At {
     /// A type this part does not define.
     Type(u64),
-    /// A declaration kind this part does not define.
-    Kind(u64),
     /// A key that is no unsigned integer.
     Key,
-    /// The field of this number: missing, not listed, written where the
-    /// format says it is absent, or holding a value of the wrong kind.
+    /// The field of this number: missing, not listed, or holding a value of
+    /// the wrong kind or length.
     Field(u64),
-    /// The value of a declaration.
-    Value,
 }
 
-/// The bytes are outside Money's formats: "not a Money act" (the frame, §5).
-/// Of a declaration, that its value is outside the form its kind gives; the
-/// chain act that carries it is Identity's to judge.
+/// The bytes name this part and are outside its formats: "not a Money act"
+/// (the frame, §3, Closed formats, and §5).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct NotMoney {
     pub at: At,
@@ -82,9 +92,8 @@ impl fmt::Display for NotMoney {
         write!(f, "not a Money act: ")?;
         match self.at {
             At::Type(n) => write!(f, "type {n}: "),
-            At::Kind(n) => write!(f, "declaration kind {n}: "),
             At::Field(n) => write!(f, "field {n}: "),
-            At::Key | At::Value => Ok(()),
+            At::Key => Ok(()),
         }?;
         f.write_str(self.why)
     }
@@ -134,13 +143,19 @@ fn bytes(v: &Value) -> F<Vec<u8>> {
     }
 }
 
-/// `[+ x]`: one item or more.
-fn several<T>(v: &Value, item: impl Fn(&Value) -> F<T>) -> F<Vec<T>> {
-    match v {
-        Value::Array(a) if a.is_empty() => Err(NotInForm("an empty list")),
-        Value::Array(a) => a.iter().map(item).collect(),
-        _ => Err(NotInForm("not a list")),
+/// `[+ x]` of entries, a pointer's rails or a vault's: one or more, none of
+/// them twice.
+fn entries<T: Ord>(v: &Value, entry: impl Fn(&Value) -> F<T>) -> F<Vec<T>> {
+    let list = match v {
+        Value::Array(a) if a.is_empty() => return Err(NotInForm("an empty list")),
+        Value::Array(a) => a.iter().map(entry).collect::<F<Vec<T>>>()?,
+        _ => return Err(NotInForm("not a list")),
+    };
+    let mut seen = BTreeSet::new();
+    if !list.iter().all(|x| seen.insert(x)) {
+        return Err(NotInForm("an entry twice"));
     }
+    Ok(list)
 }
 
 fn hash_value(h: &Hash) -> Value {
@@ -173,7 +188,7 @@ impl Amount {
 }
 
 /// `rail = [ module: hash, address: bstr ]`
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Rail {
     pub module: Hash,
     /// Only the rail Module reads it.
@@ -200,7 +215,7 @@ impl Rail {
 }
 
 /// `vault-entry = [ unit: hash, module: hash, source: bstr ]`
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct VaultEntry {
     pub unit: Hash,
     pub module: Hash,
@@ -317,19 +332,23 @@ impl Named {
 /// Type 0.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PayeePointer {
+    /// The signer, or the root of the agreement the pointer is made for.
     pub payee: Hash,
+    /// 1 for the payee's first, then the previous version plus one. The
+    /// format admits any, with `previous` or without: [`rules`].
     pub version: u64,
-    /// Written from version 2, and only then.
+    /// The payee pointer this one replaces.
     pub previous: Option<Hash>,
     /// In order of preference.
     pub rails: Vec<Rail>,
     pub text: Hash,
 }
 
-/// Type 2. One of `answers` and `text` is written, or both.
+/// Type 2. With neither `answers` nor `text` it is within the format, and
+/// reaches no Text act: [`rules`].
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Receipt {
-    pub rail: Hash,
+    pub rail_module: Hash,
     pub proof: Vec<u8>,
     pub amount: Amount,
     pub paid: Paid,
@@ -338,14 +357,16 @@ pub struct Receipt {
     pub refund_route: Option<Rail>,
 }
 
-/// Type 6. One of `serves` and `text` is written, or both.
+/// Type 6. With neither `serves` nor `text` it is within the format, and
+/// reaches no Text act: [`rules`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Invoice {
+    /// The signer, or the root of the agreement the invoice is made for.
     pub payee: Hash,
     pub amount: Amount,
-    /// The payer it is addressed to: a field of the payload, not the
-    /// outside's `to`, which names the act's recipients.
-    pub to: Option<Hash>,
+    /// The payer it is addressed to: an identity, or an agreement by its
+    /// root.
+    pub payer: Option<Hash>,
     pub serves: Option<Hash>,
     pub text: Option<Hash>,
 }
@@ -415,61 +436,38 @@ impl<'a> Fields<'a> {
 impl Payload {
     /// The payload of an act of this part, by its type.
     pub fn decode(type_: u64, payload: &[(Value, Value)]) -> R<Payload> {
-        let not = |k, why| {
-            Err(NotMoney {
-                at: At::Field(k),
-                why,
-            })
-        };
         Ok(match type_ {
             types::PAYEE_POINTER => {
                 let f = Fields::read(payload, &[0, 1, 2, 3, 4])?;
-                let p = PayeePointer {
+                Payload::PayeePointer(PayeePointer {
                     payee: f.required(0, hash)?,
                     version: f.required(1, uint)?,
                     previous: f.optional(2, hash)?,
-                    rails: f.required(3, |v| several(v, Rail::decode))?,
+                    rails: f.required(3, |v| entries(v, Rail::decode))?,
                     text: f.required(4, hash)?,
-                };
-                match (p.version, p.previous.is_some()) {
-                    (0, _) => return not(1, "versions count from 1"),
-                    (1, true) => return not(2, "version 1 replaces no payee pointer"),
-                    (2.., false) => {
-                        return not(2, "from version 2, the payee pointer replaced is named")
-                    }
-                    _ => {}
-                }
-                Payload::PayeePointer(p)
+                })
             }
             types::RECEIPT => {
                 let f = Fields::read(payload, &[0, 1, 4, 10, 11, 12, 13])?;
-                let p = Receipt {
-                    rail: f.required(0, hash)?,
+                Payload::Receipt(Receipt {
+                    rail_module: f.required(0, hash)?,
                     proof: f.required(1, bytes)?,
                     amount: f.required(4, Amount::decode)?,
                     paid: f.required(10, Paid::decode)?,
                     answers: f.optional(11, hash)?,
                     text: f.optional(12, hash)?,
                     refund_route: f.optional(13, Rail::decode)?,
-                };
-                if p.answers.is_none() && p.text.is_none() {
-                    return not(12, "`text` is required where `answers` is absent");
-                }
-                Payload::Receipt(p)
+                })
             }
             types::INVOICE => {
                 let f = Fields::read(payload, &[0, 1, 2, 3, 4])?;
-                let p = Invoice {
+                Payload::Invoice(Invoice {
                     payee: f.required(0, hash)?,
                     amount: f.required(1, Amount::decode)?,
-                    to: f.optional(2, hash)?,
+                    payer: f.optional(2, hash)?,
                     serves: f.optional(3, hash)?,
                     text: f.optional(4, hash)?,
-                };
-                if p.serves.is_none() && p.text.is_none() {
-                    return not(4, "`text` is required where `serves` is absent");
-                }
-                Payload::Invoice(p)
+                })
             }
             types::INVOICE_END => {
                 let f = Fields::read(payload, &[0, 1])?;
@@ -509,7 +507,7 @@ impl Payload {
                 (4, Some(hash_value(&p.text))),
             ],
             Payload::Receipt(p) => vec![
-                (0, Some(hash_value(&p.rail))),
+                (0, Some(hash_value(&p.rail_module))),
                 (1, Some(Value::Bytes(p.proof.clone()))),
                 (4, Some(p.amount.to_value())),
                 (10, Some(p.paid.to_value())),
@@ -520,7 +518,7 @@ impl Payload {
             Payload::Invoice(p) => vec![
                 (0, Some(hash_value(&p.payee))),
                 (1, Some(p.amount.to_value())),
-                (2, p.to.as_ref().map(hash_value)),
+                (2, p.payer.as_ref().map(hash_value)),
                 (3, p.serves.as_ref().map(hash_value)),
                 (4, p.text.as_ref().map(hash_value)),
             ],
@@ -558,20 +556,39 @@ pub enum Declared {
     Custody(Named),
 }
 
+/// A declaration under `MONEY` that is **read as none, under its kind**: its
+/// value is outside its form, or this part does not define its kind. From
+/// the chain act that carries it on, the payee has no vault, no routing
+/// declaration or no custody declaration, as the kind says, until a later
+/// chain act declares one. It never faults that chain act, which is
+/// Identity's to judge; a client displays it to the owner.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ReadAsNone {
+    pub kind: u64,
+    pub why: &'static str,
+}
+
+impl fmt::Display for ReadAsNone {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(
+            f,
+            "read as none: declaration kind {}: {}",
+            self.kind, self.why
+        )
+    }
+}
+
+impl std::error::Error for ReadAsNone {}
+
 impl Declared {
-    pub fn decode(kind: u64, v: &Value) -> R<Self> {
-        let value = |e: NotInForm| NotMoney {
-            at: At::Value,
-            why: e.0,
-        };
+    pub fn decode(kind: u64, v: &Value) -> Result<Self, ReadAsNone> {
         match kind {
-            kinds::VAULT => several(v, VaultEntry::decode)
-                .map(Declared::Vault)
-                .map_err(value),
-            kinds::ROUTING => Named::decode(v).map(Declared::Routing).map_err(value),
-            kinds::CUSTODY => Named::decode(v).map(Declared::Custody).map_err(value),
-            k => Err(unknown_kind(k)),
+            kinds::VAULT => entries(v, VaultEntry::decode).map(Declared::Vault),
+            kinds::ROUTING => Named::decode(v).map(Declared::Routing),
+            kinds::CUSTODY => Named::decode(v).map(Declared::Custody),
+            k => return Err(undefined(k)),
         }
+        .map_err(|e| ReadAsNone { kind, why: e.0 })
     }
 
     pub fn kind(&self) -> u64 {
@@ -582,9 +599,9 @@ impl Declared {
         }
     }
 
-    /// The declaration as a genesis or a rotation carries it; refused for a
-    /// vault of no entry, which its form does not have.
-    pub fn to_declaration(&self, money: &Hash) -> R<Declaration> {
+    /// The declaration as a genesis or a rotation carries it, or why its
+    /// value would be read as none: a vault of no entry, or with one twice.
+    pub fn to_declaration(&self, money: &Hash) -> Result<Declaration, ReadAsNone> {
         let value = match self {
             Declared::Vault(e) => Value::Array(e.iter().map(VaultEntry::to_value).collect()),
             Declared::Routing(n) | Declared::Custody(n) => n.to_value(),
@@ -598,21 +615,25 @@ impl Declared {
     }
 }
 
-fn unknown_kind(k: u64) -> NotMoney {
-    NotMoney {
-        at: At::Kind(k),
+fn undefined(kind: u64) -> ReadAsNone {
+    ReadAsNone {
+        kind,
         why: "Money does not define it",
     }
 }
 
 /// What a declaration of a genesis or a rotation says to this part: `None`
 /// where its `spec` is not `money`; `Some(Ok(None))` where its value is
-/// `null`, which removes the kind (Identity, rule 14); otherwise its value,
-/// or why it is outside this part's formats.
-pub fn read_declaration(money: &Hash, d: &Declaration) -> Option<R<Option<Declared>>> {
+/// `null`, which removes the kind (Identity, §3 and rule 14); otherwise its
+/// value, or why it is read as none. A kind this part does not define is
+/// read as none whatever its value, `null` included.
+pub fn read_declaration(
+    money: &Hash,
+    d: &Declaration,
+) -> Option<Result<Option<Declared>, ReadAsNone>> {
     (&d.spec == money).then(|| match (&d.value, d.kind) {
         (Some(v), k) => Declared::decode(k, v).map(Some),
         (None, kinds::VAULT | kinds::ROUTING | kinds::CUSTODY) => Ok(None),
-        (None, k) => Err(unknown_kind(k)),
+        (None, k) => Err(undefined(k)),
     })
 }

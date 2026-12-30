@@ -107,6 +107,7 @@ fn status_name(s: Status) -> &'static str {
         Status::Void => "void",
         Status::Pending => "pending",
         Status::Invalid => "invalid",
+        Status::NotValid => "not valid",
         Status::Unknown => "unknown",
         Status::NotCounting => "not counting",
         Status::Scoped => "scoped",
