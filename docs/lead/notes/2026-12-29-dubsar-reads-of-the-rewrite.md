@@ -116,8 +116,64 @@
 
 **The lead's reading.** No finding on the text: the rule is as intended (no Terms are nobody's, and an agreement acts only through acts made for it). It is a line for the freeze test suite's rewrite: the scenario is written with `for`, as DubLaw's vectors write it, or it is not a scenario of this text. Noted for the suite; nothing to bring to him beyond the information, unless he wants the scenario itself reconsidered.
 
+## From DubLaw's answers to the strangers' reads of its endings and contests texts (relayed 30 December, 07:21; Dubsar pull requests 96 and 97, `reports/dublaw/wave-1/B/answers-to-the-read.md` and `C4/answers-to-the-read.md`; on the text at f9875d9f, sha256 b863dcd4…)
+
+*Gathered under his rule of 29 December, 17:39. Agreements, under the two warnings. The Dubsar lead: "the framing mine".*
+
+### C1. The way out: the closing pointer against a dead keeper
+
+**The finding, as relayed.** 5.9.2 counts an act within the agreement, "the Terms included", only where it is at the keepers, and answers unchecked for every act a dead keeper would have given. 5.4.4 lets the closing pointer dissolve the named agreement "wherever the new Terms are kept", a keeper that no longer relays stopping nothing; but that is said of the new Terms. The old agreement's own Terms, named by root in the pointer, would be unchecked if their keeper is gone, and the ending condition they carry with them. DubLaw's lean: for 5.4.4's purpose the named agreement's Terms count from any copy whose fingerprint is its root, the bytes being the proof.
+
+**The ground.** 5.9.2 (line 1498): "Where Terms name keepers, an act within the agreement, the Terms included, and an act of another layer made for the agreement, counts for the agreement only where it is at the keepers (rule 5.9.3), as the verifier fetched it: a copy the verifier holds from anywhere else only is evidence a reader may show … A verifier that could not reach a keeper the socket requires answers unchecked for every act it would have fetched from it … The Terms of another agreement that carry a closing pointer are read by rule 5.4.4, at their own keepers." 5.4.4 (line 1444): "a verifier MUST then put those Terms, with the assents to them, to the named agreement's ending condition (rule 5.4.2(a)), and MUST answer the named agreement dissolved where that condition is met by them and rule 5.4.3 allows it, wherever the new Terms are kept: the keepers the named agreement's Terms name are not asked for the new Terms (rule 5.9.2), and a keeper that no longer relays does not stop it." The stated costs: under 5.9.1, "an agreement whose keepers can no longer be reached is one whose answers are unchecked for good: nothing of this part reads an act of it from anywhere else"; under 5.9.3, "Terms that name one single keeper become unreadable for good the day that keeper stops relaying; where fillings stand under them, their obligations can no longer be shown met, and they can never be dissolved."
+
+**The record.** 27 November, 18:44–18:51, his words: "A dead keeper forces a new version of the agreement, no?" and "The agreement needs the keeper to run. Does it need the keeper for an update with new signatures?", arriving at: "A dead keeper is left by a new version that every needed signer signs." Since nothing in MOR is updated, that new version is today's Terms with a closing pointer (5.4.4), and 5.4.4's "a keeper that no longer relays does not stop it" is that decision carried into the rewrite. 12 December, 14:48–14:50, the stated cost put to him three ways ("Terms that name one keeper become unreadable for good the day that keeper stops, and with buyers under them can never be dissolved"): "It is fine."
+
+**The lead's reading.** Real, and DubLaw's lean is the right one by his own decisions. The letter of 5.9.2 ("the Terms included") blocks the hatch of 27 November: the known parties who all assent to new Terms with a closing pointer cannot have the old agreement's ending condition read, because the old Terms are at the dead keeper and nowhere else counts. Reading the old Terms from any copy costs nothing in trust: the pointer names the root, the root is the Terms' fingerprint, a copy whose fingerprint is the root is those Terms byte for byte, and the pointer's signers themselves assert that the agreement once existed (5.4.4). What the keepers rule protects, that no act hidden elsewhere counts, is about the agreement's other acts, not its Terms, which are one act named by hash. What stays as decided on 12 December: 5.4.3 still asks that no obligation be not met or disputed, and where the only acts that could show an obligation met are at the dead keeper, that answer is unchecked and so is the dissolution; where the Terms name a record, the obligations are read from it, as anchored, and the dissolution can go through; where the body's cMIP answers "none" from the Terms, likewise. So the hatch opens for Terms with no outstanding obligation, or with a record, and the cost stays for fillings whose obligations only the keeper could show. The stated cost under 5.9.3 then says too much ("and they can never be dissolved") and is narrowed.
+
+**Proposed wording (the lead's), three touches:** in 5.4.4, after "a keeper that no longer relays does not stop it": "the named agreement's Terms are read from any copy whose fingerprint is the root the pointer names, the bytes being the proof (the frame, §3), and its other acts at its keepers (rule 5.9.2)"; in 5.9.2, "the Terms included" becomes "the Terms included, except as rule 5.4.4 reads the Terms of an agreement a closing pointer names"; the stated cost under 5.9.3 ends "where fillings stand under them whose obligations only that keeper's acts could show met, they can never be dissolved; Terms with no obligation outstanding, or that name a record, are left by new Terms every known party assents to (rule 5.4.4)." The way out, under the warnings: his word, with the record above before him.
+
+### C2. Parameters the cMIP named does not take
+
+**The question, as relayed.** Do a socket's parameters that its cMIP does not take make the Terms invalid under the frame's §6 MUST? DubLaw's lean: yes.
+
+**The ground.** The frame, §6 (line 229): "A socket MUST name at most one cMIP, with the parameters that cMIP takes". Agreements, §3 (line 1264): "a socket is a cMIP and its parameters; a cMIP that takes no parameters is given `null`"; (line 1405) "Not read: … a socket's parameters, which only the cMIP named reads". 5.9.5 (line 1508), the precedent: "a condition that leans on a record the Terms do not name … is refused, not answered: where the bytes show it, in the cMIP's declaration or the socket's parameters, the Terms are invalid".
+
+**The lead's reading.** Yes, as the cMIP answers. The verifier does not read parameters; the cMIP named does, from the Terms' bytes and its own specification, both held acts, so "invalid" fits the frame's word (no act the verifier does not hold could change it), and 5.9.5 already answers a neighbouring fault that way. The alternative, each act under the socket not valid, leaves Terms standing whose condition can never be read, which is the trap of C1 by another door. Where the cMIP is not implemented, or its specification not held, the answer is unchecked, as for any socket. **Proposed wording (the lead's), one sentence in 5.2 or §3's answers:** "Terms whose socket carries parameters the cMIP named does not take are invalid, as that cMIP answers from the Terms' bytes and its own specification; where the verifier does not implement it, unchecked." The same question exists for every layer's sockets (Money's routing declaration among them, item 2 of the Money findings answers it for declarations as "none"); whether the frame says it once is the lead's to raise after.
+
+### C3. Reading content is not counting under the Terms
+
+**The question, as relayed (low).** Is a kind's reading of content "counting under the Terms" in 5.9.5's sense? DubLaw's lean: no.
+
+**The ground.** 5.9.5: "a verifier MUST count an act under them only once that act is anchored to it". 5.12.1's last sentence: "What a cMIP itself reads among the acts held, other agreements' Terms among them, is its own." Task 23's row: the kind's cMIP reads the Statement's `content`.
+
+**The lead's reading.** No. Counting is the verifier's and waits for the anchoring; reading is the cMIP's, among the acts held, and what it makes of an unanchored act is its own answer, which the verifier plugs in only where the rules say. No wording needed; the letter gives it.
+
+### C4. 5.4.2(a): an attempt none of whose acts remain
+
+**The note, as relayed (low).** An attempt none of whose acts remain is not put, rather than put and emptied.
+
+**The lead's reading.** Right. (a) lists what is left out of an attempt and says the verifier names it; an attempt emptied by that is nothing to put to the cMIP. **Proposed wording (the lead's), one clause in 5.4.2(a) after "the verifier says which it left out, and why":** "; an attempt none of whose acts remain is not put".
+
+### C5. 5.4.2(e): "among the acts of one attempt"
+
+**The note, as relayed (low).** The default counts signatures "among the acts of one attempt".
+
+**The ground.** 5.4.2(e): "the condition is met where every known party has signed, among the acts of (a), an act of its own"; (a): the Statements "read together" are one attempt, and "each closing pointer one attempt, read alone".
+
+**The lead's reading.** Right: (a) says each closing pointer is read alone, so the default must not add one party's Statement to another's assent to a closing pointer. **Proposed wording (the lead's):** "among the acts of one attempt of (a)".
+
+### C6 and C7. Two readings DubLaw takes unless told otherwise
+
+**As relayed.** A contest made after the dissolution opens no obligation; a filling that never had an obligation keeps its standing after the agreement ends, the consequence of his 18:13 of 29 December.
+
+**The ground.** 5.13.1: a contest "changes no answer of this part, locks nothing, and dissolves nothing. Its effect, whom it reaches and how it is settled are the kind's cMIP's"; 5.4.4: "Once an agreement is dissolved, no act within it counts for anything new, a contest excepted (rule 5.13.1)". 5.11.5: "once there has been at least one obligation to or from a filling and every one of them is met, the filling's tie to the agreement is at an end"; 5.13.1: standing for "a filling's holder whose filling counts and none of whose own obligations under it the body's cMIP answers not met".
+
+**The lead's reading.** Both are what the letter gives. C6: a contest opens nothing in the core, before or after a dissolution, and a cMIP MUST NOT relax "no act within it counts for anything new" (the frame, §6). C7: a filling with no obligation ever has a tie that the sentence of 29 December never ends, so its holder keeps standing to contest after the agreement ends; standing changes no answer (5.13.1), so the core pays nothing for it. For him to know; nothing proposed unless he reads C7 otherwise.
+
 ## Settled
 
 *29 December, 17:49–18:18, the conversation ("Let’s pow wow"): every item above was brought to him and settled on his word, in the order L1, L2, LQ, P1, then P2, W1, W2 and D1 together; the edits are in `docs/mir/next/decided-edits.md` and the exchanges in the ledger ("Dubsar's reads of the rewrite are gathered first, the conversation after", its Then lines). On P1 he took the exclusion alone, without the lead's second half. D2 is the codemeister's, noted in `docs/state-of-mor.md`. Reads from other Dubs, if any come, are added below and brought the same way.*
 
 *19:01: three more from DubLaw's wave-1 session B (B1 to B3 above), gathered and checked; to be brought at the next pow wow, after the morning's Money items or when he says. B3 is a note for the suite's rewrite, not a change to the text.*
+
+*30 December, 07:21: seven more from DubLaw's answers to the strangers' reads (C1 to C7 above), gathered and checked. C1 touches the way out and the hatch of 27 November; brought first when he is ready.*
