@@ -459,3 +459,15 @@ His word: "Agreed". Item 12 of the codemeister's report: condition (a) is read f
 Money's invalid now stands for what the act's own bytes show: the broken version, the private pointer, the wrong signer, the two payees (items 4 to 7), and canonical text as the frame has it. No bytes change; the rules' session answers not valid where the older code answered invalid.
 
 Result sha256 `9b7030dec94260060cfcd632710e37423a69536693f2c6978197763bcc5e0efc`, 1,906 lines.
+
+## 30 December, a receipt whose amount is not the proof's is not valid (the ledger: "Money's encoding: the twenty findings, one at a time", the Then line of 11:43)
+
+His words: "Agreed. Not valid. This is key. There is an act there is proof, matching them is key". Item 11 of the codemeister's report: rule 9 corrected a wrong amount silently by the Module's answer where §7 already said not valid. The wording is the lead's.
+
+1. **Money, rule 9.** Old: "The Module's answer states the amount moved and the entry reached, and the receipt's `amount` is that amount, the Module's answer deciding where they differ (rule 11); a Module whose proof shows no amount or no entry is no rail Module." New: "The Module's answer states the amount moved and the entry reached; a receipt whose `amount` is not the amount the Module's answer states, in value or in unit, is not valid, since a receipt is a record of what the proof shows; a Module whose proof shows no amount or no entry is no rail Module."
+2. **Money, rule 11.** Old: "on the amount, the Module's answer decides." New: "on the amount, the receipt whose `amount` is the Module's stands, and one that states another is not valid (rule 9)."
+3. **Money, §7, the answers table.** Old: "not valid | a receipt that states what the proof, or the payer's receipt, denies | rule 11". New: "not valid | a receipt that states what the proof, or the payer's receipt, denies, an amount the Module's answer does not state among it | rules 9 and 11".
+
+For the code: the rules' session; no bytes. Rule 15 reads the amount from receipts valid under rule 9, so an invoice is settled only by receipts whose amounts the proofs state.
+
+Result sha256 `6fd5b24c9dfcf7f4dedf2c8e72c81eab374cb5b920f18b84a9cf0d6786fad6bc`, 1,906 lines.
