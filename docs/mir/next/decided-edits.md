@@ -427,3 +427,14 @@ His word: "Agreed." Item 8 of the codemeister's report: a position past the end 
 For the code and the vectors: the rules' session; vectors of acts (the checker holding the named act), not of formats.
 
 Result sha256 `bd3d49c7f00e1fe1fb94a7e20968ae92373544cdccf50b511c933a94e5e2bb07`, 1,906 lines.
+
+## 30 December, a refund receipt names the receipt refunded in `paid` (the ledger: "Money's encoding: the twenty findings, one at a time", the Then line of 11:16)
+
+His words: "No need for more bytes if less can do. Agreed with your lean". Item 13 of the codemeister's report: a refund route is an entry of no pointer and no vault, so the MAY was a must in the bytes, and nothing answered a refund to a receipt with no route that counts. The fourth shape of `paid` carrying the route itself was put beside it and not taken. The wording is the lead's; "the third case of `paid` (§3)" cites the encoding's case as it will stand once the encoding enters.
+
+1. **Money, rule 16.** Old: "Such a receipt MAY name the receipt refunded in `paid`, and MAY answer an invoice whose `serves` names the act of Agreements that makes the refund due." New: "Such a receipt names the receipt refunded in `paid`, the third case of `paid` (§3): where the receipt named is held and carries no refund route that counts, the refund receipt is not valid; where it is not held, unchecked (rule 5). It MAY answer an invoice whose `serves` names the act of Agreements that makes the refund due."
+2. **Money, §7, the answers table.** Added the row: "not valid | a refund receipt whose `paid` names a held receipt that carries no refund route that counts | rule 16".
+
+For the code and the vectors: the format already has the case; the check is the rules' session's; one vector of acts.
+
+Result sha256 `92403f4090dbd2cc403d86714ca07beaa70fd331ab4835c686c0331f0a9b618d`, 1,907 lines.
