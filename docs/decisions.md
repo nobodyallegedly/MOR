@@ -411,6 +411,9 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - Then (11:14–11:16): item 13, the refund receipt's `paid`: a refund route is an entry of no pointer and no vault, so rule 16's MAY was a must in the bytes, and nothing answered a refund to a receipt whose route counts for nothing. The lead leaned on the MAY becoming the rule, not valid where the named receipt is held and carries no route that counts, against a fourth shape of `paid` carrying the route. A relay from Dubsar (four items from the clock Modules' session) came in between and was gathered. He: "No need for more bytes if less can do. Agreed with your lean". Entered (`decided-edits.md`, 30 December; sha256 92403f40…).
 - *Arrived at (to check):* a refund receipt names the receipt refunded in `paid`; where that receipt is held and carries no refund route that counts, the refund receipt is not valid; not held, unchecked. His principle, stated: no more bytes where fewer do.
 - *The lead's, to check:* the sentence; the §7 row; the citation of the encoding's third case before the encoding has entered the text.
+- Then (11:18): item 9, the same entry twice in `rails` or in a vault, harmless for checking (rule 5(a) compares entries, not positions) and untidy for the header's position. The lead leaned on the format refusing it, as Development's lists do. He: "Agreed with refusal. Shape it right or it won’t work". Entered (`decided-edits.md`, 30 December; sha256 c7237c95…).
+- *Arrived at (to check):* a list of `rails`, or of a vault's entries, with an entry twice is outside the format, not a Money act.
+- *The lead's, to check:* the sentence's place beside the `rail` form; the two checks and vectors in the codemeister's session.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"
