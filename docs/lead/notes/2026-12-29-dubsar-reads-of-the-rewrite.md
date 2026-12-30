@@ -235,3 +235,5 @@
 *12:10: K1 needs nothing; K2 and K3 settled on his word ("K2 yes, the module is the link, gotta trust the module. / K3 agreed."); K4 being walked through.*
 
 *12:18: K4 settled on his word ("Understood. Thanks. And agreed"). DubPay's four are answered; the Dubsar lead to be told. Left in this note, for one sitting: B1, B2, C2, C4, C5, and B3 and C3 as information.*
+
+*12:23: B1, B2, C2, C4 and C5 settled on his word ("All agreed"). Every item of this note is settled; B3 and C3 stand as information. New reads are added below the same way.*
