@@ -204,3 +204,4 @@ The shape of a rail Module's answer (the word, the amount, the entry reached, by
 - **8.** Not valid, the sentence of rules 13 and 14 in rule 5 ("Agreed.", 11:12). Code: the rules' session; vectors of acts.
 - **13.** The MAY becomes the rule; not valid where the named receipt carries no route that counts ("No need for more bytes if less can do. Agreed with your lean", 11:16). Code: the format has the case; the rules' session; one vector.
 - **9.** Refused in the format ("Agreed with refusal. Shape it right or it won’t work", 11:18). Code: two checks in the formats module; two vectors.
+- **12.** All three conditions of rule 5 answer not valid ("Agreed", 11:23); the §7 rows merged. No bytes.

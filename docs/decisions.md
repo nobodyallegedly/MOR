@@ -414,6 +414,9 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - Then (11:18): item 9, the same entry twice in `rails` or in a vault, harmless for checking (rule 5(a) compares entries, not positions) and untidy for the header's position. The lead leaned on the format refusing it, as Development's lists do. He: "Agreed with refusal. Shape it right or it won’t work". Entered (`decided-edits.md`, 30 December; sha256 c7237c95…).
 - *Arrived at (to check):* a list of `rails`, or of a vault's entries, with an entry twice is outside the format, not a Money act.
 - *The lead's, to check:* the sentence's place beside the `rail` form; the two checks and vectors in the codemeister's session.
+- Then (11:23): item 12, taken first of the three on rules 5 and 9: condition (a) of rule 5 answered invalid though it is read from the pointer act and the Module's answer, against the frame's definition, and a `rail` naming no Module was invalid by rule 5 and not valid by rule 9. The lead leaned on all three conditions answering not valid, invalid staying for what the morning gave it. He: "Agreed". Entered (`decided-edits.md`, 30 December; sha256 9b7030de…).
+- *Arrived at (to check):* a receipt that fails any of rule 5's three conditions is not valid; Money's invalid is reserved for what the act's own bytes show.
+- *The lead's, to check:* the sentence; the merged §7 row.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"
