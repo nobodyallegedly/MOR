@@ -231,3 +231,5 @@
 *30 December, 11:24: C8, 5.5.1(b)'s known-party condition against the powers; the lead reads it as DubLaw does, a slip; to be brought today, after Money's item 11.*
 
 *11:45: C8 settled on his word ("Yes pls"): the known-party condition goes from 5.5.1(b) and the §7 row; who may act under a power is the power's cMIP's. The Dubsar lead to be told.*
+
+*12:10: K1 needs nothing; K2 and K3 settled on his word ("K2 yes, the module is the link, gotta trust the module. / K3 agreed."); K4 being walked through.*
