@@ -201,3 +201,4 @@ The shape of a rail Module's answer (the word, the amount, the entry reached, by
 - **5.** Invalid, as Envelopes' encryption key ("Agreed", 11:06). Code: one check read from the outside; one vector.
 - **6.** Rule 1 gets the invoice's sentence; invalid, and no act of the payee's line ("Agreed with your lean", 11:08). Code: one check; one vector.
 - **7.** Invalid, one sentence in rule 4 ("Agreed", 11:10). Code: one check; vectors for the pointer and the invoice.
+- **8.** Not valid, the sentence of rules 13 and 14 in rule 5 ("Agreed.", 11:12). Code: the rules' session; vectors of acts.

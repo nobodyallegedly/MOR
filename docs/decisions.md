@@ -405,6 +405,9 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - Then (11:10): item 7, an act made for agreement A whose `payee` names someone else, two payees at once, which no rule answered and which rule 7's letter let pass where `payee` was the signer. The lead put one sentence in rule 4, invalid, the contradiction being in the act's own bytes, against showing it and leaving Agreements nothing to decide. He: "Agreed". Entered (`decided-edits.md`, 30 December; sha256 d41547fa…).
 - *Arrived at (to check):* a payee pointer or an invoice that carries `for` and whose `payee` is not the root `for` names is invalid.
 - *The lead's, to check:* the sentence's place in rule 4; the §7 row; the check and the vectors in the codemeister's session.
+- Then (11:12): item 8, `paid` pointing at nothing (a position past the end, a held chain act with no vault, a held act of none of the three kinds), which no rule answered. The lead put the sentence rules 13 and 14 have for a held act of the wrong kind, not valid, since the named act must be held to tell. He: "Agreed." Entered (`decided-edits.md`, 30 December; sha256 bd3d49c7…).
+- *Arrived at (to check):* a receipt whose `paid` names a held act not of its case's kind, a chain act with no vault declaration, or a position its list does not have, is not valid; not held, unchecked, as before.
+- *The lead's, to check:* the sentence's place in rule 5; the merged §7 row; the vectors in the codemeister's session.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"

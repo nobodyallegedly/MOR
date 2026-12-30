@@ -416,3 +416,14 @@ His word: "Agreed". Item 7 of the codemeister's report: `for` naming agreement A
 For the code and the vectors: one check in the rules' session (`for` present, `payee` equal to it); vectors for the pointer and the invoice.
 
 Result sha256 `d41547fa5d12b9c2bd8da177eb36fb7fd10e9dd63cfccb10a30cb67cfe8859c2`, 1,906 lines.
+
+## 30 December, a receipt whose `paid` names a held act that cannot be what it says is not valid (the ledger: "Money's encoding: the twenty findings, one at a time", the Then line of 11:12)
+
+His word: "Agreed." Item 8 of the codemeister's report: a position past the end of the list, a held chain act with no vault, a held act of none of the three kinds. Rules 13 and 14 are the model; not valid, since the named act must be held to tell. The wording is the lead's.
+
+1. **Money, rule 5.** Added after "Where `paid` names an act the verifier does not hold, the receipt is unchecked.": "A receipt whose `paid` names a held act that is not of the kind its case says, a chain act that carries no vault declaration, or a position its list does not have, is not valid."
+2. **Money, §7, the answers table.** The row of rules 13 and 14 now reads: "not valid | a receipt or an invoice end naming as an invoice a held act that is none; a receipt whose `paid` names a held act not of its case's kind, a chain act with no vault, or a position its list does not have | rules 5, 13 and 14".
+
+For the code and the vectors: the rules' session; vectors of acts (the checker holding the named act), not of formats.
+
+Result sha256 `bd3d49c7f00e1fe1fb94a7e20968ae92373544cdccf50b511c933a94e5e2bb07`, 1,906 lines.
