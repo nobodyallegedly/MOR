@@ -535,3 +535,15 @@ His words: "K4 can you walk me through it slower pls?"; after the walk, "Underst
 1. **Agreements, 5.9.5.** Added after "Where the anchoring task gives no answer, or two that contradict each other, the question is unchecked.": "An act is anchored as the task answers from the record as the verifier now holds it: where that record no longer carries the act, the act is unanchored from then, and every answer that rested on its anchoring is read again; at what depth of its record a Module answers anchored is the Module's, and its stated cost."
 
 Result sha256 `c8d255fd9848782c765c13bb2a15450d3828250774c212117e927869637d4fc2`, 1,906 lines.
+
+## 30 December, five clauses from Dubsar's reads: B1, B2, C2, C4, C5 (the ledger: "DubLaw's answers to the strangers' reads …", the Then line of 12:23)
+
+His words: "All agreed “human proofing is hard” ha". DubLaw's wave-1 session B (B1, B2) and its answers pass (C2, C4, C5), gathered in `docs/lead/notes/2026-12-29-dubsar-reads-of-the-rewrite.md`. Agreements, under his two warnings. None changes a rule; the wording is the lead's; C2's place in 5.9.4 rather than 5.2 is the lead's, 5.2 being Authors.
+
+1. **Agreements, 5.4.2(c) (B1).** Old: "the agreement is not dissolved, as shown." New: "the agreement is not dissolved, as shown, or as anchored where the Terms name a record (rule 5.4.3)."
+2. **Agreements, 5.3.2 (B2).** Old: "an assent that fills a spot makes its signer no known party, whatever the words say, and is read as rule 5.11 says; an identity that signed as a party is a known party, bound as the known parties are, whatever the words call it." New: "an assent that fills a spot does not, by itself, make its signer a known party, whatever the words say, and is read as rule 5.11 says; an identity that signed as a party is a known party, bound as the known parties are, whatever the words call it, and is counted once as such where it also fills a spot."
+3. **Agreements, 5.9.4 (C2).** Added after "Where the verifier does not hold the cMIP's declaration, the question is unchecked.": "Terms whose socket carries parameters the cMIP named does not take are invalid, as that cMIP answers from the Terms' bytes and its own specification (the frame, §6); where the verifier does not implement it, unchecked." The §7 row of rules 5.9.4 and 5.9.6 gains "or whose socket carries parameters its cMIP does not take".
+4. **Agreements, 5.4.2(a) (C4).** Old: "the verifier says which it left out, and why." New: "the verifier says which it left out, and why; an attempt none of whose acts remain is not put."
+5. **Agreements, 5.4.2(e) (C5).** Old: "among the acts of (a)". New: "among the acts of one attempt of (a)".
+
+Result sha256 `593759157da139df89ba387a69b23c292ac619c354861f07d0d02ec961912362`, 1,906 lines.
