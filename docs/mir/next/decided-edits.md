@@ -338,3 +338,16 @@ His words: "Keeper as a shelf serves little purpose, no?"; "There is no obligati
 9. **Agreements, §5, task 24's row, the socket cell.** Appended: "; asked only under Terms that name keepers and no record (rule 5.9.2)".
 
 Result sha256 `b73d29ca3fc27ba3b5fe6deaaf7bb47ebf595f11dfb649cdb28efa5260202dfd`, 1,902 lines.
+
+## 30 December, an invoice or a receipt that reaches no Text act is not valid, not "not a Money act" (the ledger: "Money's encoding: the twenty findings, one at a time", 09:53–10:46)
+
+His words: "I am going to need a lil bit more context pls"; then "So not valid it is". Item 1 of the codemeister's report (`docs/mir/next/report-money-encoding.md`, part 5), laid out in `docs/lead/notes/2026-12-30-money-findings-for-the-morning.md`. The format checks shape, the rules check conditions, as Identity's routes, Envelopes' encryption key and Agreements' Statements already do; Money's §7 row "not valid | an act whose route reaches no Text act | the frame, §4" already said it. The wording is the lead's.
+
+1. **Money, §3, the invoice's table, `text`.** Old: "where `serves` is absent; allowed beside it | a hash: the Text act this invoice links to (the frame, §4)". New: "no | a hash: the Text act this invoice links to (the frame, §4); an invoice reaches a Text act by `serves` or by `text` (§3, The route to a text)".
+2. **Money, §3, under the invoice's table.** Old: "An invoice that carries neither `serves` nor `text` reaches no Text act (the frame, §4)." New: "An invoice that carries neither `serves` nor `text` reaches no Text act and is not valid (the frame, §4)."
+3. **Money, §3, the receipt's table, `text`.** Old: "where `answers` is absent; allowed beside it | a hash: the Text act this receipt links to (the frame, §4)". New: "no | a hash: the Text act this receipt links to (the frame, §4); a receipt reaches a Text act by `answers` or by `text` (§3, The route to a text)".
+4. **Money, §3, under the receipt's table.** Added after "No other field is written.": "A receipt that carries neither `answers` nor `text` reaches no Text act and is not valid (the frame, §4)."
+
+For the code and the vectors (the codemeister's, after the answers): the two cases leave `Payload::decode` and become a rule's check; two vectors change their expected answer from "not a Money act" to "within the format". The proposal's two cells (part B, the invoice's field 4 and the receipt's field 12) read as the text now reads when the encoding enters.
+
+Result sha256 `f01a99a285cd18b6ea3b46b491a99a76213ca014ee24b2af0c8b71e7ad3840c3`, 1,902 lines.

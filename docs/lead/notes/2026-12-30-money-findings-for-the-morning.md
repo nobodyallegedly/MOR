@@ -189,3 +189,9 @@ A payload key that is not an unsigned integer is a key the format does not list:
 ## What the rules' session needs after the answers (the report, part 6)
 
 The shape of a rail Module's answer (the word, the amount, the entry reached, by position or by address, which payment a proof is, the trusted party); the shape of a routing cMIP's answer (the first two cases of `paid` would serve); how a payment is ordered against a rotation or a later pointer (rule 5 says the proof "is what would show it"; task 6 does not list it among what a Module produces); Identity's declarations and rule 17 in code; Agreements' power and `resolve` for a pointer made for an agreement; Development's rail Module fields; `core/src/chain.rs` moved off the older Money. None of these is a question for the morning; they are the next session's brief.
+
+---
+
+## The answers, as they come (his word, recorded in the ledger; the edits in `decided-edits.md`)
+
+- **1.** Not valid ("So not valid it is", 10:46). `text` is "no" in the invoice's and the receipt's tables; the sentence under each table says not valid. Code: the two cases leave the format and become a rule's check; two vectors change their expected answer.

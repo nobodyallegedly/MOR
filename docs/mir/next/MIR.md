@@ -1063,9 +1063,9 @@ Signed with the signing key; adds to the signer's sequence. Private by default.
 | `amount` | yes | an `amount` |
 | `to` | no | a hash: the payer it is addressed to, an identity |
 | `serves` | no | a hash: the act of Agreements that makes this invoice due |
-| `text` | where `serves` is absent; allowed beside it | a hash: the Text act this invoice links to (the frame, §4) |
+| `text` | no | a hash: the Text act this invoice links to (the frame, §4); an invoice reaches a Text act by `serves` or by `text` (§3, The route to a text) |
 
-No other field is written. An invoice that carries neither `serves` nor `text` reaches no Text act (the frame, §4).
+No other field is written. An invoice that carries neither `serves` nor `text` reaches no Text act and is not valid (the frame, §4).
 
 ### Receipt
 
@@ -1078,10 +1078,10 @@ Signed with the signing key; adds to the signer's sequence. Private by default.
 | `amount` | yes | an `amount`: how much was received, its unit by act id, its value the one the rail Module's answer states (rule 9) |
 | `paid` | yes | a `paid`: the entry paid, or the receipt refunded (rule 16) |
 | `answers` | no | a hash: the invoice this payment answers |
-| `text` | where `answers` is absent; allowed beside it | a hash: the Text act this receipt links to (the frame, §4) |
+| `text` | no | a hash: the Text act this receipt links to (the frame, §4); a receipt reaches a Text act by `answers` or by `text` (§3, The route to a text) |
 | `refund route` | no | a `rail`: where money owed back on this payment is to be paid; counted only in a receipt the payer brings in (rule 16) |
 
-No other field is written.
+No other field is written. A receipt that carries neither `answers` nor `text` reaches no Text act and is not valid (the frame, §4).
 
 ### Invoice end
 
