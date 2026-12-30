@@ -355,11 +355,12 @@ def inside_shape_ok(i):
     return isinstance(salt, bytes) and len(salt) == 16
 
 
-def open_act(outside, locked):
-    """The first check that fails, in the order the vectors state, or 'ok'."""
+def open_act(outside, locked, key=None):
+    """The first check that fails, in the order the vectors state, or 'ok'.
+    A public act carries its key; a private one opens with the `key` given."""
     if sha256(locked) != outside.get(3):
         return "locked_hash"
-    key = outside.get(5)
+    key = outside.get(5) or key
     if key is None:
         return "no_key"
     try:
@@ -442,16 +443,17 @@ def textual_read(s, want):
 
 # ------------------------------------------------------------ verdicts this implementation can judge
 
-def open_whole(b):
+def open_whole(b, key=None):
     """An act's bytes, [outside, locked, [scheme, key, sig]]: the decoded
-    outside, inside (or None where it does not open) and signature."""
+    outside, inside (or None where it does not open) and signature. `key`
+    opens a private act."""
     a = decode(b)
     assert isinstance(a, list) and len(a) == 3
     outside, locked, sig = a
     check_outside_shape(outside)
     inside = None
-    if open_act(outside, locked) == "ok":
-        inside = decode(unlock(locked, outside.get(5), outside.get(4)))
+    if open_act(outside, locked, key) == "ok":
+        inside = decode(unlock(locked, outside.get(5) or key, outside.get(4)))
     return outside, inside, sig
 
 
@@ -880,7 +882,7 @@ def main():
     n += k
     judged += k
 
-    # Money's formats (money.json), judged again from docs/mir/next/money-encoding.md.
+    # Money's formats and first rules (money.json), judged again from docs/mir/next/MIR.md.
     import money_check
     k = money_check.main()
     n += k

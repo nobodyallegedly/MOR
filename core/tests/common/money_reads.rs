@@ -55,7 +55,7 @@ pub fn payload(p: &Payload) -> J {
             ("text", Some(hx(&p.text))),
         ]),
         Payload::Receipt(p) => object(vec![
-            ("rail", Some(hx(&p.rail))),
+            ("rail module", Some(hx(&p.rail_module))),
             ("proof", Some(hx(&p.proof))),
             ("amount", Some(amount(&p.amount))),
             ("paid", Some(paid(&p.paid))),
@@ -66,7 +66,7 @@ pub fn payload(p: &Payload) -> J {
         Payload::Invoice(p) => object(vec![
             ("payee", Some(hx(&p.payee))),
             ("amount", Some(amount(&p.amount))),
-            ("to", hash(&p.to)),
+            ("payer", hash(&p.payer)),
             ("serves", hash(&p.serves)),
             ("text", hash(&p.text)),
         ]),

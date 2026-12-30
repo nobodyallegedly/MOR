@@ -40,11 +40,15 @@ use crate::identity::{
 use crate::lock::ContentKey;
 use crate::merkle;
 use crate::mmr;
-use crate::agreements::old_money as money;
+use crate::money::{self, rules};
 use crate::sig::{self, Verdict};
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
+
+/// What the older Agreements module still asks of an older draft's Money.
+mod older_money;
+pub use older_money::TagCount;
 
 // ---------------------------------------------------------------- held acts
 
@@ -59,16 +63,13 @@ pub struct Held {
     /// For an act of the Identity MIR: its payload, if it decoded and passed
     /// the checks that need no other act; the reason otherwise.
     pub identity: Option<Result<Payload, IdError>>,
-    /// For an act of the Money MIR, where this verifier knows Money's hash
-    /// (`with_mirs`): whether its payload is in Money's format for its type
-    /// and signed by whom Money says (F295; Money rules 7 and 16, F46,
-    /// F66, F113); the reason otherwise. Step 15 review, Money, M1.
-    pub money: Option<Result<(), money::FinError>>,
     /// For an act of the Envelopes or Text MIR, where this verifier knows
     /// their hashes (`knowing_envelopes_and_text`): whether it is of a type
     /// the MIR defines and its payload in that type's format (Envelopes
     /// draft 10, rule 30; Text draft 8, rule 14; F294, F295, F296); the
-    /// reason otherwise.
+    /// reason otherwise. The same for an act of the older Agreements or the
+    /// older Money (`with_mirs`), the last with who signed it. Of an act of
+    /// the text's Money, [`Verifier::money`].
     pub format: Option<Result<(), String>>,
 }
 
@@ -259,19 +260,6 @@ pub enum SuccessionSeen {
     Elsewhere { rotation: Hash, successor: identity::Successor },
 }
 
-/// The standing of an act.
-/// Whether a price tag counts (Money rule 18), as [`Verifier::price_tag`]
-/// reads it.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum TagCount {
-    /// It counts: a payment naming it is a payment of its signer's price.
-    Counts,
-    /// Nobody's offer: a payment naming it buys nothing, and is owed back.
-    Nobodys(&'static str),
-    /// Not known to this verifier.
-    Unknown(&'static str),
-}
-
 /// Who uploaded a bake, as a verifier reading Money and Envelopes can
 /// tell ([`Verifier::bake_uploader`]).
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -285,6 +273,7 @@ pub enum Uploader {
     Unknown(&'static str),
 }
 
+/// The standing of an act ([`Verifier::status`]).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Status {
     /// Valid.
@@ -298,6 +287,10 @@ pub enum Status {
     Pending,
     /// Invalid.
     Invalid,
+    /// Held fully, and failing a check the core makes: not valid, which is
+    /// not invalid (the frame, §5). Said here of an act of Money alone;
+    /// [`Verifier::money`] gives the ground.
+    NotValid,
     /// Signed under a scheme, or of a type, this client does not implement.
     Unknown,
     /// An identity-chain act that passes the rotation checks but does not
@@ -338,7 +331,8 @@ pub struct Verifier {
     /// The spec hashes of the Money and Agreements MIRs, whose act types may
     /// carry acknowledgements beside Identity's (Envelopes rule 4a, F110).
     /// Unset: this verifier cannot tell, and an act of another specification
-    /// carrying `acks` is unknown to it, never valid.
+    /// carrying `acks` is unknown to it, never valid. Both are the older
+    /// drafts' (`crate::agreements`); the text's Money is `money`.
     ack_specs: Option<(Hash, Hash)>,
     /// The spec hashes of the Envelopes and Text MIRs, which every client
     /// implements (MICS, "Client conformance"): an act of either carrying
@@ -346,6 +340,9 @@ pub struct Verifier {
     /// Agreements hashes (Envelopes rules 18 and 19, F110; step 15 review,
     /// E5). Unset: such an act is judged as any other specification's.
     never_ack_specs: Option<(Hash, Hash)>,
+    /// The fingerprints Money's rules read by: the text's Money and Text's
+    /// ([`Verifier::knowing_money`]).
+    money: Option<rules::Parts>,
     acts: BTreeMap<Hash, Held>,
     by_type: BTreeMap<u64, Vec<Hash>>,
     by_signer: BTreeMap<Hash, Vec<Hash>>,
@@ -510,6 +507,7 @@ impl Verifier {
             identity_spec,
             ack_specs: None,
             never_ack_specs: None,
+            money: None,
             acts: BTreeMap::new(),
             by_type: BTreeMap::new(),
             by_signer: BTreeMap::new(),
@@ -525,7 +523,9 @@ impl Verifier {
     }
 
     /// A verifier that also knows the Money and Agreements MIRs' spec hashes, so
-    /// it can tell which acts may carry acknowledgements (F110).
+    /// it can tell which acts may carry acknowledgements (F110). Both are the
+    /// older drafts', whose acts it reads for the older Agreements module;
+    /// the text's Money is told apart ([`Verifier::knowing_money`]).
     pub fn with_mirs(identity_spec: Hash, money: Hash, agreements: Hash) -> Self {
         let mut v = Verifier::new(identity_spec);
         v.ack_specs = Some((money, agreements));
@@ -539,6 +539,15 @@ impl Verifier {
     /// ... MUST NOT carry `acks`; an act that does is invalid"; F110).
     pub fn knowing_envelopes_and_text(mut self, envelopes: Hash, text: Hash) -> Self {
         self.never_ack_specs = Some((envelopes, text));
+        self
+    }
+
+    /// Tell the verifier which specification Money is, the text's
+    /// ([`crate::money`]), and which is Text's, under which alone an act is a
+    /// Text act. Without this, an act of Money is to it an act of a
+    /// specification it does not know.
+    pub fn knowing_money(mut self, money: Hash, text: Hash) -> Self {
+        self.money = Some(rules::Parts { money, text });
         self
     }
 
@@ -605,25 +614,6 @@ impl Verifier {
             }
             Ok(p)
         });
-        // F295: a Money act outside its type's format, of a type Money does
-        // not define, or signed by someone other than Money names (a pointer
-        // not by its payee, an obligation not by its debtor, a receipt not
-        // by its payee) is
-        // invalid, for a verifier that knows which specification Money is.
-        let money = self
-            .ack_specs
-            .filter(|(m, _)| inside.spec == *m)
-            .map(|_| -> Result<(), money::FinError> {
-                let signer = act
-                    .outside
-                    .signer
-                    .ok_or(money::FinError::Check("a Money act names its signer"))?;
-                let p = money::Payload::decode(inside.type_, &inside.payload)?;
-                if matches!(p, money::Payload::PriceTag(_)) && !act.outside.is_public() {
-                    return Err(money::FinError::Check("a price tag is public (Money, \"Price tag (type 5)\")"));
-                }
-                money::check_signer(&p, &signer, &money::Citations::of(&inside))
-            });
         // F295, F296: an Envelopes or Text act outside its type's format,
         // or of a type its MIR does not define (Envelopes type 2 retired,
         // F294), is invalid, for a verifier that knows those hashes, as
@@ -650,7 +640,10 @@ impl Verifier {
             // a type whose format is still open is not judged on its format
             // (Agreements Q5, taken).
             .or_else(|| {
-                let (_, agreements) = self.ack_specs?;
+                let (money, agreements) = self.ack_specs?;
+                if inside.spec == money {
+                    return Some(older_money::in_format(&act, &inside).map_err(|e| e.to_string()));
+                }
                 if inside.spec != agreements {
                     return None;
                 }
@@ -666,7 +659,6 @@ impl Verifier {
             inside,
             verdict,
             identity,
-            money,
             format,
         };
         if let Some(old) = self.acts.get_mut(&id) {
@@ -773,6 +765,7 @@ impl Verifier {
             identity_spec: self.identity_spec,
             ack_specs: self.ack_specs,
             never_ack_specs: self.never_ack_specs,
+            money: self.money,
             acts: self.acts.clone(),
             by_type: self.by_type.clone(),
             by_signer: self.by_signer.clone(),
@@ -1058,7 +1051,7 @@ impl Verifier {
         match self.status(publication) {
             Status::Valid => SpecClaim::Claimed,
             Status::Disputed => SpecClaim::Unclaimed { disputed: true },
-            Status::Void | Status::Invalid | Status::NotCounting => SpecClaim::Unclaimed { disputed: false },
+            Status::Void | Status::Invalid | Status::NotValid | Status::NotCounting => SpecClaim::Unclaimed { disputed: false },
             Status::Unknown | Status::Pending | Status::Scoped => SpecClaim::Unknown,
         }
     }
@@ -1145,6 +1138,15 @@ impl Verifier {
         abandons.then_some(n)
     }
 
+    /// The standing of an act, in one word: Identity's, and invalid where
+    /// its bytes are outside a format this verifier knows.
+    ///
+    /// Of an act of the text's Money it is never `Valid` against what Money
+    /// answers. "Not a Money act" and invalid are `Invalid`, as for every
+    /// part; not valid is `NotValid` and unchecked is `Unknown`, each only
+    /// where the act would otherwise be `Valid` or `Disputed`. One word
+    /// cannot carry two parts' answers, so what Money answers is read from
+    /// [`Verifier::money`], and what it answers shown is there alone.
     pub fn status(&self, act: &Hash) -> Status {
         match self.acts.get(act) {
             None => Status::Unknown,
@@ -1152,40 +1154,27 @@ impl Verifier {
         }
     }
 
-    /// Whose offer a price tag is (Money rule 18), as a verifier reading
-    /// Money and Envelopes can tell: on a bare bake, it counts only signed
-    /// by the bake's uploader, its signer; under a publication, who may sign
-    /// it is Agreements' to judge (the publication's split service or the
-    /// party it designates), unknown here. `None` for an act that is no
-    /// price tag held.
-    pub fn price_tag(&self, id: &Hash) -> Option<(money::PriceTag, TagCount)> {
-        let (money_spec, _) = self.ack_specs?;
-        let (envelopes, _) = self.never_ack_specs?;
-        let x = self.acts.get(id)?;
-        if x.inside.spec != money_spec {
-            return None;
-        }
-        let Ok(money::Payload::PriceTag(t)) = money::Payload::decode(x.inside.type_, &x.inside.payload) else { return None };
-        let count = match self.status(id) {
-            Status::Invalid => TagCount::Nobodys("the tag is invalid"),
-            Status::Unknown => TagCount::Unknown("the tag's standing is unknown"),
-            Status::Valid => match &t.priced {
-                money::Priced::Publication(_) => TagCount::Unknown("under a publication, who may sign the tag is Agreements' to judge (rule 18)"),
-                money::Priced::Bake(b) => match self.acts.get(b) {
-                    None => TagCount::Unknown("the bake it prices is not held"),
-                    Some(bake) if bake.inside.spec != envelopes || bake.inside.type_ != crate::envelopes::types::BAKE => {
-                        TagCount::Nobodys("field 0 names no bake")
-                    }
-                    Some(_) if matches!(self.bake_uploader(b), Some(Uploader::Unknown(_))) => {
-                        TagCount::Unknown("the bake's uploader is not known without Agreements: it names another chain, a collective's perhaps")
-                    }
-                    Some(bake) if bake.signer() == x.signer() => TagCount::Counts,
-                    Some(_) => TagCount::Nobodys("a tag on a bare bake counts only signed by its uploader (rule 18)"),
-                },
-            },
-            _ => TagCount::Unknown("the tag is not yet valid"),
-        };
-        Some((t, count))
+    /// What Money answers of an act held, apart from every other part's
+    /// answer and never folded into one verdict: the answers its own bytes,
+    /// its outside and the Text act its route names decide, each with its
+    /// ground, or why it is not a Money act ([`rules::check`]). No answer
+    /// here is valid, and an empty list is no such answer. `None` where the
+    /// act is not held, does not name Money, or this verifier was not told
+    /// which specification Money is.
+    ///
+    /// A verifier holds an act here only once it has opened it, so a Text act
+    /// it could not open is answered as one it does not hold: unchecked, both.
+    pub fn money(&self, act: &Hash) -> Option<Result<Vec<rules::Answer>, money::NotMoney>> {
+        self.money_answers(self.acts.get(act)?)
+    }
+
+    fn money_answers(&self, x: &Held) -> Option<Result<Vec<rules::Answer>, money::NotMoney>> {
+        rules::check(self.money.as_ref()?, &x.act.outside, &x.inside, |id| {
+            match self.acts.get(id) {
+                Some(text) => rules::Holds::Opened(&text.inside),
+                None => rules::Holds::No,
+            }
+        })
     }
 
     /// Who uploaded a bake (Envelopes, "Bake"): its signer, where it names
@@ -2429,35 +2418,6 @@ impl Verifier {
         false
     }
 
-/// A price tag's later version (Money, "Price tag (type 5)"): whether it
-    /// continues the version its field 3 names (same signer, same bake or
-    /// publication, version one more) on the chain of the first version its
-    /// `objects` name; `None` while either is not held; `Some(true)` for any
-    /// other act, and for a first version.
-    fn tag_continues(&self, x: &Held) -> Option<bool> {
-        let Some((money_spec, _)) = self.ack_specs else { return Some(true) };
-        let tag = |h: &Held| match money::Payload::decode(h.inside.type_, &h.inside.payload) {
-            Ok(money::Payload::PriceTag(t)) if h.inside.spec == money_spec => Some(t),
-            _ => None,
-        };
-        let Some(t) = tag(x) else { return Some(true) };
-        let Some(prev_id) = t.previous else { return Some(true) };
-        let Some((first_id, _)) = t.follows(&money::Citations::of(&x.inside)) else { return Some(false) };
-        let prev = self.acts.get(&prev_id)?;
-        let Some(pt) = tag(prev) else { return Some(false) };
-        let (Some(signer), Some(ps)) = (x.signer(), prev.signer()) else { return Some(false) };
-        if !t.continues(signer, &pt, &prev_id, ps) {
-            return Some(false);
-        }
-        // The chain is the first version: the previous one itself, or the
-        // first its own objects name.
-        let first_of_prev = match pt.previous {
-            None => prev_id,
-            Some(_) => pt.follows(&money::Citations::of(&prev.inside)).map(|(f, _)| f)?,
-        };
-        Some(first_of_prev == first_id)
-    }
-
     /// Text rule 14: whether a text act's one object is one of the two
     /// pointers allowed. First, an act signed with a grant key (a scoped
     /// key, Identity rule 8) names `[grantor, grant]`: its signer as chain
@@ -2514,7 +2474,22 @@ impl Verifier {
         Some(decision && p.signer() != Some(&o.chain) && p.inside.objects.iter().flatten().any(|q| q.chain == o.chain) && self.status_cx(cx, p) != Status::Invalid)
     }
 
+    /// [`Verifier::status`], within a resolution in progress.
     fn status_cx(&self, cx: &mut Cx, x: &Held) -> Status {
+        let money = self.money_answers(x);
+        let says = |w| matches!(&money, Some(Ok(answers)) if answers.iter().any(|a| a.word == w));
+        if matches!(money, Some(Err(_))) || says(rules::Word::Invalid) {
+            return Status::Invalid;
+        }
+        match self.standing(cx, x) {
+            Status::Valid | Status::Disputed if says(rules::Word::NotValid) => Status::NotValid,
+            Status::Valid | Status::Disputed if says(rules::Word::Unchecked) => Status::Unknown,
+            s => s,
+        }
+    }
+
+    /// The standing of a held act by every check but Money's.
+    fn standing(&self, cx: &mut Cx, x: &Held) -> Status {
         // Invalid beats unknown (Envelopes draft 10, rule 30; Fable's T3):
         // every rule this verifier can apply to the act alone is applied
         // before anything it cannot read makes the act unknown.
@@ -2522,8 +2497,9 @@ impl Verifier {
             return Status::Invalid;
         }
         // F295: outside its type's format, or of a type its MIR does not
-        // define (Identity, Money, Envelopes, Text, where known).
-        if matches!(x.money, Some(Err(_))) || matches!(x.format, Some(Err(_))) || matches!(x.identity, Some(Err(_))) {
+        // define (Identity, Envelopes, Text, and the older drafts' Money and
+        // Agreements, where known).
+        if matches!(x.format, Some(Err(_))) || matches!(x.identity, Some(Err(_))) {
             return Status::Invalid;
         }
         let chain_act = matches!(
@@ -2551,10 +2527,10 @@ impl Verifier {
             Some(true) => false,
             None => true,
         };
-        // Money rule 18: a later version of a price tag continues the one its
-        // field 3 names, by the same signer, pricing the same bake or
-        // publication, its chain the first version; unknown while those
-        // are not held.
+        // The older Money's rule 18: a later version of a price tag continues
+        // the one its field 3 names, by the same signer, pricing the same
+        // bake or publication, its chain the first version; unknown while
+        // those are not held.
         let tag_unheld = match self.tag_continues(x) {
             Some(false) => return Status::Invalid,
             Some(true) => false,

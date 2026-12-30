@@ -6,6 +6,7 @@ use mor_core::agreements::old_money as old;
 use mor_core::cbor::Value;
 use mor_core::money::{
     kinds, types, Amount, At, Declared, Invoice, Paid, PayeePointer, Payload, Rail, Receipt,
+    VaultEntry,
 };
 
 const H: [u8; 32] = [7; 32];
@@ -22,9 +23,10 @@ fn at(p: Payload) -> At {
     p.to_map().unwrap_err().at
 }
 
-/// What a format refuses to read, the library refuses to write.
+/// What a format refuses to read, the library refuses to write, and what it
+/// admits the library writes, though a rule refuses it (`mor_core::money::rules`).
 #[test]
-fn nothing_outside_a_format_is_produced() {
+fn what_is_outside_a_format_is_never_produced() {
     let pointer = |version, previous, rails| {
         Payload::PayeePointer(PayeePointer {
             payee: H,
@@ -34,22 +36,29 @@ fn nothing_outside_a_format_is_produced() {
             text: H,
         })
     };
-    assert!(pointer(1, None, vec![rail()]).to_map().is_ok());
-    assert!(pointer(u64::MAX, Some(H), vec![rail()]).to_map().is_ok());
-    assert_eq!(at(pointer(0, None, vec![rail()])), At::Field(1));
-    assert_eq!(at(pointer(1, Some(H), vec![rail()])), At::Field(2));
-    assert_eq!(at(pointer(2, None, vec![rail()])), At::Field(2));
+    for (version, previous) in [
+        (1, None),
+        (u64::MAX, Some(H)),
+        (0, None),
+        (0, Some(H)),
+        (1, Some(H)),
+        (2, None),
+    ] {
+        let p = pointer(version, previous, vec![rail()]);
+        assert!(p.to_map().is_ok(), "{p:?}");
+    }
     assert_eq!(at(pointer(1, None, vec![])), At::Field(3));
+    assert_eq!(at(pointer(1, None, vec![rail(), rail()])), At::Field(3));
     let invoice = Invoice {
         payee: H,
         amount: AMOUNT,
-        to: None,
+        payer: None,
         serves: None,
         text: None,
     };
-    assert_eq!(at(Payload::Invoice(invoice)), At::Field(4));
+    assert!(Payload::Invoice(invoice).to_map().is_ok());
     let receipt = Receipt {
-        rail: H,
+        rail_module: H,
         proof: vec![],
         amount: AMOUNT,
         paid: Paid::Refund { receipt: H },
@@ -57,9 +66,18 @@ fn nothing_outside_a_format_is_produced() {
         text: None,
         refund_route: None,
     };
-    assert_eq!(at(Payload::Receipt(receipt)), At::Field(12));
-    let none = Declared::Vault(vec![]).to_declaration(&H);
-    assert_eq!(none.unwrap_err().at, At::Value);
+    assert!(Payload::Receipt(receipt).to_map().is_ok());
+
+    let entry = VaultEntry {
+        unit: H,
+        module: H,
+        source: vec![1],
+    };
+    let vault = |entries| Declared::Vault(entries).to_declaration(&H);
+    assert!(vault(vec![entry.clone()]).is_ok());
+    for bad in [vec![], vec![entry.clone(), entry]] {
+        assert_eq!(vault(bad).unwrap_err().kind, kinds::VAULT);
+    }
 }
 
 /// A key twice never survives the encoding; a payload built by hand with one
@@ -72,8 +90,8 @@ fn a_key_twice_is_refused() {
     assert_eq!(e.at, At::Field(0));
 }
 
-/// The numbers kept or left out make every act of the older draft, and both
-/// its declarations, fall outside the formats of the text.
+/// The numbers kept or left out make every act of the older draft fall
+/// outside the formats of the text, and both its declarations read as none.
 #[test]
 fn nothing_of_the_older_draft_reads_as_the_text() {
     let amount = old::Amount { unit: H, value: 5 };
@@ -147,5 +165,5 @@ fn nothing_of_the_older_draft_reads_as_the_text() {
     assert!(Declared::decode(vault.kind, &vault.value.unwrap()).is_err());
     assert_eq!((old::VAULT_KIND, old::CLOCK_KIND), (kinds::VAULT, 1));
     let clock = Declared::decode(old::CLOCK_KIND, &Value::Null);
-    assert_eq!(clock.unwrap_err().at, At::Kind(1));
+    assert_eq!(clock.unwrap_err().kind, 1);
 }

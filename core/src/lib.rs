@@ -24,14 +24,16 @@
 //! - [`chain`]: which identity-chain act counts, and the standing of every
 //!   other act (Identity, "Verification procedures", "Validity rules").
 //!
-//! Money (the MIR's Money part; its encoding as proposed in
-//! `docs/mir/next/money-encoding.md`):
+//! Money (the MIR's Money part, `docs/mir/next/MIR.md`):
 //!
 //! - [`money`]: the formats of the four types (payee pointer, invoice,
 //!   receipt, invoice end) and of the three declarations (vault, routing,
-//!   custody), and the answer "not a Money act". No rule of Money's §4 is
-//!   there yet. An older draft's Money, which the older Agreements module
-//!   rests on, is [`agreements::old_money`].
+//!   custody), and the answer "not a Money act".
+//! - [`money::rules`]: the rules of Money's §4 that an act's own bytes, its
+//!   outside and the Text act its route names decide. No rule that reads
+//!   another act, or a rail Module's answer, is there yet. An older draft's
+//!   Money, which the older Agreements module alone rests on, is
+//!   [`agreements::old_money`].
 //!
 //! Agreements (roadmap step 5a, reworked to Agreements draft 7):
 //!

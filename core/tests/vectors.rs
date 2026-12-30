@@ -284,6 +284,7 @@ fn verdict_vectors() {
         Status::Void => "void",
         Status::Pending => "pending",
         Status::Invalid => "invalid",
+        Status::NotValid => "not valid",
         Status::Unknown => "unknown",
         Status::NotCounting => "not counting",
         Status::Scoped => "scoped",
@@ -689,8 +690,8 @@ fn route_json(r: &mor_core::agreements::RouteVerdict) -> J {
 mod money_reads;
 
 /// Money's formats (`money.json`): every act, declaration and form read back
-/// from the published bytes: the verdict, where the fault lies, what the
-/// fields read, and, within a format, the same bytes produced again.
+/// from the published bytes: the verdict, where an act's fault lies, what
+/// the fields read, and, within a format, the same bytes produced again.
 #[test]
 fn money_format_vectors() {
     use mor_core::act::Act;
@@ -702,16 +703,17 @@ fn money_format_vectors() {
     let spec = h(&f["money"]);
     let at = |e: &NotMoney| match e.at {
         At::Type(_) => json!("type"),
-        At::Kind(_) => json!("kind"),
         At::Key => json!("key"),
         At::Field(n) => json!(n),
-        At::Value => json!("value"),
     };
-    let same = |c: &J, got: Result<J, J>| {
-        let want = match c["verdict"].as_str().unwrap() {
-            "within its format" => Ok(c["reads"].clone()),
-            "not a Money act" => Err(c["at"].clone()),
-            v => panic!("{v}"),
+    // `Ok` with what the bytes read, or `Err` with where the fault lies, the
+    // verdict then being `not_within`.
+    let same = |c: &J, not_within: &str, got: Result<J, J>| {
+        let want = if c["verdict"] == "within its format" {
+            Ok(c["reads"].clone())
+        } else {
+            assert_eq!(c["verdict"], not_within, "{}", c["name"]);
+            Err(c["at"].clone())
         };
         assert_eq!(got, want, "{}", c["name"]);
     };
@@ -733,7 +735,7 @@ fn money_format_vectors() {
         if let Ok(p) = &got {
             assert_eq!(p.to_map().unwrap(), inside.payload, "{}", c["name"]);
         }
-        same(c, got.as_ref().map(money_reads::payload).map_err(at));
+        same(c, "not a Money act", got.as_ref().map(money_reads::payload).map_err(at));
     }
     for c in f["declarations"].as_array().unwrap() {
         n += 1;
@@ -747,7 +749,10 @@ fn money_format_vectors() {
         if let Ok(Some(x)) = &got {
             assert_eq!(&x.to_declaration(&spec).unwrap(), d, "{}", c["name"]);
         }
-        same(c, got.as_ref().map(|x| x.as_ref().map_or(json!("removes the kind"), money_reads::declared)).map_err(at));
+        if let Err(e) = &got {
+            assert_eq!(e.kind, d.kind, "{}", c["name"]);
+        }
+        same(c, "read as none", got.as_ref().map(|x| x.as_ref().map_or(json!("removes the kind"), money_reads::declared)).map_err(|_| J::Null));
     }
     for c in f["forms"].as_array().unwrap() {
         n += 1;
@@ -767,5 +772,79 @@ fn money_format_vectors() {
             Err(e) => assert_eq!(c["verdict"], "outside the form", "{}: {e}", c["name"]),
         }
     }
-    assert_eq!(n, 163);
+    assert_eq!(n, 165);
+}
+
+/// The rules of Money an act's own bytes decide (`money.json`, `rules`):
+/// every answer on each act, as the library gives it alone and as the chain
+/// verifier reports it, and the one word the act's standing is then given in.
+#[test]
+fn money_rules_vectors() {
+    use mor_core::act::Act;
+    use mor_core::chain::{Status, Verifier};
+    use mor_core::money::rules::{self, Answer, Holds, Parts};
+    use serde_json::json;
+    let f = load("money.json");
+    let r = &f["rules"];
+    let parts = Parts { money: h(&f["money"]), text: h(&r["text"]) };
+    let act = |x: &J| {
+        let a = Act::decode(&b(&x["act"])).unwrap();
+        assert_eq!(a.id(), h(&x["id"]), "{}", x["name"]);
+        (a, x.get("key").map(h))
+    };
+    let written = |answers: &[Answer]| -> J {
+        let one = |a: &Answer| match a.names {
+            Some(id) => json!({ "word": a.word.as_str(), "rule": a.rule, "names": hex::encode(id) }),
+            None => json!({ "word": a.word.as_str(), "rule": a.rule }),
+        };
+        answers.iter().map(one).collect()
+    };
+    let cases = r["cases"].as_array().unwrap();
+    for c in cases {
+        let (a, key) = act(c);
+        let mut v = Verifier::new(h(&f["identity"])).knowing_money(parts.money, parts.text);
+        for g in r["geneses"].as_array().unwrap() {
+            v.add(Act::decode(&b(g)).unwrap()).unwrap();
+        }
+        // The one act held beside it, opened or not.
+        let beside = c.get("holds").map(|x| {
+            let (t, key) = act(r["beside"].as_array().unwrap().iter().find(|t| t["id"] == x["id"]).unwrap());
+            let key = key.filter(|_| x["opened"] == true);
+            let inside = t.open(key.as_ref());
+            assert_eq!(v.add_with_key(t.clone(), key.as_ref()).is_ok(), x["opened"] == true, "{}", c["name"]);
+            (t.id(), inside)
+        });
+        let holds = |id: &Hash| match &beside {
+            Some((t, Ok(x))) if t == id => Holds::Opened(x),
+            Some((t, Err(ActError::NoKey))) if t == id => Holds::Unopened,
+            _ => Holds::No,
+        };
+        let inside = a.open(key.as_ref()).unwrap();
+        let got = rules::check(&parts, &a.outside, &inside, holds).unwrap().unwrap();
+        assert_eq!(written(&got), c["answers"], "{}", c["name"]);
+
+        // The chain verifier holds an act only once it has opened it, so one
+        // held and not opened is to it one not held: the same word, under
+        // the frame's §4 in place of Money's §3.
+        let id = v.add_with_key(a, key.as_ref()).unwrap();
+        let mut want = c["answers"].clone();
+        for x in want.as_array_mut().unwrap() {
+            if x["rule"] == "§3" {
+                x["rule"] = json!("the frame, §4");
+            }
+        }
+        assert_eq!(written(&v.money(&id).unwrap().unwrap()), want, "{}", c["name"]);
+        let says = |w: &str| got.iter().any(|x| x.word.as_str() == w);
+        let status = if says("invalid") {
+            Status::Invalid
+        } else if says("not valid") {
+            Status::NotValid
+        } else if says("unchecked") {
+            Status::Unknown
+        } else {
+            Status::Valid
+        };
+        assert_eq!(v.status(&id), status, "{}", c["name"]);
+    }
+    assert_eq!(cases.len(), 33);
 }
