@@ -518,3 +518,12 @@ His words: "Agreed on all". Items 15 to 18 of the codemeister's report, put toge
 For the code: the proposal's field names follow (`payer` for the invoice's field 2, `rail module` for the receipt's field 0) when the encoding enters; the Rust names and `money_check.py`'s labels in the codemeister's session. Items 19 and 20 enter with the encoding.
 
 Result sha256 `0b908486c5ae14b8b5154e361a505cb502cd93387ea0a20d6b3eb18aa713999b`, 1,906 lines.
+
+## 30 December, "a record outside MOR" said, and a Module may define act types (the ledger: "DubLaw's answers to the strangers' reads …", the Then line of 12:10)
+
+His words: "K2 yes, the module is the link, gotta trust the module. / K3 agreed." DubPay's K2 and K3 from the clock Modules' session (`docs/lead/notes/2026-12-29-dubsar-reads-of-the-rewrite.md`). The wording is the lead's.
+
+1. **The frame, §3, Anchoring (K2).** Old: "in a record outside MOR, which shows that the act existed by that point of the record". New: "in a record outside MOR, one the core neither defines nor reads, a chain, a log or a service read through its Module (§6), which shows that the act existed by that point of the record".
+2. **Development, rule 16 (K3).** Old: "A cMIP MAY define act types of its own, listed in field 3 for discovery: an act of such a type names the cMIP at the inside's `spec` and the type at `type` (the frame, §3); … A verifier that has adopted the cMIP reads such an act by the cMIP's formats and rules … what else is checked of it is the cMIP's." New: "A cMIP or a Module MAY define act types of its own, listed in field 3 for discovery: an act of such a type names that specification at the inside's `spec` and the type at `type` (the frame, §3); … A verifier that has adopted the specification reads such an act by its formats and rules … what else is checked of it is that specification's." The Kinds table already let a Module carry field 3.
+
+Result sha256 `672818a3f5d4e90bf2723ae7f142cadf60e188319c82835d1f8e17920c04e864`, 1,906 lines.
