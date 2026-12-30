@@ -195,3 +195,4 @@ The shape of a rail Module's answer (the word, the amount, the entry reached, by
 ## The answers, as they come (his word, recorded in the ledger; the edits in `decided-edits.md`)
 
 - **1.** Not valid ("So not valid it is", 10:46). `text` is "no" in the invoice's and the receipt's tables; the sentence under each table says not valid. Code: the two cases leave the format and become a rule's check; two vectors change their expected answer.
+- **2.** Read as none, Money's own sentence in §3 under Three declarations ("Let’s use money’s own sentence pls", 10:57). Code: nothing in the formats; the reading is the rules' session's. A note for Development kept for later.
