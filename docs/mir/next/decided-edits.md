@@ -405,3 +405,14 @@ His words: "Agreed with your lean". Item 6 of the codemeister's report: a strang
 For the code and the vectors: one check in the rules' session (the signer against `payee`, or against the root `for` names); one vector.
 
 Result sha256 `d6a7198d8cf05c3f1a4984001a381cdd0e0fe568aa62cf379aba8b700cbc2661`, 1,905 lines.
+
+## 30 December, an act made for an agreement whose `payee` is not that agreement's root is invalid (the ledger: "Money's encoding: the twenty findings, one at a time", the Then line of 11:10)
+
+His word: "Agreed". Item 7 of the codemeister's report: `for` naming agreement A and `payee` naming the signer or agreement B, which rule 7's letter let pass where `payee` was the signer. The contradiction is in the act's own bytes. The wording is the lead's.
+
+1. **Money, rule 4.** Old: "a payee pointer or an invoice so made names in `payee` that agreement's root." New: "a payee pointer or an invoice so made names in `payee` that agreement's root, and one that carries `for` and whose `payee` is not the root `for` names is invalid."
+2. **Money, §7, the answers table.** Added the row: "invalid | a payee pointer or an invoice that carries `for` and whose `payee` is not the root `for` names | rule 4".
+
+For the code and the vectors: one check in the rules' session (`for` present, `payee` equal to it); vectors for the pointer and the invoice.
+
+Result sha256 `d41547fa5d12b9c2bd8da177eb36fb7fd10e9dd63cfccb10a30cb67cfe8859c2`, 1,906 lines.

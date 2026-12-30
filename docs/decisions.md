@@ -402,6 +402,9 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - Then (11:08): item 6, a payee pointer signed by someone other than its payee, which no rule checked: a stranger's version 1 naming the victim forked the victim's line from its start and stopped the flow until a rotation. The lead put the invoice's sentence of rule 7 as the model for rule 1, against tightening rule 5(b) alone, which would close the receipt and leave the fork open. He: "Agreed with your lean". Entered (`decided-edits.md`, 30 December; sha256 d6a7198d…).
 - *Arrived at (to check):* a payee pointer is signed by its payee, or made for the agreement whose root its `payee` names; one whose signer is neither is invalid and is no act of the payee's line.
 - *The lead's, to check:* the sentence's place at the head of rule 1; the merged §7 row; one check and one vector in the codemeister's session.
+- Then (11:10): item 7, an act made for agreement A whose `payee` names someone else, two payees at once, which no rule answered and which rule 7's letter let pass where `payee` was the signer. The lead put one sentence in rule 4, invalid, the contradiction being in the act's own bytes, against showing it and leaving Agreements nothing to decide. He: "Agreed". Entered (`decided-edits.md`, 30 December; sha256 d41547fa…).
+- *Arrived at (to check):* a payee pointer or an invoice that carries `for` and whose `payee` is not the root `for` names is invalid.
+- *The lead's, to check:* the sentence's place in rule 4; the §7 row; the check and the vectors in the codemeister's session.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"
