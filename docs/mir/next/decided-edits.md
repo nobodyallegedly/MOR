@@ -527,3 +527,11 @@ His words: "K2 yes, the module is the link, gotta trust the module. / K3 agreed.
 2. **Development, rule 16 (K3).** Old: "A cMIP MAY define act types of its own, listed in field 3 for discovery: an act of such a type names the cMIP at the inside's `spec` and the type at `type` (the frame, §3); … A verifier that has adopted the cMIP reads such an act by the cMIP's formats and rules … what else is checked of it is the cMIP's." New: "A cMIP or a Module MAY define act types of its own, listed in field 3 for discovery: an act of such a type names that specification at the inside's `spec` and the type at `type` (the frame, §3); … A verifier that has adopted the specification reads such an act by its formats and rules … what else is checked of it is that specification's." The Kinds table already let a Module carry field 3.
 
 Result sha256 `672818a3f5d4e90bf2723ae7f142cadf60e188319c82835d1f8e17920c04e864`, 1,906 lines.
+
+## 30 December, anchored, then not (the ledger: "DubLaw's answers to the strangers' reads …", the Then line of 12:18)
+
+His words: "K4 can you walk me through it slower pls?"; after the walk, "Understood. Thanks. And agreed". DubPay's K4 from the clock Modules' session: 5.9.5 said what anchored late is, not what anchored-then-not is, a chain rewrite deeper than a clock Module's depth. Agreements, under his two warnings. The wording is the lead's.
+
+1. **Agreements, 5.9.5.** Added after "Where the anchoring task gives no answer, or two that contradict each other, the question is unchecked.": "An act is anchored as the task answers from the record as the verifier now holds it: where that record no longer carries the act, the act is unanchored from then, and every answer that rested on its anchoring is read again; at what depth of its record a Module answers anchored is the Module's, and its stated cost."
+
+Result sha256 `c8d255fd9848782c765c13bb2a15450d3828250774c212117e927869637d4fc2`, 1,906 lines.
