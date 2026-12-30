@@ -1042,7 +1042,7 @@ Money gives the acts by which an identity or an agreement is paid: where a payee
 
 ### Payee pointer
 
-Signed with the signing key; adds to the signer's sequence. A public act.
+Signed with the signing key; adds to the signer's sequence. A public act, and a private one is invalid (the frame, §3, Public and private).
 
 | field | required | value |
 | --- | --- | --- |
@@ -1170,6 +1170,7 @@ The answers of the frame (the frame, §5), as this part gives them.
 | invalid | a receipt whose `rail` is not the rail Module of the entry its `paid` names, or whose entry is not the one the Module's answer states | rule 5 |
 | invalid | an invoice whose signer is neither the payee nor acting for a payee agreement | rule 7 |
 | invalid | a payee pointer whose version departs from its format's rule | §3, Payee pointer |
+| invalid | a private payee pointer | §3, Payee pointer |
 | not valid | an act whose route reaches no Text act | the frame, §4 |
 | not valid | a receipt to an entry that is not the payee's own, or did not count as the chain stood for that payment, or is not the one rule 3 gives | rule 5 |
 | not valid | a receipt whose `rail` names no rail Module, or whose proof the rail Module answers invalid | rule 9 |

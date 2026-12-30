@@ -396,6 +396,9 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - Then (11:05): item 4, the payee pointer's broken version (0, 1 with `previous`, later without it), which the session put outside the format where Identity's routes and Envelopes' encryption key answer invalid by a rule's word. The lead put the three ways and leaned on Money saying what the other two lines say. He: "Agreed, layers should, where possible, be “governed” in similar ways." Entered (`decided-edits.md`, 30 December; sha256 9a8be92a…).
 - *Arrived at (to check):* version 0, version 1 with `previous` written, or a later version without it, is invalid for a payee pointer, as for the other two numbered lines; the three cases are within the format. His principle, stated: layers are governed in similar ways where possible.
 - *The lead's, to check:* the sentence and the §7 row; the three vectors' expected answers, in the codemeister's session after the answers.
+- Then (11:06): item 5, a private payee pointer, for which the text gave no answer: a hole in the public line that only its recipients can read. The lead put Envelopes' sentence for its encryption key as the model, invalid, the fault being in the act's own bytes. He: "Agreed". Entered (`decided-edits.md`, 30 December; sha256 947c0f0e…).
+- *Arrived at (to check):* a payee pointer is a public act, and a private one is invalid.
+- *The lead's, to check:* the sentence's place at the type's opening line; the §7 row; one check and one vector in the codemeister's session.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"

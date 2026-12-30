@@ -383,3 +383,14 @@ His words: "Agreed, layers should, where possible, be “governed” in similar 
 For the code and the vectors: the three cases leave `Payload::decode` (the format admits them) and become a rule's check answering invalid; the three vectors "version 0", "version 1 with previous" and "version 2 without previous" change their expected answer from "not a Money act" to "within the format". The proposal's part B (the payee pointer's fields 1 and 2) reads as the text now reads when the encoding enters.
 
 Result sha256 `9a8be92a806be0c6a1aec5b75265fc5aec2604451654669e5209ed5fede4afd0`, 1,904 lines.
+
+## 30 December, a private payee pointer is invalid, as Envelopes says of its encryption key (the ledger: "Money's encoding: the twenty findings, one at a time", the Then line of 11:06)
+
+His word: "Agreed". Item 5 of the codemeister's report. Envelopes' rule 4 is the model ("An encryption key (type 4) is a public act, and a private one is invalid"); the fault is in the act's own bytes, the content key missing from the outside. The wording is the lead's.
+
+1. **Money, §3, Payee pointer, the opening line.** Old: "Signed with the signing key; adds to the signer's sequence. A public act." New: "Signed with the signing key; adds to the signer's sequence. A public act, and a private one is invalid (the frame, §3, Public and private)."
+2. **Money, §7, the answers table.** Added the row: "invalid | a private payee pointer | §3, Payee pointer".
+
+For the code and the vectors: one check read from the outside (field 5, the content key, present), in the rules' session; one vector.
+
+Result sha256 `947c0f0e42bd865006d05c87ca2fe491c8a50b881288e4d841cb55743f9028be`, 1,905 lines.
