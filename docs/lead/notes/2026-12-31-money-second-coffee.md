@@ -1,0 +1,215 @@
+# Money, the second coffee: the codemeister's eighteen and the stranger's twenty-eight, folded (the lead's, 30 December, evening)
+
+*A proposal and a reading aid, no decision. Two sessions returned on 30 December with the text at sha256 `f2360d96…` (now `bbe0b7d5…` after one mechanical line): the codemeister's rules session (`docs/mir/next/report-money-rules-1.md`, part 5, eighteen findings, "C-n" below) and a stranger's second read (`docs/mir/next/stranger-money-2.md`, its last part, twenty-eight questions, "S-n" below). Nobody, allegedly, set the morning for them ("Sounds good, with coffee tomorrow"). Folded here into one list, overlaps merged, in the order the code needs them: part A, the pointer's line and what counts, which the rules session cannot proceed without; part B, the receipt and the settlement, where the next rules session will stand; part C, single clauses and wordings that can go in one sitting; part D, what needs nothing from him. Each item: the text's words first, then the question, the options, the lead's lean labelled, and what changes. The rule numbers are Money's unless a part is named; the frame's §5 words are used as the frame defines them (not a Money act, invalid, not valid, unchecked, shown).*
+
+*What the stranger could not answer and the core answers once by design is left out here: where a verifier gets an act, a key, a chain or a specification (the core "defines no transport"; a specification "is found by its fingerprint"). What turns on Development's rail Module fields (5, 11, 13) and a unit's smallest part waits for Development's own session, and is listed in part D.*
+
+---
+
+## Part A. The pointer's line and what counts
+
+### A1. A stranger's pointer that writes its victim in `payee` and in `for` (C-1)
+
+**The text.** Rule 1: "a verifier MUST check that `payee` is its signer, or, where the pointer carries `for`, the root `for` names (rule 4); a payee pointer whose signer is neither is invalid, and is no act of the payee's line." Rule 4: "a payee pointer or an invoice so made names in `payee` that agreement's root, and one that carries `for` and whose `payee` is not the root `for` names is invalid." The frame, §4: "where the act `for` names is held and is not one that begins an agreement, the act is not valid." §7: "two of version 1" are a fork from the start.
+
+**The finding.** A stranger who writes the victim's identity both in `payee` and in `for` passes rules 1 and 4 by the letter (`payee` is what `for` names) and is shown like a pointer made for an agreement. The frame makes it not valid once the victim's genesis is held, but not valid is not invalid, and no sentence takes a pointer that is not valid off the payee's line; by the letter it forks the victim's line at its start, as before this morning's item 6. The code answers shown and a test holds it. An invoice so written passes rule 7 the same way.
+
+**Options.** (a) Lines are kept apart by `for`: "A payee's line is the pointers it signed that carry no `for`; a pointer that carries `for` is of the agreement's line alone (rule 4), whatever its `payee`, and is no act of any identity's line." The stranger's pointer is then on nobody's line: it claims an agreement that does not exist, the frame answers not valid, and the victim's line never sees it. An agreement's line is already guarded on its own side: which of its pointers count is the power's answer, and "one that does not count is no tip" (Agreements, 5.7.2). (b) Make it invalid by reading `payee`: a person's identity is no root, so a pointer whose `payee` names an identity and carries `for` is invalid once the genesis is held. That needs another act held and so is not the frame's invalid, and it reads the victim's chain to judge a stranger's act.
+
+**The lead's lean: (a),** one sentence in rule 1 after its first. It also answers S-21 for the pointer (an act with `for` is the agreement's, never its signer's own) and is the same principle as C-18 (part B, B9). Changes: rule 1; a §7 row; the code's test for the case and its vector.
+
+### A2. Which faults keep a pointer from counting (C-2)
+
+**The text.** Rule 1: "The pointer that counts is the latest act of that line while it is unbroken and unforked … A pointer a rotation left out or disowned never counts (Identity, rule 17)". The frame, §5: "An invalid act counts for nothing." Agreements, 5.7.2: "one that does not count is no tip."
+
+**The finding.** Rule 1 takes a pointer out of the line for two faults, the wrong signer and being left out or disowned. For one invalid for its version, for being private or under rule 4, only the frame's general sentence speaks. For one that is not valid (its `text` names no Text act) or unchecked (its Text act is not held), nothing does. A payer who holds a pointer and not its text cannot tell whether to pay by it.
+
+**The lead's lean.** One sentence in rule 1: "The line is read from pointers that count: an invalid or not valid pointer is no act of it, and where a pointer is unchecked the line is unchecked from it." That is Agreements' "no tip" said for Money, and it follows the frame's "an answer that depends on an unchecked answer is unchecked": a payer's client fetches the text before it pays, which is what the compulsory link is for. Changes: rule 1; the next rules session's line-reading.
+
+### A3. Settled, of an invoice that is not valid (C-3)
+
+**The text.** Rule 15: settled where the verifier holds an invoice end that closes the invoice "and names in `settled by` a receipt that is valid under rules 5, 9 and 11, answers that invoice (rule 13), and moved, in the invoice's unit, at least the invoice's amount." Nothing reads the invoice's own answer.
+
+**The finding.** An invoice with neither `serves` nor `text` is not valid (this morning's item 1), and by the letter it can be settled.
+
+**The lead's lean.** One clause in rule 15: "of an invoice that counts; an invoice that is invalid or not valid is settled by nothing and closed by nothing". Changes: rule 15; rule 14 inherits ("closes nothing").
+
+### A4. A version that skips (C-4; S-4, `previous`)
+
+**The text.** Field 1: "1 for the payee's first payee pointer, then the previous version plus one". §7: invalid, "a payee pointer whose version departs from its format's rule"; the sentence under the table names three cases, read from the act's own bytes. Version 5 naming a held version 2 is none of them, and is seen only by reading the act `previous` names.
+
+**The lead's lean.** One sentence in rule 1: "A pointer whose `previous` names a held act that is no payee pointer, or another payee's, or whose version is not the one before plus one, is not valid and is no act of the line; where that act is not held, the line is unchecked from it." Not valid, since it needs the other act; the three own-bytes cases stay invalid. Changes: rule 1; a §7 row; the rules session's line-reading and vectors.
+
+### A5. Rule 1's letter refuses every agreement's pointer (C-5)
+
+**The text.** Rule 1: "a payee pointer whose signer is neither is invalid": the signer of a pointer made for an agreement is a person, neither the payee nor the root. Rule 7 says what is meant: "neither the payee nor acting for a payee agreement".
+
+**The lead's lean.** Rule 1 says what rule 7 says: "a payee pointer whose signer is neither its payee nor acting for a payee agreement is invalid, and is no act of the payee's line." A wording; the code already reads it so. Changes: rule 1.
+
+### A6. The last pointer before a fork (S-6)
+
+**The text.** The frame, §3, Numbered lines: "none counts from there; a client uses the last act before the fork and warns the owner, who resolves it by rotating". Rule 1: "the latest act of that line while it is unbroken and unforked".
+
+**The lead's reading.** The two agree: the latest act before the fork is the last point at which the line is unforked, so it is the pointer that counts until the owner's rotation. Rule 1 could say it in as many words, since a payer's client is the reader that needs it. **Lean:** "where the line forks, the last act before the fork is the pointer that counts until the fork is resolved (the frame, §3)". Changes: rule 1.
+
+### A7. Two first pointers of one agreement (C-6)
+
+**The text.** The frame: "Two acts naming one predecessor, or two of version 1, are a fork from that point". Agreements, 5.7.2, for a line within an agreement, speaks of acts that "name the same `previous`".
+
+**The lead's reading.** The frame's definition reaches every numbered line, Money's included, so two first pointers of one agreement are a fork for Money, and rule 4 hands a fork among an agreement's pointers to Agreements' resolve. What is missing is only 5.7.2's letter, which names one of the two shapes. **Lean:** 5.7.2 adds "or two first acts of a numbered line (the frame, §3)". Agreements, under the warnings. Changes: 5.7.2.
+
+### A8. After a resolve (S-10)
+
+**The text.** Rule 4: "a fork among pointers that so count is the agreement's to resolve, by a resolve made for it (Agreements, 5.7.2 and 5.7.4): the pointer the resolve continues counts from the resolve on, the other tips are set aside, and with no resolve no pointer counts from the fork". Agreements, 5.7: "After a line's fork is resolved, the signer's next act MAY name as `previous` the resolve or the last act of the continued branch; two acts of the signer that name the one and the other are a fork."
+
+**The three questions, and the lead's leans.** (i) The next pointer's `previous`: Money's line is Money's, and its acts are payee pointers; so the next pointer names the last act of the continued branch, never the resolve, which is no payee pointer. One clause in rule 4. (ii) A payment made to a tip while the fork stood: no pointer counted from the fork, so (b) fails for every tip; such a receipt is read as one to a disowned pointer, two facts stated and shown, the agreement's to settle. One clause in rule 5. (iii) How a payment is ordered against the resolve: as against a rotation, by the rail's proof where it shows it, and otherwise (b) is not shown; nothing new to write, rule 5 says it of "a later payee pointer, or a rotation" and the resolve joins the list. Changes: rules 4 and 5, three clauses.
+
+### A9. Anchored pointers of an agreement (S-11)
+
+**The text.** Agreements, 5.9.5: under Terms that name a record, "two anchored acts are no fork", the record ordering them. Rule 1 reads two pointers naming one `previous` as a fork, and rule 5 says "no anchoring (the frame, §3, Order)".
+
+**The lead's reading.** Money reads no record, by design; the fork is Money's fork still, and what the record shows is what the agreement's resolve rests on. **Lean:** one clause in rule 4: "an anchoring orders nothing for this part (rule 5): two pointers so forked are a fork here until a resolve, which may rest on the record the Terms name". Changes: rule 4.
+
+### A10. The direction: whether Money waits on Agreements (S-2)
+
+**The text.** The frame: a layer "answers shown of what rests on a layer above". Money, §1 and rule 4: "this part shows such pointers and takes Agreements' answer".
+
+**The lead's reading.** No gap: Money answers shown, and a verifier that implements Agreements plugs its answer in beside Money's, each part's answer apart (D2). "Takes Agreements' answer" means that and no more; if it reads as "waits", one word mends it: "shows such pointers, and leaves to Agreements' answer which counts". Changes: rule 4, one word, or nothing.
+
+---
+
+## Part B. The receipt and the settlement
+
+### B1. The payee of a receipt (S-12)
+
+**The text.** Rule 5(b): "the pointer or vault `paid` names is the payee's own, a payee pointer whose `payee` names the payee or a vault declaration in the payee's chain". A receipt has no `payee` field. Rule 15 settles an invoice by a receipt "valid under rules 5, 9 and 11, answers that invoice (rule 13), and moved … at least the invoice's amount": nothing asks that the receipt paid the invoice's payee.
+
+**The finding.** "The payee" of rule 5(b) is undefined for a receipt, and rule 15 can settle an invoice with a payment that went to someone else's entry, the payee's own invoice end willing.
+
+**The lead's lean.** §2 defines it: "**Payee**: of an invoice, its `payee`; of a payment, the identity, or the agreement by its root, whose pointer or vault `paid` names." Rule 15 adds one condition: "paid the invoice's payee (§2)". Changes: §2; rule 15; the rules session.
+
+### B2. The default entry: the first rail, or any (S-8; C-17)
+
+**The text.** Rule 3: with no routing declaration "the answer is the flow, by default: the counting payee pointer's `rails`, in their order of preference". Task 16 "produces one entry"; rule 5(c) asks that the entry paid be "the one rule 3 gives".
+
+**Options.** (a) Any rail of the counting pointer is "the one rule 3 gives" where no routing declaration stands: the order is the payee's preference for the payer's client, not a condition on the receipt. (b) Only the first rail the payer can use, which no verifier can check (it cannot know what the payer could use).
+
+**The lead's lean: (a).** Rule 3: "the answer is the flow: any entry of the counting payee pointer's `rails`, their order being the payee's preference and no condition". Changes: rule 3, task 16's row unchanged.
+
+### B3. What the rail Module's answer holds, and how the verifier compares it (S-13, S-14, S-27; C part 6)
+
+**The text.** Rule 9: "The Module's answer states the amount moved and the entry reached"; rule 11: "the rail Module says which payment a proof is"; rule 10: the trusted party, carried with every answer; rule 5: "the rail's proof is what would show" the order against a later pointer or a rotation, "and no anchoring". Task 6 accepts "the invoice answered, if any; an amount; and the entry paid, as `paid` names it" and produces the rail's word.
+
+**The finding.** Three forms are not given: how the Module states the entry reached (a position, an address, an address derived from a source), so that (a) can compare; how it names the payment, so that rule 11 can tell two receipts of one payment; and what in its answer could order a payment against an act of MOR, which rule 5 says it does and task 6 does not list.
+
+**The lead's lean,** in task 6's row and rule 9, no new concept: the verifier hands the Module the entry `paid` names (as task 6 already accepts it), and the Module answers whether the proof paid that entry, not which entry it paid; so (a) compares nothing but the Module's yes or no. The Module also states the amount and its unit, an identifier of the payment on the rail (one payment, one identifier), and the trusted party where there is one. On order: the text should say plainly what rule 5 already implies, that the proof shows the order only where the rail's own record places the payment and the pointer or rotation can be placed on that same record, which is rare, and that otherwise (b) is not shown; rule 5's "the rail's proof is what would show it" becomes "where the proof shows it". Changes: task 6's row (what it produces), rule 9, rule 5; the rules session's boundary with a Module.
+
+### B4. Rule 5(b)'s "as the chain stood for that payment" (C part 6; S-14)
+
+**The text.** Rule 5(b): "counted by rules 1 and 2 as the chain stood for that payment"; then: "Where the acts held do not order the payment against a later payee pointer, or a rotation …, (b) is not shown, the order named as the reason".
+
+**The finding.** By B3, the order is almost never shown, so (b) is almost never shown, and a receipt almost never counts.
+
+**Options.** (a) Keep (b) as written and accept that most receipts are "not shown" on (b): a rule nobody can meet. (b) (b) asks that the pointer or vault `paid` names "is the payee's own and counted by rules 1 and 2 at a point of the chain the verifier holds", and the window problem (a payment to a pointer the owner later disowned, or to a vault a rotation since replaced) is handled where the text already handles it: two facts stated, shown, for the disowned pointer; task 17 for the replaced vault (B5). The order sentence becomes: "This part does not order a payment against a later pointer or a rotation, and no anchoring does (the frame, §3, Order): where the pointer or the entry no longer counts when the verifier reads, the receipt states two facts (below)".
+
+**The lead's lean: (b).** It is what the stated cost under rule 2 already says ("A payment to a pointer the owner later disowned is a dispute for people to settle: this part states the facts (rule 5) and decides nothing"). His word, since it changes what a receipt needs to count.
+
+### B5. The replaced vault: no custody declaration, when task 17 is asked (S-15, S-16, S-17)
+
+**The text.** Rule 5: "Which receipt counts after a change of the chain key, for a vault, is task 17's answer, through the custody declaration (§5); where the chain holds none, the socket asks nothing, and this part states both facts"; "a vault entry, that a rotation left out or disowned (Identity, rule 17)". §6: "this part states both facts and decides nothing". The frame: a verifier MUST give one of the list's words.
+
+**The findings.** "States both facts" has no word; a vault entry is not "left out or disowned" (rule 17 reaches sequence acts; a vault stands in a chain act and is replaced by a later one); and when task 17 is asked is not said (after every rotation, each of which replaces the chain key; after one that changed the vault; after one made for a lost key).
+
+**The lead's lean.** Three clauses in rule 5: "a vault entry a later rotation replaced" in place of "left out or disowned"; "both facts" are given as shown ("a receipt to a vault entry a later rotation replaced is shown, with both facts, where the chain holds no custody declaration"); task 17 is asked "of a receipt to a vault entry a later rotation replaced, where the chain holds a custody declaration", and of nothing else. Changes: rule 5, task 17's row; §6's bullet reads "shown".
+
+### B6. A receipt neither side brought in (S-19)
+
+**The text.** Rule 11: "A receipt is signed by whoever brings the proof in, the payee or the payer"; rule 12's stated cost: "anyone holding a push rail's public proof can bring it in as a receipt".
+
+**The lead's lean.** One sentence in rule 11: "A receipt signed by neither side is shown, a record anyone may publish, and counts toward nothing: it settles no invoice (rule 15) and carries no refund route (rule 16)." Changes: rule 11; §7.
+
+### B7. Not settled, or unchecked (S-24)
+
+**The text.** Rule 15: "Where the invoice end names a receipt the verifier does not hold, or one whose proof is unchecked (rules 6 and 9), the receipt fails a condition and the invoice is not settled, that named as lacking." The frame, §5: "An answer that depends on an unchecked answer is unchecked"; an act not held "never becomes a yes, and never a no". §7's own row: unchecked for "whatever rests on any of these".
+
+**The finding.** Rule 15 makes a definite no of what the frame makes unknown.
+
+**Options.** (a) The frame's word: where the receipt named is not held, or its proof is unchecked, settled is unchecked, the receipt named; not settled only where the verifier holds what it needs and a condition fails. (b) Keep "not settled" as a computed fact "from what the verifier holds", against the frame.
+
+**The lead's lean: (a).** It is the frame's rule and the §7 row already says it. Changes: rule 15, one sentence; the §7 row of rule 15.
+
+### B8. Order and precedence of Money's checks (S-5)
+
+**The text.** Money gives no order; Identity gives twelve steps; Agreements has "One fault, one rule". The frame says what depends on unchecked is unchecked, and not which word stands where one check fails and another is unchecked.
+
+**The lead's lean.** Two sentences at the head of §4: the order (the format; the signer and `for`; the route to a text; the acts `paid`, `answers` and `closes` name; the rail Module and its answer; rule 5's conditions; the sides, rules 11 and 12; the close, rules 14 and 15), and the precedence: "a check that fails decides, not valid or invalid as its rule says, whatever another check leaves unchecked; an act is unchecked only where no check fails and one cannot be made." The precedence is the frame's to state for every layer, if he prefers it there. Changes: §4's head, or the frame's §5.
+
+### B9. An act that carries `for` is the agreement's, never its signer's own (C-18; S-21)
+
+**The text.** Rules 11 and 14 read whose a receipt is, and who closes an invoice, by the signer alone. The frame, §4: an act with `for` "is made in that agreement's name", and one without "MUST NOT later be counted as made for anyone".
+
+**The finding.** An invoice end signed by the payee but carrying `for` another agreement closes the payee's invoice by rule 14's letter; a receipt signed by the payer but made for a third agreement is "the payer's" by rule 11's letter.
+
+**The lead's lean,** with A1's sentence, one principle said once in §3 (The chain this part reads): "An act of this part that carries `for` is read as the agreement's and never as its signer's own (the frame, §4): a rule that asks who signed is met by the signer only where the act carries no `for`, or by `for` where it names the agreement the rule means." Changes: §3; rules 1, 11 and 14 inherit.
+
+### B10. A receipt to an agreement's pointer, and rule 15 (S-18)
+
+**The text.** Rule 5(b), where the payee is an agreement, "answers shown on whether it is the agreement's own"; rule 15 needs a receipt "valid under rules 5, 9 and 11"; and, "for an invoice made for an agreement, settled or not settled is computed from this part's facts, and whether it counts in the agreement's name is shown".
+
+**The lead's lean.** One clause in rule 15: "a receipt whose (b) is shown is taken as meeting (b) for this computation, the agreement's answer shown beside the result". Changes: rule 15.
+
+### B11. The refund route's conditions, and a refund to an agreement (S-25, S-26)
+
+**The text.** Rule 16: "conditions (a) and (b) are met by the route, and (c) does not apply"; "whether anything bounds it is the payer's routing cMIP's (task 16)"; rule 4: "the three declarations are an identity's".
+
+**The lead's lean.** Two clauses: "(a) is checked against the route, its Module as the refund receipt's `rail module` and its address as the entry the Module is handed; (b) is met by the route standing in the payer's receipt"; and "whether anything bounds a refund is the payer's routing cMIP's, or, where the payer is an agreement, its Terms'". Changes: rule 16.
+
+### B12. Two invoice ends, and an invoice end by anyone else (S-22, S-23)
+
+**The text.** Rule 14: "an invoice end by anyone else closes nothing"; "Two invoice ends closing one invoice are a fork, shown." Rule 15: "a verifier gives this rule's answer for each, beside the fork, and no invoice end wins."
+
+**The lead's lean.** The word for the stranger's invoice end: not valid (it reads the invoice, another act), one clause and a §7 row. For the fork: the invoice's answer is shown, the fork named, each end's settled answer beside it; one clause in rule 15, which already says most of it. Changes: rules 14 and 15; §7.
+
+### B13. Condition (c) for an agreement payee, and a payment "through" an agreement (S-9, S-7)
+
+**The text.** Rule 3: "For an agreement, rule 4"; rule 4: "this part specifies no single way". Rule 2: "A payment made through an agreement goes as that agreement's Terms and the cMIPs they name say". Task 16 reads "the invoice and what it serves".
+
+**The lead's lean.** (c) is shown where the payee is an agreement, one clause in rule 5. Rule 2's sentence is about a payment to an agreement, and should say "to": a payment to an identity whose invoice serves an agreement is routed by that identity's own declaration, task 16 reading the invoice and what it serves to decide. Changes: rules 2 and 5, one word and one clause.
+
+### B14. Whose payer, where two receipts answer different invoices (S-20)
+
+**The text.** Rule 11: "where no receipt is the payer's, the invoice naming no `payer`, the purpose is not shown".
+
+**The lead's lean.** One clause: each receipt is read against the invoice it names, and where two receipts of one payment name different invoices, the purpose is not shown and neither refund route counts. Changes: rule 11.
+
+---
+
+## Part C. Single clauses and wordings, for one sitting
+
+- **C1 (C-14, S-4). Fields that name a held act of the wrong kind.** Money says it of `answers`, `closes` and `paid` only. One sentence in §3, replacing the three: "A field of this part that names a held act of another kind than its cell says (`previous`, `serves`, `answers`, `closes`, `settled by`, `paid`, a `unit`) makes the act not valid; where the act named is not held, unchecked for what rests on it." `text` is the frame's (B below). A §7 row.
+- **C2 (C-10, C-15, C-16). The route to a text.** Three clauses in §3's The route to a text: a `text` that names a held act that is no Text act makes the act not valid, whatever `serves` or `answers` would reach; the route asks only that the act named be a Text act in Text's format, its own standing being Text's and Identity's answers, displayed beside; a Text act not held is unchecked (a §7 row, which the table lacks).
+- **C3 (C-9). "Invalid in an agreement's name".** Rule 4: "settled, closed or invalid in an agreement's name is never this part's alone" becomes "settled or closed in an agreement's name is never this part's alone": invalid is the frame's word for the act's own bytes and is Money's wherever Money gives it.
+- **C4 (C-12). Rule 5's reason for not valid.** "since each is read from acts beyond the receipt's own bytes (the frame, §5)" misleads where a route's not valid comes from the act's own bytes (an invoice carrying neither link). Reword: "not valid (the frame, §5)", the reason going to the companion.
+- **C5 (C-11). "Read as none" is no word of the list.** A declaration is no act and gets no word; one line above §7's table says so: "A declaration of this part is no act and is given no word of the list; one outside its form is read as none (§3)."
+- **C6 (C-8). "Several of one unit allowed on different rails".** The form allows two entries of one unit on one rail Module with two sources; the cell says "on different rails". Drop "on different rails".
+- **C7 (C-7). An entry twice in a vault, two words.** The `rail` bullet says "not a Money act" of a vault's entries; the declaration bullet says "read as none". The `rail` bullet's sentence keeps `rails` only. The lead's own slip of this morning (item 9); mechanical, the lead's to fix.
+- **C8 (C-13). `rail module` naming a held act that is no specification.** Rule 9 says not valid; Development's §7 says a verifier that holds such an act "answers unchecked for every act that names it as its specification, Module …". One word: Development's sentence is for a held act that is not a Development act or is invalid (no specification at all), Money's for a specification that is no rail Module. Rule 9 says "names a held specification that is no rail Module", and Development's word covers the rest.
+- **C9 (S-3). "The previous hop".** Named once in Money's §2 as one of the three things a rail Module's field 13 may say its proof binds, and nowhere else in Money. Money leaves it as Development's word, with "(Development)" after it, or drops the three from §2 and points to field 13. Lean: point.
+- **C10 (S-1). A missing `signer` or `binding`.** The frame's outside table requires fields 2, 3 and 4 and puts field 0 on "every act but the one that begins an identity"; Identity makes the departure invalid for its own acts. For every other layer, the frame should say: outside the shape, not an act. The frame is his; one clause in its table or §3.
+- **C11 (S-27). Which amount task 6 accepts.** The receipt's `amount`, the claim the Module answers to; and task 16's "bytes the payer sees" are the amount and unit the payer intends and the rail, with the invoice where there is one. One clause in each row.
+- **C12 (S-28). Task 18's `to`.** Done (the lead's mechanical line, pull request 842).
+
+---
+
+## Part D. Needs nothing from him
+
+- **S-2** (the direction): answered by the frame; see A10 for one optional word.
+- **S-21** (a receipt made for an agreement as a side): on `for` alone, Agreements deciding whether it counts, as rule 11 now reads; B9 says the principle once.
+- **The forms the stranger could not fill** (`MONEY` at the freeze; the unit's act id and smallest part; a rail Module's fingerprint and fields 5, 11, 13; a rail's `address`, a `proof`, a `source`, each in the Module's form; the routing cMIP's parameters): each is another part's or a Module's by design.
+- **Where a verifier gets an act, a key, a chain, a specification, another receipt**: the core defines no transport; the first hop is not the core's.
+- **C new, the inside's field 7**: `act.rs` still reads it as the older draft's acknowledgements; the text says it is not written. For the frame's or Identity's code session; no text.
+- **C part 6, the held-acts contract**: the next rules session needs each part's answers on a held act (D2); `rules.rs` already has the three ways of holding an act.
+
+## The order of the morning
+
+A1 to A10 first, each a sentence or two, A1 and B9 together as one principle; then B1 to B14, of which B4 and B7 change what a receipt and an invoice need, and the rest are clauses; then part C in one word. What he decides goes to `docs/mir/next/decided-edits.md` with his words, and the rules session that reads other acts runs after, with the held-acts contract as its first job.
