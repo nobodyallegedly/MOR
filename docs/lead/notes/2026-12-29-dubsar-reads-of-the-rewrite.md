@@ -170,6 +170,42 @@
 
 **The lead's reading.** Both are what the letter gives. C6: a contest opens nothing in the core, before or after a dissolution, and a cMIP MUST NOT relax "no act within it counts for anything new" (the frame, §6). C7: a filling with no obligation ever has a tie that the sentence of 29 December never ends, so its holder keeps standing to contest after the agreement ends; standing changes no answer (5.13.1), so the core pays nothing for it. For him to know; nothing proposed unless he reads C7 otherwise.
 
+## From the two clock Modules' session (relayed 30 December, 11:14; Dubsar pull request 104, `reports/dubpay/wave-1/clocks/report-draft-1.md`, §5; on the text at f9875d9f, checked by the Dubsar lead against d41547fa…; "DubPay's, INFERRED, the framing mine")
+
+*Gathered under his rule of 29 December, 17:39; the Money items of the morning come first. None touches Agreements' warnings except K4.*
+
+### K1. A signing key signing bytes that are no act, inside a Module's payload
+
+**As relayed.** The timestamp clock's stamp is the server's signature over a tagged hash of an act id and a time, inside a payload a Module's format shapes. The frame says "A signature inside a payload signs what its format says it signs, and nothing of the frame's", so Dubsar reads it as allowed; what a rotation or the end of the signer does to such a signature is the Module's to state (nothing, a stated cost). A confirmation, unless Identity's "signs an identity's acts" is read as a bar.
+
+**The ground.** The frame, §3, Encoding: "A signature inside a payload signs what its format says it signs, and nothing of the frame's." Identity's rule 1 and its client-conformance line say which key signs which act and who holds which key; nothing says a signing key signs nothing but acts. The frame, §3, How an act is signed, binds a key to an identity "by an act that counts" for an act's signature; a signature inside a payload names no `binding` unless the Module's format gives one.
+
+**The lead's reading.** Confirmed: allowed, and the core gives such a signature none of an act's guarantees (no sequence, no knot, no reading of a rotation or an end against it); which key, which binding, and what a rotation does to it are the Module's to state, with its stated cost. No change; nothing to bring unless he reads Identity's words as a bar.
+
+### K2. Is one identity's log of stamps "a record outside MOR"?
+
+**As relayed.** No act of the core makes a stamp and no layer reads one; DubPay leans yes; one word in the definition would close it.
+
+**The ground.** The frame, §3: "**Anchoring**: the entry of an act, by its act id, in a record outside MOR, which shows that the act existed by that point of the record; the proof stands beside the act, in an act that points to the record. Time is defined by that record, never by MOR." §6: a Module is, among other things, "the reading of a record outside MOR". Task 11's row: the record is named by its identifier, "which names the Module that reads it", with whom it makes you trust among what a Module states.
+
+**The lead's reading.** Yes, by what "outside" does in the sentence: the core defines no record and reads none; a record is whatever a Module reads, a chain, a log or a timestamp service, and the Module names whom it makes you trust, here the server. A stamp log kept by a MOR identity is outside the core's rules even when its stamps are published as a Module's act type (K3): the core still reads none of them. **Proposed wording (the lead's), one phrase in the frame's definition:** "in a record outside MOR, one the core neither defines nor reads, a chain, a log or a service read through its Module (§6)". His word; the frame is his to touch.
+
+### K3. A Module defining act types
+
+**As relayed.** Development's rule 16 lets a cMIP define act types; the Kinds table lets a Module carry field 3. The timestamp clock keeps its stamp act as the server's publication, a Module's act type. Lean: "a cMIP or a Module" in rule 16.
+
+**The ground.** Rule 16 (line 1822): "A cMIP MAY define act types of its own, listed in field 3 for discovery: an act of such a type names the cMIP at the inside's `spec` … it fills no socket and asks no task." The Kinds table, kind 1 Module: "MAY carry 3, 4, 6, 15". Field 3's cell: "the act types it defines, for discovery".
+
+**The lead's reading.** The format already lets a Module carry field 3 and rule 16 says only "a cMIP"; the two should agree, and the lean is the cheap way to make them agree. The alternative is to strike 3 from the Module's MAY, which would bar a clock from publishing its stamps as acts. **Proposed wording (the lead's):** rule 16's first sentence "A cMIP or a Module MAY define act types of its own …; an act of such a type names the specification at the inside's `spec`", the rest unchanged. Development; his word.
+
+### K4. Anchored, then not
+
+**As relayed.** A chain rewrite deeper than the Bitcoin clock's depth changes task 11's answer; 5.9.5 says what anchored late is, not what anchored-then-not is. Lean: a line that an act is anchored as the task answers from what the verifier now holds, both chains named through the Module.
+
+**The ground.** 5.9.5: "Anchored to a record, in this part, means that the anchoring task answers that the act is in that record, at a point of it"; "Where the anchoring task gives no answer, or two that contradict each other, the question is unchecked"; "Terms anchored late are unanchored, not refused" (5.9.6). The frame, §3, Held: a verifier answers from the bytes it holds. Task 11's row: "How an act is anchored, and how a verifier holds the proof, is this cMIP's".
+
+**The lead's reading.** The core already answers from what the verifier now holds, so the general rule covers it; what 5.9.5 lacks is the sentence that says so of an anchoring that the record it now holds no longer carries, and that what rested on the earlier answer is read again. The depth at which a Module calls an act anchored is the Module's parameter and its stated cost, not the core's. **Proposed wording (the lead's), one sentence in 5.9.5 after "Where the anchoring task gives no answer, or two that contradict each other, the question is unchecked.":** "An act is anchored as the task answers from the record as the verifier now holds it: where that record no longer carries the act, the act is unanchored from then, and every answer that rested on its anchoring is read again; at what depth of its record a Module answers anchored is the Module's, and its stated cost." Agreements, under the warnings; his word.
+
 ## Settled
 
 *29 December, 17:49–18:18, the conversation ("Let’s pow wow"): every item above was brought to him and settled on his word, in the order L1, L2, LQ, P1, then P2, W1, W2 and D1 together; the edits are in `docs/mir/next/decided-edits.md` and the exchanges in the ledger ("Dubsar's reads of the rewrite are gathered first, the conversation after", its Then lines). On P1 he took the exclusion alone, without the lead's second half. D2 is the codemeister's, noted in `docs/state-of-mor.md`. Reads from other Dubs, if any come, are added below and brought the same way.*
@@ -177,3 +213,5 @@
 *19:01: three more from DubLaw's wave-1 session B (B1 to B3 above), gathered and checked; to be brought at the next pow wow, after the morning's Money items or when he says. B3 is a note for the suite's rewrite, not a change to the text.*
 
 *30 December, 07:21: seven more from DubLaw's answers to the strangers' reads (C1 to C7 above), gathered and checked. C1 touches the way out and the hatch of 27 November; brought first when he is ready.*
+
+*30 December, 11:14: four from the two clock Modules' session (K1 to K4 above), gathered during the Money items; K1 a confirmation, K2 and K3 one-phrase wordings, K4 one sentence in 5.9.5. After Money.*
