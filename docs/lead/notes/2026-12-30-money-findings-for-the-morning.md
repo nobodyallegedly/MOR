@@ -206,3 +206,4 @@ The shape of a rail Module's answer (the word, the amount, the entry reached, by
 - **9.** Refused in the format ("Agreed with refusal. Shape it right or it won’t work", 11:18). Code: two checks in the formats module; two vectors.
 - **12.** All three conditions of rule 5 answer not valid ("Agreed", 11:23); the §7 rows merged. No bytes.
 - **11.** Not valid ("Agreed. Not valid. This is key. There is an act there is proof, matching them is key", 11:43); rules 9 and 11 and the §7 row. No bytes.
+- **10.** The unit clause under rule 5(a), not valid ("Yes.", 11:52). Code: the rules' session; one vector.
