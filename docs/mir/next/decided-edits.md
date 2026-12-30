@@ -471,3 +471,15 @@ His words: "Agreed. Not valid. This is key. There is an act there is proof, matc
 For the code: the rules' session; no bytes. Rule 15 reads the amount from receipts valid under rule 9, so an invoice is settled only by receipts whose amounts the proofs state.
 
 Result sha256 `6fd5b24c9dfcf7f4dedf2c8e72c81eab374cb5b920f18b84a9cf0d6786fad6bc`, 1,906 lines.
+
+## 30 December, who may act for an agreement under a power is the power's cMIP's, not a known party's privilege (the ledger: "DubLaw's answers to the strangers' reads …", the Then line of 11:45)
+
+His word: "Yes pls". DubLaw's finding C8 (`docs/lead/notes/2026-12-29-dubsar-reads-of-the-rewrite.md`): 5.5.1(b) barred an act carrying `for` whose signer was no known party, against §2's delegate, task 20, 5.5.2 and 5.12.2 and the record of 1 and 2 December; a slip of the rewrite, protecting nothing (a stranger with no power already fails the power check) and making every delegate a known party with a veto on the ending. Agreements, under his two warnings. The wording is the lead's.
+
+1. **Agreements, 5.5.1(b).** Old: "counts in the agreement's name where that agreement's Terms carry the signer's own assent, counted in the signer's name as a known party of them (rule 5.3.2), those Terms are complete and not dissolved (rule 5.4), and a power of those Terms, of the act's sort, answers valid (rule 5.12.2):". New: "counts in the agreement's name where that agreement's Terms are complete and not dissolved (rule 5.4), and a power of those Terms, of the act's sort, answers valid (rule 5.12.2), who may act under a power being that power's cMIP's answer (task 20):".
+2. **Agreements, 5.5.1(b).** The sentence "Where the signer is no known party of the agreement, the act is not valid." is removed.
+3. **Agreements, §7, the answers table.** Old: "an act carrying `for` whose signer is no known party of the agreement, for which the agreement's Terms give no power of its sort, or whose power's cMIP answers not valid". New: "an act carrying `for` for which the agreement's Terms give no power of its sort, or whose power's cMIP answers not valid".
+
+Unchanged: where the Terms give no power of the sort, an agreement signs an act of this part by every one of its signers (5.12.2), who are the parties its Terms name as signers.
+
+Result sha256 `5c10d9f615ab7778195eed8cc930392c5fb9e5477396931e6c42e45c836d6d67`, 1,906 lines.
