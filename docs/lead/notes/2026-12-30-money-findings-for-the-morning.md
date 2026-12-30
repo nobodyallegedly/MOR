@@ -208,3 +208,7 @@ The shape of a rail Module's answer (the word, the amount, the entry reached, by
 - **11.** Not valid ("Agreed. Not valid. This is key. There is an act there is proof, matching them is key", 11:43); rules 9 and 11 and the §7 row. No bytes.
 - **10.** The unit clause under rule 5(a), not valid ("Yes.", 11:52). Code: the rules' session; one vector.
 - **14.** An agreement can be the payer; `to` may name a root; the payer's receipt is made for it (his framing of 12:00, recorded whole). No bytes.
+- **15, 16, 17, 18.** The route by `text` first; `payer`; `rail module`; field 14 not carried for a declaration socket ("Agreed on all", 12:03). No bytes.
+- **19, 20.** Enter with the encoding; nothing to decide.
+
+*All twenty answered by 12:03 on 30 December. Next: the encoding enters the text (the proposal's parts A to E with the names as they now stand), listed in `decided-edits.md`; then the codemeister's session for the code and the vectors against the answers above, with part 6 of the report as its brief; then a fresh Opus 5.5 read.*
