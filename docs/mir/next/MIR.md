@@ -1099,7 +1099,7 @@ No other field is written.
 
 ### Who is paid
 
-Rule 1. The pointer that counts. A payee's pointers form one numbered line, each naming the one before it in `previous` (the frame, §3, Numbered lines). The pointer that counts is the latest act of that line while it is unbroken and unforked; its `rails` are the flow. A pointer a rotation left out or disowned never counts (Identity, rule 17); a receipt to it is read by rule 5. A client displays a fork of the line to the payee; the payee's rotation resolves it, as the frame says. Which pointer counts is answered as shown.
+Rule 1. The pointer that counts. A payee pointer is signed by its payee: a verifier MUST check that `payee` is its signer, or, where the pointer carries `for`, the root `for` names (rule 4); a payee pointer whose signer is neither is invalid, and is no act of the payee's line. A payee's pointers form one numbered line, each naming the one before it in `previous` (the frame, §3, Numbered lines). The pointer that counts is the latest act of that line while it is unbroken and unforked; its `rails` are the flow. A pointer a rotation left out or disowned never counts (Identity, rule 17); a receipt to it is read by rule 5. A client displays a fork of the line to the payee; the payee's rotation resolves it, as the frame says. Which pointer counts is answered as shown.
 
 Rule 2. The two pots change with different keys. The flow is written with the signing key: a payee pointer act. The vault, the routing declaration and the custody declaration are written with the chain key alone, in a genesis or a counting rotation (Identity, rules 7 and 14). A verifier MUST read the vault from the vault declaration in effect in the payee's counting identity chain (Identity, rule 14), and the flow from the counting payee pointer (rule 1); an identity that declared no vault has one pot, the flow. A payment made through an agreement goes as that agreement's Terms and the cMIPs they name say (rule 4). A bare bake (Envelopes, §2) has no pointer of its own: money sent for it lands where its baker's payments land, by the baker's pointer, vault and routing; money that lands on the baker's entries by routing and answers no invoice serving an agreement is the baker's, unsplit; a bake decides nothing of money.
 *Stated cost:* a thief holding the signing key can publish a payee pointer and point the flow elsewhere until the owner rotates (Identity, rule 52): a payment made to its entries in that window went where the thief pointed. A payment to a pointer the owner later disowned is a dispute for people to settle: this part states the facts (rule 5) and decides nothing. The vault is beyond the reach of the signing key.
@@ -1168,7 +1168,7 @@ The answers of the frame (the frame, §5), as this part gives them.
 | --- | --- | --- |
 | invalid | an act whose own bytes fail a check of this part, as each check says | this part's §4 |
 | invalid | a receipt whose `rail` is not the rail Module of the entry its `paid` names, or whose entry is not the one the Module's answer states | rule 5 |
-| invalid | an invoice whose signer is neither the payee nor acting for a payee agreement | rule 7 |
+| invalid | a payee pointer or an invoice whose signer is neither the payee nor acting for a payee agreement | rules 1 and 7 |
 | invalid | a payee pointer whose version departs from its format's rule | §3, Payee pointer |
 | invalid | a private payee pointer | §3, Payee pointer |
 | not valid | an act whose route reaches no Text act | the frame, §4 |

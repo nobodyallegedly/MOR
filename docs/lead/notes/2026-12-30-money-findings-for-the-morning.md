@@ -199,3 +199,4 @@ The shape of a rail Module's answer (the word, the amount, the entry reached, by
 - **3.** Identity's format refuses it ("Yes pls", 11:02): a pair of specification and kind twice in one chain act is not an Identity act; a §7 row. Identity's code and vectors, in Identity's session; Money's code, nothing.
 - **4.** Invalid, as the other two numbered lines ("Agreed, layers should, where possible, be “governed” in similar ways.", 11:05). Code: the three cases leave the format and become a rule's check; three vectors change their expected answer.
 - **5.** Invalid, as Envelopes' encryption key ("Agreed", 11:06). Code: one check read from the outside; one vector.
+- **6.** Rule 1 gets the invoice's sentence; invalid, and no act of the payee's line ("Agreed with your lean", 11:08). Code: one check; one vector.
