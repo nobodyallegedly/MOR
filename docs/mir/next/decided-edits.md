@@ -394,3 +394,14 @@ His word: "Agreed". Item 5 of the codemeister's report. Envelopes' rule 4 is the
 For the code and the vectors: one check read from the outside (field 5, the content key, present), in the rules' session; one vector.
 
 Result sha256 `947c0f0e42bd865006d05c87ca2fe491c8a50b881288e4d841cb55743f9028be`, 1,905 lines.
+
+## 30 December, a payee pointer is signed by its payee, as an invoice is (the ledger: "Money's encoding: the twenty findings, one at a time", the Then line of 11:08)
+
+His words: "Agreed with your lean". Item 6 of the codemeister's report: a stranger's payee pointer naming the victim in `payee` passed rule 5(b)'s words and forked the victim's line at its start. Rule 7's sentence for the invoice is the model. The wording is the lead's.
+
+1. **Money, rule 1.** Added at its head, before "A payee's pointers form one numbered line": "A payee pointer is signed by its payee: a verifier MUST check that `payee` is its signer, or, where the pointer carries `for`, the root `for` names (rule 4); a payee pointer whose signer is neither is invalid, and is no act of the payee's line."
+2. **Money, §7, the answers table.** Old: "invalid | an invoice whose signer is neither the payee nor acting for a payee agreement | rule 7". New: "invalid | a payee pointer or an invoice whose signer is neither the payee nor acting for a payee agreement | rules 1 and 7".
+
+For the code and the vectors: one check in the rules' session (the signer against `payee`, or against the root `for` names); one vector.
+
+Result sha256 `d6a7198d8cf05c3f1a4984001a381cdd0e0fe568aa62cf379aba8b700cbc2661`, 1,905 lines.
