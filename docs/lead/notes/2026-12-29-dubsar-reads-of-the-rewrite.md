@@ -229,3 +229,5 @@
 *30 December, 11:14: four from the two clock Modules' session (K1 to K4 above), gathered during the Money items; K1 a confirmation, K2 and K3 one-phrase wordings, K4 one sentence in 5.9.5. After Money.*
 
 *30 December, 11:24: C8, 5.5.1(b)'s known-party condition against the powers; the lead reads it as DubLaw does, a slip; to be brought today, after Money's item 11.*
+
+*11:45: C8 settled on his word ("Yes pls"): the known-party condition goes from 5.5.1(b) and the §7 row; who may act under a power is the power's cMIP's. The Dubsar lead to be told.*
