@@ -66,3 +66,11 @@ Six lines, structural or mechanical, no word of his needed, told to him.
 - **Envelopes, §3** "Types 2, 3 and 5 are not defined, and no such number is reused" and **Development, §3** "Kinds 3, 6 and 8 are not given, and never reused" become "not written, and never reused". **Reason**: one wording for a retired number, the one the preface names ("Not written"); the compare, part 8. Scheme 3's "named and not given" is not a retirement and stays.
 
 Result sha256 `1e88782223d10abd959672de3a66c630c82c47b8a02e897257577105aaa6f2dd`, 1,902 lines.
+
+## 30 December, after the stranger's second read of Money (item 28 of `docs/mir/next/stranger-money-2.md`)
+
+One line, mechanical, a consequence of the rename he decided at 12:03 (`decided-edits.md`, items 14 and 16), told to him.
+
+- **Agreements, §5, task 18's row.** "the payer is the identity the invoice names in `to` (Money, §2 and rule 12)" becomes "the payer is the identity, or the agreement by its root, that the invoice names in `payer` (Money, §2 and rule 12)". **Reason**: the invoice's field is named `payer` since 12:03 and may name an agreement's root since 12:00; the row outside Money was missed by the rename, which searched Money's lines.
+
+Result sha256 `bbe0b7d5e0afb12ad5195c98d0087fd4e771a0dcdc60f9a42060c12ef15b4c08`, 1,946 lines.
