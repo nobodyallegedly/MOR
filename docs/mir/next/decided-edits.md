@@ -483,3 +483,14 @@ His word: "Yes pls". DubLaw's finding C8 (`docs/lead/notes/2026-12-29-dubsar-rea
 Unchanged: where the Terms give no power of the sort, an agreement signs an act of this part by every one of its signers (5.12.2), who are the parties its Terms name as signers.
 
 Result sha256 `5c10d9f615ab7778195eed8cc930392c5fb9e5477396931e6c42e45c836d6d67`, 1,906 lines.
+
+## 30 December, a receipt to a vault entry is in the entry's unit (the ledger: "Money's encoding: the twenty findings, one at a time", the Then line of 11:52)
+
+His words: "Yes. Sorry, forgot I’d skipped that". Item 10 of the codemeister's report: rule 5(a) compared the Module and the entry, never the unit. The wording is the lead's.
+
+1. **Money, rule 5, condition (a).** Old: "(a) its `rail` is the rail Module of the entry its `paid` names, and the entry the rail Module's answer states as paid (rule 9) is that entry;". New: "(a) its `rail` is the rail Module of the entry its `paid` names, the entry the rail Module's answer states as paid (rule 9) is that entry, and, where `paid` names a vault entry, the receipt's unit is the entry's;".
+2. **Money, §7, the not valid row of rule 5.** "or whose entry is not the one the Module's answer states" gains ", or whose unit is not the vault entry's".
+
+For the code: the rules' session; one vector of acts.
+
+Result sha256 `3bff853fcc63b100f73108b3da577a56d4263e753b8cf9ea9f30ae328f367a7a`, 1,906 lines.
