@@ -210,6 +210,15 @@
 - **C new, the inside's field 7**: `act.rs` still reads it as the older draft's acknowledgements; the text says it is not written. For the frame's or Identity's code session; no text.
 - **C part 6, the held-acts contract**: the next rules session needs each part's answers on a held act (D2); `rules.rs` already has the three ways of holding an act.
 
+## Part E. From DubPay's payment cMIP, draft 1 (relayed 30 December, 16:58; Dubsar pull request 110, `reports/dubpay/wave-1/payment/report-draft-1.md`, §4; on the pinned text, checked against 7767f9b8…; "DubPay's, INFERRED, the framing mine")
+
+Four, of which three were already above and are folded there; the fourth joins part C.
+
+- **P1. A held Module that is no specification** (= C8 above, C-13). DubPay reads the same two words. The lead's lean stands: rule 9 says "names a held specification that is no rail Module" for not valid, and Development's unchecked covers a held act that is no specification at all.
+- **P2. Task 6's "the entry paid, as `paid` names it", and a fresh address derived from a source** (joins B3). DubPay: the cMIP resolves the entry to its bytes, the rail's address or the vault entry's source, before the Module is asked; a word in task 6's accepts would say so. The lead agrees, and B3's lean already hands the Module the entry rather than asking it which entry it paid; B3's wording for the accepts becomes "the entry paid, as `paid` names it, resolved to its bytes (a rail's address, or a vault entry's source) before the Module is asked".
+- **P3. A receipt that is neither side's** (= B6 and B9, S-19 and C-18). DubPay's lean is the lead's: it shows that money arrived where its proof holds, decides nothing, and no refund route of it counts. B6's sentence covers the stranger's receipt; B9's principle covers one made for an agreement whose power refuses it (the act is the agreement's, and where the agreement's answer is that it does not count, it is nobody's side's).
+- **P4. Field 14 for a cMIP with no needs** (joins part C as C13). Development's field 14 is "no" in the required column and `[+ uint]` is one or more, so a cMIP with no needs leaves the field out; the Kinds table says a cMIP "MAY carry 14". The half-sentence, in the cell: "absent where the cMIP needs nothing". Development; one clause.
+
 ## The order of the morning
 
-A1 to A10 first, each a sentence or two, A1 and B9 together as one principle; then B1 to B14, of which B4 and B7 change what a receipt and an invoice need, and the rest are clauses; then part C in one word. What he decides goes to `docs/mir/next/decided-edits.md` with his words, and the rules session that reads other acts runs after, with the held-acts contract as its first job.
+A1 to A10 first, each a sentence or two, A1 and B9 together as one principle; then B1 to B14, of which B4 and B7 change what a receipt and an invoice need, and the rest are clauses; then part C in one word, P4 among them. Part E's P1 to P3 need no word of their own. What he decides goes to `docs/mir/next/decided-edits.md` with his words, and the rules session that reads other acts runs after, with the held-acts contract as its first job.
