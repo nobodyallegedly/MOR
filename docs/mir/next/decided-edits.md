@@ -494,3 +494,14 @@ His words: "Yes. Sorry, forgot I’d skipped that". Item 10 of the codemeister's
 For the code: the rules' session; one vector of acts.
 
 Result sha256 `3bff853fcc63b100f73108b3da577a56d4263e753b8cf9ea9f30ae328f367a7a`, 1,906 lines.
+
+## 30 December, an agreement can be the payer (the ledger: "Money's encoding: the twenty findings, one at a time", the Then line of 12:00)
+
+His words, whole: "Agreement as a party means “agreement as an identity not governed by the identity layer directly”. I see it this way: the agreement has a hash, in the case of a collective, the public facing hash becomes the identity hash of collective (there might be other agreements with other hashes used by the collective to govern itself, they do not matter here.) The payment route is specified in that public identity hash. Who can sign for it depends on how the collective setup itself." Item 14 of the codemeister's report: rule 11 spoke of a payer that is an agreement, which `to` could not name. The wording is the lead's; no bytes change, a root being a hash as an identity is.
+
+1. **Money, §3, the invoice's table, `to`.** Old: "a hash: the payer it is addressed to, an identity". New: "a hash: the payer it is addressed to, an identity, or an agreement by its root (rule 4)".
+2. **Money, §2, Payer.** Old: "the identity the invoice it answers names in `to`." New: "the identity, or the agreement by its root, that the invoice it answers names in `to`."
+3. **Money, rule 11.** Old: "it is the payer's where its signer is the identity that invoice names in `to`." New: "it is the payer's where its signer is the identity that invoice names in `to`, or, where `to` names an agreement, where it is made for that agreement (rule 4), Agreements deciding whether it counts in its name."
+4. **Money, rule 12.** Old: "which receipt is the payer's is told by its signer (rule 11)." New: "which receipt is the payer's is told by its signer, or by its `for` where the payer is an agreement (rule 11)."
+
+Result sha256 `5a200ea77f967a257246f473aae2c4e99f728d7b5641f91663dc5c3a38283366`, 1,906 lines.
