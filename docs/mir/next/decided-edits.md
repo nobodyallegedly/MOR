@@ -547,3 +547,17 @@ His words: "All agreed “human proofing is hard” ha". DubLaw's wave-1 session
 5. **Agreements, 5.4.2(e) (C5).** Old: "among the acts of (a)". New: "among the acts of one attempt of (a)".
 
 Result sha256 `593759157da139df89ba387a69b23c292ac619c354861f07d0d02ec961912362`, 1,906 lines.
+
+## 30 December, Money's encoding enters the text (the ledger: "Money's encoding: the twenty findings, one at a time"; his word of 29 December, 18:43, on the numbering, and the twenty answers of this morning)
+
+The codemeister's proposal (`docs/mir/next/money-encoding.md`, parts A to E, pull request 797, merged as 803) enters `docs/mir/next/MIR.md` as the twenty answers left it. The numbering as he took it ("Fine with the gaps"): types 0, 2, 6 and 7; the receipt's fields 0, 1, 4 and 10 to 13; kinds 0, 2 and 3. The lead's merging of the proposal with the morning's decisions, listed:
+
+1. **Money, §3, Money's conventions.** The four bullets of part A replace the text's: Four types with the numbers; Three declarations with the kinds table and the CDDL of `entries`, `routing` and `custody`, keeping item 2's sentence (read as none) and its client-conformance line; a new bullet, Outside a declaration's form, from part C, with item 9's "a list with an entry twice" added for the vault and the last sentence rewritten to the text's own answer ("Each is read as none, under its kind, and never faults the chain act that carries it") in place of the proposal's remark about the code; the vault entry's form `vault-entry = [ unit: hash, module: hash, source: bstr ]`; `paid` in its three cases with the CDDL; the `rail` bullet keeps item 9's sentence; No tag, The chain this part reads and The route to a text unchanged.
+2. **Money, §3, the four types.** Headed "Type 0, Payee pointer", "Type 2, Receipt", "Type 6, Invoice", "Type 7, Invoice end", in that order, each with the proposal's numbered table and its "outside the format" sentence, merged with the morning: the payee pointer's opening line (item 5), its version sentence (item 4) and its format sentence without the version cases and with item 9's entry twice; the receipt's field 0 named `rail module` (item 17), field 12 `text` "no" with the route named (item 1), and its format sentence without "neither field 11 nor field 12"; the invoice's field 2 named `payer` and naming an identity or an agreement's root (items 14 and 16), field 4 `text` "no" (item 1), the sentence "reaches no Text act and is not valid", and its format sentence without "neither field 3 nor field 4"; the proposal's italic note on item 1 dropped, the item being answered.
+3. **Money, §6.** The two bullets of part D replaced by the one line Development's §6 has for its late fields: "**The numbers of the types, of their fields and of the declarations' kinds, and the forms of the vault entry and of `paid`**: as §3 gives them." The lead's choice between the two forms part D offered, the one that keeps the parts alike.
+4. **Money, §7.** The two rows that cited "§3, Payee pointer" cite "type 0", as Envelopes' rows cite "type 4".
+5. **The frame, §8 (part E).** "The field of `text` in each layer's formats is that layer's part's; Money's is the encoding's." ends at "that layer's part's."
+
+Nothing of Money's rules changes by this entry; items 19 and 20 of the report are closed by it.
+
+Result sha256 `f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d`, 1,946 lines.

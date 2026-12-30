@@ -284,7 +284,7 @@ Task 11 is asked through the one socket named `anchoring`, in Agreements' Terms,
 - **The founding signature schemes** are two, each tied to one of an identity's keys: scheme 1 is the signing key's, scheme 2 the chain key's (Identity, §3, Identity's conventions). Scheme 3 is named and not given, and its number is never reused; the numbers do not change. Every verifier implements both. A post-quantum scheme for the signing key is MOR2's; none is specified in this version, the chain key's scheme being post-quantum already. A scheme published as a specification is not an identity's: its fingerprint names it only for a signature inside a payload, as a cMIP or an agreement defines it, never for the key that signs an act.
 - **The lock** is one scheme, XChaCha20-Poly1305, and the shape of an act has no field that names another.
 - **How an act is anchored**, and how a verifier holds the proof, is the anchoring cMIP's (Agreements, task 11).
-- **The field of `text`** in each layer's formats is that layer's part's; Money's is the encoding's. `for` is one field, field 11, in Terms and Statements too (Agreements, §2).
+- **The field of `text`** in each layer's formats is that layer's part's. `for` is one field, field 11, in Terms and Statements too (Agreements, §2).
 - **The identifier of a relay** is the identity that operates it, and none of its own.
 - **The nesting depth** of an act is at most 128 levels below the outermost item (§3, Encoding).
 - **Test vectors** of the running summary over 0 to 11 acts are given with Envelopes' conformance vectors.
@@ -1029,71 +1029,112 @@ Money gives the acts by which an identity or an agreement is paid: where a payee
 
 ### Money's conventions
 
-- **Four types.** This part defines the payee pointer, the invoice, the receipt and the invoice end; their type numbers and the numbers of their fields are the encoding's (§6). Each is an everyday act (Identity, §2). The payee pointer is a public act; the other three are private by default. Bytes that name this part with a type it does not define, or that fall outside the format of the type they name, are not a Money act (the frame, §3, Closed formats).
-- **Three declarations.** The vault, the routing declaration and the custody declaration are not acts of this part: each is a declaration (Identity, §3, `declaration`) carried by a genesis or a rotation, under this part's fingerprint `MONEY` and a kind the encoding gives (§6), so each is made and changed by the chain key alone (Identity, rule 14). The vault's value carries `entries`, one or more entries, several of one unit allowed on different rails; the routing declaration's value carries `routing`, and the custody declaration's `custody`: the cMIP by fingerprint and the parameters only that cMIP reads. A declaration carries no `for` (Identity, §3). A declaration of this part whose value is outside its form is read as none: from that chain act on, the payee has no vault, no routing declaration or no custody declaration, as the kind says, until a later chain act declares one; the chain act that carries it is Identity's to judge, and this part faults nothing in it. *Client conformance:* a client displays such a declaration to the owner.
+- **Four types.** This part defines the payee pointer (type 0), the receipt (type 2), the invoice (type 6) and the invoice end (type 7). Types 1, 3, 4 and 5 are not written, and never reused. Each is an everyday act (Identity, §2). The payee pointer is a public act; the other three are private by default. Bytes that name this part with a type it does not define, or that fall outside the format of the type they name, are not a Money act (the frame, §3, Closed formats).
+- **Three declarations.** The vault, the routing declaration and the custody declaration are not acts of this part: each is a declaration (Identity, §3, `declaration`) carried by a genesis or a rotation, under this part's fingerprint `MONEY` and the kind the table gives, so each is made and changed by the chain key alone (Identity, rule 14). A declaration carries no `for` (Identity, §3). Kind 1 is not written, and never reused.
+
+| kind | name | value |
+| --- | --- | --- |
+| 0 | vault | `entries`: one or more entries, several of one unit allowed on different rails |
+| 1 | | not written, and never reused |
+| 2 | routing declaration | `routing`: the cMIP that fills task 16, by fingerprint, and the parameters only that cMIP reads |
+| 3 | custody declaration | `custody`: the cMIP that fills task 17, by fingerprint, and the parameters only that cMIP reads |
+
+```cddl
+entries = [+ vault-entry]
+routing = [ cmip: hash, params: any ]   ; exactly two items; params: null for a cMIP that takes none
+custody = [ cmip: hash, params: any ]   ; as routing
+```
+
+  A declaration's value is one of these forms itself, with no map around it. `null` in its place removes the kind (Identity, §3 and rule 14). A declaration of this part whose value is outside its form is read as none: from that chain act on, the payee has no vault, no routing declaration or no custody declaration, as the kind says, until a later chain act declares one; the chain act that carries it is Identity's to judge, and this part faults nothing in it. *Client conformance:* a client displays such a declaration to the owner.
+- **Outside a declaration's form.** The vault (kind 0): a value that is not a list, a list of no entry, a list with an entry twice, or an entry that is not exactly a hash, a hash and a byte string. The routing declaration (kind 2): a value that is not exactly two items, or whose first is not a hash; what the parameters hold is never outside the form, since only the cMIP reads them. The custody declaration (kind 3): the same. A kind this part does not define, kind 1 among them, whatever its value, `null` included. Each is read as none, under its kind, and never faults the chain act that carries it.
 - **No tag.** This part defines no hash and no tag of its own.
 - **The forms of this part's fields**, in CDDL:
   - `amount = [ unit: hash, value: uint ]`: the unit's act id, and the value in the unit's smallest parts. Wherever a format of the core carries an amount, Terms among them (Agreements), it is this form, and a header writes it as M4 says.
   - `rail = [ module: hash, address: bstr ]`: a rail Module, by fingerprint, and the rail's own data that only that rail Module reads: what a payer needs in order to pay to the payee on that rail. A list of `rails`, or of a vault's entries, with an entry twice is outside the format: not a Money act.
-  - A vault entry: a unit, by act id; a rail Module, by fingerprint; and a source, what the rail Module needs to obtain a fresh receiving address for each payment, a descriptor or an extended key, the key of a node that issues one, or a fixed address for a rail with neither; the source's form is the rail Module's, the entry's the encoding's (§6). *Stated cost*: a source published in a chain act is readable by all, and what it reveals of the payee's receipts on that rail is the rail Module's to state.
-  - `paid`: the entry a payment landed in, as the encoding gives it (§6): a payee pointer act and the rail in it; or a chain act carrying a vault declaration and the entry in it; or, for a payment to a refund route, the receipt refunded (rule 16).
+  - `vault-entry = [ unit: hash, module: hash, source: bstr ]`: a unit, by act id; a rail Module, by fingerprint; and a source, what the rail Module needs to obtain a fresh receiving address for each payment, a descriptor or an extended key, the key of a node that issues one, or a fixed address for a rail with neither; the bytes of the source are in the rail Module's own form, and only that rail Module reads them. *Stated cost*: a source published in a chain act is readable by all, and what it reveals of the payee's receipts on that rail is the rail Module's to state.
+  - `paid`: the entry a payment landed in, in one of three cases, told apart by its first item alone: 0, a payee pointer act and the rail in it, by its position in `rails`; 1, a chain act carrying a vault declaration and the entry in it, by its position in `entries`; 2, for a payment to a refund route, the receipt refunded (rule 16). A position counts from 0.
+
+```cddl
+paid = [ 0, pointer: hash, rail: uint ]      ; the payee pointer act; the position of the rail in its rails
+     / [ 1, chain-act: hash, entry: uint ]   ; the genesis or the rotation; the position of the entry in its vault
+     / [ 2, receipt: hash ]                  ; the receipt refunded
+```
+
 - **The chain this part reads.** An act of this part carries `objects`, `refs`, `hint`, `for` and `to` as the frame gives them; this part defines no chain named in `objects`. The payee pointer's chain is named by its own payload, each act naming the one it replaces in `previous`, and a fork of it is read there (rule 1). An invoice, a receipt and an invoice end name one another by the fields below, and those namings are knots (the frame, §3). A payee pointer made for an agreement carries in `for` the root its `payee` names (rule 4).
 - **The route to a text** (the frame, §4). A payee pointer reaches its Text act by `text`. An invoice reaches it by `text` where it carries one, and otherwise through the act its `serves` names, by that act's own route (Agreements). A receipt reaches it by `text` where it carries one, and otherwise through the invoice its `answers` names. An invoice end reaches it through the invoice its `closes` names. A declaration reaches none. An act whose fields reach no Text act is not valid; one whose route runs through an act the verifier does not hold, or holds and cannot open (the frame, §3, Held, or not held), is unchecked, as the frame says.
 
-### Payee pointer
+### Type 0, Payee pointer
 
 Signed with the signing key; adds to the signer's sequence. A public act, and a private one is invalid (the frame, §3, Public and private).
 
-| field | required | value |
-| --- | --- | --- |
-| `payee` | yes | a hash: the identity this pointer is for, its signer; or, made for an agreement (rule 4), that agreement's root |
-| `version` | yes | `uint`: 1 for the payee's first payee pointer, then the previous version plus one |
-| `previous` | from version 2 | a hash: the payee pointer this one replaces; absent only at version 1 |
-| `rails` | yes | `[+ rail]`: the entries, in order of preference |
-| `text` | yes | a hash: the Text act this pointer links to (the frame, §4) |
+The payload is a map with these fields:
+
+| field | name | value | required |
+| --- | --- | --- | --- |
+| 0 | payee | a hash: the identity this pointer is for, its signer; or, made for an agreement (rule 4), that agreement's root | yes |
+| 1 | version | `uint`: 1 for the payee's first payee pointer, then the previous version plus one | yes |
+| 2 | previous | a hash: the payee pointer this one replaces; absent only at version 1 | from version 2 |
+| 3 | rails | `[+ rail]`: the entries, in order of preference | yes |
+| 4 | text | a hash: the Text act this pointer links to (the frame, §4) | yes |
 
 No other field is written. Version 0, version 1 with `previous` written, or a later version without it, is invalid. Which payee pointer counts is rule 1.
 
-### Invoice
+A payload with a key not listed, without field 0, 1, 3 or 4, with a value of another kind or length, with no rail in field 3, or with an entry twice in field 3, is not a Money act.
+
+### Type 2, Receipt
 
 Signed with the signing key; adds to the signer's sequence. Private by default.
 
-| field | required | value |
-| --- | --- | --- |
-| `payee` | yes | a hash: the identity to be paid, whose pointer and vault the payment lands in; or, made for an agreement (rule 4), that agreement's root |
-| `amount` | yes | an `amount` |
-| `payer` | no | a hash: the payer it is addressed to, an identity, or an agreement by its root (rule 4) |
-| `serves` | no | a hash: the act of Agreements that makes this invoice due |
-| `text` | no | a hash: the Text act this invoice links to (the frame, §4); an invoice reaches a Text act by `serves` or by `text` (§3, The route to a text) |
+The payload is a map with these fields:
 
-No other field is written. An invoice that carries neither `serves` nor `text` reaches no Text act and is not valid (the frame, §4).
-
-### Receipt
-
-Signed with the signing key; adds to the signer's sequence. Private by default.
-
-| field | required | value |
-| --- | --- | --- |
-| `rail module` | yes | a hash: the rail Module that carried the payment |
-| `proof` | yes | the rail's proof, in the form the payment cMIP and that rail Module define |
-| `amount` | yes | an `amount`: how much was received, its unit by act id, its value the one the rail Module's answer states (rule 9) |
-| `paid` | yes | a `paid`: the entry paid, or the receipt refunded (rule 16) |
-| `answers` | no | a hash: the invoice this payment answers |
-| `text` | no | a hash: the Text act this receipt links to (the frame, §4); a receipt reaches a Text act by `answers` or by `text` (§3, The route to a text) |
-| `refund route` | no | a `rail`: where money owed back on this payment is to be paid; counted only in a receipt the payer brings in (rule 16) |
+| field | name | value | required |
+| --- | --- | --- | --- |
+| 0 | rail module | a hash: the rail Module that carried the payment | yes |
+| 1 | proof | `bstr`: the rail's proof, in the form the payment cMIP and that rail Module define | yes |
+| 2, 3 | | not written, and never reused | no |
+| 4 | amount | an `amount`: how much was received, its unit by act id, its value the one the rail Module's answer states (rule 9) | yes |
+| 5 to 9 | | not written, and never reused | no |
+| 10 | paid | a `paid`: the entry paid, or the receipt refunded (rule 16) | yes |
+| 11 | answers | a hash: the invoice this payment answers | no |
+| 12 | text | a hash: the Text act this receipt links to (the frame, §4); a receipt reaches a Text act by `text` or by `answers` (The route to a text, above) | no |
+| 13 | refund route | a `rail`: where money owed back on this payment is to be paid; counted only in a receipt the payer brings in (rule 16) | no |
 
 No other field is written. A receipt that carries neither `answers` nor `text` reaches no Text act and is not valid (the frame, §4).
 
-### Invoice end
+A payload with a key not listed, without field 0, 1, 4 or 10, with a value of another kind or length, or with a field 10 that is none of the three cases of `paid`, is not a Money act.
+
+### Type 6, Invoice
 
 Signed with the signing key; adds to the signer's sequence. Private by default.
 
-| field | required | value |
-| --- | --- | --- |
-| `closes` | yes | a hash: the invoice it closes |
-| `settled by` | no | a hash: the receipt that settled it; absent, a close without a transaction |
+The payload is a map with these fields:
+
+| field | name | value | required |
+| --- | --- | --- | --- |
+| 0 | payee | a hash: the identity to be paid, whose pointer and vault the payment lands in; or, made for an agreement (rule 4), that agreement's root | yes |
+| 1 | amount | an `amount` | yes |
+| 2 | payer | a hash: the payer it is addressed to, an identity, or an agreement by its root (rule 4) | no |
+| 3 | serves | a hash: the act of Agreements that makes this invoice due | no |
+| 4 | text | a hash: the Text act this invoice links to (the frame, §4); an invoice reaches a Text act by `text` or by `serves` (The route to a text, above) | no |
+
+No other field is written. An invoice that carries neither `serves` nor `text` reaches no Text act and is not valid (the frame, §4).
+
+A payload with a key not listed, without field 0 or 1, or with a value of another kind or length, is not a Money act.
+
+### Type 7, Invoice end
+
+Signed with the signing key; adds to the signer's sequence. Private by default.
+
+The payload is a map with these fields:
+
+| field | name | value | required |
+| --- | --- | --- | --- |
+| 0 | closes | a hash: the invoice it closes | yes |
+| 1 | settled by | a hash: the receipt that settled it; absent, a close without a transaction | no |
 
 No other field is written.
+
+A payload with a key not listed, without field 0, or with a value of another kind or length, is not a Money act.
 
 ## 4. The validity rules
 
@@ -1152,8 +1193,7 @@ Rule 17. Client conformance. *Client conformance:* the payee's client SHOULD war
 ## 6. Open technical parameters
 
 - **The fingerprint of this part**: `MONEY` (the frame, §8); an act of Money names it at field 0 of the inside, and a declaration of this part names it as its specification.
-- **The type numbers** of the four types, **the numbers** of their fields, `text` among them (the frame, §8), and **the kinds** of the vault, the routing declaration and the custody declaration in the declarations slot: the encoding's, fixed with the chapter.
-- **The vault entry's form, and the form of `paid`**: described above as this part reads them; their encoding is the encoding's.
+- **The numbers of the types, of their fields and of the declarations' kinds, and the forms of the vault entry and of `paid`**: as §3 gives them.
 - **The payment commitment**: whether a payment on a rail carries one hash over the payee, the amount, the invoice answered and the entry paid, and how: the payment cMIP's and its rail Modules', as is how a payment on a rail carries what its receipt will say (task 6).
 - **Rail proof formats and vault-source formats**: each rail Module's.
 - **The unit's name**: the act id of the unit's specification, the act of Development that publishes it (§2; M4). What a unit's text says is Development's.
@@ -1169,8 +1209,8 @@ The answers of the frame (the frame, §5), as this part gives them.
 | invalid | an act whose own bytes fail a check of this part, as each check says | this part's §4 |
 | invalid | a payee pointer or an invoice whose signer is neither the payee nor acting for a payee agreement | rules 1 and 7 |
 | invalid | a payee pointer or an invoice that carries `for` and whose `payee` is not the root `for` names | rule 4 |
-| invalid | a payee pointer whose version departs from its format's rule | §3, Payee pointer |
-| invalid | a private payee pointer | §3, Payee pointer |
+| invalid | a payee pointer whose version departs from its format's rule | type 0 |
+| invalid | a private payee pointer | type 0 |
 | not valid | an act whose route reaches no Text act | the frame, §4 |
 | not valid | a receipt whose `rail module` is not the rail Module of the entry its `paid` names, or whose entry is not the one the Module's answer states, or whose unit is not the vault entry's; a receipt to an entry that is not the payee's own, or did not count as the chain stood for that payment, or is not the one rule 3 gives | rule 5 |
 | not valid | a receipt whose `rail module` names no rail Module, or whose proof the rail Module answers invalid | rule 9 |
