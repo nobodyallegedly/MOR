@@ -372,3 +372,14 @@ His words: "I did not consider it finished, I considered it fragile. Hence my no
 For the code and the vectors: Identity's, in Identity's own session after the merge (the chain verifier's reading of `declarations`), with its other lags; Money's code, nothing. The table has its first "not an Identity act" row; the frame's Closed formats gave the word already.
 
 Result sha256 `ebb0e531ece634b8b75d3dd664e09219314a712c4eae55b936c1b1a8b105f0a8`, 1,903 lines.
+
+## 30 December, a payee pointer's broken version is invalid, as the other two numbered lines say (the ledger: "Money's encoding: the twenty findings, one at a time", the Then line of 11:05)
+
+His words: "Agreed, layers should, where possible, be “governed” in similar ways." Item 4 of the codemeister's report. Identity's routes (§3, type 3) and Envelopes' encryption key (§3, type 4) say it in one sentence each; Money now says the same of the payee pointer, its `previous` being field 2 rather than field 1. The wording is the lead's.
+
+1. **Money, §3, under the payee pointer's table.** Old: "No other field is written. Which payee pointer counts is rule 1." New: "No other field is written. Version 0, version 1 with `previous` written, or a later version without it, is invalid. Which payee pointer counts is rule 1."
+2. **Money, §7, the answers table.** Added after rule 7's invalid row: "invalid | a payee pointer whose version departs from its format's rule | §3, Payee pointer", Envelopes' row for its encryption key being the model.
+
+For the code and the vectors: the three cases leave `Payload::decode` (the format admits them) and become a rule's check answering invalid; the three vectors "version 0", "version 1 with previous" and "version 2 without previous" change their expected answer from "not a Money act" to "within the format". The proposal's part B (the payee pointer's fields 1 and 2) reads as the text now reads when the encoding enters.
+
+Result sha256 `9a8be92a806be0c6a1aec5b75265fc5aec2604451654669e5209ed5fede4afd0`, 1,904 lines.

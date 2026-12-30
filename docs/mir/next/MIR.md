@@ -1052,7 +1052,7 @@ Signed with the signing key; adds to the signer's sequence. A public act.
 | `rails` | yes | `[+ rail]`: the entries, in order of preference |
 | `text` | yes | a hash: the Text act this pointer links to (the frame, §4) |
 
-No other field is written. Which payee pointer counts is rule 1.
+No other field is written. Version 0, version 1 with `previous` written, or a later version without it, is invalid. Which payee pointer counts is rule 1.
 
 ### Invoice
 
@@ -1169,6 +1169,7 @@ The answers of the frame (the frame, §5), as this part gives them.
 | invalid | an act whose own bytes fail a check of this part, as each check says | this part's §4 |
 | invalid | a receipt whose `rail` is not the rail Module of the entry its `paid` names, or whose entry is not the one the Module's answer states | rule 5 |
 | invalid | an invoice whose signer is neither the payee nor acting for a payee agreement | rule 7 |
+| invalid | a payee pointer whose version departs from its format's rule | §3, Payee pointer |
 | not valid | an act whose route reaches no Text act | the frame, §4 |
 | not valid | a receipt to an entry that is not the payee's own, or did not count as the chain stood for that payment, or is not the one rule 3 gives | rule 5 |
 | not valid | a receipt whose `rail` names no rail Module, or whose proof the rail Module answers invalid | rule 9 |
