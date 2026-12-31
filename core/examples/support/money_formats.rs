@@ -23,7 +23,7 @@ use mor_core::act::{self, Act, Addressing, Inside};
 use mor_core::answers::Names;
 use mor_core::cbor::{self, Value};
 use mor_core::hash::{sha256, Hash};
-use mor_core::identity::{Declaration, Genesis, Payload as Id};
+use mor_core::identity::{Declaration, Genesis, IdentityAct};
 use mor_core::lock::ContentKey;
 use mor_core::mmr::Mmr;
 use mor_core::money::rules;
@@ -266,14 +266,7 @@ fn ordered(m: &Map) -> Map {
 }
 
 fn acts(w: &mut World) -> J {
-    let signer = w.genesis_with(
-        "money vectors: a payee",
-        vec![own_home()],
-        None,
-        None,
-        None,
-        2,
-    );
+    let signer = w.genesis_with("money vectors: a payee", vec![own_home()], None, None, None);
     let genesis = w.log[0].0.encode();
     let mut a = Acts {
         signer,
@@ -580,9 +573,9 @@ fn acts(w: &mut World) -> J {
 /// A genesis carrying one declaration, signed by the key it declares.
 fn genesis(name: &str, d: Declaration) -> Act {
     let name = format!("money vectors, {name}");
-    let (sign, chain) = (schnorr(&name, 0), slh(&name, 0, 2));
-    let g = Id::Genesis(Genesis {
-        signing_key: Some(signing_key(&sign)),
+    let (sign, chain) = (schnorr(&name, 0), slh(&name, 0));
+    let g = IdentityAct::Genesis(Genesis {
+        signing_key: signing_key(&sign),
         chain_key: commit(&chain),
         homes: vec![own_home()],
         rule: None,
@@ -594,7 +587,7 @@ fn genesis(name: &str, d: Declaration) -> Act {
         type_: 0,
         prev: None,
         objects: None,
-        payload: g.to_map(),
+        payload: g.to_map().unwrap(),
         position: None,
         summary: None,
         acks: None,
@@ -1107,7 +1100,6 @@ fn rules() -> J {
             None,
             None,
             None,
-            2,
         )
     });
     let geneses: Vec<J> = w

@@ -17,6 +17,8 @@ use std::path::Path;
 mod common;
 #[path = "support/verdicts.rs"]
 mod verdicts;
+#[path = "support/identity_formats.rs"]
+mod identity_formats;
 #[path = "support/agreements_new.rs"]
 mod agreements_new;
 #[path = "support/agreements_new_grammar.rs"]
@@ -418,13 +420,21 @@ fn invalid_acts() -> J {
         "text",
     ));
 
-    let mut bad_key = good.to_value();
-    if let Value::Map(m) = &mut bad_key {
-        m.push((Value::Uint(11), Value::Uint(0)));
+    // Closed formats: a key the shape does not list, one it lists as never
+    // written, and a listed one of the wrong kind.
+    for (why, field, value) in [
+        ("an unknown inside key (12)", 12, Value::Uint(0)),
+        ("inside key 7, not written and never reused", 7, Value::Array(vec![Value::Bytes(fixed("mor-core vector: an act acknowledged").to_vec())])),
+        ("an inside field of the wrong kind (11, `for`, a number)", 11, Value::Uint(0)),
+    ] {
+        let mut v = good.to_value();
+        if let Value::Map(m) = &mut v {
+            m.push((Value::Uint(field), value));
+        }
+        let (k, n) = key_of(why);
+        let (o, l) = act::seal_encoded(&cbor::encode(&v), &k, &n, &addr);
+        cases.push((why.into(), o, l, "shape"));
     }
-    let (k, n) = key_of("an unknown inside key");
-    let (o5, l5) = act::seal_encoded(&cbor::encode(&bad_key), &k, &n, &addr);
-    cases.push(("an unknown inside key (11)".into(), o5, l5, "shape"));
 
     let no_salt = {
         let mut v = good.to_value();
@@ -494,7 +504,7 @@ fn invalid_acts() -> J {
     assert!(matches!(act::Outside::from_value(&cbor::decode(&extra).unwrap()), Err(act::ActError::Shape(_))));
     v.push(json!({ "why": "an unknown outside key (7)", "outside": hx(&extra), "locked": hx(&l), "result": "shape" }));
     json!({
-        "description": "Opening an act (Envelope rules 1, 2, 3, 5): decode the outside in its shape (an unknown key is refused), check the locked hash, unlock with the outside's content key (XChaCha20-Poly1305, no associated data), check the inside commitment over the unlocked bytes, then decode the inside as deterministic CBOR in the Envelope's shape with canonical text. Each case gives the first check that fails, in that order, or ok.",
+        "description": "Opening an act (the frame, section 3): decode the outside in its shape (an unknown key is refused), check the locked hash, unlock with the outside's content key (XChaCha20-Poly1305, no associated data), check the inside commitment over the unlocked bytes, then decode the inside as deterministic CBOR in the frame's shape with canonical text: a key the shape does not list, field 7 among them, a required one missing or a value of the wrong kind is refused. Each case gives the first check that fails, in that order, or ok.",
         "vectors": v,
     })
 }
@@ -618,7 +628,10 @@ fn main() {
     write(&dir, "sealed.json", &sealed_container());
     write(&dir, "textual-forms.json", &textual_forms());
     write(&dir, "signatures.json", &signatures());
-    write(&dir, "verdicts.json", &verdict_vectors());
+    std::thread::scope(|s| {
+        s.spawn(|| write(&dir, "verdicts.json", &verdict_vectors()));
+        s.spawn(|| write(&dir, "identity.json", &identity_formats::identity_formats()));
+    });
     write(&dir, "money.json", &verdicts::money_formats::money_formats());
     agreements_new::write(&dir);
     agreements_new_grammar::write(&dir);
@@ -627,19 +640,33 @@ fn main() {
 /// The verdict vectors (`support/verdicts.rs`): complete acts, in one pool
 /// by act id, and each case naming the acts it holds.
 fn verdict_vectors() -> J {
-    let mut out = verdicts::Out { pool: Default::default(), cases: vec![] };
-    let mut layers = serde_json::Map::new();
-    for (layer, f) in [
-        ("identity", verdicts::identity as fn(&mut verdicts::Out)),
+    type Layer = (&'static str, fn(&mut verdicts::Out));
+    let written: [Layer; 5] = [
+        ("identity", verdicts::identity),
         ("text", verdicts::text),
         ("envelopes", verdicts::envelopes),
         ("money", verdicts::money),
         ("agreements", verdicts::agreements),
-    ] {
-        out.cases.clear();
-        f(&mut out);
-        layers.insert(layer.into(), J::Array(out.cases.clone()));
-    }
+    ];
+    let empty = || verdicts::Out { pool: Default::default(), cases: vec![] };
+    let mut out = empty();
+    let mut layers = serde_json::Map::new();
+    // Side by side: a signature by a chain key takes a quarter of a second.
+    std::thread::scope(|s| {
+        let running = written.map(|(layer, f)| {
+            let made = s.spawn(move || {
+                let mut out = empty();
+                f(&mut out);
+                out
+            });
+            (layer, made)
+        });
+        for (layer, made) in running {
+            let made = made.join().unwrap();
+            out.pool.extend(made.pool);
+            layers.insert(layer.into(), J::Array(made.cases));
+        }
+    });
     let mut dev = vec![];
     verdicts::development(&mut dev);
     layers.insert("development".into(), J::Array(dev));
@@ -681,13 +708,13 @@ fn verdict(scheme: &act::Scheme, key: &[u8], sig: &[u8], msg: &Hash) -> &'static
     }
 }
 
-/// Part 2: signatures (Identity, "Signature schemes"). Schnorr over
-/// secp256k1 (BIP-340) for signing keys, scheme 1; SLH-DSA-SHA2-128s and
-/// -128f (FIPS 205, pure, context `MOR`) for chain keys, schemes 2 and 3.
-/// Keys from fixed seeds (test data), the bytes signed (a 32-byte act id),
-/// the signatures, and signatures that must fail, one reason each.
+/// The two founding schemes (Identity, §3): Schnorr over secp256k1 (BIP-340),
+/// scheme 1, the signing key's; SLH-DSA-SHA2-128s (FIPS 205, pure, context
+/// `MOR`), scheme 2, the chain key's. Keys from fixed seeds (test data), the bytes
+/// signed (a 32-byte act id), the signatures, and signatures that must fail, one
+/// reason each.
 fn signatures() -> J {
-    use act::Scheme;
+    use fips205::{slh_dsa_sha2_128s, traits::{KeyGen, Signer}};
     use mor_core::sig::{self, SchnorrKey, SlhKey};
     let msg = fixed("mor-core vector: the act id signed");
     let other_msg = fixed("mor-core vector: another act id");
@@ -733,64 +760,38 @@ fn signatures() -> J {
         })
         .collect();
     // SLH-DSA.
-    let mut slh = vec![];
-    for (scheme, name) in [(2u8, "SLH-DSA-SHA2-128s"), (3u8, "SLH-DSA-SHA2-128f")] {
-        let seed = |w: &str| -> [u8; 16] { fixed_n(&format!("mor-core vector: {name} {w} (test data)")) };
-        let (sk_seed, sk_prf, pk_seed) = (seed("sk_seed"), seed("sk_prf"), seed("pk_seed"));
-        let key = SlhKey::from_seeds(scheme, &sk_seed, &sk_prf, &pk_seed);
-        let other = SlhKey::from_seeds(scheme, &seed("another sk_seed"), &sk_prf, &pk_seed);
-        let pk = key.public();
-        let sc = Scheme::Founding(scheme);
-        let det = key.sign(&msg, None);
-        let opt_rand = seed("opt_rand");
-        let hedged = key.sign(&msg, Some(&opt_rand));
-        assert_eq!(verdict(&sc, &pk, &det.sig, &msg), "valid");
-        assert_eq!(verdict(&sc, &pk, &hedged.sig, &msg), "valid");
-        let no_context = match &key {
-            SlhKey::S(k) => {
-                use fips205::traits::Signer;
-                k.try_sign_with_rng(&mut NoRandom, &msg, b"", false).unwrap().to_vec()
-            }
-            SlhKey::F(k) => {
-                use fips205::traits::Signer;
-                k.try_sign_with_rng(&mut NoRandom, &msg, b"", false).unwrap().to_vec()
-            }
-        };
-        let fails: Vec<(&str, Vec<u8>, Vec<u8>)> = vec![
-            ("one byte of R, the randomizer, changed", pk.clone(), flip(&det.sig, 0)),
-            ("one byte in the FORS part changed", pk.clone(), flip(&det.sig, 100)),
-            ("the last byte, in the hypertree part, changed", pk.clone(), flip(&det.sig, det.sig.len() - 1)),
-            ("a valid signature over another act id", pk.clone(), key.sign(&other_msg, None).sig),
-            ("signed by another key with the same public seed", pk.clone(), other.sign(&msg, None).sig),
-            ("signed with the empty context, not MOR", pk.clone(), no_context),
-            ("a signature one byte short", pk.clone(), det.sig[..det.sig.len() - 1].to_vec()),
-            ("a public key whose root is changed", flip(&pk, 31), det.sig.clone()),
-        ];
-        let fails: Vec<J> = fails
-            .into_iter()
-            .map(|(why, k2, sg)| {
-                assert_eq!(verdict(&sc, &k2, &sg, &msg), "invalid", "{name}: {why}");
-                json!({ "why": why, "key": hx(&k2), "msg": hx(&msg), "sig": hx(&sg), "verdict": "invalid" })
-            })
-            .collect();
-        slh.push(json!({
-            "scheme": scheme,
-            "name": name,
-            "sk_seed": hx(&sk_seed),
-            "sk_prf": hx(&sk_prf),
-            "pk_seed": hx(&pk_seed),
-            "public_key": hx(&pk),
-            "commitment": hx(&key.commitment()),
-            "msg": hx(&msg),
-            "deterministic": hx(&det.sig),
-            "opt_rand": hx(&opt_rand),
-            "hedged": hx(&hedged.sig),
-            "invalid": fails,
-        }));
-    }
-    let sch_commit = sig::chain_key_commitment(&sig::SCHNORR, &pk);
+    let name = "SLH-DSA-SHA2-128s";
+    let seed = |w: &str| -> [u8; 16] { fixed_n(&format!("mor-core vector: {name} {w} (test data)")) };
+    let (sk_seed, sk_prf, pk_seed) = (seed("sk_seed"), seed("sk_prf"), seed("pk_seed"));
+    let key = SlhKey::from_seeds(&sk_seed, &sk_prf, &pk_seed);
+    let another = SlhKey::from_seeds(&seed("another sk_seed"), &sk_prf, &pk_seed);
+    let slh_pk = key.public().to_vec();
+    let det = key.sign(&msg, None);
+    let opt_rand = seed("opt_rand");
+    let hedged = key.sign(&msg, Some(&opt_rand));
+    assert_eq!(verdict(&sig::SLH_128S, &slh_pk, &det.sig, &msg), "valid");
+    assert_eq!(verdict(&sig::SLH_128S, &slh_pk, &hedged.sig, &msg), "valid");
+    let (_, raw) = slh_dsa_sha2_128s::KG::keygen_with_seeds(&sk_seed, &sk_prf, &pk_seed);
+    let no_context = raw.try_sign_with_rng(&mut NoRandom, &msg, b"", false).unwrap().to_vec();
+    let fails: Vec<(&str, Vec<u8>, Vec<u8>)> = vec![
+        ("one byte of R, the randomizer, changed", slh_pk.clone(), flip(&det.sig, 0)),
+        ("one byte in the FORS part changed", slh_pk.clone(), flip(&det.sig, 100)),
+        ("the last byte, in the hypertree part, changed", slh_pk.clone(), flip(&det.sig, det.sig.len() - 1)),
+        ("a valid signature over another act id", slh_pk.clone(), key.sign(&other_msg, None).sig),
+        ("signed by another key with the same public seed", slh_pk.clone(), another.sign(&msg, None).sig),
+        ("signed with the empty context, not MOR", slh_pk.clone(), no_context),
+        ("a signature one byte short", slh_pk.clone(), det.sig[..det.sig.len() - 1].to_vec()),
+        ("a public key whose root is changed", flip(&slh_pk, 31), det.sig.clone()),
+    ];
+    let fails: Vec<J> = fails
+        .into_iter()
+        .map(|(why, key, sg)| {
+            assert_eq!(verdict(&sig::SLH_128S, &key, &sg, &msg), "invalid", "{name}: {why}");
+            json!({ "why": why, "key": hx(&key), "msg": hx(&msg), "sig": hx(&sg), "verdict": "invalid" })
+        })
+        .collect();
     json!({
-        "about": "Identity, \"Signature schemes\": every signature signs the 32-byte act id. Scheme 1: Schnorr over secp256k1, BIP-340, public key 32 bytes (x-only), signature 64 bytes; signing with the given aux (BIP-340's auxiliary randomness). Schemes 2 and 3: SLH-DSA-SHA2-128s and SLH-DSA-SHA2-128f, FIPS 205, pure signing with the context string MOR (the message signed is 0x00 || 0x03 || \"MOR\" || act id), public key 32 bytes (PK.seed || PK.root), signatures 7856 and 17088 bytes; keys from the three 16-byte seeds (slh_keygen_internal); deterministic signing takes opt_rand = PK.seed, hedged signing the opt_rand given. A key or signature of the wrong length is invalid. A chain-key commitment is tagged_hash(\"MOR/safety\", scheme byte || public key). Every secret and seed here is test data, derived from a label, and must never be used for anything else.",
+        "about": "The two founding schemes (Identity, section 3): every signature signs the 32-byte act id. Scheme 1, the signing key's: Schnorr over secp256k1, BIP-340, public key 32 bytes (x-only), signature 64 bytes; signing with the given aux (BIP-340's auxiliary randomness). Scheme 2, the chain key's: SLH-DSA-SHA2-128s, FIPS 205, pure signing with the context string MOR (the message signed is 0x00 || 0x03 || \"MOR\" || act id), public key 32 bytes (PK.seed || PK.root), signature 7856 bytes; keys from the three 16-byte seeds (slh_keygen_internal); deterministic signing takes opt_rand = PK.seed, hedged signing the opt_rand given. A key or signature of the wrong length is invalid. The chain key commitment is tagged_hash(\"MOR/safety\", scheme byte || public key), the scheme byte 2. Scheme 3 is named and not given: nothing verifies under it, and an act signed under it is invalid (identity.json has one). Every secret and seed here is test data, derived from a label, and must never be used for anything else.",
         "msg": hx(&msg),
         "schnorr": {
             "secret": hx(&secret),
@@ -798,10 +799,22 @@ fn signatures() -> J {
             "aux": hx(&aux),
             "sig": hx(&s.sig),
             "sig_zero_aux": hx(&s0.sig),
-            "commitment_if_scheme_1": hx(&sch_commit),
             "invalid": sch_fail,
         },
-        "slh_dsa": slh,
+        "slh_dsa": [{
+            "scheme": 2,
+            "name": name,
+            "sk_seed": hx(&sk_seed),
+            "sk_prf": hx(&sk_prf),
+            "pk_seed": hx(&pk_seed),
+            "public_key": hx(&slh_pk),
+            "commitment": hx(&key.commitment()),
+            "msg": hx(&msg),
+            "deterministic": hx(&det.sig),
+            "opt_rand": hx(&opt_rand),
+            "hedged": hx(&hedged.sig),
+            "invalid": fails,
+        }],
     })
 }
 

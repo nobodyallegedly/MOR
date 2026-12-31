@@ -306,7 +306,7 @@ fn full_inside() -> Inside {
         payload: vec![(Value::Uint(0), Value::Text("hi".into()))],
         position: Some(2),
         summary: Some(sha256(b"summary")),
-        acks: Some(vec![sha256(b"ack")]),
+        acks: None,
         refs: Some(vec![act::Ref::Act(sha256(b"ref"))]),
         hint: Some("a hint".into()),
         salt: [7; 16],
@@ -333,10 +333,11 @@ fn minimal_inside() -> Inside {
 }
 
 /// Without `for`, an inside encodes exactly as it did before key 11 existed:
-/// these bytes were written by the code before the change.
+/// these bytes were written by the code before the change, but for key 7, then
+/// the acknowledgements and since taken out.
 #[test]
 fn inside_without_for_encodes_as_before() {
-    const FULL: &str = "ab005820d4f02eaafd1a9e9de7d10972ca8e47fa7a985825c3c9c1e249c72683cb3e4f1901030281582084fd9bac333ad79154348296204fa7f8c537a96e08983e5f73b3f5aca8e8edf703818258209414886b1ebf025db067a4cbd13a0903fbd9733a5372bba1b58bd72c1699b7985820a426dfbaa8dd42e211238cb4d58a9ae95fb1644520949eba53f56fa399adc6ac04a1006268690502065820761b7ad8ad439b2855fcbb611331c646ef0870b0631247bba3f3025cb6df5a530781582064a37929fb113e18daa6263a1fb1f90c51d262552efa5a50596f5f653ba955f8088158203ff6c05723bb069d19953340320fa9512f0be584742703e60226ded28bb438610966612068696e740a5007070707070707070707070707070707";
+    const FULL: &str = "aa005820d4f02eaafd1a9e9de7d10972ca8e47fa7a985825c3c9c1e249c72683cb3e4f1901030281582084fd9bac333ad79154348296204fa7f8c537a96e08983e5f73b3f5aca8e8edf703818258209414886b1ebf025db067a4cbd13a0903fbd9733a5372bba1b58bd72c1699b7985820a426dfbaa8dd42e211238cb4d58a9ae95fb1644520949eba53f56fa399adc6ac04a1006268690502065820761b7ad8ad439b2855fcbb611331c646ef0870b0631247bba3f3025cb6df5a53088158203ff6c05723bb069d19953340320fa9512f0be584742703e60226ded28bb438610966612068696e740a5007070707070707070707070707070707";
     const MIN: &str = "a4005820d4f02eaafd1a9e9de7d10972ca8e47fa7a985825c3c9c1e249c72683cb3e4f19010004a00a5001010101010101010101010101010101";
     for (i, bytes) in [(full_inside(), FULL), (minimal_inside(), MIN)] {
         assert_eq!(hex::encode(i.encode()), bytes);
@@ -409,6 +410,23 @@ fn inside_key_12_is_refused() {
             Err(ActError::Shape("inside: unknown or non-integer key"))
         );
     }
+}
+
+/// Key 7 is "not written, and never reused": an inside that carries it is outside
+/// the shape, whatever its value. The older Agreements module reads it, as the
+/// acknowledgements of the draft it is of.
+#[test]
+fn inside_key_7_is_refused() {
+    let refused = Err(ActError::Shape("inside 7: not written, and never reused"));
+    let acks = vec![sha256(b"an act")];
+    let list = Value::Array(vec![Value::Bytes(acks[0].to_vec())]);
+    for v in [list.clone(), Value::Array(vec![]), Value::Uint(0), Value::Null] {
+        assert_eq!(Inside::decode(&with_extra(7, v)), refused);
+    }
+    let older = Inside::decode_older(&with_extra(7, list)).unwrap();
+    assert_eq!(older.acks, Some(acks));
+    assert_eq!(sealed(&older).open(None), refused);
+    assert_eq!(sealed(&older).open_older(None), Ok(older));
 }
 
 /// Key 11 written twice is refused, as any key written twice is.

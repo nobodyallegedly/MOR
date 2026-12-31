@@ -212,7 +212,8 @@ def head(major, n):
 
 def encode(v):
     """Deterministic encoding for the kinds used in acts: uint, bytes, text,
-    lists, and dicts (encoded with keys sorted by their encodings)."""
+    floats as they were read, lists, and dicts (encoded with keys sorted by
+    their encodings)."""
     if isinstance(v, bool) or v is None:
         return {False: b"\xf4", True: b"\xf5", None: b"\xf6"}[v]
     if isinstance(v, int):
@@ -222,6 +223,8 @@ def encode(v):
     if isinstance(v, str):
         e = v.encode("utf-8")
         return head(3, len(e)) + e
+    if isinstance(v, Float):
+        return {2: b"\xf9", 4: b"\xfa", 8: b"\xfb"}[v.width] + v.bits.to_bytes(v.width, "big")
     if isinstance(v, list):
         return head(4, len(v)) + b"".join(encode(x) for x in v)
     if isinstance(v, dict):
@@ -341,11 +344,16 @@ def check_outside_shape(o):
     assert o.get(5) is None or (isinstance(o.get(5), bytes) and len(o.get(5)) == 32)
 
 
-def inside_shape_ok(i):
+def inside_shape_ok(i, older=False):
+    """Field 7 is "not written, and never reused": an inside that carries it is
+    outside the shape. `older` reads it, as the acknowledgements of the draft
+    the verdict vectors' acts are of."""
     if not isinstance(i, out_map):
         return False
     ks = i.keys()
     if not all(isinstance(k, int) and not isinstance(k, bool) and 0 <= k <= 11 for k in ks):
+        return False
+    if 7 in ks and not older:
         return False
     if 11 in ks and not is_hash(i.get(11)):  # `for`, the agreement an act is made for
         return False
@@ -355,7 +363,7 @@ def inside_shape_ok(i):
     return isinstance(salt, bytes) and len(salt) == 16
 
 
-def open_act(outside, locked, key=None):
+def open_act(outside, locked, key=None, older=False):
     """The first check that fails, in the order the vectors state, or 'ok'.
     A public act carries its key; a private one opens with the `key` given."""
     if sha256(locked) != outside.get(3):
@@ -373,7 +381,7 @@ def open_act(outside, locked, key=None):
         inside = decode(plain)
     except Reject:
         return "cbor"
-    if not inside_shape_ok(inside):
+    if not inside_shape_ok(inside, older):
         return "shape"
     if not all_text_canonical(inside):
         return "text"
@@ -443,16 +451,16 @@ def textual_read(s, want):
 
 # ------------------------------------------------------------ verdicts this implementation can judge
 
-def open_whole(b, key=None):
+def open_whole(b, key=None, older=False):
     """An act's bytes, [outside, locked, [scheme, key, sig]]: the decoded
     outside, inside (or None where it does not open) and signature. `key`
-    opens a private act."""
+    opens a private act; `older` is `inside_shape_ok`'s."""
     a = decode(b)
     assert isinstance(a, list) and len(a) == 3
     outside, locked, sig = a
     check_outside_shape(outside)
     inside = None
-    if open_act(outside, locked, key) == "ok":
+    if open_act(outside, locked, key, older) == "ok":
         inside = decode(unlock(locked, outside.get(5) or key, outside.get(4)))
     return outside, inside, sig
 
@@ -491,7 +499,7 @@ def py_verdict(case, pool, mirs):
     a sequence's prev, position and summary, invalid beating unknown."""
     acts = {}
     for i in case["acts"]:
-        o, ins, sg = open_whole(bytes.fromhex(pool[i]))
+        o, ins, sg = open_whole(bytes.fromhex(pool[i]), older=True)
         assert act_id(o).hex() == i
         acts[i] = (o, ins, sg)
     o, ins, sg = acts[case["ask"]["act"]]
@@ -818,7 +826,6 @@ def main():
     for k in ("sig", "sig_zero_aux"):
         assert sigs.verify(1, H(s["public_key"]), H(s[k]), m), k
         n += 1
-    assert tagged_hash("MOR/safety", bytes([1]) + H(s["public_key"])) == H(s["commitment_if_scheme_1"])
     for v in s["invalid"]:
         assert not sigs.verify(1, H(v["key"]), H(v["sig"]), H(v["msg"])), v["why"]
         n += 1
@@ -879,6 +886,12 @@ def main():
     # The grammar verifier's answers (agreements-new/grammar.json), judged again from draft 24.
     import agreements_new_grammar_check
     k = agreements_new_grammar_check.main()
+    n += k
+    judged += k
+
+    # Identity's formats and own-bytes rules (identity.json), judged again from docs/mir/next/MIR.md.
+    import identity_check
+    k = identity_check.main()
     n += k
     judged += k
 

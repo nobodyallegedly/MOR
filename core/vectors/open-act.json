@@ -1,5 +1,5 @@
 {
-  "description": "Opening an act (Envelope rules 1, 2, 3, 5): decode the outside in its shape (an unknown key is refused), check the locked hash, unlock with the outside's content key (XChaCha20-Poly1305, no associated data), check the inside commitment over the unlocked bytes, then decode the inside as deterministic CBOR in the Envelope's shape with canonical text. Each case gives the first check that fails, in that order, or ok.",
+  "description": "Opening an act (the frame, section 3): decode the outside in its shape (an unknown key is refused), check the locked hash, unlock with the outside's content key (XChaCha20-Poly1305, no associated data), check the inside commitment over the unlocked bytes, then decode the inside as deterministic CBOR in the frame's shape with canonical text: a key the shape does not list, field 7 among them, a required one missing or a value of the wrong kind is refused. Each case gives the first check that fails, in that order, or ok.",
   "vectors": [
     {
       "locked": "c7a39727b23d5a78f199f4ba99a0c76c3f1e4d18d8f367bafed39905366414ab97544139f97dec78c96d07d6a5def244c28bab7b783af102710e7d95545c4a6f762029eb07069b1afc1cebc0a6c52e1632da53d2d9a9c0f97a6474f40921fabdc6bcec8e259f4f60c235a45bc757e5087286853e79ee5ece6b27c4de8306b11442ba",
@@ -32,10 +32,22 @@
       "why": "a text field that is not canonical (trailing space)"
     },
     {
-      "locked": "8d6b81fafce9d86ba330b69d88bf416223cdbfc8e37e528a3fd1c3d58645dfaf14bfedfc0c7d23e5818281335b0b2d60df3741829b5916afd325cb411c9b5aa666bba3ee457c0e3bcf80319a1d501c842d34252c3cf6533fac9c6f860567bf0e9444e1b6b15663df74ac33636d94607213ff6e03a8006f3ba720c8711f15015ae5d3b8d6",
-      "outside": "a4025820a81a024b7fd6610c21cdc5c6d366cb7d745a264ec6077f54c834fc8ee11a733e035820900f08b1e31e09c92d0b6f28e3c924decae2d7ff4ba92777a79f3e17d8bc1f1404581807e9240b72ce3000e9f18a4b5b4f3ddef67cf1682e9f193f05582012bd1a975f240179827f6dd6b5460a73c72ea5e21afe060714c8fe4e321dd90d",
+      "locked": "5c70d81473c247821076d0529a018b3c3b26888258fa214e8c8f8c9f9cffac8bb8f97b255207b235517b620ebd34e2a64ff49abcd6468593b4f01ab375c8ad4435420af3aa85bc1e3b1f23b69f10cdd09ed296377a4a135a974e2df495c0aff5afe1324855067944bf34b860ac243dbb480a8bdf340e55275eaa41446495198c8642ff97",
+      "outside": "a40258207972b45573aa4d7197893509678be9d7dffd6226b553e4765a40cfc3e2e788d4035820c636cb3bb3e185e7dba318fe85d6edb887ebafeaea270239466ca506414c88d5045818e5d06944b5bb7742c9dfe89723e4af22c2e6aa58667f66b4055820619f72b342df781a8c8b4f3e799569232dbb262ffc51623de4d05104fa663d74",
       "result": "shape",
-      "why": "an unknown inside key (11)"
+      "why": "an unknown inside key (12)"
+    },
+    {
+      "locked": "49979ffe028e5b18312d9cc190949b13d55197166b07b30096d77d14f6ea0cdf445c271bb0a4ca8bb5194b9dbfda5656e2ef3a351ec7b5d6e24f49f6227b317bf08bcaaa3294746c6ce655bc004e272a263bbbea18a024edcee0fc69a7d4bdad6b904e473013e205e7f60aa588ce0cad621219fa64a66bd5efc445c1bc313b0f9c9f702e7e53f87aaa51bf8dfcb9317f6b809aca15e823344e956ea1c332b7ec3e492801f8e0",
+      "outside": "a4025820a49a7cf8b8d45dbaf0a092348361eeb5a8c0749e6a092ea6158077fb8643fa43035820e6df2ce6e85bd10b5b1f1a6becd611487961a2a4b2648797b2fca9806782f93f045818c2001927fd966c9345dbc5a7606bd0bfd8535415940667e00558201380d7e2b479b65e67dfb162dd750cd15eaf0671a8a9794b0c35bd877a51b18c",
+      "result": "shape",
+      "why": "inside key 7, not written and never reused"
+    },
+    {
+      "locked": "5d3b553b841d7ed0e91e4b684bde921c77402a92927296c36ed62bfd9a23ed78307164636f7551739b5cdbab7582e3d6ecdf9b0a8e91256f31657c6423df229aaab14332292dc061de5859becacf40fbc38f38bbb4b27e3760c83790beb2751512c5a21afc349bf48126743a05cd0c1ec7e93ca67cfe9b5fbfd45f45f0aa0156c86a4a6d",
+      "outside": "a4025820a81a024b7fd6610c21cdc5c6d366cb7d745a264ec6077f54c834fc8ee11a733e03582089759966c695bbc04624ddefd00cdfc7d9c438e82b4b5906ed279c4a9f1f1a98045818be37a37e461f0d4673419e0dcddc17f35857dcd400184eaa05582075a99c9be111727c4aa741d5316a6e4809fb15d4f997406fe52362e52ed0e34b",
+      "result": "shape",
+      "why": "an inside field of the wrong kind (11, `for`, a number)"
     },
     {
       "locked": "99e202a3cc77e754a28a8c801bd949c089483dbb0406486c4570e11ecd0a9187798804241a439733371a7b8bd34f34ad453dd54eedc561a77dbf389d975a268fa1db3cb056d6930d1b6b228e07eb15d19f84ed2a8eca531b81ff2cd7ef8b7ae0cb4556825ee00fbd8cb65828e0001d46",

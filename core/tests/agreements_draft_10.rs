@@ -123,7 +123,7 @@ fn negotiation_message_shapes() {
     // Non-canonical text never even opens (Envelopes, Text MIR).
     assert!(a.open(None).is_err());
     let two = w.everyday_act(&mut p, mirs().agreements, types::NEGOTIATION, message("hi"), None, Some(vec![h("x"), h("y")]));
-    assert!(NegotiationMessage::decode(&two.open(None).unwrap()).is_err(), "acks name one message");
+    assert!(NegotiationMessage::decode(&two.open_older(None).unwrap()).is_err(), "acks name one message");
     // The thread's first message must name no chain.
     let later = say(&mut w, &mut p, "later", Some((h("t"), h("t"))), None);
     assert!(common::stand_in_payments(AgreementsView::new(&w.v, mirs()).with_control(mor_control::held())).negotiation(&later).is_err());
@@ -174,7 +174,7 @@ fn step_2_4e_a_split_services_receipt_evidences_a_rail_module_the_owners_publish
         &mirs().money,
         &[VaultEntry { unit: h("sat"), rail_module: onchain, source: b"xpub".to_vec(), limit: 1000 }],
     );
-    let mut owners = w.genesis_with("owners", vec![own_home()], None, None, Some(vec![vault]), 3);
+    let mut owners = w.genesis_with("owners", vec![own_home()], None, None, Some(vec![vault]));
     let mut service = w.genesis("split service", vec![own_home()], None, None);
     let mut fan = w.genesis("fan", vec![own_home()], None, None);
     let ptr = pointer(&mut w, &mut owners, &[ln]);

@@ -10,7 +10,7 @@
 use super::{err, from_js, hx, to_js, unhex, Verifier, R};
 use mor_core::cbor::{self, Value};
 use mor_core::hash::Hash;
-use mor_core::identity::Payload as Id;
+use mor_core::identity::older::{self, Payload as Id};
 use mor_core::agreements::old_money::{self as money, Amount, Claim, Obligation, PayeePointer, Payload, Rail, Receipt, Referral, VaultEntry};
 use serde::{Deserialize, Serialize};
 use serde_bytes::ByteBuf;
@@ -264,9 +264,11 @@ struct VaultOut {
 pub fn vault_of(money_spec: &str, act: &[u8]) -> R<JsValue> {
     let a = mor_core::act::Act::decode(act).map_err(err)?;
     let Ok(inside) = a.open(None) else { return Ok(JsValue::UNDEFINED) };
-    let decls = match Id::decode(inside.type_, &inside.payload) {
-        Ok(Id::Genesis(g)) => g.declarations,
-        Ok(Id::Rotation(r)) => r.declarations,
+    // The act names its own specification: whether that is Identity's the
+    // caller's verifier says, not this.
+    let decls = match older::read(&inside.spec, &a, &inside, true) {
+        Some(Ok(Id::Genesis(g))) => g.declarations,
+        Some(Ok(Id::Rotation(r))) => r.declarations,
         _ => None,
     };
     match money::vault_in(&unhex(money_spec)?, &decls.unwrap_or_default()).map_err(err)? {

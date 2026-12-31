@@ -34,10 +34,8 @@
 use crate::act::{Act, ActError, Inside};
 use crate::answers::{Answer, Lacking, Names, Word};
 use crate::hash::Hash;
-use crate::identity::{
-    self, check_everyday_shape, check_genesis, check_chain_signature_shape, check_homeless_path_objects, check_rotation_shape, check_witness_shape, names, types, ChainState,
-    Effective, Endorsement, IdError, Operator, Payload, Rotation,
-};
+use crate::identity::older::{self, ChainState, Payload, Rotation};
+use crate::identity::{self, names, types, Effective, Endorsement, Operator};
 use crate::lock::ContentKey;
 use crate::merkle;
 use crate::mmr;
@@ -63,11 +61,15 @@ pub struct Held {
     pub id: Hash,
     pub act: Act,
     pub inside: Inside,
-    /// The signature over the act id, checked once when the act is added.
+    /// The signature over the act id, checked once when the act is added:
+    /// valid or invalid, never unknown.
     pub verdict: Verdict,
-    /// For an act of the Identity MIR: its payload, if it decoded and passed
-    /// the checks that need no other act; the reason otherwise.
-    pub identity: Option<Result<Payload, IdError>>,
+    /// Why the signature makes the act invalid, where it does.
+    fault: Option<sig::Fault>,
+    /// What Identity's rules say of the act from its own bytes
+    /// ([`identity::rules`]): of an act of Identity, its payload, or the
+    /// answers against it; of any other, the answers against it, if any.
+    pub identity: Option<Result<Payload, Vec<Answer>>>,
     /// For an act of the Envelopes or Text MIR, where this verifier knows
     /// their hashes (`knowing_envelopes_and_text`): whether it is of a type
     /// the MIR defines and its payload in that type's format (Envelopes
@@ -140,9 +142,6 @@ pub struct Link {
 pub enum Stop {
     /// The genesis is not held.
     NoGenesis,
-    /// The genesis unknown: signed under a scheme this client does not
-    /// implement (Identity, "What stops a chain").
-    GenesisUnknown,
     /// The genesis invalid.
     GenesisInvalid,
     /// No rotation at the next position is held.
@@ -194,13 +193,9 @@ impl Resolution {
     }
 
     /// What is lacking where the chain cannot be read from its first act: the
-    /// genesis, whose act id is the identity, or the scheme it is signed under.
+    /// genesis, whose act id is the identity.
     fn lacks_genesis(&self) -> Option<Lacking> {
-        match self.stop {
-            Stop::NoGenesis if self.links.is_empty() => Some(Lacking::Act(self.identity)),
-            Stop::GenesisUnknown if self.links.is_empty() => Some(record::older_scheme(self.identity)),
-            _ => None,
-        }
+        (self.stop == Stop::NoGenesis).then_some(Lacking::Act(self.identity))
     }
 }
 
@@ -277,7 +272,7 @@ pub enum SuccessionSeen {
     Unknown { rotation: Hash, successor: Hash },
     /// A succession to another protocol, confirmed as that protocol's link
     /// cMIP says; this library cannot tell.
-    Elsewhere { rotation: Hash, successor: identity::Successor },
+    Elsewhere { rotation: Hash, successor: older::Successor },
 }
 
 /// Who uploaded a bake, as a verifier reading Money and Envelopes can
@@ -311,7 +306,8 @@ pub enum Status {
     /// not invalid (the frame, §5). Said here of an act of Money alone;
     /// [`Verifier::money`] gives the ground.
     NotValid,
-    /// Signed under a scheme, or of a type, this client does not implement.
+    /// This verifier cannot tell: it lacks an act, or something else, that the
+    /// standing rests on.
     Unknown,
     /// An identity-chain act that passes the rotation checks but does not
     /// count at its position, where another counts (Identity, "Which
@@ -329,12 +325,6 @@ pub enum Status {
 
 // ---------------------------------------------------------------- the verifier
 
-/// Whether an Identity type is a link's claim, confirmation or termination
-/// (types 6 to 8), the one kind of Identity act that may be private (F134).
-fn is_link_type(t: u64) -> bool {
-    matches!(t, types::LINK_CLAIM | types::LINK_CONFIRMATION | types::LINK_TERMINATION)
-}
-
 /// The position of the first counting rotation of an operator that declares
 /// closure, if any.
 fn closure_at(v: &Verifier, res: &Resolution) -> Option<usize> {
@@ -350,15 +340,12 @@ pub struct Verifier {
     identity_spec: Hash,
     /// The spec hashes of the Money and Agreements MIRs, whose act types may
     /// carry acknowledgements beside Identity's (Envelopes rule 4a, F110).
-    /// Unset: this verifier cannot tell, and an act of another specification
-    /// carrying `acks` is unknown to it, never valid. Both are the older
-    /// drafts' (`crate::agreements`); the text's Money is `money`.
+    /// Both are the older drafts' (`crate::agreements`); the text's Money is
+    /// `money`. Unset: this verifier holds no act that carries `acks`.
     ack_specs: Option<(Hash, Hash)>,
     /// The spec hashes of the Envelopes and Text MIRs, which every client
-    /// implements (MICS, "Client conformance"): an act of either carrying
-    /// `acks` is invalid, whether or not this verifier knows the Money and
-    /// Agreements hashes (Envelopes rules 18 and 19, F110; step 15 review,
-    /// E5). Unset: such an act is judged as any other specification's.
+    /// implements (MICS, "Client conformance"). Unset: an act of either is
+    /// judged as any other specification's.
     never_ack_specs: Option<(Hash, Hash)>,
     /// The names of the parts this verifier was told, each at once with what
     /// told it: Money's and Text's are the ones Money's rules read by
@@ -546,7 +533,9 @@ impl Verifier {
     /// A verifier that also knows the Money and Agreements MIRs' spec hashes, so
     /// it can tell which acts may carry acknowledgements (F110). Both are the
     /// older drafts', whose acts it reads for the older Agreements module;
-    /// the text's Money is told apart ([`Verifier::knowing_money`]).
+    /// the text's Money is told apart ([`Verifier::knowing_money`]). It alone
+    /// holds an act that carries `acks`, and reads what only the older draft's
+    /// Identity had ([`older`]).
     pub fn with_mirs(identity_spec: Hash, money: Hash, agreements: Hash) -> Self {
         let mut v = Verifier::new(identity_spec);
         v.ack_specs = Some((money, agreements));
@@ -554,10 +543,7 @@ impl Verifier {
     }
 
     /// Tell the verifier the Envelopes and Text MIRs' spec hashes, which
-    /// every client holds, so that a text act or an Envelopes act carrying
-    /// `acks` is invalid for it even without the Money and Agreements
-    /// hashes (Envelopes rule 18: "a text act, any other act of this MIR
-    /// ... MUST NOT carry `acks`; an act that does is invalid"; F110).
+    /// every client holds, so that it checks their acts' formats.
     pub fn knowing_envelopes_and_text(mut self, envelopes: Hash, text: Hash) -> Self {
         self.never_ack_specs = Some((envelopes, text));
         self.names.envelopes = Some(envelopes);
@@ -576,23 +562,12 @@ impl Verifier {
     }
 
     /// Whether an act may carry the acknowledgements it carries (Envelopes
-    /// rules 4a and 7b, F110): `Some(true)` if it carries none or is of an
-    /// Identity, Money or Agreements type; `Some(false)` if it carries some and is
-    /// of any other specification; `None` if this verifier does not know the
-    /// Money and Agreements hashes and cannot tell.
-    pub fn acks_allowed(&self, inside: &Inside) -> Option<bool> {
-        if inside.acks.as_ref().is_none_or(|a| a.is_empty()) || inside.spec == self.identity_spec {
-            return Some(true);
-        }
-        // Envelopes and Text acts never carry acknowledgements, and every
-        // client knows those two hashes: invalid, not unknown (rule 18).
-        if let Some((envelopes, text)) = self.never_ack_specs {
-            if inside.spec == envelopes || inside.spec == text {
-                return Some(false);
-            }
-        }
-        let (money, agreements) = self.ack_specs?;
-        Some(inside.spec == money || inside.spec == agreements)
+    /// rules 4a and 7b, F110): it carries none, or is of an Identity, Money or
+    /// Agreements type.
+    pub fn acks_allowed(&self, inside: &Inside) -> bool {
+        inside.acks.is_none()
+            || inside.spec == self.identity_spec
+            || self.ack_specs.is_some_and(|(money, agreements)| inside.spec == money || inside.spec == agreements)
     }
 
     fn changed(&mut self) {
@@ -608,36 +583,12 @@ impl Verifier {
 
     /// Hold an act, opening a private one with its content key.
     pub fn add_with_key(&mut self, act: Act, key: Option<&ContentKey>) -> Result<Hash, ActError> {
-        let inside = act.open(key)?;
+        let for_older_agreements = self.ack_specs.is_some();
+        let inside = if for_older_agreements { act.open_older(key)? } else { act.open(key)? };
         let id = act.id();
-        let verdict = sig::verify(&act.signature, &id);
-        let identity = (inside.spec == self.identity_spec).then(|| {
-            // F134, F152: every Identity act is public except a link's
-            // claim, confirmation and termination. Only a key holder can
-            // tell a private act's type, so it is here, having opened it,
-            // that a verifier refuses any other.
-            if !act.outside.is_public() && !is_link_type(inside.type_) {
-                return Err(IdError::Check(
-                    "a private Identity act must be a link's claim, confirmation or termination (types 6 to 8; F134, F152)",
-                ));
-            }
-            let p = Payload::decode(inside.type_, &inside.payload)?;
-            match &p {
-                Payload::Genesis(g) => check_genesis(&act, &inside, g)?,
-                Payload::Rotation(r) => check_rotation_shape(&act, &inside, r)?,
-                Payload::ChainSignature(c) => check_chain_signature_shape(&act, &inside, c)?,
-                Payload::Witness => {
-                    check_everyday_shape(&act, &inside)?;
-                    check_witness_shape(&inside)?
-                }
-                Payload::Objection(_) | Payload::Absence(_) | Payload::Endorsement(_) => {
-                    check_everyday_shape(&act, &inside)?;
-                    check_homeless_path_objects(&inside)?
-                }
-                _ => check_everyday_shape(&act, &inside)?,
-            }
-            Ok(p)
-        });
+        let fault = sig::check_act(&act.signature, &id).err();
+        let verdict = if fault.is_none() { Verdict::Valid } else { Verdict::Invalid };
+        let identity = older::read(&self.identity_spec, &act, &inside, for_older_agreements);
         // F295, F296: an Envelopes or Text act outside its type's format,
         // or of a type its MIR does not define (Envelopes type 2 retired,
         // F294), is invalid, for a verifier that knows those hashes, as
@@ -682,6 +633,7 @@ impl Verifier {
             act,
             inside,
             verdict,
+            fault,
             identity,
             format,
         };
@@ -871,7 +823,7 @@ impl Verifier {
             .into_iter()
             .flatten()
             .filter_map(|a| self.acts.get(a))
-            .filter(|h| self.acks_allowed(&h.inside) == Some(true))
+            .filter(|h| self.acks_allowed(&h.inside))
     }
 
     /// The act ids of `signer`'s line ending in the tip `t`, in order, if the
@@ -1332,7 +1284,6 @@ impl Verifier {
             return res;
         };
         match (&g.verdict, &g.identity) {
-            (Verdict::Unknown, _) => res.stop = Stop::GenesisUnknown,
             (Verdict::Valid, Some(Ok(Payload::Genesis(gen)))) => {
                 res.links.push(Link {
                     act: *id,
@@ -2512,12 +2463,13 @@ impl Verifier {
         // Invalid beats unknown (Envelopes draft 10, rule 30; Fable's T3):
         // every rule this verifier can apply to the act alone is applied
         // before anything it cannot read makes the act unknown.
-        if x.verdict == Verdict::Invalid || self.acks_allowed(&x.inside) == Some(false) {
+        if x.verdict == Verdict::Invalid || !self.acks_allowed(&x.inside) {
             return Status::Invalid;
         }
         // F295: outside its type's format, or of a type its MIR does not
         // define (Identity, Envelopes, Text, and the older drafts' Money and
-        // Agreements, where known).
+        // Agreements, where known); or refused by Identity's rules from its own
+        // bytes.
         if matches!(x.format, Some(Err(_))) || matches!(x.identity, Some(Err(_))) {
             return Status::Invalid;
         }
@@ -2551,7 +2503,7 @@ impl Verifier {
             Some(true) => false,
             None => true,
         };
-        if x.verdict == Verdict::Unknown || self.acks_allowed(&x.inside).is_none() || text_pointer || tag_unheld {
+        if text_pointer || tag_unheld {
             return Status::Unknown;
         }
         self.place(cx, x).status
@@ -2599,8 +2551,8 @@ impl Verifier {
         };
         let res = self.resolve_cx(cx, signer);
         if let Some(lacking) = res.lacks_genesis() {
-            // F298: the signer's genesis is not held, or is signed under a
-            // scheme this client lacks: a chain it cannot resolve.
+            // F298: the signer's genesis is not held: a chain it cannot
+            // resolve.
             return Found::new(Status::Unknown, "rule 11", "the genesis its signer's chain begins with cannot be read").lacking(lacking);
         }
         let wrong_key = || Found::new(Status::Invalid, "rule 7", "its signature is not by the signing key its binding set");

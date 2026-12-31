@@ -1,8 +1,8 @@
 """Signature verification for the vector check, written from the standards.
 
-BIP-340 (Schnorr over secp256k1), from the BIP's text; SLH-DSA-SHA2-128s and
--128f (FIPS 205, pure, with a context string), from the standard's
-algorithms 4 to 20 and section 11.2. Verification only: nothing here signs.
+BIP-340 (Schnorr over secp256k1), from the BIP's text; SLH-DSA-SHA2-128s
+(FIPS 205, pure, with a context string), from the standard's algorithms 4 to
+20 and section 11.2. Verification only: nothing here signs.
 Shares no code with the Rust library.
 """
 
@@ -29,9 +29,9 @@ def _add(p1, p2):
     if p1[0] == p2[0] and p1[1] != p2[1]:
         return None
     if p1 == p2:
-        lam = 3 * p1[0] * p1[0] * pow(2 * p1[1], P - 2, P) % P
+        lam = 3 * p1[0] * p1[0] * pow(2 * p1[1], -1, P) % P
     else:
-        lam = (p2[1] - p1[1]) * pow(p2[0] - p1[0], P - 2, P) % P
+        lam = (p2[1] - p1[1]) * pow(p2[0] - p1[0], -1, P) % P
     x3 = (lam * lam - p1[0] - p2[0]) % P
     return (x3, (lam * (p1[0] - x3) - p1[1]) % P)
 
@@ -74,7 +74,6 @@ def schnorr_verify(pk, msg, sig):
 PARAMS = {
     # name: (n, h, d, h', a, k, lg_w, m)
     2: ("SLH-DSA-SHA2-128s", 16, 63, 7, 9, 12, 14, 4, 30),
-    3: ("SLH-DSA-SHA2-128f", 16, 66, 22, 3, 6, 33, 4, 34),
 }
 WOTS_HASH, WOTS_PK, TREE, FORS_TREE, FORS_ROOTS = 0, 1, 2, 3, 4
 
@@ -278,12 +277,13 @@ class Slh:
 
 
 def verify(scheme, key, sig, msg):
-    """A MOR signature over an act id: scheme 1 Schnorr; 2 and 3 SLH-DSA with context MOR."""
+    """A MOR signature over an act id: scheme 1 Schnorr; 2 SLH-DSA with context MOR.
+    None for any other scheme, 3 among them, "named and not given"."""
     if scheme == 1:
         return schnorr_verify(key, msg, sig)
-    if scheme in (2, 3):
+    if scheme == 2:
         return Slh(scheme).verify(msg, sig, key, b"MOR")
-    return None  # a scheme this implementation does not implement: unknown
+    return None
 
 
 def schnorr_public(secret):

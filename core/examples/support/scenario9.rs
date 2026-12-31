@@ -241,7 +241,7 @@ pub(super) fn band(w: &mut World, name: &str, f: &dyn Fn(&mut Terms, &[Hash])) -
     for p in m.iter_mut() {
         sign(w, p, &founding);
     }
-    let chain = w.genesis_with(name, vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]), 3);
+    let chain = w.genesis_with(name, vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]));
     let id = chain.id;
     let c = m[2].acting_for(id, vec![id]);
     (Col { m, id, chain, c, founding }, authority)
@@ -351,10 +351,10 @@ fn walk_2(out: &mut Out) {
 }
 
 /// A genesis with no signing key, signed by a chain key revealed in its
-/// signature (Identity rule 1), carrying `declarations`. Not held.
+/// signature (the older Identity's rule 1), carrying `declarations`. Not held.
 fn keyless_genesis(name: &str, declarations: Option<Vec<mor_core::identity::Declaration>>) -> mor_core::act::Act {
-    use mor_core::identity::{Genesis, Payload};
-    let g = Payload::Genesis(Genesis { signing_key: None, chain_key: commit(&slh(name, 0, 3)), homes: vec![own_home()], rule: None, declarations, audit: None });
+    use mor_core::identity::older::{Genesis, Payload};
+    let g = Payload::Genesis(Genesis { signing_key: None, chain_key: commit(&slh(name, 0)), homes: vec![own_home()], rule: None, declarations, audit: None });
     let inside = mor_core::act::Inside {
         spec: identity_spec(),
         type_: 0,
@@ -370,7 +370,7 @@ fn keyless_genesis(name: &str, declarations: Option<Vec<mor_core::identity::Decl
         for_: None,
     };
     let (key, nonce) = content_key_for(&inside, None, None);
-    let first = slh(&format!("{name}/genesis"), 0, 3);
+    let first = slh(&format!("{name}/genesis"), 0);
     mor_core::act::make(&inside, &key, &nonce, &mor_core::act::Addressing { signer: None, binding: None, public: true, to: None }, |id| first.sign(id, None))
 }
 
@@ -602,7 +602,7 @@ fn successor(w: &mut World, col: &mut Col, name: &str, side: &[usize]) -> Hash {
     for i in side {
         sign(w, &mut col.m[*i], &x);
     }
-    w.genesis_with(name, vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &x)]), 3).id
+    w.genesis_with(name, vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &x)])).id
 }
 
 /// 9.4, closing and fork.
@@ -718,7 +718,7 @@ fn walk_5(out: &mut Out) {
     for p in m.iter_mut() {
         sign(&mut w, p, &founding);
     }
-    let band = w.genesis_with("a band that escapes", vec![home_of(&home)], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]), 3);
+    let band = w.genesis_with("a band that escapes", vec![home_of(&home)], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]));
     out.case(&mut w, "9.5 the band's genesis, declaring its founding and no signing key, signed by a chain key revealed in its signature: valid", "Identity rule 1",
         "A collective's genesis is signed by a chain key revealed in its signature, its commitment naming the next.", Facts::default(), ask_status(&band.id), json!("valid"), None);
     // A rotation of its chain key, rebuilt from the members' shares; its

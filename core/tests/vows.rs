@@ -33,6 +33,14 @@ fn mirs() -> Mirs {
     }
 }
 
+/// The seller. Its name sets every act id here, and these tests rest on their
+/// order: this module reads a vow's payments in the order of their act ids, so an
+/// unanswered receipt is read, and can leave the vow unknown, only where it sorts
+/// before the answered claim of its payment; and it names a sale by the lowest
+/// claim. Under this name the ids fall as the tests need them, and under many they
+/// do not (`docs/mir/next/report-identity-formats.md`, part 5).
+const CLUB: &str = "the club and its hall";
+
 fn spec(s: &str) -> Hash {
     sha256(s.as_bytes())
 }
@@ -187,7 +195,7 @@ const PROOF: &[u8] = b"the fan pays for a seat";
 impl Concert {
     fn new() -> Concert {
         let mut w = World::new();
-        let mut club = w.genesis("the club", vec![own_home()], None, None);
+        let mut club = w.genesis(CLUB, vec![own_home()], None, None);
         let mut fan = w.genesis("a fan", vec![own_home()], None, None);
         let name = vow(&mut w, &mut club, "A concert in the hall, 12 December");
         let offer = lone_offer(&mut w, &mut club, name, "One seat.");
@@ -303,7 +311,7 @@ fn a_free_offer_is_signed_onto_by_a_signature_act() {
 #[test]
 fn a_payment_nobody_signed_onto_carries_no_state() {
     let mut w = World::new();
-    let mut club = w.genesis("the club", vec![own_home()], None, None);
+    let mut club = w.genesis(CLUB, vec![own_home()], None, None);
     let fan = w.genesis("a fan", vec![own_home()], None, None);
     let name = vow(&mut w, &mut club, "A concert");
     let offer = lone_offer(&mut w, &mut club, name, "One seat.");
@@ -324,7 +332,7 @@ fn a_payment_nobody_signed_onto_carries_no_state() {
 #[test]
 fn an_offer_naming_a_vow_carries_its_words_and_names_a_vow() {
     let mut w = World::new();
-    let mut club = w.genesis("the club", vec![own_home()], None, None);
+    let mut club = w.genesis(CLUB, vec![own_home()], None, None);
     let name = vow(&mut w, &mut club, "A concert");
     let x = common::lone_publication(&mut w, &mut club, &mirs(), vec![agreements::Sold::Vow(name)], None);
     assert!(view(&w).publication(&x).is_err(), "no words: not in the publication's format");
@@ -345,7 +353,7 @@ fn an_offer_naming_a_vow_carries_its_words_and_names_a_vow() {
 /// A season vow, two matches bought by one fan: two payments, two sales.
 fn season() -> (World, Person, Person, Hash, Hash, Vec<Hash>) {
     let mut w = World::new();
-    let mut club = w.genesis("the club", vec![own_home()], None, None);
+    let mut club = w.genesis(CLUB, vec![own_home()], None, None);
     let mut fan = w.genesis("a fan", vec![own_home()], None, None);
     let name = vow(&mut w, &mut club, "The season: a seat at each home match");
     let offer = lone_offer(&mut w, &mut club, name, "One match.");

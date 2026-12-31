@@ -535,9 +535,9 @@ fn vow_through_route(out: &mut Out) {
     let mut w2 = fresh(&base);
     let mut door = w2.genesis("the hall's door, a route", vec![own_home()], None, None);
     let scanned = { let a = w2.everyday_act_refs(&mut door, spec("a ticketing Module"), 0, vec![(Value::Uint(0), Value::Text("seat 3, scanned".into()))], None, None, Some(vec![mor_core::act::Ref::Act(name)])); w2.add(&a) };
-    let _k2 = { let c = Fin::Claim(Claim { rail: lnr, proof: q1.clone(), payee: swid, amount: sat(950), fulfils: tags, disagrees: None, referral: None, refund: None, purchase: None, previous: None });
+    let k2 = { let c = Fin::Claim(Claim { rail: lnr, proof: q1.clone(), payee: swid, amount: sat(950), fulfils: tags, disagrees: None, referral: None, refund: None, purchase: None, previous: None });
         let a = w2.everyday_act_refs(&mut fan.clone(), mirs().money, 3, c.to_map(), None, Some(vec![scanned]), Some(vec![mor_core::act::Ref::Act(tag)])); w2.add(&a) };
     out.case(&mut w2, "the same, a later claim of the fan's of the first hop acknowledging the door's record of the vow: confirmed", rule,
         "A claim of the first payer's of the first hop, the sale's own payment, acknowledges an act about the vow: the buyer confirms it, as a direct buyer does by their claim.",
-        facts(&[(_k2, sw_ptr)]), ask_vow.clone(), json!({ "sales": [{ "act": hx(&k1), "buyer": hx(&fid), "state": "confirmed" }], "unsigned": [], "unknown": [] }), None);
+        facts(&[(k2, sw_ptr)]), ask_vow.clone(), json!({ "sales": [{ "act": hx(&k1.min(k2)), "buyer": hx(&fid), "state": "confirmed" }], "unsigned": [], "unknown": [] }), None);
 }

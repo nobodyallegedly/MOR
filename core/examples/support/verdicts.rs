@@ -21,7 +21,8 @@ use mor_core::chain::{Status, Stop};
 use mor_core::development::{kinds, Judged, Spec};
 use mor_core::envelopes::anchoring::{Anchor, Reference};
 use mor_core::hash::{sha256, Hash};
-use mor_core::identity::{Audit, Home, KeptTip, Successor};
+use mor_core::identity::older::Successor;
+use mor_core::identity::{Audit, Home, KeptTip};
 use mor_core::agreements::old_money::{self as money, Amount, Claim, Payload as Fin, Receipt};
 use serde_json::{json, Value as J};
 use std::collections::BTreeMap;
@@ -271,7 +272,7 @@ fn collective_with(w: &mut World, money_holders: &[usize], money: u64, f: &dyn F
     for p in m.iter_mut() {
         sign(w, p, &founding);
     }
-    let chain = w.genesis_with("a collective", vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]), 3);
+    let chain = w.genesis_with("a collective", vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]));
     let id = chain.id;
     let c = m[2].acting_for(id, vec![id]);
     Col { m, id, chain, c, founding }
@@ -572,7 +573,6 @@ pub fn answer(w: &mut World, facts: &Facts, ask: &J) -> J {
             let r = w.v.resolve(&h("identity"));
             let stop = match r.stop {
                 Stop::NoGenesis => "no genesis",
-                Stop::GenesisUnknown => "genesis unknown",
                 Stop::GenesisInvalid => "genesis invalid",
                 Stop::End => "end",
                 Stop::Pending(_) => "pending",
@@ -2185,7 +2185,7 @@ pub fn agreements(out: &mut Out) {
     out.case(&mut w3, "a record naming a clone whose parent is not the agreement in force for it: the clone not in force", "Agreements, record (type 17): the clone's parent is the agreement in force for the record",
         "A first record put a clone of the founding in force; a second record names another clone of the founding, complete, but its parent is no longer the agreement in force, so it is not put in force; the act of the cMIP it names falls in no layer of the clone in force.", Facts::default(), ask("consent counts", &x), json!(false), None);
 
-    // The heavy rules, on one collective whose members sign with their chain keys (SLH-DSA-SHA2-128f):
+    // The heavy rules, on one collective whose members sign with their chain keys (SLH-DSA-SHA2-128s):
     // every case below holds acts of this one family, so its chain signatures are paid once.
     // A collective's closing (rule 91): the closing, signed by every member with a chain signature.
     let mut w = World::new();
@@ -2256,7 +2256,7 @@ pub fn agreements(out: &mut Out) {
     for p in m.iter_mut() {
         sign(&mut w, p, &f);
     }
-    let c = w.genesis_with("a collective", vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &f)]), 3);
+    let c = w.genesis_with("a collective", vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &f)]));
     let closing = agreements::Closing { agreement: f, collective: c.id, open: vec![] };
     let k = ag_act(&mut w, &mut m[0].acting_for(c.id, vec![c.id]), agreements::types::CLOSING, closing.to_map(), obj(f));
     let (_, q) = w.chain_sign(&m[0], k);
@@ -2291,7 +2291,7 @@ pub fn agreements(out: &mut Out) {
         for i in side {
             sign(w, &mut col.m[*i], &x);
         }
-        w.genesis_with(name, vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &x)]), 3).id
+        w.genesis_with(name, vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &x)])).id
     };
     let sa = successor(&mut w, &mut col, "side A", &[0]);
     let sb = successor(&mut w, &mut col, "side B", &[1, 2]);
@@ -2650,7 +2650,7 @@ pub fn agreements(out: &mut Out) {
     for p in m.iter_mut() {
         sign(&mut w, p, &founding);
     }
-    let c = w.genesis_with("a collective that sells", vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]), 3);
+    let c = w.genesis_with("a collective that sells", vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]));
     // The collective's own pointer, naming the rail, drafted by Ben, whom
     // the rule for Money names, for the collective.
     pointer_act(&mut w, &mut m[1].acting_for(c.id, vec![c.id]), b"the collective's address at its split service");
@@ -3037,8 +3037,10 @@ fn s7g_identity(out: &mut Out) {
     let kit = w.genesis("kit", vec![home_of(&home)], None, None);
     let (r, _) = w.rotate(&kit, Rot { raw_signing_key: Some(SigningKey { scheme: Scheme::Spec(spec("a signature scheme, test value")), key: vec![7; 31] }), ..Default::default() });
     w.receipt(&mut home, &kit.id, &r, 1);
-    out.case(&mut w, "a rotation installing a 31-byte key of a scheme named by hash: valid", "Identity, \"Encoding and conventions\": a scheme named by hash, whatever the lengths",
-        "Lengths are checked only for founding schemes; a rotation's validity never depends on the kind of signing key it installs.", Facts::default(), ask_status(&r), json!("valid"), None);
+    // Moved by the text of the next edition: the older draft called it valid,
+    // whatever scheme's key a rotation installed.
+    out.case(&mut w, "a rotation installing a 31-byte key of a scheme named by hash: invalid", "Identity, section 3, `scheme`: a signature, a signing key or a chain key commitment whose scheme is 3 or a hash is invalid (the frame, section 3; rules 1 and 8)",
+        "A signing key is of scheme 1; its home's receipt changes nothing.", Facts::default(), ask_status(&r), json!("invalid"), None);
 
     // Row 9 (receipt check 6): a voided, acknowledged receipt is shown as
     // contesting the position, and blocks nothing: the position is pending.
@@ -3301,34 +3303,38 @@ fn s7g_envelopes(out: &mut Out) {
     use mor_core::envelopes::{types as et, EncKey, EncryptionKey, KeyDelivery, Version};
     let env = mirs().envelopes;
     let say = |t: &str| vec![(Value::Uint(0), Value::Text(t.into()))];
-    // A signature under a scheme named by the hash of a specification this
-    // verifier does not implement (Envelopes rule 4).
-    let lacking = || Signature { scheme: Scheme::Spec(spec("a signature scheme this verifier lacks, test value")), key: vec![7; 40], sig: vec![9; 80] };
-    // The inside of `a`, changed, sealed again and signed by `p` (or under `sig`).
-    fn redo(p: &Person, a: &mor_core::act::Act, change: impl FnOnce(&mut mor_core::act::Inside), sig: Option<mor_core::act::Signature>) -> mor_core::act::Act {
+    // The inside of `a`, changed, sealed again and signed by `p`.
+    fn redo(p: &Person, a: &mor_core::act::Act, change: impl FnOnce(&mut mor_core::act::Inside)) -> mor_core::act::Act {
         let mut inside = a.open(None).unwrap();
         change(&mut inside);
         let (key, nonce) = content_key_for(&inside, Some(p.id), Some(p.binding));
-        let sign = p.sign.clone();
-        mor_core::act::make(&inside, &key, &nonce, &mor_core::act::Addressing { signer: Some(p.id), binding: Some(p.binding), public: true, to: None }, |id| sig.unwrap_or_else(|| sign.sign(id, &[0; 32])))
+        mor_core::act::make(&inside, &key, &nonce, &mor_core::act::Addressing { signer: Some(p.id), binding: Some(p.binding), public: true, to: None }, |id| p.sign.sign(id, &[0; 32]))
     }
 
-    // Rule 4, and "Invalid beats unknown" (rule 30): a scheme the verifier
-    // lacks makes the act unknown, only where no rule it can apply fails.
+    // A signature under a scheme named by hash. Moved by the text of the next
+    // edition: the older draft answered unknown of a scheme a verifier lacks.
     let mut w = World::new();
     let mut p = w.genesis("ivo", vec![own_home()], None, None);
     let first = w.post(&mut p, "first");
-    let a = w.everyday_act(&mut p, mirs().text, 0, say("Signed under a scheme this verifier lacks."), None, None);
-    let lacked = { let x = redo(&p, &a, |_| {}, Some(lacking())); w.add(&x) };
-    let b = w.everyday_act(&mut p, mirs().text, 0, say("The same, carrying acks."), None, None);
-    let lacked_acks = { let x = redo(&p, &b, |i| i.acks = Some(vec![first]), Some(lacking())); w.add(&x) };
+    let mut a = w.everyday_act(&mut p, mirs().text, 0, say("Signed under a scheme named by hash."), None, None);
+    a.signature = Signature { scheme: Scheme::Spec(spec("a signature scheme this verifier lacks, test value")), key: vec![7; 40], sig: vec![9; 80] };
+    let lacked = w.add(&a);
+    out.case(&mut w, "an act signed under a signature scheme named by hash: invalid", "the frame, section 3: a signature whose scheme is 3 or a hash is invalid; no act is unchecked for its scheme", "An act's signature names one of the two founding schemes, which every verifier implements.", Facts::default(), ask_status(&lacked), json!("invalid"), None);
+
+    // "Invalid beats unknown" (rule 30): what the verifier does not hold makes
+    // the act unknown only where no rule it can apply fails.
+    let mut q = Person { binding: spec("a rotation this verifier does not hold"), ..p.clone() };
+    let a = w.everyday_act(&mut q, mirs().text, 0, say("Bound to a rotation not held."), None, None);
+    let unread = w.add(&a);
+    let b = w.everyday_act(&mut q, mirs().text, 0, say("The same, carrying acks."), None, None);
+    let unread_acks = { let x = redo(&q, &b, |i| i.acks = Some(vec![first])); w.add(&x) };
     let log = w.log.clone();
-    out.case(&mut w, "an act signed under a signature scheme the verifier does not implement: unknown", "Envelopes rule 4; rule 30, \"Invalid beats unknown\"", "Every rule the verifier can apply passes (shape, text, prev); only the signature cannot be checked: unknown, never valid.", Facts::default(), ask_status(&lacked), json!("unknown"), None);
+    out.case(&mut w, "a text act bound to a rotation the verifier does not hold: unknown", "Envelopes rule 30, \"Invalid beats unknown\"", "Every rule the verifier can apply passes (shape, text, prev, signature); only the key its signer had cannot be read: unknown, never valid.", Facts::default(), ask_status(&unread), json!("unknown"), None);
     let mut w2 = World::new();
     for (a, _) in &log {
         w2.add(a);
     }
-    out.case(&mut w2, "a text act signed under a scheme the verifier lacks, carrying acks: invalid, not unknown", "Envelopes rule 30, \"Invalid beats unknown\"; rules 18 and 19", "The text's own example: a rule the verifier can apply (a text act carries no acks) fails, whatever it cannot read.", Facts::default(), ask_status(&lacked_acks), json!("invalid"), None);
+    out.case(&mut w2, "a text act bound to a rotation the verifier does not hold, carrying acks: invalid, not unknown", "Envelopes rule 30, \"Invalid beats unknown\"; rules 18 and 19", "A rule the verifier can apply (a text act carries no acks) fails, whatever it cannot read.", Facts::default(), ask_status(&unread_acks), json!("invalid"), None);
 
     // Rule 5 and rule 30: canonical text at any depth, map keys included,
     // whatever specification the act names; invalid beats unknown.
@@ -3384,9 +3390,9 @@ fn s7g_envelopes(out: &mut Out) {
     let mut p = w.genesis("ivo", vec![own_home()], None, None);
     w.post(&mut p, "first");
     let a = w.everyday_act(&mut p, mirs().text, 0, say("No position, no summary."), None, None);
-    let bare = { let x = redo(&p, &a, |i| { i.position = None; i.summary = None; }, None); w.add(&x) };
+    let bare = { let x = redo(&p, &a, |i| { i.position = None; i.summary = None; }); w.add(&x) };
     let a = w.everyday_act(&mut p, mirs().text, 0, say("Position forty, the summary wrong."), None, None);
-    let off = { let x = redo(&p, &a, |i| { i.position = Some(40); i.summary = Some(spec("not the summary of the line")); }, None); w.add(&x) };
+    let off = { let x = redo(&p, &a, |i| { i.position = Some(40); i.summary = Some(spec("not the summary of the line")); }); w.add(&x) };
     let log = w.log.clone();
     out.case(&mut w, "an everyday act carrying neither position nor summary: valid act by act", "Envelopes rule 13: position and summary are not checked act by act, nor is their absence", "Judged as an act whose position or summary does not fit, which only a rebuilt line judges; prev is present, with one entry.", Facts::default(), ask_status(&bare), json!("valid"), None);
     out.case(&mut fresh(&log), "an everyday act whose position and summary do not fit its predecessor: valid act by act", "Envelopes rule 13; freeze scenarios, \"Sequences\"", "Not invalid act by act; it cannot be proven kept when its line is rebuilt.", Facts::default(), ask_status(&off), json!("valid"), None);
@@ -3576,7 +3582,7 @@ fn s7g_money(out: &mut Out) {
     ] {
         let mut w = World::new();
         let mut shop = w.genesis("a shop that refunds", vec![own_home()], None, None);
-        let mut buyer = w.genesis_with("a buyer with a vault", vec![own_home()], None, None, Some(vec![vault(limit)]), 3);
+        let mut buyer = w.genesis_with("a buyer with a vault", vec![own_home()], None, None, Some(vec![vault(limit)]));
         let shop_ptr = pointer_act(&mut w, &mut shop, b"the shop's wallet");
         let bought = b"the buyer pays the shop".to_vec();
         let c1 = { let c = Fin::Claim(Claim { rail, proof: bought.clone(), payee: shop.id, amount: Amount { unit, value: 300 }, fulfils: shop_ptr, disagrees: None, referral: None,
@@ -4239,7 +4245,8 @@ fn s7g_development(out: &mut Vec<J>) {
 
 /// S7g: Development read at the identity layer: rule 3, a specification
 /// claimed by its creator only by a publication the creator signed and its
-/// rotation did not disown; and a signature scheme named by hash, kind 5.
+/// rotation did not disown; and a signature scheme named by hash, kind 5, which
+/// is no identity's.
 fn s7g_development_identity(out: &mut Out) {
     let mut w = World::new();
     let mut home = w.operator("dev home");
@@ -4275,7 +4282,7 @@ fn s7g_development_identity(out: &mut Out) {
     out.case(&mut w4, "a disowned publication another identity relied on: unclaimed, shown as disputed", "Development rule 3: a special case beside Identity rule 34",
         "A reader acknowledged it before the rotation: shown as disputed, and it claims nothing for the creator.", Facts::default(), ask_claim(&relied), json!("unclaimed, shown as disputed"), None);
 
-    // A signature scheme named by its specification's hash, not adopted here.
+    // A signature scheme named by its specification's hash.
     let mut w = World::new();
     let mut home = w.operator("dev scheme home");
     let lev = w.genesis("lev", vec![home_of(&home)], None, None);
@@ -4287,12 +4294,16 @@ fn s7g_development_identity(out: &mut Out) {
     a.signature = mor_core::act::Signature { scheme: mor_core::act::Scheme::Spec(scheme), key: pq.key.clone(), sig: vec![1; 50] };
     let post = w.add(&a);
     let log = w.log.clone();
-    out.case(&mut w, "a rotation to a signing key of a scheme named by hash, which this client has not adopted: valid", "Development, \"A signature scheme (kind 5)\"; freeze scenario, Part two",
-        "The rotation is signed under the old key; it installs a key of a scheme the client does not implement.", Facts::default(), ask_status(&r), json!("valid"), None);
+    // Moved by the text of the next edition: a signature scheme published as a
+    // specification is not an identity's; the older draft answered valid of the
+    // rotation, and unknown of what was signed under the key it installed.
+    let rule = "Development, section 3, kind 5: it names no scheme of an identity's key, and a scheme that is a hash in an act's signature or a chain key commitment is invalid (Identity, section 3)";
+    out.case(&mut w, "a rotation to a signing key of a scheme named by hash: invalid", rule,
+        "A scheme's specification can be published, and an identity's keys are of the two founding schemes all the same.", Facts::default(), ask_status(&r), json!("invalid"), None);
     let mut w2 = World::new();
     for (x, _) in &log { w2.add(x); }
-    out.case(&mut w2, "a later act signed under that scheme: unknown, never valid or invalid", "Development, \"A signature scheme (kind 5)\"; rule 10",
-        "A client that has not adopted the scheme answers unknown for every act signed under it, whatever the lengths.", Facts::default(), ask_status(&post), json!("unknown"), None);
+    out.case(&mut w2, "a later act signed under that scheme: invalid, never unknown", rule,
+        "No act is unchecked for its scheme.", Facts::default(), ask_status(&post), json!("invalid"), None);
 }
 
 /// S7g: a rail Module's binding (field 13) read from its specification

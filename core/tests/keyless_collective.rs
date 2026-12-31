@@ -85,7 +85,7 @@ fn band() -> Band {
     for p in m.iter_mut() {
         sign(&mut w, p, &founding);
     }
-    let col = w.genesis_with("the band", vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]), 3);
+    let col = w.genesis_with("the band", vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]));
     Band { w, m, col, founding }
 }
 
@@ -287,7 +287,7 @@ fn a_collectives_homeless_rotation_is_its_own_escape_endorsement() {
     t.succession = Some(vec![agreements::SuccessionPlan { party: a.id, stakes: None, seats: Some(vec![spec("a successor")]), entry: None }]);
     let f = act(&mut w, &mut a, agreements::types::TERMS, t.to_map(), None);
     sign(&mut w, &mut a, &f);
-    let col = w.genesis_with("a band of one", vec![common::home(&home)], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &f)]), 3);
+    let col = w.genesis_with("a band of one", vec![common::home(&home)], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &f)]));
     // A homeless rotation to a new home, the old home alive and objecting.
     let (rot, _) = w.rotate(&col, Rot { homes: Some(vec![common::home(&new_home)]), homeless: true, ..Default::default() });
     let mut nh = new_home.clone();
@@ -319,7 +319,7 @@ fn a_grant_in_an_area_counts_once_the_areas_rule_is_met_its_drafter_signing_by_d
         for p in m.iter_mut() {
             sign(&mut w, p, &founding);
         }
-        let col = w.genesis_with("the band", vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]), 3);
+        let col = w.genesis_with("the band", vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]));
         let c = col.id;
         let mut agent = w.genesis("the band's money agent", vec![own_home()], None, None);
         let g = Grant { grantee: agent.id, scope: 2, agreements: None, limits: None, limits_cmip: None, area: Some(2), kinds: Some(money), reinstates: None, key: None };

@@ -1,14 +1,15 @@
-//! Signatures (Identity, "Signature schemes").
+//! Signatures (Identity, §3, The signature schemes; the frame, §3 and §8).
 //!
-//! Schnorr against BIP-340's own test vectors. SLH-DSA from the `fips205`
-//! crate against a second, independent implementation (RustCrypto's
-//! `slh-dsa`), both variants: the same seeds give the same keys, the same
-//! act id gives byte-identical signatures, and the two agree on every
-//! signature, valid or broken (the author's condition for adopting fips205).
+//! Schnorr against BIP-340's own test vectors. SLH-DSA-SHA2-128s from the
+//! `fips205` crate against a second, independent implementation (RustCrypto's
+//! `slh-dsa`): the same seeds give the same keys, the same act id gives
+//! byte-identical signatures, and the two agree on every signature, valid or
+//! broken (the author's condition for adopting fips205).
 
 use mor_core::act::{Scheme, Signature};
+use mor_core::answers::{Ground, Part};
 use mor_core::hash::{sha256, Hash};
-use mor_core::sig::{self, SchnorrKey, SlhKey, Verdict, SLH_CONTEXT};
+use mor_core::sig::{self, Fault, SchnorrKey, SlhKey, Verdict, SLH_CONTEXT};
 use slh_dsa::{Sha2_128f, Sha2_128s};
 
 // ---------------------------------------------------------------- Schnorr
@@ -114,23 +115,35 @@ fn schnorr_verifies_bip340_vectors() {
     }
 }
 
+/// Each way a signature makes its act invalid, whichever scheme it names.
 #[test]
-fn wrong_lengths_are_invalid_and_other_schemes_unknown() {
+fn an_act_is_invalid_by_its_signature_and_never_unchecked() {
     let (_, public, _, msg, s) = SIGN[1];
-    let good = schnorr(public, s);
-    assert_eq!(sig::verify(&good, &h32(msg)), Verdict::Valid);
-    let mut short = good.clone();
-    short.sig.pop();
-    assert_eq!(sig::verify(&short, &h32(msg)), Verdict::Invalid);
-    let mut long_key = good.clone();
-    long_key.key.push(0);
-    assert_eq!(sig::verify(&long_key, &h32(msg)), Verdict::Invalid);
-    let mut other = good.clone();
-    other.scheme = Scheme::Spec(sha256(b"a signature-scheme specification"));
-    assert_eq!(sig::verify(&other, &h32(msg)), Verdict::Unknown);
-    let mut slh = good;
-    slh.scheme = Scheme::Founding(2);
-    assert_eq!(sig::verify(&slh, &h32(msg)), Verdict::Invalid);
+    let (good, msg) = (schnorr(public, s), h32(msg));
+    assert_eq!(sig::check_act(&good, &msg), Ok(()));
+    let changed = |f: fn(&mut Signature)| {
+        let mut s = good.clone();
+        f(&mut s);
+        (sig::check_act(&s, &msg).unwrap_err(), sig::verify(&s, &msg))
+    };
+    let invalid = |fault| (fault, Verdict::Invalid);
+    assert_eq!(changed(|s| s.sig[63] ^= 1), invalid(Fault::DoesNotVerify));
+    assert_eq!(changed(|s| s.key.push(0)), invalid(Fault::KeyLength));
+    assert_eq!(
+        changed(|s| s.sig.truncate(63)),
+        invalid(Fault::SignatureLength)
+    );
+    // Under the chain key's scheme: a key of its length, and a signature of another.
+    assert_eq!(
+        changed(|s| s.scheme = sig::SLH_128S),
+        invalid(Fault::SignatureLength)
+    );
+    // Under no founding scheme: nothing here verifies it, and the act is invalid.
+    let spec = Scheme::Spec(sha256(b"a signature-scheme specification"));
+    let (fault, verdict) = changed(|s| {
+        s.scheme = Scheme::Spec(sha256(b"a signature-scheme specification"));
+    });
+    assert_eq!((fault, verdict), (Fault::Scheme(spec), Verdict::Unknown));
 }
 
 #[test]
@@ -159,21 +172,14 @@ fn chain_key_commitment_is_tagged_over_scheme_and_key() {
 // ---------------------------------------------------------------- SLH-DSA, two implementations
 
 /// The second implementation's verdict on a signature.
-pub fn second_opinion(s: &Signature, msg: &[u8]) -> bool {
-    fn check<P: slh_dsa::ParameterSet>(key: &[u8], sig: &[u8], msg: &[u8]) -> bool {
-        let (Ok(vk), Ok(sg)) = (
-            slh_dsa::VerifyingKey::<P>::try_from(key),
-            slh_dsa::Signature::<P>::try_from(sig),
-        ) else {
-            return false;
-        };
-        vk.try_verify_with_context(msg, SLH_CONTEXT, &sg).is_ok()
-    }
-    match s.scheme {
-        Scheme::Founding(2) => check::<Sha2_128s>(&s.key, &s.sig, msg),
-        Scheme::Founding(3) => check::<Sha2_128f>(&s.key, &s.sig, msg),
-        _ => panic!("not SLH-DSA"),
-    }
+fn second_opinion(s: &Signature, msg: &[u8]) -> bool {
+    let (Ok(vk), Ok(sg)) = (
+        slh_dsa::VerifyingKey::<Sha2_128s>::try_from(&s.key[..]),
+        slh_dsa::Signature::<Sha2_128s>::try_from(&s.sig[..]),
+    ) else {
+        return false;
+    };
+    vk.try_verify_with_context(msg, SLH_CONTEXT, &sg).is_ok()
 }
 
 fn seeds(n: u8) -> ([u8; 16], [u8; 16], [u8; 16]) {
@@ -186,120 +192,108 @@ fn seeds(n: u8) -> ([u8; 16], [u8; 16], [u8; 16]) {
     )
 }
 
+fn slh_key(n: u8) -> SlhKey {
+    let (sk_seed, sk_prf, pk_seed) = seeds(n);
+    SlhKey::from_seeds(&sk_seed, &sk_prf, &pk_seed)
+}
+
 fn agree(s: &Signature, msg: &Hash) -> bool {
     let ours = sig::verify(s, msg) == Verdict::Valid;
     assert_eq!(ours, second_opinion(s, msg), "fips205 and slh-dsa disagree");
     ours
 }
 
-fn both_variants(f: impl Fn(u8)) {
-    f(2);
-    f(3);
-}
-
 #[test]
 fn same_seeds_same_keys_same_signatures() {
-    both_variants(|scheme| {
-        for n in 0..3u8 {
-            let (sk_seed, sk_prf, pk_seed) = seeds(n + 10 * scheme);
-            let ours = SlhKey::from_seeds(scheme, &sk_seed, &sk_prf, &pk_seed);
-            let msg = sha256(&[n, scheme, 1]);
-            // Deterministic signing (opt_rand = pk_seed), then hedged.
-            for opt_rand in [None, Some(sha256(&[n])[..16].try_into().unwrap())] {
-                let s = ours.sign(&msg, opt_rand.as_ref());
-                let theirs: Vec<u8> = match scheme {
-                    2 => {
-                        let k = slh_dsa::SigningKey::<Sha2_128s>::slh_keygen_internal(
-                            &sk_seed, &sk_prf, &pk_seed,
-                        );
-                        assert_eq!(k.as_ref().to_bytes().as_slice(), ours.public().as_slice());
-                        k.try_sign_with_context(
-                            &msg,
-                            SLH_CONTEXT,
-                            opt_rand.as_ref().map(|r| &r[..]),
-                        )
-                        .unwrap()
-                        .to_vec()
-                    }
-                    _ => {
-                        let k = slh_dsa::SigningKey::<Sha2_128f>::slh_keygen_internal(
-                            &sk_seed, &sk_prf, &pk_seed,
-                        );
-                        assert_eq!(k.as_ref().to_bytes().as_slice(), ours.public().as_slice());
-                        k.try_sign_with_context(
-                            &msg,
-                            SLH_CONTEXT,
-                            opt_rand.as_ref().map(|r| &r[..]),
-                        )
-                        .unwrap()
-                        .to_vec()
-                    }
-                };
-                assert_eq!(s.sig, theirs, "scheme {scheme}: signatures differ");
-                assert_eq!(s.sig.len(), if scheme == 2 { 7856 } else { 17088 });
-                assert!(agree(&s, &msg));
-            }
+    for n in 0..3u8 {
+        let (sk_seed, sk_prf, pk_seed) = seeds(n + 20);
+        let ours = slh_key(n + 20);
+        let theirs =
+            slh_dsa::SigningKey::<Sha2_128s>::slh_keygen_internal(&sk_seed, &sk_prf, &pk_seed);
+        assert_eq!(theirs.as_ref().to_bytes().as_slice(), ours.public());
+        let msg = sha256(&[n, 2, 1]);
+        // Deterministic signing (opt_rand = pk_seed), then hedged.
+        for opt_rand in [None, Some(sha256(&[n])[..16].try_into().unwrap())] {
+            let s = ours.sign(&msg, opt_rand.as_ref());
+            let same = theirs
+                .try_sign_with_context(&msg, SLH_CONTEXT, opt_rand.as_ref().map(|r| &r[..]))
+                .unwrap()
+                .to_vec();
+            assert_eq!(s.sig, same, "signatures differ");
+            assert_eq!((s.key.len(), s.sig.len()), (32, 7856));
+            assert_eq!(sig::lengths(&s.scheme), Some((32, 7856)));
+            assert!(agree(&s, &msg));
         }
-    });
+    }
 }
 
 #[test]
 fn both_implementations_reject_every_broken_signature() {
-    both_variants(|scheme| {
-        let (a, b, c) = seeds(40 + scheme);
-        let k = SlhKey::from_seeds(scheme, &a, &b, &c);
-        let msg = sha256(b"an act id");
-        let good = k.sign(&msg, None);
-        assert!(agree(&good, &msg));
-        // Another act id.
-        assert!(!agree(&good, &sha256(b"another act id")));
-        // A flipped bit in the randomizer, the FORS part, the hypertree, the last byte.
-        for at in [0, 20, good.sig.len() / 2, good.sig.len() - 1] {
-            let mut bad = good.clone();
-            bad.sig[at] ^= 1;
-            assert!(!agree(&bad, &msg), "flipped byte {at}");
-        }
-        // Another key: a flipped bit in pk_seed, then in pk_root.
-        for at in [0, 31] {
-            let mut bad = good.clone();
-            bad.key[at] ^= 0x80;
-            assert!(!agree(&bad, &msg));
-        }
-        // The same signature under the other variant's name has the wrong length.
-        let mut other = good.clone();
-        other.scheme = Scheme::Founding(if scheme == 2 { 3 } else { 2 });
-        assert_eq!(sig::verify(&other, &msg), Verdict::Invalid);
-    });
+    let msg = sha256(b"an act id");
+    let good = slh_key(42).sign(&msg, None);
+    assert!(agree(&good, &msg));
+    // Another act id.
+    assert!(!agree(&good, &sha256(b"another act id")));
+    // A flipped bit in the randomizer, the FORS part, the hypertree, the last byte.
+    for at in [0, 20, good.sig.len() / 2, good.sig.len() - 1] {
+        let mut bad = good.clone();
+        bad.sig[at] ^= 1;
+        assert!(!agree(&bad, &msg), "flipped byte {at}");
+    }
+    // Another key: a flipped bit in pk_seed, then in pk_root.
+    for at in [0, 31] {
+        let mut bad = good.clone();
+        bad.key[at] ^= 0x80;
+        assert!(!agree(&bad, &msg));
+    }
 }
 
 #[test]
 fn the_context_string_is_mor() {
-    both_variants(|scheme| {
-        let (a, b, c) = seeds(50 + scheme);
-        let msg = sha256(b"x");
-        let s = SlhKey::from_seeds(scheme, &a, &b, &c).sign(&msg, None);
-        let check = |ctx: &[u8]| -> bool {
-            match scheme {
-                2 => slh_dsa::VerifyingKey::<Sha2_128s>::try_from(&s.key[..])
-                    .unwrap()
-                    .try_verify_with_context(
-                        &msg,
-                        ctx,
-                        &slh_dsa::Signature::try_from(&s.sig[..]).unwrap(),
-                    )
-                    .is_ok(),
-                _ => slh_dsa::VerifyingKey::<Sha2_128f>::try_from(&s.key[..])
-                    .unwrap()
-                    .try_verify_with_context(
-                        &msg,
-                        ctx,
-                        &slh_dsa::Signature::try_from(&s.sig[..]).unwrap(),
-                    )
-                    .is_ok(),
-            }
-        };
-        assert!(check(b"MOR"));
-        assert!(!check(b""));
-        assert!(!check(b"MOR/"));
-    });
+    let msg = sha256(b"x");
+    let s = slh_key(52).sign(&msg, None);
+    let key = slh_dsa::VerifyingKey::<Sha2_128s>::try_from(&s.key[..]).unwrap();
+    let signature = slh_dsa::Signature::try_from(&s.sig[..]).unwrap();
+    let check = |ctx: &[u8]| key.try_verify_with_context(&msg, ctx, &signature).is_ok();
+    assert!(check(b"MOR"));
+    assert!(!check(b""));
+    assert!(!check(b"MOR/"));
+}
+
+// ---------------------------------------------------------------- scheme 3, and any other
+
+/// Scheme 3 is named and not given: a signature that the older draft's scheme 3
+/// admits, good by the second implementation, verifies under nothing here, and
+/// makes the act it signs invalid, the ground naming the scheme.
+#[test]
+fn no_signature_verifies_under_scheme_3() {
+    let (sk_seed, sk_prf, pk_seed) = seeds(63);
+    let msg = sha256(b"an act id");
+    let key = slh_dsa::SigningKey::<Sha2_128f>::slh_keygen_internal(&sk_seed, &sk_prf, &pk_seed);
+    let made = key.try_sign_with_context(&msg, SLH_CONTEXT, None).unwrap();
+    assert!(key
+        .as_ref()
+        .try_verify_with_context(&msg, SLH_CONTEXT, &made)
+        .is_ok());
+    let s = Signature {
+        scheme: Scheme::Founding(3),
+        key: key.as_ref().to_bytes().to_vec(),
+        sig: made.to_vec(),
+    };
+    assert_eq!(sig::lengths(&s.scheme), None);
+    assert_eq!(sig::verify(&s, &msg), Verdict::Unknown);
+    let fault = sig::check_act(&s, &msg).unwrap_err();
+    assert_eq!(fault, Fault::Scheme(Scheme::Founding(3)));
+    let ground = Ground::from(fault);
+    assert_eq!(ground.rule, Part::Frame.at("§3"));
+    assert_eq!(
+        ground.why,
+        "signed under scheme 3, which is named and not given"
+    );
+    // Nor is it a chain key's signature under scheme 2: its length is another.
+    let as_2 = Signature {
+        scheme: sig::SLH_128S,
+        ..s
+    };
+    assert_eq!(sig::check_act(&as_2, &msg), Err(Fault::SignatureLength));
 }

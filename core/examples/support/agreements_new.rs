@@ -584,7 +584,7 @@ pub fn write(dir: &Path) {
     rj(&mut invalid, "act: carries objects", "E3", &m, "E3");
     let acks = |i: &mut Inside| i.acks = Some(vec![fixed("an act acknowledged")]);
     let m = make(Make { label: "act/acks", who: &a, spec: an::SPEC_DRAFT_25, type_: 0, payload: p.clone(), public: true, signer: true, tweak: Some(&acks) });
-    rj(&mut invalid, "act: carries acks", "E3", &m, "E3");
+    rj(&mut invalid, "act: carries acks", "Envelopes rule 1", &m, "Envelopes rule 1");
     let mut badsig = Act::decode(&root.bytes).unwrap();
     badsig.signature.sig[0] ^= 1;
     rj(&mut invalid, "act: a signature that does not verify", "E1", &raw(badsig.encode()), "E1");

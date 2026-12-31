@@ -4,18 +4,21 @@
 
 #![allow(dead_code)]
 
-use mor_core::act::{self, Act, Addressing, Inside, Object, Scheme, Signature};
+use mor_core::act::{self, Act, Addressing, Inside, Object, Signature};
 use mor_core::cbor::Value;
 use mor_core::chain::Verifier;
 use mor_core::hash::{sha256, Hash, ZERO_HASH};
+use mor_core::identity::older::{ChainSignature, Genesis, Payload, Rotation, Successor};
 use mor_core::identity::{
-    Absence, Audit, Declaration, Endorsement, Genesis, Home, HomeRule, KeptTip, LogSummary,
-    ChainSignature, Objection, Payload, Receipt, Rotation, ChainKeyCommit, SigningKey, Successor,
+    Absence, Audit, ChainKeyCommit, Declaration, Endorsement, Home, HomeRule, KeptTip, LogSummary,
+    Objection, Receipt, SigningKey,
 };
 use mor_core::merkle;
 use mor_core::mmr::Mmr;
 use mor_core::sig::{self, SchnorrKey, SlhKey, Verdict, SLH_CONTEXT};
-use slh_dsa::{Sha2_128f, Sha2_128s};
+use slh_dsa::Sha2_128s;
+use std::collections::BTreeMap;
+use std::sync::Mutex;
 
 /// The Identity MIR's spec hash in these tests. The real one is fixed at the freeze.
 pub fn identity_spec() -> Hash {
@@ -42,20 +45,14 @@ pub fn text_spec() -> Hash {
 
 /// The second implementation's verdict on an SLH-DSA signature.
 pub fn second_opinion(s: &Signature, msg: &[u8]) -> bool {
-    fn check<P: slh_dsa::ParameterSet>(key: &[u8], sig: &[u8], msg: &[u8]) -> bool {
-        let (Ok(vk), Ok(sg)) = (
-            slh_dsa::VerifyingKey::<P>::try_from(key),
-            slh_dsa::Signature::<P>::try_from(sig),
-        ) else {
-            return false;
-        };
-        vk.try_verify_with_context(msg, SLH_CONTEXT, &sg).is_ok()
-    }
-    match s.scheme {
-        Scheme::Founding(2) => check::<Sha2_128s>(&s.key, &s.sig, msg),
-        Scheme::Founding(3) => check::<Sha2_128f>(&s.key, &s.sig, msg),
-        _ => panic!("not SLH-DSA"),
-    }
+    assert_eq!(s.scheme, sig::SLH_128S, "not SLH-DSA");
+    let (Ok(vk), Ok(sg)) = (
+        slh_dsa::VerifyingKey::<Sha2_128s>::try_from(&s.key[..]),
+        slh_dsa::Signature::<Sha2_128s>::try_from(&s.sig[..]),
+    ) else {
+        return false;
+    };
+    vk.try_verify_with_context(msg, SLH_CONTEXT, &sg).is_ok()
 }
 
 /// One identity as its owner (or a thief holding its keys) sees it.
@@ -75,8 +72,6 @@ pub struct Person {
     /// The latest act of its identity chain: the binding, or a chain
     /// signature made since (F132).
     pub tip: Hash,
-    /// The chain-key scheme used for new commitments (2 or 3).
-    pub scheme: u8,
     /// The everyday sequence, as act ids.
     pub seq: Vec<Hash>,
     /// As a home operator: the receipts signed, in log order.
@@ -128,15 +123,36 @@ pub fn schnorr(name: &str, gen: u32) -> SchnorrKey {
     SchnorrKey::from_secret(&sha256(format!("{name}/sign/{gen}").as_bytes())).unwrap()
 }
 
-pub fn slh(name: &str, gen: u32, scheme: u8) -> SlhKey {
-    let h = sha256(format!("{name}/safety/{gen}").as_bytes());
-    let g = sha256(&h);
-    SlhKey::from_seeds(
-        scheme,
-        h[..16].try_into().unwrap(),
-        h[16..].try_into().unwrap(),
-        g[..16].try_into().unwrap(),
-    )
+/// `make(key)`, made once for the whole run: signing with a chain key takes a
+/// quarter of a second, and the same names give every world the same keys and
+/// acts. Two tests asking at once may both make it, and make the same.
+fn once<K: Ord + Clone, V: Clone>(made: &Mutex<BTreeMap<K, V>>, key: K, make: impl FnOnce(&K) -> V) -> V {
+    if let Some(v) = made.lock().unwrap().get(&key) {
+        return v.clone();
+    }
+    let v = make(&key);
+    made.lock().unwrap().insert(key, v.clone());
+    v
+}
+
+/// The chain key of `name`'s generation `gen`.
+pub fn slh(name: &str, gen: u32) -> SlhKey {
+    static MADE: Mutex<BTreeMap<String, SlhKey>> = Mutex::new(BTreeMap::new());
+    once(&MADE, format!("{name}/safety/{gen}"), |label| {
+        let h = sha256(label.as_bytes());
+        let g = sha256(&h);
+        SlhKey::from_seeds(
+            h[..16].try_into().unwrap(),
+            h[16..].try_into().unwrap(),
+            g[..16].try_into().unwrap(),
+        )
+    })
+}
+
+/// The deterministic signature of a chain key over an act id.
+pub fn slh_sign(k: &SlhKey, id: &Hash) -> Signature {
+    static MADE: Mutex<BTreeMap<([u8; 32], Hash), Signature>> = Mutex::new(BTreeMap::new());
+    once(&MADE, (k.public(), *id), |_| k.sign(id, None))
 }
 
 pub fn signing_key(k: &SchnorrKey) -> SigningKey {
@@ -148,7 +164,7 @@ pub fn signing_key(k: &SchnorrKey) -> SigningKey {
 
 pub fn commit(k: &SlhKey) -> ChainKeyCommit {
     ChainKeyCommit {
-        scheme: k.scheme(),
+        scheme: sig::SLH_128S,
         commit: k.commitment(),
     }
 }
@@ -229,7 +245,7 @@ impl World {
 
     /// Hold an act. Every SLH-DSA signature is checked by both implementations.
     pub fn add(&mut self, a: &Act) -> Hash {
-        if sig::is_slh(&a.signature.scheme) {
+        if a.signature.scheme == sig::SLH_128S {
             let ours = sig::verify(&a.signature, &a.id()) == Verdict::Valid;
             assert_eq!(
                 ours,
@@ -289,7 +305,7 @@ impl World {
         rule: Option<HomeRule>,
         audit: Option<Audit>,
     ) -> Person {
-        self.genesis_with(name, homes, rule, audit, None, 3)
+        self.genesis_with(name, homes, rule, audit, None)
     }
 
     pub fn genesis_with(
@@ -299,10 +315,9 @@ impl World {
         rule: Option<HomeRule>,
         audit: Option<Audit>,
         declarations: Option<Vec<Declaration>>,
-        scheme: u8,
     ) -> Person {
         let sign = schnorr(name, 0);
-        let chain_key = slh(name, 0, scheme);
+        let chain_key = slh(name, 0);
         // A collective's genesis (Identity rule 1): it declares its founding
         // agreement in place of a signing key, and is signed by a chain key
         // revealed in its signature, committing the next.
@@ -316,9 +331,9 @@ impl World {
             audit,
         });
         let inside = self.inside(0, &g);
-        let first = slh(&format!("{name}/genesis"), 0, scheme);
         let a = if keyless {
-            self.seal(&inside, None, None, |id| first.sign(id, None))
+            let first = slh(&format!("{name}/genesis"), 0);
+            self.seal(&inside, None, None, |id| slh_sign(&first, id))
         } else {
             self.seal(&inside, None, None, |id| sign.sign(id, &[0; 32]))
         };
@@ -332,7 +347,6 @@ impl World {
             binding: id,
             position: 0,
             tip: id,
-            scheme,
             seq: vec![],
             log: vec![],
             last_summary: None,
@@ -355,7 +369,7 @@ impl World {
             .signing_key
             .clone()
             .unwrap_or_else(|| schnorr(&p.name, gen));
-        let next_chain_key = slh(&p.name, gen, p.scheme);
+        let next_chain_key = slh(&p.name, gen);
         let kept = r.kept.clone().unwrap_or_else(|| {
             p.seq
                 .last()
@@ -387,8 +401,7 @@ impl World {
             closure: r.closure,
         });
         let inside = self.inside(1, &payload);
-        let chain_key = p.chain_key.clone();
-        let a = self.seal(&inside, Some(p.id), None, |id| chain_key.sign(id, None));
+        let a = self.seal(&inside, Some(p.id), None, |id| slh_sign(&p.chain_key, id));
         let mut q = p.clone();
         q.gen = gen;
         q.sign = next_sign;
@@ -404,7 +417,7 @@ impl World {
     /// next one. Held. Returns the act and the person as it is once the
     /// signature counts: same signing key and binding, a new chain key.
     pub fn chain_sign(&mut self, p: &Person, signs: Hash) -> (Hash, Person) {
-        let next_chain_key = slh(&format!("{}/chain/{}", p.name, p.position + 1), p.gen, p.scheme);
+        let next_chain_key = slh(&format!("{}/chain/{}", p.name, p.position + 1), p.gen);
         let payload = Payload::ChainSignature(ChainSignature {
             prev: p.tip,
             position: p.position + 1,
@@ -412,8 +425,7 @@ impl World {
             signs,
         });
         let inside = self.inside(16, &payload);
-        let chain_key = p.chain_key.clone();
-        let a = self.seal(&inside, Some(p.id), None, |id| chain_key.sign(id, None));
+        let a = self.seal(&inside, Some(p.id), None, |id| slh_sign(&p.chain_key, id));
         let id = self.add(&a);
         let mut q = p.clone();
         q.chain_key = next_chain_key;

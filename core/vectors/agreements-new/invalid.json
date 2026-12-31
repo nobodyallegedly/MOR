@@ -232,12 +232,12 @@
       ],
       "answer": {
         "notes": [],
-        "rule": "E3",
-        "says": "an act of this encoding carries no acks: what it names is in its payload",
+        "rule": "Envelopes rule 1",
+        "says": "the act does not open as the act format asks: not in the Envelopes' shape: inside 7: not written, and never reused",
         "verdict": "rejected"
       },
       "name": "act: carries acks",
-      "tests": "E3"
+      "tests": "Envelopes rule 1"
     },
     {
       "acts": [

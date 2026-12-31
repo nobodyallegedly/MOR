@@ -21,7 +21,8 @@ use mor_core::act::{self, Act, Addressing, Inside, Object, Scheme, Signature};
 use mor_core::cbor::Value;
 use mor_core::chain::{Status, Stop, SuccessionSeen};
 use mor_core::hash::{sha256, Hash, ZERO_HASH};
-use mor_core::identity::{Audit, KeptTip, Successor};
+use mor_core::identity::older::Successor;
+use mor_core::identity::{Audit, Genesis, IdentityAct, KeptTip, SigningKey};
 use mor_core::mmr::Mmr;
 
 fn chain(w: &World, p: &Person) -> Vec<Hash> {
@@ -29,7 +30,7 @@ fn chain(w: &World, p: &Person) -> Vec<Hash> {
 }
 
 /// An everyday act of `p` with its `prev`, position and summary as given,
-/// signed with `p`'s signing key (or with `sig`, if given), not held.
+/// signed with `p`'s signing key, not held.
 #[allow(clippy::too_many_arguments)]
 fn raw(
     p: &Person,
@@ -42,7 +43,6 @@ fn raw(
     objects: Option<Vec<Object>>,
     acks: Option<Vec<Hash>>,
     label: &str,
-    sig: Option<Signature>,
 ) -> Act {
     let inside = Inside {
         spec,
@@ -71,7 +71,7 @@ fn raw(
             public: true,
             to: None,
         },
-        |id| sig.unwrap_or_else(|| sign.sign(id, &[0; 32])),
+        |id| sign.sign(id, &[0; 32]),
     )
 }
 
@@ -80,7 +80,7 @@ fn next(p: &mut Person, spec: Hash, type_: u64, payload: Vec<(Value, Value)>, ob
     let prev = Some(p.seq.last().map(|x| vec![*x]).unwrap_or_default());
     let position = Some(p.seq.len() as u64 + 1);
     let summary = Some(if p.seq.is_empty() { ZERO_HASH } else { Mmr::from_ids(&p.seq).root() });
-    let a = raw(p, spec, type_, payload, prev, position, summary, objects, acks, label, None);
+    let a = raw(p, spec, type_, payload, prev, position, summary, objects, acks, label);
     p.seq.push(a.id());
     a
 }
@@ -89,9 +89,9 @@ fn text(t: &str) -> Vec<(Value, Value)> {
     vec![(Value::Uint(0), Value::Text(t.into()))]
 }
 
-/// A signature under a scheme named by the hash of a specification this
-/// client does not implement: unknown to it, never invalid.
-fn unknown_scheme_signature() -> Signature {
+/// A signature under a scheme named by the hash of a specification, which "is not
+/// an identity's" (the frame, §8): of an act, invalid.
+fn no_founding_scheme() -> Signature {
     Signature {
         scheme: Scheme::Spec(sha256(b"a signature scheme this client lacks")),
         key: vec![7; 40],
@@ -232,9 +232,9 @@ fn prev_absent_or_with_two_entries_is_invalid_act_by_act_5_5d() {
     let a1 = next(&mut p, text_spec(), 0, text("one"), None, None, "a1");
     let a2 = next(&mut p, text_spec(), 0, text("two"), None, None, "a2");
     let (i1, i2) = (a1.id(), a2.id());
-    let two = raw(&p, text_spec(), 0, text("two prev"), Some(vec![i1, i2]), Some(3), Some(Mmr::from_ids(&[i1, i2]).root()), None, None, "two", None);
-    let none = raw(&p, text_spec(), 0, text("no prev"), None, Some(3), Some(Mmr::from_ids(&[i1, i2]).root()), None, None, "none", None);
-    let one = raw(&p, text_spec(), 0, text("one prev"), Some(vec![i2]), Some(3), Some(Mmr::from_ids(&[i1, i2]).root()), None, None, "one", None);
+    let two = raw(&p, text_spec(), 0, text("two prev"), Some(vec![i1, i2]), Some(3), Some(Mmr::from_ids(&[i1, i2]).root()), None, None, "two");
+    let none = raw(&p, text_spec(), 0, text("no prev"), None, Some(3), Some(Mmr::from_ids(&[i1, i2]).root()), None, None, "none");
+    let one = raw(&p, text_spec(), 0, text("one prev"), Some(vec![i2]), Some(3), Some(Mmr::from_ids(&[i1, i2]).root()), None, None, "one");
     // In both orders: the shape needs nothing but the act.
     for order in [vec![&two, &none, &one, &a1, &a2], vec![&a1, &a2, &one, &none, &two]] {
         let mut v = mor_core::chain::Verifier::with_mirs(identity_spec(), money_spec(), agreements_spec()).knowing_envelopes_and_text(envelopes_spec(), text_spec());
@@ -260,9 +260,9 @@ fn a_bad_position_is_judged_only_when_the_line_is_rebuilt_f292() {
     let a1 = next(&mut jj, text_spec(), 0, text("one"), None, None, "p1");
     let i1 = w.add(&a1);
     // A buggy client: position 40 on a predecessor at 1, the summary wrong too.
-    let bad = raw(&jj, text_spec(), 0, text("forty"), Some(vec![i1]), Some(40), Some(sha256(b"no summary")), None, None, "bad", None);
+    let bad = raw(&jj, text_spec(), 0, text("forty"), Some(vec![i1]), Some(40), Some(sha256(b"no summary")), None, None, "bad");
     let ib = w.add(&bad);
-    let a3 = raw(&jj, text_spec(), 0, text("forty-one"), Some(vec![ib]), Some(41), Some(sha256(b"no summary either")), None, None, "p3", None);
+    let a3 = raw(&jj, text_spec(), 0, text("forty-one"), Some(vec![ib]), Some(41), Some(sha256(b"no summary either")), None, None, "p3");
     let i3 = w.add(&a3);
     for x in [i1, ib, i3] {
         assert_eq!(w.v.status(&x), Status::Valid, "not judged act by act");
@@ -286,9 +286,9 @@ fn a_bad_position_is_judged_only_when_the_line_is_rebuilt_f292() {
     let mut jj = j.clone();
     let a1 = next(&mut jj, text_spec(), 0, text("one"), None, None, "p1");
     let i1 = w.add(&a1);
-    let bad = raw(&jj, text_spec(), 0, text("forty"), Some(vec![i1]), Some(40), Some(sha256(b"no summary")), None, None, "bad", None);
+    let bad = raw(&jj, text_spec(), 0, text("forty"), Some(vec![i1]), Some(40), Some(sha256(b"no summary")), None, None, "bad");
     let ib = w.add(&bad);
-    let a3 = raw(&jj, text_spec(), 0, text("forty-one"), Some(vec![ib]), Some(41), Some(sha256(b"no summary either")), None, None, "p3", None);
+    let a3 = raw(&jj, text_spec(), 0, text("forty-one"), Some(vec![ib]), Some(41), Some(sha256(b"no summary either")), None, None, "p3");
     let i3 = w.add(&a3);
     let mut other = jj.clone();
     other.seq = vec![];
@@ -312,28 +312,24 @@ fn invalid_beats_unknown_t3() {
     let mut p = w.operator("someone");
     let base = next(&mut p, text_spec(), 0, text("base"), None, None, "base");
     let ib = w.add(&base);
-    // Signed under a scheme this client lacks: unknown, if nothing else fails.
+    // Bound to a chain act this client does not hold: unknown, if nothing else fails.
+    p.binding = sha256(b"a rotation not held");
     let sum = Mmr::from_ids(&[ib]).root();
-    let ok = raw(&p, text_spec(), 0, text("fine"), Some(vec![ib]), Some(2), Some(sum), None, None, "ok", Some(unknown_scheme_signature()));
+    let ok = raw(&p, text_spec(), 0, text("fine"), Some(vec![ib]), Some(2), Some(sum), None, None, "ok");
     let ok = w.add(&ok);
     assert_eq!(w.v.status(&ok), Status::Unknown);
     // The same, with two entries in prev, or a text act outside its format,
-    // or a text act carrying acks: invalid, though the signature is unknown.
-    let two = raw(&p, text_spec(), 0, text("two"), Some(vec![ib, ib]), Some(2), Some(sum), None, None, "two", Some(unknown_scheme_signature()));
-    let notext = raw(&p, text_spec(), 0, vec![], Some(vec![ib]), Some(2), Some(sum), None, None, "notext", Some(unknown_scheme_signature()));
-    let acked = raw(&p, text_spec(), 0, text("acks"), Some(vec![ib]), Some(2), Some(sum), None, Some(vec![ib]), "acked", Some(unknown_scheme_signature()));
-    for a in [two, notext, acked] {
+    // or a text act carrying acks, or signed under a scheme no identity's key
+    // is of: invalid, though the binding cannot be read.
+    let two = raw(&p, text_spec(), 0, text("two"), Some(vec![ib, ib]), Some(2), Some(sum), None, None, "two");
+    let notext = raw(&p, text_spec(), 0, vec![], Some(vec![ib]), Some(2), Some(sum), None, None, "notext");
+    let acked = raw(&p, text_spec(), 0, text("acks"), Some(vec![ib]), Some(2), Some(sum), None, Some(vec![ib]), "acked");
+    let mut other = raw(&p, text_spec(), 0, text("other"), Some(vec![ib]), Some(2), Some(sum), None, None, "other");
+    other.signature = no_founding_scheme();
+    for a in [two, notext, acked, other] {
         let id = w.add(&a);
         assert_eq!(w.v.status(&id), Status::Invalid);
     }
-    // An act of a specification this verifier does not implement, carrying
-    // acks, where it does not know Money's and Agreements' hashes: unknown.
-    let mut blind = mor_core::chain::Verifier::new(identity_spec());
-    blind.add(w.v.get(&p.id).unwrap().act.clone()).unwrap();
-    blind.add(base.clone()).unwrap();
-    let cmip = raw(&p, sha256(b"a cMIP"), 0, vec![], Some(vec![ib]), Some(2), Some(sum), None, Some(vec![ib]), "cmip", None);
-    let id = blind.add(cmip).unwrap();
-    assert_eq!(blind.status(&id), Status::Unknown);
 }
 
 // ---------------------------------------------------------------- F297
@@ -455,24 +451,25 @@ fn a_scoped_act_whose_binding_is_not_held_is_unknown_5_5c() {
     let mut scoped = col.clone();
     scoped.sign = key;
     scoped.binding = grant.id();
-    let a = raw(&scoped, sha256(b"a cMIP"), 0, vec![], Some(vec![]), Some(1), Some(ZERO_HASH), None, None, "scoped", None);
+    let a = raw(&scoped, sha256(b"a cMIP"), 0, vec![], Some(vec![]), Some(1), Some(ZERO_HASH), None, None, "scoped");
     let id = w.add(&a);
     assert_eq!(w.v.status(&id), Status::Unknown, "its grant is not held");
     w.add(&grant);
     assert_eq!(w.v.status(&id), Status::Scoped);
 }
 
-/// Freeze suite v28, 8.4: an identity born under a signing scheme a client
-/// lacks: its rotation the client can verify, and every act under it,
-/// unknown, never invalid.
+/// An identity born under a scheme that is no signing key's: "no act is unchecked
+/// for its scheme" (the frame, §3), so its genesis is invalid (rule 1), and so is
+/// every act under it. The older draft called them unknown (8.4 of the freeze
+/// suite v28).
 #[test]
-fn an_identity_born_under_a_scheme_the_client_lacks_is_unknown_8_4() {
+fn an_identity_born_under_another_scheme_is_invalid() {
     let mut w = World::new();
     let template = w.operator("template");
-    let sig = unknown_scheme_signature();
-    let chain_key = slh("newcomer", 0, 3);
-    let g = mor_core::identity::Payload::Genesis(mor_core::identity::Genesis {
-        signing_key: Some(mor_core::identity::SigningKey { scheme: sig.scheme.clone(), key: sig.key.clone() }),
+    let sig = no_founding_scheme();
+    let chain_key = slh("newcomer", 0);
+    let g = IdentityAct::Genesis(Genesis {
+        signing_key: SigningKey { scheme: sig.scheme, key: sig.key.clone() },
         chain_key: commit(&chain_key),
         homes: vec![own_home()],
         rule: None,
@@ -484,7 +481,7 @@ fn an_identity_born_under_a_scheme_the_client_lacks_is_unknown_8_4() {
         type_: 0,
         prev: None,
         objects: None,
-        payload: g.to_map(),
+        payload: g.to_map().unwrap(),
         position: None,
         summary: None,
         acks: None,
@@ -495,12 +492,13 @@ fn an_identity_born_under_a_scheme_the_client_lacks_is_unknown_8_4() {
     };
     let ga = act::make(&inside, &[1; 32], &[2; 24], &Addressing { signer: None, binding: None, public: true, to: None }, |_| sig.clone());
     let gid = w.add(&ga);
-    assert_eq!(w.v.resolve(&gid).stop, Stop::GenesisUnknown);
-    let p = Person { name: "newcomer".into(), id: gid, gen: 0, sign: template.sign.clone(), chain_key, binding: gid, position: 0, tip: gid, scheme: 3, seq: vec![], log: vec![], last_summary: None, cite: None, keyless: false };
+    assert_eq!(w.v.status(&gid), Status::Invalid);
+    assert_eq!(w.v.resolve(&gid).stop, Stop::GenesisInvalid);
+    let p = Person { name: "newcomer".into(), id: gid, chain_key, binding: gid, tip: gid, ..template };
     let (r, mut q) = w.rotate(&p, Rot::default());
-    assert_eq!(w.v.status(&r), Status::Unknown, "a rotation the client can verify, of a chain it cannot resolve");
+    assert_eq!(w.v.status(&r), Status::Invalid, "a rotation of no identity");
     let post = w.post(&mut q, "under the new key");
-    assert_eq!(w.v.status(&post), Status::Unknown);
+    assert_eq!(w.v.status(&post), Status::Invalid);
 }
 
 /// F298, "a chain it cannot resolve": an act bound to a rotation this
