@@ -32,6 +32,7 @@
 //! 5. If nothing counts, the chain ends at the position before.
 
 use crate::act::{Act, ActError, Inside};
+use crate::answers::{Answer, Lacking, Names, Word};
 use crate::hash::Hash;
 use crate::identity::{
     self, check_everyday_shape, check_genesis, check_chain_signature_shape, check_homeless_path_objects, check_rotation_shape, check_witness_shape, names, types, ChainState,
@@ -40,7 +41,7 @@ use crate::identity::{
 use crate::lock::ContentKey;
 use crate::merkle;
 use crate::mmr;
-use crate::money::{self, rules};
+use crate::money::rules;
 use crate::sig::{self, Verdict};
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
@@ -49,6 +50,10 @@ use std::rc::Rc;
 /// What the older Agreements module still asks of an older draft's Money.
 mod older_money;
 pub use older_money::TagCount;
+
+/// Every part's answers on one act, apart.
+mod record;
+use record::Found;
 
 // ---------------------------------------------------------------- held acts
 
@@ -83,6 +88,11 @@ impl Held {
             Some(Ok(p)) if self.verdict == Verdict::Valid => Some(p),
             _ => None,
         }
+    }
+
+    /// An act of an identity chain that passed the checks that need no other.
+    fn is_chain_act(&self) -> bool {
+        matches!(&self.identity, Some(Ok(Payload::Genesis(_) | Payload::Rotation(_) | Payload::ChainSignature(_))))
     }
 }
 
@@ -180,6 +190,16 @@ impl Resolution {
         match &self.stop {
             Stop::Pending(c) | Stop::Contested(c) => c,
             _ => &[],
+        }
+    }
+
+    /// What is lacking where the chain cannot be read from its first act: the
+    /// genesis, whose act id is the identity, or the scheme it is signed under.
+    fn lacks_genesis(&self) -> Option<Lacking> {
+        match self.stop {
+            Stop::NoGenesis if self.links.is_empty() => Some(Lacking::Act(self.identity)),
+            Stop::GenesisUnknown if self.links.is_empty() => Some(record::older_scheme(self.identity)),
+            _ => None,
         }
     }
 }
@@ -340,9 +360,10 @@ pub struct Verifier {
     /// Agreements hashes (Envelopes rules 18 and 19, F110; step 15 review,
     /// E5). Unset: such an act is judged as any other specification's.
     never_ack_specs: Option<(Hash, Hash)>,
-    /// The fingerprints Money's rules read by: the text's Money and Text's
+    /// The names of the parts this verifier was told, each at once with what
+    /// told it: Money's and Text's are the ones Money's rules read by
     /// ([`Verifier::knowing_money`]).
-    money: Option<rules::Parts>,
+    names: Names,
     acts: BTreeMap<Hash, Held>,
     by_type: BTreeMap<u64, Vec<Hash>>,
     by_signer: BTreeMap<Hash, Vec<Hash>>,
@@ -507,7 +528,7 @@ impl Verifier {
             identity_spec,
             ack_specs: None,
             never_ack_specs: None,
-            money: None,
+            names: Names { identity: Some(identity_spec), ..Names::default() },
             acts: BTreeMap::new(),
             by_type: BTreeMap::new(),
             by_signer: BTreeMap::new(),
@@ -539,6 +560,8 @@ impl Verifier {
     /// ... MUST NOT carry `acks`; an act that does is invalid"; F110).
     pub fn knowing_envelopes_and_text(mut self, envelopes: Hash, text: Hash) -> Self {
         self.never_ack_specs = Some((envelopes, text));
+        self.names.envelopes = Some(envelopes);
+        self.names.text.get_or_insert(text);
         self
     }
 
@@ -547,7 +570,8 @@ impl Verifier {
     /// Text act. Without this, an act of Money is to it an act of a
     /// specification it does not know.
     pub fn knowing_money(mut self, money: Hash, text: Hash) -> Self {
-        self.money = Some(rules::Parts { money, text });
+        self.names.money = Some(money);
+        self.names.text = Some(text);
         self
     }
 
@@ -765,7 +789,7 @@ impl Verifier {
             identity_spec: self.identity_spec,
             ack_specs: self.ack_specs,
             never_ack_specs: self.never_ack_specs,
-            money: self.money,
+            names: self.names,
             acts: self.acts.clone(),
             by_type: self.by_type.clone(),
             by_signer: self.by_signer.clone(),
@@ -1157,24 +1181,20 @@ impl Verifier {
     /// What Money answers of an act held, apart from every other part's
     /// answer and never folded into one verdict: the answers its own bytes,
     /// its outside and the Text act its route names decide, each with its
-    /// ground, or why it is not a Money act ([`rules::check`]). No answer
+    /// ground, "not a Money act" among them ([`rules::check`]). No answer
     /// here is valid, and an empty list is no such answer. `None` where the
     /// act is not held, does not name Money, or this verifier was not told
-    /// which specification Money is.
+    /// which specification Money is. In [`Verifier::record`] they stand in the
+    /// place of the act's own layer.
     ///
     /// A verifier holds an act here only once it has opened it, so a Text act
     /// it could not open is answered as one it does not hold: unchecked, both.
-    pub fn money(&self, act: &Hash) -> Option<Result<Vec<rules::Answer>, money::NotMoney>> {
+    pub fn money(&self, act: &Hash) -> Option<Vec<Answer>> {
         self.money_answers(self.acts.get(act)?)
     }
 
-    fn money_answers(&self, x: &Held) -> Option<Result<Vec<rules::Answer>, money::NotMoney>> {
-        rules::check(self.money.as_ref()?, &x.act.outside, &x.inside, |id| {
-            match self.acts.get(id) {
-                Some(text) => rules::Holds::Opened(&text.inside),
-                None => rules::Holds::No,
-            }
-        })
+    fn money_answers(&self, x: &Held) -> Option<Vec<Answer>> {
+        rules::check(&self.names, &x.act.outside, &x.inside, self)
     }
 
     /// Who uploaded a bake (Envelopes, "Bake"): its signer, where it names
@@ -1398,18 +1418,19 @@ impl Verifier {
 
     /// Whether `x`, a rotation or chain signature of `id`, passes the
     /// rotation checks at a position where another act counts ("Which
-    /// rotation counts"): it is not counting.
-    fn lost_at(&self, res: &Resolution, id: &Hash, x: &Held) -> bool {
+    /// rotation counts"): it is not counting. The act that counts there.
+    fn lost_at(&self, res: &Resolution, id: &Hash, x: &Held) -> Option<Hash> {
         let n = match x.payload() {
             Some(Payload::Rotation(r)) => r.position,
             Some(Payload::ChainSignature(c)) => c.position,
-            _ => return false,
+            _ => return None,
         };
         let n = n as usize;
         if n == 0 || n >= res.links.len() || res.links[n].act == x.id {
-            return false;
+            return None;
         }
-        self.candidates(id, n as u64, &res.links[n - 1].act, &res.states[n - 1]).iter().any(|c| c.id == x.id)
+        let lost = self.candidates(id, n as u64, &res.links[n - 1].act, &res.states[n - 1]).iter().any(|c| c.id == x.id);
+        lost.then_some(res.links[n].act)
     }
 
     /// Which rotation counts at the next position, read both ways for the
@@ -2152,16 +2173,16 @@ impl Verifier {
     /// Identity rule 49: a person's homeless rotation, at the position next
     /// to the chain's end, that a single valid objection from a live home
     /// of the old set names, is void. A collective's, or one an escape
-    /// endorsement carries, is not (section 11).
-    fn objection_voids(&self, cx: &mut Cx, id: &Hash, res: &Resolution, x: &Held) -> bool {
-        let Some(Payload::Rotation(r)) = x.payload() else { return false };
+    /// endorsement carries, is not (section 11). The objection.
+    fn objection_voids(&self, cx: &mut Cx, id: &Hash, res: &Resolution, x: &Held) -> Option<Hash> {
+        let Some(Payload::Rotation(r)) = x.payload() else { return None };
         if !r.homeless || r.position == 0 || res.links.len() as u64 != r.position {
-            return false;
+            return None;
         }
         let k = r.position as usize - 1;
         let (prev, ps) = (res.links[k].act, &res.states[k]);
         if r.prev != prev || ps.signing_key.is_none() || self.endorsements(id, &prev, ps, &x.id).next().is_some() {
-            return false;
+            return None;
         }
         let old = ps.operators();
         for oid in self.by_type.get(&types::OBJECTION).into_iter().flatten() {
@@ -2176,16 +2197,16 @@ impl Verifier {
                 continue;
             }
             if self.status_cx(cx, o) == Status::Valid {
-                return true;
+                return Some(*oid);
             }
         }
-        false
+        None
     }
 
     /// Whether a rotation or chain signature is built on a homeless rotation
     /// a valid objection voids: void with it ("Which rotation counts": "and
-    /// with it every rotation built on it"), never invalid.
-    fn built_on_voided(&self, cx: &mut Cx, id: &Hash, res: &Resolution, x: &Held) -> bool {
+    /// with it every rotation built on it"), never invalid. The objection.
+    fn built_on_voided(&self, cx: &mut Cx, id: &Hash, res: &Resolution, x: &Held) -> Option<Hash> {
         let prev_of = |h: &Held| match h.payload() {
             Some(Payload::Rotation(r)) => Some(r.prev),
             Some(Payload::ChainSignature(c)) => Some(c.prev),
@@ -2193,17 +2214,17 @@ impl Verifier {
         };
         let mut cur = x;
         for _ in 0..4096 {
-            let Some(p) = prev_of(cur) else { return false };
+            let p = prev_of(cur)?;
             if res.position_of(&p).is_some() {
-                return false;
+                return None;
             }
-            let Some(h) = self.acts.get(&p) else { return false };
-            if self.objection_voids(cx, id, res, h) {
-                return true;
+            let h = self.acts.get(&p)?;
+            if let Some(objection) = self.objection_voids(cx, id, res, h) {
+                return Some(objection);
             }
             cur = h;
         }
-        false
+        None
     }
 
     /// Homeless procedure steps 1, 3 (if `objections`), 4 and 5, and escape.
@@ -2321,20 +2342,20 @@ impl Verifier {
     /// count sits beyond what this verifier can resolve: at a position not
     /// yet decided, built on an act it does not hold (F298: unknown, never
     /// invalid). A rotation or chain signature at a decided position, or
-    /// built on a held act that does not count, is not.
-    fn beyond(&self, res: &Resolution, b: &Held) -> bool {
+    /// built on a held act that does not count, is not. The act not held.
+    fn beyond(&self, res: &Resolution, b: &Held) -> Option<Hash> {
         let mut cur = b;
         loop {
             let (position, prev) = match cur.payload() {
                 Some(Payload::Rotation(r)) => (r.position, r.prev),
                 Some(Payload::ChainSignature(c)) => (c.position, c.prev),
-                _ => return false,
+                _ => return None,
             };
             if cur.signer() != Some(&res.identity) || (position as usize) < res.links.len() || res.position_of(&prev).is_some() {
-                return false;
+                return None;
             }
             match self.acts.get(&prev) {
-                None => return true,
+                None => return Some(prev),
                 Some(p) => cur = p,
             }
         }
@@ -2348,46 +2369,44 @@ impl Verifier {
     /// bound to it, is pending, never invalid: it may count once the
     /// receipts it waits on arrive. A homeless rotation a valid objection
     /// voids is waited on by nothing: rotations built on it are left as
-    /// they were (rule 55: void with it).
-    fn on_waiting(&self, cx: &mut Cx, res: &Resolution, b: &Held) -> bool {
+    /// they were (rule 55: void with it). The act waited on.
+    fn on_waiting(&self, cx: &mut Cx, res: &Resolution, b: &Held) -> Option<Hash> {
         let n = res.links.len();
         if n == 0 || res.waiting().is_empty() {
-            return false;
+            return None;
         }
         // Back from `b` to an act the resolution waits on.
         let mut path = vec![b.id];
         let mut cur = b;
-        loop {
+        let waited_on = loop {
             let prev = match cur.payload() {
                 Some(Payload::Rotation(r)) => r.prev,
                 Some(Payload::ChainSignature(c)) => c.prev,
-                _ => return false,
+                _ => return None,
             };
             if cur.signer() != Some(&res.identity) || res.position_of(&prev).is_some() || path.len() > self.acts.len() {
-                return false;
+                return None;
             }
-            let Some(p) = self.acts.get(&prev) else { return false };
+            let p = self.acts.get(&prev)?;
             path.push(prev);
             if res.waiting().contains(&prev) {
                 if self.objected(cx, res, p) {
-                    return false;
+                    return None;
                 }
-                break;
+                break prev;
             }
             cur = p;
-        }
+        };
         // Forward again: each act a candidate on the state the one before
         // it would leave, at the next position.
         let mut prev = res.links[n - 1].act;
         let mut state = res.states[n - 1].clone();
         for (i, id) in path.iter().rev().enumerate() {
-            let Some(c) = self.candidates(&res.identity, (n + i) as u64, &prev, &state).into_iter().find(|c| &c.id == id) else {
-                return false;
-            };
+            let c = self.candidates(&res.identity, (n + i) as u64, &prev, &state).into_iter().find(|c| &c.id == id)?;
             prev = c.id;
             state = c.state;
         }
-        true
+        Some(waited_on)
     }
 
     /// Whether a homeless rotation `h` waited on at `res`'s next position
@@ -2476,14 +2495,14 @@ impl Verifier {
 
     /// [`Verifier::status`], within a resolution in progress.
     fn status_cx(&self, cx: &mut Cx, x: &Held) -> Status {
-        let money = self.money_answers(x);
-        let says = |w| matches!(&money, Some(Ok(answers)) if answers.iter().any(|a| a.word == w));
-        if matches!(money, Some(Err(_))) || says(rules::Word::Invalid) {
+        let money = self.money_answers(x).unwrap_or_default();
+        let says = |w: fn(&Word) -> bool| money.iter().any(|a| w(&a.word));
+        if says(|w| matches!(w, Word::NotAnActOfThatLayer(_) | Word::Invalid(_))) {
             return Status::Invalid;
         }
         match self.standing(cx, x) {
-            Status::Valid | Status::Disputed if says(rules::Word::NotValid) => Status::NotValid,
-            Status::Valid | Status::Disputed if says(rules::Word::Unchecked) => Status::Unknown,
+            Status::Valid | Status::Disputed if says(|w| matches!(w, Word::NotValid(_))) => Status::NotValid,
+            Status::Valid | Status::Disputed if says(|w| matches!(w, Word::Unchecked { .. })) => Status::Unknown,
             s => s,
         }
     }
@@ -2502,11 +2521,7 @@ impl Verifier {
         if matches!(x.format, Some(Err(_))) || matches!(x.identity, Some(Err(_))) {
             return Status::Invalid;
         }
-        let chain_act = matches!(
-            &x.identity,
-            Some(Ok(Payload::Genesis(_))) | Some(Ok(Payload::Rotation(_))) | Some(Ok(Payload::ChainSignature(_)))
-        );
-        if !chain_act {
+        if !x.is_chain_act() {
             // Everyday check 1; Envelopes draft 10, rule 13: an everyday act
             // carries `prev`, with at most one entry, a shape rule judged act
             // by act (Fable's E1; F328, Q1). Position and summary are not
@@ -2539,103 +2554,136 @@ impl Verifier {
         if x.verdict == Verdict::Unknown || self.acks_allowed(&x.inside).is_none() || text_pointer || tag_unheld {
             return Status::Unknown;
         }
-        if chain_act {
+        self.place(cx, x).status
+    }
+
+    /// What Identity finds of a held act: whether it counts in its identity's
+    /// chain, or, of an everyday act, what its binding and the rotations after
+    /// it make of it. The last part of [`Self::standing`], where every check
+    /// before it passes; [`Verifier::record`] asks it apart from them. Each way
+    /// out is the standing as it always was, with the text's rule that says it
+    /// and the act it names.
+    fn place(&self, cx: &mut Cx, x: &Held) -> Found {
+        if x.is_chain_act() {
             let who = x.signer().copied().unwrap_or(x.id);
             let res = self.resolve_cx(cx, &who);
-            return if res.position_of(&x.id).is_some() {
-                Status::Valid
-            } else if self.objection_voids(cx, &who, &res, x) || self.built_on_voided(cx, &who, &res, x) {
-                Status::Void
-            } else if res.waiting().contains(&x.id) || self.on_waiting(cx, &res, x) {
-                Status::Pending
-            } else if self.lost_at(&res, &who, x) {
-                Status::NotCounting
-            } else if matches!(res.stop, Stop::CannotTell(ref c) if c.contains(&x.id))
-                || (res.links.is_empty() && matches!(res.stop, Stop::NoGenesis | Stop::GenesisUnknown))
-                || self.beyond(&res, x)
-            {
-                // F298: a chain this verifier cannot resolve this far.
-                Status::Unknown
-            } else {
-                Status::Invalid
-            };
+            if res.position_of(&x.id).is_some() {
+                return Found::valid();
+            }
+            if let Some(objection) = self.objection_voids(cx, &who, &res, x).or_else(|| self.built_on_voided(cx, &who, &res, x)) {
+                let why = "an objection by a live home of the old list stands against it, or against a homeless rotation it is built on";
+                return Found::new(Status::Void, "rule 45", why).naming(objection);
+            }
+            let waits = res.waiting().contains(&x.id).then_some(x.id);
+            if let Some(rotation) = waits.or_else(|| self.on_waiting(cx, &res, x)) {
+                return Found::waits("rule 9", rotation);
+            }
+            if let Some(counts) = self.lost_at(&res, &who, x) {
+                return Found::new(Status::NotCounting, "rule 30", "another rotation counts at its position").naming(counts);
+            }
+            if matches!(res.stop, Stop::CannotTell(ref c) if c.contains(&x.id)) {
+                return Found::cannot_tell(x.id);
+            }
+            // F298: a chain this verifier cannot resolve this far.
+            if let Some(lacking) = res.lacks_genesis() {
+                return Found::new(Status::Unknown, "rule 11", "the genesis its identity begins with cannot be read").lacking(lacking);
+            }
+            if let Some(missing) = self.beyond(&res, x) {
+                return Found::new(Status::Unknown, "rule 11", "it is built on a chain act not held").lacking(Lacking::Act(missing));
+            }
+            let rule = if x.inside.type_ == types::GENESIS { "rule 1" } else { "rule 8" };
+            return Found::new(Status::Invalid, rule, "it fails the checks of its place in the identity chain");
         }
         let (Some(signer), Some(binding)) = (x.signer(), x.act.outside.binding.as_ref()) else {
-            return Status::Invalid;
+            return Found::new(Status::Invalid, "rule 7", "an everyday act names its signer and its binding");
         };
         let res = self.resolve_cx(cx, signer);
-        if res.links.is_empty() && matches!(res.stop, Stop::NoGenesis | Stop::GenesisUnknown) {
+        if let Some(lacking) = res.lacks_genesis() {
             // F298: the signer's genesis is not held, or is signed under a
             // scheme this client lacks: a chain it cannot resolve.
-            return Status::Unknown;
+            return Found::new(Status::Unknown, "rule 11", "the genesis its signer's chain begins with cannot be read").lacking(lacking);
         }
+        let wrong_key = || Found::new(Status::Invalid, "rule 7", "its signature is not by the signing key its binding set");
         let Some(k) = res.position_of(binding) else {
             if matches!(res.stop, Stop::CannotTell(ref c) if c.contains(binding)) {
-                return Status::Unknown;
+                return Found::cannot_tell(*binding);
             }
             // F436.1 (Identity, everyday check 2): an act bound to a rotation
             // an escape abandons is judged as rule 34 judges an act outside a
             // kept ancestry: void, or, relied on, valid and shown as disputed;
             // never silently invalid.
             if let Some(Payload::Rotation(r)) = self.acts.get(binding).and_then(|b| b.payload()) {
-                if self.escape_abandoned_at(signer, binding).is_some() {
+                if let Some(n) = self.escape_abandoned_at(signer, binding) {
                     if !r.signing_key.as_ref().is_some_and(|key| key.made(&x.act.signature)) {
-                        return Status::Invalid;
+                        return wrong_key();
                     }
+                    let escape = self.resolve(signer).links[n].act;
+                    let left_out = |status| Found::left_out(status, escape);
                     if self.recorded.contains(&x.id) {
-                        return Status::Disputed;
+                        return left_out(Status::Disputed);
                     }
                     return match self.acknowledged(cx, x) {
-                        Ack::Yes => Status::Disputed,
-                        Ack::Unknown => Status::Unknown,
-                        _ if self.keepers_unknown.contains(&x.id) => Status::Unknown,
-                        Ack::Pending => Status::Pending,
-                        Ack::No => Status::Void,
+                        Ack::Yes => left_out(Status::Disputed),
+                        Ack::Unknown => left_out(Status::Unknown),
+                        _ if self.keepers_unknown.contains(&x.id) => left_out(Status::Unknown),
+                        Ack::Pending => left_out(Status::Pending),
+                        Ack::No => left_out(Status::Void),
                     };
                 }
             }
-            if res.waiting().contains(binding) || self.acts.get(binding).is_some_and(|b| self.on_waiting(cx, &res, b)) {
-                return Status::Pending;
+            let waits = res.waiting().contains(binding).then_some(*binding);
+            if let Some(rotation) = waits.or_else(|| self.acts.get(binding).and_then(|b| self.on_waiting(cx, &res, b))) {
+                return Found::waits("rule 7", rotation);
             }
             // F128: a scoped key, installed by an act of a higher MIR. A
             // scoped key never signs an Identity act (rule 1a): a private
             // link act signed by one is invalid (F168, B4). F298: a binding
             // this verifier has not held, or a rotation beyond what it can
             // resolve, is unknown, never invalid.
-            return match self.acts.get(binding) {
-                None => Status::Unknown,
-                Some(b) if b.inside.spec != self.identity_spec && x.inside.spec == self.identity_spec && !x.act.outside.is_public() => Status::Invalid,
-                Some(b) if b.inside.spec != self.identity_spec && b.id != x.id => Status::Scoped,
-                Some(b) if self.beyond(&res, b) => Status::Unknown,
-                _ => Status::Invalid,
+            let Some(b) = self.acts.get(binding) else {
+                return Found::new(Status::Unknown, "rule 7", "the chain act its binding names is not held").lacking(Lacking::Act(*binding));
+            };
+            let why = "its binding names no chain act of its signer's that counts: the older draft's `Invalid`, where the text answers not valid of a rotation that can no longer count";
+            let unbound = Found::new(Status::Invalid, "rule 7", why).naming(*binding);
+            if b.inside.spec != self.identity_spec && x.inside.spec == self.identity_spec && !x.act.outside.is_public() {
+                return unbound;
+            }
+            if b.inside.spec != self.identity_spec && b.id != x.id {
+                return Found::scoped(*binding, b.inside.spec);
+            }
+            return match self.beyond(&res, b) {
+                Some(missing) => Found::new(Status::Unknown, "rule 7", "its binding names a chain act built on one not held").lacking(Lacking::Act(missing)),
+                None => unbound,
             };
         };
         if self.is_chain_signature(&res, k) || !res.states[k].signing_key.as_ref().is_some_and(|key| key.made(&x.act.signature)) {
-            return Status::Invalid;
+            return wrong_key();
         }
         // The rotation is judged first (F168, B5): an act it voids is void
         // whether or not anything was fetched.
         let judged = match self.judging(&res, k) {
-            Some(j) => match self.judge(cx, x, &res.links[j].act, signer) {
-                Judgement::Kept => Status::Valid,
-                Judgement::Disputed => Status::Disputed,
-                Judgement::Void => return Status::Void,
-                Judgement::Unknown | Judgement::MaybeKept => return Status::Unknown,
-                Judgement::Pending => return Status::Pending,
-            },
-            None => Status::Valid,
+            Some(j) => {
+                let rotation = res.links[j].act;
+                match self.judge(cx, x, &rotation, signer) {
+                    Judgement::Kept => Found::valid(),
+                    Judgement::Disputed => Found::left_out(Status::Disputed, rotation),
+                    Judgement::Void => return Found::left_out(Status::Void, rotation),
+                    Judgement::Unknown => return Found::left_out(Status::Unknown, rotation),
+                    Judgement::MaybeKept => return Found::maybe_kept(rotation),
+                    Judgement::Pending => return Found::left_out(Status::Pending, rotation),
+                }
+            }
+            None => Found::not_yet_judged(res.links[res.links.len() - 1].act),
         };
         // F152, F159: a private link act counts only if this verifier found
         // its sealed form at a home its signer's chain names at the act's
         // binding (a later move of homes does not void it). Found nowhere
         // there, it is unknown, never invalid.
         if x.inside.spec == self.identity_spec && !x.act.outside.is_public() {
-            let found = res.states[k]
-                .homes
-                .iter()
-                .any(|h| self.found.contains(&(x.id, h.operator.unwrap_or(*signer))));
-            if !found {
-                return Status::Unknown;
+            let homes = res.states[k].homes.iter().map(|h| h.operator.unwrap_or(*signer));
+            if !homes.clone().any(|home| self.found.contains(&(x.id, home))) {
+                let why = "its sealed form was not found at the homes its signer's chain names at its binding";
+                return homes.fold(Found::new(Status::Unknown, "rule 56", why), |f, home| f.lacking(Lacking::Relay(home)));
             }
         }
         judged

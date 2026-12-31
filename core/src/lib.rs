@@ -24,6 +24,14 @@
 //! - [`chain`]: which identity-chain act counts, and the standing of every
 //!   other act (Identity, "Verification procedures", "Validity rules").
 //!
+//! Every part's answers on one act (the MIR, `docs/mir/next/MIR.md`; the
+//! frame, §2, §3 and §5):
+//!
+//! - [`answers`]: the answers contract: the words of the frame's list, each
+//!   with its ground; the record of one act, every part's answers apart and
+//!   none folded into another; and what a verifier holds. Money's rules answer
+//!   in its types, and [`chain::Verifier::record`] gives it for an act held.
+//!
 //! Money (the MIR's Money part, `docs/mir/next/MIR.md`):
 //!
 //! - [`money`]: the formats of the four types (payee pointer, invoice,
@@ -58,6 +66,7 @@
 //! draft 6, Agreements draft 7 and Development draft 5.
 
 pub mod act;
+pub mod answers;
 pub mod cbor;
 pub mod chain;
 pub mod development;
