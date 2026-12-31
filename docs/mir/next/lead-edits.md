@@ -82,3 +82,14 @@ One line, the lead's own slip of the morning's item 9, told to him.
 - **Money, §3, the `rail` form.** "A list of `rails`, or of a vault's entries, with an entry twice is outside the format: not a Money act." becomes "A list of `rails` with an entry twice is outside the format: not a Money act; of a vault's entries, Outside a declaration's form, above." **Reason**: a declaration is no act, and the vault's case is answered as read as none in the declaration bullet; the `rail` bullet gave it a second word.
 
 Result sha256 `7767f9b8a01409ae55ce37b8baf699ad4bdaa34bdd3b0d62a62765a4cb01574a`, 1,946 lines.
+
+## 31 December (item 6 of the Dubsar lead's relay of 09:26: K3's follow-through)
+
+Four lines, mechanical consequences of K3 (his word of 30 December, 12:10: a cMIP or a Module may define act types), told to him. Development's rule 24's list of what a cMIP declares is left as it is, being a cMIP's list.
+
+- **The frame, §5.** "or with the cMIP's where a cMIP's type was named;" becomes "or with the specification's where a type a specification defines was named (Development, rule 16);".
+- **The frame, Appendix B, the common lines.** "a type a cMIP defines is written as that cMIP's `mspec` and the type's name, or `type` and its number where the cMIP gives no name;" becomes "a type a specification defines is written as that specification's `mspec` and the type's name, or `type` and its number where the specification gives no name;".
+- **Development, rule 8.** "A cMIP named at the inside's `spec` of an act of its own type declares no task by it (rule 16)." becomes "A specification named at the inside's `spec` of an act of its own type declares no task by it (rule 16)."
+- **Development, §8, the D1 line.** "an act whose type a cMIP defines (rule 16) | pointer: the cMIP, by its fingerprint, which is its MOR name | for each cMIP named" becomes "an act whose type a specification defines (rule 16) | pointer: the cMIP, or that specification, by its fingerprint, which is its MOR name | for each cMIP or specification named".
+
+Result sha256 `61c8c52a3919ed96abbe40904a8270ab1a00b49ff557a8e7892e4c7e2749ff05`, 1,946 lines.
