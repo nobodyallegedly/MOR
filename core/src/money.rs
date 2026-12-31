@@ -43,6 +43,7 @@
 pub mod rules;
 
 use crate::act::Inside;
+use crate::answers::{Answer, Ground, Part, Word};
 use crate::cbor::Value;
 use crate::hash::Hash;
 use crate::identity::Declaration;
@@ -87,19 +88,33 @@ pub struct NotMoney {
     pub why: &'static str,
 }
 
+impl NotMoney {
+    /// The format's sentence the bytes break: "field 3: a required field is
+    /// missing".
+    fn sentence(&self) -> String {
+        match self.at {
+            At::Type(n) => format!("type {n}: {}", self.why),
+            At::Field(n) => format!("field {n}: {}", self.why),
+            At::Key => self.why.into(),
+        }
+    }
+}
+
 impl fmt::Display for NotMoney {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "not a Money act: ")?;
-        match self.at {
-            At::Type(n) => write!(f, "type {n}: "),
-            At::Field(n) => write!(f, "field {n}: "),
-            At::Key => Ok(()),
-        }?;
-        f.write_str(self.why)
+        write!(f, "not a Money act: {}", self.sentence())
     }
 }
 
 impl std::error::Error for NotMoney {}
+
+/// As the answers contract carries it.
+impl From<NotMoney> for Answer {
+    fn from(e: NotMoney) -> Self {
+        let ground = Ground::new(Part::Money.at("§3"), e.sentence());
+        Answer::new(Part::Money, Word::NotAnActOfThatLayer(ground))
+    }
+}
 
 type R<T> = Result<T, NotMoney>;
 

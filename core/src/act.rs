@@ -12,6 +12,7 @@
 //! Signatures are carried and decoded here but not verified: that, and every
 //! rule that depends on who signed, is part 2 of the core library.
 
+use crate::answers::{Answer, Ground, Lacking, Part, Word};
 use crate::cbor::{self, CborError, Value};
 use crate::hash::{sha256, tag, tagged_hash, Hash, ZERO_HASH};
 use crate::lock::{self, ContentKey, Nonce};
@@ -59,6 +60,32 @@ impl fmt::Display for ActError {
 }
 
 impl std::error::Error for ActError {}
+
+impl ActError {
+    /// The frame's own answer on the bytes, in the answers contract's words (the
+    /// MIR, the frame, §3, Opening and Text in an act): "not an act" of bytes
+    /// outside the shape; invalid of an act whose hashes, key or text do not
+    /// hold; unchecked of one held in part. `act` is its id, where the outside
+    /// could be read.
+    pub fn answer(&self, act: Option<Hash>) -> Answer {
+        let rule = match self {
+            // "naming the lowest-numbered of rules 7 to 12 the string breaks"
+            // (Text, §7).
+            ActError::Text(e) => Part::Text.at(format!("rule {}", e.rule())),
+            _ => Part::Frame.at("§3"),
+        };
+        let mut ground = Ground::new(rule, self.to_string());
+        ground.names.extend(act);
+        let word = match self {
+            ActError::Cbor(_) | ActError::Shape(_) => Word::NotAnAct(ground),
+            ActError::Text(_) | ActError::LockedHash | ActError::Unlock | ActError::InsideCommitment => {
+                Word::Invalid(ground)
+            }
+            ActError::NoKey => Word::Unchecked { lacking: act.map(Lacking::Key).into_iter().collect(), ground },
+        };
+        Answer::new(Part::Frame, word)
+    }
+}
 
 impl From<CborError> for ActError {
     fn from(e: CborError) -> Self {

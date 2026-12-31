@@ -1,8 +1,12 @@
-//! What a Money act or declaration reads as, field by name, as
-//! `core/vectors/money.json` writes it: shared by the generator and the test
-//! that reads the file back.
+//! What a Money act or declaration reads as, field by name, and what Money's
+//! rules answer of an act, as `core/vectors/money.json` writes them: shared by
+//! the generator and the test that reads the file back.
 
+use mor_core::act::{Act, ActError, Inside};
+use mor_core::answers::{Answer, Holdings, Holds, HoldsSpecification, Part};
 use mor_core::cbor;
+use mor_core::hash::Hash;
+use mor_core::lock::ContentKey;
 use mor_core::money::{Amount, Declared, Named, Paid, Payload, Rail, VaultEntry};
 use serde_json::{json, Map, Value as J};
 
@@ -82,5 +86,49 @@ pub fn declared(d: &Declared) -> J {
         Declared::Vault(e) => json!({ "entries": e.iter().map(vault_entry).collect::<J>() }),
         Declared::Routing(n) => json!({ "routing": named(n) }),
         Declared::Custody(n) => json!({ "custody": named(n) }),
+    }
+}
+
+/// An answer of Money's: the word, the rule, and the act it names, if any.
+pub fn answer(a: &Answer) -> J {
+    assert_eq!(a.of, Part::Money.into());
+    let rule = &a.word.ground().unwrap().rule;
+    let mut one = json!({ "word": a.word.name(), "rule": rule.within(Part::Money) });
+    let names = a.word.names();
+    assert!(names.len() < 2);
+    if let Some(id) = names.first() {
+        one["names"] = hx(id);
+    }
+    one
+}
+
+/// The one act a verifier holds beside the act under check, if any, with its
+/// inside where it opened it.
+pub struct Beside(pub Option<(Act, Option<Inside>)>);
+
+impl Beside {
+    pub fn open(a: Act, key: Option<&ContentKey>) -> Self {
+        let inside = match a.open(key) {
+            Ok(x) => Some(x),
+            Err(ActError::NoKey) => None,
+            Err(e) => panic!("{e}"),
+        };
+        Beside(Some((a, inside)))
+    }
+}
+
+impl Holdings for Beside {
+    fn act(&self, id: &Hash) -> Holds<'_> {
+        match &self.0 {
+            Some((a, inside)) if a.id() == *id => match inside {
+                Some(x) => Holds::Fully(&a.outside, x),
+                None => Holds::InPart(&a.outside),
+            },
+            _ => Holds::No,
+        }
+    }
+
+    fn specification(&self, _: &Hash) -> HoldsSpecification {
+        HoldsSpecification::No
     }
 }

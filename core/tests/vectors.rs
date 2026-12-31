@@ -290,6 +290,8 @@ fn verdict_vectors() {
         Status::Scoped => "scoped",
     };
     let mut n = 0;
+    // Every act held in every case, by its status: its record agrees with it.
+    let mut judged = std::collections::BTreeMap::<&str, usize>::new();
     for layer in ["identity", "text", "envelopes", "money", "agreements"] {
         for c in f["cases"][layer].as_array().unwrap() {
             let what = c["name"].as_str().unwrap();
@@ -555,8 +557,14 @@ fn verdict_vectors() {
             };
             assert_eq!(got, c["verdict"], "{layer}: {what}");
             n += 1;
+            for id in c["acts"].as_array().unwrap().iter().map(h).filter(|id| !refused.contains(id)) {
+                *judged.entry(name(record_agrees(&v, &id))).or_default() += 1;
+            }
         }
     }
+    let words: Vec<&str> = judged.keys().copied().collect();
+    assert_eq!(words, ["disputed", "invalid", "not counting", "pending", "scoped", "unknown", "valid", "void"]);
+    assert_eq!(judged.values().sum::<usize>(), 6441);
     // Development: specifications decoded, the payment cMIP told from bytes.
     use mor_core::development::{Judged, Spec};
     for c in f["cases"]["development"].as_array().unwrap() {
@@ -775,52 +783,78 @@ fn money_format_vectors() {
     assert_eq!(n, 165);
 }
 
+/// The record of an act against the one word of its status, which it returns
+/// (the table at [`mor_core::chain::Verifier::record`]). `status` stops at the
+/// first check that fails; the record asks each apart, so it can hold more, and
+/// never less.
+fn record_agrees(v: &mor_core::chain::Verifier, id: &Hash) -> mor_core::chain::Status {
+    use mor_core::answers::{Answer, Part, Word};
+    use mor_core::chain::Status;
+    let (status, r) = (v.status(id), v.record(id).unwrap());
+    let refuses = |a: &Answer| matches!(a.word, Word::Invalid(_) | Word::NotAnAct(_) | Word::NotAnActOfThatLayer(_));
+    let word = r.identity().first().map(|a| a.word.name());
+    assert!(r.identity().len() < 2, "{r:?}");
+    match status {
+        Status::Invalid => assert!(r.answers().any(refuses), "{r:?}"),
+        Status::Unknown => assert!(r.answers().any(Answer::is_unchecked), "{r:?}"),
+        Status::NotValid => assert!(r.own().iter().any(|a| matches!(a.word, Word::NotValid(_))), "{r:?}"),
+        // Every check passes but Identity's, whose word it is.
+        s => {
+            let want = match s {
+                Status::Valid => "valid",
+                Status::Pending | Status::Scoped => "unchecked",
+                _ => "not valid",
+            };
+            assert_eq!(word, Some(want), "{r:?}");
+            assert!(r.frame().is_empty() && !r.answers().any(refuses), "{r:?}");
+        }
+    }
+    // Money's answers stand in Money's place, and nothing beside them.
+    if r.of() == Some(Part::Money.into()) {
+        let money = v.money(id).unwrap();
+        assert_eq!(r.own().len() + r.above().len(), money.len());
+        assert!(r.own().iter().chain(r.above()).all(|a| money.contains(a)), "{r:?}");
+    }
+    status
+}
+
 /// The rules of Money an act's own bytes decide (`money.json`, `rules`):
 /// every answer on each act, as the library gives it alone and as the chain
 /// verifier reports it, and the one word the act's standing is then given in.
 #[test]
 fn money_rules_vectors() {
+    use money_reads::Beside;
     use mor_core::act::Act;
+    use mor_core::answers::{Answer, Names};
     use mor_core::chain::{Status, Verifier};
-    use mor_core::money::rules::{self, Answer, Holds, Parts};
+    use mor_core::money::rules;
     use serde_json::json;
     let f = load("money.json");
     let r = &f["rules"];
-    let parts = Parts { money: h(&f["money"]), text: h(&r["text"]) };
+    let (money, text) = (h(&f["money"]), h(&r["text"]));
+    let names = Names { money: Some(money), text: Some(text), ..Names::default() };
     let act = |x: &J| {
         let a = Act::decode(&b(&x["act"])).unwrap();
         assert_eq!(a.id(), h(&x["id"]), "{}", x["name"]);
         (a, x.get("key").map(h))
     };
-    let written = |answers: &[Answer]| -> J {
-        let one = |a: &Answer| match a.names {
-            Some(id) => json!({ "word": a.word.as_str(), "rule": a.rule, "names": hex::encode(id) }),
-            None => json!({ "word": a.word.as_str(), "rule": a.rule }),
-        };
-        answers.iter().map(one).collect()
-    };
+    let written = |answers: &[Answer]| -> J { answers.iter().map(money_reads::answer).collect() };
     let cases = r["cases"].as_array().unwrap();
     for c in cases {
         let (a, key) = act(c);
-        let mut v = Verifier::new(h(&f["identity"])).knowing_money(parts.money, parts.text);
+        let mut v = Verifier::new(h(&f["identity"])).knowing_money(money, text);
         for g in r["geneses"].as_array().unwrap() {
             v.add(Act::decode(&b(g)).unwrap()).unwrap();
         }
         // The one act held beside it, opened or not.
-        let beside = c.get("holds").map(|x| {
+        let beside = c.get("holds").map_or(Beside(None), |x| {
             let (t, key) = act(r["beside"].as_array().unwrap().iter().find(|t| t["id"] == x["id"]).unwrap());
             let key = key.filter(|_| x["opened"] == true);
-            let inside = t.open(key.as_ref());
             assert_eq!(v.add_with_key(t.clone(), key.as_ref()).is_ok(), x["opened"] == true, "{}", c["name"]);
-            (t.id(), inside)
+            Beside::open(t, key.as_ref())
         });
-        let holds = |id: &Hash| match &beside {
-            Some((t, Ok(x))) if t == id => Holds::Opened(x),
-            Some((t, Err(ActError::NoKey))) if t == id => Holds::Unopened,
-            _ => Holds::No,
-        };
         let inside = a.open(key.as_ref()).unwrap();
-        let got = rules::check(&parts, &a.outside, &inside, holds).unwrap().unwrap();
+        let got = rules::check(&names, &a.outside, &inside, &beside).unwrap();
         assert_eq!(written(&got), c["answers"], "{}", c["name"]);
 
         // The chain verifier holds an act only once it has opened it, so one
@@ -833,8 +867,8 @@ fn money_rules_vectors() {
                 x["rule"] = json!("the frame, §4");
             }
         }
-        assert_eq!(written(&v.money(&id).unwrap().unwrap()), want, "{}", c["name"]);
-        let says = |w: &str| got.iter().any(|x| x.word.as_str() == w);
+        assert_eq!(written(&v.money(&id).unwrap()), want, "{}", c["name"]);
+        let says = |w: &str| got.iter().any(|x| x.word.name() == w);
         let status = if says("invalid") {
             Status::Invalid
         } else if says("not valid") {
@@ -844,7 +878,7 @@ fn money_rules_vectors() {
         } else {
             Status::Valid
         };
-        assert_eq!(v.status(&id), status, "{}", c["name"]);
+        assert_eq!(record_agrees(&v, &id), status, "{}", c["name"]);
     }
     assert_eq!(cases.len(), 33);
 }
