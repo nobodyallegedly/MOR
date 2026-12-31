@@ -262,6 +262,16 @@ Most are Agreements', under his two warnings; DubPay writes none of it and sends
 - **I9. Two live cases.** For B1: a service that pays an entry of its own and names Ben's invoice as answered; nothing refuses the receipt today, and B1's "paid the invoice's payee" does. For B8: a pending payment whose receipt also names a position its list does not have; what fails for certain decides, as B8's precedence says. Both confirm the leans; nothing to add.
 - **I10. Task 16's answer has no §7 row** (routing's sixth, 17:21). Money's §7 has unchecked for a routing cMIP not held and not valid for a receipt to the wrong entry, and no row for the entry a payment lands in. DubPay's row, the Dubsar lead's and the lead's: under shown, "the entry a payment lands in, by the routing declaration or the flow by default, or that there is none (H4) | rules 3 and 17, task 16". Joins H4.
 
+## Part J. From custody's rewrite (relayed 31 December, 18:21; Dubsar main 455406e, `reports/dubpay/wave-5/C/custody-draft-3.md`, §7 holds the leans) and one low note from DubLaw
+
+- **J1.** Task 17's row names an input that on the suite's rails rarely exists (joins B3): a sentence in the row or in rule 5's two-facts passage. Folded into B3's rewording of what the Module's answer holds.
+- **J2.** Whether a cMIP of task 17 may count what the acts do not strictly order, the rail's own "before" (a payment to the old entry mined before the rail's first witness of the change), or is bound to not shown there. B4 and B5 would make it moot by taking the order out of 5(b); if B4 is taken, one line says that the rail's own point of time is the Module's to state and task 17's cMIP may read it, as a cMIP's ground; if not, not shown. DubPay stands it in as its ground in the text.
+- **J3.** The receipt's word where no custody cMIP is named: shown of the two facts, or not shown of (b). DubPay's lean, shown; B5's lean is the same.
+- **J4.** Of which receipts task 17 is asked, so that two cMIPs of it agree (joins B5): B5 says "of a receipt to a vault entry a later rotation replaced, where the chain holds a custody declaration, and of nothing else".
+- **J5 (DubLaw, low).** 5.4.2(a) lists "an act of a forked line" among what is left out and not an act resting on a stopped tip, which 5.7.1 answers fork; no conflict, the MUST being 5.7.1's. Information; one word "(rule 5.7.1)" in (a) if he wants the pointer.
+
+*Custody's session counts main six lines off the pin, not four: the frame's §5 and Appendix B carry K3's follow-through too (`lead-edits.md`, 31 December); none touches custody. Consistent with the lead's record.*
+
 ## The order of the morning
 
 A1 to A10 first, each a sentence or two, A1 and B9 together as one principle; then B1 to B14, of which B4 and B7 change what a receipt and an invoice need, and the rest are clauses; then part C in one word, P4 and R1 among them; R2 with B6. Part E's P1 to P3 and part F's R3 need no word of their own; part G is one sentence in the frame, his; part H's H1 to H5 join B2, B4, B11 and B13 and item 2's sentence, H7 is one clause in rule 16, H6 is done; part I is Agreements' mostly (I1, I4 to I7), with I2, I3, I9 and I10 joining B6, C9, B1, B8 and H4. What he decides goes to `docs/mir/next/decided-edits.md` with his words, and the rules session that reads other acts runs after, with the held-acts contract as its first job.
