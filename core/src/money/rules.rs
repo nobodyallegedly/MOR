@@ -13,7 +13,7 @@
 //! | payee pointer, invoice, receipt | the route to a text (§3; the frame, §4) | not valid where it reaches no Text act; unchecked where an act on it is not held, not opened, or not followed here |
 //!
 //! **Each answer apart.** [`check`] gives one answer for each rule that has
-//! one to give, with the rule it is given under and the act it names, and
+//! one to give, in the answers contract's types ([`crate::answers`]), and
 //! never folds two into one verdict. The words are the frame's (§5); a rail
 //! Module's four words are the Module's, and none is given here.
 //!
@@ -23,10 +23,9 @@
 //!
 //! **What waits, and is no decision.** No rule here reads a payee pointer, a
 //! chain act, an invoice, a receipt or an act of Agreements other than the
-//! act under check, nor a rail Module's answer. Those answers wait for the
-//! held-acts contract of the first session after the merge: the checker
-//! reports each part's answers on one act apart, never folded
-//! (`docs/state-of-mor.md`). So the route is not followed past `serves` or
+//! act under check, nor a rail Module's answer. The contract those rules need
+//! is there, each part's answers on one act apart; the rules are not. So the
+//! route is not followed past `serves` or
 //! `answers`; whether the act `for` names begins an agreement is not asked,
 //! and an act made for anything else is shown like one made for an agreement
 //! (the frame, §4); what `serves` names is not shown (rule 8); and nothing is
@@ -34,85 +33,30 @@
 //! of an invoice end beyond its format, its route through the invoice it
 //! closes included.
 
-use super::{read_act, NotMoney, PayeePointer, Payload};
+use super::{read_act, PayeePointer, Payload};
 use crate::act::{Inside, Outside};
+use crate::answers::{Answer, Ground, Holdings, Holds, Lacking, Names, Part, Word};
 use crate::hash::Hash;
 use crate::text;
 
-/// The words of the frame's list (the frame, §5) that these rules give. "Not
-/// a Money act" is the format's: [`NotMoney`].
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Word {
-    /// The act's own bytes show that it cannot count as what it claims to be.
-    Invalid,
-    /// The act is held fully and fails a check the core makes.
-    NotValid,
-    /// The verifier lacks something it would need to answer: never a yes and
-    /// never a no.
-    Unchecked,
-    /// The act names it, and no more; the verdict is left to the layer that
-    /// holds the rule.
-    Shown,
-}
-
-impl Word {
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Word::Invalid => "invalid",
-            Word::NotValid => "not valid",
-            Word::Unchecked => "unchecked",
-            Word::Shown => "shown",
-        }
-    }
-}
-
-/// One answer on one act, with its ground.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Answer {
-    pub word: Word,
-    /// The rule it is given under.
-    pub rule: &'static str,
-    /// The act it names: the agreement the act is made for, or the act its
-    /// route to a text ends at.
-    pub names: Option<Hash>,
-    /// The ground in plain words, for a person.
-    pub why: &'static str,
-}
-
-/// The fingerprints these rules read by; both are fixed at the freeze.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Parts {
-    /// `MONEY`.
-    pub money: Hash,
-    /// Text's: an act is a Text act only under it.
-    pub text: Hash,
-}
-
-/// How a verifier holds an act (the frame, §3, Held, or not held).
-#[derive(Clone, Copy, Debug)]
-pub enum Holds<'a> {
-    /// Not held.
-    No,
-    /// Held in part: a private act, and not its key.
-    Unopened,
-    /// Held fully.
-    Opened(&'a Inside),
-}
-
-/// Every answer these rules give on one act. `None` where the act does not
-/// name Money; `Err` where it is not a Money act, and no rule is asked of it.
-/// `holds` is asked of one act alone, the first on the route to a text: the
-/// act `text` names, or, where there is no `text`, the one `serves` or
-/// `answers` names, whose content nothing here reads.
-pub fn check<'a>(
-    parts: &Parts,
+/// Every answer these rules give on one act, each marked Money's. "Not a Money
+/// act" is one of them, and then the only one: no rule is asked of such an act.
+/// `None` where the act does not name Money, and where `names` lacks Money's
+/// name or Text's.
+///
+/// `held` is asked of one act alone, the first on the route to a text: the act
+/// `text` names, or, where there is no `text`, the one `serves` or `answers`
+/// names, whose content nothing here reads.
+pub fn check(
+    names: &Names,
     outside: &Outside,
     inside: &Inside,
-    holds: impl FnOnce(&Hash) -> Holds<'a>,
-) -> Option<Result<Vec<Answer>, NotMoney>> {
-    let payload = match read_act(&parts.money, inside)? {
+    held: &(impl Holdings + ?Sized),
+) -> Option<Vec<Answer>> {
+    let (money, text) = (names.money?, names.text?);
+    let payload = match read_act(&money, inside)? {
         Ok(p) => p,
-        Err(e) => return Some(Err(e)),
+        Err(e) => return Some(vec![e.into()]),
     };
     let for_ = inside.for_.as_ref();
     // `payee` is the signer, or the root `for` names (rules 1 and 7).
@@ -132,7 +76,7 @@ pub fn check<'a>(
                 ));
             }
             out.extend(made_for(&p.payee, for_, "rule 4"));
-            out.extend(route(&parts.text, Some(p.text), None, holds));
+            out.extend(route(&text, Some(p.text), None, held));
         }
         Payload::Invoice(p) => {
             if !by_payee(&p.payee) {
@@ -142,21 +86,17 @@ pub fn check<'a>(
                 ));
             }
             out.extend(made_for(&p.payee, for_, "rules 4 and 7"));
-            out.extend(route(&parts.text, p.text, p.serves, holds));
+            out.extend(route(&text, p.text, p.serves, held));
         }
-        Payload::Receipt(p) => out.extend(route(&parts.text, p.text, p.answers, holds)),
+        Payload::Receipt(p) => out.extend(route(&text, p.text, p.answers, held)),
         Payload::InvoiceEnd(_) => {}
     }
-    Some(Ok(out))
+    Some(out)
 }
 
 fn invalid(rule: &'static str, why: &'static str) -> Answer {
-    Answer {
-        word: Word::Invalid,
-        rule,
-        names: None,
-        why,
-    }
+    let ground = Ground::new(Part::Money.at(rule), why);
+    Answer::new(Part::Money, Word::Invalid(ground))
 }
 
 /// Type 0: "Version 0, version 1 with `previous` written, or a later version
@@ -175,68 +115,62 @@ fn version(p: &PayeePointer) -> Option<Answer> {
 /// names, shown (under `shown_by`); made for another, invalid.
 fn made_for(payee: &Hash, for_: Option<&Hash>, shown_by: &'static str) -> Option<Answer> {
     let root = for_?;
-    Some(if root == payee {
-        Answer {
-            word: Word::Shown,
-            rule: shown_by,
-            names: Some(*root),
-            why: "made for an agreement: whether it counts in its name is Agreements' answer",
-        }
-    } else {
-        invalid("rule 4", "its `payee` is not the root its `for` names")
-    })
+    if root != payee {
+        return Some(invalid(
+            "rule 4",
+            "its `payee` is not the root its `for` names",
+        ));
+    }
+    let why = "made for an agreement: whether it counts in its name is Agreements' answer";
+    let shown = Word::Shown {
+        what: "the agreement it is made for".into(),
+        rests_on: Part::Agreements,
+        ground: Ground::new(Part::Money.at(shown_by), why).naming(*root),
+    };
+    Some(Answer::new(Part::Money, shown))
 }
 
 /// The route to a text (§3): by `text` where the act carries it, and
 /// otherwise through the act its `serves` or its `answers` names. `None`
 /// where it reaches a Text act.
-fn route<'a>(
+fn route(
     text_part: &Hash,
     text: Option<Hash>,
     through: Option<Hash>,
-    holds: impl FnOnce(&Hash) -> Holds<'a>,
+    held: &(impl Holdings + ?Sized),
 ) -> Option<Answer> {
-    let next = text.or(through);
-    let (word, rule, why) = match next.map(|id| holds(&id)) {
-        // The frame, §4: "An act of those four layers whose fields reach no
-        // Text act is not valid; one whose route to it runs through an act
-        // the verifier does not hold is unchecked."
-        None => (
-            Word::NotValid,
-            "the frame, §4",
-            "no field of it reaches a Text act",
-        ),
-        Some(Holds::No) => (
-            Word::Unchecked,
-            "the frame, §4",
-            "its route to a text runs through an act not held",
-        ),
-        Some(Holds::Unopened) => (
-            Word::Unchecked,
-            "§3",
-            "its route to a text runs through an act held and not opened",
-        ),
-        // The frame, §5: "A verifier that stops before it has followed every
-        // act an answer rests on answers unchecked, and says how far it
-        // followed."
-        Some(Holds::Opened(_)) if text.is_none() => (
-            Word::Unchecked,
-            "the frame, §5",
-            "its route to a text runs through this act, and is followed no further here",
-        ),
-        Some(Holds::Opened(x)) if is_text_act(text_part, x) => return None,
-        Some(Holds::Opened(_)) => (
-            Word::NotValid,
-            "the frame, §4",
-            "the act its `text` names is no Text act",
-        ),
+    // The frame, §4: "An act of those four layers whose fields reach no Text
+    // act is not valid; one whose route to it runs through an act the verifier
+    // does not hold is unchecked."
+    let frame = |why| Ground::new(Part::Frame.at("§4"), why);
+    let unchecked = |lacking: Lacking, ground: Ground| Word::Unchecked {
+        lacking: vec![lacking],
+        ground,
     };
-    Some(Answer {
-        word,
-        rule,
-        names: next,
-        why,
-    })
+    let word = match text.or(through).map(|id| (id, held.act(&id))) {
+        None => Word::NotValid(frame("no field of it reaches a Text act")),
+        Some((id, holds)) => match (holds, holds.lacking(&id)) {
+            (Holds::InPart(_), Some(key)) => {
+                let why = "its route to a text runs through an act held and not opened";
+                unchecked(key, Ground::new(Part::Money.at("§3"), why))
+            }
+            (_, Some(act)) => {
+                let why = "its route to a text runs through an act not held";
+                unchecked(act, frame(why))
+            }
+            // The frame, §5: "A verifier that stops before it has followed
+            // every act an answer rests on answers unchecked, and says how far
+            // it followed."
+            _ if text.is_none() => {
+                let why =
+                    "its route to a text runs through this act, and is followed no further here";
+                unchecked(Lacking::Past(id), Ground::new(Part::Frame.at("§5"), why))
+            }
+            (Holds::Fully(_, x), _) if is_text_act(text_part, x) => return None,
+            _ => Word::NotValid(frame("the act its `text` names is no Text act").naming(id)),
+        },
+    };
+    Some(Answer::new(Part::Money, word))
 }
 
 /// Whether an act is a Text act: an act of Text, type 0, its payload in the

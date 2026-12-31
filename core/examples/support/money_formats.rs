@@ -19,13 +19,14 @@ mod reads;
 use crate::common::{
     commit, content_key_for, own_home, schnorr, signing_key, slh, text_spec, Person, World,
 };
-use mor_core::act::{self, Act, ActError, Addressing, Inside};
+use mor_core::act::{self, Act, Addressing, Inside};
+use mor_core::answers::Names;
 use mor_core::cbor::{self, Value};
 use mor_core::hash::{sha256, Hash};
 use mor_core::identity::{Declaration, Genesis, Payload as Id};
 use mor_core::lock::ContentKey;
 use mor_core::mmr::Mmr;
-use mor_core::money::rules::{self, Holds, Parts, Word};
+use mor_core::money::rules;
 use mor_core::money::{
     kinds, read_act, read_declaration, types, Amount, At, Declared, Invoice, InvoiceEnd, Named,
     NotInForm, Paid, PayeePointer, Payload, Rail, Receipt, VaultEntry,
@@ -1008,7 +1009,7 @@ fn forms() -> J {
 }
 
 /// An answer the rules must give: the word, the rule, and the act it names.
-type Want = (Word, &'static str, Option<Hash>);
+type Want = (&'static str, &'static str, Option<Hash>);
 
 /// An act a verifier holds beside the one under check, with its key where it
 /// is private and opened.
@@ -1028,7 +1029,7 @@ struct How<'a> {
 }
 
 struct Rules {
-    parts: Parts,
+    names: Names,
     payee: Person,
     another: Person,
     beside: Vec<J>,
@@ -1065,19 +1066,18 @@ impl Rules {
         let (a, key) = seal(signer, &x, &x.encode(), how.public);
         signer.seq.push(a.id());
 
-        let beside = how.beside.map(|b| (b.act.id(), b.act.open(b.key.as_ref())));
-        let holds = |id: &Hash| match &beside {
-            Some((held, Ok(x))) if held == id => Holds::Opened(x),
-            Some((held, Err(ActError::NoKey))) if held == id => Holds::Unopened,
-            _ => Holds::No,
-        };
+        let beside = how.beside.map_or(reads::Beside(None), |b| {
+            reads::Beside::open(b.act.clone(), b.key.as_ref())
+        });
         let opened = a.open(Some(&key)).unwrap();
-        let got = rules::check(&self.parts, &a.outside, &opened, holds);
-        let got: Vec<Want> = got
-            .unwrap()
-            .unwrap()
+        let got = rules::check(&self.names, &a.outside, &opened, &beside).unwrap();
+        let got: J = got.iter().map(reads::answer).collect();
+        let want: J = want
             .iter()
-            .map(|a| (a.word, a.rule, a.names))
+            .map(|(word, rule, names)| match names {
+                Some(id) => json!({ "word": word, "rule": rule, "names": hex::encode(id) }),
+                None => json!({ "word": word, "rule": rule }),
+            })
             .collect();
         assert_eq!(got, want, "{name}");
 
@@ -1086,20 +1086,13 @@ impl Rules {
             "type": p.type_(),
             "act": hex::encode(a.encode()),
             "id": hex::encode(a.id()),
-            "answers": [],
+            "answers": want,
         });
         if !how.public {
             case["key"] = json!(hex::encode(key));
         }
-        if let Some((id, x)) = &beside {
-            case["holds"] = json!({ "id": hex::encode(id), "opened": x.is_ok() });
-        }
-        for (word, rule, names) in want {
-            let mut answer = json!({ "word": word.as_str(), "rule": rule });
-            if let Some(id) = names {
-                answer["names"] = json!(hex::encode(id));
-            }
-            case["answers"].as_array_mut().unwrap().push(answer);
+        if let Some((held, x)) = &beside.0 {
+            case["holds"] = json!({ "id": hex::encode(held.id()), "opened": x.is_some() });
         }
         self.out.push(case);
     }
@@ -1123,12 +1116,13 @@ fn rules() -> J {
         .map(|(g, _)| json!(hex::encode(g.encode())))
         .collect();
     let id = payee.id;
-    let parts = Parts {
-        money: money(),
-        text: text_spec(),
+    let names = Names {
+        money: Some(money()),
+        text: Some(text_spec()),
+        ..Names::default()
     };
     let mut c = Rules {
-        parts,
+        names,
         payee,
         another,
         beside: vec![],
@@ -1138,14 +1132,14 @@ fn rules() -> J {
     let words = |s: &str| (Value::Uint(0), Value::Text(s.into()));
     let text = c.beside(
         "a Text act",
-        parts.text,
+        text_spec(),
         TEXT_ACT,
         vec![words("Where I am paid.")],
         true,
     );
     let private = c.beside(
         "a private Text act",
-        parts.text,
+        text_spec(),
         TEXT_ACT,
         vec![words("What this is for.")],
         false,
@@ -1164,14 +1158,14 @@ fn rules() -> J {
         ),
         c.beside(
             "an act of Text of type 1, which Text does not define",
-            parts.text,
+            text_spec(),
             1,
             vec![words("Where I am paid.")],
             true,
         ),
         c.beside(
             "an act of Text with a field its format does not list",
-            parts.text,
+            text_spec(),
             TEXT_ACT,
             vec![words("Where I am paid."), (Value::Uint(2), Value::Uint(0))],
             true,
@@ -1180,9 +1174,9 @@ fn rules() -> J {
     let no_text = &not_texts[0];
 
     const FRAME_4: &str = "the frame, §4";
-    let invalid = |rule| (Word::Invalid, rule, None);
-    let unchecked = |id| (Word::Unchecked, FRAME_4, Some(id));
-    let not_valid = |id| (Word::NotValid, FRAME_4, id);
+    let invalid = |rule| ("invalid", rule, None);
+    let unchecked = |id| ("unchecked", FRAME_4, Some(id));
+    let not_valid = |id| ("not valid", FRAME_4, id);
 
     let root = stand_in("an agreement's root");
     let not_held = stand_in("a Text act not held");
@@ -1281,7 +1275,7 @@ fn rules() -> J {
         "payee pointer: made for the agreement its `payee` names",
         paying(root),
         How { for_, ..how },
-        &[(Word::Shown, "rule 4", for_)],
+        &[("shown", "rule 4", for_)],
     );
     c.case(
         "payee pointer: made for an agreement, its `payee` the signer",
@@ -1315,7 +1309,7 @@ fn rules() -> J {
             beside: Some(&unopened),
             ..how
         },
-        &[(Word::Unchecked, "§3", Some(private.act.id()))],
+        &[("unchecked", "§3", Some(private.act.id()))],
     );
     c.case(
         "payee pointer: its Text act private, and opened",
@@ -1413,7 +1407,7 @@ fn rules() -> J {
             for_,
             ..how
         },
-        &[(Word::Shown, "rules 4 and 7", for_)],
+        &[("shown", "rules 4 and 7", for_)],
     );
     c.case(
         "invoice: made for an agreement, its `payee` the signer",
@@ -1526,7 +1520,7 @@ fn rules() -> J {
     );
 
     json!({
-        "text": hex::encode(parts.text),
+        "text": hex::encode(text_spec()),
         "geneses": geneses,
         "beside": c.beside,
         "cases": c.out,
