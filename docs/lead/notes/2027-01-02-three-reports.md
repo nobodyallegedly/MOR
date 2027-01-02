@@ -220,3 +220,4 @@ The order the lead proposes, with coffee: the eight questions and three lites, o
 
 - **A4.** The line between invalid and not valid is finality; one sentence in the frame's §5; no part's word moves ("Agreed", 21:01).
 - **B10.** A rotation that commits the key that signs it is invalid, rule 8 ("Agreed", 21:03). The chain verifier follows.
+- **B11.** A rotation declaring a key that is no point of its curve is invalid, §3 and rule 8 ("Invalid…", 21:06). The chain verifier follows.

@@ -847,3 +847,12 @@ B10 of the fold, put as a card of four outcomes (invalid; not valid; allowed, th
 1. **Identity, rule 8.** "…commits a next chain key at field 3, whose commitment names scheme 2;" becomes "…commits a next chain key at field 3, whose commitment names scheme 2 and is not the commitment of the key that signs it, since a chain key signs once (§2, rule 12): a rotation that commits the key that signs it is invalid, from its own bytes;".
 
 The chain verifier (`core/src/chain.rs`) follows in Identity's next session. Result sha256 `e56922d12021597b932807fd0b8c59e3a26bfd90ee9b75d80862773367ad4346`, 1,957 lines.
+
+## 2 January 2027, evening: a declared signing key that is no point of its curve (the ledger: the Then line of 21:06)
+
+B11 of the fold, put as a card of four outcomes (invalid; not valid; counts, signs nothing; client's business), no lean marked. His words: "Invalid… I was not aware of that detail about signatures. That’s a lot of unusable ones". The wording is the lead's.
+
+1. **Identity, §3, the schemes table's note.** "A key or a signature of a founding scheme whose length is not the table's makes the act invalid." gains "; so does a key of scheme 1 that is no point of its curve, which is no key: a verifier checks it where a rotation declares one (rule 8), a genesis or a signature showing it by itself."
+2. **Identity, rule 8.** "whose scheme is 1," becomes "whose scheme is 1 and which is a point of its curve (§3),".
+
+The chain verifier follows. Result sha256 `dc3cc72a74a30fcc7d44f3decc36704bcaf6a29d1dbf5d0b99d564d39c65958a`, 1,957 lines.
