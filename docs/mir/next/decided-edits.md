@@ -684,3 +684,12 @@ His word: "Yes", to B5 as the lead put it (with J3 and J4 folded): one clause in
 1. **Money, rule 5, the task 17 sentence.** "…is task 17's answer, through the custody declaration (§5); where the chain holds none, the socket asks nothing, and this part states both facts;" becomes "…is task 17's answer, through the custody declaration (§5), asked of a receipt to a vault entry that change replaced and of nothing else; where the chain holds none, the socket asks nothing, and the receipt is read as the two-facts case below, shown, the replaced entry standing as the disowned pointer does;".
 
 Result sha256 `0a6626a30ba8266e2245973ef5db9e3ca5d152d298b42f368dc3b0b098622dfc`, 1,947 lines.
+
+## 2 January 2027, a receipt neither side signed is a record (the ledger: "The pow wow on the list", the Then line of 14:05)
+
+His word: "Yes. It’s really legalese…", to B6 as the lead put it, with I2 (DubPay) and B9's principle folded. The wording is the lead's.
+
+1. **Money, rule 11.** Added at the end: "A receipt signed by neither the payee nor the payer is shown, a record anyone may publish: it settles no invoice (rule 15) and carries no refund route (rule 16); what it counts for under an agreement is Agreements'."
+2. **Money, §7, the shown row of rule 11.** "the payee's contrary receipt beside the payer's" becomes "the payee's contrary receipt beside the payer's; a receipt signed by neither side, which settles no invoice and carries no refund route".
+
+Result sha256 `a405cc67f5b38d777854073ca8db36fae8f3c0a38c9af06dd3dae8f2664069f8`, 1,947 lines.
