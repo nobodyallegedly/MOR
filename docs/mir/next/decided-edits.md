@@ -627,3 +627,13 @@ His words: "I think two anchored acts can still create a fork, it depends on sce
 2. **Agreements, 5.7.2.** "two anchored acts are no fork (rule 5.9.5)" becomes "two anchored acts the record orders are no fork (rule 5.9.5)".
 
 Result sha256 `84c452a2915872b3341a5fa3ea8aaa6f658120ab3b606577f5bcd9254bd49c6d`, 1,947 lines.
+
+## 2 January 2027, the payee of a payment, and an invoice settled only by a payment to its payee (the ledger: "The pow wow on the list", the Then line of 12:15)
+
+His word: "Agreed". Item B1 (the stranger's S-12; the conversion session's live case). With it A10's one word, the lead's, since it changes no rule ("takes Agreements' answer" read as "waits" to the stranger). The wording is the lead's.
+
+1. **Money, §2, Payee.** Added: "Of an invoice, its `payee`; of a payment, the identity, or the agreement by its root, whose pointer or vault `paid` names."
+2. **Money, rule 15.** "answers that invoice (rule 13), and moved" becomes "answers that invoice (rule 13), paid the invoice's payee (§2), and moved".
+3. **Money, rule 4 (A10).** "This part shows such pointers and takes Agreements' answer." becomes "This part shows such pointers and leaves to Agreements' answer which counts."
+
+Result sha256 `6efa67811a22485e3c8c224221974ea342e005907f33959e9e5752ce8968db11`, 1,947 lines.

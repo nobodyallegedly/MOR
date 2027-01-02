@@ -468,6 +468,8 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - *Arrived at (to check):* after a resolve the line stays pointer to pointer, the next pointer naming the last pointer of the continued branch; the resolve is the proof of which branch continued; a payment to a tip while the fork stood states two facts, shown; the order against a resolve is as against a rotation.
 - Then (12:10–12:11): A9, anchored pointers. He: "I think two anchored acts can still create a fork, it depends on scenario. Or am I wrong?" The lead: right, the record removes a fork only where it orders the two acts; two at one point the Module cannot order stay a fork (task 11's row, 5.4.5), and 5.7.2's "two anchored acts are no fork" said it too broadly. He: "Agreed". Entered (`decided-edits.md`, 2 January; sha256 84c452a2…).
 - *Arrived at (to check):* an anchoring orders nothing for Money; two pointers naming one `previous` are a fork for Money though anchored, until a resolve, which may rest on the record where it orders them; in Agreements, two anchored acts the record orders are no fork.
+- Then (12:15): part A done (A10 needing nothing but one word of the lead's); B1, the payee of a payment undefined and an invoice settled by a payment to someone else. He: "Agreed". Entered (`decided-edits.md`, 2 January; sha256 6efa6781…).
+- *Arrived at (to check):* the payee of a payment is whoever the pointer or vault `paid` names belongs to; an invoice is settled only by a payment to its own payee.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"
