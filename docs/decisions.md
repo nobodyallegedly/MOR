@@ -498,6 +498,8 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - *Arrived at (to check):* the body's cMIP may answer not valid of the Terms that name it, with its ground, as any socket's cMIP may of the act that names it.
 - Then (14:39–14:40): I7, `authors` where an agreement makes the Terms, a format cell. The lead: field 3 is required and an agreement's Terms have nobody to put there. He: "Wait… what did DubLaw do and what was the outcome?" (the lead: DubPay, not DubLaw; they named the delegate as a signer party to fill `authors`; the bytes pass and the delegate becomes a party to every order in their own name, a known party for the default ending condition; a format flaw). He: "Agreed with your lean". Entered (`decided-edits.md`, 2 January; field 3 optional under `for`; sha256 28a429ac…).
 - *Arrived at (to check):* Terms that carry `for` carry no `authors`, their author being the agreement; Terms carrying both are invalid; Terms carrying no `for` carry `authors` as before.
+- Then (14:43): H4, nowhere to pay. The lead: a routing cMIP by limits can find no entry that admits a payment and the text had no answer; task 16 may answer that there is none, a client then pays nowhere and says so, and a receipt to any entry fails (c). He: "I don’t see a cost. Agreed". Entered (`decided-edits.md`, 2 January; sha256 3f8bc52e…).
+- *Arrived at (to check):* task 16 may answer that there is no entry; a client given none pays nowhere and says so; a receipt to any entry then fails (c) and is not valid.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"

@@ -789,3 +789,13 @@ His words: "Wait… what did DubLaw do and what was the outcome?" (the lead: Dub
 4. **Agreements, §7, row 4.** Now reads: "Terms carrying no `for` whose signer is not among the parties they name as signers, or that carry no `authors`; a position in `authors` that names no party, or one not named as a signer; Terms carrying `for` and `authors`".
 
 The Agreements code (`core/src/agreements/`, the old draft) and its vectors follow in the Agreements session. Result sha256 `28a429ac08003a833b9476c8d0daa29940737376522bb88090f893cf6839b589`, 1,956 lines.
+
+## 2 January 2027, nowhere to pay (the ledger: "The pow wow on the list", the Then line of 14:43)
+
+His word: "I don’t see a cost. Agreed", to H4 as the lead put it. The wording is the lead's.
+
+1. **Money, rule 3.** "one entry of the payee's pointer or vault, from the bytes the payer sees;" becomes "one entry of the payee's pointer or vault, or that there is none, from the bytes the payer sees; where there is none, a receipt to any entry fails (c) (rule 5);". The client line gains ", and a client that is given no entry pays nowhere, and says so".
+2. **Money, §5, task 16.** Produces "one entry of the payee's pointer or vault, or that there is none, or, for a refund, whether anything bounds the route".
+3. **Money, §7, the shown row of task 16.** Gains ", or that there is none".
+
+Result sha256 `3f8bc52e7586c06d80e373f4e4bee1724eddb0e110e5aae8ec1cec5d3c04cc57`, 1,956 lines.
