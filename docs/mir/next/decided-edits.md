@@ -816,3 +816,18 @@ His words, in order: "K1… I am trying to understand exactly how it touches the
 1. **Text, §5, task 4, What a format may hide.** After "It MUST NOT add a character, a word or a line that the text's bytes do not hold." added: "A format displays this text's bytes and no other act's, whatever a line of the text names; a document made of other acts is media, read under a media type (Envelopes, task 5)."
 
 Result sha256 `a4cd73314b828932bd027a153333cf324c83f8817d23039ea4682720eb82618a`, 1,956 lines.
+
+## 2 January 2027, eight clauses of Parts K and L (the ledger: "The pow wow on the list", the Then line of 16:49)
+
+His word: "All agreed", to K2, K3, K4, L1, L2, L3, L5 and L6 as the lead put them (16:39), none changing a rule; L4 asked nothing. The wording is the lead's.
+
+1. **K2, the frame, Appendix A.** "`mspec`, the fingerprint of a specification;" becomes "`mspec`, the fingerprint of a specification, a chapter's name and the root's among them (Development, rule 21);".
+2. **K3, Agreements, 5.3.3 and §7.** "after the dissolution it counts for nothing new (rule 5.4.4)." becomes "…(rule 5.4.4), as does any act in its signer's own name within the agreement, which is shown, with that reason."; a §7 row: "shown | an act in its signer's own name within a dissolved agreement, which counts for nothing new | rule 5.3.3".
+3. **K4, Agreements, 5.9.4.** After "…and its own specification (the frame, §6)" added ", and so is a Statement whose `kind` socket carries parameters the kind's cMIP does not take".
+4. **L1, Development, §3, field 14.** "by their numbers in the format of the layer whose socket it fills, ascending, without repeats, so that Terms that lack one are invalid as Agreements says (Agreements, 5.9.4)." becomes "by their numbers in the format of the act that carries the socket, and, for a socket of Agreements, of the Terms, whose bytes supply what every cMIP of an agreement needs, a kind's included (Agreements, 5.9.4), ascending, without repeats, so that Terms that lack one are invalid as Agreements says."
+5. **L2, the frame, §4, `refs`.** "A reference of the first two forms is a knot for order (§3) and nothing else." becomes "…and nothing else to the core; a cMIP MAY read a reference under its own rules, for its own answer, and the core reads nothing more into it for that."
+6. **L3, Money, §8, M4.** "on a receipt, displayed, not compared" becomes "on a receipt, or on an invoice that has no block of its own, displayed, not compared".
+7. **L5, Agreements, §5, task 18's row, accepts.** After "task 22's answers" added ", and the answers of this part's other tasks on the acts its parts rest on, as the verifier holds them".
+8. **L6, Agreements, §5, task 18's row, produces.** "a reading for people," becomes "a reading for people, which MAY be the words themselves where the cMIP reads its parameters alone,".
+
+Result sha256 `32d9de37cb99859263391753787b0a4f095511347e4d20fdf53ddbaa0de8c0ab`, 1,957 lines. With this, every item of the list, Parts A to L, has his word or needed none; the three reports of 31 December remain to fold.
