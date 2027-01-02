@@ -742,3 +742,15 @@ His words: to the ten clauses put in one message, "If none change a rule, all ag
 11. **C13 (DubPay's P4), Development, field 14's cell.** Added at its end: "; absent where the cMIP needs nothing".
 
 Result sha256 `c7c0b229f419881b52f2a82325b1aed7d4c34ece583b4b82d9ede3258ba6d69f`, 1,955 lines. Part C of the list is answered (C7 and C12 earlier, as the lead's).
+
+## 2 January 2027, five clauses of parts H, I, J and R (the ledger: "The pow wow on the list", the Then line of 14:25)
+
+His word: "Trusting you with these ones.", to I4, I5, R2, H5 with I10, and J5 as the lead put them in one message, none changing a rule. The wording is the lead's.
+
+1. **I4 and I5, Agreements, §5, task 18's row.** "Money's answers on the receipts Statements name in `settlement`, … read through the receipt (rule 5.10.1)" becomes "Money's answers on the receipts Statements made within these Terms name in `settlement`, … read through the receipt (rule 5.10.1); the record the Terms name, through task 11, and the point of it the verifier has read".
+2. **R2, Money, rule 11.** Added after the payer's sentence: "A payee's receipt alone shows that money reached the payee's entry by the rail's proof, and not who paid; on a rail whose proof the payee can produce alone, the rail Module states it as a cost, and what such a receipt counts for under an agreement is Agreements'."
+3. **H5, Money, §3.** Added after "this part faults nothing in it.": "A routing or custody declaration naming a held specification that is no cMIP of its task is read as none; where the specification is not held, the entry, or the receipt, is unchecked."
+4. **I10, Money, §7.** A row added: "shown | the entry a payment lands in, by the routing declaration or the flow by default | rules 3 and 17; task 16" (H4's "or that there is none" waits on H4).
+5. **J5, Agreements, 5.4.2(a).** "(rule 5.6.2)" becomes "(rules 5.6.2 and 5.7.1)".
+
+Result sha256 `1a2d37c470fcd3c246824d9586abd1c48f3e05175b256e61a1e045e5f2ee3e5c`, 1,956 lines.
