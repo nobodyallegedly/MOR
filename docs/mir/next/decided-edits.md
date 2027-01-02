@@ -599,3 +599,13 @@ His words: "Agreed. MOR is law where the bytes… is becoming truer and truer". 
 The three own-bytes cases stay invalid (type 0). For the code: the rules' line-reading, the next Money session; vectors of acts.
 
 Result sha256 `a1e845b073f3eaaec2a6bda6e5a0bd19a3843c5ddf14d5ef2d490b37da2d1714`, 1,947 lines.
+
+## 2 January 2027, three on the pointer's line: A5, A6, A7 (the ledger: "The pow wow on the list", the Then line of 12:01)
+
+His words: "All three". Items A5 (the codemeister's C-5), A6 (the stranger's S-6) and A7 (C-6). A7 is Agreements', under his two warnings. The wording is the lead's.
+
+1. **Money, rule 1 (A5).** "a payee pointer whose signer is neither is invalid" becomes "a payee pointer whose signer is neither its payee nor acting for a payee agreement is invalid", rule 7's words.
+2. **Money, rule 1 (A6).** Added after "The pointer that counts is the latest act of that line while it is unbroken and unforked; its `rails` are the flow.": "Where the line forks, the last act before the fork is the pointer that counts until the fork is resolved (the frame, §3, Numbered lines)."
+3. **Agreements, 5.7.2 (A7).** "two such acts that count in the agreement's name (rule 5.5.1) and name the same `previous` are a fork of that line" becomes "… and name the same `previous`, or are two first acts of a numbered line (the frame, §3), are a fork of that line".
+
+Result sha256 `6e9c29ce1fe293906995bdb7ddd189788d0ef26a22e58dba8c3ac9f00f345ea9`, 1,947 lines.

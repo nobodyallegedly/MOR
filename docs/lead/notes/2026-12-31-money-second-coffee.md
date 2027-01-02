@@ -284,3 +284,4 @@ A1 to A10 first, each a sentence or two, A1 and B9 together as one principle; th
 - **A2.** The line is read from pointers that count ("Agreed", 11:52). Rule 1.
 - **A3.** A broken invoice is settled by nothing and closed by nothing ("Agreed", 11:56). Rule 15.
 - **A4.** A version that skips, or a wrong `previous`, not valid and no act of the line ("Agreed", 11:59). Rule 1; a §7 row.
+- **A5, A6, A7.** Rule 7's words in rule 1; the last act before a fork counts; two first acts are a fork in 5.7.2 ("All three", 12:01).
