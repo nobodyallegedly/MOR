@@ -1665,7 +1665,7 @@ The answers of the frame (the frame, §5), as this part gives them.
 | shown | `for`, naming the agreement | the frame, §4 |
 | shown | an act of another layer made for the agreement, beside that layer's answer | rule 5.5.1 |
 | shown | a closing pointer that does not dissolve | rule 5.4.4 |
-| shown | an act in its signer's own name within a dissolved agreement, which counts for nothing new | rule 5.3.3 |
+| shown | an act in its signer's own name within a dissolved agreement, which counts for nothing new | rule 5.3.2 |
 | shown | a copy held from elsewhere than the keepers, as evidence | rule 5.9.2 |
 | shown | a filling as shown | rule 5.11.2 |
 | shown | an act that would reach a filling and does not | rule 5.11.4 |

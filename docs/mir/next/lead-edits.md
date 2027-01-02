@@ -101,3 +101,7 @@ Two rows of Money's §7 said what rules 4 and 5 no longer say after B4 and B5 (`
 ## 2 January 2027, evening: K4's and I7's other places (the lead's, mechanical)
 
 DubLaw's note of 17:48: K4 (a Statement whose `kind` socket carries parameters the kind's cMIP does not take, invalid) was entered in 5.9.4 alone and belongs in three places; the other two, Agreements' §3 list of invalids and its step 6, and the §7 row of rules 5.9.4 and 5.9.6, now carry it. I7 (Terms carrying `for` carry no `authors`) had reached the step table's row 4 and not the prose list above it; the list now matches. Result sha256 `5be17915e59e4314d73c3c57fdcb306741240b4f7f5af3b85eaea6c95d7efbe9`.
+
+## 2 January 2027, night: K3's row cited a rule that does not exist (the lead's, mechanical)
+
+DubLaw's diff (17:56): the shown row entered with K3 cited "rule 5.3.2" as 5.3.3; the sentence is 5.3.2's. The row now cites 5.3.2; the note's entry of 16:49 in `decided-edits.md` names 5.3.3 and is left as written. Result sha256 `d1ab6e7bffd24c7a4949dc59dc0e2405c473284fc0da794d098bf94b2543f4cf`.
