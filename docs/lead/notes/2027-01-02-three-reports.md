@@ -232,3 +232,4 @@ The order the lead proposes, with coffee: the eight questions and three lites, o
 - **B10.** A rotation that commits the key that signs it is invalid, rule 8 ("Agreed", 21:03). The chain verifier follows.
 - **B11.** A rotation declaring a key that is no point of its curve is invalid, §3 and rule 8 ("Invalid…", 21:06). The chain verifier follows.
 - **B13.** `prev` (type 9) and `last summary` (type 13) dropped, numbers kept as gaps ("Agreed", 21:17). A format change; Identity's code and vectors follow.
+- **B31, and the rotation's `reason`.** Rule 18 narrowed to the key the rotation replaces; the rotation gains field 13, `reason = [kind, ? note]`, always present, displayed with not valid ("I think it work…", 21:36). A format change; Identity's code and vectors follow.
