@@ -222,6 +222,7 @@ Rules on every answer:
 - A verifier MUST NOT report that value moved except on a receipt, as Money says.
 - A verifier that stops before it has followed every act an answer rests on answers unchecked, and says how far it followed. It MUST NOT answer not shown or invalid because it stopped.
 - An act a verifier does not hold decides nothing (§3, Held, or not held). Where the acts held cannot compute an answer, the verifier says so, by unchecked, not shown or disputed, and leaves it to people.
+- A check that fails decides. Where one check of an act fails and another cannot be made, the answer is the failing check's word, not valid or invalid as its rule says, and the unchecked check is named beside it; an act is unchecked only where no check of it fails and one cannot be made. Each part runs its checks in the order it states, so that where two fail every verifier names the same reason first.
 
 ## 6. Sockets
 
@@ -1137,6 +1138,8 @@ No other field is written.
 A payload with a key not listed, without field 0, or with a value of another kind or length, is not a Money act.
 
 ## 4. The validity rules
+
+A verifier MUST run this part's checks in this order: the format (§2 and §3); the signer and `for` (rules 4, 7, 11 and 14); the route to a text (§3); the acts `paid`, `answers` and `closes` name (rules 5, 13 and 14); the rail Module and its answer (rules 6, 9 and 10); rule 5's three conditions; the sides (rules 11 and 12); the close (rules 14, 15 and 16). A check that fails decides, whatever a later check leaves unchecked (the frame, §5).
 
 ### Who is paid
 

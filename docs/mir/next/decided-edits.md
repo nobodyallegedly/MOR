@@ -702,3 +702,12 @@ His word: "Agreed", to B7 as the lead put it: the frame's word, not a definite n
 2. **Money, §7.** A row added: "unchecked | settled, where the invoice end names a receipt not held or one whose proof is unchecked | rule 15"; the settled row reads "of an invoice, as rule 15 says; not settled only where the acts are held and a condition fails".
 
 Result sha256 `7c14f8c5c188a0000cc218293b061aabca590cded92d4abace9610099f76905e`, 1,948 lines.
+
+## 2 January 2027, a check that fails decides; Money's checks in order (the ledger: "The pow wow on the list", the Then lines of 14:10–14:12)
+
+His words: to the choice between the frame and Money alone, "Explain how it would look in the frame please"; then "Ok, agreed". Item B8 of the list, I9 confirming. The wording is the lead's.
+
+1. **The frame, §5, Rules on every answer.** A bullet added after "An act a verifier does not hold decides nothing…": "A check that fails decides. Where one check of an act fails and another cannot be made, the answer is the failing check's word, not valid or invalid as its rule says, and the unchecked check is named beside it; an act is unchecked only where no check of it fails and one cannot be made. Each part runs its checks in the order it states, so that where two fail every verifier names the same reason first."
+2. **Money, §4, head.** Added: "A verifier MUST run this part's checks in this order: the format (§2 and §3); the signer and `for` (rules 4, 7, 11 and 14); the route to a text (§3); the acts `paid`, `answers` and `closes` name (rules 5, 13 and 14); the rail Module and its answer (rules 6, 9 and 10); rule 5's three conditions; the sides (rules 11 and 12); the close (rules 14, 15 and 16). A check that fails decides, whatever a later check leaves unchecked (the frame, §5)."
+
+Identity's rule 5, Text's rule 15 and Agreements' "one fault, one rule" stand as cases of the frame's bullet. Result sha256 `6047a767a752a52c4c03bd824617f6f3170ee1370de8d604a4492ddbe3416b6e`, 1,951 lines.
