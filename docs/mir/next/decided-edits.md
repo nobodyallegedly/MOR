@@ -693,3 +693,12 @@ His word: "Yes. It’s really legalese…", to B6 as the lead put it, with I2 (D
 2. **Money, §7, the shown row of rule 11.** "the payee's contrary receipt beside the payer's" becomes "the payee's contrary receipt beside the payer's; a receipt signed by neither side, which settles no invoice and carries no refund route".
 
 Result sha256 `a405cc67f5b38d777854073ca8db36fae8f3c0a38c9af06dd3dae8f2664069f8`, 1,947 lines.
+
+## 2 January 2027, settled is unchecked where the receipt named is not held (the ledger: "The pow wow on the list", the Then line of 14:07)
+
+His word: "Agreed", to B7 as the lead put it: the frame's word, not a definite no. The wording is the lead's.
+
+1. **Money, rule 15.** "the receipt fails a condition and the invoice is not settled, that named as lacking." becomes "settled is unchecked, the receipt or its proof named as lacking (the frame, §5); not settled is answered only where the verifier holds the acts and a condition fails."
+2. **Money, §7.** A row added: "unchecked | settled, where the invoice end names a receipt not held or one whose proof is unchecked | rule 15"; the settled row reads "of an invoice, as rule 15 says; not settled only where the acts are held and a condition fails".
+
+Result sha256 `7c14f8c5c188a0000cc218293b061aabca590cded92d4abace9610099f76905e`, 1,948 lines.

@@ -93,3 +93,7 @@ Four lines, mechanical consequences of K3 (his word of 30 December, 12:10: a cMI
 - **Development, §8, the D1 line.** "an act whose type a cMIP defines (rule 16) | pointer: the cMIP, by its fingerprint, which is its MOR name | for each cMIP named" becomes "an act whose type a specification defines (rule 16) | pointer: the cMIP, or that specification, by its fingerprint, which is its MOR name | for each cMIP or specification named".
 
 Result sha256 `61c8c52a3919ed96abbe40904a8270ab1a00b49ff557a8e7892e4c7e2749ff05`, 1,946 lines.
+
+## 2 January 2027, Money's §7 rows after B4 and B5 (the lead's, mechanical)
+
+Two rows of Money's §7 said what rules 4 and 5 no longer say after B4 and B5 (`decided-edits.md`, 2 January). The not-shown row of rule 5 now reads "the order of a payment against a rotation, a disowning or a resolve, where the rail's record does not give it"; the shown row reads "a receipt to a pointer that was left out or disowned, to a tip a resolve set aside or no resolve continued, or to a vault entry a change of the chain key replaced where the chain holds no custody declaration", citing rules 4 and 5. Made in the same commit as B7 (sha256 7c14f8c5…).
