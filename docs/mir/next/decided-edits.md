@@ -609,3 +609,12 @@ His words: "All three". Items A5 (the codemeister's C-5), A6 (the stranger's S-6
 3. **Agreements, 5.7.2 (A7).** "two such acts that count in the agreement's name (rule 5.5.1) and name the same `previous` are a fork of that line" becomes "… and name the same `previous`, or are two first acts of a numbered line (the frame, §3), are a fork of that line".
 
 Result sha256 `6e9c29ce1fe293906995bdb7ddd189788d0ef26a22e58dba8c3ac9f00f345ea9`, 1,947 lines.
+
+## 2 January 2027, after a resolve: pointer to pointer, the resolve as proof (the ledger: "The pow wow on the list", the Then lines of 12:05–12:06)
+
+His words: "The resolve mentions both?" (the lead: yes, 5.7.4, every tip in `resolves` and the one that continues in `continues`); then "So pointer to pointer and the resolve as proof". Item A8 (the stranger's S-10). The wording is the lead's.
+
+1. **Money, rule 4.** Added after "with no resolve no pointer counts from the fork (rule 1).": "The line stays a line of pointers: the next pointer names in `previous` the last pointer of the continued branch, never the resolve, which is the proof of which branch continued. A payment made to a tip while the fork stood went to a pointer that did not count at the time, and its receipt is read as one to a pointer the owner disowned (rule 5): two facts stated, shown, the agreement's to settle."
+2. **Money, rule 5.** "against a later payee pointer, or a rotation that changed the vault or left the pointer out" becomes "against a later payee pointer, a rotation that changed the vault or left the pointer out, or a resolve of the line (rule 4)".
+
+Result sha256 `8f20fcbe2bfa25e84f550634f4ea8682dfdaeca6ba5211fb581953ad1df26724`, 1,947 lines.
