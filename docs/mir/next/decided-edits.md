@@ -754,3 +754,11 @@ His word: "Trusting you with these ones.", to I4, I5, R2, H5 with I10, and J5 as
 5. **J5, Agreements, 5.4.2(a).** "(rule 5.6.2)" becomes "(rules 5.6.2 and 5.7.1)".
 
 Result sha256 `1a2d37c470fcd3c246824d9586abd1c48f3e05175b256e61a1e045e5f2ee3e5c`, 1,956 lines.
+
+## 2 January 2027, a specification's tags (the ledger: "The pow wow on the list", the Then line of 14:30)
+
+His words: "Agreed. So, a person developing sets and versions of cMIPs can reuse a tag where appropriate, but always a custom non MIR one". Part G of the list (DubPay's finding 3, raised again by the rail Modules' session; the Dubsar lead's reading that it is the frame's). The wording is the lead's.
+
+1. **The frame, §3, Hashes in an act.** After "Each layer's part gives the tags of the hashes it defines." added: "A specification's hashes (§6) are under tags of its own: fixed strings given in its words, beginning `MOR/`, never a tag a part of this document names; whether two specifications share a tag is theirs."
+
+Development's rule 22 is unchanged and now covers every tag of MOR, specifications' included. Result sha256 `98d99e7af726f00658c7c27db221e91c637b1ec2216c929b59cbe5005f65725c`, 1,956 lines.

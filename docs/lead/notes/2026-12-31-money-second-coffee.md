@@ -317,3 +317,4 @@ Four more, none moving a byte, relayed in four lines; each to be read against th
 - **B10, B11 + H1, B12, B13, B14.** The five clauses, as leaned ("All agreed", 14:14). Rules 2, 5, 11, 14, 15, 16, task 16, §7. Part B answered.
 - **Part C: C1–C6, C8, C9, C11, C13 (P4), and C10.** The clauses as leaned ("If none change a rule, all agreed", 14:17); C10: no `signer`, not an act; no `binding` where required, invalid, whatever the layer ("Agreed. Not an act", 14:19). The frame §3, Identity rule 7, Money §2, §3, rules 4, 5, 9, task 16, §7; Development field 14. Part C answered.
 - **I4, I5, R2, H5 + I10, J5.** The five clauses as leaned ("Trusting you with these ones.", 14:25). Task 18's row, rule 11, Money §3 and §7, 5.4.2(a).
+- **Part G.** The frame's sentence on a specification's tags ("Agreed. So, a person developing sets and versions of cMIPs can reuse a tag where appropriate, but always a custom non MIR one", 14:30). The frame, §3.
