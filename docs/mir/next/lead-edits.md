@@ -97,3 +97,7 @@ Result sha256 `61c8c52a3919ed96abbe40904a8270ab1a00b49ff557a8e7892e4c7e2749ff05`
 ## 2 January 2027, Money's §7 rows after B4 and B5 (the lead's, mechanical)
 
 Two rows of Money's §7 said what rules 4 and 5 no longer say after B4 and B5 (`decided-edits.md`, 2 January). The not-shown row of rule 5 now reads "the order of a payment against a rotation, a disowning or a resolve, where the rail's record does not give it"; the shown row reads "a receipt to a pointer that was left out or disowned, to a tip a resolve set aside or no resolve continued, or to a vault entry a change of the chain key replaced where the chain holds no custody declaration", citing rules 4 and 5. Made in the same commit as B7 (sha256 7c14f8c5…).
+
+## 2 January 2027, evening: K4's and I7's other places (the lead's, mechanical)
+
+DubLaw's note of 17:48: K4 (a Statement whose `kind` socket carries parameters the kind's cMIP does not take, invalid) was entered in 5.9.4 alone and belongs in three places; the other two, Agreements' §3 list of invalids and its step 6, and the §7 row of rules 5.9.4 and 5.9.6, now carry it. I7 (Terms carrying `for` carry no `authors`) had reached the step table's row 4 and not the prose list above it; the list now matches. Result sha256 `5be17915e59e4314d73c3c57fdcb306741240b4f7f5af3b85eaea6c95d7efbe9`.

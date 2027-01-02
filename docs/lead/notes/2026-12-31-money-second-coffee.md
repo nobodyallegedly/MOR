@@ -329,3 +329,5 @@ With H7, every item of Parts A to J that needed his word has it. Left: Parts K a
 - **K2, K3, K4, L1, L2, L3, L5, L6.** The eight clauses as leaned ("All agreed", 16:49); L4 asked nothing. Appendix A, 5.3.3, 5.9.4, §7, field 14, the frame's `refs`, M4, task 18's row.
 
 Parts A to L answered. Left: the three reports of 31 December.
+
+The three reports are folded in `2027-01-02-three-reports.md` (the evening of 2 January).
