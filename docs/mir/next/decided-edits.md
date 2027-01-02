@@ -778,3 +778,14 @@ His words: "But the one that speaks can say “no”, is that it?" (the lead: ye
 1. **Agreements, §5, task 18's row, produces.** After "one payment answering several invoices is this task's (Money, rule 13)" added: "; and, as a socket's cMIP may of any act that names it (the frame, §5, valid), not valid of the Terms that name it, with its ground".
 
 Result sha256 `5aa90483c58f33f5d10005c81b1664ee68146a4dbafd7c01f4bfac85f55d32e2`, 1,956 lines.
+
+## 2 January 2027, Terms that carry `for` carry no `authors` (the ledger: "The pow wow on the list", the Then lines of 14:39–14:40)
+
+His words: "Wait… what did DubLaw do and what was the outcome?" (the lead: DubPay, in the conversion draft, named the delegate as a signer party so that `authors` had a position to name; the bytes pass, and the delegate becomes a party to every order in their own name, a known party whose assent the default ending condition would require; a format flaw, not their mistake); then "Agreed with your lean". Item I7 of the list. **A format change**: field 3 of Terms becomes optional under `for`. The wording is the lead's.
+
+1. **Agreements, §3, the Terms map.** "3 => authors," becomes "? 3 => authors, ; authors: present where the Terms carry no `for`, absent where they do (rule 5.2.1)".
+2. **Agreements, §3, the field table.** `authors`' required column: "yes" becomes "where the Terms carry no `for`; not written where they do".
+3. **Agreements, 5.2.1.** "Where Terms carry `for`, their author is the agreement they are made for (rule 5.12.1), and whether their signer…" becomes "Where Terms carry `for`, their author is the agreement they are made for (rule 5.12.1), they carry no `authors`, and Terms that carry both are invalid; whether their signer…".
+4. **Agreements, §7, row 4.** Now reads: "Terms carrying no `for` whose signer is not among the parties they name as signers, or that carry no `authors`; a position in `authors` that names no party, or one not named as a signer; Terms carrying `for` and `authors`".
+
+The Agreements code (`core/src/agreements/`, the old draft) and its vectors follow in the Agreements session. Result sha256 `28a429ac08003a833b9476c8d0daa29940737376522bb88090f893cf6839b589`, 1,956 lines.
