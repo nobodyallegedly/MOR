@@ -314,3 +314,4 @@ Four more, none moving a byte, relayed in four lines; each to be read against th
 - **B6 + I2, P3.** A receipt neither side signed is shown, a record: settles no invoice, carries no refund route; under an agreement, Agreements' ("Yes. It’s really legalese…", 14:05). Rule 11, §7.
 - **B7.** Settled unchecked where the receipt named is not held or its proof unchecked; not settled only where the acts are held and a condition fails ("Agreed", 14:07). Rule 15, §7.
 - **B8 + I9.** The precedence in the frame, §5 (a check that fails decides); Money's order of checks at §4's head ("Ok, agreed", 14:12).
+- **B10, B11 + H1, B12, B13, B14.** The five clauses, as leaned ("All agreed", 14:14). Rules 2, 5, 11, 14, 15, 16, task 16, §7. Part B answered.
