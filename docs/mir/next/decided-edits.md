@@ -856,3 +856,12 @@ B11 of the fold, put as a card of four outcomes (invalid; not valid; counts, sig
 2. **Identity, rule 8.** "whose scheme is 1," becomes "whose scheme is 1 and which is a point of its curve (§3),".
 
 The chain verifier follows. Result sha256 `dc3cc72a74a30fcc7d44f3decc36704bcaf6a29d1dbf5d0b99d564d39c65958a`, 1,957 lines.
+
+## 2 January 2027, evening: two unread fields dropped (the ledger: the Then lines of 21:08–21:17)
+
+B13 of the fold. His words: to the four outcomes, "Can you do some archeology of why we ended up here? Is it a leftover from some early version?" (the lead, from the record: both fields are leftovers of the first design of audits, September 2026, F15 and F16, written as information for auditors and readers and read by no rule since the consistency proof took over); "Is there value in having the home summary be a chain?" (the lead: some, less than it looks; the operator's sequence already orders the summaries, and the lie that matters is caught by proofs alone); "I’d drop them unless you see a value for them"; then "Agreed". **A format change**: Identity's types 9 and 13 each lose a field, the numbers kept as gaps. The wording is the lead's.
+
+1. **Identity, §3, type 9, Log summary.** Row 2, "prev | `? hash`: the log summary before this one", becomes "not written, and never reused"; under the table: "A home's summaries are ordered by the operator's sequence (the frame, §3, Sequences); whether one extends another is shown by a consistency proof alone."
+2. **Identity, §3, type 13, Absence statement.** Row 1, "last summary | `? hash`: the last log summary of that home the auditor has seen", becomes "not written, and never reused"; under the table: "What an auditor saw of the home is shown by its cosignatures alone."
+
+Identity's code (`core/src/identity.rs`, `last_summary`; the log summary's field 2) and its vectors follow in Identity's next session. Result sha256 `681a9009cf6dc8690a3e20cf036ec212628fb4ef7628ae9b1bae5f854caee05f`, 1,961 lines.

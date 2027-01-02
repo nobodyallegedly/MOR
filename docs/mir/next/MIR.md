@@ -474,7 +474,9 @@ The payload is an empty map. The claim whose link ends is named in `objects`. A 
 | --- | --- | --- | --- |
 | 0 | size | `uint`: the number of receipts in the home's log | yes |
 | 1 | root | a hash: the Merkle tree hash over the log | yes |
-| 2 | prev | `? hash`: the log summary before this one | no |
+| 2 | | not written, and never reused | no |
+
+A home's summaries are ordered by the operator's sequence (the frame, §3, Sequences); whether one extends another is shown by a consistency proof alone.
 
 The root is the Merkle tree hash of RFC 9162, section 2.1, with plain SHA-256, over the act ids of the home's receipts in log order: a leaf is SHA-256 of the byte 0x00 followed by the act id, a node is SHA-256 of the byte 0x01 followed by its left child and its right child, and the root over no receipts is SHA-256 of nothing. A receipt's log position is its index in the tree.
 
@@ -500,7 +502,9 @@ The payload is an empty map. The log summary cosigned is named in `objects`.
 | field | name | value | required |
 | --- | --- | --- | --- |
 | 0 | operator | a hash: the operator whose home did not answer | yes |
-| 1 | last summary | `? hash`: the last log summary of that home the auditor has seen | no |
+| 1 | | not written, and never reused | no |
+
+What an auditor saw of the home is shown by its cosignatures alone.
 
 ### Type 14, Escape endorsement
 
