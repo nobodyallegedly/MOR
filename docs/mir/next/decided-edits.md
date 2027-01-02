@@ -808,3 +808,11 @@ His words: "Agreed, same pipe different provenience.", to H7 as the lead put it.
 2. **The frame, §4, `text`.** "The route is each layer's: each part names, in its §3, the field by which its acts reach their Text act." gains "; an act of a type a specification defines reaches it through its specification (Development, rule 16)".
 
 Result sha256 `8e48247392914a7cd8532cf4a03abea44e2e01683a02137d61a4d8b331c4623c`, 1,956 lines. With this, every item of the list of 31 December that needed his word has it, Parts K and L (relayed today) and the three reports excepted.
+
+## 2 January 2027, a format displays this text's bytes and no other act's (the ledger: "The pow wow on the list", the Then lines of 16:39–16:48)
+
+His words, in order: "K1… I am trying to understand exactly how it touches the core? Is it tripping a guardrail?"; "I think the guardrail was something that came from your end. Can you do some archeology of why we placed it there pls?" (the lead, from the record: the Text MIP review report of September 2026, the lead's, stamped by him, F22, "what you sign is what you saw", formats "never add text that is not in the bytes"; hardened through MICS v21, Text draft 11, F82 and the rewrite of 20 December); "What do you mean by “whether Terms may be written out of other people's sections”?"; "Wait… why can’t Dubsar do all of this inside a custom envelope format?"; "Text layer is meant for simple text, rich text travels in envelopes no?"; "The clause being?"; then "Ok agreed". Item K1 of the list (DubWeb's composition cMIP, draft 1, part 13, item 1): refused; a composition is media under a media type of Envelopes' task 5, and the guardrail stays literal. The wording is the lead's.
+
+1. **Text, §5, task 4, What a format may hide.** After "It MUST NOT add a character, a word or a line that the text's bytes do not hold." added: "A format displays this text's bytes and no other act's, whatever a line of the text names; a document made of other acts is media, read under a media type (Envelopes, task 5)."
+
+Result sha256 `a4cd73314b828932bd027a153333cf324c83f8817d23039ea4682720eb82618a`, 1,956 lines.

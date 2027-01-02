@@ -325,3 +325,4 @@ Four more, none moving a byte, relayed in four lines; each to be read against th
 - **H7.** An act of a type a specification defines reaches its Text act through its specification ("Agreed, same pipe different provenience.", 14:46). Development rule 16, the frame §4.
 
 With H7, every item of Parts A to J that needed his word has it. Left: Parts K and L (relayed 2 January), and the three reports to fold (the answers contract, the Agreements second read, the Identity formats).
+- **K1.** Refused: a format displays this text's bytes and no other act's; a composition is media under Envelopes' task 5 ("Ok agreed", 16:48, after the archaeology of the guardrail, F22). Text, task 4.
