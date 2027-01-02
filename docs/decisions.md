@@ -511,6 +511,7 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - *Arrived at (to check):* invalid is given only where nothing that could still arrive would change the answer, from the act's own bytes and its specifications, or with a held act they name where no unheld act could make it otherwise; where a later act could change the answer the word is not valid; each part says which of its checks gives which. No part's word moves.
 - Then (21:03): B10 of the fold, a rotation that commits the very key that signs it, which today passes and lets one chain key sign at two positions. A card of four outcomes; he: "Agreed. Glad we looked at the terms just before…", to invalid, from the rotation's own bytes. Entered in rule 8 (`decided-edits.md`; sha256 e56922d1…); the chain verifier follows.
 - *Arrived at (to check):* a rotation whose field 3 commits the key that signs it is invalid.
+- Then (21:04), his words, on the cards: "Do not show your lean (recommended) pls". In force: the outcomes are put without the lead's lean marked; the lead's lean is given only if he asks.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"
