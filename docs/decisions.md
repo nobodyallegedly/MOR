@@ -512,6 +512,8 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - Then (21:03): B10 of the fold, a rotation that commits the very key that signs it, which today passes and lets one chain key sign at two positions. A card of four outcomes; he: "Agreed. Glad we looked at the terms just before…", to invalid, from the rotation's own bytes. Entered in rule 8 (`decided-edits.md`; sha256 e56922d1…); the chain verifier follows.
 - *Arrived at (to check):* a rotation whose field 3 commits the key that signs it is invalid.
 - Then (21:04), his words, on the cards: "Do not show your lean (recommended) pls". In force: the outcomes are put without the lead's lean marked; the lead's lean is given only if he asks.
+- Then (21:06): B11 of the fold, a rotation declaring a signing key that is no point of the curve, which passes today and leaves the identity unable to sign. A card of four outcomes, no lean. He: "Invalid… I was not aware of that detail about signatures. That’s a lot of unusable ones". Entered in §3 and rule 8 (`decided-edits.md`; sha256 dc3cc72a…); the chain verifier follows.
+- *Arrived at (to check):* a key of scheme 1 that is no point of its curve is no key; a rotation that declares one is invalid.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"
