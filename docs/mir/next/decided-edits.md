@@ -762,3 +762,11 @@ His words: "Agreed. So, a person developing sets and versions of cMIPs can reuse
 1. **The frame, §3, Hashes in an act.** After "Each layer's part gives the tags of the hashes it defines." added: "A specification's hashes (§6) are under tags of its own: fixed strings given in its words, beginning `MOR/`, never a tag a part of this document names; whether two specifications share a tag is theirs."
 
 Development's rule 22 is unchanged and now covers every tag of MOR, specifications' included. Result sha256 `98d99e7af726f00658c7c27db221e91c637b1ec2216c929b59cbe5005f65725c`, 1,956 lines.
+
+## 2 January 2027, a payment counts toward an obligation once a Statement names its receipt (the ledger: "The pow wow on the list", the Then line of 14:33)
+
+His word: "Reads right", to I1 as the lead put it (DubPay's lean, which the lead shared: task 18's row stands, the knots keep their role as the tie, and the Statement is the one way a payment counts toward an obligation, the onward payment of a conversion being the case the knots cannot reach). The wording is the lead's.
+
+1. **Agreements, 5.8.2.** "…and that act names its Terms (Money, rule 13)." becomes "…and that act names its Terms (Money, rule 13); so tied, a payment counts toward an obligation once a Statement made within the Terms names its receipt in `settlement` (task 18)."
+
+Result sha256 `cb5ccbfe6100c845d47bf6060fddc4038f84e477dd0fb1a5f448a4a1c389283c`, 1,956 lines.
