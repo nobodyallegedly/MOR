@@ -892,3 +892,11 @@ C17 of the fold (the stranger's question 17 and its fifth sentence). Four outcom
 1. **Agreements, 5.4.3, Where a dissolution stands.** "at the later of the acts that meet the ending condition, the latest of them by the order of rule 5.4.5, and the ground the body's cMIP gives for the last obligation met; every act shown after it is after the dissolution (rule 5.5.3), and an act with no order shown against it is read as rule 5.5.3 says." becomes "at the acts of the attempt that meets the ending condition, all of them, and the ground the body's cMIP gives for the last obligation met where that ground is an act; an act is after the dissolution where it is shown after each of them (rule 5.5.3), and otherwise not shown as after, read as rule 5.5.3 says. Where the condition is met from the record alone, with no act of a party, the dissolution stands at the point of the record the condition's cMIP names; where a fork of the dissolution is resolved, at the resolve, from the resolve on (rule 5.7.4)."
 
 Result sha256 `ad5edd624d8b8456ac942827b51375aa303a1aa5944a7f7c809e833b845c5533`, 1,962 lines.
+
+## 2 January 2027, evening: an absence answered by the count (the ledger: the Then lines of 22:19–22:24)
+
+C24 of the fold (the stranger's question 24). Three outcomes as bullets. His words: "Is stranded an option? Ha" (the lead: the core's word is unchecked, naming the keeper; stranded is the human reading, for the companion); "No, but depends on the count?"; then, to the sentence, "I mean that is the idea of the multiple keepers with a count, is to provide the solution if one goes down." The wording is the lead's.
+
+1. **Agreements, 5.9.3.** "for an answer of absence, where that keeper alone could hold an act that counts." becomes "for an answer of absence, dissolved among them, where the keepers reached are fewer than the count the socket gives, so that a keeper not reached could alone hold an act that counts: then the answer is unchecked, naming that keeper. Where the keepers reached meet the count, the absence is answered as shown, naming the keepers reached and the ones not."
+
+Result sha256 `8fea1dc920db9c643eb90483a39c202ae2c105275f62c1398d27dd7a6064e04f`, 1,962 lines.
