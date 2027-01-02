@@ -839,3 +839,11 @@ The first question of the three reports' fold (`2027-01-02-three-reports.md`, A4
 1. **The frame, §5, invalid.** "An act is never invalid where an act the verifier does not hold could change the answer." becomes "Invalid is given only where nothing that could still arrive would change the answer: from the act's own bytes and the specifications it names, or from them with a held act they name, where no act the verifier does not hold could make it otherwise. Where a later act could change the answer, the word is not valid. Each part says which of its checks gives which."
 
 No part's word moves. Result sha256 `c5f3f01da84c95605aa0881c270efa7f531b0e56d8735500a52ae54737ac0b35`, 1,957 lines.
+
+## 2 January 2027, evening: a rotation that commits the key that signs it is invalid (the ledger: the Then line of 21:03)
+
+B10 of the fold, put as a card of four outcomes (invalid; not valid; allowed, the next one dies; leave it). His word: "Agreed. Glad we looked at the terms just before…", to invalid. The wording is the lead's.
+
+1. **Identity, rule 8.** "…commits a next chain key at field 3, whose commitment names scheme 2;" becomes "…commits a next chain key at field 3, whose commitment names scheme 2 and is not the commitment of the key that signs it, since a chain key signs once (§2, rule 12): a rotation that commits the key that signs it is invalid, from its own bytes;".
+
+The chain verifier (`core/src/chain.rs`) follows in Identity's next session. Result sha256 `e56922d12021597b932807fd0b8c59e3a26bfd90ee9b75d80862773367ad4346`, 1,957 lines.
