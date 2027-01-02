@@ -219,3 +219,4 @@ The order the lead proposes, with coffee: the eight questions and three lites, o
 ## The answers, as they come (2 January 2027, evening)
 
 - **A4.** The line between invalid and not valid is finality; one sentence in the frame's §5; no part's word moves ("Agreed", 21:01).
+- **B10.** A rotation that commits the key that signs it is invalid, rule 8 ("Agreed", 21:03). The chain verifier follows.
