@@ -321,3 +321,4 @@ Four more, none moving a byte, relayed in four lines; each to be read against th
 - **I1.** A payment counts toward an obligation once a Statement within the Terms names its receipt ("Reads right", 14:33). 5.8.2.
 - **I6.** The body's cMIP may answer not valid of the Terms that name it ("Agreed", 14:36). Task 18's row.
 - **I7.** Terms that carry `for` carry no `authors`; field 3 optional under `for` ("Agreed with your lean", 14:40). Agreements §3, 5.2.1, §7. A format change; the Agreements code follows.
+- **H4.** Task 16 may answer no entry; a client pays nowhere and says so; a receipt to any entry fails (c) ("I don’t see a cost. Agreed", 14:43). Rule 3, task 16, §7.
