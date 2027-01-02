@@ -315,3 +315,4 @@ Four more, none moving a byte, relayed in four lines; each to be read against th
 - **B7.** Settled unchecked where the receipt named is not held or its proof unchecked; not settled only where the acts are held and a condition fails ("Agreed", 14:07). Rule 15, §7.
 - **B8 + I9.** The precedence in the frame, §5 (a check that fails decides); Money's order of checks at §4's head ("Ok, agreed", 14:12).
 - **B10, B11 + H1, B12, B13, B14.** The five clauses, as leaned ("All agreed", 14:14). Rules 2, 5, 11, 14, 15, 16, task 16, §7. Part B answered.
+- **Part C: C1–C6, C8, C9, C11, C13 (P4), and C10.** The clauses as leaned ("If none change a rule, all agreed", 14:17); C10: no `signer`, not an act; no `binding` where required, invalid, whatever the layer ("Agreed. Not an act", 14:19). The frame §3, Identity rule 7, Money §2, §3, rules 4, 5, 9, task 16, §7; Development field 14. Part C answered.
