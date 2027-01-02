@@ -588,3 +588,14 @@ His word: "Agreed". Item A3 (the codemeister's C-3). The wording is the lead's.
 1. **Money, rule 15, first sentence.** "A verifier MUST answer settled of an invoice, as shown, where …" becomes "A verifier MUST answer settled of an invoice that counts, as shown, where …", and the sentence ends "; an invoice that is invalid or not valid is settled by nothing and closed by nothing." Rule 14's "closes nothing" follows.
 
 Result sha256 `db3491e22ec29aa2eb9a3be4dfdd23a0b0741be89f803d1ecb3ff41b4edefbf7`, 1,946 lines.
+
+## 2 January 2027, a pointer whose `previous` or version does not fit the line is not valid (the ledger: "The pow wow on the list", the Then line of 11:59)
+
+His words: "Agreed. MOR is law where the bytes… is becoming truer and truer". Item A4 (the codemeister's C-4; the stranger's S-4 on `previous`). The wording is the lead's.
+
+1. **Money, rule 1.** Added after the line-reading sentence: "A pointer whose `previous` names a held act that is no payee pointer, or another payee's, or whose version is not the one before plus one, is not valid and is no act of the line; where that act is not held, the line is unchecked from it."
+2. **Money, §7.** Added the row: "not valid | a payee pointer whose `previous` names a held act that is no payee pointer, or another payee's, or whose version is not the one before plus one | rule 1".
+
+The three own-bytes cases stay invalid (type 0). For the code: the rules' line-reading, the next Money session; vectors of acts.
+
+Result sha256 `a1e845b073f3eaaec2a6bda6e5a0bd19a3843c5ddf14d5ef2d490b37da2d1714`, 1,947 lines.
