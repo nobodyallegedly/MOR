@@ -637,3 +637,12 @@ His word: "Agreed". Item B1 (the stranger's S-12; the conversion session's live 
 3. **Money, rule 4 (A10).** "This part shows such pointers and takes Agreements' answer." becomes "This part shows such pointers and leaves to Agreements' answer which counts."
 
 Result sha256 `6efa67811a22485e3c8c224221974ea342e005907f33959e9e5752ce8968db11`, 1,947 lines.
+
+## 2 January 2027, the flow is any entry of the counting pointer; an agreement's default (the ledger: "The pow wow on the list", the Then lines of 12:18–12:19)
+
+His words: "How is the order set by the payee? To refresh my memory pls" (the lead: by the order of the `rails` list itself, changed by signing a new pointer); then "And agreed sorry". Items B2 (the stranger's S-8, the codemeister's C-17) and H2 (routing's second). The wording is the lead's.
+
+1. **Money, rule 3.** "the answer is the flow, by default: the counting payee pointer's `rails`, in their order of preference." becomes "the answer is the flow, by default: any entry of the counting payee pointer's `rails`, their order being the payee's preference for the payer's client and no condition on the receipt."
+2. **Money, rule 4.** "this part specifies no single way." becomes "this part specifies no single way; where the Terms name no way, the flow, as rule 3 gives it for an identity, from the agreement's counting pointer."
+
+Result sha256 `93c4bc6dbe18c2294e7013ade59ce367d290bacdd4ecbc4333a93db68b856fdc`, 1,947 lines.

@@ -289,3 +289,4 @@ A1 to A10 first, each a sentence or two, A1 and B9 together as one principle; th
 - **A9.** Money blind to records; a fork until a resolve; 5.7.2 says "the record orders" ("Agreed", 12:11, after his point that two anchored acts at one point stay a fork).
 - **A10.** One word of the lead's in rule 4 ("leaves to Agreements' answer which counts").
 - **B1.** The payee of a payment defined in §2; rule 15 asks "paid the invoice's payee" ("Agreed", 12:15).
+- **B2 + H2.** Any entry of the counting pointer; the order a preference; the same default for an agreement ("And agreed sorry", 12:19). Rules 3 and 4.
