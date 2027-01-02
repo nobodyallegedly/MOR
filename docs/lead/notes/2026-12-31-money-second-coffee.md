@@ -320,3 +320,4 @@ Four more, none moving a byte, relayed in four lines; each to be read against th
 - **Part G.** The frame's sentence on a specification's tags ("Agreed. So, a person developing sets and versions of cMIPs can reuse a tag where appropriate, but always a custom non MIR one", 14:30). The frame, §3.
 - **I1.** A payment counts toward an obligation once a Statement within the Terms names its receipt ("Reads right", 14:33). 5.8.2.
 - **I6.** The body's cMIP may answer not valid of the Terms that name it ("Agreed", 14:36). Task 18's row.
+- **I7.** Terms that carry `for` carry no `authors`; field 3 optional under `for` ("Agreed with your lean", 14:40). Agreements §3, 5.2.1, §7. A format change; the Agreements code follows.

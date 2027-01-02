@@ -1369,7 +1369,7 @@ Signed with the signing key; adds to the signer's sequence. Its payload is this 
 ```cddl
 terms = {
   2 => [+ party],          ; parties
-  3 => authors,            ; authors
+  ? 3 => authors,          ; authors: present where the Terms carry no `for`, absent where they do (rule 5.2.1)
   4 => body,               ; body
   ? 5 => [+ any],          ; relies_on: fingerprints (rule 5.1.3)
   ? 6 => socket,           ; completion (task 19)
@@ -1389,7 +1389,7 @@ terms = {
 | field | required | value | read by |
 | --- | --- | --- | --- |
 | `parties` | yes | `[+ party]`: each party once; a spot that several fill is one role, filled more than once (rule 5.11.2) | 5.12, 5.3, 5.4, 5.5, 5.11, 5.13; A1 |
-| `authors` | yes | `authors`: the parties that wrote the Terms, by position, each a party named as a signer (rule 5.2.1) | 5.2, 5.11 |
+| `authors` | where the Terms carry no `for`; not written where they do | `authors`: the parties that wrote the Terms, by position, each a party named as a signer (rule 5.2.1) | 5.2, 5.11 |
 | `body` | yes | `body`: the Text act that carries the words, and the socket of the cMIP that reads them (task 18). The act id names an act, not a cMIP, and is no socket | 5.1, 5.8; the text line |
 | `relies_on` | where anything else is used | fingerprints of every other piece the Terms use, and of every act they relied on; the words and the body's cMIP, which `body` names, are not among them. An entry that is no fingerprint is not read (rule 5.1.3) | 5.1, 5.7, 5.8; the chain line |
 | `closing_pointer` | no | `[+ hash]`: the root of each earlier agreement these Terms say is no longer valid, and that it once existed (rule 5.4.4) | 5.4, 5.8; the chain line |
@@ -1450,7 +1450,7 @@ No other field is written. A Statement of kind `resolve` carries `terms`, `kind`
 | 1 | a cMIP in a socket of Terms, or the words, named by anything but a fingerprint | rule 5.1.1 |
 | 2 | a pair whose `spec` names a held act that is no specification, the powers taken in the order of `powers` | rule 5.1.6 |
 | 3 | a role with no spot socket | rule 5.11.1 |
-| 4 | Terms carrying no `for` whose signer is not among the parties they name as signers, and a position in `authors` that names no party, or one not named as a signer | rule 5.2.1 |
+| 4 | Terms carrying no `for` whose signer is not among the parties they name as signers, or that carry no `authors`; a position in `authors` that names no party, or one not named as a signer; Terms carrying `for` and `authors` | rule 5.2.1 |
 | 5 | Terms whose `previous` is not `[]`, and a Statement whose `previous` names a held act that is not its signer's, or not within the same agreement | rule 5.6.1 |
 | 6 | Terms that do not supply what a cMIP they name declares it needs, a condition on a record the Terms do not name among them | rule 5.9.4; rule 5.9.6 |
 | 7 | a `role` that names no position of the Terms' `parties`, or one that is no role | rule 5.11.2 |
@@ -1478,7 +1478,7 @@ Every guarantee below is numbered 5.x.y, under thirteen subsections. Every answe
 
 ### 5.2 Authors
 
-5.2.1. No Terms are nobody's. The signer of a Terms act is the first author of it, whether or not `authors` lists its position; the act that publishes the Terms is its signer's assent to them, and the signer signs no second assent. Terms carrying no `for` whose signer is not one of the parties they name as signers are invalid. `authors` names each other author by its position in `parties`, each a party named as a signer; Terms whose `authors` names a position that is no party, or a party not named as a signer, are invalid. Each other author assents later, in an act of its own. `authors` MUST name only such parties. Where Terms carry `for`, their author is the agreement they are made for (rule 5.12.1), and whether their signer must be one of their parties, and whose author the signer is, are their completion's cMIP's answer, not this rule's.
+5.2.1. No Terms are nobody's. The signer of a Terms act is the first author of it, whether or not `authors` lists its position; the act that publishes the Terms is its signer's assent to them, and the signer signs no second assent. Terms carrying no `for` whose signer is not one of the parties they name as signers are invalid. `authors` names each other author by its position in `parties`, each a party named as a signer; Terms whose `authors` names a position that is no party, or a party not named as a signer, are invalid. Each other author assents later, in an act of its own. `authors` MUST name only such parties. Where Terms carry `for`, their author is the agreement they are made for (rule 5.12.1), they carry no `authors`, and Terms that carry both are invalid; whether their signer must be one of their parties, and whose author the signer is, are their completion's cMIP's answer, not this rule's.
 
 ### 5.3 The completion, and what an assent counts for
 
