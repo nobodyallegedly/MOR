@@ -232,26 +232,25 @@ fn signature_vectors() {
     use mor_core::sig::{self, SchnorrKey, SlhKey, Verdict};
     let f = load("signatures.json");
     let msg = h(&f["msg"]);
-    let verdict = |scheme: u8, key: &J, s: &J, m: &Hash| sig::verify(&Signature { scheme: Scheme::Founding(scheme), key: b(key), sig: b(s) }, m);
+    let verdict = |scheme: Scheme, key: &J, s: &J, m: &Hash| sig::verify(&Signature { scheme, key: b(key), sig: b(s) }, m);
     let s = &f["schnorr"];
     let k = SchnorrKey::from_secret(&h(&s["secret"])).unwrap();
     assert_eq!(k.public().to_vec(), b(&s["public_key"]));
     assert_eq!(k.sign(&msg, &h(&s["aux"])).sig, b(&s["sig"]), "BIP-340 signing is deterministic given aux");
     assert_eq!(k.sign(&msg, &[0; 32]).sig, b(&s["sig_zero_aux"]));
-    assert_eq!(sig::chain_key_commitment(&sig::SCHNORR, &k.public()), h(&s["commitment_if_scheme_1"]));
     for v in s["invalid"].as_array().unwrap() {
-        assert_eq!(verdict(1, &v["key"], &v["sig"], &h(&v["msg"])), Verdict::Invalid, "{}", v["why"]);
+        assert_eq!(verdict(sig::SCHNORR, &v["key"], &v["sig"], &h(&v["msg"])), Verdict::Invalid, "{}", v["why"]);
     }
     for x in f["slh_dsa"].as_array().unwrap() {
-        let scheme = x["scheme"].as_u64().unwrap() as u8;
+        assert_eq!(x["scheme"], 2, "{}", x["name"]);
         let seed = |k: &str| -> [u8; 16] { b(&x[k]).try_into().unwrap() };
-        let key = SlhKey::from_seeds(scheme, &seed("sk_seed"), &seed("sk_prf"), &seed("pk_seed"));
-        assert_eq!(key.public(), b(&x["public_key"]));
+        let key = SlhKey::from_seeds(&seed("sk_seed"), &seed("sk_prf"), &seed("pk_seed"));
+        assert_eq!(key.public().to_vec(), b(&x["public_key"]));
         assert_eq!(key.commitment(), h(&x["commitment"]));
         assert_eq!(key.sign(&msg, None).sig, b(&x["deterministic"]), "{}", x["name"]);
         assert_eq!(key.sign(&msg, Some(&seed("opt_rand"))).sig, b(&x["hedged"]));
         for v in x["invalid"].as_array().unwrap() {
-            assert_eq!(verdict(scheme, &v["key"], &v["sig"], &h(&v["msg"])), Verdict::Invalid, "{}: {}", x["name"], v["why"]);
+            assert_eq!(verdict(sig::SLH_128S, &v["key"], &v["sig"], &h(&v["msg"])), Verdict::Invalid, "{}: {}", x["name"], v["why"]);
         }
     }
 }
@@ -341,7 +340,6 @@ fn verdict_vectors() {
                     let r = v.resolve(&h(&ask["identity"]));
                     let stop = match r.stop {
                         Stop::NoGenesis => "no genesis",
-                        Stop::GenesisUnknown => "genesis unknown",
                         Stop::GenesisInvalid => "genesis invalid",
                         Stop::End => "end",
                         Stop::Pending(_) => "pending",
@@ -564,7 +562,7 @@ fn verdict_vectors() {
     }
     let words: Vec<&str> = judged.keys().copied().collect();
     assert_eq!(words, ["disputed", "invalid", "not counting", "pending", "scoped", "unknown", "valid", "void"]);
-    assert_eq!(judged.values().sum::<usize>(), 6441);
+    assert_eq!(judged.values().sum::<usize>(), 6446);
     // Development: specifications decoded, the payment cMIP told from bytes.
     use mor_core::development::{Judged, Spec};
     for c in f["cases"]["development"].as_array().unwrap() {
@@ -694,6 +692,108 @@ fn route_json(r: &mor_core::agreements::RouteVerdict) -> J {
     }
 }
 
+#[path = "common/identity_reads.rs"]
+mod identity_reads;
+
+/// Identity's formats (`identity.json`): every act and form read back from the
+/// published bytes: the verdict, where an act's fault lies, what the fields
+/// read and, within a format, the same bytes produced again.
+#[test]
+fn identity_format_vectors() {
+    use mor_core::act::Act;
+    use mor_core::cbor;
+    use mor_core::identity::read_act;
+    use mor_core::sig;
+    use serde_json::json;
+    let f = load("identity.json");
+    let spec = h(&f["identity"]);
+    let (acts, forms) = (f["acts"].as_array().unwrap(), f["forms"].as_array().unwrap());
+    for c in acts {
+        let act = Act::decode(&b(&c["act"])).unwrap();
+        assert_eq!(act.id(), h(&c["id"]), "{}", c["name"]);
+        assert_eq!(sig::check_act(&act.signature, &act.id()), Ok(()), "{}", c["name"]);
+        let inside = match act.open(None) {
+            Ok(i) => i,
+            Err(e) => {
+                assert_eq!(c["verdict"], "not an act", "{}: {e}", c["name"]);
+                continue;
+            }
+        };
+        assert_eq!(c["type"], inside.type_, "{}", c["name"]);
+        assert_eq!(read_act(&[0; 32], &inside), None, "an act of another part claims nothing of Identity");
+        let got = match read_act(&spec, &inside).unwrap() {
+            Ok(x) => {
+                assert_eq!(x.to_map().unwrap(), inside.payload, "{}", c["name"]);
+                (json!("within its format"), identity_reads::act(&x), J::Null)
+            }
+            Err(e) => (json!("not an Identity act"), J::Null, identity_reads::at(&e)),
+        };
+        let want = (c["verdict"].clone(), c["reads"].clone(), c["at"].clone());
+        assert_eq!(got, want, "{}", c["name"]);
+    }
+    for c in forms {
+        let v = cbor::decode(&b(&c["bytes"])).unwrap();
+        match identity_reads::form(c["form"].as_str().unwrap(), &v) {
+            Ok((reads, again)) => {
+                assert_eq!((&c["verdict"], &c["reads"]), (&json!("within the form"), &reads), "{}", c["name"]);
+                assert_eq!(again, v);
+            }
+            Err(e) => assert_eq!(c["verdict"], "outside the form", "{}: {e}", c["name"]),
+        }
+    }
+    assert_eq!((acts.len(), forms.len()), (172, 75));
+}
+
+/// What an act's own bytes are answered (`identity.json`, `rules`): every answer
+/// on each act, as the library gives them alone and as the chain verifier
+/// reports them, and the one word the act's standing is then given in.
+#[test]
+fn identity_rules_vectors() {
+    use mor_core::act::Act;
+    use mor_core::answers::{Answer, Part, Word};
+    use mor_core::chain::{Status, Verifier};
+    use mor_core::identity::{read_act, IdentityAct};
+    use serde_json::json;
+    let f = load("identity.json");
+    let (identity, text) = (h(&f["identity"]), h(&f["text"]));
+    let cases = f["rules"].as_array().unwrap();
+    for c in cases {
+        let act = Act::decode(&b(&c["act"])).unwrap();
+        let id = act.id();
+        assert_eq!(id, h(&c["id"]), "{}", c["name"]);
+        let key = c.get("key").map(h);
+        let inside = act.open(key.as_ref()).unwrap();
+        let want = c["answers"].as_array().unwrap();
+        assert_eq!(&identity_reads::answers(&identity, &act, &inside), want, "{}", c["name"]);
+        let rotation = match read_act(&identity, &inside) {
+            Some(Ok(IdentityAct::Rotation(r))) => Some(r),
+            _ => None,
+        };
+        let end = rotation.and_then(|r| identity_reads::end(&identity, &r));
+        assert_eq!(end.as_ref(), c.get("end"), "{}", c["name"]);
+
+        // The chain verifier's record has the same answers, the signature's
+        // among the frame's.
+        let mut v = Verifier::new(identity).knowing_envelopes_and_text([0; 32], text);
+        v.add(Act::decode(&b(&f["genesis"])).unwrap()).unwrap();
+        v.add_with_key(act, key.as_ref()).unwrap();
+        let r = v.record(&id).unwrap();
+        let said = |a: &Answer| {
+            let rule = a.word.ground().unwrap().rule.within(Part::Identity);
+            json!({ "word": a.word.name(), "rule": rule })
+        };
+        let refused = |a: &&Answer| matches!(a.word, Word::Invalid(_));
+        let mut got: Vec<J> = r.frame().iter().chain(r.identity()).filter(refused).map(said).collect();
+        if inside.prev.is_none() && inside.type_ > 1 {
+            // The frame's own word on it (§3, Sequences), which the file leaves out.
+            assert_eq!(got.remove(0), json!({ "word": "invalid", "rule": "the frame, §3" }));
+        }
+        assert_eq!(&got, want, "{}", c["name"]);
+        assert_eq!(record_agrees(&v, &id) == Status::Invalid, !want.is_empty(), "{}", c["name"]);
+    }
+    assert_eq!(cases.len(), 86);
+}
+
 #[path = "common/money_reads.rs"]
 mod money_reads;
 
@@ -704,7 +804,7 @@ mod money_reads;
 fn money_format_vectors() {
     use mor_core::act::Act;
     use mor_core::cbor;
-    use mor_core::identity::Payload as Id;
+    use mor_core::identity::{read_act, IdentityAct};
     use mor_core::money::{self, Amount, At, NotInForm, NotMoney, Paid, Rail, VaultEntry};
     use serde_json::json;
     let f = load("money.json");
@@ -750,7 +850,7 @@ fn money_format_vectors() {
         let act = Act::decode(&b(&c["act"])).unwrap();
         assert_eq!(act.id(), h(&c["id"]), "{}", c["name"]);
         let inside = act.open(None).unwrap();
-        let Ok(Id::Genesis(g)) = Id::decode(inside.type_, &inside.payload) else { panic!("{}", c["name"]) };
+        let Some(Ok(IdentityAct::Genesis(g))) = read_act(&inside.spec, &inside) else { panic!("{}", c["name"]) };
         let d = &g.declarations.unwrap()[0];
         assert_eq!(money::read_declaration(&[0; 32], d), None);
         let got = money::read_declaration(&spec, d).unwrap();
@@ -793,7 +893,8 @@ fn record_agrees(v: &mor_core::chain::Verifier, id: &Hash) -> mor_core::chain::S
     let (status, r) = (v.status(id), v.record(id).unwrap());
     let refuses = |a: &Answer| matches!(a.word, Word::Invalid(_) | Word::NotAnAct(_) | Word::NotAnActOfThatLayer(_));
     let word = r.identity().first().map(|a| a.word.name());
-    assert!(r.identity().len() < 2, "{r:?}");
+    // One answer of Identity's, or one for each rule the act's own bytes fail.
+    assert!(r.identity().len() < 2 || r.identity().iter().all(refuses), "{r:?}");
     match status {
         Status::Invalid => assert!(r.answers().any(refuses), "{r:?}"),
         Status::Unknown => assert!(r.answers().any(Answer::is_unchecked), "{r:?}"),

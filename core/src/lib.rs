@@ -15,12 +15,16 @@
 //!
 //! Part 2 (roadmap step 3):
 //!
-//! - [`sig`]: signature schemes 1 to 3 (Schnorr, SLH-DSA 128s and 128f),
-//!   chain key commitments (Identity, "Signature schemes").
+//! - [`sig`]: the two founding schemes, each one of an identity's keys' (1,
+//!   Schnorr, the signing key's; 2, SLH-DSA-SHA2-128s, the chain key's), and
+//!   chain key commitments (the MIR: the frame, §3; Identity, §3).
 //! - [`merkle`]: a home's receipt log, RFC 9162 trees and proofs (Identity,
 //!   "Log summary").
-//! - [`identity`]: the Identity MIR's act formats, home rules and the
-//!   checks that need no other act.
+//! - [`identity`]: the formats of Identity's acts and the answer "not an
+//!   Identity act", and home rules (the MIR's Identity part, §3 and rule 2).
+//! - [`identity::rules`]: the rules of Identity that an act's own bytes decide
+//!   (§3 and §4). [`identity::older`] is what only an older draft had, which
+//!   the older Agreements module alone rests on.
 //! - [`chain`]: which identity-chain act counts, and the standing of every
 //!   other act (Identity, "Verification procedures", "Validity rules").
 //!

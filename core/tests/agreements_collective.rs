@@ -267,7 +267,6 @@ impl Lab {
                 }
                 d
             }),
-            3,
         );
         let dev = m[CY].acting_for(col.id, vec![col.id]);
         let c = vec![dev.clone(), dev.clone(), dev];
@@ -4935,7 +4934,6 @@ fn the_pointer_check() {
         None,
         None,
         Some(vec![mor_core::agreements::old_money::vault_declaration(&mirs().money, &[vault_entry(b"the service's vault")])]),
-        3,
     );
     let mut svc2 = lab.w.genesis("a second split service", vec![own_home()], None, None);
     // The label's split agreement names the service, and a backup (field
@@ -5049,7 +5047,7 @@ fn found_successor_with(lab: &mut Lab, name: &str, members: &[usize], kept: &[(H
     for i in members {
         lab.sign(*i, &x);
     }
-    let mut p = lab.w.genesis_with(name, vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &x)]), 3);
+    let mut p = lab.w.genesis_with(name, vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &x)]));
     p.cite = Some((p.id, vec![p.id]));
     (p, x)
 }
@@ -6986,7 +6984,7 @@ fn a_debt_is_paid_only_where_the_creditors_rules_let_it_count() {
     let mut lab = Lab::new(&|_| {});
     let fin = mirs().money;
     let vault = VaultEntry { unit: spec("a unit"), rail_module: spec("a rail Module"), source: b"the printer's vault".to_vec(), limit: 50 };
-    let mut printer = lab.w.genesis_with("the printer", vec![own_home()], None, None, Some(vec![vault_declaration(&fin, &[vault])]), 3);
+    let mut printer = lab.w.genesis_with("the printer", vec![own_home()], None, None, Some(vec![vault_declaration(&fin, &[vault])]));
     let pid = printer.id;
     let pointer = |lab: &mut Lab, p: &mut Person, version: u64, previous: Option<Hash>, node: &str| {
         let x = Payload::PayeePointer(PayeePointer {
@@ -10189,7 +10187,7 @@ fn f255_the_vault_limit_protects_a_refund_to_the_refund_rail() {
     for (limit, rail_repays) in [(5u64, false), (10, true)] {
         let with_vault = |lab: &mut Lab| {
             let v = VaultEntry { unit: spec("a unit"), rail_module: spec("a rail Module"), source: b"the patron's vault".to_vec(), limit };
-            let p = lab.w.genesis_with("a patron with a vault", vec![own_home()], None, None, Some(vec![vault_declaration(&mirs().money, &[v])]), 3);
+            let p = lab.w.genesis_with("a patron with a vault", vec![own_home()], None, None, Some(vec![vault_declaration(&mirs().money, &[v])]));
             (Some(p.id), Some(p))
         };
         let (mut lab, label, owed, k1, _, patron) = owed_back_lab_with(with_vault, b"gift");
@@ -13830,7 +13828,7 @@ fn owners_see_the_money_3_7af() {
 /// ordinary clone, step 3.8's nomination). With a plan, the plan decides.
 #[test]
 fn a_successor_with_no_plan_3_8c() {
-    use mor_core::identity::Successor;
+    use mor_core::identity::older::Successor;
     let mut lab = Lab::new(&|_| {});
     let label = lab.col.id;
     let cy = lab.m[CY].clone();
@@ -14247,7 +14245,6 @@ fn a_collectives_text_names_its_own_decision_f334() {
         None,
         None,
         Some(vec![agreements::founding_declaration(&mirs().agreements, &lab.founding)]),
-        3,
     );
     let ana = lab.m[ANA].id;
     let one = |chain: Hash, predecessor: Hash| Some(vec![Object { chain, predecessor }]);

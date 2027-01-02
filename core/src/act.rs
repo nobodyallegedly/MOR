@@ -137,7 +137,9 @@ pub struct Inside {
     pub position: Option<u64>,
     /// 6: running summary of the signer's sequence up to this act.
     pub summary: Option<Hash>,
-    /// 7: acts by other identities this act acknowledges.
+    /// 7: "not written, and never reused" (the frame, §3). The older draft's
+    /// `acks`, for the older Agreements module alone: [`Act::open`] refuses an
+    /// inside that carries the key, and only [`Act::open_older`] fills it.
     pub acks: Option<Vec<Hash>>,
     /// 8: acts or web resources this act refers to.
     pub refs: Option<Vec<Ref>>,
@@ -147,7 +149,7 @@ pub struct Inside {
     pub salt: Salt,
     /// 11: `for`, the root of the agreement the act is made for (the frame,
     /// §4; Envelopes, §3). Absent, the act is made in its signer's own name.
-    // "Never on an act of Identity" is checked by Identity's layer, not here (Identity, §1).
+    // "An act of Identity MUST NOT" carry it (the frame, §4): Identity's, not here.
     pub for_: Option<Hash>,
 }
 
@@ -241,12 +243,15 @@ pub fn followed(r: &Ref, fetched: &Act) -> Result<(), FollowError> {
     Ok(())
 }
 
-/// A signature scheme: a founding number (1, 2, 3) or a specification hash.
+/// A scheme, as the bytes name it: by a number, or by the fingerprint of a
+/// specification. What each names, and which may sign an act, is
+/// [`crate::sig`]'s.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Scheme {
-    /// 1: Schnorr over secp256k1 (BIP-340); 2: SLH-DSA-SHA2-128s; 3: SLH-DSA-SHA2-128f.
-    Founding(u8),
-    /// A signature-scheme specification, by its spec hash.
+    /// 1 and 2 are the founding schemes; 3 is named and not given (the frame,
+    /// §8).
+    Founding(u64),
+    /// A specification's fingerprint.
     Spec(Hash),
 }
 
@@ -326,7 +331,7 @@ pub fn objects_value(objs: &[Object]) -> Value {
     )
 }
 
-/// Inside key 7, `acks`, as the act encodes it.
+/// Inside key 7, the older draft's `acks`, as that draft's acts encode it.
 pub fn acks_value(acks: &[Hash]) -> Value {
     hashes_v(acks)
 }
@@ -398,7 +403,7 @@ impl Inside {
 impl Signature {
     pub fn to_value(&self) -> Value {
         let scheme = match &self.scheme {
-            Scheme::Founding(n) => Value::Uint(*n as u64),
+            Scheme::Founding(n) => Value::Uint(*n),
             Scheme::Spec(h) => hash_v(h),
         };
         Value::Array(vec![
@@ -468,16 +473,17 @@ fn as_hashes(v: &Value, what: &'static str, non_empty: bool) -> R<Vec<Hash>> {
         .collect()
 }
 
-/// The entries of a map whose keys must all be small unsigned integers from
-/// `allowed`. An unknown key makes the act invalid (Envelopes rule 1).
-fn int_map<'a>(v: &'a Value, allowed: u64, what: &'static str) -> R<Vec<(u64, &'a Value)>> {
+/// The entries of a map of the shape: "A map that carries a key the shape does
+/// not list … is outside the shape: the bytes are not an act" (the frame, §3,
+/// Keys).
+fn listed<'a>(v: &'a Value, keys: &[u64], what: &'static str) -> R<Vec<(u64, &'a Value)>> {
     let Value::Map(entries) = v else {
         return Err(ActError::Shape(what));
     };
     entries
         .iter()
         .map(|(k, v)| match k {
-            Value::Uint(n) if *n < allowed => Ok((*n, v)),
+            Value::Uint(n) if keys.contains(n) => Ok((*n, v)),
             _ => Err(ActError::Shape(what)),
         })
         .collect()
@@ -489,7 +495,8 @@ fn field<'a>(m: &[(u64, &'a Value)], k: u64) -> Option<&'a Value> {
 
 impl Outside {
     pub fn from_value(v: &Value) -> R<Self> {
-        let m = int_map(v, 7, "outside: unknown or non-integer key")?;
+        let keys = [0, 1, 2, 3, 4, 5, 6];
+        let m = listed(v, &keys, "outside: unknown or non-integer key")?;
         let req = |k, what| field(&m, k).ok_or(ActError::Shape(what));
         Ok(Outside {
             signer: field(&m, 0)
@@ -517,11 +524,27 @@ impl Outside {
     }
 }
 
+/// The keys the shape of the inside lists. Row 7 of its table names no field:
+/// "not written, and never reused" (the frame, §3), so it is no key the shape
+/// lists, and an inside that carries it is outside the shape.
+const INSIDE_KEYS: [u64; 11] = [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11];
+
 impl Inside {
     pub fn from_value(v: &Value) -> R<Self> {
-        let m = int_map(v, 12, "inside: unknown or non-integer key")?;
-        let req = |k, what| field(&m, k).ok_or(ActError::Shape(what));
-        let objects = field(&m, 3)
+        if let Value::Map(m) = v {
+            if m.iter().any(|(k, _)| *k == Value::Uint(7)) {
+                return Err(ActError::Shape("inside 7: not written, and never reused"));
+            }
+        }
+        let m = listed(v, &INSIDE_KEYS, "inside: unknown or non-integer key")?;
+        Inside::read(&m, None)
+    }
+
+    /// The fields of an inside, its keys known to be listed, and the older
+    /// draft's `acks` where the caller read them.
+    fn read(m: &[(u64, &Value)], acks: Option<Vec<Hash>>) -> R<Self> {
+        let req = |k, what| field(m, k).ok_or(ActError::Shape(what));
+        let objects = field(m, 3)
             .map(|x| {
                 as_array(x, "inside 3: objects", true)?
                     .iter()
@@ -538,7 +561,7 @@ impl Inside {
                     .collect::<R<Vec<_>>>()
             })
             .transpose()?;
-        let refs = field(&m, 8)
+        let refs = field(m, 8)
             .map(|x| {
                 as_array(x, "inside 8: refs", true)?
                     .iter()
@@ -574,7 +597,7 @@ impl Inside {
             Value::Map(entries) => entries.clone(),
             _ => return Err(ActError::Shape("inside 4: payload")),
         };
-        let hint = match field(&m, 9) {
+        let hint = match field(m, 9) {
             None => None,
             Some(Value::Text(s)) => Some(s.clone()),
             Some(_) => return Err(ActError::Shape("inside 9: hint")),
@@ -582,24 +605,22 @@ impl Inside {
         Ok(Inside {
             spec: as_hash(req(0, "inside 0: spec missing")?, "inside 0: spec")?,
             type_: as_uint(req(1, "inside 1: type missing")?, "inside 1: type")?,
-            prev: field(&m, 2)
+            prev: field(m, 2)
                 .map(|x| as_hashes(x, "inside 2: prev", false))
                 .transpose()?,
             objects,
             payload,
-            position: field(&m, 5)
+            position: field(m, 5)
                 .map(|x| as_uint(x, "inside 5: position"))
                 .transpose()?,
-            summary: field(&m, 6)
+            summary: field(m, 6)
                 .map(|x| as_hash(x, "inside 6: summary"))
                 .transpose()?,
-            acks: field(&m, 7)
-                .map(|x| as_hashes(x, "inside 7: acks", true))
-                .transpose()?,
+            acks,
             refs,
             hint,
             salt: as_fixed(req(10, "inside 10: salt missing")?, "inside 10: salt")?,
-            for_: field(&m, 11)
+            for_: field(m, 11)
                 .map(|x| as_hash(x, "inside 11: for"))
                 .transpose()?,
         })
@@ -613,6 +634,22 @@ impl Inside {
         text::check_value(&v)?;
         Ok(inside)
     }
+
+    /// [`Inside::decode`], for the older Agreements module alone, whose acts
+    /// carry the older draft's `acks` at key 7: that key set apart, everything
+    /// else is read as the frame has it. It goes when that module does.
+    pub fn decode_older(bytes: &[u8]) -> R<Self> {
+        let v = cbor::decode(bytes)?;
+        let keys = [&INSIDE_KEYS[..], &[7]].concat();
+        let mut m = listed(&v, &keys, "inside: unknown or non-integer key")?;
+        let acks = field(&m, 7)
+            .map(|x| as_hashes(x, "inside 7: acks", true))
+            .transpose()?;
+        m.retain(|(k, _)| *k != 7);
+        let inside = Inside::read(&m, acks)?;
+        text::check_value(&v)?;
+        Ok(inside)
+    }
 }
 
 impl Signature {
@@ -622,7 +659,7 @@ impl Signature {
             return Err(ActError::Shape("signature"));
         }
         let scheme = match &a[0] {
-            Value::Uint(n @ 1..=3) => Scheme::Founding(*n as u8),
+            Value::Uint(n @ 1..=3) => Scheme::Founding(*n),
             Value::Bytes(_) => Scheme::Spec(as_hash(&a[0], "signature scheme")?),
             _ => return Err(ActError::Shape("signature scheme")),
         };
@@ -677,6 +714,13 @@ impl Act {
     /// private one needs `key`. See [`open`].
     pub fn open(&self, key: Option<&ContentKey>) -> R<Inside> {
         open(&self.outside, &self.locked, key)
+    }
+
+    /// [`Act::open`], for the older Agreements module alone: an inside that
+    /// carries the older draft's `acks` is read ([`Inside::decode_older`]). It
+    /// goes when that module does.
+    pub fn open_older(&self, key: Option<&ContentKey>) -> R<Inside> {
+        Inside::decode_older(&plain(&self.outside, &self.locked, key)?)
     }
 }
 
@@ -753,6 +797,11 @@ pub fn seal_encoded(
 /// 3. what they open to matches the inside commitment;
 /// 4. it is deterministic CBOR in the inside's shape, with canonical text.
 pub fn open(outside: &Outside, locked: &[u8], key: Option<&ContentKey>) -> R<Inside> {
+    Inside::decode(&plain(outside, locked, key)?)
+}
+
+/// What the locked bytes open to, by the first three of [`open`]'s checks.
+fn plain(outside: &Outside, locked: &[u8], key: Option<&ContentKey>) -> R<Vec<u8>> {
     if sha256(locked) != outside.locked_hash {
         return Err(ActError::LockedHash);
     }
@@ -765,7 +814,7 @@ pub fn open(outside: &Outside, locked: &[u8], key: Option<&ContentKey>) -> R<Ins
     if tagged_hash(tag::INSIDE, &plain) != outside.inside_commitment {
         return Err(ActError::InsideCommitment);
     }
-    Inside::decode(&plain)
+    Ok(plain)
 }
 
 // ---------------------------------------------------------------- sequences

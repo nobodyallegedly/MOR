@@ -9,7 +9,7 @@
 
 use super::*;
 use mor_core::agreements::{Metric, Partner, Payout, Publication, ShareRule, Split, StakeTransfer};
-use mor_core::identity::Successor;
+use mor_core::identity::older::Successor;
 use mor_core::agreements::old_money::Purchase;
 
 const UNIT: &str = "a test unit (regtest satoshi)";
@@ -237,7 +237,10 @@ fn never_listed(out: &mut Out) {
     let rail = spec("a rail Module");
     let other = spec("a rail Module the club never listed");
     let mut w = World::new();
-    let mut club = w.genesis("the club", vec![own_home()], None, None);
+    // A name under which the fan's claim does not sort before both strangers': the
+    // module reads a vow's payments in the order of their act ids, and answers this
+    // case unknown where it does.
+    let mut club = w.genesis("the club and its hall", vec![own_home()], None, None);
     let mut fan = w.genesis("a fan", vec![own_home()], None, None);
     let mut x1 = w.genesis("a stranger", vec![own_home()], None, None);
     let mut x2 = w.genesis("another stranger", vec![own_home()], None, None);

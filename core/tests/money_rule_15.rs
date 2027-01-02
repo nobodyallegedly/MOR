@@ -170,7 +170,7 @@ impl Lab {
     fn owner(&mut self, name: &str, declarations: Vec<Declaration>, rule: Option<HomeRule>) -> Person {
         let homes = self.homes.iter().map(home).collect();
         let d = (!declarations.is_empty()).then_some(declarations);
-        self.w.genesis_with(name, homes, rule, None, d, 3)
+        self.w.genesis_with(name, homes, rule, None, d)
     }
 
     fn person(&mut self, name: &str) -> Person {
@@ -576,7 +576,7 @@ fn a_homeless_rotations_point_is_read_from_the_new_homes_quorum() {
 fn a_self_hosted_rotations_own_anchor_is_its_point() {
     let mut l = Lab::new();
     let c = l.clock(false);
-    let mut owner = l.w.genesis_with("self-hosted", vec![common::own_home()], None, None, Some(vec![clock_decl(&c)]), 3);
+    let mut owner = l.w.genesis_with("self-hosted", vec![common::own_home()], None, None, Some(vec![clock_decl(&c)]));
     let mut debtor = l.person("debtor");
     let oid = owner.id;
     let v1 = l.pointer(&mut owner, oid, 1, None, "the owner's node");

@@ -30,6 +30,9 @@ use std::fmt;
 pub mod anchoring;
 pub mod vow;
 
+/// Identity's (type 3); a numbered line like the encryption key's.
+pub use crate::identity::{Route, Routes};
+
 /// The types this MIR defines (Envelopes, "Types defined by this MIR").
 pub mod types {
     /// A bake: media made into an act; its signer is its uploader
@@ -171,7 +174,7 @@ fn b(x: &[u8]) -> Value {
 
 fn scheme_value(s: &Scheme) -> Value {
     match s {
-        Scheme::Founding(n) => Value::Uint(*n as u64),
+        Scheme::Founding(n) => Value::Uint(*n),
         Scheme::Spec(h) => b(h),
     }
 }
@@ -317,93 +320,6 @@ pub fn latest(acts: &[(Hash, Version)]) -> Latest {
                 }
             }
         }
-    }
-}
-
-// ---------------------------------------------------------------- routes (Identity type 3)
-
-/// `route = [ scope: hash / null, hints: [+ tstr], ? kind: 0 / 1 ]`
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Route {
-    pub scope: Option<Hash>,
-    pub hints: Vec<String>,
-    /// 0 outbox (the default, written as absent), 1 inbox.
-    pub kind: u64,
-}
-
-/// The routes payload (Identity type 3).
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Routes {
-    pub version: Version,
-    pub routes: Vec<Route>,
-}
-
-impl Routes {
-    pub fn to_map(&self) -> Vec<(Value, Value)> {
-        let mut m = Vec::new();
-        version_fields(&self.version, &mut m);
-        let routes = self
-            .routes
-            .iter()
-            .map(|r| {
-                let mut a = vec![
-                    r.scope.map(|h| b(&h)).unwrap_or(Value::Null),
-                    Value::Array(r.hints.iter().map(|h| Value::Text(h.clone())).collect()),
-                ];
-                if r.kind != 0 {
-                    a.push(Value::Uint(r.kind));
-                }
-                Value::Array(a)
-            })
-            .collect();
-        m.push((Value::Uint(2), Value::Array(routes)));
-        m
-    }
-
-    pub fn decode(p: &[(Value, Value)]) -> R<Self> {
-        let f = map_fields(p, &[0, 1, 2], "routes")?;
-        let version = version_of(&f, "routes version")?;
-        let routes = array(get(&f, 2).ok_or(EnvError::Shape("routes 2"))?, "routes 2")?
-            .iter()
-            .map(|r| {
-                let a = array(r, "route")?;
-                if !(2..=3).contains(&a.len()) {
-                    return Err(EnvError::Shape("route"));
-                }
-                let scope = match &a[0] {
-                    Value::Null => None,
-                    v => Some(hash(v, "route scope")?),
-                };
-                let hints = array(&a[1], "route hints")?;
-                if hints.is_empty() {
-                    return Err(EnvError::Shape("route hints"));
-                }
-                let hints = hints
-                    .iter()
-                    .map(|h| match h {
-                        Value::Text(t) => Ok(t.clone()),
-                        _ => Err(EnvError::Shape("route hint")),
-                    })
-                    .collect::<R<Vec<_>>>()?;
-                // The default kind is written as absent, so each route has one encoding.
-                let kind = match a.get(2) {
-                    None => 0,
-                    Some(Value::Uint(1)) => 1,
-                    _ => return Err(EnvError::Shape("route kind")),
-                };
-                Ok(Route { scope, hints, kind })
-            })
-            .collect::<R<Vec<_>>>()?;
-        Ok(Routes { version, routes })
-    }
-
-    /// The inbox for acts of `spec`: the inbox route with that scope, or
-    /// else the one with a null scope (relay transport cMIP, "Delivering").
-    pub fn inbox(&self, spec: &Hash) -> Option<&Route> {
-        let inboxes = || self.routes.iter().filter(|r| r.kind == 1);
-        inboxes()
-            .find(|r| r.scope.as_ref() == Some(spec))
-            .or_else(|| inboxes().find(|r| r.scope.is_none()))
     }
 }
 
@@ -731,6 +647,21 @@ pub struct Opened {
 /// sent to a bare key names no one. The inner act's signature is judged by
 /// the caller, like any act's.
 pub fn open(sealed: &Sealed, me: Option<&Hash>, dk: &DecKey) -> R<Opened> {
+    open_with(sealed, me, dk, Act::open)
+}
+
+/// [`open`], for the older Agreements module's acts, which may carry the older
+/// draft's `acks` ([`Act::open_older`]). It goes when that module does.
+pub fn open_older(sealed: &Sealed, me: Option<&Hash>, dk: &DecKey) -> R<Opened> {
+    open_with(sealed, me, dk, Act::open_older)
+}
+
+fn open_with(
+    sealed: &Sealed,
+    me: Option<&Hash>,
+    dk: &DecKey,
+    open_inner: impl Fn(&Act, Option<&ContentKey>) -> Result<Inside, ActError>,
+) -> R<Opened> {
     let (capsules, nonce, locked) = sealed.parts()?;
     let index = match me {
         Some(id) => sealed
@@ -751,7 +682,7 @@ pub fn open(sealed: &Sealed, me: Option<&Hash>, dk: &DecKey) -> R<Opened> {
         .map_err(|_| EnvError::Shape("locked contents"))?;
     let contents = Contents::decode(&plain)?;
     let act = Act::decode(&contents.act)?;
-    let inside = act.open(contents.key.as_ref())?;
+    let inside = open_inner(&act, contents.key.as_ref())?;
     if act.outside.is_public() && contents.key.is_some() {
         return Err(EnvError::Shape("a key carried for a public act"));
     }

@@ -16,7 +16,7 @@ fn collective_of(w: &mut World, names: &[&str], chain_name: &str) -> Col {
     for p in m.iter_mut() {
         sign(w, p, &founding);
     }
-    let chain = w.genesis_with(chain_name, vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]), 3);
+    let chain = w.genesis_with(chain_name, vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]));
     let id = chain.id;
     let c = m[2].acting_for(id, vec![id]);
     Col { m, id, chain, c, founding }

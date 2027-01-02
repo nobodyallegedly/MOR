@@ -5,11 +5,13 @@
 mod common;
 
 use common::*;
-use mor_core::act::Scheme;
+use mor_core::act::{ActError, Scheme};
 use mor_core::cbor::Value;
-use mor_core::chain::{Basis, How, Status, Stop};
+use mor_core::chain::{Basis, How, Status, Stop, Verifier};
 use mor_core::hash::sha256;
-use mor_core::identity::{Audit, Declaration, HomeRule, Operator, SigningKey, Successor};
+use mor_core::identity::older::Successor;
+use mor_core::identity::{Audit, Declaration, HomeRule, Operator, SigningKey};
+use mor_core::sig;
 
 fn chain(w: &World, p: &Person) -> Vec<mor_core::hash::Hash> {
     w.v.resolve(&p.id).links.iter().map(|l| l.act).collect()
@@ -160,7 +162,7 @@ fn a_rotation_must_reveal_the_committed_chain_key_and_name_its_predecessor() {
     let a = w.genesis("alice", vec![home(&h)], None, None);
     // Signed with a chain key that was never committed.
     let mut wrong = a.clone();
-    wrong.chain_key = slh("someone else", 0, 3);
+    wrong.chain_key = slh("someone else", 0);
     let (bad, _) = w.rotate(&wrong, Rot::default());
     w.receipt(&mut h, &a.id, &bad, 1);
     assert_eq!(chain(&w, &a), vec![a.id]);
@@ -178,16 +180,19 @@ fn a_rotation_must_reveal_the_committed_chain_key_and_name_its_predecessor() {
 }
 
 #[test]
-fn both_chain_key_schemes_rotate() {
+fn every_rotation_is_signed_under_scheme_2() {
     let mut w = World::new();
     let mut h = w.operator("home");
-    let a = w.genesis_with("alice", vec![home(&h)], None, None, None, 2);
+    let a = w.genesis("alice", vec![home(&h)], None, None);
     let (r1, a1) = w.rotate(&a, Rot::default());
     w.receipt(&mut h, &a.id, &r1, 1);
     let (r2, _) = w.rotate(&a1, Rot::default());
     w.receipt(&mut h, &a.id, &r2, 2);
     assert_eq!(chain(&w, &a), vec![a.id, r1, r2]);
-    assert_eq!(w.v.get(&r1).unwrap().act.signature.sig.len(), 7856);
+    for r in [r1, r2] {
+        let s = &w.v.get(&r).unwrap().act.signature;
+        assert_eq!((s.scheme, s.sig.len()), (sig::SLH_128S, 7856));
+    }
 }
 
 /// A chain signature (type 16, F132): signed with the revealed chain key,
@@ -389,7 +394,6 @@ fn a_routine_rotation_keeps_years_of_unacknowledged_posts() {
         None,
         None,
         Some(vec![decl.clone()]),
-        3,
     );
     let posts: Vec<_> = (0..40)
         .map(|i| w.post(&mut j, &format!("post {i}")))
@@ -552,9 +556,8 @@ fn only_identity_money_and_agreements_acts_acknowledge_f110() {
     let _ = &mut j;
 }
 
-/// A witness act's shape (Identity rule 18b): it acknowledges at least one
-/// act and belongs to no chain; a verifier that cannot tell an act's MIR
-/// shows a non-Identity act carrying `acks` as unknown, never valid.
+/// A witness act's shape (the older Identity's rule 18b): it acknowledges at
+/// least one act and belongs to no chain.
 #[test]
 fn a_witness_act_names_what_it_witnesses() {
     let mut w = World::new();
@@ -583,8 +586,6 @@ fn a_witness_act_names_what_it_witnesses() {
     );
     let said = w.add(&said);
     assert_eq!(w.v.status(&said), Status::Invalid, "its payload is empty");
-    // A verifier told only the Identity MIR's hash.
-    let mut blind = mor_core::chain::Verifier::new(identity_spec());
     // An Agreements act in its format (Fable's A6), a liveness, carrying `acks`.
     let agreements_act = w.everyday_act(
         &mut r,
@@ -594,62 +595,45 @@ fn a_witness_act_names_what_it_witnesses() {
         Some(vec![mor_core::act::Object { chain: x, predecessor: x }]),
         Some(vec![x]),
     );
-    let genesis = w.v.resolve(&r.id).links[0].act;
-    blind.add(w.v.get(&genesis).unwrap().act.clone()).unwrap();
-    let id = blind.add(agreements_act.clone()).unwrap();
-    assert_eq!(blind.status(&id), Status::Unknown);
     let id = w.add(&agreements_act);
     assert_eq!(w.v.status(&id), Status::Valid);
 }
 
-/// Step 15 review, Envelopes, E5 (Envelopes rules 18 and 19, F110): a text
-/// act, or an Envelopes act, carrying `acks` is invalid in every client,
-/// since every client implements Envelopes and Text and so holds those two
-/// hashes. A verifier told only the Identity hash answered "unknown" for
-/// them, as it rightly does for an act of a specification it cannot place;
-/// told the Envelopes and Text hashes, it answers "invalid", and still
-/// "unknown" for a specification it cannot place.
+/// Field 7 of the inside is "not written, and never reused" (the frame, §3): an
+/// inside that carries it is outside the shape, and the bytes are not an act. A
+/// verifier told of no older draft holds none, whatever the act's specification,
+/// a witness act's included, which the text's Identity has not. One made for the
+/// older Agreements reads the field, and a text act, an Envelopes act or a
+/// reaction cMIP's that carries it is invalid there (F110).
 #[test]
-fn a_text_or_envelopes_act_carrying_acks_is_invalid_without_the_money_and_agreements_hashes() {
+fn an_act_carrying_acks_is_no_act_but_to_the_older_agreements() {
     let mut w = World::new();
     let mut r = w.operator("reader");
     let x = sha256(b"some act");
-    let text = sha256(b"TEXT, test value until the freeze");
-    let envelopes = sha256(b"ENVELOPE, test value until the freeze");
-    let text_act = w.everyday_act(
-        &mut r,
-        text,
-        0,
-        vec![(Value::Uint(0), Value::Text("a reply".into()))],
-        None,
-        Some(vec![x]),
-    );
-    let publication = w.everyday_act(&mut r, envelopes, 0, vec![], None, Some(vec![x]));
-    let other = w.everyday_act(&mut r, sha256(b"a reaction cMIP"), 0, vec![], None, Some(vec![x]));
-    let genesis = w.v.resolve(&r.id).links[0].act;
-    // Told the Identity hash alone: unknown, as before.
-    let mut blind = mor_core::chain::Verifier::new(identity_spec());
-    blind.add(w.v.get(&genesis).unwrap().act.clone()).unwrap();
-    let id = blind.add(text_act.clone()).unwrap();
-    assert_eq!(blind.status(&id), Status::Unknown);
-    // Told the Envelopes and Text hashes too, and still not Money's and
-    // Agreements': invalid for those two, unknown for a specification it
-    // cannot place.
-    let mut core = mor_core::chain::Verifier::new(identity_spec()).knowing_envelopes_and_text(envelopes, text);
-    core.add(w.v.get(&genesis).unwrap().act.clone()).unwrap();
-    let t = core.add(text_act.clone()).unwrap();
-    let p = core.add(publication.clone()).unwrap();
-    let o = core.add(other.clone()).unwrap();
-    assert_eq!(core.status(&t), Status::Invalid, "a text act carrying acks");
-    assert_eq!(core.status(&p), Status::Invalid, "an Envelopes act carrying acks");
-    assert_eq!(core.status(&o), Status::Unknown, "a specification it cannot place");
-    // The full verifier agrees on all three, the cMIP's act now placed.
-    let t = w.add(&text_act);
-    let p = w.add(&publication);
-    let o = w.add(&other);
-    assert_eq!(w.v.status(&t), Status::Invalid);
-    assert_eq!(w.v.status(&p), Status::Invalid);
-    assert_eq!(w.v.status(&o), Status::Invalid);
+    let mut core = Verifier::new(identity_spec())
+        .knowing_envelopes_and_text(envelopes_spec(), text_spec());
+    core.add(w.v.get(&r.id).unwrap().act.clone()).unwrap();
+    let reply = vec![(Value::Uint(0), Value::Text("a reply".into()))];
+    let mut carrying = |spec, type_, payload, objects| {
+        w.everyday_act(&mut r, spec, type_, payload, objects, Some(vec![x]))
+    };
+    let named = vec![mor_core::act::Object { chain: x, predecessor: x }];
+    let liveness = vec![(Value::Uint(0), Value::Bytes(x.to_vec()))];
+    let acts = [
+        (carrying(text_spec(), 0, reply, None), Status::Invalid),
+        (carrying(envelopes_spec(), 0, vec![], None), Status::Invalid),
+        (carrying(sha256(b"a reaction cMIP"), 0, vec![], None), Status::Invalid),
+        (carrying(agreements_spec(), 12, liveness, Some(named)), Status::Valid),
+        (carrying(identity_spec(), 15, vec![], None), Status::Valid),
+    ];
+    for (act, older) in acts {
+        assert_eq!(
+            core.add(act.clone()),
+            Err(ActError::Shape("inside 7: not written, and never reused"))
+        );
+        let id = w.add(&act);
+        assert_eq!(w.v.status(&id), older);
+    }
 }
 
 // ---------------------------------------------------------------- competing rotations (5.7)
@@ -969,7 +953,7 @@ fn a_stolen_operator_signing_key_cannot_close_a_home() {
     // Closure is a rotation field; the signing key signs only everyday acts.
     // A "rotation" signed with the operator's signing key is no rotation.
     let mut fake = h.clone();
-    fake.chain_key = slh("not the committed key", 0, 3);
+    fake.chain_key = slh("not the committed key", 0);
     w.rotate(
         &fake,
         Rot {
@@ -1313,45 +1297,33 @@ fn operators_hosting_each_other_resolve_on_their_own_signatures() {
 
 // ---------------------------------------------------------------- schemes (8.4)
 
+/// "the signing key is of scheme 1 and the chain key of scheme 2" (Identity, §3):
+/// a rotation that installs a signing key of another scheme is invalid (rule 8),
+/// whatever its receipts, and so is an act signed under a scheme that is no
+/// founding one (the frame, §3).
 #[test]
-fn a_rotation_to_a_signing_key_of_an_unknown_scheme() {
+fn a_rotation_to_a_signing_key_of_another_scheme_is_invalid() {
     let mut w = World::new();
     let mut h = w.operator("home");
-    let j = w.genesis("journalist", vec![home(&h)], None, None);
+    let mut j = w.genesis("journalist", vec![home(&h)], None, None);
     let spec = sha256(b"a post-quantum signing-key scheme specification");
-    let pq = SigningKey {
-        scheme: Scheme::Spec(spec),
-        key: vec![9; 40],
-    };
-    let (r, mut j1) = w.rotate(
-        &j,
-        Rot {
-            raw_signing_key: Some(pq.clone()),
-            ..Default::default()
-        },
-    );
-    w.receipt(&mut h, &j.id, &r, 1);
-    assert_eq!(
-        chain(&w, &j),
-        vec![j.id, r],
-        "the rotation itself is valid to every client"
-    );
-    // An act signed under the new scheme: unknown to this client, never valid.
-    let mut a = w.everyday_act(
-        &mut j1,
-        sha256(b"a text specification"),
-        0,
-        vec![],
-        None,
-        None,
-    );
-    a.signature = mor_core::act::Signature {
-        scheme: Scheme::Spec(spec),
-        key: pq.key.clone(),
-        sig: vec![1; 50],
-    };
-    let id = w.add(&a);
-    assert_eq!(w.v.status(&id), Status::Unknown);
+    for (scheme, length) in [
+        (sig::SLH_128S, 32),
+        (Scheme::Founding(3), 32),
+        (Scheme::Spec(spec), 40),
+    ] {
+        let key = SigningKey { scheme, key: vec![9; length] };
+        let install = Rot { raw_signing_key: Some(key.clone()), ..Default::default() };
+        let (r, _) = w.rotate(&j, install);
+        w.receipt(&mut h, &j.id, &r, 1);
+        assert_eq!(w.v.status(&r), Status::Invalid, "{scheme:?}");
+        assert_eq!(chain(&w, &j), vec![j.id]);
+
+        let mut a = w.everyday_act(&mut j, sha256(b"a text specification"), 0, vec![], None, None);
+        a.signature = mor_core::act::Signature { scheme, key: key.key, sig: vec![1; 50] };
+        let id = w.add(&a);
+        assert_eq!(w.v.status(&id), Status::Invalid, "{scheme:?}");
+    }
 }
 
 // ---------------------------------------------------------------- succession and declarations

@@ -686,7 +686,7 @@ impl ColWorld {
         for d in m.iter_mut() {
             sign(&mut w, &mut d[0], &founding);
         }
-        let c0 = w.genesis_with("collective", vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]), 3);
+        let c0 = w.genesis_with("collective", vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]));
         let col = c0.id;
         let c = (0..shape.devices).map(|_| m[0][0].acting_for(col, vec![col])).collect();
         let agents = (0..2).map(|i| w.genesis(&format!("agent {i}"), vec![own_home()], None, None)).collect();
@@ -1051,7 +1051,7 @@ impl ColWorld {
         for i in members {
             sign(&mut self.w, &mut self.m[*i][0], &x);
         }
-        let mut p = self.w.genesis_with(&format!("successor {n}"), vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &x)]), 3);
+        let mut p = self.w.genesis_with(&format!("successor {n}"), vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &x)]));
         p.cite = Some((p.id, vec![p.id]));
         self.successors.push(p.id);
         self.succ_people.push(p.clone());
@@ -3145,7 +3145,7 @@ fn stake_check(c: &StakeCase) -> Result<(), String> {
     for p in m.iter_mut() {
         sign(&mut w, p, &founding);
     }
-    let c0 = w.genesis_with("collective", vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]), 3);
+    let c0 = w.genesis_with("collective", vec![own_home()], None, None, Some(vec![agreements::founding_declaration(&mirs().agreements, &founding)]));
     // The clone: new shares; the clone rule's power, by the members it
     // needs (operational field 7, in no area).
     let mut after = millionths(&c.after[..k]);

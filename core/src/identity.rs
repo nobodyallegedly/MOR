@@ -1,21 +1,49 @@
-//! The Identity MIR's act formats, and the checks that need no other act
-//! (Identity, "Act formats"; "Verification procedures": genesis checks 1 to
-//! 5, rotation checks 1, 4 and 5).
+//! Identity's formats (the MIR, Identity, §3): its types and the forms they are
+//! made of, parsed and produced, as the text gives them
+//! (`docs/mir/next/MIR.md`).
 //!
-//! Each payload decodes strictly: its CDDL map is closed, so an unknown key,
-//! a missing required key or a value of the wrong kind makes the act invalid,
-//! as for the outside and inside (Envelopes rule 1). Every payload also
-//! encodes, so clients and tests can build acts.
+//! **What is here.** Whether an act is within the format of the type it claims,
+//! and nothing else: the check a verifier makes before any rule of Identity's §4
+//! (the frame, §3, Closed formats). Every map is closed: a key the format does
+//! not list, a required key missing, or a value of the wrong kind is outside it.
+//! So are a chain act whose declarations carry one pair of specification and
+//! kind twice, and an objection, an absence statement or an escape endorsement
+//! with more entries in `objects` than one, or none. The answer is then "not an
+//! Identity act" ([`NotIdentity`]).
 //!
-//! What depends on other acts (which predecessor counts, receipts, homes,
-//! audits, objections) is in [`crate::chain`].
+//! **Within its format is not valid.** What a format admits a rule may refuse: a
+//! scheme other than the one a key is tied to, a key of the wrong length, a
+//! version that departs from its line, an end of another value. [`rules`] answers
+//! for each.
+//!
+//! **What is beside it.**
+//!
+//! - [`rules`]: the rules of Identity that an act's own bytes decide.
+//! - [`older`]: what only an older draft had, for the older Agreements module
+//!   alone, and the state the chain verifier still reckons with.
+//! - [`crate::chain`]: every rule that reads another act: which chain act
+//!   counts, receipts, kept tips, audits, objections.
+//!
+//! The encoding's own rules are [`crate::cbor`]'s, and canonical text in every
+//! text string is checked where an act is opened ([`crate::act`]).
+//!
+//! `IDENTITY`, this part's fingerprint, is fixed at the freeze: the caller gives
+//! it.
 
-use crate::act::{Act, Inside, Scheme, Signature};
+pub mod older;
+pub mod rules;
+
+/// What the older Agreements module takes from here by name.
+pub use older::{signing_key, Payload};
+
+use crate::act::{Inside, Scheme, Signature};
+use crate::answers::{Answer, Ground, Part, Word};
 use crate::cbor::Value;
+use crate::envelopes::Version;
 use crate::hash::Hash;
 use std::fmt;
 
-/// The types this MIR defines (Identity, "Types defined by this MIR").
+/// The types. 11, 15 and 16 are not written, and never reused.
 pub mod types {
     pub const GENESIS: u64 = 0;
     pub const ROTATION: u64 = 1;
@@ -28,43 +56,193 @@ pub mod types {
     pub const LINK_TERMINATION: u64 = 8;
     pub const LOG_SUMMARY: u64 = 9;
     pub const COSIGNATURE: u64 = 10;
-    // 11, home closure, is retired and never reused (F56).
     pub const OBJECTION: u64 = 12;
     pub const ABSENCE: u64 = 13;
     pub const ESCAPE_ENDORSEMENT: u64 = 14;
-    /// "I received this act and rely on it" (F110, Identity draft 11).
+    /// The older draft's alone ([`super::older`]).
     pub const WITNESS: u64 = 15;
-    /// A signature made with the chain key, on the identity chain (F132,
-    /// U1 refined): Agreements' ending signature.
+    /// The older draft's alone ([`super::older`]).
     pub const CHAIN_SIGNATURE: u64 = 16;
 }
 
-/// Why an Identity act is invalid on its own.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum IdError {
-    /// The payload is not in the type's shape. Names the field.
-    Shape(&'static str),
-    /// A type number this MIR does not define (11 is retired).
-    UnknownType(u64),
-    /// A check of the verification procedures failed. Names it.
-    Check(&'static str),
+/// The kind of the one declaration this part defines under its own name.
+pub mod kinds {
+    /// The end (rule 14, The end).
+    pub const END: u64 = 0;
 }
 
-impl fmt::Display for IdError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            IdError::Shape(w) => write!(f, "payload not in the type's shape: {w}"),
-            IdError::UnknownType(t) => write!(f, "type {t} is not defined by the Identity MIR"),
-            IdError::Check(w) => write!(f, "{w}"),
+// ---------------------------------------------------------------- the answer
+
+/// Where an act falls outside a format.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum At {
+    /// A type this part does not write.
+    Type(u64),
+    /// A key that is no unsigned integer.
+    Key,
+    /// The payload's field of this number: missing, not listed, or holding a
+    /// value of the wrong kind.
+    Field(u64),
+    /// The inside's `objects`, where the type's format says what it names.
+    Objects,
+}
+
+/// The act names this part and is outside its formats: "not an Identity act"
+/// (the frame, §3, Closed formats, and §5; Identity, §7).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct NotIdentity {
+    pub at: At,
+    pub why: &'static str,
+}
+
+impl NotIdentity {
+    /// The format's sentence the act breaks: "field 3: a required field is
+    /// missing".
+    fn sentence(&self) -> String {
+        match self.at {
+            At::Type(n) => format!("type {n}: {}", self.why),
+            At::Field(n) => format!("field {n}: {}", self.why),
+            At::Objects => format!("`objects`: {}", self.why),
+            At::Key => self.why.into(),
         }
     }
 }
 
-impl std::error::Error for IdError {}
+impl fmt::Display for NotIdentity {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "not an Identity act: {}", self.sentence())
+    }
+}
 
-type R<T> = Result<T, IdError>;
+impl std::error::Error for NotIdentity {}
 
-// ---------------------------------------------------------------- shared parts
+/// As the answers contract carries it.
+impl From<NotIdentity> for Answer {
+    fn from(e: NotIdentity) -> Self {
+        let ground = Ground::new(Part::Identity.at("§3"), e.sentence());
+        Answer::new(Part::Identity, Word::NotAnActOfThatLayer(ground))
+    }
+}
+
+type R<T> = Result<T, NotIdentity>;
+
+/// A value is outside the form asked of it; says how.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct NotInForm(pub &'static str);
+
+impl fmt::Display for NotInForm {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.0)
+    }
+}
+
+impl std::error::Error for NotInForm {}
+
+type F<T> = Result<T, NotInForm>;
+
+// ---------------------------------------------------------------- the forms
+
+fn hash(v: &Value) -> F<Hash> {
+    match v {
+        Value::Bytes(b) => b
+            .as_slice()
+            .try_into()
+            .map_err(|_| NotInForm("a hash is 32 bytes")),
+        _ => Err(NotInForm("not a hash")),
+    }
+}
+
+fn uint(v: &Value) -> F<u64> {
+    match v {
+        Value::Uint(n) => Ok(*n),
+        _ => Err(NotInForm("not an unsigned integer")),
+    }
+}
+
+fn bytes(v: &Value) -> F<Vec<u8>> {
+    match v {
+        Value::Bytes(b) => Ok(b.clone()),
+        _ => Err(NotInForm("not a byte string")),
+    }
+}
+
+fn text(v: &Value) -> F<String> {
+    match v {
+        Value::Text(s) => Ok(s.clone()),
+        _ => Err(NotInForm("not a text string")),
+    }
+}
+
+/// `true`: "Fields 11 and 12 are written only as `true`".
+fn only_true(v: &Value) -> F<bool> {
+    match v {
+        Value::Bool(true) => Ok(true),
+        _ => Err(NotInForm("written only as true")),
+    }
+}
+
+/// `x / null`
+fn or_null<T>(form: impl Fn(&Value) -> F<T>) -> impl Fn(&Value) -> F<Option<T>> {
+    move |v| match v {
+        Value::Null => Ok(None),
+        v => form(v).map(Some),
+    }
+}
+
+/// `[* x]`
+fn list<T>(v: &Value, form: impl Fn(&Value) -> F<T>) -> F<Vec<T>> {
+    match v {
+        Value::Array(a) => a.iter().map(form).collect(),
+        _ => Err(NotInForm("not a list")),
+    }
+}
+
+/// `[+ x]`
+fn one_or_more<T>(v: &Value, form: impl Fn(&Value) -> F<T>) -> F<Vec<T>> {
+    let list = list(v, form)?;
+    if list.is_empty() {
+        return Err(NotInForm("an empty list"));
+    }
+    Ok(list)
+}
+
+/// An array of exactly the items a form names.
+fn items<'a, const N: usize>(v: &'a Value, why: &'static str) -> F<&'a [Value; N]> {
+    match v {
+        Value::Array(a) => a.as_slice().try_into().map_err(|_| NotInForm(why)),
+        _ => Err(NotInForm(why)),
+    }
+}
+
+fn hash_value(h: &Hash) -> Value {
+    Value::Bytes(h.to_vec())
+}
+
+fn hashes_value(hs: &[Hash]) -> Value {
+    list_value(hs, hash_value)
+}
+
+fn list_value<T>(list: &[T], value: impl Fn(&T) -> Value) -> Value {
+    Value::Array(list.iter().map(value).collect())
+}
+
+/// `scheme = 1 / 2 / 3 / hash`: "the form is kept as the bytes have it". Any
+/// number is read here, and one that names no founding scheme is for [`rules`]
+/// to refuse: "any other value is invalid".
+fn scheme(v: &Value) -> F<Scheme> {
+    match v {
+        Value::Uint(n) => Ok(Scheme::Founding(*n)),
+        Value::Bytes(_) => hash(v).map(Scheme::Spec),
+        _ => Err(NotInForm("a scheme is a number or a hash")),
+    }
+}
+
+fn scheme_value(s: &Scheme) -> Value {
+    match s {
+        Scheme::Founding(n) => Value::Uint(*n),
+        Scheme::Spec(h) => hash_value(h),
+    }
+}
 
 /// `signing-key = [ scheme, key: bstr ]`
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -78,6 +256,21 @@ impl SigningKey {
     pub fn made(&self, sig: &Signature) -> bool {
         self.scheme == sig.scheme && self.key == sig.key
     }
+
+    pub fn decode(v: &Value) -> F<Self> {
+        let [s, key] = items(v, "a signing key is [scheme, key]")?;
+        Ok(SigningKey {
+            scheme: scheme(s)?,
+            key: bytes(key)?,
+        })
+    }
+
+    pub fn to_value(&self) -> Value {
+        Value::Array(vec![
+            scheme_value(&self.scheme),
+            Value::Bytes(self.key.clone()),
+        ])
+    }
 }
 
 /// `chain-key-commit = [ scheme, commit: hash ]`
@@ -87,27 +280,95 @@ pub struct ChainKeyCommit {
     pub commit: Hash,
 }
 
-/// `home = [ operator: hash / null, hint: tstr ]`; null means self-hosted.
+impl ChainKeyCommit {
+    pub fn decode(v: &Value) -> F<Self> {
+        let [s, commit] = items(v, "a chain key commitment is [scheme, commit]")?;
+        Ok(ChainKeyCommit {
+            scheme: scheme(s)?,
+            commit: hash(commit)?,
+        })
+    }
+
+    pub fn to_value(&self) -> Value {
+        Value::Array(vec![scheme_value(&self.scheme), hash_value(&self.commit)])
+    }
+}
+
+/// `home = [ operator: hash / null, hint: tstr ]`
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Home {
+    /// `None` is `null`, the identity itself.
     pub operator: Option<Hash>,
     pub hint: String,
 }
 
-/// `home-rule = [ 0, index ] / [ 1, threshold ]`
+impl Home {
+    pub fn decode(v: &Value) -> F<Self> {
+        let [operator, hint] = items(v, "a home is [operator, hint]")?;
+        Ok(Home {
+            operator: or_null(hash)(operator)?,
+            hint: text(hint)?,
+        })
+    }
+
+    pub fn to_value(&self) -> Value {
+        Value::Array(vec![
+            self.operator.as_ref().map_or(Value::Null, hash_value),
+            Value::Text(self.hint.clone()),
+        ])
+    }
+}
+
+/// `home-rule = [ 0, index: uint ] / [ 1, threshold: uint ]`
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum HomeRule {
-    /// One authoritative home, by its index in the home list.
+    /// One home, authoritative, by its index in the home list, from 0.
     Authoritative(u64),
-    /// A rotation counts once homes of this many distinct operators hold it.
+    /// How many distinct operators' homes must hold a rotation.
     Threshold(u64),
 }
 
-/// `audit = [ threshold, auditors: [+ hash] ]`
+impl HomeRule {
+    pub fn decode(v: &Value) -> F<Self> {
+        const FORM: &str = "a home rule is [0, index] or [1, threshold]";
+        match items(v, FORM)? {
+            [Value::Uint(0), index] => uint(index).map(HomeRule::Authoritative),
+            [Value::Uint(1), threshold] => uint(threshold).map(HomeRule::Threshold),
+            _ => Err(NotInForm(FORM)),
+        }
+    }
+
+    pub fn to_value(&self) -> Value {
+        let (form, n) = match self {
+            HomeRule::Authoritative(index) => (0, *index),
+            HomeRule::Threshold(k) => (1, *k),
+        };
+        Value::Array(vec![Value::Uint(form), Value::Uint(n)])
+    }
+}
+
+/// `audit = [ threshold: uint, auditors: [+ hash] ]`
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Audit {
     pub threshold: u64,
     pub auditors: Vec<Hash>,
+}
+
+impl Audit {
+    pub fn decode(v: &Value) -> F<Self> {
+        let [threshold, auditors] = items(v, "an audit is [threshold, auditors]")?;
+        Ok(Audit {
+            threshold: uint(threshold)?,
+            auditors: one_or_more(auditors, hash)?,
+        })
+    }
+
+    pub fn to_value(&self) -> Value {
+        Value::Array(vec![
+            Value::Uint(self.threshold),
+            hashes_value(&self.auditors),
+        ])
+    }
 }
 
 /// `declaration = [ spec: hash, kind: uint, value: any / null ]`
@@ -115,15 +376,104 @@ pub struct Audit {
 pub struct Declaration {
     pub spec: Hash,
     pub kind: u64,
-    /// `None` is the null value: the kind is removed.
+    /// `None` is `null`, which removes the kind.
     pub value: Option<Value>,
 }
 
-/// `successor = [ protocol: tstr, identifier: bstr ]`
+impl Declaration {
+    pub fn decode(v: &Value) -> F<Self> {
+        let [spec, kind, value] = items(v, "a declaration is [spec, kind, value]")?;
+        Ok(Declaration {
+            spec: hash(spec)?,
+            kind: uint(kind)?,
+            value: (*value != Value::Null).then(|| value.clone()),
+        })
+    }
+
+    pub fn to_value(&self) -> Value {
+        Value::Array(vec![
+            hash_value(&self.spec),
+            Value::Uint(self.kind),
+            self.value.clone().unwrap_or(Value::Null),
+        ])
+    }
+}
+
+/// The `[+ declaration]` of one chain act: "Within one chain act, each pair of
+/// specification and kind appears once; a chain act whose list carries a pair
+/// twice is outside the format, not an Identity act."
+fn declarations(v: &Value) -> F<Vec<Declaration>> {
+    let list = one_or_more(v, Declaration::decode)?;
+    let twice = list.iter().enumerate().any(|(i, d)| {
+        list[..i]
+            .iter()
+            .any(|before| (before.spec, before.kind) == (d.spec, d.kind))
+    });
+    if twice {
+        return Err(NotInForm("one pair of specification and kind twice"));
+    }
+    Ok(list)
+}
+
+/// `other-side = [ protocol: tstr, identifier: bstr ]`: an account on a
+/// protocol, named as that protocol names it.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Successor {
+pub struct OtherSide {
     pub protocol: String,
     pub identifier: Vec<u8>,
+}
+
+impl OtherSide {
+    /// The protocol a MOR identity is written with: "`mor`, three small letters
+    /// exactly".
+    pub const MOR: &'static str = "mor";
+
+    pub fn decode(v: &Value) -> F<Self> {
+        let [protocol, identifier] = items(v, "an other side is [protocol, identifier]")?;
+        Ok(OtherSide {
+            protocol: text(protocol)?,
+            identifier: bytes(identifier)?,
+        })
+    }
+
+    pub fn to_value(&self) -> Value {
+        Value::Array(vec![
+            Value::Text(self.protocol.clone()),
+            Value::Bytes(self.identifier.clone()),
+        ])
+    }
+}
+
+/// The value of an end: `true / other-side` (type 1; rule 14, The end).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum End {
+    /// `true`: an end with no pointer.
+    NoPointer,
+    /// An `other-side`: the transfer.
+    Transfer(OtherSide),
+}
+
+impl End {
+    pub fn decode(v: &Value) -> F<Self> {
+        match v {
+            Value::Bool(true) => Ok(End::NoPointer),
+            v => OtherSide::decode(v)
+                .map(End::Transfer)
+                .map_err(|_| NotInForm("an end is true or [protocol, identifier]")),
+        }
+    }
+
+    /// As a rotation carries it, `identity` being this part's fingerprint.
+    pub fn to_declaration(&self, identity: &Hash) -> Declaration {
+        Declaration {
+            spec: *identity,
+            kind: kinds::END,
+            value: Some(match self {
+                End::NoPointer => Value::Bool(true),
+                End::Transfer(to) => to.to_value(),
+            }),
+        }
+    }
 }
 
 /// `kept-tip = [ act: hash, position: uint, summary: hash ]`
@@ -131,18 +481,79 @@ pub struct Successor {
 pub struct KeptTip {
     pub act: Hash,
     pub position: u64,
-    /// The running summary including the tip itself.
+    /// The running summary including the act at that position.
     pub summary: Hash,
 }
 
-// ---------------------------------------------------------------- payloads
+impl KeptTip {
+    pub fn decode(v: &Value) -> F<Self> {
+        let [act, position, summary] = items(v, "a kept tip is [act, position, summary]")?;
+        Ok(KeptTip {
+            act: hash(act)?,
+            position: uint(position)?,
+            summary: hash(summary)?,
+        })
+    }
 
-/// Genesis (type 0).
+    pub fn to_value(&self) -> Value {
+        Value::Array(vec![
+            hash_value(&self.act),
+            Value::Uint(self.position),
+            hash_value(&self.summary),
+        ])
+    }
+}
+
+/// `route = [ scope: hash / null, hints: [+ tstr], ? kind: 0 / 1 ]`
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Route {
+    /// A specification's fingerprint; `None` is `null`, everything else.
+    pub scope: Option<Hash>,
+    pub hints: Vec<String>,
+    /// 0, the outbox route, "is the default and is written as absent, never as
+    /// 0"; 1 is the inbox route.
+    pub kind: u64,
+}
+
+impl Route {
+    pub fn decode(v: &Value) -> F<Self> {
+        const FORM: &str = "a route is [scope, hints], and 1 after them for an inbox";
+        let Value::Array(a) = v else {
+            return Err(NotInForm(FORM));
+        };
+        let (scope, hints, kind) = match a.as_slice() {
+            [scope, hints] => (scope, hints, 0),
+            [scope, hints, Value::Uint(1)] => (scope, hints, 1),
+            [_, _, Value::Uint(0)] => {
+                return Err(NotInForm("kind 0 is written as absent, never as 0"))
+            }
+            _ => return Err(NotInForm(FORM)),
+        };
+        Ok(Route {
+            scope: or_null(hash)(scope)?,
+            hints: one_or_more(hints, text)?,
+            kind,
+        })
+    }
+
+    pub fn to_value(&self) -> Value {
+        let mut a = vec![
+            self.scope.as_ref().map_or(Value::Null, hash_value),
+            list_value(&self.hints, |h| Value::Text(h.clone())),
+        ];
+        if self.kind != 0 {
+            a.push(Value::Uint(self.kind));
+        }
+        Value::Array(a)
+    }
+}
+
+// ---------------------------------------------------------------- the types
+
+/// Type 0.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Genesis {
-    /// The first signing key; absent for a collective, which has none for
-    /// good (rule 1).
-    pub signing_key: Option<SigningKey>,
+    pub signing_key: SigningKey,
     pub chain_key: ChainKeyCommit,
     pub homes: Vec<Home>,
     pub rule: Option<HomeRule>,
@@ -150,40 +561,25 @@ pub struct Genesis {
     pub audit: Option<Audit>,
 }
 
-/// Rotation (type 1). A field that may be null is `Option<Option<_>>`:
-/// absent, present with a value, or present as null.
+/// Type 1. A field that is absent leaves what the chain had in effect; where a
+/// field may be `null`, `Some(None)` is the `null` that removes it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Rotation {
     pub prev: Hash,
     pub position: u64,
-    /// The new signing key; absent exactly for a collective (rule 1).
-    pub signing_key: Option<SigningKey>,
+    pub signing_key: SigningKey,
     pub chain_key: ChainKeyCommit,
     pub kept: Vec<KeptTip>,
     pub disowned: Option<Vec<Hash>>,
     pub homes: Option<Vec<Home>>,
     pub rule: Option<Option<HomeRule>>,
     pub declarations: Option<Vec<Declaration>>,
-    pub successor: Option<Option<Successor>>,
     pub audit: Option<Option<Audit>>,
     pub homeless: bool,
     pub closure: bool,
 }
 
-/// Chain signature (type 16, F132): an identity-chain act signed with the
-/// revealed chain key, naming the act it signs. It commits the next safety
-/// key and changes nothing else: the signing key, homes, rules and
-/// declarations carry on, and it judges no act.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct ChainSignature {
-    pub prev: Hash,
-    pub position: u64,
-    pub chain_key: ChainKeyCommit,
-    /// The act it signs; what the signature means is the signed act's MIR's.
-    pub signs: Hash,
-}
-
-/// Receipt (type 2).
+/// Type 2.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Receipt {
     pub identity: Hash,
@@ -192,7 +588,29 @@ pub struct Receipt {
     pub log_position: u64,
 }
 
-/// Log summary (type 9).
+/// Type 3. The format admits any version, with field 1 or without: [`rules`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Routes {
+    pub version: Version,
+    pub routes: Vec<Route>,
+}
+
+/// Type 4.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Name {
+    pub name: String,
+    /// The cMIP that answers task 2 for this claim.
+    pub naming: Hash,
+}
+
+/// Type 6.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct LinkClaim {
+    pub other_side: OtherSide,
+    pub proof: Option<Vec<u8>>,
+}
+
+/// Type 9.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct LogSummary {
     pub size: u64,
@@ -200,594 +618,359 @@ pub struct LogSummary {
     pub prev: Option<Hash>,
 }
 
-/// Objection (type 12).
+/// Type 12.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Objection {
     pub identity: Hash,
 }
 
-/// Absence statement (type 13).
+/// Type 13.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Absence {
     pub operator: Hash,
     pub last_summary: Option<Hash>,
 }
 
-/// Escape endorsement (type 14).
+/// Type 14.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Endorsement {
-    /// Earlier rotations at the same position the owner abandons.
     pub abandoned: Option<Vec<Hash>>,
 }
 
-/// A decoded Identity payload.
+/// What an act of Identity carries, by its type.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub enum Payload {
+pub enum IdentityAct {
     Genesis(Genesis),
     Rotation(Rotation),
-    ChainSignature(ChainSignature),
     Receipt(Receipt),
+    Routes(Routes),
+    Name(Name),
+    NameWithdrawal,
+    LinkClaim(LinkClaim),
+    LinkConfirmation,
+    LinkTermination,
     LogSummary(LogSummary),
     Cosignature,
     Objection(Objection),
     Absence(Absence),
     Endorsement(Endorsement),
-    /// A witness act (type 15): its payload is empty; what it witnesses is
-    /// in its `acks` (F110).
-    Witness,
-    /// Routes, names and links (types 3 to 8): decoded by their own checks,
-    /// not needed for the identity chain.
-    Other(u64),
 }
 
-// ---------------------------------------------------------------- decoding
+/// A payload's fields, its keys known to be listed, each once.
+struct Fields<'a>(Vec<(u64, &'a Value)>);
 
-fn hash(v: &Value, w: &'static str) -> R<Hash> {
-    match v {
-        Value::Bytes(b) => b.as_slice().try_into().map_err(|_| IdError::Shape(w)),
-        _ => Err(IdError::Shape(w)),
-    }
-}
-
-fn uint(v: &Value, w: &'static str) -> R<u64> {
-    match v {
-        Value::Uint(n) => Ok(*n),
-        _ => Err(IdError::Shape(w)),
-    }
-}
-
-fn array<'a>(v: &'a Value, w: &'static str) -> R<&'a [Value]> {
-    match v {
-        Value::Array(a) => Ok(a),
-        _ => Err(IdError::Shape(w)),
-    }
-}
-
-fn nonempty<'a>(v: &'a Value, w: &'static str) -> R<&'a [Value]> {
-    let a = array(v, w)?;
-    if a.is_empty() {
-        return Err(IdError::Shape(w));
-    }
-    Ok(a)
-}
-
-fn tuple<'a>(v: &'a Value, n: usize, w: &'static str) -> R<&'a [Value]> {
-    let a = array(v, w)?;
-    if a.len() != n {
-        return Err(IdError::Shape(w));
-    }
-    Ok(a)
-}
-
-fn hashes(v: &Value, w: &'static str) -> R<Vec<Hash>> {
-    nonempty(v, w)?.iter().map(|x| hash(x, w)).collect()
-}
-
-fn is_null(v: &Value) -> bool {
-    matches!(v, Value::Null)
-}
-
-fn scheme(v: &Value, w: &'static str) -> R<Scheme> {
-    match v {
-        Value::Uint(n @ 1..=3) => Ok(Scheme::Founding(*n as u8)),
-        Value::Bytes(_) => Ok(Scheme::Spec(hash(v, w)?)),
-        _ => Err(IdError::Shape(w)),
-    }
-}
-
-/// Decode `signing-key = [ scheme, key: bstr ]`. A key of a founding scheme whose
-/// length is not the one in the table makes the act invalid ("Encoding
-/// and conventions", signature schemes).
-pub fn signing_key(v: &Value) -> R<SigningKey> {
-    let a = tuple(v, 2, "signing-key")?;
-    let Value::Bytes(key) = &a[1] else {
-        return Err(IdError::Shape("signing-key key"));
-    };
-    let scheme = scheme(&a[0], "signing-key scheme")?;
-    if crate::sig::lengths(&scheme).is_some_and(|(k, _)| k != key.len()) {
-        return Err(IdError::Shape("signing-key key: the length its founding scheme sets"));
-    }
-    Ok(SigningKey {
-        scheme,
-        key: key.clone(),
-    })
-}
-
-fn chain_key_commit(v: &Value) -> R<ChainKeyCommit> {
-    let a = tuple(v, 2, "chain-key-commit")?;
-    Ok(ChainKeyCommit {
-        scheme: scheme(&a[0], "chain-key-commit scheme")?,
-        commit: hash(&a[1], "chain-key-commit commit")?,
-    })
-}
-
-fn homes(v: &Value) -> R<Vec<Home>> {
-    nonempty(v, "homes")?
-        .iter()
-        .map(|h| {
-            let a = tuple(h, 2, "home")?;
-            let operator = if is_null(&a[0]) {
-                None
-            } else {
-                Some(hash(&a[0], "home operator")?)
+impl<'a> Fields<'a> {
+    fn read(payload: &'a [(Value, Value)], listed: &[u64]) -> R<Self> {
+        let mut out: Vec<(u64, &Value)> = Vec::with_capacity(payload.len());
+        for (k, v) in payload {
+            let Value::Uint(k) = k else {
+                return Err(NotIdentity {
+                    at: At::Key,
+                    why: "a key that is no unsigned integer",
+                });
             };
-            let Value::Text(hint) = &a[1] else {
-                return Err(IdError::Shape("home hint"));
+            let not = |why| NotIdentity {
+                at: At::Field(*k),
+                why,
             };
-            Ok(Home {
-                operator,
-                hint: hint.clone(),
-            })
-        })
-        .collect()
-}
-
-fn home_rule(v: &Value) -> R<HomeRule> {
-    let a = tuple(v, 2, "home-rule")?;
-    let n = uint(&a[1], "home-rule value")?;
-    match uint(&a[0], "home-rule form")? {
-        0 => Ok(HomeRule::Authoritative(n)),
-        1 => Ok(HomeRule::Threshold(n)),
-        _ => Err(IdError::Shape("home-rule form")),
-    }
-}
-
-fn audit(v: &Value) -> R<Audit> {
-    let a = tuple(v, 2, "audit")?;
-    Ok(Audit {
-        threshold: uint(&a[0], "audit threshold")?,
-        auditors: hashes(&a[1], "audit auditors")?,
-    })
-}
-
-fn declarations(v: &Value) -> R<Vec<Declaration>> {
-    nonempty(v, "declarations")?
-        .iter()
-        .map(|d| {
-            let a = tuple(d, 3, "declaration")?;
-            Ok(Declaration {
-                spec: hash(&a[0], "declaration spec")?,
-                kind: uint(&a[1], "declaration kind")?,
-                value: if is_null(&a[2]) {
-                    None
-                } else {
-                    Some(a[2].clone())
-                },
-            })
-        })
-        .collect()
-}
-
-fn successor(v: &Value) -> R<Successor> {
-    let a = tuple(v, 2, "successor")?;
-    let (Value::Text(p), Value::Bytes(id)) = (&a[0], &a[1]) else {
-        return Err(IdError::Shape("successor"));
-    };
-    Ok(Successor {
-        protocol: p.clone(),
-        identifier: id.clone(),
-    })
-}
-
-fn kept(v: &Value) -> R<Vec<KeptTip>> {
-    array(v, "kept")?
-        .iter()
-        .map(|t| {
-            let a = tuple(t, 3, "kept-tip")?;
-            Ok(KeptTip {
-                act: hash(&a[0], "kept-tip act")?,
-                position: uint(&a[1], "kept-tip position")?,
-                summary: hash(&a[2], "kept-tip summary")?,
-            })
-        })
-        .collect()
-}
-
-fn flag(v: &Value, w: &'static str) -> R<bool> {
-    match v {
-        Value::Bool(true) => Ok(true),
-        _ => Err(IdError::Shape(w)),
-    }
-}
-
-/// A payload map with small integer keys, all below `n`, as `(key, value)`.
-fn fields<'a>(p: &'a [(Value, Value)], n: u64, w: &'static str) -> R<Vec<(u64, &'a Value)>> {
-    p.iter()
-        .map(|(k, v)| match k {
-            Value::Uint(k) if *k < n => Ok((*k, v)),
-            _ => Err(IdError::Shape(w)),
-        })
-        .collect()
-}
-
-fn get<'a>(f: &[(u64, &'a Value)], k: u64) -> Option<&'a Value> {
-    f.iter().find(|(n, _)| *n == k).map(|(_, v)| *v)
-}
-
-fn req<'a>(f: &[(u64, &'a Value)], k: u64, w: &'static str) -> R<&'a Value> {
-    get(f, k).ok_or(IdError::Shape(w))
-}
-
-/// "Absent, a value, or null" for the fields of a rotation that take null.
-fn nullable<T>(f: &[(u64, &Value)], k: u64, dec: impl Fn(&Value) -> R<T>) -> R<Option<Option<T>>> {
-    match get(f, k) {
-        None => Ok(None),
-        Some(v) if is_null(v) => Ok(Some(None)),
-        Some(v) => Ok(Some(Some(dec(v)?))),
-    }
-}
-
-impl Payload {
-    /// Decode an Identity act's payload by its type.
-    pub fn decode(type_: u64, p: &[(Value, Value)]) -> R<Payload> {
-        use types::*;
-        let empty = |w| {
-            if p.is_empty() {
-                Ok(())
-            } else {
-                Err(IdError::Shape(w))
+            if !listed.contains(k) {
+                return Err(not("not a field of this type"));
             }
+            if out.iter().any(|(n, _)| n == k) {
+                return Err(not("written twice"));
+            }
+            out.push((*k, v));
+        }
+        Ok(Fields(out))
+    }
+
+    fn optional<T>(&self, k: u64, form: impl Fn(&Value) -> F<T>) -> R<Option<T>> {
+        let Some((_, v)) = self.0.iter().find(|(n, _)| *n == k) else {
+            return Ok(None);
         };
-        Ok(match type_ {
-            GENESIS => {
-                let f = fields(p, 6, "genesis: unknown key")?;
-                Payload::Genesis(Genesis {
-                    signing_key: get(&f, 0).map(signing_key).transpose()?,
-                    chain_key: chain_key_commit(req(&f, 1, "genesis 1: chain-key commitment")?)?,
-                    homes: homes(req(&f, 2, "genesis 2: homes")?)?,
-                    rule: get(&f, 3).map(home_rule).transpose()?,
-                    declarations: get(&f, 4).map(declarations).transpose()?,
-                    audit: get(&f, 5).map(audit).transpose()?,
-                })
-            }
-            ROTATION => {
-                let f = fields(p, 13, "rotation: unknown key")?;
-                Payload::Rotation(Rotation {
-                    prev: hash(req(&f, 0, "rotation 0: previous act")?, "rotation 0")?,
-                    position: uint(req(&f, 1, "rotation 1: position")?, "rotation 1")?,
-                    signing_key: get(&f, 2).map(signing_key).transpose()?,
-                    chain_key: chain_key_commit(req(&f, 3, "rotation 3: chain-key commitment")?)?,
-                    kept: kept(req(&f, 4, "rotation 4: kept")?)?,
-                    disowned: get(&f, 5)
-                        .map(|v| hashes(v, "rotation 5: disowned"))
-                        .transpose()?,
-                    homes: get(&f, 6).map(homes).transpose()?,
-                    rule: nullable(&f, 7, home_rule)?,
-                    declarations: get(&f, 8).map(declarations).transpose()?,
-                    successor: nullable(&f, 9, successor)?,
-                    audit: nullable(&f, 10, audit)?,
-                    homeless: get(&f, 11)
-                        .map(|v| flag(v, "rotation 11: homeless"))
-                        .transpose()?
-                        .unwrap_or(false),
-                    closure: get(&f, 12)
-                        .map(|v| flag(v, "rotation 12: closure"))
-                        .transpose()?
-                        .unwrap_or(false),
-                })
-            }
-            CHAIN_SIGNATURE => {
-                let f = fields(p, 4, "chain signature: unknown key")?;
-                Payload::ChainSignature(ChainSignature {
-                    prev: hash(req(&f, 0, "chain signature 0: previous act")?, "chain signature 0")?,
-                    position: uint(req(&f, 1, "chain signature 1: position")?, "chain signature 1")?,
-                    chain_key: chain_key_commit(req(&f, 2, "chain signature 2: chain-key commitment")?)?,
-                    signs: hash(req(&f, 3, "chain signature 3: the act signed")?, "chain signature 3")?,
-                })
-            }
-            RECEIPT => {
-                let f = fields(p, 4, "receipt: unknown key")?;
-                Payload::Receipt(Receipt {
-                    identity: hash(req(&f, 0, "receipt 0")?, "receipt 0: identity")?,
-                    act: hash(req(&f, 1, "receipt 1")?, "receipt 1: act")?,
-                    position: uint(req(&f, 2, "receipt 2")?, "receipt 2: position")?,
-                    log_position: uint(req(&f, 3, "receipt 3")?, "receipt 3: log position")?,
-                })
-            }
-            LOG_SUMMARY => {
-                let f = fields(p, 3, "log summary: unknown key")?;
-                Payload::LogSummary(LogSummary {
-                    size: uint(req(&f, 0, "log summary 0")?, "log summary 0: size")?,
-                    root: hash(req(&f, 1, "log summary 1")?, "log summary 1: root")?,
-                    prev: get(&f, 2)
-                        .map(|v| hash(v, "log summary 2: previous"))
-                        .transpose()?,
-                })
-            }
-            COSIGNATURE => {
-                empty("cosignature: payload not empty")?;
-                Payload::Cosignature
-            }
-            OBJECTION => {
-                let f = fields(p, 1, "objection: unknown key")?;
-                Payload::Objection(Objection {
-                    identity: hash(req(&f, 0, "objection 0")?, "objection 0: identity")?,
-                })
-            }
-            ABSENCE => {
-                let f = fields(p, 2, "absence: unknown key")?;
-                Payload::Absence(Absence {
-                    operator: hash(req(&f, 0, "absence 0")?, "absence 0: operator")?,
-                    last_summary: get(&f, 1).map(|v| hash(v, "absence 1")).transpose()?,
-                })
-            }
-            ESCAPE_ENDORSEMENT => {
-                let f = fields(p, 1, "escape endorsement: unknown key")?;
-                Payload::Endorsement(Endorsement {
-                    abandoned: get(&f, 0)
-                        .map(|v| hashes(v, "endorsement 0: abandoned"))
-                        .transpose()?,
-                })
-            }
-            WITNESS => {
-                empty("witness: the payload is empty")?;
-                Payload::Witness
-            }
-            // Routes, names and links, decoded strictly too: an act outside
-            // its type's format is invalid (F295; Identity draft 13, part
-            // three). Their meaning is read by their own checks.
-            ROUTES => {
-                crate::envelopes::Routes::decode(p).map_err(|_| IdError::Shape("routes: not in the routes act's format"))?;
-                Payload::Other(type_)
-            }
-            NAME => {
-                let f = fields(p, 2, "name: unknown key")?;
-                match req(&f, 0, "name 0: the name")? {
-                    Value::Text(_) => {}
-                    _ => return Err(IdError::Shape("name 0: the name is text")),
-                }
-                hash(req(&f, 1, "name 1: the naming cMIP")?, "name 1")?;
-                Payload::Other(type_)
-            }
-            LINK_CLAIM => {
-                let f = fields(p, 2, "link claim: unknown key")?;
-                successor(req(&f, 0, "link claim 0: the other side")?)?;
-                if let Some(v) = get(&f, 1) {
-                    if !matches!(v, Value::Bytes(_)) {
-                        return Err(IdError::Shape("link claim 1: a proof is a byte string"));
-                    }
-                }
-                Payload::Other(type_)
-            }
-            NAME_WITHDRAWAL | LINK_CONFIRMATION | LINK_TERMINATION => {
-                empty("a name withdrawal, link confirmation or termination has an empty payload")?;
-                Payload::Other(type_)
-            }
-            t => return Err(IdError::UnknownType(t)),
+        form(v).map(Some).map_err(|e| NotIdentity {
+            at: At::Field(k),
+            why: e.0,
+        })
+    }
+
+    fn required<T>(&self, k: u64, form: impl Fn(&Value) -> F<T>) -> R<T> {
+        self.optional(k, form)?.ok_or(NotIdentity {
+            at: At::Field(k),
+            why: "a required field is missing",
         })
     }
 }
 
-// ---------------------------------------------------------------- encoding
-
-fn b(h: &Hash) -> Value {
-    Value::Bytes(h.to_vec())
+/// A payload map of the fields that are written.
+fn map(fields: Vec<(u64, Option<Value>)>) -> Vec<(Value, Value)> {
+    fields
+        .into_iter()
+        .filter_map(|(k, v)| Some((Value::Uint(k), v?)))
+        .collect()
 }
 
-fn scheme_v(s: &Scheme) -> Value {
-    match s {
-        Scheme::Founding(n) => Value::Uint(*n as u64),
-        Scheme::Spec(h) => b(h),
+fn nullable_value<T>(field: &Option<Option<T>>, value: impl Fn(&T) -> Value) -> Option<Value> {
+    field
+        .as_ref()
+        .map(|v| v.as_ref().map_or(Value::Null, value))
+}
+
+fn declarations_value(field: &Option<Vec<Declaration>>) -> Option<Value> {
+    field.as_ref().map(|d| list_value(d, Declaration::to_value))
+}
+
+impl Routes {
+    pub fn decode(payload: &[(Value, Value)]) -> R<Self> {
+        let f = Fields::read(payload, &[0, 1, 2])?;
+        Ok(Routes {
+            version: Version {
+                version: f.required(0, uint)?,
+                previous: f.optional(1, hash)?,
+            },
+            routes: f.required(2, |v| list(v, Route::decode))?,
+        })
     }
-}
 
-impl SigningKey {
-    pub fn to_value(&self) -> Value {
-        Value::Array(vec![scheme_v(&self.scheme), Value::Bytes(self.key.clone())])
-    }
-}
-
-impl ChainKeyCommit {
-    pub fn to_value(&self) -> Value {
-        Value::Array(vec![scheme_v(&self.scheme), b(&self.commit)])
-    }
-}
-
-fn homes_v(hs: &[Home]) -> Value {
-    Value::Array(
-        hs.iter()
-            .map(|h| {
-                Value::Array(vec![
-                    h.operator.as_ref().map(b).unwrap_or(Value::Null),
-                    Value::Text(h.hint.clone()),
-                ])
-            })
-            .collect(),
-    )
-}
-
-impl HomeRule {
-    pub fn to_value(&self) -> Value {
-        let (f, n) = match self {
-            HomeRule::Authoritative(i) => (0, *i),
-            HomeRule::Threshold(k) => (1, *k),
-        };
-        Value::Array(vec![Value::Uint(f), Value::Uint(n)])
-    }
-}
-
-impl Audit {
-    pub fn to_value(&self) -> Value {
-        Value::Array(vec![
-            Value::Uint(self.threshold),
-            Value::Array(self.auditors.iter().map(b).collect()),
+    pub fn to_map(&self) -> Vec<(Value, Value)> {
+        map(vec![
+            (0, Some(Value::Uint(self.version.version))),
+            (1, self.version.previous.as_ref().map(hash_value)),
+            (2, Some(list_value(&self.routes, Route::to_value))),
         ])
     }
-}
 
-fn decls_v(ds: &[Declaration]) -> Value {
-    Value::Array(
-        ds.iter()
-            .map(|d| {
-                Value::Array(vec![
-                    b(&d.spec),
-                    Value::Uint(d.kind),
-                    d.value.clone().unwrap_or(Value::Null),
-                ])
-            })
-            .collect(),
-    )
-}
-
-fn hashes_v(hs: &[Hash]) -> Value {
-    Value::Array(hs.iter().map(b).collect())
-}
-
-fn put(m: &mut Vec<(Value, Value)>, k: u64, v: Value) {
-    m.push((Value::Uint(k), v));
-}
-
-fn put_nullable(m: &mut Vec<(Value, Value)>, k: u64, v: &Option<Option<Value>>) {
-    if let Some(v) = v {
-        put(m, k, v.clone().unwrap_or(Value::Null));
+    /// The inbox for acts of `spec`: the inbox route with that scope, or
+    /// else the one with a null scope (relay transport cMIP, "Delivering").
+    pub fn inbox(&self, spec: &Hash) -> Option<&Route> {
+        let inboxes = || self.routes.iter().filter(|r| r.kind == 1);
+        inboxes()
+            .find(|r| r.scope.as_ref() == Some(spec))
+            .or_else(|| inboxes().find(|r| r.scope.is_none()))
     }
 }
 
-impl Payload {
-    /// The payload as an inside's payload map.
-    pub fn to_map(&self) -> Vec<(Value, Value)> {
-        let mut m = Vec::new();
-        match self {
-            Payload::Genesis(g) => {
-                if let Some(k) = &g.signing_key {
-                    put(&mut m, 0, k.to_value());
-                }
-                put(&mut m, 1, g.chain_key.to_value());
-                put(&mut m, 2, homes_v(&g.homes));
-                if let Some(r) = &g.rule {
-                    put(&mut m, 3, r.to_value());
-                }
-                if let Some(d) = &g.declarations {
-                    put(&mut m, 4, decls_v(d));
-                }
-                if let Some(a) = &g.audit {
-                    put(&mut m, 5, a.to_value());
-                }
+impl IdentityAct {
+    /// The payload of an act of this part, by its type.
+    pub fn decode(type_: u64, payload: &[(Value, Value)]) -> R<Self> {
+        let no_type = |why| NotIdentity {
+            at: At::Type(type_),
+            why,
+        };
+        let empty = |act| Fields::read(payload, &[]).map(|_| act);
+        Ok(match type_ {
+            types::GENESIS => {
+                let f = Fields::read(payload, &[0, 1, 2, 3, 4, 5])?;
+                IdentityAct::Genesis(Genesis {
+                    signing_key: f.required(0, SigningKey::decode)?,
+                    chain_key: f.required(1, ChainKeyCommit::decode)?,
+                    homes: f.required(2, |v| one_or_more(v, Home::decode))?,
+                    rule: f.optional(3, HomeRule::decode)?,
+                    declarations: f.optional(4, declarations)?,
+                    audit: f.optional(5, Audit::decode)?,
+                })
             }
-            Payload::Rotation(r) => {
-                put(&mut m, 0, b(&r.prev));
-                put(&mut m, 1, Value::Uint(r.position));
-                if let Some(k) = &r.signing_key {
-                    put(&mut m, 2, k.to_value());
-                }
-                put(&mut m, 3, r.chain_key.to_value());
-                let kept = r
-                    .kept
-                    .iter()
-                    .map(|t| Value::Array(vec![b(&t.act), Value::Uint(t.position), b(&t.summary)]))
-                    .collect();
-                put(&mut m, 4, Value::Array(kept));
-                if let Some(d) = &r.disowned {
-                    put(&mut m, 5, hashes_v(d));
-                }
-                if let Some(h) = &r.homes {
-                    put(&mut m, 6, homes_v(h));
-                }
-                put_nullable(&mut m, 7, &r.rule.map(|o| o.map(|x| x.to_value())));
-                if let Some(d) = &r.declarations {
-                    put(&mut m, 8, decls_v(d));
-                }
-                let succ = r.successor.as_ref().map(|o| {
-                    o.as_ref().map(|s| {
-                        Value::Array(vec![
-                            Value::Text(s.protocol.clone()),
-                            Value::Bytes(s.identifier.clone()),
-                        ])
-                    })
-                });
-                put_nullable(&mut m, 9, &succ);
-                put_nullable(
-                    &mut m,
-                    10,
-                    &r.audit.as_ref().map(|o| o.as_ref().map(|a| a.to_value())),
-                );
-                if r.homeless {
-                    put(&mut m, 11, Value::Bool(true));
-                }
-                if r.closure {
-                    put(&mut m, 12, Value::Bool(true));
-                }
+            types::ROTATION => {
+                let f = Fields::read(payload, &[0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12])?;
+                IdentityAct::Rotation(Rotation {
+                    prev: f.required(0, hash)?,
+                    position: f.required(1, uint)?,
+                    signing_key: f.required(2, SigningKey::decode)?,
+                    chain_key: f.required(3, ChainKeyCommit::decode)?,
+                    kept: f.required(4, |v| list(v, KeptTip::decode))?,
+                    disowned: f.optional(5, |v| one_or_more(v, hash))?,
+                    homes: f.optional(6, |v| one_or_more(v, Home::decode))?,
+                    rule: f.optional(7, or_null(HomeRule::decode))?,
+                    declarations: f.optional(8, declarations)?,
+                    audit: f.optional(10, or_null(Audit::decode))?,
+                    homeless: f.optional(11, only_true)?.is_some(),
+                    closure: f.optional(12, only_true)?.is_some(),
+                })
             }
-            Payload::ChainSignature(c) => {
-                put(&mut m, 0, b(&c.prev));
-                put(&mut m, 1, Value::Uint(c.position));
-                put(&mut m, 2, c.chain_key.to_value());
-                put(&mut m, 3, b(&c.signs));
+            types::RECEIPT => {
+                let f = Fields::read(payload, &[0, 1, 2, 3])?;
+                IdentityAct::Receipt(Receipt {
+                    identity: f.required(0, hash)?,
+                    act: f.required(1, hash)?,
+                    position: f.required(2, uint)?,
+                    log_position: f.required(3, uint)?,
+                })
             }
-            Payload::Receipt(r) => {
-                put(&mut m, 0, b(&r.identity));
-                put(&mut m, 1, b(&r.act));
-                put(&mut m, 2, Value::Uint(r.position));
-                put(&mut m, 3, Value::Uint(r.log_position));
+            types::ROUTES => IdentityAct::Routes(Routes::decode(payload)?),
+            types::NAME => {
+                let f = Fields::read(payload, &[0, 1])?;
+                IdentityAct::Name(Name {
+                    name: f.required(0, text)?,
+                    naming: f.required(1, hash)?,
+                })
             }
-            Payload::LogSummary(s) => {
-                put(&mut m, 0, Value::Uint(s.size));
-                put(&mut m, 1, b(&s.root));
-                if let Some(p) = &s.prev {
-                    put(&mut m, 2, b(p));
-                }
+            types::NAME_WITHDRAWAL => empty(IdentityAct::NameWithdrawal)?,
+            types::LINK_CLAIM => {
+                let f = Fields::read(payload, &[0, 1])?;
+                IdentityAct::LinkClaim(LinkClaim {
+                    other_side: f.required(0, OtherSide::decode)?,
+                    proof: f.optional(1, bytes)?,
+                })
             }
-            Payload::Cosignature | Payload::Witness | Payload::Other(_) => {}
-            Payload::Objection(o) => put(&mut m, 0, b(&o.identity)),
-            Payload::Absence(a) => {
-                put(&mut m, 0, b(&a.operator));
-                if let Some(s) = &a.last_summary {
-                    put(&mut m, 1, b(s));
-                }
+            types::LINK_CONFIRMATION => empty(IdentityAct::LinkConfirmation)?,
+            types::LINK_TERMINATION => empty(IdentityAct::LinkTermination)?,
+            types::LOG_SUMMARY => {
+                let f = Fields::read(payload, &[0, 1, 2])?;
+                IdentityAct::LogSummary(LogSummary {
+                    size: f.required(0, uint)?,
+                    root: f.required(1, hash)?,
+                    prev: f.optional(2, hash)?,
+                })
             }
-            Payload::Endorsement(e) => {
-                if let Some(a) = &e.abandoned {
-                    put(&mut m, 0, hashes_v(a));
-                }
+            types::COSIGNATURE => empty(IdentityAct::Cosignature)?,
+            types::OBJECTION => {
+                let f = Fields::read(payload, &[0])?;
+                IdentityAct::Objection(Objection {
+                    identity: f.required(0, hash)?,
+                })
             }
-        }
-        m
+            types::ABSENCE => {
+                let f = Fields::read(payload, &[0, 1])?;
+                IdentityAct::Absence(Absence {
+                    operator: f.required(0, hash)?,
+                    last_summary: f.optional(1, hash)?,
+                })
+            }
+            types::ESCAPE_ENDORSEMENT => {
+                let f = Fields::read(payload, &[0])?;
+                IdentityAct::Endorsement(Endorsement {
+                    abandoned: f.optional(0, |v| one_or_more(v, hash))?,
+                })
+            }
+            11 | types::WITNESS | types::CHAIN_SIGNATURE => {
+                return Err(no_type("not written, and never reused"))
+            }
+            _ => return Err(no_type("Identity does not define it")),
+        })
     }
 
-    /// The type number of this payload.
     pub fn type_(&self) -> u64 {
-        use types::*;
         match self {
-            Payload::Genesis(_) => GENESIS,
-            Payload::Rotation(_) => ROTATION,
-            Payload::ChainSignature(_) => CHAIN_SIGNATURE,
-            Payload::Receipt(_) => RECEIPT,
-            Payload::LogSummary(_) => LOG_SUMMARY,
-            Payload::Cosignature => COSIGNATURE,
-            Payload::Objection(_) => OBJECTION,
-            Payload::Absence(_) => ABSENCE,
-            Payload::Endorsement(_) => ESCAPE_ENDORSEMENT,
-            Payload::Witness => WITNESS,
-            Payload::Other(t) => *t,
+            IdentityAct::Genesis(_) => types::GENESIS,
+            IdentityAct::Rotation(_) => types::ROTATION,
+            IdentityAct::Receipt(_) => types::RECEIPT,
+            IdentityAct::Routes(_) => types::ROUTES,
+            IdentityAct::Name(_) => types::NAME,
+            IdentityAct::NameWithdrawal => types::NAME_WITHDRAWAL,
+            IdentityAct::LinkClaim(_) => types::LINK_CLAIM,
+            IdentityAct::LinkConfirmation => types::LINK_CONFIRMATION,
+            IdentityAct::LinkTermination => types::LINK_TERMINATION,
+            IdentityAct::LogSummary(_) => types::LOG_SUMMARY,
+            IdentityAct::Cosignature => types::COSIGNATURE,
+            IdentityAct::Objection(_) => types::OBJECTION,
+            IdentityAct::Absence(_) => types::ABSENCE,
+            IdentityAct::Endorsement(_) => types::ESCAPE_ENDORSEMENT,
         }
     }
+
+    /// The payload as an inside carries it, or why this value has none: what
+    /// a format refuses to read, it refuses to write.
+    pub fn to_map(&self) -> R<Vec<(Value, Value)>> {
+        let payload = self.fields();
+        IdentityAct::decode(self.type_(), &payload)?;
+        Ok(payload)
+    }
+
+    fn fields(&self) -> Vec<(Value, Value)> {
+        match self {
+            IdentityAct::Genesis(g) => map(vec![
+                (0, Some(g.signing_key.to_value())),
+                (1, Some(g.chain_key.to_value())),
+                (2, Some(list_value(&g.homes, Home::to_value))),
+                (3, g.rule.as_ref().map(HomeRule::to_value)),
+                (4, declarations_value(&g.declarations)),
+                (5, g.audit.as_ref().map(Audit::to_value)),
+            ]),
+            IdentityAct::Rotation(r) => map(vec![
+                (0, Some(hash_value(&r.prev))),
+                (1, Some(Value::Uint(r.position))),
+                (2, Some(r.signing_key.to_value())),
+                (3, Some(r.chain_key.to_value())),
+                (4, Some(list_value(&r.kept, KeptTip::to_value))),
+                (5, r.disowned.as_deref().map(hashes_value)),
+                (6, r.homes.as_ref().map(|h| list_value(h, Home::to_value))),
+                (7, nullable_value(&r.rule, HomeRule::to_value)),
+                (8, declarations_value(&r.declarations)),
+                (10, nullable_value(&r.audit, Audit::to_value)),
+                (11, r.homeless.then_some(Value::Bool(true))),
+                (12, r.closure.then_some(Value::Bool(true))),
+            ]),
+            IdentityAct::Receipt(r) => map(vec![
+                (0, Some(hash_value(&r.identity))),
+                (1, Some(hash_value(&r.act))),
+                (2, Some(Value::Uint(r.position))),
+                (3, Some(Value::Uint(r.log_position))),
+            ]),
+            IdentityAct::Routes(r) => r.to_map(),
+            IdentityAct::Name(n) => map(vec![
+                (0, Some(Value::Text(n.name.clone()))),
+                (1, Some(hash_value(&n.naming))),
+            ]),
+            IdentityAct::LinkClaim(c) => map(vec![
+                (0, Some(c.other_side.to_value())),
+                (1, c.proof.clone().map(Value::Bytes)),
+            ]),
+            IdentityAct::LogSummary(s) => map(vec![
+                (0, Some(Value::Uint(s.size))),
+                (1, Some(hash_value(&s.root))),
+                (2, s.prev.as_ref().map(hash_value)),
+            ]),
+            IdentityAct::Objection(o) => map(vec![(0, Some(hash_value(&o.identity)))]),
+            IdentityAct::Absence(a) => map(vec![
+                (0, Some(hash_value(&a.operator))),
+                (1, a.last_summary.as_ref().map(hash_value)),
+            ]),
+            IdentityAct::Endorsement(e) => map(vec![(0, e.abandoned.as_deref().map(hashes_value))]),
+            IdentityAct::NameWithdrawal
+            | IdentityAct::LinkConfirmation
+            | IdentityAct::LinkTermination
+            | IdentityAct::Cosignature => vec![],
+        }
+    }
+}
+
+/// Whether an opened act is an Identity act: `None` where its `spec` is not
+/// `identity`, and so claims nothing of this part; otherwise what it carries, or
+/// why it is not an Identity act.
+pub fn read_act(identity: &Hash, inside: &Inside) -> Option<R<IdentityAct>> {
+    (&inside.spec == identity).then(|| {
+        let act = IdentityAct::decode(inside.type_, &inside.payload)?;
+        // Of these three, "more entries, or none, puts the act outside its
+        // format". Of the other types that name an act in `objects`, the text
+        // says how many are enough, and nothing of one that names none.
+        let names_one = matches!(
+            act,
+            IdentityAct::Objection(_) | IdentityAct::Absence(_) | IdentityAct::Endorsement(_)
+        );
+        if names_one && inside.objects.as_ref().map_or(0, Vec::len) != 1 {
+            return Err(NotIdentity {
+                at: At::Objects,
+                why: "names exactly one entry, [identity, homeless rotation]",
+            });
+        }
+        Ok(act)
+    })
+}
+
+/// Whether an act names `target` in `objects`, in the chain `chain`: an
+/// entry `[chain, target]`.
+pub fn names(inside: &Inside, chain: &Hash, target: &Hash) -> bool {
+    inside.objects.as_ref().is_some_and(|os| {
+        os.iter()
+            .any(|o| &o.chain == chain && &o.predecessor == target)
+    })
 }
 
 // ---------------------------------------------------------------- homes and rules
 
-/// A home's operator, as homes are counted: per operator, with every null
-/// entry, and the identity's own hash, counting as one operator, the
-/// identity itself (F82, M6).
+/// A home's operator, as rule 2 counts homes: "every entry whose operator is
+/// `null`, and every entry naming the identity itself, count together as one
+/// operator, the identity".
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Operator {
     /// Self-hosted: the identity is its own home.
@@ -817,7 +1000,7 @@ pub fn operator_of(h: &Home, identity: Option<&Hash>) -> Operator {
     }
 }
 
-/// The rule that decides which rotation counts, once the default of rule 5
+/// The rule that decides which rotation counts, once the default of rule 32
 /// is applied.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Effective {
@@ -828,19 +1011,18 @@ pub enum Effective {
     Threshold(u64),
 }
 
-/// Whether a declared home rule meets genesis check 4 against these homes.
+/// Whether a declared home rule fits the homes in effect with it (rule 2).
 pub fn rule_valid(rule: &HomeRule, homes: &[Home], identity: Option<&Hash>) -> bool {
     let d = operators(homes, identity).len() as u64;
-    if d < 2 {
-        return false;
-    }
-    match *rule {
-        HomeRule::Authoritative(i) => i < homes.len() as u64,
-        HomeRule::Threshold(k) => 2 * k > d && k <= d,
-    }
+    d >= 2
+        && match *rule {
+            HomeRule::Authoritative(index) => index < homes.len() as u64,
+            HomeRule::Threshold(k) => k <= d && 2 * k > d,
+        }
 }
 
-/// Whether an audit requirement meets genesis check 5.
+/// Whether an audit is satisfiable: "the threshold is 1 or more and at most the
+/// number of distinct auditors" (rule 37).
 pub fn audit_valid(a: &Audit) -> bool {
     let mut distinct = a.auditors.clone();
     distinct.sort();
@@ -848,7 +1030,7 @@ pub fn audit_valid(a: &Audit) -> bool {
     a.threshold >= 1 && a.threshold <= distinct.len() as u64
 }
 
-/// The effective rule for a home list and an optional declared rule (rule 5).
+/// The effective rule for a home list and an optional declared rule (rule 32).
 /// The declared rule must already be valid for these homes.
 pub fn effective(homes: &[Home], rule: Option<&HomeRule>, identity: Option<&Hash>) -> Effective {
     let ops = operators(homes, identity);
@@ -860,244 +1042,5 @@ pub fn effective(homes: &[Home], rule: Option<&HomeRule>, identity: Option<&Hash
         None if ops.len() == 1 => Effective::Single(ops[0]),
         None if ops.contains(&Operator::Own) => Effective::Single(Operator::Own),
         None => Effective::Threshold(ops.len() as u64 / 2 + 1),
-    }
-}
-
-// ---------------------------------------------------------------- checks on one act
-
-/// Genesis checks 1 to 5, and that it is signed by the key it declares
-/// (validity rule 4). The signature itself is checked separately.
-pub fn check_genesis(act: &Act, inside: &Inside, g: &Genesis) -> R<()> {
-    let o = &act.outside;
-    if o.signer.is_some()
-        || o.binding.is_some()
-        || inside.prev.is_some()
-        || inside.objects.is_some()
-    {
-        return Err(IdError::Check(
-            "genesis carries signer, binding, prev or objects",
-        ));
-    }
-    match &g.signing_key {
-        Some(k) if !k.made(&act.signature) => {
-            return Err(IdError::Check(
-                "genesis is not signed by the signing key it declares",
-            ));
-        }
-        Some(_) => {}
-        // A collective's genesis (rule 1): it declares its founding
-        // agreement in place of a signing key, and is signed by a chain key
-        // revealed in its signature (rule 7).
-        None => {
-            if g.declarations.as_ref().is_none_or(|d| d.is_empty()) {
-                return Err(IdError::Check("a genesis declaring no signing key declares its founding agreement (rule 1)"));
-            }
-            if !matches!(act.signature.scheme, crate::sig::SLH_128S | crate::sig::SLH_128F) {
-                return Err(IdError::Check("a genesis declaring no signing key is signed by a chain key (rules 1 and 7)"));
-            }
-        }
-    }
-    if let Some(r) = &g.rule {
-        if !rule_valid(r, &g.homes, None) {
-            return Err(IdError::Check("genesis home rule does not fit its homes"));
-        }
-    }
-    if let Some(a) = &g.audit {
-        if !audit_valid(a) {
-            return Err(IdError::Check(
-                "genesis audit requirement is not satisfiable",
-            ));
-        }
-    }
-    Ok(())
-}
-
-/// Rotation check 1, and the homeless flag's requirement of new homes.
-pub fn check_rotation_shape(act: &Act, inside: &Inside, r: &Rotation) -> R<()> {
-    let o = &act.outside;
-    if o.signer.is_none() || o.binding.is_some() || inside.prev.is_some() {
-        return Err(IdError::Check(
-            "rotation must carry signer, and no binding or prev",
-        ));
-    }
-    if r.position == 0 {
-        return Err(IdError::Check("a rotation's position starts at 1"));
-    }
-    if r.homeless && r.homes.is_none() {
-        return Err(IdError::Check("a homeless rotation must declare new homes"));
-    }
-    Ok(())
-}
-
-/// A chain signature's shape (F132): as a rotation, `signer` and no
-/// `binding` or `prev`; a position from 1.
-pub fn check_chain_signature_shape(act: &Act, inside: &Inside, c: &ChainSignature) -> R<()> {
-    if act.outside.signer.is_none() || act.outside.binding.is_some() || inside.prev.is_some() {
-        return Err(IdError::Check(
-            "a chain signature must carry signer, and no binding or prev",
-        ));
-    }
-    if c.position == 0 {
-        return Err(IdError::Check("a chain signature's position starts at 1"));
-    }
-    Ok(())
-}
-
-/// Everyday check 1: `signer`, `binding` and `prev` are present.
-pub fn check_everyday_shape(act: &Act, inside: &Inside) -> R<()> {
-    if act.outside.signer.is_none() || act.outside.binding.is_none() || inside.prev.is_none() {
-        return Err(IdError::Check(
-            "an everyday act must carry signer, binding and prev",
-        ));
-    }
-    Ok(())
-}
-
-/// A witness act's shape (Identity rule 18b, F110): it acknowledges at
-/// least one act, and belongs to no object's chain.
-pub fn check_witness_shape(inside: &Inside) -> R<()> {
-    if inside.acks.as_ref().is_none_or(|a| a.is_empty()) {
-        return Err(IdError::Check("a witness act names at least one act in acks"));
-    }
-    if inside.objects.is_some() {
-        return Err(IdError::Check("a witness act carries no objects"));
-    }
-    Ok(())
-}
-
-/// An objection's, absence statement's or escape endorsement's `objects`
-/// (Identity, "What an Identity act names in `objects`"): exactly one entry,
-/// `[ identity, homeless rotation ]`, and no other; more, or none, is
-/// outside the format (invalid).
-pub fn check_homeless_path_objects(inside: &Inside) -> R<()> {
-    if inside.objects.as_ref().is_none_or(|os| os.len() != 1) {
-        return Err(IdError::Check(
-            "an objection, absence statement or escape endorsement names exactly one entry in objects",
-        ));
-    }
-    Ok(())
-}
-
-/// Whether an act names `target` in `objects`, in the chain `chain`: an
-/// entry `[chain, target]` (Envelopes, "Chains"; F81).
-pub fn names(inside: &Inside, chain: &Hash, target: &Hash) -> bool {
-    inside.objects.as_ref().is_some_and(|os| {
-        os.iter()
-            .any(|o| &o.chain == chain && &o.predecessor == target)
-    })
-}
-
-// ---------------------------------------------------------------- the state an identity-chain act sets
-
-/// What the identity chain says after a given act: keys, homes, rules and
-/// the high-risk settings (declarations, succession).
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct ChainState {
-    pub identity: Hash,
-    /// The signing key in effect; `None` for good for an identity whose
-    /// genesis declares none (a collective, rule 1).
-    pub signing_key: Option<SigningKey>,
-    pub chain_key: ChainKeyCommit,
-    pub homes: Vec<Home>,
-    pub rule: Option<HomeRule>,
-    pub audit: Option<Audit>,
-    /// The latest declaration of each (spec, kind); a null removes the kind.
-    pub declarations: Vec<Declaration>,
-    pub successor: Option<Successor>,
-}
-
-fn merge_declarations(into: &mut Vec<Declaration>, new: &[Declaration]) {
-    for d in new {
-        into.retain(|x| !(x.spec == d.spec && x.kind == d.kind));
-        if d.value.is_some() {
-            into.push(d.clone());
-        }
-    }
-}
-
-impl ChainState {
-    /// The state genesis sets. `identity` is the genesis act id.
-    pub fn genesis(identity: Hash, g: &Genesis) -> Self {
-        let mut declarations = Vec::new();
-        merge_declarations(&mut declarations, g.declarations.as_deref().unwrap_or(&[]));
-        ChainState {
-            identity,
-            signing_key: g.signing_key.clone(),
-            chain_key: g.chain_key,
-            homes: g.homes.clone(),
-            rule: g.rule,
-            audit: g.audit.clone(),
-            declarations,
-            successor: None,
-        }
-    }
-
-    /// The state after a rotation: rotation check 5, then its changes.
-    ///
-    /// A home rule the rotation leaves in place must still fit the homes it
-    /// sets; if it does not, the rotation is invalid (reading, see the README).
-    pub fn apply(&self, r: &Rotation) -> R<ChainState> {
-        // Rotation check 4: a new signing key exactly when the genesis
-        // declares one; a rotation of a collective names no kept tip.
-        if self.signing_key.is_some() != r.signing_key.is_some() {
-            return Err(IdError::Check("a rotation carries a new signing key exactly when the genesis declares one (rotation check 4)"));
-        }
-        if self.signing_key.is_none() && !r.kept.is_empty() {
-            return Err(IdError::Check("a rotation of an identity with no signing key names no kept tip (rotation check 4)"));
-        }
-        let homes = r.homes.clone().unwrap_or_else(|| self.homes.clone());
-        let rule = match r.rule {
-            None => self.rule,
-            Some(x) => x,
-        };
-        if let Some(rule) = &rule {
-            if !rule_valid(rule, &homes, Some(&self.identity)) {
-                return Err(IdError::Check(
-                    "rotation home rule does not fit the homes in effect",
-                ));
-            }
-        }
-        let audit = match &r.audit {
-            None => self.audit.clone(),
-            Some(a) => a.clone(),
-        };
-        if let Some(Some(a)) = &r.audit {
-            if !audit_valid(a) {
-                return Err(IdError::Check(
-                    "rotation audit requirement is not satisfiable",
-                ));
-            }
-        }
-        let mut declarations = self.declarations.clone();
-        merge_declarations(&mut declarations, r.declarations.as_deref().unwrap_or(&[]));
-        Ok(ChainState {
-            identity: self.identity,
-            signing_key: r.signing_key.clone(),
-            chain_key: r.chain_key,
-            homes,
-            rule,
-            audit,
-            declarations,
-            successor: match &r.successor {
-                None => self.successor.clone(),
-                Some(s) => s.clone(),
-            },
-        })
-    }
-
-    /// The state after a chain signature (F132): the next chain key
-    /// committed, nothing else changed.
-    pub fn sign(&self, c: &ChainSignature) -> ChainState {
-        ChainState { chain_key: c.chain_key, ..self.clone() }
-    }
-
-    /// The distinct operators of the homes in effect.
-    pub fn operators(&self) -> Vec<Operator> {
-        operators(&self.homes, Some(&self.identity))
-    }
-
-    /// The effective home rule (rule 5's default applied).
-    pub fn effective(&self) -> Effective {
-        effective(&self.homes, self.rule.as_ref(), Some(&self.identity))
     }
 }

@@ -17,6 +17,7 @@
 //! X-Wing implementation can re-make every key exchange.
 
 use mor_core::act::{self, Act, Addressing, Inside, Object, Ref, Scheme};
+use mor_core::answers::Answer;
 use mor_core::cbor::{self, Value};
 use mor_core::chain::{self, How, Status, Stop};
 use mor_core::envelopes::{
@@ -24,9 +25,8 @@ use mor_core::envelopes::{
     Version,
 };
 use mor_core::hash::Hash;
-use mor_core::identity::{
-    self, Genesis, Home, HomeRule, KeptTip, Payload, Rotation, ChainKeyCommit, SigningKey,
-};
+use mor_core::identity::older::{self, ChainSignature, Genesis, Payload, Rotation, Successor};
+use mor_core::identity::{self, ChainKeyCommit, Home, HomeRule, KeptTip, SigningKey};
 use mor_core::agreements::old_money as money;
 use mor_core::agreements;
 use mor_core::mmr;
@@ -92,12 +92,11 @@ fn schnorr(secret: &[u8]) -> R<SchnorrKey> {
 }
 
 fn slh(scheme: u8, seeds: &[u8]) -> R<SlhKey> {
-    if !(2..=3).contains(&scheme) {
-        return Err(err("chain-key schemes are 2 (SLH-DSA-SHA2-128s) and 3 (128f)"));
+    if scheme != 2 {
+        return Err(err("a chain key is of scheme 2 (SLH-DSA-SHA2-128s)"));
     }
     let s = arr::<48>(seeds, "chain-key seeds")?;
     Ok(SlhKey::from_seeds(
-        scheme,
         s[..16].try_into().unwrap(),
         s[16..32].try_into().unwrap(),
         s[32..].try_into().unwrap(),
@@ -257,7 +256,7 @@ pub fn chain_key_from_seeds(scheme: u8, seeds: &[u8]) -> R<JsValue> {
     to_js(&ChainKeyOut {
         scheme,
         seeds: seeds.to_vec(),
-        public: k.public(),
+        public: k.public().to_vec(),
         commit: hx(&k.commitment()),
     })
 }
@@ -346,8 +345,10 @@ struct Described {
     hint: Option<String>,
 }
 
+/// An act as it stands, the older Agreements' with its `acks` among them: a
+/// client shows it, and the [`Verifier`] judges it.
 fn describe_act(a: &Act, key: Option<&[u8; 32]>) -> Described {
-    let inside = a.open(key).ok();
+    let inside = a.open_older(key).ok();
     Described {
         id: hx(&a.id()),
         signer: a.outside.signer.as_ref().map(hx),
@@ -556,6 +557,23 @@ fn identity_inside(spec: Hash, type_: u64, payload: Vec<(Value, Value)>) -> Insi
     }
 }
 
+/// An act of Identity just made, encoded; refused where its own bytes put it
+/// outside its format or break a rule ([`older::read`]), and then never sent.
+fn checked(identity: &Hash, a: &Act, inside: &Inside) -> R<Vec<u8>> {
+    match older::read(identity, a, inside, true) {
+        Some(Err(against)) => Err(refused(&against[0])),
+        _ => Ok(a.encode()),
+    }
+}
+
+/// An answer against what was asked for: its word, its reason and its rule.
+fn refused(against: &Answer) -> JsError {
+    match against.word.ground() {
+        Some(g) => err(format!("{against}: {} ({})", g.why, g.rule)),
+        None => err(against),
+    }
+}
+
 fn public_addr(signer: Option<Hash>) -> Addressing {
     Addressing {
         signer,
@@ -693,7 +711,7 @@ fn declarations_of(d: &Option<Vec<DeclIn>>) -> R<Option<Vec<identity::Declaratio
 
 /// A genesis (Identity type 0), signed by its first signing key, or, for a
 /// collective, which declares none, by its first chain key (Identity rule
-/// 1), and checked with the core's genesis checks before it is returned.
+/// 1), and checked before it is returned.
 #[wasm_bindgen(js_name = makeGenesis)]
 pub fn make_genesis(input: JsValue) -> R<Vec<u8>> {
     let g: GenesisIn = from_js(input)?;
@@ -709,7 +727,7 @@ pub fn make_genesis(input: JsValue) -> R<Vec<u8>> {
             key: k.public().to_vec(),
         }),
         chain_key: ChainKeyCommit {
-            scheme: Scheme::Founding(g.chain_key_scheme),
+            scheme: Scheme::Founding(g.chain_key_scheme.into()),
             commit: unhex(&g.chain_key_commit)?,
         },
         homes: homes_of(&g.homes)?,
@@ -717,10 +735,11 @@ pub fn make_genesis(input: JsValue) -> R<Vec<u8>> {
         declarations: declarations_of(&g.declarations)?,
         audit: None,
     };
+    let spec = unhex(&g.identity_spec)?;
     let inside = identity_inside(
-        unhex(&g.identity_spec)?,
+        spec,
         identity::types::GENESIS,
-        Payload::Genesis(payload.clone()).to_map(),
+        Payload::Genesis(payload).to_map(),
     );
     let a = act::make(
         &inside,
@@ -733,8 +752,7 @@ pub fn make_genesis(input: JsValue) -> R<Vec<u8>> {
             (None, None) => unreachable!("checked above"),
         },
     );
-    identity::check_genesis(&a, &inside, &payload).map_err(err)?;
-    Ok(a.encode())
+    checked(&spec, &a, &inside)
 }
 
 #[derive(Deserialize)]
@@ -799,7 +817,7 @@ pub fn make_rotation(input: JsValue) -> R<Vec<u8>> {
             .map(|k| Ok::<_, JsError>(SigningKey { scheme: sig::SCHNORR, key: arr::<32>(k, "a signing public key")?.to_vec() }))
             .transpose()?,
         chain_key: ChainKeyCommit {
-            scheme: Scheme::Founding(r.next_chain_key_scheme),
+            scheme: Scheme::Founding(r.next_chain_key_scheme.into()),
             commit: unhex(&r.next_chain_key_commit)?,
         },
         kept: r
@@ -823,7 +841,7 @@ pub fn make_rotation(input: JsValue) -> R<Vec<u8>> {
         declarations: declarations_of(&r.declarations)?,
         successor: match (&r.successor, r.end_succession) {
             (Some(_), true) => return Err(err("a rotation names a successor or ends the succession, not both")),
-            (Some(s), false) => Some(Some(identity::Successor { protocol: "mor".into(), identifier: unhex(s)?.to_vec() })),
+            (Some(s), false) => Some(Some(Successor { protocol: "mor".into(), identifier: unhex(s)?.to_vec() })),
             (None, true) => Some(None),
             (None, false) => None,
         },
@@ -834,10 +852,11 @@ pub fn make_rotation(input: JsValue) -> R<Vec<u8>> {
     if r.homeless && r.homes.is_none() {
         return Err(err("a homeless rotation names its new homes (field 6)"));
     }
+    let spec = unhex(&r.identity_spec)?;
     let inside = identity_inside(
-        unhex(&r.identity_spec)?,
+        spec,
         identity::types::ROTATION,
-        Payload::Rotation(payload.clone()).to_map(),
+        Payload::Rotation(payload).to_map(),
     );
     let a = act::make(
         &inside,
@@ -846,8 +865,7 @@ pub fn make_rotation(input: JsValue) -> R<Vec<u8>> {
         &public_addr(Some(unhex(&r.identity)?)),
         |id| chain_key.sign(id, Some(&random::<16>())),
     );
-    identity::check_rotation_shape(&a, &inside, &payload).map_err(err)?;
-    Ok(a.encode())
+    checked(&spec, &a, &inside)
 }
 
 #[derive(Deserialize)]
@@ -879,17 +897,18 @@ struct ChainSignatureIn {
 pub fn make_chain_signature(input: JsValue) -> R<Vec<u8>> {
     let c: ChainSignatureIn = from_js(input)?;
     let chain_key = slh(c.chain_key_scheme, &c.chain_key_seeds)?;
-    let payload = identity::ChainSignature {
+    let payload = ChainSignature {
         prev: unhex(&c.previous)?,
         position: c.position,
         chain_key: ChainKeyCommit {
-            scheme: Scheme::Founding(c.next_chain_key_scheme),
+            scheme: Scheme::Founding(c.next_chain_key_scheme.into()),
             commit: unhex(&c.next_chain_key_commit)?,
         },
         signs: unhex(&c.signs)?,
     };
+    let spec = unhex(&c.identity_spec)?;
     let inside = identity_inside(
-        unhex(&c.identity_spec)?,
+        spec,
         identity::types::CHAIN_SIGNATURE,
         Payload::ChainSignature(payload).to_map(),
     );
@@ -900,8 +919,7 @@ pub fn make_chain_signature(input: JsValue) -> R<Vec<u8>> {
         &public_addr(Some(unhex(&c.identity)?)),
         |id| chain_key.sign(id, Some(&random::<16>())),
     );
-    identity::check_chain_signature_shape(&a, &inside, &payload).map_err(err)?;
-    Ok(a.encode())
+    checked(&spec, &a, &inside)
 }
 
 #[derive(Deserialize)]
@@ -1070,8 +1088,10 @@ pub fn routes_payload(input: JsValue) -> R<Vec<u8>> {
             })
             .collect::<R<Vec<_>>>()?,
     };
-    let m = routes.to_map();
-    Routes::decode(&m).map_err(err)?;
+    if let Some(against) = identity::rules::version(&routes.version) {
+        return Err(refused(&against));
+    }
+    let m = identity::IdentityAct::Routes(routes).to_map().map_err(err)?;
     Ok(cbor::encode(&Value::Map(m)))
 }
 
@@ -1125,7 +1145,7 @@ pub fn read_key_delivery(payload: &[u8]) -> R<JsValue> {
 pub fn open_with_key(act: &[u8], key: &[u8]) -> R<JsValue> {
     let a = Act::decode(act).map_err(err)?;
     let k = arr::<32>(key, "a content key")?;
-    a.open(Some(&k)).map_err(err)?;
+    a.open_older(Some(&k)).map_err(err)?;
     to_js(&describe_act(&a, Some(&k)))
 }
 
@@ -1246,7 +1266,7 @@ pub fn open_sealed(bytes: &[u8], me: Option<String>, secret: &[u8]) -> R<JsValue
     let s = Sealed::decode(bytes).map_err(err)?;
     let me = me.as_deref().map(unhex).transpose()?;
     let dk = DecKey::from_secret(arr::<32>(secret, "an X-Wing secret")?);
-    let o = envelopes::open(&s, me.as_ref(), &dk).map_err(err)?;
+    let o = envelopes::open_older(&s, me.as_ref(), &dk).map_err(err)?;
     let described = describe_act(&o.act, o.key.as_ref());
     to_js(&OpenedOut {
         act: o.act.encode(),
@@ -1293,7 +1313,7 @@ struct ResolutionOut {
     contested: Vec<u64>,
     /// The state the latest counting act leaves.
     signing_key: Option<serde_bytes::ByteBuf>,
-    chain_key_scheme: Option<u8>,
+    chain_key_scheme: Option<u64>,
     chain_key_commit: Option<String>,
     homes: Vec<HomeOut>,
     /// The homes in force at each counting position, genesis first (same
@@ -1334,14 +1354,13 @@ fn how(h: &How) -> String {
 #[wasm_bindgen]
 impl Verifier {
     /// A verifier for the given Identity spec hash (`IDENTITY`; a test value
-    /// until the freeze). Given the Money and Agreements spec hashes too, it can
-    /// tell which acts may carry acknowledgements (F110); without them, an
-    /// act of another specification carrying `acks` is unknown to it. Given
-    /// the Envelopes and Text spec hashes, which every client holds (MICS,
-    /// "Client conformance"), it decodes their acts strictly (Envelopes
-    /// draft 10, rule 30; Text draft 8, rule 14; F295, F296) and shows a text
-    /// or Envelopes act carrying `acks` as invalid without the Money and
-    /// Agreements hashes (Fable's E5, the clients' half).
+    /// until the freeze). Given the Money and Agreements spec hashes too, the
+    /// older drafts', it reads what their acts rest on: acknowledgements in the
+    /// acts that may carry them (F110), and the older Identity's chain
+    /// signatures and collectives; without them, it holds no act carrying
+    /// `acks`. Given the Envelopes and Text spec hashes, which every client
+    /// holds (MICS, "Client conformance"), it decodes their acts strictly
+    /// (Envelopes draft 10, rule 30; Text draft 8, rule 14; F295, F296).
     #[wasm_bindgen(constructor)]
     pub fn new(
         identity_spec: &str,
@@ -1422,7 +1441,6 @@ impl Verifier {
         let res = self.inner.resolve(&unhex(identity)?);
         let (stop, waiting) = match &res.stop {
             Stop::NoGenesis => ("no-genesis", vec![]),
-            Stop::GenesisUnknown => ("genesis-unknown", vec![]),
             Stop::GenesisInvalid => ("genesis-invalid", vec![]),
             Stop::End => ("end", vec![]),
             Stop::Pending(w) => ("pending", w.clone()),

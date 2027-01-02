@@ -1,16 +1,20 @@
-//! Signatures (Identity, "Signature schemes").
+//! Signatures (the MIR: Identity, §3, The signature schemes; the frame, §3 and
+//! §8).
 //!
-//! | Scheme | Name | Public key | Signature |
-//! | --- | --- | --- | --- |
-//! | 1 | Schnorr over secp256k1 (BIP-340) | 32 bytes (x-only) | 64 bytes |
-//! | 2 | SLH-DSA-SHA2-128s (FIPS 205) | 32 bytes | 7,856 bytes |
-//! | 3 | SLH-DSA-SHA2-128f (FIPS 205) | 32 bytes | 17,088 bytes |
-//! | hash | as the specification defines | | |
+//! | scheme | name | public key | signature | used by |
+//! | --- | --- | --- | --- | --- |
+//! | 1 | Schnorr over secp256k1 (BIP-340) | 32 bytes, x-only | 64 bytes | the signing key |
+//! | 2 | SLH-DSA-SHA2-128s (FIPS 205) | 32 bytes | 7,856 bytes | the chain key |
 //!
-//! A signature always signs the 32-byte act id. SLH-DSA signatures use the
-//! context string `MOR` (FIPS 205 pure signing, no pre-hash). A scheme named
-//! by specification hash is one this library does not implement: the act is
-//! unknown, never valid.
+//! These two are the founding schemes, and every verifier implements both.
+//! **Scheme 3 is named and not given**: nothing here signs or verifies under
+//! it. A scheme named by a specification's fingerprint is not an identity's.
+//! So an act signed under 3 or a hash is invalid, and none is unchecked for its
+//! scheme ([`check_act`]). Which of an identity's keys a scheme is tied to is
+//! checked where the key is read ([`crate::identity::rules`]).
+//!
+//! An act's signature signs the 32-byte act id. Under scheme 2 it is made in
+//! FIPS 205's pure mode, with no pre-hash, with the context string `MOR`.
 //!
 //! Schnorr is the `k256` crate (RustCrypto); SLH-DSA is the `fips205` crate
 //! (IntegrityChain), adopted by Nobody, allegedly on condition that the tests check every
@@ -21,28 +25,30 @@
 //! the keys' seeds and any auxiliary randomness.
 
 use crate::act::{Scheme, Signature};
+use crate::answers::{Ground, Part};
 use crate::hash::{tag, tagged_hash_parts, Hash};
+use fips205::slh_dsa_sha2_128s as s128;
 use fips205::traits::{KeyGen, SerDes, Signer, Verifier};
-use fips205::{slh_dsa_sha2_128f as f128, slh_dsa_sha2_128s as s128};
 
 /// The FIPS 205 context string every MOR SLH-DSA signature uses.
 pub const SLH_CONTEXT: &[u8] = b"MOR";
 
-/// Schnorr over secp256k1 (BIP-340), for signing keys.
+/// Schnorr over secp256k1 (BIP-340): the signing key's.
 pub const SCHNORR: Scheme = Scheme::Founding(1);
-/// SLH-DSA-SHA2-128s, for chain keys (recommended).
+/// SLH-DSA-SHA2-128s: the chain key's.
 pub const SLH_128S: Scheme = Scheme::Founding(2);
-/// SLH-DSA-SHA2-128f, for chain keys.
-pub const SLH_128F: Scheme = Scheme::Founding(3);
 
-/// The answer to "is this signature valid for this act id?".
+/// Whether a signature is good over 32 bytes, under the key and the scheme it
+/// names. Of an act's signature, ask [`check_act`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Verdict {
     Valid,
     /// Wrong key or signature length, a key that is not a key, or a
     /// signature that does not verify.
     Invalid,
-    /// A scheme this library does not implement: the act is unknown.
+    /// Under no founding scheme: 3, which is not given, or a specification's
+    /// fingerprint, which this library implements none of. That can be said only
+    /// of a signature inside a payload.
     Unknown,
 }
 
@@ -50,71 +56,120 @@ pub enum Verdict {
 pub fn lengths(scheme: &Scheme) -> Option<(usize, usize)> {
     match scheme {
         Scheme::Founding(1) => Some((32, 64)),
-        Scheme::Founding(2) => Some((32, s128::SIG_LEN)),
-        Scheme::Founding(3) => Some((32, f128::SIG_LEN)),
+        Scheme::Founding(2) => Some((s128::PK_LEN, s128::SIG_LEN)),
         _ => None,
     }
 }
 
-/// Whether a scheme is a chain-key scheme this library implements.
-pub fn is_slh(scheme: &Scheme) -> bool {
-    matches!(scheme, Scheme::Founding(2) | Scheme::Founding(3))
+/// Why an act's signature makes the act invalid. The act's own bytes decide each
+/// of these, so none is unchecked: "no act is unchecked for its scheme" (the
+/// frame, §3).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Fault {
+    /// Under no founding scheme: "a signature whose scheme is 3 or a hash is
+    /// invalid" (the frame, §3).
+    Scheme(Scheme),
+    /// "A key or a signature of a founding scheme whose length is not the
+    /// table's makes the act invalid" (Identity, §3): the key's.
+    KeyLength,
+    /// The same, of the signature.
+    SignatureLength,
+    /// It does not verify over the act id under the key it names (Identity,
+    /// rule 5).
+    DoesNotVerify,
 }
 
-/// Verify a signature over an act id (Identity, "Every act", step 4).
-pub fn verify(sig: &Signature, act_id: &Hash) -> Verdict {
-    let Some((klen, slen)) = lengths(&sig.scheme) else {
-        return Verdict::Unknown;
-    };
-    if sig.key.len() != klen || sig.sig.len() != slen {
-        return Verdict::Invalid;
+impl From<Fault> for Ground {
+    fn from(f: Fault) -> Self {
+        let frame = |why| Ground::new(Part::Frame.at("§3"), why);
+        let identity = |at, why| Ground::new(Part::Identity.at(at), why);
+        match f {
+            Fault::Scheme(Scheme::Founding(3)) => {
+                frame("signed under scheme 3, which is named and not given")
+            }
+            Fault::Scheme(Scheme::Founding(_)) => {
+                frame("signed under a number that names no founding scheme")
+            }
+            Fault::Scheme(Scheme::Spec(_)) => frame(
+                "signed under a scheme named by a hash, which is no scheme of an identity's key",
+            ),
+            Fault::KeyLength => identity(
+                "§3",
+                "its signature's key is not of the length its scheme sets",
+            ),
+            Fault::SignatureLength => {
+                identity("§3", "its signature is not of the length its scheme sets")
+            }
+            Fault::DoesNotVerify => {
+                identity("rule 5", "its signature is not valid for the key it names")
+            }
+        }
     }
-    let ok = match sig.scheme {
-        Scheme::Founding(1) => verify_schnorr(&sig.key, &sig.sig, act_id),
-        Scheme::Founding(2) => {
-            let key: [u8; s128::PK_LEN] = sig.key.as_slice().try_into().unwrap();
-            let s: [u8; s128::SIG_LEN] = sig.sig.as_slice().try_into().unwrap();
-            s128::PublicKey::try_from_bytes(&key)
-                .map(|pk| pk.verify(act_id, &s, SLH_CONTEXT))
-                .unwrap_or(false)
-        }
-        Scheme::Founding(3) => {
-            let key: [u8; f128::PK_LEN] = sig.key.as_slice().try_into().unwrap();
-            let s: [u8; f128::SIG_LEN] = sig.sig.as_slice().try_into().unwrap();
-            f128::PublicKey::try_from_bytes(&key)
-                .map(|pk| pk.verify(act_id, &s, SLH_CONTEXT))
-                .unwrap_or(false)
-        }
-        _ => unreachable!(),
+}
+
+/// Check an act's signature: a founding scheme, the lengths it sets, and that it
+/// verifies over the act id. That the key is one of the signer's is Identity's
+/// rules 1, 7 and 8.
+pub fn check_act(sig: &Signature, act_id: &Hash) -> Result<(), Fault> {
+    let (key, signature) = lengths(&sig.scheme).ok_or(Fault::Scheme(sig.scheme))?;
+    if sig.key.len() != key {
+        return Err(Fault::KeyLength);
+    }
+    if sig.sig.len() != signature {
+        return Err(Fault::SignatureLength);
+    }
+    let verifies = match sig.scheme {
+        SCHNORR => verify_schnorr,
+        _ => verify_slh,
     };
-    if ok {
-        Verdict::Valid
+    if verifies(&sig.key, &sig.sig, act_id) {
+        Ok(())
     } else {
-        Verdict::Invalid
+        Err(Fault::DoesNotVerify)
     }
 }
 
+/// Verify a signature over 32 bytes, under the scheme it names.
+pub fn verify(sig: &Signature, msg: &Hash) -> Verdict {
+    match check_act(sig, msg) {
+        Ok(()) => Verdict::Valid,
+        Err(Fault::Scheme(_)) => Verdict::Unknown,
+        Err(_) => Verdict::Invalid,
+    }
+}
+
+/// The lengths are checked before ([`check_act`]): `k256` panics on another.
 fn verify_schnorr(key: &[u8], sig: &[u8], msg: &Hash) -> bool {
     use k256::schnorr::{Signature as S, VerifyingKey};
-    let Ok(vk) = VerifyingKey::from_bytes(key) else {
+    let (Ok(key), Ok(sig)) = (VerifyingKey::from_bytes(key), S::try_from(sig)) else {
         return false;
     };
-    let Ok(s) = S::try_from(sig) else {
-        return false;
-    };
-    vk.verify_raw(msg, &s).is_ok()
+    key.verify_raw(msg, &sig).is_ok()
 }
 
-/// The scheme's bytes as a chain-key commitment hashes them: the one-byte
-/// number, or the 32-byte specification hash.
+fn verify_slh(key: &[u8], sig: &[u8], msg: &Hash) -> bool {
+    let (Ok(key), Ok(sig)) = (key.try_into(), sig.try_into()) else {
+        return false;
+    };
+    s128::PublicKey::try_from_bytes(key).is_ok_and(|key| key.verify(msg, sig, SLH_CONTEXT))
+}
+
+/// A scheme's bytes, as a hash over a key takes them in: its number without
+/// leading zeros, one byte for every number given, or a fingerprint's 32 bytes.
 pub fn scheme_bytes(scheme: &Scheme) -> Vec<u8> {
     match scheme {
-        Scheme::Founding(n) => vec![*n],
+        Scheme::Founding(n) => n
+            .to_be_bytes()
+            .into_iter()
+            .skip_while(|b| *b == 0)
+            .collect(),
         Scheme::Spec(h) => h.to_vec(),
     }
 }
 
-/// A chain key commitment: `tagged_hash("MOR/chain_key", scheme || key)`.
+/// The chain key commitment: the tagged hash, tag `MOR/safety`, of the scheme's
+/// bytes followed by the key's (Identity, §3). The scheme is a signature's, "the
+/// scheme having been checked to be 2".
 pub fn chain_key_commitment(scheme: &Scheme, key: &[u8]) -> Hash {
     tagged_hash_parts(tag::CHAIN_KEY, &[&scheme_bytes(scheme), key])
 }
@@ -148,47 +203,24 @@ impl SchnorrKey {
     }
 }
 
-/// An SLH-DSA key pair, SHA2-128s (scheme 2) or SHA2-128f (scheme 3).
+/// A chain key: an SLH-DSA-SHA2-128s key pair.
 #[derive(Clone)]
-pub enum SlhKey {
-    S(s128::PrivateKey),
-    F(f128::PrivateKey),
-}
+pub struct SlhKey(s128::PrivateKey);
 
 impl SlhKey {
     /// A key pair from FIPS 205's three 16-byte seeds (`slh_keygen_internal`).
-    /// `scheme` is 2 or 3.
-    pub fn from_seeds(
-        scheme: u8,
-        sk_seed: &[u8; 16],
-        sk_prf: &[u8; 16],
-        pk_seed: &[u8; 16],
-    ) -> Self {
-        match scheme {
-            2 => SlhKey::S(s128::KG::keygen_with_seeds(sk_seed, sk_prf, pk_seed).1),
-            3 => SlhKey::F(f128::KG::keygen_with_seeds(sk_seed, sk_prf, pk_seed).1),
-            _ => panic!("SLH-DSA schemes are 2 and 3"),
-        }
-    }
-
-    pub fn scheme(&self) -> Scheme {
-        match self {
-            SlhKey::S(_) => SLH_128S,
-            SlhKey::F(_) => SLH_128F,
-        }
+    pub fn from_seeds(sk_seed: &[u8; 16], sk_prf: &[u8; 16], pk_seed: &[u8; 16]) -> Self {
+        Self(s128::KG::keygen_with_seeds(sk_seed, sk_prf, pk_seed).1)
     }
 
     /// The 32-byte public key: `pk_seed || pk_root`.
-    pub fn public(&self) -> Vec<u8> {
-        match self {
-            SlhKey::S(k) => k.get_public_key().into_bytes().to_vec(),
-            SlhKey::F(k) => k.get_public_key().into_bytes().to_vec(),
-        }
+    pub fn public(&self) -> [u8; 32] {
+        self.0.get_public_key().into_bytes()
     }
 
     /// The commitment that must precede this key's use.
     pub fn commitment(&self) -> Hash {
-        chain_key_commitment(&self.scheme(), &self.public())
+        chain_key_commitment(&SLH_128S, &self.public())
     }
 
     /// Sign an act id, context `MOR`. With `opt_rand` absent the signature is
@@ -196,21 +228,14 @@ impl SlhKey {
     /// hedged with the caller's 16 fresh bytes.
     pub fn sign(&self, act_id: &Hash, opt_rand: Option<&[u8; 16]>) -> Signature {
         let mut rng = GivenBytes(opt_rand.map(|r| r.to_vec()).unwrap_or_default());
-        let hedged = opt_rand.is_some();
-        let sig = match self {
-            SlhKey::S(k) => k
-                .try_sign_with_rng(&mut rng, act_id, SLH_CONTEXT, hedged)
-                .expect("SLH-DSA signing")
-                .to_vec(),
-            SlhKey::F(k) => k
-                .try_sign_with_rng(&mut rng, act_id, SLH_CONTEXT, hedged)
-                .expect("SLH-DSA signing")
-                .to_vec(),
-        };
+        let sig = self
+            .0
+            .try_sign_with_rng(&mut rng, act_id, SLH_CONTEXT, opt_rand.is_some())
+            .expect("SLH-DSA signing");
         Signature {
-            scheme: self.scheme(),
-            key: self.public(),
-            sig,
+            scheme: SLH_128S,
+            key: self.public().to_vec(),
+            sig: sig.to_vec(),
         }
     }
 }
