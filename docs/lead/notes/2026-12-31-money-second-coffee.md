@@ -319,3 +319,4 @@ Four more, none moving a byte, relayed in four lines; each to be read against th
 - **I4, I5, R2, H5 + I10, J5.** The five clauses as leaned ("Trusting you with these ones.", 14:25). Task 18's row, rule 11, Money §3 and §7, 5.4.2(a).
 - **Part G.** The frame's sentence on a specification's tags ("Agreed. So, a person developing sets and versions of cMIPs can reuse a tag where appropriate, but always a custom non MIR one", 14:30). The frame, §3.
 - **I1.** A payment counts toward an obligation once a Statement within the Terms names its receipt ("Reads right", 14:33). 5.8.2.
+- **I6.** The body's cMIP may answer not valid of the Terms that name it ("Agreed", 14:36). Task 18's row.
