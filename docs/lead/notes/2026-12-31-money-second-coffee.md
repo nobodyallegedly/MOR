@@ -326,3 +326,6 @@ Four more, none moving a byte, relayed in four lines; each to be read against th
 
 With H7, every item of Parts A to J that needed his word has it. Left: Parts K and L (relayed 2 January), and the three reports to fold (the answers contract, the Agreements second read, the Identity formats).
 - **K1.** Refused: a format displays this text's bytes and no other act's; a composition is media under Envelopes' task 5 ("Ok agreed", 16:48, after the archaeology of the guardrail, F22). Text, task 4.
+- **K2, K3, K4, L1, L2, L3, L5, L6.** The eight clauses as leaned ("All agreed", 16:49); L4 asked nothing. Appendix A, 5.3.3, 5.9.4, §7, field 14, the frame's `refs`, M4, task 18's row.
+
+Parts A to L answered. Left: the three reports of 31 December.
