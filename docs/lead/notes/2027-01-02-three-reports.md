@@ -215,3 +215,7 @@ Rewrites for the Agreements session, the lead drafting, his read after: 5.7.3 (t
 - clause: the rest, about eighty, in four batches by chapter: the frame; Identity; Money and Envelopes; Agreements.
 
 The order the lead proposes, with coffee: the eight questions and three lites, one at a time, the frame's A4 first since the parts follow it; then the clauses in batches on his word, as today; then the pin for Dubsar.
+
+## The answers, as they come (2 January 2027, evening)
+
+- **A4.** The line between invalid and not valid is finality; one sentence in the frame's §5; no part's word moves ("Agreed", 21:01).
