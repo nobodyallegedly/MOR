@@ -286,3 +286,4 @@ A1 to A10 first, each a sentence or two, A1 and B9 together as one principle; th
 - **A4.** A version that skips, or a wrong `previous`, not valid and no act of the line ("Agreed", 11:59). Rule 1; a §7 row.
 - **A5, A6, A7.** Rule 7's words in rule 1; the last act before a fork counts; two first acts are a fork in 5.7.2 ("All three", 12:01).
 - **A8.** Pointer to pointer, the resolve as proof; a payment to a set-aside tip states two facts ("So pointer to pointer and the resolve as proof", 12:06). Rules 4 and 5.
+- **A9.** Money blind to records; a fork until a resolve; 5.7.2 says "the record orders" ("Agreed", 12:11, after his point that two anchored acts at one point stay a fork).
