@@ -770,3 +770,11 @@ His word: "Reads right", to I1 as the lead put it (DubPay's lean, which the lead
 1. **Agreements, 5.8.2.** "…and that act names its Terms (Money, rule 13)." becomes "…and that act names its Terms (Money, rule 13); so tied, a payment counts toward an obligation once a Statement made within the Terms names its receipt in `settlement` (task 18)."
 
 Result sha256 `cb5ccbfe6100c845d47bf6060fddc4038f84e477dd0fb1a5f448a4a1c389283c`, 1,956 lines.
+
+## 2 January 2027, a body's cMIP may answer not valid of the Terms that name it (the ledger: "The pow wow on the list", the Then lines of 14:36)
+
+His words: "But the one that speaks can say “no”, is that it?" (the lead: yes; its no counts as the core's not valid, with its reason and its fingerprint; it cannot say yes in any stronger sense than silence; it can refuse only the act that names it); then "Agreed". Item I6 of the list. The wording is the lead's.
+
+1. **Agreements, §5, task 18's row, produces.** After "one payment answering several invoices is this task's (Money, rule 13)" added: "; and, as a socket's cMIP may of any act that names it (the frame, §5, valid), not valid of the Terms that name it, with its ground".
+
+Result sha256 `5aa90483c58f33f5d10005c81b1664ee68146a4dbafd7c01f4bfac85f55d32e2`, 1,956 lines.
