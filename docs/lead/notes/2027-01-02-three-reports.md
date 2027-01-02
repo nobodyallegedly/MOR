@@ -206,10 +206,20 @@ Rewrites for the Agreements session, the lead drafting, his read after: 5.7.3 (t
 1. K4 in three places: done, the lead's (`lead-edits.md`, 2 January, evening).
 2. §7's row on `for` against 5.12.2 and 5.5.1: row 3 above.
 
+## E. Part M, the anchoring cMIP's five (relayed 2 January 2027, 21:10; Dubsar main, `reports/dubpay/wave-1/anchoring/report-draft-1.md`, §4, of 30 December, missed in the relays of Parts A to L)
+
+The Dubsar lead's miss, owned; DubPay finds 2, 6, 9 and part of 4 of the nine answered by A9, L1 and the carrier's lines. Five have no entry; their leans are DubPay's, labelled.
+
+- **M1. Field 9's 32 bytes cannot be reversed.** The record is named by a fingerprint of `[Module, parameters]`, and no field carries the pair, so a verifier holding the Terms cannot find the Module from the bytes. DubPay's lean: a field of Terms for the pair, or the fingerprint defined over bytes a Statement of the anchoring kind carries. (The 30 December answer K2, "the module is the link", assumed the link could be followed; this says it cannot from field 9 alone.) question.
+- **M3. 5.4.5's "where it cannot, the anchoring task's".** Names what decides and not from what. DubPay's lean: knots alone, else not shown; a half-sentence. clause.
+- **M5. No word for task 11's positive answer.** The frame's list has shown, not shown, unchecked; "anchored" is Agreements' term and, in §7, a qualifier. DubPay's lean: "shown, as anchored" stated once as the positive word. clause.
+- **M7. 5.3.1 and the Terms' own anchoring.** Until complete, every question but the completion is not shown; whether the Terms' own anchoring is such a question is not said. DubPay's lean: it is asked, since 5.9.5 counts nothing until the Terms are anchored and completion may need the record. clause.
+- **M8. A carrier whose content is not in its kind's form.** Invalid is the core's word; what a kind's cMIP says of a Statement out of its form is not said. DubPay's lean: not valid under the kind, naming it, as the settlement kind now does. clause.
+
 ## The count
 
 - settled: A13 (part), A14 (part), A19, A26, A28, B22, B24, C15, C21, C39, C41 → 11.
-- question: A4, B10, B11, B13, B31, C2, C17, C24; question-lite: C3, C20, C33 → 8 and 3.
+- question: A4, B10, B11, B13, B31, C2, C17, C24, M1; question-lite: C3, C20, C33 → 9 and 3.
 - code: A23, A25, A27, B38, B39 → 5.
 - for the Agreements session: the five sentences' rewrites, C37, C38.
 - clause: the rest, about eighty, in four batches by chapter: the frame; Identity; Money and Envelopes; Agreements.
