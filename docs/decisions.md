@@ -466,6 +466,8 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - *Arrived at (to check):* the three wordings as listed.
 - Then (12:05–12:06): A8, an agreement's pointer line after a resolve, with A9 put beside it. He: "The resolve mentions both?"; the lead: yes, every tip in `resolves` and the continued one in `continues` (5.7.4). He: "So pointer to pointer and the resolve as proof". A8 entered in those words (`decided-edits.md`, 2 January; sha256 8f20fcbe…); A9 asked next.
 - *Arrived at (to check):* after a resolve the line stays pointer to pointer, the next pointer naming the last pointer of the continued branch; the resolve is the proof of which branch continued; a payment to a tip while the fork stood states two facts, shown; the order against a resolve is as against a rotation.
+- Then (12:10–12:11): A9, anchored pointers. He: "I think two anchored acts can still create a fork, it depends on scenario. Or am I wrong?" The lead: right, the record removes a fork only where it orders the two acts; two at one point the Module cannot order stay a fork (task 11's row, 5.4.5), and 5.7.2's "two anchored acts are no fork" said it too broadly. He: "Agreed". Entered (`decided-edits.md`, 2 January; sha256 84c452a2…).
+- *Arrived at (to check):* an anchoring orders nothing for Money; two pointers naming one `previous` are a fork for Money though anchored, until a resolve, which may rest on the record where it orders them; in Agreements, two anchored acts the record orders are no fork.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"

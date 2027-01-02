@@ -618,3 +618,12 @@ His words: "The resolve mentions both?" (the lead: yes, 5.7.4, every tip in `res
 2. **Money, rule 5.** "against a later payee pointer, or a rotation that changed the vault or left the pointer out" becomes "against a later payee pointer, a rotation that changed the vault or left the pointer out, or a resolve of the line (rule 4)".
 
 Result sha256 `8f20fcbe2bfa25e84f550634f4ea8682dfdaeca6ba5211fb581953ad1df26724`, 1,947 lines.
+
+## 2 January 2027, anchored pointers are a fork for Money until a resolve; two anchored acts the record orders are no fork (the ledger: "The pow wow on the list", the Then lines of 12:10–12:11)
+
+His words: "I think two anchored acts can still create a fork, it depends on scenario. Or am I wrong?" (the lead: right; the record removes a fork only where it orders the two, and two at one point the Module cannot order stay a fork, as task 11's row and 5.4.5 provide); then "Agreed". Item A9 (the stranger's S-11). Agreements, under his two warnings. The wording is the lead's.
+
+1. **Money, rule 4.** Added after A8's sentence: "An anchoring orders nothing for this part (rule 5): two pointers that name one `previous` are a fork here though both are anchored, until a resolve, which may rest on the record the Terms name where that record orders them (Agreements, 5.9.5)."
+2. **Agreements, 5.7.2.** "two anchored acts are no fork (rule 5.9.5)" becomes "two anchored acts the record orders are no fork (rule 5.9.5)".
+
+Result sha256 `84c452a2915872b3341a5fa3ea8aaa6f658120ab3b606577f5bcd9254bd49c6d`, 1,947 lines.
