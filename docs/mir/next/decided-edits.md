@@ -561,3 +561,14 @@ The codemeister's proposal (`docs/mir/next/money-encoding.md`, parts A to E, pul
 Nothing of Money's rules changes by this entry; items 19 and 20 of the report are closed by it.
 
 Result sha256 `f2360d9632eebc0d248657861a5296f1a95ee023f18f2a11169678932efec74d`, 1,946 lines.
+
+## 2 January 2027, lines are kept apart by `for`; an act that carries `for` is the agreement's, never its signer's own (the ledger: "The pow wow on the list", 11:26–11:46)
+
+His words: "To refresh my memory, why the change two days ago"; "Walk me through your lean in more details please"; "Is it truly a problem that any layer has to read identity, the ground is stands on?"; then "Your lean is probably the best aproach. To be honest I get a bit lost in the technicality, I do see the problem and the desired outcome…". Items A1 (the codemeister's C-1: a stranger's pointer naming its victim in `payee` and in `for`) and B9 (C-18, S-21: rules 11 and 14 read the signer alone) of `docs/lead/notes/2026-12-31-money-second-coffee.md`, taken together. The lead withdrew, at his question, the argument that Money should not read Identity (every layer does); what remains is that the `for` sentence rests on two facts in the act itself and says once what B9 needs. The wording is the lead's.
+
+1. **Money, §3, The chain this part reads.** Added after "A payee pointer made for an agreement carries in `for` the root its `payee` names (rule 4).": "An act of this part that carries `for` is read as the agreement's and never as its signer's own (the frame, §4): a rule of this part that asks who signed is met by the signer only where the act carries no `for`, and by `for` where it names the agreement the rule means."
+2. **Money, rule 1.** Added after "and is no act of the payee's line.": "A payee's line is the pointers it signed that carry no `for`; a pointer that carries `for` is of the agreement's line alone (rule 4), whatever its `payee`, and is no act of any identity's line."
+
+Rules 11 and 14 inherit the principle; no byte changes. For the code: the rules' reading of a line (`money/rules.rs`, its test for the case, which held it open) and the next Money session.
+
+Result sha256 `d9a88a83bf4600c982786552f69e5e1e274fac8bde4dc75184389bd51e22cb6a`, 1,946 lines.

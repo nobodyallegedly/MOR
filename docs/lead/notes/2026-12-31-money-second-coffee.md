@@ -275,3 +275,9 @@ Most are Agreements', under his two warnings; DubPay writes none of it and sends
 ## The order of the morning
 
 A1 to A10 first, each a sentence or two, A1 and B9 together as one principle; then B1 to B14, of which B4 and B7 change what a receipt and an invoice need, and the rest are clauses; then part C in one word, P4 and R1 among them; R2 with B6. Part E's P1 to P3 and part F's R3 need no word of their own; part G is one sentence in the frame, his; part H's H1 to H5 join B2, B4, B11 and B13 and item 2's sentence, H7 is one clause in rule 16, H6 is done; part I is Agreements' mostly (I1, I4 to I7), with I2, I3, I9 and I10 joining B6, C9, B1, B8 and H4. What he decides goes to `docs/mir/next/decided-edits.md` with his words, and the rules session that reads other acts runs after, with the held-acts contract as its first job.
+
+---
+
+## The answers, as they come (2 January 2027; his word in the ledger, the edits in `decided-edits.md`)
+
+- **A1 + B9.** Lines kept apart by `for`; an act with `for` is the agreement's, never its signer's own ("Your lean is probably the best aproach", 11:46). Rule 1 and §3; rules 11 and 14 inherit.
