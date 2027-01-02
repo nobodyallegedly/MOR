@@ -572,3 +572,11 @@ His words: "To refresh my memory, why the change two days ago"; "Walk me through
 Rules 11 and 14 inherit the principle; no byte changes. For the code: the rules' reading of a line (`money/rules.rs`, its test for the case, which held it open) and the next Money session.
 
 Result sha256 `d9a88a83bf4600c982786552f69e5e1e274fac8bde4dc75184389bd51e22cb6a`, 1,946 lines.
+
+## 2 January 2027, the line is read from pointers that count (the ledger: "The pow wow on the list", the Then line of 11:52)
+
+His word: "Agreed". Item A2 (the codemeister's C-2). The wording is the lead's.
+
+1. **Money, rule 1.** Added before "The pointer that counts": "The line is read from pointers that count: an invalid or not valid pointer is no act of it, and where a pointer is unchecked the line is unchecked from it (the frame, §5)."
+
+Result sha256 `5da49ddf1a53610cd2d568ed69c557c3939a035cb2fe84718ae770efeecacdf5`, 1,946 lines.
