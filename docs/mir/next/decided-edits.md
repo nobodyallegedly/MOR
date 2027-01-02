@@ -799,3 +799,12 @@ His word: "I don’t see a cost. Agreed", to H4 as the lead put it. The wording 
 3. **Money, §7, the shown row of task 16.** Gains ", or that there is none".
 
 Result sha256 `3f8bc52e7586c06d80e373f4e4bee1724eddb0e110e5aae8ec1cec5d3c04cc57`, 1,956 lines.
+
+## 2 January 2027, the route to a Text act for an act of a type a specification defines (the ledger: "The pow wow on the list", the Then line of 14:46)
+
+His words: "Agreed, same pipe different provenience.", to H7 as the lead put it. The wording is the lead's.
+
+1. **Development, rule 16.** "The frame's checks on every act apply to it; what else is checked of it is that specification's." becomes "The frame's checks on every act apply to it; it reaches its Text act (the frame, §4) through the specification its `spec` names, which is a Text act (§3), unless that specification's format gives the type a `text` of its own; what else is checked of it is that specification's."
+2. **The frame, §4, `text`.** "The route is each layer's: each part names, in its §3, the field by which its acts reach their Text act." gains "; an act of a type a specification defines reaches it through its specification (Development, rule 16)".
+
+Result sha256 `8e48247392914a7cd8532cf4a03abea44e2e01683a02137d61a4d8b331c4623c`, 1,956 lines. With this, every item of the list of 31 December that needed his word has it, Parts K and L (relayed today) and the three reports excepted.
