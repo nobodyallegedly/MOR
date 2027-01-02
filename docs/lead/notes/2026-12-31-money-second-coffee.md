@@ -304,3 +304,4 @@ Four more, none moving a byte, gathered while the pow wow runs; the Dubsar lead'
 - **B5 + J3, J4.** Task 17 asked of a receipt to a replaced vault entry and of nothing else; with no custody declaration, the two-facts case, shown ("Yes", 12:51). Rule 5.
 - **B6 + I2, P3.** A receipt neither side signed is shown, a record: settles no invoice, carries no refund route; under an agreement, Agreements' ("Yes. It’s really legalese…", 14:05). Rule 11, §7.
 - **B7.** Settled unchecked where the receipt named is not held or its proof unchecked; not settled only where the acts are held and a condition fails ("Agreed", 14:07). Rule 15, §7.
+- **B8 + I9.** The precedence in the frame, §5 (a check that fails decides); Money's order of checks at §4's head ("Ok, agreed", 14:12).
