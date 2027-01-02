@@ -470,6 +470,8 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - *Arrived at (to check):* an anchoring orders nothing for Money; two pointers naming one `previous` are a fork for Money though anchored, until a resolve, which may rest on the record where it orders them; in Agreements, two anchored acts the record orders are no fork.
 - Then (12:15): part A done (A10 needing nothing but one word of the lead's); B1, the payee of a payment undefined and an invoice settled by a payment to someone else. He: "Agreed". Entered (`decided-edits.md`, 2 January; sha256 6efa6781…).
 - *Arrived at (to check):* the payee of a payment is whoever the pointer or vault `paid` names belongs to; an invoice is settled only by a payment to its own payee.
+- Then (12:18–12:19): B2 with H2, the default entry. He: "How is the order set by the payee? To refresh my memory pls"; the lead: by the order of the `rails` list, the first the payee's preferred, changed by a new pointer. He: "And agreed sorry". Entered (`decided-edits.md`, 2 January; sha256 93c4bc6d…).
+- *Arrived at (to check):* with no routing declaration, any entry of the counting pointer's `rails` is the flow, their order the payee's preference for the payer's client and no condition; an agreement whose Terms name no way has the same default from its counting pointer.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"
