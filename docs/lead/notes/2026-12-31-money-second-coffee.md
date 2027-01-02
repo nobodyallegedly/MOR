@@ -287,6 +287,15 @@ Four more, none moving a byte, gathered while the pow wow runs; the Dubsar lead'
 - **K3. DubLaw, low: Agreements §7's rows after a dissolution.** §7 has a row for an act made through a power after the dissolution and none for one in its signer's own name, which 5.4.4 reaches; the word shown.
 - **K4. DubLaw, low: the Statement socket's parameters.** DubLaw's question of 29 December, already in the batch; the settlement kind reads a kind socket carrying parameters the kind does not take as invalid, by the frame's §6 and 5.9.4's parity; the core's word.
 
+## Part L, the split's draft 5 (relayed 2 January 2027, 14:12; Dubsar main 384b0c1, `reports/dubpay/wave-5/B/report-draft-5.md`, its findings part)
+
+Four more, none moving a byte, relayed in four lines; each to be read against the text before a word is asked. The Dubsar lead adds that the split's other five are conversion's finding 1 (with the lead), draft 4's F14 and F19 of 2 December (which their session found still open after the lead's answers then: to check against `docs/lead/notes/2026-12-02-*` and the text), and two DubLaw reads first. Their pin stays at dcde58a7 until the lead says the pow wow's text is whole and pins it; then each of DubPay's four finals turns its answers in one pass, and the payment cMIP's draft 2 is cut on the new pin.
+
+- **L1. Field 14's act.** "Field 14 does not say of which act it speaks; the anchoring cMIP left it out for the same reason." To read against Development §6's field 14 and the 30 December answer that field 14 is not carried for declaration sockets.
+- **L2. `refs` and a cMIP.** "May a cMIP read what its payee names in `refs`." To read against the frame's `refs` line and task 16's "the bytes the payer sees".
+- **L3. M4 on a payout.** "M4 on a payout: displayed, not compared." Their M4; to identify in the report.
+- **L4. One settlement, one receipt.** "One settlement, one receipt; the listener's assent names it." To read against rule 11's one payment, one count, and Agreements' settlement kind.
+
 ## The answers, as they come (2 January 2027; his word in the ledger, the edits in `decided-edits.md`)
 
 - **A1 + B9.** Lines kept apart by `for`; an act with `for` is the agreement's, never its signer's own ("Your lean is probably the best aproach", 11:46). Rule 1 and §3; rules 11 and 14 inherit.
