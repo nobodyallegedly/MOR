@@ -676,3 +676,11 @@ His words, in order. On B4's purpose: "The change was to avoid a buyer having a 
 9. **Money, §7, rule 5's row.** "or did not count as the chain stood for that payment, or is not the one rule 3 gives" becomes "or counted at no point of the chain the verifier holds, or is not one rule 3 gave while it counted".
 
 "As the chain stood" no longer occurs in the text. Result sha256 `e9180bc65ff172fc5730290d687f652fa278567fc35bff0b98d850da1e8d41ea`, 1,947 lines.
+
+## 2 January 2027, the replaced vault entry without a custody declaration is the two-facts case (the ledger: "The pow wow on the list", the Then line of 12:51)
+
+His word: "Yes", to B5 as the lead put it (with J3 and J4 folded): one clause in rule 5's task 17 sentence, naming the replaced entry as the two-facts case, and of which receipts task 17 is asked. The wording is the lead's.
+
+1. **Money, rule 5, the task 17 sentence.** "…is task 17's answer, through the custody declaration (§5); where the chain holds none, the socket asks nothing, and this part states both facts;" becomes "…is task 17's answer, through the custody declaration (§5), asked of a receipt to a vault entry that change replaced and of nothing else; where the chain holds none, the socket asks nothing, and the receipt is read as the two-facts case below, shown, the replaced entry standing as the disowned pointer does;".
+
+Result sha256 `0a6626a30ba8266e2245973ef5db9e3ca5d152d298b42f368dc3b0b098622dfc`, 1,947 lines.
