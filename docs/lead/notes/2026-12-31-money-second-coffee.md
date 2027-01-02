@@ -322,3 +322,6 @@ Four more, none moving a byte, relayed in four lines; each to be read against th
 - **I6.** The body's cMIP may answer not valid of the Terms that name it ("Agreed", 14:36). Task 18's row.
 - **I7.** Terms that carry `for` carry no `authors`; field 3 optional under `for` ("Agreed with your lean", 14:40). Agreements §3, 5.2.1, §7. A format change; the Agreements code follows.
 - **H4.** Task 16 may answer no entry; a client pays nowhere and says so; a receipt to any entry fails (c) ("I don’t see a cost. Agreed", 14:43). Rule 3, task 16, §7.
+- **H7.** An act of a type a specification defines reaches its Text act through its specification ("Agreed, same pipe different provenience.", 14:46). Development rule 16, the frame §4.
+
+With H7, every item of Parts A to J that needed his word has it. Left: Parts K and L (relayed 2 January), and the three reports to fold (the answers contract, the Agreements second read, the Identity formats).

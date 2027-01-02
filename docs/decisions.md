@@ -500,6 +500,8 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - *Arrived at (to check):* Terms that carry `for` carry no `authors`, their author being the agreement; Terms carrying both are invalid; Terms carrying no `for` carry `authors` as before.
 - Then (14:43): H4, nowhere to pay. The lead: a routing cMIP by limits can find no entry that admits a payment and the text had no answer; task 16 may answer that there is none, a client then pays nowhere and says so, and a receipt to any entry fails (c). He: "I don’t see a cost. Agreed". Entered (`decided-edits.md`, 2 January; sha256 3f8bc52e…).
 - *Arrived at (to check):* task 16 may answer that there is no entry; a client given none pays nowhere and says so; a receipt to any entry then fails (c) and is not valid.
+- Then (14:46): H7, the route to a Text act for an act of a type a specification defines. The lead: such an act reaches its Text act through the specification its `spec` names, itself a Text act, unless the specification's format gives the type a `text`; the compulsory link holds with no text per stamp. He: "Agreed, same pipe different provenience." Entered (`decided-edits.md`, 2 January; sha256 8e482473…). Every item of the list of 31 December that needed his word now has it; Parts K and L, relayed today, and the three reports remain.
+- *Arrived at (to check):* an act of a type a specification defines reaches its Text act through its specification, unless the specification's format gives the type a `text` of its own.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"
