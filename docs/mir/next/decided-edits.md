@@ -580,3 +580,11 @@ His word: "Agreed". Item A2 (the codemeister's C-2). The wording is the lead's.
 1. **Money, rule 1.** Added before "The pointer that counts": "The line is read from pointers that count: an invalid or not valid pointer is no act of it, and where a pointer is unchecked the line is unchecked from it (the frame, §5)."
 
 Result sha256 `5da49ddf1a53610cd2d568ed69c557c3939a035cb2fe84718ae770efeecacdf5`, 1,946 lines.
+
+## 2 January 2027, an invoice that is invalid or not valid is settled by nothing and closed by nothing (the ledger: "The pow wow on the list", the Then line of 11:56)
+
+His word: "Agreed". Item A3 (the codemeister's C-3). The wording is the lead's.
+
+1. **Money, rule 15, first sentence.** "A verifier MUST answer settled of an invoice, as shown, where …" becomes "A verifier MUST answer settled of an invoice that counts, as shown, where …", and the sentence ends "; an invoice that is invalid or not valid is settled by nothing and closed by nothing." Rule 14's "closes nothing" follows.
+
+Result sha256 `db3491e22ec29aa2eb9a3be4dfdd23a0b0741be89f803d1ecb3ff41b4edefbf7`, 1,946 lines.

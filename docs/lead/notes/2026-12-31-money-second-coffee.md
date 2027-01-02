@@ -282,3 +282,4 @@ A1 to A10 first, each a sentence or two, A1 and B9 together as one principle; th
 
 - **A1 + B9.** Lines kept apart by `for`; an act with `for` is the agreement's, never its signer's own ("Your lean is probably the best aproach", 11:46). Rule 1 and §3; rules 11 and 14 inherit.
 - **A2.** The line is read from pointers that count ("Agreed", 11:52). Rule 1.
+- **A3.** A broken invoice is settled by nothing and closed by nothing ("Agreed", 11:56). Rule 15.
