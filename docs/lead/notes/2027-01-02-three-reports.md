@@ -233,3 +233,4 @@ The order the lead proposes, with coffee: the eight questions and three lites, o
 - **B11.** A rotation declaring a key that is no point of its curve is invalid, §3 and rule 8 ("Invalid…", 21:06). The chain verifier follows.
 - **B13.** `prev` (type 9) and `last summary` (type 13) dropped, numbers kept as gaps ("Agreed", 21:17). A format change; Identity's code and vectors follow.
 - **B31, and the rotation's `reason`.** Rule 18 narrowed to the key the rotation replaces; the rotation gains field 13, `reason = [kind, ? note]`, always present, displayed with not valid ("I think it work…", 21:36). A format change; Identity's code and vectors follow.
+- **C2.** §1's promise to the companion; the keepers' gate stands (30 December); a client conformance warning under 5.9.2 ("Agree", 21:56). Unanimous closing with something owed not adopted.
