@@ -458,6 +458,8 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - *The lead's, to check:* the two sentences; plainer words for the items that follow, since he asked for the problem and the outcome rather than the mechanics.
 - Then (11:52): A2, which faults keep a pointer from counting, put as the problem and the outcome. He: "Agreed". Entered (`decided-edits.md`, 2 January; sha256 5da49ddf…).
 - *Arrived at (to check):* the line is read from pointers that count; an invalid or not valid pointer is no act of it; where a pointer is unchecked, the line is unchecked from it.
+- Then (11:56): A3, settled of an invoice that is not valid. He: "Agreed". Entered (`decided-edits.md`, 2 January; sha256 db3491e2…).
+- *Arrived at (to check):* an invoice that is invalid or not valid is settled by nothing and closed by nothing.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"
