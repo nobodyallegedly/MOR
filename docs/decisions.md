@@ -460,6 +460,8 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - *Arrived at (to check):* the line is read from pointers that count; an invalid or not valid pointer is no act of it; where a pointer is unchecked, the line is unchecked from it.
 - Then (11:56): A3, settled of an invoice that is not valid. He: "Agreed". Entered (`decided-edits.md`, 2 January; sha256 db3491e2…).
 - *Arrived at (to check):* an invoice that is invalid or not valid is settled by nothing and closed by nothing.
+- Then (11:59): A4, a version that skips, or a `previous` naming the wrong act, seen only with the other act held. He: "Agreed. MOR is law where the bytes… is becoming truer and truer". Entered (`decided-edits.md`, 2 January; sha256 a1e845b0…).
+- *Arrived at (to check):* a pointer whose `previous` names a held act that is no payee pointer, or another payee's, or whose version is not the one before plus one, is not valid and is no act of the line; not held, the line is unchecked from it.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"
