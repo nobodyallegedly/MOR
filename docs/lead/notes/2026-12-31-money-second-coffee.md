@@ -290,3 +290,4 @@ A1 to A10 first, each a sentence or two, A1 and B9 together as one principle; th
 - **A10.** One word of the lead's in rule 4 ("leaves to Agreements' answer which counts").
 - **B1.** The payee of a payment defined in §2; rule 15 asks "paid the invoice's payee" ("Agreed", 12:15).
 - **B2 + H2.** Any entry of the counting pointer; the order a preference; the same default for an agreement ("And agreed sorry", 12:19). Rules 3 and 4.
+- **B3 + P2, J1, R1, H1.** The Module's four things; the entry resolved before it is asked; the proof orders only on the rail's own record ("Agreed. The module needs to take care of the trust towards users its own way", 12:23). Task 6, rules 5 and 9.

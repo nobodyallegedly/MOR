@@ -646,3 +646,17 @@ His words: "How is the order set by the payee? To refresh my memory pls" (the le
 2. **Money, rule 4.** "this part specifies no single way." becomes "this part specifies no single way; where the Terms name no way, the flow, as rule 3 gives it for an identity, from the agreement's counting pointer."
 
 Result sha256 `93c4bc6dbe18c2294e7013ade59ce367d290bacdd4ecbc4333a93db68b856fdc`, 1,947 lines.
+
+## 2 January 2027, what the rail Module's answer holds, and what the proof can order (the ledger: "The pow wow on the list", the Then lines of 12:21–12:23)
+
+His words: "What does the module provide as “transfer of proof”? Or should I say what does the core asks of it?" (the lead: a judgement, not evidence; the proof is opaque bytes, the core hands the Module the proof, the entry resolved and the claimed amount, and reads four things from its answer); then "Agreed. The module needs to take care of the trust towards users its own way". Item B3 (the stranger's S-13, S-14, S-27; the codemeister's part 6), with P2 (the entry resolved to its bytes), J1 (task 17's input), R1 (the rail's fresh request) and H1 (the refund's bound) folded in. The wording is the lead's.
+
+1. **Money, §5, task 6's paragraph, accepts.** "It accepts the invoice answered, if any; an amount; and the entry paid, as `paid` names it." becomes "It accepts the invoice answered, if any; the receipt's `amount`, the claim the Module answers to; and the entry paid, as `paid` names it, resolved to its bytes before the Module is asked (a rail's address, a vault entry's source, or, for a refund, the route the receipt refunded carries, rule 16); and, for a refund, whether anything bounds the route (rule 16) is task 16's."
+2. **Money, §5, task 6's paragraph, produces.** Added after "read into the frame's answers by rule 9.": "The Module's answer states four things the core reads: whether the proof paid the entry it was handed, yes or no, the verifier comparing nothing else; the amount moved and its unit; one identifier of the payment on the rail, so that two receipts of one payment are told apart (rule 11); and the trusted party, where there is one (rule 10)."
+3. **Money, §5, task 6's paragraph (R1).** "how a fresh receiving address is obtained from a vault entry's source" becomes "how a fresh receiving address, or the rail's fresh request, is obtained from a vault entry's source".
+4. **Money, rule 9.** "The Module's answer states the amount moved and the entry reached;" becomes "The Module's answer states whether the proof paid the entry it was handed, the amount moved and its unit, one identifier of the payment on the rail, and the trusted party (task 6);".
+5. **Money, rule 5.** "the rail's proof is what would show it: the rail Module's answer under task 6 (rule 9), and no anchoring (the frame, §3, Order)." becomes "the rail's proof shows it only where the rail's own record places the payment and the pointer, rotation or resolve can be placed on that same record, through the rail Module's answer under task 6 (rule 9), and no anchoring (the frame, §3, Order); otherwise the order is not shown."
+
+His principle, stated: the Module takes care of the trust towards its users its own way; the core records its word and the trusted party.
+
+Result sha256 `8475b1594471e14bcab0173314bc0ac5c847747c0c9a74736a248a23354ae7de`, 1,947 lines.
