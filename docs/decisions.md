@@ -464,6 +464,8 @@ The restructure: no chapter says what an anchoring is; the task table gives it t
 - *Arrived at (to check):* a pointer whose `previous` names a held act that is no payee pointer, or another payee's, or whose version is not the one before plus one, is not valid and is no act of the line; not held, the line is unchecked from it.
 - Then (12:01): A5 (rule 1's letter refused every agreement's pointer), A6 (the last act before a fork counts until the fork is resolved), A7 (two first acts of a numbered line are a fork, in 5.7.2), put together. He: "All three". Entered (`decided-edits.md`, 2 January; sha256 6e9c29ce…).
 - *Arrived at (to check):* the three wordings as listed.
+- Then (12:05–12:06): A8, an agreement's pointer line after a resolve, with A9 put beside it. He: "The resolve mentions both?"; the lead: yes, every tip in `resolves` and the continued one in `continues` (5.7.4). He: "So pointer to pointer and the resolve as proof". A8 entered in those words (`decided-edits.md`, 2 January; sha256 8f20fcbe…); A9 asked next.
+- *Arrived at (to check):* after a resolve the line stays pointer to pointer, the next pointer naming the last pointer of the continued branch; the resolve is the proof of which branch continued; a payment to a tip while the fork stood states two facts, shown; the order against a resolve is as against a rotation.
 
 ## The previous stint, 26 November to 10 December: updating the core after the findings
 - Then (01:01): "… and sharing common implementations where they wish"
