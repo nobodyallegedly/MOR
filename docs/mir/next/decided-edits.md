@@ -884,3 +884,11 @@ C2 of the fold (the stranger's question 2). His words, in order: "The text says,
 2. **Agreements, 5.9.2, the stated cost.** Added: "*Client conformance:* a client MUST warn, before Terms are signed that name keepers and no record, that the keepers are the gate for every act that counts, that a keeper that stops cannot be replaced, and that a second keeper costs nothing."
 
 Result sha256 `c0356b88cee8ab4c5b3eb6dfa19fafd96b2e0a28f9b8fd0538856ba8a1c5fc39`, 1,962 lines.
+
+## 2 January 2027, evening: where a dissolution stands (the ledger: the Then lines of 22:10–22:18)
+
+C17 of the fold (the stranger's question 17 and its fifth sentence). Four outcomes as bullets; he: "What’s your lean? I’m a bit blank on this one" (the lead: the first, corrected: after means after each act of the attempt, not after any one); then "I got to the point where I envy how quickly you can browse the docs. Agreed with your lean". The wording is the lead's.
+
+1. **Agreements, 5.4.3, Where a dissolution stands.** "at the later of the acts that meet the ending condition, the latest of them by the order of rule 5.4.5, and the ground the body's cMIP gives for the last obligation met; every act shown after it is after the dissolution (rule 5.5.3), and an act with no order shown against it is read as rule 5.5.3 says." becomes "at the acts of the attempt that meets the ending condition, all of them, and the ground the body's cMIP gives for the last obligation met where that ground is an act; an act is after the dissolution where it is shown after each of them (rule 5.5.3), and otherwise not shown as after, read as rule 5.5.3 says. Where the condition is met from the record alone, with no act of a party, the dissolution stands at the point of the record the condition's cMIP names; where a fork of the dissolution is resolved, at the resolve, from the resolve on (rule 5.7.4)."
+
+Result sha256 `ad5edd624d8b8456ac942827b51375aa303a1aa5944a7f7c809e833b845c5533`, 1,962 lines.
