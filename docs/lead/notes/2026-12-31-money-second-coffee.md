@@ -278,6 +278,15 @@ A1 to A10 first, each a sentence or two, A1 and B9 together as one principle; th
 
 ---
 
+## Part K, DubWeb's composition and DubLaw's two wording notes (relayed 2 January 2027, 12:31; Dubsar main 504c8ae, `reports/dubweb/composition/cmip-composition-draft-1.md`, part 13)
+
+Four more, none moving a byte, gathered while the pow wow runs; the Dubsar lead's leans are labelled as theirs.
+
+- **K1. Text, task 4, against a composition.** Task 4's "MUST NOT add a character, a word or a line that the text's bytes do not hold", read against a composition: a Text act whose format shows, at a section line, the text of another act it names. Either one line in task 4, "a format MAY display at a line the text of another act it names, as that act and credited to its signer", or its refusal, under which a composition shows its links and nothing of the parts. DubWeb's lean the line; the Dubsar lead's the line too (the displayed words are another act's bytes, shown as such; the guarantee that nothing is shown that no bytes hold stands either way). A question of the core's guarantee: his, through the gate.
+- **K2. A chapter's human name.** No human form is given for a chapter's name; the cMIP uses `mspec` (a chapter being a specification, the frame §3). A half-line in Appendix A or Development §6; with it, whether the root may be named as an eighth name, the cMIP reading the seven.
+- **K3. DubLaw, low: Agreements §7's rows after a dissolution.** §7 has a row for an act made through a power after the dissolution and none for one in its signer's own name, which 5.4.4 reaches; the word shown.
+- **K4. DubLaw, low: the Statement socket's parameters.** DubLaw's question of 29 December, already in the batch; the settlement kind reads a kind socket carrying parameters the kind does not take as invalid, by the frame's §6 and 5.9.4's parity; the core's word.
+
 ## The answers, as they come (2 January 2027; his word in the ledger, the edits in `decided-edits.md`)
 
 - **A1 + B9.** Lines kept apart by `for`; an act with `for` is the agreement's, never its signer's own ("Your lean is probably the best aproach", 11:46). Rule 1 and §3; rules 11 and 14 inherit.
