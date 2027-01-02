@@ -831,3 +831,11 @@ His word: "All agreed", to K2, K3, K4, L1, L2, L3, L5 and L6 as the lead put the
 8. **L6, Agreements, §5, task 18's row, produces.** "a reading for people," becomes "a reading for people, which MAY be the words themselves where the cMIP reads its parameters alone,".
 
 Result sha256 `32d9de37cb99859263391753787b0a4f095511347e4d20fdf53ddbaa0de8c0ab`, 1,957 lines. With this, every item of the list, Parts A to L, has his word or needed none; the three reports of 31 December remain to fold.
+
+## 2 January 2027, evening: where the line between invalid and not valid runs (the ledger: "The pow wow on the list", the Then lines of 20:54–21:01)
+
+The first question of the three reports' fold (`2027-01-02-three-reports.md`, A4), put in the two-step shape he asked for at 17:55. His words: to the card of four outcomes, "What are all the other options valid, invalid, not valid…. ?" (the lead listed the frame's words); "Why money speaks differently? Is there a reason, or a slip?" (the lead: a reason, Money's checks are not final, a verifier holding more of the chain can answer otherwise, and a slip in the reason Money gave, removed as C4); "If they are of another kind should either money or the rest pick a different term?" (the lead: the two kinds are the two words already; what is missing is the sentence saying the line runs there); then "Agreed". The wording is the lead's.
+
+1. **The frame, §5, invalid.** "An act is never invalid where an act the verifier does not hold could change the answer." becomes "Invalid is given only where nothing that could still arrive would change the answer: from the act's own bytes and the specifications it names, or from them with a held act they name, where no act the verifier does not hold could make it otherwise. Where a later act could change the answer, the word is not valid. Each part says which of its checks gives which."
+
+No part's word moves. Result sha256 `c5f3f01da84c95605aa0881c270efa7f531b0e56d8735500a52ae54737ac0b35`, 1,957 lines.
